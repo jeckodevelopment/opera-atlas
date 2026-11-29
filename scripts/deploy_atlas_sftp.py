@@ -108,6 +108,10 @@ def publish(env=None, connector=make_client):
         if archive:
             from scripts.stage_composer_media import stage
             stage(folder, Path(archive))
+        media_archive = (os.environ if env is None else env).get("ATLAS_MEDIA_ARCHIVE")
+        if media_archive:
+            from scripts.stage_atlas_release_media import stage as stage_media
+            stage_media(folder, Path(media_archive))
         expected=set(FILES)
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:
