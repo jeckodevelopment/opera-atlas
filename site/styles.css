@@ -475,3 +475,20 @@
   .atlas-home #results-title,.atlas-home .section-heading h2{font-size:27px}
   .atlas-home .section-heading{gap:10px}
 }
+
+/* Compact horizontal editorial cards: retain all existing date links and details. */
+.atlas-hero-stat>div{display:flex;flex-direction:column}
+.atlas-hero-stat dd{order:-1}
+@media(min-width:1000px){
+  .atlas-home .events>.event:has(.event-main){display:grid;grid-template-columns:minmax(95px,31%) minmax(0,1fr);align-items:stretch;overflow:hidden}
+  .atlas-home .events>.event>.event-image{width:100%;height:100%;min-height:100%;aspect-ratio:auto;object-fit:cover}
+  .atlas-home .events>.event>.event-main{padding:13px;grid-column:2;grid-row:1}
+  .atlas-home .events>.event .home-calendar-list{gap:4px}
+  .atlas-home .events>.event .home-calendar{width:44px;min-height:56px}
+  .atlas-home .events>.event .home-calendar-day{font-size:19px}
+}
+@media(max-width:700px){
+  .atlas-home .events>.event:has(.event-main){display:grid;grid-template-columns:minmax(82px,30%) minmax(0,1fr);align-items:stretch;overflow:hidden}
+  .atlas-home .events>.event>.event-image{width:100%;height:100%;min-height:100%;aspect-ratio:auto;object-fit:cover;grid-row:1}
+  .atlas-home .events>.event>.event-main{grid-column:2;grid-row:1;min-width:0}
+}
