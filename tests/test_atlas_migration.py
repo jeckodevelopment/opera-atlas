@@ -115,8 +115,12 @@ class AtlasMigrationTests(unittest.TestCase):
         self.assertIn("port=22",script)
         self.assertIn('client.connect(cfg["host"], port=22',script)
         self.assertNotIn('"ssh." + ssh_host',script)
-        self.assertIn("sftp.put(",script)
-        self.assertNotIn("sftp.remove(",script)
+        self.assertIn("from scripts.incremental_atlas_sftp import deploy",script)
+        incremental=(ROOT/"scripts/incremental_atlas_sftp.py").read_text(encoding="utf-8")
+        self.assertIn("sftp.put(",incremental)
+        self.assertIn("owned_before.keys() - current.keys()",incremental)
+        self.assertIn("remote_digest(sftp, path)",incremental)
+        self.assertIn("sftp.posix_rename(",incremental)
 
     def test_sftp_config_and_ovh_home_resolution(self):
         from scripts.deploy_atlas_sftp import configuration, target_path

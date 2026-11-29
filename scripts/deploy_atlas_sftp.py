@@ -1,6 +1,6 @@
 """Upload the allowlisted Opera Atlas frontend via OVH SFTP on port 22.
 
-Uses the existing ATLAS_SFTP_* secrets. No server-wide changes or deletes.
+Uses the existing ATLAS_SFTP_* secrets. Only manifest-owned files may be removed.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 
-from scripts.deploy_atlas import FILES, PUBLIC_URL, SANBAPOLIS_ASSET, build, stage_sanbapolis_photo, verify_live
+from scripts.deploy_atlas import FILES, PUBLIC_URL, SANBAPOLIS_ASSET, build, stage_sanbapolis_photo
 
 
 def configuration(env=None):
@@ -128,44 +128,9 @@ def publish(env=None, connector=make_client):
                 else:
                     if not stat.S_ISDIR(info.st_mode):
                         raise ValueError("SFTP target exists but is not a directory")
-                # Only the reviewed asset path is allowed; never follow remote symlinks.
-                asset_dir=destination
-                for part in SANBAPOLIS_ASSET.split("/")[:-1]:
-                    asset_dir=posixpath.join(asset_dir,part)
-                    try:
-                        info=sftp.lstat(asset_dir)
-                    except FileNotFoundError:
-                        sftp.mkdir(asset_dir)
-                    else:
-                        if not stat.S_ISDIR(info.st_mode):
-                            raise ValueError("Asset path is not a directory: "+asset_dir)
-                # Publish the image before any JS or HTML can reference it.
-                sftp.put(str(folder / SANBAPOLIS_ASSET), posixpath.join(destination, SANBAPOLIS_ASSET), confirm=True)
-                for name in sorted(FILES):
-                    sftp.put(str(folder / name), posixpath.join(destination, name), confirm=True)
-                # All paths were checked against the canonical manifest at build.
-                # Create only subdirectories owned by canonical Atlas routes.
-                made={destination}
-                for relative in generated:
-                    subdir=posixpath.dirname(posixpath.join(destination,relative))
-                    missing=[]
-                    candidate=subdir
-                    while candidate not in made and candidate!=destination:
-                        missing.append(candidate)
-                        candidate=posixpath.dirname(candidate)
-                    for directory in reversed(missing):
-                        try:
-                            info=sftp.stat(directory)
-                        except OSError:
-                            sftp.mkdir(directory)
-                        else:
-                            if not stat.S_ISDIR(info.st_mode):
-                                raise ValueError("Canonical route is not a directory: "+directory)
-                        made.add(directory)
-                    sftp.put(str(folder/relative),posixpath.join(destination,relative),confirm=True)
-                print("Uploaded "+str(len(expected))+" root files, 1 nested venue image and "+str(len(generated))+" canonical HTML pages")
-                verify_live(folder)
-                print("Verified published Atlas files and deep routes over HTTPS")
+                from scripts.incremental_atlas_sftp import deploy
+                deploy(sftp, folder, destination, generated,
+                       force=(os.environ if env is None else env).get("ATLAS_SFTP_FORCE", "") == "1")
         finally:
             client.close()
 
