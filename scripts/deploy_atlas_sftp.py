@@ -114,6 +114,8 @@ def publish(env=None, connector=make_client):
             stage_media(folder, Path(media_archive))
             from scripts.finalize_atlas_release_media import finalize
             finalize(folder)
+            from scripts.local_joomla_index import build as build_integration
+            build_integration(folder)
         expected=set(FILES)
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:
