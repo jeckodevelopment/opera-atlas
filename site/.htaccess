@@ -24,4 +24,8 @@ RewriteRule ^(opere/[a-z0-9-]+|programmi/oa-p-[a-z0-9-]+|produzioni/oa-g-[a-z0-9
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Permissions-Policy "geolocation=(self)"
+  # Stable frontend URLs: revalidate on each navigation, reuse bytes on HTTP 304.
+  <FilesMatch "[.](css|js|svg|html)$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
 </IfModule>

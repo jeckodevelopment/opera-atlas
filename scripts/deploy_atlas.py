@@ -30,8 +30,6 @@ FILES = frozenset((
 ))
 # Keep this allowlist explicit; no dotfiles except routing .htaccess,
 # no credentials, test fixtures, scripts or automatic catalog data.
-FINGERPRINT = frozenset(("styles.css", "app.js", "detail.js", "directory.js",
-                         "catalog-client.js", "festival-client.js", "image-client.js", "in-scena.js", "in-scena.css"))
 CANONICAL = ("opere/la-traviata/", "torino/teatro-regio/",
              "torino/teatro-regio/la-traviata/",
              "produzioni/oa-g-lombardia-italiana-2026/", "trento/sanbapolis/")
@@ -88,12 +86,8 @@ def build(destination: Path) -> None:
         html = (destination / filename).read_text(encoding="utf-8")
         if '<base href="/atlas/">' not in html:
             raise ValueError("Incorrect public base in " + filename)
-        for asset in sorted(FINGERPRINT):
-            pattern = r'((?:href|src)="\./)' + re.escape(asset) + r'(?:\?[^"]*)?(")'
-            if re.search(pattern, html):
-                html = re.sub(pattern, lambda match:
-                    match.group(1) + asset + "?v=" + sha((destination / asset).read_bytes())[:12] + match.group(2), html)
-        (destination / filename).write_text(html, encoding="utf-8")
+        # Stable resource URLs are revalidated via the scoped Apache cache policy.
+        # A shared asset change must not regenerate every entity HTML page.
     from scripts.prerender_atlas import generate as generate_entity_pages
     generate_entity_pages(destination, ROOT / "public" / "catalog" / "v2")
     if "RewriteBase /atlas/" not in (destination / ".htaccess").read_text(encoding="utf-8"):

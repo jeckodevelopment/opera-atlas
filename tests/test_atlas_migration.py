@@ -44,7 +44,7 @@ class AtlasMigrationTests(unittest.TestCase):
         detail=(SOURCE/"detail.js").read_text(encoding="utf-8")
         self.assertIn("new URL(document.baseURI).pathname",detail)
 
-    def test_release_is_allowlisted_and_cache_busted(self):
+    def test_release_is_allowlisted_and_cache_revalidated(self):
         self.assertNotIn(".env",FILES)
         self.assertNotIn("config.json",FILES)
         with tempfile.TemporaryDirectory() as path:
@@ -53,12 +53,34 @@ class AtlasMigrationTests(unittest.TestCase):
             self.assertEqual({p.name for p in folder.iterdir() if p.is_file()},set(FILES))
             self.assertTrue((folder/'opere/la-traviata/index.html').is_file())
             html=(folder/"index.html").read_text(encoding="utf-8")
-            self.assertIn("styles.css?v=",html)
-            self.assertIn("app.js?v=",html)
+            self.assertNotIn("styles.css?v=",html)
+            self.assertIn('href="./styles.css"',html)
+            self.assertNotIn("app.js?v=",html)
+            self.assertIn('src="./app.js"',html)
             self.assertIn('<base href="/atlas/">',html)
             self.assertNotIn("/dev/opera-atlas",html)
             self.assertIn("RewriteBase /atlas/",(folder/".htaccess").read_text())
 
+    def test_css_and_js_changes_do_not_rewrite_static_html(self):
+        from unittest.mock import patch
+        from scripts import deploy_atlas
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            source=root/"source"
+            shutil.copytree(SOURCE,source)
+            with patch.object(deploy_atlas,"SOURCE",source):
+                first=root/"first"
+                second=root/"second"
+                build(first)
+                for name in ("styles.css","detail.js","app.js"):
+                    with (source/name).open("a",encoding="utf-8") as handle:
+                        handle.write("\n/* stable URL regression */\n")
+                build(second)
+                changed={p.relative_to(first).as_posix() for p in first.rglob("*")
+                         if p.is_file() and p.read_bytes()!=(second/p.relative_to(first)).read_bytes()}
+                self.assertEqual(changed,{"styles.css","detail.js","app.js"})
+                self.assertIn('Cache-Control "no-cache, must-revalidate"',(second/".htaccess").read_text())
+    
     def test_sanbapolis_release_asset_is_a_real_jpeg_not_a_placeholder(self):
         from scripts.deploy_atlas import stage_sanbapolis_photo, SANBAPOLIS_ASSET
         from email.message import Message
