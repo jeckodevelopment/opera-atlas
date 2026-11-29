@@ -104,6 +104,16 @@ def png(path: Path) -> None:
            +chunk(b"IDAT",zlib.compress(scan,9))+chunk(b"IEND",b""))
     path.write_bytes(image)
 
+def composer_slugs() -> dict[str, str]:
+    path = Path(__file__).resolve().parents[1] / "site" / "composer-profiles.json"
+    mapping = json.loads(path.read_text(encoding="utf-8"))["slugs"]
+    if len(set(mapping.values())) != len(mapping) or any(
+        not re.fullmatch(r"oa-c-\d{6}", key) or not SLUG.fullmatch(value)
+        or re.fullmatch(r"oa-c-\d{6}", value) for key, value in mapping.items()):
+        raise ValueError("Invalid or duplicate composer slug")
+    return mapping
+
+
 def published_composers(catalog: Path) -> list[dict]:
     """Only canonical identities already published by the independent index."""
     path = catalog.parent.parent / "integrations" / "v1" / "entities.json"
@@ -137,8 +147,10 @@ def sitemap(path: Path, catalog: Path) -> None:
         slug=work.get("route_slug") or work.get("slug")
         if isinstance(slug,str) and SLUG.fullmatch(slug):
             urls.add(BASE+"opere/"+slug+"/")
+    urls.add(BASE+"compositori/")
+    slugs = composer_slugs()
     for composer in published_composers(catalog):
-        urls.add(BASE+"compositori/"+composer["id"]+"/")
+        urls.add(BASE+"compositori/"+slugs.get(composer["id"], composer["id"])+"/")
     for venue in venues:
         city,slug=venue.get("city_slug"),venue.get("slug")
         if all(isinstance(v,str) and SLUG.fullmatch(v) for v in (city,slug)):

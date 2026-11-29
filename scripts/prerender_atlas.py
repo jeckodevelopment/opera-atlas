@@ -147,12 +147,19 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             description=title+" di "+composer+": produzioni e recite nei teatri italiani su Opera+ Atlas.",
             subtitle=composer, summary=title+" è un'opera di "+composer+". Consulta produzioni, teatri e recite nel catalogo nazionale.",
             image=image,alt=alt,entity_type="Opera del repertorio")
-    from scripts.atlas_seo import published_composers
+    from scripts.atlas_seo import published_composers, composer_slugs
+    slugs = composer_slugs()
+    profiles = load_json(destination / "composer-profiles.json").get("profiles", {}) if (destination / "composer-profiles.json").is_file() else {}
+    redirects = []
     for composer in published_composers(catalog):
         cid, name = composer["id"], composer["title"]
         description = "Le opere di " + name + " nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia."
-        add("/compositori/" + cid + "/", title=name, heading=name,
-            description=description, subtitle="Compositore", summary=description,
+        slug = slugs.get(cid, cid)
+        if slug != cid:
+            redirects.append(f"RewriteRule ^compositori/{cid}/?$ /atlas/compositori/{slug}/ [R=301,L,NE]")
+        bio = profiles.get(cid, {}).get("biography", "")
+        add("/compositori/" + slug + "/", title=name, heading=name,
+            description=bio or description, subtitle="Compositore", summary=bio or description,
             image=DEFAULT_IMAGE, alt="Opera+ Atlas — repertorio lirico italiano",
             entity_type="Compositore")
     for v in directory:
@@ -231,6 +238,10 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             subtitle=venue+" · "+city,summary=title+" è un programma di più opere presso "+venue+" a "+city+".",
             image=image,alt=alt,
             entity_type="Programma composto",events=events)
+    htaccess = destination / ".htaccess"
+    if htaccess.is_file():
+        rules = htaccess.read_text(encoding="utf-8")
+        htaccess.write_text(rules.replace("RewriteBase /atlas/\n", "RewriteBase /atlas/\n" + "\n".join(redirects) + "\n", 1), encoding="utf-8")
     result=[]
     for route,kwargs in sorted(items.items()):
         out=destination/route/"index.html"
