@@ -19,6 +19,8 @@ class PiscitelloEditorialCoverTests(unittest.TestCase):
             media.stage_piscitello_cover(folder, registry)
             record = registry["portraits"]["oa-c-000053"]
             self.assertEqual(record["media_kind"], "editorial_cover")
+            self.assertTrue(record["alt"].endswith("Ritratto non disponibile."))
+            self.assertNotIn("Non è un ritratto.", record["alt"])
             self.assertEqual(record["usage_scope"], "site_only")
             self.assertEqual((folder / record["path"].removeprefix("/atlas/")).read_bytes(), source.read_bytes())
             (folder / "composer-local-media.json").write_text(json.dumps(registry))
