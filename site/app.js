@@ -234,15 +234,30 @@ async function loadWorkDescriptions(){
     }catch(error){console.warn("Opera summaries unavailable from",uri,error);}
   }
 }
-function imageTile(url,title,subtitle,image,description=""){
+const DISCOVERY_ICONS={calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zm0 0v15"/>',building:'<path d="m2 8 10-6 10 6H2zm2 13h16M6 9v10m6-10v10m6-10v10"/>'};
+function discoveryLine(kind,text){
+  const row=node("small","discovery-meta");
+  if(DISCOVERY_ICONS[kind]){
+    const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("aria-hidden","true");
+    icon.setAttribute("fill","none");icon.setAttribute("stroke","currentColor");
+    icon.setAttribute("stroke-width","1.7");icon.setAttribute("stroke-linecap","round");icon.setAttribute("stroke-linejoin","round");
+    // Only static, trusted icon paths from the constant above, never catalog text.
+    icon.innerHTML=DISCOVERY_ICONS[kind];row.append(icon);
+  }
+  row.append(document.createTextNode(text));return row;
+}
+function imageTile(url,title,subtitle,image,description="",lines=[]){
   const a=node("a","discovery-card");
   a.href=url;
   a.append(image);
   const inside=node("span","discovery-card-body");
   inside.append(node("strong",null,title));
-  if(subtitle)inside.append(node("small",null,subtitle));
+  if(subtitle)inside.append(discoveryLine(null,subtitle));
+  for(const [kind,value] of lines){if(value)inside.append(discoveryLine(kind,value));}
   if(description)inside.append(node("span","discovery-description",description));
   a.append(inside);
+  const arrow=node("span","discovery-chevron","›");arrow.setAttribute("aria-hidden","true");a.append(arrow);
   return a;
 }
 // Curated editorial selection (not alphabetical, and not tied to feed ordering).
@@ -273,6 +288,12 @@ async function loadHomeVenueProfiles() {
   }
   renderDiscoveries();
 }
+// Rotate the existing approved editorial pools once per Italian calendar day.
+function dailyDiscovery(items,today){
+  if(!items.length)return null;
+  const day=Math.floor(Date.parse(today+"T00:00:00Z")/86400000);
+  return items[((day%items.length)+items.length)%items.length];
+}
 function renderDiscoveries() {
   const works=new Map(),venues=new Map();
   for(const event of catalog){
@@ -285,11 +306,12 @@ function renderDiscoveries() {
   workBox.replaceChildren();
   venueBox.replaceChildren();
   const workById=new Map([...works].map(([url,event])=>[event.work_id,{url,event}]));
+  const workChoices=[],venueChoices=[];
   for(const id of HOME_REPERTOIRE_IDS){
     const selected=workById.get(id);
     if(!selected)continue;
     const {url,event}=selected;
-    workBox.append(imageTile(url,event.title,event.composer,editorialImage("work",event,"discovery-image"),workDescriptions[event.work_id]||(event.work_slug==="la-boheme"?"":workDescriptions[event.work_slug]||"")));
+    workChoices.push({url,event});
   }
   // Six intentionally curated destinations, not the first six alphabetical
   // performance venues. San Carlo must appear even before its programme
@@ -308,9 +330,31 @@ function renderDiscoveries() {
       photo_source_url:profile?.photo_source_url,
       no_city_fallback:!!profile
     };
-    venueBox.append(imageTile(url,profile?.name||event.venue,event.municipality,
-      editorialImage("venue",illustrated,"discovery-image")));
+    venueChoices.push({url,profile,event,illustrated});
   }
+  const work=dailyDiscovery(workChoices,todayInItaly());
+  if(work){
+    const {url,event}=work;
+    workBox.append(imageTile(url,event.title,event.composer,editorialImage("work",event,"discovery-image"),workDescriptions[event.work_id]||(event.work_slug==="la-boheme"?"":workDescriptions[event.work_slug]||""),[["book","Scheda opera"]]));
+  }else workBox.append(node("p",null,"Consulta il repertorio completo."));
+  const venue=dailyDiscovery(venueChoices,todayInItaly());
+  if(venue){
+    const {url,profile,event,illustrated}=venue;
+    venueBox.append(imageTile(url,profile?.name||event.venue,"",editorialImage("venue",illustrated,"discovery-image"),"",[["pin",event.municipality],["building","Scheda teatro"]]));
+  }else venueBox.append(node("p",null,"Consulta la directory dei teatri."));
+}
+function nextFestival(festivals,events,today){
+  const choices=[];
+  for(const festival of festivals){
+    const dates=[...new Set(events.filter(e=>festival.staging_ids.includes(e.staging_id)&&e.local_date>=today&&["announced","confirmed"].includes(e.status)).map(e=>e.local_date))].sort();
+    if(dates.length)choices.push({festival,dates});
+  }
+  return choices.sort((a,b)=>a.dates[0].localeCompare(b.dates[0])||a.festival.name.localeCompare(b.festival.name,"it"))[0]||null;
+}
+function festivalDateRange(dates){
+  const format=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const label=value=>format.format(new Date(value+"T12:00:00Z"));
+  return label(dates[0])+(dates.length>1?" – "+label(dates[dates.length-1]):"");
 }
 async function renderFestivals(){
   const target=document.getElementById("discover-festivals");
@@ -319,15 +363,11 @@ async function renderFestivals(){
   try{
     const festivals=await window.OperaAtlasFestivals.load();
     target.replaceChildren();
-    let count=0;
-    for(const festival of festivals){
-      const future=catalog.filter(e=>festival.staging_ids.includes(e.staging_id)&&e.local_date>=todayInItaly());
-      if(!future.length)continue;
-      const url="./directory.html?section=festival&id="+encodeURIComponent(festival.id);
-      target.append(imageTile(url,festival.name,festival.city,editorialImage("festival",festival,"discovery-image")));count++;
-    }
-    if(!count)target.append(node("p",null,"Il prossimo festival da scoprire arriverà presto."));
-    const all=node("a","detail-link","Esplora i festival");all.href="./directory.html?section=festival";target.append(all);
+    const selected=nextFestival(festivals,catalog,todayInItaly());
+    if(!selected){target.append(node("p",null,"Nessun festival con recite future pubblicate."));return;}
+    const {festival,dates}=selected;
+    const url="./directory.html?section=festival&id="+encodeURIComponent(festival.id);
+    target.append(imageTile(url,festival.name,"",editorialImage("festival",festival,"discovery-image"),"",[["calendar",festivalDateRange(dates)],["pin",festival.city]]));
   }catch{
     target.replaceChildren(node("p",null,"I festival torneranno presto disponibili."));
   }
