@@ -24,7 +24,7 @@ FILES = frozenset((
     ".htaccess", "index.html", "detail.html", "directory.html", "in-scena.html",
     "privacy.html", "credits.html", "app.js", "detail.js",
     "directory.js", "in-scena.js", "in-scena.css", "festival-client.js", "image-client.js",
-    "catalog-client.js", "composer-client.js", "composer-profiles.json", "composer-local-media.json", "styles.css", "atlas-logo.svg", "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
+    "catalog-client.js", "composer-client.js", "composer-profiles.json", "composer-local-media.json", "media-local-resolutions.json", "styles.css", "atlas-logo.svg", "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
     "opera-stage.svg", "cover-jenufa.svg", "cover-nixon-in-china.svg", "performances.json", "work-synopses.json",
     "work-history.json", "theatre-profiles.json", "og-atlas.png", "sitemap.xml", "seo-routes.json"
 ))
@@ -68,7 +68,7 @@ def sha(data: bytes) -> str:
 
 def build(destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
-    generated = {"og-atlas.png", "sitemap.xml", "seo-routes.json", "composer-local-media.json"}
+    generated = {"og-atlas.png", "sitemap.xml", "seo-routes.json", "composer-local-media.json", "media-local-resolutions.json"}
     for filename in sorted(FILES - generated):
         src = SOURCE / filename
         if not src.is_file() or src.is_symlink():
@@ -78,6 +78,7 @@ def build(destination: Path) -> None:
             raise ValueError("Oversized frontend file: " + filename)
         (destination / filename).write_bytes(data)
     (destination / "composer-local-media.json").write_text('{"schema_version":1,"portraits":{}}', encoding="utf-8")
+    (destination / "media-local-resolutions.json").write_text('{"schema_version":1,"commons":{},"external":{}}', encoding="utf-8")
     from scripts.atlas_seo import build as build_seo
     build_seo(destination, ROOT / "public" / "catalog" / "v2")
     snapshot = json.loads((destination / "performances.json").read_text(encoding="utf-8"))
