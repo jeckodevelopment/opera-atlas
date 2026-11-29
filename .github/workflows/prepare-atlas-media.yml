@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/archive_atlas_media.py'
       - 'data/venue-directory.json'
       - 'data/composer-portraits.json'
       - 'data/archival-work-images.json'
@@ -16,7 +17,9 @@ on:
     paths:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
+      - 'tests/test_archive_atlas_media.py'
       - '.github/workflows/prepare-atlas-media.yml'
 permissions:
   contents: read
@@ -64,3 +67,45 @@ jobs:
           path: media-review/
           if-no-files-found: warn
           retention-days: 30
+
+  archive:
+    needs: prepare
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-media-review
+          path: ${{ runner.temp }}/atlas-media-review
+      - name: Update durable media branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/atlas-media-library"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin refs/heads/atlas-media-library; then
+            git fetch --depth=1 origin refs/heads/atlas-media-library
+            git worktree add --detach "$archive" FETCH_HEAD
+          else
+            status=$?
+            test "$status" -eq 2
+            git worktree add --detach "$archive" HEAD
+            git -C "$archive" switch --orphan atlas-media-library
+          fi
+          python -m scripts.archive_atlas_media --bundle "$RUNNER_TEMP/atlas-media-review" --archive "$archive"
+          git -C "$archive" add -- assets/images/media media-manifest.json
+          if git -C "$archive" diff --cached --quiet; then
+            echo "Media library unchanged"
+            exit 0
+          fi
+          git -C "$archive" commit -m "Update verified Atlas media library (run $GITHUB_RUN_ID)"
+          git -C "$archive" push origin HEAD:refs/heads/atlas-media-library
