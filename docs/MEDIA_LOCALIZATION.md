@@ -188,3 +188,7 @@ is pinned to the exact photo on the Comune di Trento page, explicitly credited
 Archivio Comune under CC BY 4.0; the prior local-reference guess was not enough.
 Six new historical alternatives are selected conditionally on verified archive
 availability. Original images retain priority. No deployment or live URL changes.
+
+## Phase 13 — remaining Commons historical sources
+
+Eight individually documented historical sources (seven originals and one existing Andrea Chénier alternative) added to the reviewed pin module. The Siberia score and Siegfried illustration are exact checksum-pinned, independently verified historical publications, not blanket Flickr permissions. Rights changes, nonmatching files, and other restrictions remain blocking. Source references are in each pin. No policy changes to contemporary photographs or generic Joomla reuse. The defective Piccinni and Vivaldi raster files remain unresolved; their complete historical PDF scans are possible future sources. Samuel Barber's LOC notice requests integrity and requires separate legal/territorial review; other modern photos remain blocked. No production deployment.

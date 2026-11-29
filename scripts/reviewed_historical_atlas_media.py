@@ -40,6 +40,62 @@ PINS = {
         "credit_author": "Autore non identificato — locandina del Burgtheater, 1786",
         "basis": "Historic anonymous premiere playbill published in Vienna in 1786, faithful reproduction; Commons PD mark.",
     },
+    "La bohème by Leoncavallo - poster for the 1897 premiere.jpg": {
+        "author": "Not identified",
+        "revision_minute": "2012-02-09T12:05",
+        "credit_author": "Autore non identificato — Teatro La Fenice",
+        "basis": "Poster published Venice 1897, reproduced in Teatro La Fenice 2008 libretto p. 129; anonymous historical publication in Italy, pre-1931 US publication.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:La_boh%C3%A8me_by_Leoncavallo_-_poster_for_the_1897_premiere.jpg"
+    },
+    "Les pêcheurs de perles, opéra de Georges Bizet - estampes - btv1b84056636 (1 of 5).jpg": {
+        "author": "",
+        "sha1": "5a43cde017e1f67282aac33c569e776f0c9be712",
+        "credit_author": "Autore non indicato — Bibliothèque nationale de France",
+        "basis": "BnF Arts du spectacle 4-ICO THE-2042, historical print for 1863 premiere; anonymous historical publication, US expired; Gallica scan.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Les_p%C3%AAcheurs_de_perles,_op%C3%A9ra_de_Georges_Bizet_-_estampes_-_btv1b84056636_(1_of_5).jpg&oldid=1144421364"
+    },
+    "Tristan and Isolde by Nicholas Roerich 03.jpg": {
+        "author": "Nicholas Roerich",
+        "revision_minute": "2011-08-31T12:14",
+        "basis": "1912 scenery/costume design by Nicholas Roerich (died 1947); source page explicitly states PD-Russia-expired and US publication before 1931; Italian life+70 elapsed.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Tristan_and_Isolde_by_Nicholas_Roerich_03.jpg&oldid=649881649"
+    },
+    "Turandot-Arlechino Premier Poster 600391.jpg": {
+        "author": "Unknown author Unknown author",
+        "revision_minute": "2009-06-11T01:28",
+        "credit_author": "Autore non identificato — manifesto della prima, Zurigo 1917",
+        "basis": "Anonymous public premiere playbill of Busoni Turandot and Arlecchino on 11 May 1917; published over 100 years ago; PD mark and historical anonymous publication.",
+        "review_source": "https://commons.wikimedia.org/wiki/File:Turandot-Arlechino_Premier_Poster_600391.jpg"
+    },
+    "Zauberflöte-Theaterzettel1791.jpg": {
+        "author": "",
+        "revision_minute": "2017-04-03T08:34",
+        "credit_author": "Autore non identificato — locandina del Theater auf der Wieden, 1791",
+        "basis": "Playbill of Vienna premiere 30 September 1791, historical text published in 1791; PD mark.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Zauberfl%C3%B6te-Theaterzettel1791.jpg&oldid=1211269073"
+    },
+    "Libretto Cover Andrea Chenier.jpg": {
+        "author": "",
+        "revision_minute": "2016-07-19T08:04",
+        "credit_author": "Autore non indicato — Fred Rullman, Inc.",
+        "basis": "Historical libretto cover published by Fred Rullman, Inc., circa 1910/1921; original upload identifies publisher, PD mark; US publication before 1931.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Libretto_Cover_Andrea_Chenier.jpg&oldid=1128164829"
+    },
+    "Siberia - dramma in tre atti (1903) (14763476032).jpg": {
+        "author": "Giordano, Umberto, 1867-1948; Illica, Luigi, 1857-1919; Delli Ponti, Raffaele, 1864-1936",
+        "sha1": "9c6c70cc9cca955d1f07fbd57dbc4a20bfa066a3",
+        "metadata": "flickr_no_known_restrictions",
+        "basis": "Sonzogno score published Milan 1903, all named authors died by 1948; UNC Music Library digitization siberiadrammaint00gior, page n219. Original work PD in Italy and US; exact historical score page, not a blanket Flickr approval.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Siberia_-_dramma_in_tre_atti_(1903)_(14763476032).jpg&oldid=1190878692"
+    },
+    "Wagner - Siegfried, act II - Once more say to me, Lovely singer - Ferdinand Leeke - The Victrola book of the opera.jpg": {
+        "author": "Internet Archive Book Images",
+        "sha1": "7a486b10aa24f66ae1d2b2ab05a2c5273e418eb9",
+        "metadata": "flickr_no_known_restrictions",
+        "credit_author": "Ferdinand Leeke — Internet Archive Book Images / Harold B. Lee Library",
+        "basis": "Illustration by Ferdinand Leeke (died no later than 1937), published in The Victrola book of the opera, Camden 1917, bookleaf 466; pre-1931 publication and life+70 expired; reviewed crop/greyscale version.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Wagner_-_Siegfried,_act_II_-_Once_more_say_to_me,_Lovely_singer_-_Ferdinand_Leeke_-_The_Victrola_book_of_the_opera.jpg&oldid=1202138676"
+    },
 }
 
 
@@ -59,14 +115,24 @@ def reviewed_pd(filename, source, original, image, field, blocked):
     pin = PINS.get(filename)
     if not pin:
         return None
+    # Historical scanned pages can have a generic Flickr metadata label even
+    # when the actual published work is independently documented as PD.
+    # Admit only the exact reviewed checksum, never infer PD from that label.
+    flickr = pin.get("metadata") == "flickr_no_known_restrictions"
+    if flickr:
+        rights_ok = (bool(pin.get("sha1")) and field("Copyrighted").casefold() == "true"
+                     and field("License") == "" and field("LicenseShortName") == "No restrictions"
+                     and field("LicenseUrl") == "https://www.flickr.com/commons/usage/")
+    else:
+        rights_ok = (field("Copyrighted").casefold() == "false"
+                     and field("License").casefold() == "pd"
+                     and field("LicenseShortName").casefold() == "public domain"
+                     and field("LicenseUrl") in ("", "https://creativecommons.org/publicdomain/mark/1.0/"))
     if (not source or not original or image.get("mime") != "image/jpeg"
             or unquote(urlsplit(source).path) != "/wiki/File:" + filename.replace(" ", "_")
             or unquote(urlsplit(original).path).rsplit("/", 1)[-1] != filename.replace(" ", "_")
             or field("Artist") != pin["author"]
-            or field("Copyrighted").casefold() != "false"
-            or field("License").casefold() != "pd"
-            or field("LicenseShortName").casefold() != "public domain"
-            or field("LicenseUrl") not in ("", "https://creativecommons.org/publicdomain/mark/1.0/")
+            or not rights_ok
             or field("Restrictions")
             or blocked - {"Category:Template Unknown (author)", "Category:Files with no machine-readable author"}):
         return None
