@@ -10,10 +10,13 @@ window.OperaAtlasComposers=(()=>{
       if(!index)throw Error("Composer index unavailable");
       let registry={slugs:{},profiles:{}};
       try{const response=await fetch(new URL("composer-profiles.json",document.baseURI));if(response.ok){const data=await response.json();if(data.schema_version===1)registry=data;}}catch{}
+      let local={};
+      try{const response=await fetch(new URL("composer-local-media.json",document.baseURI));if(response.ok){const data=await response.json();if(data.schema_version===1)local=data.portraits||{};}}catch{}
       for(const entity of index.entities.filter(e=>e.type==="composer")){
         const slug=registry.slugs?.[entity.id];
         entity.slug=typeof slug==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:entity.id;
         entity.profile=registry.profiles?.[entity.id]||{};
+        entity.image=local[entity.id]||null;
       }
       return index;
     })();

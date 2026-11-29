@@ -15,6 +15,8 @@ on:
       - 'site/*.html'
       - 'site/*.js'
       - 'site/composer-profiles.json'
+      - 'data/composer-local-media.json'
+      - 'scripts/stage_composer_media.py'
       - 'site/*.css'
       - 'site/*.svg'
       - 'site/atlas-hero-mockup.webp'
@@ -81,10 +83,17 @@ jobs:
           python -m scripts.publish_venue_directory --check
           python -m scripts.publish_programs --check
           python -m scripts.publish_work_posters --check
+      - name: Checkout reviewed composer media archive
+        uses: actions/checkout@v4
+        with:
+          ref: 76bd925c47b53db4429eea367ff7e5a7cf601ba5
+          path: .composer-media-archive
+          persist-credentials: false
       - name: Install SFTP transport
         run: python -m pip install 'paramiko>=3.4,<5'
       - name: Upload Atlas static files via SFTP port 22 (OVH)
         env:
+          ATLAS_COMPOSER_MEDIA_ARCHIVE: .composer-media-archive
           ATLAS_SFTP_FORCE: ${{ inputs.force && '1' || '0' }}
           ATLAS_SFTP_HOST: ${{ secrets.ATLAS_SFTP_HOST }}
           ATLAS_SFTP_USERNAME: ${{ secrets.ATLAS_SFTP_USERNAME }}
