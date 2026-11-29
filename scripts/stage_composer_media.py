@@ -71,9 +71,9 @@ def stage_historical(destination, registry, *, download=None):
 
 
 def stage_institutional(destination, registry, *, download=None):
-    """Publish only the reviewed Quirinale original, never archive its bytes."""
+    """Stage exact selected editorial originals; never archive their bytes."""
     from scripts.institutional_atlas_media import QUIRINALE
-    for pin in (QUIRINALE, SCIORTINO, ALOISI):
+    for pin in (QUIRINALE, SCIORTINO, ALOISI, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
 
 
@@ -137,3 +137,86 @@ ALOISI = {
     "usage": "gai_noncommercial_editorial",
     "mode": "site_only_original"
 }
+
+
+# Explicit editorial selection for the noncommercial Atlas site, not a grant
+# of reuse rights. Preserve originals and source attribution; no public Git copies.
+RESIDUAL_EDITORIAL = [
+    {
+        "id": "oa-c-000002",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://levivier.ca/sites/default/files/styles/mt_member_photo/public/fiches-individuelles/Alessandro%20Solbiati.jpg.webp?itok=sA4aMc_A",
+        "source_url": "https://levivier.ca/en/artists/alessandro-solbiati",
+        "license": "External editorial photograph — reuse rights not established",
+        "license_url": "https://levivier.ca/en/artists/alessandro-solbiati",
+        "usage": "public_source_editorial_link",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000012",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://images.rockol.it/jmc7MmYUoenwfYwoWFXuaGaMyFE%3D/1200x675/smart/rockol-img/img/foto/upload/carlo-galante.jpg",
+        "source_url": "https://www.rockol.it/news-736812/il-disco-del-giorno-carlo-galante-yeliel",
+        "license": "External editorial photograph — reuse rights not established",
+        "license_url": "https://www.rockol.it/news-736812/il-disco-del-giorno-carlo-galante-yeliel",
+        "usage": "public_source_editorial_link",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000016",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://immagini.unionesarda.it/version/c%3AZDhmNzY0ODctMTg0MS00%3AMTkzOWEyZTAtY2I4OC00/image.webp?f=3%3A2&q=0.75&w=3840",
+        "source_url": "https://www.unionesarda.it/cultura/creuza-de-ma-chiude-la-sua-19-edizione-a-cagliari-due-giorni-di-cinema-muto-e-musica-dal-vivo-f1duczxa",
+        "license": "Press material (editorial source)",
+        "license_url": "https://www.unionesarda.it/cultura/creuza-de-ma-chiude-la-sua-19-edizione-a-cagliari-due-giorni-di-cinema-muto-e-musica-dal-vivo-f1duczxa",
+        "usage": "furlati_press_material_editorial",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000018",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://www.teatrolafenice.it/wp-content/uploads/2026/05/IMG_8887-scaled.jpg",
+        "source_url": "https://www.teatrolafenice.it/event/premio-una-vita-nella-musica-2026/",
+        "license": "Press material (editorial source)",
+        "license_url": "https://www.teatrolafenice.it/en/press-lafenice/",
+        "usage": "fenice_press_material_editorial",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000019",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://kirart.org/wp-content/uploads/2018/02/GALLERY1-683x1024.jpg",
+        "source_url": "https://kirart.org/team/diana-buscemi/",
+        "license": "External editorial photograph — reuse rights not established",
+        "license_url": "https://kirart.org/team/diana-buscemi/",
+        "usage": "public_source_editorial_link",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000026",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp",
+        "source_url": "https://www.opera-comique.com/en/francesco-filidei",
+        "license": "External editorial photograph — reuse rights not established",
+        "license_url": "https://www.opera-comique.com/en/francesco-filidei",
+        "usage": "public_source_editorial_link",
+        "mode": "site_only_original"
+    },
+    {
+        "id": "oa-c-000057",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://finnegans.it/wp-content/uploads/2021/06/thumbnail-1.jpg",
+        "source_url": "https://finnegans.it/veneto-contemporanea-unesposizione-di-suoni-e-linguaggi-testo-di-arianna-niero/",
+        "license": "External editorial photograph — reuse rights not established",
+        "license_url": "https://finnegans.it/veneto-contemporanea-unesposizione-di-suoni-e-linguaggi-testo-di-arianna-niero/",
+        "usage": "public_source_editorial_link",
+        "mode": "site_only_original"
+    }
+]
