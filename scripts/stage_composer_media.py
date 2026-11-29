@@ -74,6 +74,7 @@ def stage_institutional(destination, registry, *, download=None):
     """Stage exact selected editorial originals; never archive their bytes."""
     for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
+    stage_dal_bianco(destination, registry, download=download)
 
 
 def stage_editorial_original(destination, registry, pin, *, download=None):
@@ -86,8 +87,17 @@ def stage_editorial_original(destination, registry, pin, *, download=None):
     record = json.loads((ROOT / pin["registry"]).read_text())[pin["collection"]].get(cid, {})
     if cid in registry["portraits"] or not matches_pin(record, pin) or record.get("preserve_integrity") is not True or not record.get("author") or not record.get("credit"):
         return
+    stage_selected_record(destination, registry, cid, record, download=download)
+
+
+def stage_selected_record(destination, registry, cid, record, *, download=None):
+    from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
+    from PIL import Image
+    from io import BytesIO
+    from urllib.parse import urlsplit
+    url = record["url"]
     try:
-        payload, mime = (download or read_remote)(pin["url"], {urlsplit(pin["url"]).netloc}, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
+        payload, mime = (download or read_remote)(url, {urlsplit(url).netloc}, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
         ext = raster_extension(payload, mime)
         with Image.open(BytesIO(payload)) as image:
             width, height = image.size
@@ -100,7 +110,7 @@ def stage_editorial_original(destination, registry, pin, *, download=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
         registry["portraits"][cid] = {
-            **record, "original_url": pin["url"], "url": "/atlas/" + relative,
+            **record, "original_url": url, "url": "/atlas/" + relative,
             "path": "/atlas/" + relative, "sha256": digest, "bytes": len(payload),
             "extension": ext, "width": width, "height": height,
             "usage_scope": "site_only", "modifications": "",
@@ -231,3 +241,73 @@ SOLLIMA_ALTERNATIVE = {
     "usage": "noncommercial_editorial_selection",
     "mode": "site_only_original"
 }
+
+
+# Seven Press labels the photograph with the composer's exact name.
+# Resolve only a uniquely named image from this particular editorial article.
+DAL_BIANCO_SOURCE = "https://www.sevenpress.com/genova-operaland-fest-al-museo-con-lorient-a-la-francaise-impressioni-sonore-dei-compositori-francesi/2026/11/27/554451/"
+
+
+def dal_bianco_image(html):
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin, urlsplit
+
+    class NamedImage(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.matches = set()
+            self.figure = None
+            self.caption = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "figure":
+                self.figure = set()
+            elif tag == "figcaption" and self.figure is not None:
+                self.caption = []
+            elif tag == "img":
+                raw = a.get("data-src") or a.get("src") or ""
+                url = urljoin(DAL_BIANCO_SOURCE, raw)
+                p = urlsplit(url)
+                if p.scheme != "https" or p.netloc != "www.sevenpress.com" or not p.path.startswith("/wp-content/uploads/") or p.fragment:
+                    return
+                if self.figure is not None:
+                    self.figure.add(url)
+                if " ".join(a.get("alt", "").split()).casefold() == "arturo dal bianco":
+                    self.matches.add(url)
+
+        def handle_data(self, data):
+            if self.caption is not None:
+                self.caption.append(data)
+
+        def handle_endtag(self, tag):
+            if tag == "figcaption" and self.caption is not None:
+                if " ".join("".join(self.caption).split()).casefold() == "arturo dal bianco" and len(self.figure or ()) == 1:
+                    self.matches.update(self.figure)
+                self.caption = None
+            elif tag == "figure":
+                self.figure = None
+                self.caption = None
+
+    parser = NamedImage()
+    parser.feed(html)
+    if len(parser.matches) != 1:
+        raise ValueError("No unique captioned Arturo Dal Bianco image")
+    return next(iter(parser.matches))
+
+
+def stage_dal_bianco(destination, registry, *, download=None):
+    from scripts.stage_atlas_media import read_remote
+    cid = "oa-c-000008"
+    if cid in registry["portraits"]:
+        return
+    try:
+        payload, _ = (download or read_remote)(DAL_BIANCO_SOURCE, {"www.sevenpress.com"}, 4_000_000, {"text/html"})
+        url = dal_bianco_image(payload.decode("utf-8", errors="replace"))
+        record = {"name": "Arturo Dal Bianco", "url": url, "source_url": DAL_BIANCO_SOURCE,
+                  "author": "Fotografo non indicato", "credit": "Seven Press / OperaLand — fotografo non indicato",
+                  "license": "Editorial photograph — reuse rights not established", "license_url": DAL_BIANCO_SOURCE,
+                  "media_kind": "portrait", "alt": "Ritratto di Arturo Dal Bianco", "preserve_integrity": True}
+        stage_selected_record(destination, registry, cid, record, download=download)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"Dal Bianco portrait unavailable: {type(exc).__name__}: {str(exc)[:160]}")
