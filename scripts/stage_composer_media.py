@@ -21,4 +21,49 @@ def stage(destination, archive):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    stage_historical(destination, registry)
     (destination / "composer-local-media.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
+
+
+# Reviewed originals are delivered only to the site, never to the Git archive.
+# EU anonymous-work public domain and LOC collection rights are distinct
+# from the public archive's worldwide redistribution policy.
+HISTORICAL = {
+    "oa-c-000061": ("Ralph Benatzky (1884-1957).jpg", "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg", "Autore anonimo", "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg", "Public Domain (UE)", "Ralph Benatzky"),
+    "oa-c-000067": ("Portrait of Samuel Barber LCCN2004662567.jpg", "https://upload.wikimedia.org/wikipedia/commons/6/61/Portrait_of_Samuel_Barber_LCCN2004662567.jpg", "Carl Van Vechten", "https://wwws.loc.gov/rr/print/res/079_vanv.html", "Public Domain (Library of Congress)", "Samuel Barber"),
+}
+
+def stage_historical(destination, registry, *, download=None):
+    from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
+    from PIL import Image
+    from io import BytesIO
+    from urllib.parse import quote
+    download = download or read_remote
+    for cid, (filename, url, author, rights, license_name, name) in HISTORICAL.items():
+        if cid in registry["portraits"]:
+            continue
+        try:
+            payload, mime = download(url, {"upload.wikimedia.org"}, MAX_BYTES, {"image/jpeg"})
+            ext = raster_extension(payload, mime)
+            with Image.open(BytesIO(payload)) as image:
+                width, height = image.size
+                if width * height > 40_000_000:
+                    raise ValueError("Oversized historical portrait")
+                image.verify()
+            digest = hashlib.sha256(payload).hexdigest()
+            relative = f"assets/images/media/{digest}.{ext}"
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(payload)
+            source = "https://commons.wikimedia.org/wiki/File:" + quote(filename.replace(" ", "_"))
+            registry["portraits"][cid] = {
+                "url": "/atlas/" + relative, "path": "/atlas/" + relative,
+                "sha256": digest, "bytes": len(payload), "extension": ext,
+                "width": width, "height": height, "author": author,
+                "credit": author + " — " + ("Library of Congress / Wikimedia Commons" if cid.endswith("067") else "Wikimedia Commons"),
+                "source_url": source, "original_url": url, "license": license_name,
+                "license_url": rights, "media_kind": "portrait", "alt": "Ritratto di " + name,
+                "modifications": "", "usage_scope": "site_only"
+            }
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f"Historical portrait unavailable: {cid}: {type(exc).__name__}")
