@@ -144,6 +144,8 @@ def publish(env=None, connector=make_client):
                         restore_published_editorial(folder, sftp, destination)
                     from scripts.finalize_atlas_release_media import finalize
                     finalize(folder)
+                    from scripts.composer_media_coverage import report as report_composers
+                    report_composers(folder)
                     from scripts.local_joomla_index import build as build_integration
                     build_integration(folder)
                 from scripts.incremental_atlas_sftp import deploy
