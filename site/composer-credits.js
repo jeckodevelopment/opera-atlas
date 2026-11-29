@@ -9,6 +9,30 @@
     a.textContent = label;
     return a;
   };
+  const biographyList = document.getElementById("composer-biography-source-list");
+  if (biographyList) {
+    Promise.all([
+      fetch(new URL("composer-profiles.json", document.baseURI)).then(r => { if (!r.ok) throw new Error("Sources unavailable"); return r.json(); }),
+      fetch(new URL("integrations/v1/entities.json", document.baseURI)).then(r => { if (!r.ok) throw new Error("Index unavailable"); return r.json(); })
+    ]).then(([registry,index]) => {
+      const fragment = document.createDocumentFragment();
+      const composers = index.entities.filter(e => e.type === "composer").sort((a,b) => a.title.localeCompare(b.title,"it"));
+      for (const composer of composers) {
+        const sources = registry.profiles?.[composer.id]?.sources || [];
+        const links = [];
+        for (const source of sources) {
+          try { if (source.label && source.url) links.push(link(source.url,source.label)); } catch {}
+        }
+        if (!links.length) continue;
+        const li = document.createElement("li");
+        li.append(composer.title + ": ");
+        links.forEach((a,i) => { if (i) li.append(" · "); li.append(a); });
+        fragment.append(li);
+      }
+      biographyList.replaceChildren(fragment);
+      if (!biographyList.childElementCount) biographyList.textContent = "Fonti non disponibili.";
+    }).catch(() => { biographyList.textContent = "Fonti temporaneamente non disponibili."; });
+  }
   fetch(new URL("integrations/v1/entities.json", document.baseURI))
     .then(response => { if (!response.ok) throw new Error("Index unavailable"); return response.json(); })
     .then(index => {

@@ -177,7 +177,9 @@ class AtlasHomeRefinementTests(unittest.TestCase):
         self.assertGreater(len(image),40000)
         import hashlib
         self.assertEqual(hashlib.sha256(image).hexdigest(),"318c5011d4844f7ff3d8303b60e0ed0d1003e5315de4575d45b769186712e9c7")
-        self.assertIn("mockup grafico approvato",(SITE/"credits.html").read_text())
+        credits=(SITE/"credits.html").read_text()
+        self.assertIn("Illustrazione originale di Opera+ Atlas",credits)
+        self.assertNotIn("mockup grafico approvato",credits)
         self.assertIn("'site/atlas-hero-mockup.webp'",(SITE.parent/".github/workflows/deploy-atlas.yml").read_text())
 
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
