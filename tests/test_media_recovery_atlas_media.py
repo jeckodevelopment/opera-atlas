@@ -31,13 +31,13 @@ class MediaRecoveryTests(unittest.TestCase):
             def download(url, hosts, max_bytes, types):
                 calls.append(url)
                 if url == thumbnail:
-                    raise HTTPError(url, 429, "limited", None, None)
+                    raise HTTPError(url, 404, "missing rendition", None, None)
                 return b"\xff\xd8\xff"+version[0].encode()+b"\xff\xd9", "image/jpeg"
             with patch("scripts.stage_atlas_media.commons_api", side_effect=api):
                 first = stage(root, cache, 10, review=review, download=download)
                 e = first["entries"]["Test.jpg"]
                 self.assertEqual(e["rendition"],"original")
-                self.assertEqual(e["attempts"][0]["http_status"],429)
+                self.assertEqual(e["attempts"][0]["http_status"],404)
                 self.assertEqual(calls,[thumbnail,original])
                 second = stage(root, cache, 10, review=review, download=download)
                 self.assertEqual(second["entries"]["Test.jpg"]["sha256"],e["sha256"])

@@ -261,6 +261,8 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
         entry = entries[name]
         entry["last_attempt"] = sequence + attempted
         entry["status"] = "rights_review"
+        for key in ("reason", "phase", "attempts", "http_status", "host", "detail"):
+            entry.pop(key, None)
         phase = "rights_api"
         attempts = []
         info = {}
@@ -314,6 +316,9 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                         break
                     except (OSError, ValueError, RuntimeError, Warning) as exc:
                         attempts.append(error_details(exc, "image_download_or_decode"))
+                        if isinstance(exc, HTTPError) and exc.code == 429:
+                            # A rate limit is not a missing thumbnail; defer to a later run.
+                            break
                 if payload is None:
                     # Do not bypass the rights check to synthesize thumbnail URLs.
                     entry.update(status="unavailable", reason="all_renditions_failed",

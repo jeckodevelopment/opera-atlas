@@ -31,6 +31,14 @@ def validate_raster(payload, extension):
     from PIL import Image
     if extension not in FORMATS or not 0 < len(payload) <= MAX_BYTES:
         raise ValueError("invalid raster")
+    try:
+        _decode_raster(payload, extension)
+    except Image.DecompressionBombError as exc:
+        raise ValueError("raster exceeds decode limits") from exc
+
+
+def _decode_raster(payload, extension):
+    from PIL import Image
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(io.BytesIO(payload)) as probe:
