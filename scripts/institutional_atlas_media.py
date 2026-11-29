@@ -29,7 +29,21 @@ QUIRINALE = {
     "usage": "noncommercial_public_interest_information",
     "mode": "site_only_original",
 }
-PINS = (PALERMO, QUIRINALE)
+POLITEAMA = {
+    "id": "oa-vd-000051",
+    "registry": "data/venue-directory.json",
+    "collection": "venues",
+    "url": "https://salentosagreeventi.it/media/places/30410/PE97OpX-1200.webp",
+    "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
+    "rights_source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_evidence": "regional_photo_cc_by_4_0_attribution",
+    "mode": "public_archive",
+    "author": "Regione Puglia / viaggiareinpuglia.it",
+    "credit": "Regione Puglia / viaggiareinpuglia.it — CC BY 4.0 (fonte e attribuzione: Salento Sagre Eventi)",
+}
+PINS = (PALERMO, QUIRINALE, POLITEAMA)
 MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
 
 
@@ -38,6 +52,8 @@ def matches_pin(record, pin):
 
 
 def public_provenance(record):
+    if record.get("original_url") == POLITEAMA["url"]:
+        return all(record.get(k) == POLITEAMA[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
     return (record.get("original_url") == PALERMO["url"]
             and all(record.get(k) == PALERMO[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence"))
             and record.get("author") == "Ufficio Stampa del Comune di Palermo (fotografo non indicato)")
@@ -55,7 +71,17 @@ def acquire(root, cache, report, validator, *, download=read_remote, now=None):
         results[url] = row
         path = root / pin["registry"]
         registry = json.loads(path.read_text()) if path.is_file() else {}
-        record = registry.get(pin["collection"], {}).get(pin["id"], {})
+        collection = registry.get(pin["collection"], {})
+        if pin is POLITEAMA:
+            matches = [r for r in collection if r.get("id") == pin["id"]] if isinstance(collection, list) else []
+            venue = matches[0] if len(matches) == 1 else {}
+            record = {}
+            if (venue.get("photo_url") == pin["url"] and venue.get("photo_source_url") == pin["source_url"]
+                    and venue.get("photo_license") == "CC BY 4.0" and venue.get("photo_credit") == pin["credit"]
+                    and venue.get("photo_status") == "verified"):
+                record = {**pin, "verified": True}
+        else:
+            record = collection.get(pin["id"], {})
         if (not matches_pin(record, pin) or not record.get("author") or not record.get("credit")
                 or (pin["mode"] == "public_archive" and record.get("verified") is not True)
                 or (pin["mode"] == "site_only_original" and record.get("preserve_integrity") is not True)):
