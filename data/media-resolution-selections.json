@@ -110,6 +110,11 @@
       "file": "1912 DerTod in Venedig.jpg",
       "kind": "literary_source_edition",
       "alt": "Legatura originale della prima edizione di Der Tod in Venedig di Thomas Mann, 1912 — fotografia di H.-P. Haack; non immagine di scena"
+    },
+    "Portrait of Samuel Barber LCCN2004662567.jpg": {
+      "file": "Samuel Barber.jpg",
+      "kind": "portrait",
+      "alt": "Samuel Barber, ritratto di Carl Van Vechten, 1944"
     }
   },
   "external": {
@@ -277,6 +282,12 @@
       "alt": "Santa Maria Maddalena de' Pazzi e il Crocifisso, Luca Giordano, circa 1694 — soggetto di Infinito nero, una delle due opere del programma",
       "program_id": "oa-p-dd7baa45131b35e4",
       "component_title": "Infinito nero"
+    },
+    "https://teatripiacenza.it/wp-content/uploads/2025/05/Callas-e-Pasolini.jpg": {
+      "file": "Pescucci Callas 1969.png",
+      "kind": "documentary_photo",
+      "alt": "Gabriella Pescucci e Maria Callas sul set di Medea di Pier Paolo Pasolini, 1969; fotografia documentaria, non dello spettacolo",
+      "work_id": "oa-w-000104"
     }
   }
 }
