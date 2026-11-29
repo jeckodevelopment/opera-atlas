@@ -102,6 +102,46 @@
         "kind": "historical_flyer",
         "review_required": true
       }
+    ],
+    "Galuppi - Il filosofo di campagna - libretto, Venice 1754 - title page.png": [
+      {
+        "file": "Galuppi - Il filosofo di campagna - libretto, Dresden 1755 - title page.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Galuppi_-_Il_filosofo_di_campagna_-_libretto%2C_Dresden_1755_-_title_page.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Piccinni - La buona figliuola - title page of the libretto, Rome 1760.png": [
+      {
+        "file": "Piccinni - La buona figliuola - Das gute Mädchen - title page of the libretto, Leipzig 1783.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_Das_gute_M%C3%A4dchen_-_title_page_of_the_libretto%2C_Leipzig_1783.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png": [
+      {
+        "file": "Vivaldi - La costanza trionfante - Doriclea - italian title page of the libretto, Prague 1732.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_Doriclea_-_italian_title_page_of_the_libretto%2C_Prague_1732.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Donizetti - L'esule di Roma - title page of the libretto, Naples 1828.png": [
+      {
+        "file": "\"L'Esule di Roma Musica Del Sig.r Maestro G. Donizetti\". Opéra italien en deux actes, représenté à Naples en 1829. (Volume I) \"Atto Primo\" 174 f. - btv1b108788107 (008 of 223).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%22L'Esule_di_Roma_Musica_Del_Sig.r_Maestro_G._Donizetti%22._Op%C3%A9ra_italien_en_deux_actes%2C_repr%C3%A9sent%C3%A9_%C3%A0_Naples_en_1829._(Volume_I)_%22Atto_Primo%22_174_f._-_btv1b108788107_(008_of_223).jpg",
+        "kind": "historical_score",
+        "review_required": true
+      }
+    ],
+    "TeatroVerdi.jpg": [
+      {
+        "file": "5041TriesteTeatroVerdi.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:5041TriesteTeatroVerdi.jpg",
+        "kind": "venue_photo",
+        "review_required": true
+      }
     ]
   },
   "external": {
@@ -163,6 +203,26 @@
         "review_required": true,
         "work_id": "oa-w-000094",
         "title": "La vedova allegra"
+      }
+    ],
+    "https://ownetic.com/news/wp-content/uploads/2013/02/zygmunt-krauze-hong-kong-chiny-2013-02-12.jpg": [
+      {
+        "file": "PWM Krauze Zygmunt 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:PWM_Krauze_Zygmunt_1.jpg",
+        "kind": "archival_document_candidate",
+        "review_required": true,
+        "composer_id": "oa-c-000071",
+        "title": "Zygmunt Krauze",
+        "note": "Verify actual content; do not label as portrait unless it is a portrait."
+      },
+      {
+        "file": "PWM Krauze Zygmunt 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:PWM_Krauze_Zygmunt_2.jpg",
+        "kind": "archival_document_candidate",
+        "review_required": true,
+        "composer_id": "oa-c-000071",
+        "title": "Zygmunt Krauze",
+        "note": "Verify actual content; do not label as portrait unless it is a portrait."
       }
     ]
   }

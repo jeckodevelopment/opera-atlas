@@ -154,3 +154,19 @@ acquisition still requires the existing rights gates. An acquired alternative
 does not authorize copying the original external image and must be presented
 as historical material, not as a current production image. Residual audit
 now counts ready alternatives separately. No frontend changes or deployment.
+
+## Phase 10 — reviewed venue and composer sources; damaged raster alternatives
+
+2026-11-29: Antonio Cericola's own portrait explicitly released worldwide
+by its author under PD-user (Commons revision 835564724); only that exact
+file, author, URL, category and PD status are admitted. TeatroVerdi.jpg
+(Trieste) source explicitly names Luigi Perrella and OTRS #2006010910003021,
+CC BY-SA 3.0; exact reviewed author fallback, no blanket category bypass.
+The Politeama Greco venue photograph has source attribution Regione Puglia /
+viaggiareinpuglia.it CC BY 4.0 on the exact Salento Sagre Eventi page.
+Pinned venue ID, source, URL, attribution and license are required.
+Alternative libretto/score scans for the four failed raster files and
+an alternative Trieste facade are queued. PWM Krauze items are archival
+candidates, not approved portraits. The five bad raster files remain
+rejected unless a genuine validated replacement is selected.
+No changes to live imagery. Remaining external press rights are not inferred.

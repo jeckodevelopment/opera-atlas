@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE
+from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA
 from scripts.prepare_atlas_media import bundle, validate_raster
 from scripts.archive_atlas_media import validate
 
@@ -35,10 +35,36 @@ class InstitutionalTests(unittest.TestCase):
             self.assertEqual(results[PALERMO["url"]]["status"],"staged")
             self.assertEqual(results[QUIRINALE["url"]]["status"],"site_only_validated")
             self.assertEqual(len(list(cache.glob("*.png"))),1)
-            self.assertEqual(len(report["entries"]),1)
+            self.assertEqual(sum(r["status"] == "staged" for r in report["entries"].values()),1)
             output = root/"bundle"
             self.assertEqual(bundle(cache,output,report)["ready"],1)
             record = json.loads((output/"media-manifest.json").read_text())["entries"]["external:oa-c-000065"]
             self.assertTrue(validate(record,output).is_file())
             with self.assertRaises(ValueError):
                 validate({**record,"original_url":"https://www.comune.palermo.it/other.jpg"},output)
+
+
+    def test_exact_venue_source_with_attribution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"data").mkdir()
+            cache = root/"cache"
+            cache.mkdir()
+            pin = POLITEAMA
+            record = {"id":pin["id"],"photo_url":pin["url"],"photo_source_url":pin["source_url"],
+                      "photo_license":"CC BY 4.0","photo_credit":pin["credit"],"photo_status":"verified"}
+            (root/pin["registry"]).write_text(json.dumps({"venues":[record]}))
+            raw = io.BytesIO()
+            Image.new("RGB",(24,24),"green").save(raw,"PNG")
+            def download(url, hosts, max_bytes, types):
+                self.assertEqual(url,pin["url"])
+                return raw.getvalue(),"image/png"
+            report = {"entries":{},"attempted":0,"external_review":{}}
+            self.assertEqual(acquire(root,cache,report,validate_raster,download=download)[pin["url"]]["status"],"staged")
+            output = root/"bundle"
+            self.assertEqual(bundle(cache,output,report)["ready"],1)
+            archived = json.loads((output/"media-manifest.json").read_text())["entries"]["external:"+pin["id"]]
+            self.assertTrue(validate(archived,output).is_file())
+            record["photo_credit"] = "Unknown"
+            (root/pin["registry"]).write_text(json.dumps({"venues":[record]}))
+            self.assertEqual(acquire(root,cache,report,validate_raster,download=download)[pin["url"]]["status"],"rights_review")

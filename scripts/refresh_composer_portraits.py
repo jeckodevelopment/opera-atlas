@@ -357,9 +357,10 @@ def commons_url(value, expected_host):
         return None
 
 def commons_portrait(composer, qid, filename, call, audit=None, *, atlas=False):
+    extra_categories = {"Category:PD-user"} if atlas else set()
     response = call(COMMONS, action="query", titles="File:" + filename, redirects=1,
                     prop="imageinfo|categories", cllimit="max",
-                    clcategories="|".join(sorted(PD_CATEGORIES | REVIEW_CATEGORIES | {PD_MARK_CATEGORY})),
+                    clcategories="|".join(sorted(PD_CATEGORIES | REVIEW_CATEGORIES | {PD_MARK_CATEGORY} | extra_categories)),
                     iiprop="url|mime|extmetadata", iiurlwidth=720)
     pages = response.get("query", {}).get("pages")
     if not isinstance(pages, dict):
@@ -398,6 +399,12 @@ def commons_portrait(composer, qid, filename, call, audit=None, *, atlas=False):
     # Atlas may retain historically anonymous PD documents with independently
     # established combined territorial evidence; other callers stay strict.
     blocked = categories & REVIEW_CATEGORIES
+    # Individually reviewed OTRS attribution: source description names Luigi Perrella.
+    verdi_author = (atlas and filename == "TeatroVerdi.jpg" and source == "https://commons.wikimedia.org/wiki/File:TeatroVerdi.jpg"
+                    and original_url == "https://upload.wikimedia.org/wikipedia/commons/c/cc/TeatroVerdi.jpg"
+                    and field("LicenseShortName") == "CC BY-SA 3.0" and not field("Artist"))
+    if verdi_author:
+        blocked -= {"Category:Files with no machine-readable author"}
     if atlas and categories & PD_CATEGORIES and field("Copyrighted").casefold() == "false":
         blocked -= {"Category:Files with no machine-readable author", "Category:Template Unknown (author)"}
     if field("Restrictions") or blocked or field("Copyrighted").casefold() not in ("true", "false"):
@@ -417,6 +424,14 @@ def commons_portrait(composer, qid, filename, call, audit=None, *, atlas=False):
         if canonical == PUBLIC_DOMAIN_URL or (not supplied and field("License").casefold() == "pd" and PD_MARK_CATEGORY in categories):
             license = ("Public Domain", PUBLIC_DOMAIN_URL)
             evidence = "commons_public_domain_mark"
+        elif (atlas and not supplied and field("License").casefold() == "pd"
+              and "Category:PD-user" in categories
+              and filename == "Antonio Cericola dirige l'orchestra.jpg"
+              and source == "https://commons.wikimedia.org/wiki/File:Antonio_Cericola_dirige_l%27orchestra.jpg"
+              and original_url == "https://upload.wikimedia.org/wikipedia/commons/2/23/Antonio_Cericola_dirige_l%27orchestra.jpg"
+              and field("Artist") == "Antonio Cericola"):
+            license = ("Public Domain", source)
+            evidence = "editorial_verified_pd_user"
         elif not supplied and field("License").casefold() == "pd" and categories & PD_CATEGORIES and source:
             # Commons documents that PD files may not have a LicenseUrl.
             # Require a specific combined rights category, not just a generic PD label.
@@ -426,7 +441,9 @@ def commons_portrait(composer, qid, filename, call, audit=None, *, atlas=False):
             return None, "license_review"
     elif not license or canonical != license[1]:
         return None, "license_review"
-    author = field("Artist")
+    author = "Luigi Perrella" if verdi_author else field("Artist")
+    if verdi_author:
+        evidence = "editorial_verified_otrs_author"
     if atlas and license[0] == "Public Domain":
         from scripts.atlas_media_policy import anonymous_public_domain
         author = anonymous_public_domain(author, confirmed=True, categories=categories & PD_CATEGORIES) or author
