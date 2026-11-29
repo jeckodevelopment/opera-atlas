@@ -541,6 +541,24 @@
       "verified_at": 1795917610,
       "width": 960
     },
+    "Bona Sforza (PL MNK XII-537 2017 Overall).jpg": {
+      "author": "Lucas Cranach the Younger",
+      "bytes": 251198,
+      "credit": "Lucas Cranach the Younger — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 1075,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "16d3969fb114f98a92f670724d8c71d4925e44052380906a8466fcd7d836344d",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Bona_Sforza_%28PL_MNK_XII-537_2017_Overall%29.jpg/960px-Bona_Sforza_%28PL_MNK_XII-537_2017_Overall%29.jpg",
+      "path": "/atlas/assets/images/media/10c9e900add25ed0c9af5ae648416603a0c38527eb61acbdaa0ec9e9ca77d9a5.webp",
+      "sha256": "10c9e900add25ed0c9af5ae648416603a0c38527eb61acbdaa0ec9e9ca77d9a5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bona_Sforza_(PL_MNK_XII-537_2017_Overall).jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956161,
+      "width": 960
+    },
     "Camille Saint-Saëns in 1900 by Pierre Petit.jpg": {
       "author": "Petit, Pierre (1831-1909). Photographer Restored by Adam Cuerden",
       "bytes": 148540,
@@ -2644,6 +2662,24 @@
       "verified_at": 1795918291,
       "width": 640
     },
+    "Lo schiavo di sua moglie.jpg": {
+      "author": "sacno",
+      "bytes": 81558,
+      "credit": "sacno — Wikimedia Commons — CC-BY-SA-4.0",
+      "extension": "webp",
+      "height": 633,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "b2f365e8c1a0093b435dbee3c3c52bef3828e2ee51b5a0001cb479ad499354b3",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Lo_schiavo_di_sua_moglie.jpg/960px-Lo_schiavo_di_sua_moglie.jpg",
+      "path": "/atlas/assets/images/media/52e9c64eafb6d2d148cb0d219ddd75d44b4d6c339cc6181a74aa4c2bc4cb1fd7.webp",
+      "sha256": "52e9c64eafb6d2d148cb0d219ddd75d44b4d6c339cc6181a74aa4c2bc4cb1fd7",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lo_schiavo_di_sua_moglie.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956161,
+      "width": 960
+    },
     "Locandina Nozze di Figaro.jpg": {
       "author": "Autore non identificato — locandina del Burgtheater, 1786",
       "bytes": 66158,
@@ -2829,6 +2865,24 @@
       "usage_scope": "general",
       "verified_at": 1795918291,
       "width": 250
+    },
+    "Noahs Ark.jpg": {
+      "author": "Edward Hicks",
+      "bytes": 164882,
+      "credit": "Edward Hicks — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 819,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "03e4b31c76bd3da42f4580d18b9337b13b04915214249d5e576d81fd0265d643",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Noahs_Ark.jpg",
+      "path": "/atlas/assets/images/media/19424affb3cf6e87ea9d328bfc0a6bded2b7305136918a2c99cf05587e639e9b.webp",
+      "sha256": "19424affb3cf6e87ea9d328bfc0a6bded2b7305136918a2c99cf05587e639e9b",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Noahs_Ark.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956161,
+      "width": 942
     },
     "Novara Palazzo Natta.jpg": {
       "author": "Alessandro Vecchi",
@@ -3049,6 +3103,29 @@
       "verified_at": 1795918291,
       "width": 317
     },
+    "Piccinni - La buona figliuola - libretto, Rome 1760.pdf": {
+      "author": "Niccolò Piccinni / Carlo Goldoni (Polisseno Fegejo)",
+      "bytes": 86532,
+      "credit": "Niccolò Piccinni / Carlo Goldoni (Polisseno Fegejo) — Biblioteca digitale di Bologna / Corago — Wikimedia Commons — Public Domain",
+      "document_page": 1,
+      "document_page_count": 60,
+      "document_revision": "2021-07-09T14:05:32Z",
+      "document_sha1": "e1993007eaeb2ecb7f5781c7e83ebd06fa5449e4",
+      "extension": "webp",
+      "height": 1200,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Page 1 rendered from the verified public-domain PDF; encoded as WebP.",
+      "original_sha256": "a4dc009e7774d5c224be0b45ee7b44427fcfa7b5e55f1d29742eced4f6878fb8",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
+      "path": "/atlas/assets/images/media/de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f.webp",
+      "rights_evidence": "reviewed_pd_document_page",
+      "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
+      "usage_scope": "general",
+      "verified_at": 1795956169,
+      "width": 681
+    },
     "Piccinni, Niccolò 1.JPG": {
       "author": "Hippolyte Pauquet (1797–1871)",
       "bytes": 640992,
@@ -3084,6 +3161,24 @@
       "usage_scope": "general",
       "verified_at": 1795952898,
       "width": 960
+    },
+    "Pinocchio visto da Enrico Mazzanti (1883).jpg": {
+      "author": "Enrico Mazzanti",
+      "bytes": 23622,
+      "credit": "Enrico Mazzanti — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 334,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "f36412a5b5fa63b55bbf10ae2fd71bf8c65d8e2c9aa01339706c96d8cb505add",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Pinocchio_visto_da_Enrico_Mazzanti_%281883%29.jpg",
+      "path": "/atlas/assets/images/media/1094f9f2a95c0048add82701fcfa126cd88c66c326f12c00abe353dece56a2b4.webp",
+      "sha256": "1094f9f2a95c0048add82701fcfa126cd88c66c326f12c00abe353dece56a2b4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pinocchio_visto_da_Enrico_Mazzanti_(1883).jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956161,
+      "width": 250
     },
     "Portrait de Bellini, Vincenzo, (1801-1835), (compositeur italien), PH47044 (1 of 2).jpg": {
       "author": "Neurdein, Etienne (03–12–1832 - 27–02–1918), photographe",
@@ -4429,6 +4524,47 @@
       "verified_at": 1795918291,
       "width": 858
     },
+    "Vivaldi - La costanza trionfante - libretto, Venice 1716.pdf": {
+      "author": "Antonio Vivaldi / Antonio Marchi",
+      "bytes": 79426,
+      "credit": "Antonio Vivaldi / Antonio Marchi — Library of Congress, musschatz.19133 — Wikimedia Commons — Public Domain",
+      "document_page": 1,
+      "document_page_count": 62,
+      "document_revision": "2021-07-06T20:57:06Z",
+      "document_sha1": "8e523f1824ee396b8121ac5dbdfe7fc2a606ff1b",
+      "extension": "webp",
+      "height": 1200,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Page 1 rendered from the verified public-domain PDF; encoded as WebP.",
+      "original_sha256": "0607cc8bc4d20e0199a93a16444254bf1122290b03f63e2219cbe94bc8580080",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
+      "path": "/atlas/assets/images/media/9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6.webp",
+      "rights_evidence": "reviewed_pd_document_page",
+      "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
+      "usage_scope": "general",
+      "verified_at": 1795956169,
+      "width": 620
+    },
+    "Voltaire - Candide - Dambrun - Moreau.jpg": {
+      "author": "Jean Dambrun / After Jean-Michel Moreau",
+      "bytes": 314026,
+      "credit": "Jean Dambrun / After Jean-Michel Moreau — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 1200,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "62e9fdd7f8f75eb5dbf336fd84542ae7d840730722810ee4a8877401b8fc0832",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Voltaire_-_Candide_-_Dambrun_-_Moreau.jpg/960px-Voltaire_-_Candide_-_Dambrun_-_Moreau.jpg",
+      "path": "/atlas/assets/images/media/d3e73fce26a46478602506314f3f531a6911a6d2d61f42f668b3a85b9a47ecc2.webp",
+      "sha256": "d3e73fce26a46478602506314f3f531a6911a6d2d61f42f668b3a85b9a47ecc2",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Dambrun_-_Moreau.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956161,
+      "width": 729
+    },
     "Wagner - Siegfried, act II - Once more say to me, Lovely singer - Ferdinand Leeke - The Victrola book of the opera.jpg": {
       "author": "Ferdinand Leeke — Internet Archive Book Images / Harold B. Lee Library",
       "bytes": 289030,
@@ -4543,7 +4679,7 @@
       "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
       "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
       "usage_scope": "general",
-      "verified_at": 1795955481,
+      "verified_at": 1795956167,
       "width": 380
     },
     "external:oa-v-000072": {
@@ -4564,7 +4700,7 @@
       "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
       "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
       "usage_scope": "general",
-      "verified_at": 1795955481,
+      "verified_at": 1795956167,
       "width": 1170
     },
     "external:oa-vd-000051": {
@@ -4585,7 +4721,7 @@
       "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
       "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
       "usage_scope": "general",
-      "verified_at": 1795955481,
+      "verified_at": 1795956167,
       "width": 900
     }
   },
