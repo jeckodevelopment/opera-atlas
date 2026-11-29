@@ -36,9 +36,10 @@ def endpoints(name, pin):
             "https://upload.wikimedia.org/wikipedia/commons/"+pin["directory"]+"/"+file)
 
 
-# Only the exact analytics parameters documented on the Commons original-file links.
+# Only the three analytics parameter names observed in run 46262624356.
+# Values may vary; they are never used to identify a file or transmitted.
 # The network request always uses the clean, pinned URL from endpoints().
-TRACKING = {"utm_campaign": "index", "utm_content": "original", "utm_source": "commons.wikimedia.org"}
+TRACKING = {"utm_campaign", "utm_content", "utm_source"}
 
 
 def exact_url(value, expected, *, allow_tracking=False):
@@ -53,8 +54,12 @@ def exact_url(value, expected, *, allow_tracking=False):
             return True
         if not allow_tracking or actual.netloc != "upload.wikimedia.org":
             return False
+        if len(actual.query) > 1024:
+            return False
         pairs = parse_qsl(actual.query, keep_blank_values=True, strict_parsing=True, max_num_fields=3)
-        return len(pairs) == len(TRACKING) and dict(pairs) == TRACKING
+        return (len(pairs) == len(TRACKING) and {key for key, _ in pairs} == TRACKING
+                and all(len(value) <= 256 and not any(ord(c) < 32 or ord(c) == 127 for c in value)
+                        for _, value in pairs))
     except ValueError:
         return False
 
@@ -166,7 +171,7 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
         entry={"status":"rights_review","origins":origins}
         report["entries"][name]=entry
         try:
-            response = results["File:"+name]
+            response = results.get("File:"+name, {})
             digest,size=checked_document(name,response)
         except (ValueError,KeyError,TypeError) as exc:
             entry.update(reason=str(exc), phase="document_rights_check")

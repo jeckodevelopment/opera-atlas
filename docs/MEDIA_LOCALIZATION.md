@@ -230,3 +230,25 @@ Five non-document Commons cases remain unresolved, not approved for archive:
   do not assume public-domain status worldwide or identify it as a production photo.
 Use no remote fallback; do not publish any of the above until adequate evidence
 or an explicitly reviewed safe alternative is available. No production changes.
+
+## Phase 17 — observed PDF URL mismatch and first external-source alternatives
+
+Run 46262624356, residual-audit.json: both PDFs have the exact expected HTTPS
+host and file path, no fragment, and query keys utm_campaign, utm_content,
+utm_source; canonical_match was false because the assumed values did not match.
+Instead of guessing analytics values, validate exactly those three unique names,
+bound the query and reject control characters, then discard the whole query.
+Only the immutable clean pinned endpoint is requested. Source/revision/checksum,
+size, rights, page count and rendering checks remain unchanged. Regression
+includes an acquisition fixture asserting the clean download URL.
+
+Six external work-source replacements selected conditionally on acquisition and
+exact work-ID matching: Lo schiavo di sua moglie (1993 Palermo scenery, CC BY-SA
+4.0); Bona Sforza (historic portrait); Pinocchio (Mazzanti 1883); L'arca di Noè
+(Hicks painting); Candide (Dambrun after Moreau); The Turn of the Screw (La Farge,
+1898). Literary and subject illustrations explicitly do not depict a current
+production. The La Farge scan has US publication evidence; if the existing
+territorial rights gate rejects it, it remains pending. No external original
+press photograph is authorized by these selections. Source URLs are recorded
+in the candidate registry. The five modern Commons blockers remain open.
+No change to live pages or OVH publication.

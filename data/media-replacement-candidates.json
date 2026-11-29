@@ -307,6 +307,66 @@
         "title": "Zygmunt Krauze",
         "note": "Verify actual content; do not label as portrait unless it is a portrait."
       }
+    ],
+    "https://www.festivaldellavalleditria.it/wp-content/uploads/2024/02/16.jpg": [
+      {
+        "file": "Lo schiavo di sua moglie.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lo_schiavo_di_sua_moglie.jpg",
+        "kind": "historical_production_photo",
+        "work_id": "oa-w-000118",
+        "title": "Lo schiavo di sua moglie",
+        "review_required": true
+      }
+    ],
+    "https://opera.krakow.pl/media/spectacle_image/bona-finalny_detail_poster.jpg": [
+      {
+        "file": "Bona Sforza (PL MNK XII-537 2017 Overall).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bona_Sforza_(PL_MNK_XII-537_2017_Overall).jpg",
+        "kind": "historical_subject",
+        "work_id": "oa-w-000079",
+        "title": "Bona Sforza",
+        "review_required": true
+      }
+    ],
+    "https://www.provincia.le.it/wp-content/uploads/2026/11/Locandina-PInocchio-240x300.png": [
+      {
+        "file": "Pinocchio visto da Enrico Mazzanti (1883).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Pinocchio_visto_da_Enrico_Mazzanti_(1883).jpg",
+        "kind": "literary_source_illustration",
+        "work_id": "oa-w-000101",
+        "title": "Le avventure di Pinocchio",
+        "review_required": true
+      }
+    ],
+    "https://www.teatrolafenice.it/wp-content/uploads/2026/06/arca-di-Noè-scaled-e1780661065359-1498x900.jpg": [
+      {
+        "file": "Noahs Ark.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Noahs_Ark.jpg",
+        "kind": "historical_subject",
+        "work_id": "oa-w-000065",
+        "title": "L'arca di Noè",
+        "review_required": true
+      }
+    ],
+    "https://res.cloudinary.com/dwzhqvxaz/image/upload/q_auto/f_auto/umbraco-prod/ogsfnsf4/candide-1.jpg": [
+      {
+        "file": "Voltaire - Candide - Dambrun - Moreau.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Dambrun_-_Moreau.jpg",
+        "kind": "literary_source_illustration",
+        "work_id": "oa-w-000098",
+        "title": "Candide",
+        "review_required": true
+      }
+    ],
+    "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/pisa/storage/images/media/images/teatro-verdi-davide-livermore/662059-1-ita-IT/Teatro-verdi-Davide-Livermore_reference.jpg": [
+      {
+        "file": "The-Turn-of-the-Screw-LaFarge.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The-Turn-of-the-Screw-LaFarge.jpg",
+        "kind": "literary_source_illustration",
+        "work_id": "oa-w-000135",
+        "title": "The Turn of the Screw",
+        "review_required": true
+      }
     ]
   }
 }
