@@ -72,7 +72,21 @@ PISA = {
     "author": "Ufficio stampa del Comune di Pisa",
     "credit": "Comune di Pisa, Ufficio stampa — CC BY 1.0 (foto della conferenza stampa di presentazione)"
 }
-PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA)
+PARDO = {
+    "id": "oa-vd-000070",
+    "registry": "data/venue-directory.json",
+    "collection": "venues",
+    "url": "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg",
+    "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
+    "rights_source_url": "https://comune.trapani.it/note-legali/",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_evidence": "municipal_cc_by_4_0_terms",
+    "mode": "public_archive",
+    "author": "Comune di Trapani (fotografo non indicato)",
+    "credit": "Comune di Trapani — CC BY 4.0",
+}
+PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA, PARDO)
 MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
 
 
@@ -81,7 +95,7 @@ def matches_pin(record, pin):
 
 
 def public_provenance(record):
-    for pin in (POLITEAMA, SANBAPOLIS, PISA):
+    for pin in (POLITEAMA, SANBAPOLIS, PISA, PARDO):
         if record.get("original_url") == pin["url"]:
             return all(record.get(k) == pin[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
     return (record.get("original_url") == PALERMO["url"]
@@ -102,7 +116,7 @@ def acquire(root, cache, report, validator, *, download=read_remote, now=None):
         path = root / pin["registry"]
         registry = json.loads(path.read_text()) if path.is_file() else {}
         collection = registry.get(pin["collection"], {})
-        if pin in (POLITEAMA, SANBAPOLIS):
+        if pin in (POLITEAMA, SANBAPOLIS, PARDO):
             matches = [r for r in collection if r.get("id") == pin["id"]] if isinstance(collection, list) else []
             venue = matches[0] if len(matches) == 1 else {}
             record = {}

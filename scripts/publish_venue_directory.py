@@ -39,9 +39,9 @@ def build(source:dict, registry:dict)->dict:
         if not isinstance(venue.get("history"),str) or len(venue["history"].strip())<80:
             raise ValueError("missing theatre history: "+venue["id"])
         if venue.get("photo_url") and venue["id"]=="oa-vd-000070":
-            if not (venue["photo_url"]=="https://www.tp24.it/immagini_articoli/05-05-2023/1683241767-0-trapani-riaperto-il-teatro-pardo-a-che-punto-sono-i-lavori-al-tito-marrone.jpg" and
-                    venue.get("photo_source_url")=="https://www.tp24.it/2023/05/05/cittadinanza/trapani-riaperto-il-teatro-pardo-a-che-punto-sono-i-lavori-al-tito-marrone/189930" and
-                    venue.get("photo_credit") and venue.get("photo_license")=="Tutti i diritti riservati"):
+            if not (venue["photo_url"]=="https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg" and
+                    venue.get("photo_source_url")=="https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/" and
+                    venue.get("photo_credit")=="Comune di Trapani — CC BY 4.0" and venue.get("photo_license")=="CC BY 4.0"):
                 raise ValueError("unverified Pardo theatre photograph")
         elif venue.get("photo_url") and venue["id"]=="oa-vd-000056":
             # Official Rome Capitale image: reference its original URL, without
