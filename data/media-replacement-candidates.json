@@ -234,6 +234,13 @@
         "kind": "literary_source_edition",
         "review_required": true
       }
+    ],
+    "Portrait of Samuel Barber LCCN2004662567.jpg": [
+      {
+        "file": "Samuel Barber.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Samuel_Barber.jpg",
+        "declared_license": "Public Domain"
+      }
     ]
   },
   "external": {
@@ -530,6 +537,15 @@
         "review_required": true,
         "program_id": "oa-p-dd7baa45131b35e4",
         "component_title": "Infinito nero"
+      }
+    ],
+    "https://teatripiacenza.it/wp-content/uploads/2025/05/Callas-e-Pasolini.jpg": [
+      {
+        "file": "Pescucci Callas 1969.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Pescucci_Callas_1969.png",
+        "kind": "documentary_photo",
+        "review_required": true,
+        "work_id": "oa-w-000104"
       }
     ]
   }
