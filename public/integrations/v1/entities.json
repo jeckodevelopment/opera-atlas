@@ -3,17 +3,16 @@
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 57,
-      "editorial_image": 9,
+      "editorial_image": 10,
       "missing": [
         "oa-c-000008",
         "oa-c-000026",
-        "oa-c-000038",
         "oa-c-000040",
         "oa-c-000053",
         "oa-c-000061"
       ],
       "total": 71,
-      "with_image": 65
+      "with_image": 66
     },
     "unresolved_composer_works": [
       {
@@ -816,6 +815,18 @@
     {
       "aliases": [],
       "composer_ids": [],
+      "editorial_image": {
+        "alt": "Giovanni Sollima durante le prove del concerto al Quirinale, 31 maggio 2017",
+        "author": "Presidenza della Repubblica (fotografo non indicato)",
+        "credit": "Presidenza della Repubblica — Archivio fotografico del Quirinale, 31 maggio 2017",
+        "license": "Institutional non-commercial editorial use",
+        "license_url": "https://www.quirinale.it/it/pagine/guida-navigazione",
+        "media_kind": "portrait",
+        "preserve_integrity": true,
+        "source_url": "https://www.quirinale.it/it/foto/maestro-giovanni-sollima-durante-prove-concerto-per-festa-nazionale-repubblica-onore-corpo-diplomatico-accreditato-presso-stato-italiano",
+        "url": "https://www.quirinale.it/APIRed/api/media/static/6080",
+        "usage": "noncommercial_public_interest_information"
+      },
       "fallback_image": null,
       "id": "oa-c-000038",
       "image": null,
@@ -10714,5 +10725,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "0b957f8ac334eb9548a0c5cf236babb9db3809ce"
+  "source_revision": "30bae552c1a0767abb1a9de78460080540d56250"
 }
