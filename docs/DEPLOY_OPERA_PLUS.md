@@ -25,13 +25,13 @@ Non servono nuovi secret né cambi di nome. L'accesso SFTP dell'utente deve esse
 
 La home fisica indicata da OVH è `/homez.2168/operapw`. Il server SFTP può esporre questa come directory iniziale `/` oppure come percorso completo: per questo il publisher legge la directory iniziale effettiva e verifica l'esistenza del **padre** della destinazione configurata, senza dedurre a priori che il sito pubblico sia in `www`. Se il percorso contiene già la home, prova anche il corrispondente percorso relativo al confinamento SFTP; se è relativo alla home, verifica il corrispondente percorso assoluto. In caso di assenza del padre, si ferma **prima di trasferire file**. Verificare nel pannello OVH il percorso document root del dominio `opera.plus` per scegliere il valore definitivo del secret `ATLAS_SFTP_REMOTE_DIR`.
 
-Il publisher copia soltanto i file frontend previsti, crea `/atlas` se il padre esiste e non cancella file estranei; non effettua rename remoti o rollback. Il sito principale e il catalogo JSON GitHub restano separati.
+Il publisher copia soltanto i file frontend previsti, crea `/atlas` se il padre esiste e non cancella file estranei; usa rename atomici per singolo file e un journal per recuperare rilasci interrotti; non esegue un rollback globale. Il sito principale e il catalogo JSON GitHub restano separati.
 
 ## Prima pubblicazione controllata
 
 1. Unire la PR applicativa dopo il superamento dei test. Il workflow pubblica automaticamente ogni modifica a HTML/CSS/JS/SVG su `main` (senza dipendere dalla variabile `ATLAS_DEPLOY_ENABLED`), ma apre la connessione SFTP soltanto dopo la suite di test verde.
 2. Dal repository `opera-atlas` aprire *Actions → Publish Opera Atlas to opera.plus/atlas → Run workflow*. Questo primo rilascio manuale usa lo stesso codice del deploy successivo.
-3. Il publisher crea una cartella temporanea locale con i soli 19 file statici autorizzati e li carica direttamente via SFTP/22. Non rimuove file estranei sul server. Il controllo funzionale della pubblicazione va eseguito tramite HTTPS dopo il caricamento.
+3. Il publisher crea una cartella temporanea locale con i file autorizzati e trasferisce via SFTP/22 soltanto i file nuovi o modificati. Non rimuove file estranei sul server. Il controllo funzionale della pubblicazione va eseguito tramite HTTPS dopo il caricamento.
 4. Collaudare su **https://opera.plus/atlas/**: Elenco e Calendario; filtri città/raggio/periodo; scheda Opera; scheda Teatro; scheda Produzione; produzione condivisa; manifesto, sinossi e storia; fonti e Privacy; link esterni «Come arrivare».
 5. Aprire in una nuova sessione browser e verificare che nessun collegamento rimandi a `/dev/opera-atlas/`, che CSS/JS restino disponibili nei percorsi annidati e che i JSON GitHub continuino ad aggiornarsi senza deploy FTP.
 6. I rilasci UI successivi partono automaticamente a ogni push su `main` che cambia HTML/CSS/JS/SVG, `.htaccess`, lo script publisher o il workflow. I normali refresh del catalogo JSON non avviano questo publisher. In caso di errore dei test o configurazione SFTP incompleta, il job fallisce e non dichiara il deploy riuscito.
@@ -51,3 +51,28 @@ Il rilascio non è concluso finché non sono verificati autenticazione SFTP, URL
 ## Confini di sicurezza
 
 Il publisher rifiuta destinazioni come `/` e qualsiasi cartella non terminante in `/atlas` (mentre `/atlas` è consentita per un account SFTP confinato); non segue i symlink locali, non copia file fuori allowlist e non incorpora segreti nell'artefatto. Il deploy è deliberatamente limitato alla sottocartella Atlas, per non sovrascrivere il sito principale opera.plus.
+
+## Deploy incrementale e manutenzione
+
+Il manifest remoto `.atlas-release-manifest.json` registra SHA-256 dei soli file
+gestiti dal publisher. Il primo passaggio adotta i file già presenti verificandone
+i byte via SFTP; i file preesistenti non registrati e non appartenenti al nuovo
+rilascio non vengono eliminati automaticamente. I successivi passaggi confrontano
+il manifest locale con quello remoto, senza trasferire file invariati. Sono
+supportati anche asset raster content-addressed in `assets/images/media/`,
+quando saranno prodotti dalla pipeline immagini. Non sono ancora pubblicati dal
+solo fatto di attivare il deploy incrementale.
+
+- Nuovi asset prima del codice e delle pagine; sostituzione atomica via POSIX rename.
+- Verifica HTTPS concorrente dei file modificati; rimozione dei soli file obsoleti
+  registrati, dopo verifica del digest remoto (mai file estranei).
+- Journal `.atlas-release-pending.json` per ripresa dopo errore; nessun rollback
+  globale e nessuna cancellazione prima della verifica delle nuove risorse.
+- Log con conteggi upload/invariati/rimozioni. Nessun trasferimento in caso di
+  build identica e manifest già valido. Un deploy normale assume che nessun
+  processo estraneo modifichi i file Atlas.
+- Per riparare alterazioni esterne o file mancanti, usare il dispatch manuale
+  con `force: true`. Il server deve supportare l'estensione SFTP POSIX rename;
+  in caso contrario il publisher fallisce senza cancellare il file live.
+- Non si eliminano directory, né file storici non tracciati. Il catalogo JSON
+  GitHub resta su un flusso indipendente.
