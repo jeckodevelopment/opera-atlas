@@ -33,9 +33,15 @@
       if (!biographyList.childElementCount) biographyList.textContent = "Fonti non disponibili.";
     }).catch(() => { biographyList.textContent = "Fonti temporaneamente non disponibili."; });
   }
-  fetch(new URL("integrations/v1/entities.json", document.baseURI))
-    .then(response => { if (!response.ok) throw new Error("Index unavailable"); return response.json(); })
-    .then(index => {
+  Promise.all([
+    fetch(new URL("integrations/v1/entities.json", document.baseURI))
+      .then(response => { if (!response.ok) throw new Error("Index unavailable"); return response.json(); }),
+    fetch(new URL("composer-local-media.json", document.baseURI))
+      .then(response => response.ok ? response.json() : {}).catch(() => ({}))
+  ]).then(([index,local]) => {
+      const composer = index.entities.find(e => e.type === "composer" && e.id === "oa-c-000053");
+      const cover = local.portraits?.["oa-c-000053"];
+      if (composer && cover?.media_kind === "editorial_cover") composer.editorial_image = cover;
       const entries = index.entities.filter(e => e.type === "composer" && (e.image || e.editorial_image || e.source_reference))
         .sort((a,b) => a.title.localeCompare(b.title, "it"));
       const fragment = document.createDocumentFragment();

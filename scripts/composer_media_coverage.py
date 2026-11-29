@@ -9,7 +9,7 @@ def coverage(folder, registry=None):
     if registry is None:
         registry = json.loads((ROOT / "data/composer-registry.json").read_text())
     portraits = json.loads((folder / "composer-local-media.json").read_text())["portraits"]
-    result = {"portrait": [], "documentary_photo": [], "archival_document": [], "missing": []}
+    result = {"portrait": [], "documentary_photo": [], "archival_document": [], "editorial_cover": [], "missing": []}
     for composer in registry["composers"]:
         cid = composer["id"]
         record = portraits.get(cid)
@@ -30,6 +30,6 @@ def report(folder):
     result = coverage(folder)
     print("Composer image coverage (staged release):", json.dumps(
         {kind: len(names) for kind, names in result.items()}, ensure_ascii=False))
-    for kind in ("documentary_photo", "archival_document", "missing"):
+    for kind in ("documentary_photo", "archival_document", "editorial_cover", "missing"):
         print("Composer " + kind + ": " + (", ".join(result[kind]) or "none"))
     return result

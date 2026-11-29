@@ -573,7 +573,7 @@ async function renderComposerDetail(id,data,events){
         const figure=node("figure","atlas-composer-profile-portrait");
         const photo=node("img");photo.alt=portrait.alt;photo.src=src.href;photo.decoding="async";
         figure.append(photo);
-        if(portrait.media_kind==="archival_document")figure.append(node("figcaption","atlas-composer-document-caption",portrait.alt));
+        if(["archival_document","editorial_cover"].includes(portrait.media_kind))figure.append(node("figcaption","atlas-composer-document-caption",portrait.alt));
         panel.append(figure);
         photo.addEventListener("error",()=>figure.remove(),{once:true});
       }
