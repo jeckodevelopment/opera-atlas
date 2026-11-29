@@ -37,10 +37,14 @@ def build(root, archive, audit):
         if len(options) != 1 or not chosen_row.get("alt") or not chosen_row.get("kind"):
             raise ValueError("Invalid editorial selection: "+source)
         if group == "external":
-            work_id = chosen_row.get("work_id")
-            if (not work_id or options[0].get("work_id") != work_id or
-                    not any(r.get("work_id") == work_id for r in row.get("records", []))):
-                return {"status":"identity_review", "reason":"Work ID not confirmed in current audit"}
+            identity = "composer_id" if chosen_row.get("composer_id") else "work_id"
+            expected = chosen_row.get(identity)
+            if (not expected or options[0].get(identity) != expected or
+                    not any(r.get(identity) == expected for r in row.get("records", []))):
+                return {"status":"identity_review", "reason":"Entity ID not confirmed in current audit"}
+            if identity == "composer_id" and (chosen_row.get("kind") != "archival_document"
+                    or not any(r.get("composer_id") == expected and r.get("media_kind") == "archival_document" and r.get("verified") is True for r in row.get("records", []))):
+                return {"status":"identity_review", "reason":"Verified archival document not confirmed"}
         if chosen_row["file"] not in entries:
             return {"status":"unresolved","reason":"Selected alternative not in durable archive"}
         return {"status":"alternative_ready","asset":asset(chosen_row["file"]),

@@ -12,10 +12,10 @@ from scripts.refresh_composer_portraits import atomic_json
 
 def review_queue(root, report):
     by_url = {}
-    def visit(obj):
+    def visit(obj, composer_id=None):
         if isinstance(obj, list):
             for value in obj:
-                visit(value)
+                visit(value, composer_id)
         elif isinstance(obj, dict):
             for key in ("image_url", "photo_url", "url"):
                 url = obj.get(key)
@@ -25,10 +25,10 @@ def review_queue(root, report):
                                            "source_url", "photo_source_url", "author", "photo_credit",
                                            "credit", "license", "photo_license", "license_url",
                                            "rights_source_url", "rights_evidence", "usage", "media_kind",
-                                           "preserve_integrity", "verified") if k in obj})
-            for value in obj.values():
+                                           "preserve_integrity", "verified") if k in obj} | ({"composer_id":composer_id} if composer_id else {}))
+            for key, value in obj.items():
                 if isinstance(value, (dict, list)):
-                    visit(value)
+                    visit(value, key if key.startswith("oa-c-") else composer_id)
     for name in MEDIA_PATHS:
         path = root / name
         if path.is_file():

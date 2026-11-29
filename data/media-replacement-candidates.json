@@ -218,6 +218,14 @@
         "kind": "historical_score",
         "review_required": true
       }
+    ],
+    "Recueil. \"Jeanne d'Arc au bûcher\" de Paul Claudel - btv1b10507568d (31 of 52).jpg": [
+      {
+        "file": "Jules Bastien-Lepage, 1879 - Jeanne d'Arc.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jules_Bastien-Lepage%2C_1879_-_Jeanne_d'Arc.jpg",
+        "kind": "historical_subject",
+        "review_required": true
+      }
     ]
   },
   "external": {
@@ -366,6 +374,66 @@
         "work_id": "oa-w-000135",
         "title": "The Turn of the Screw",
         "review_required": true
+      }
+    ],
+    "https://www.teatromassimobellini.it/media/2025/10/il-quinto-moschettiere.png": [
+      {
+        "file": "Dartagnan-musketeers - Maurice Leloir.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dartagnan-musketeers_-_Maurice_Leloir.jpg",
+        "kind": "literary_source_illustration",
+        "review_required": true,
+        "work_id": "oa-w-000080",
+        "title": "Il quinto moschettiere"
+      }
+    ],
+    "https://www.comune.modena.it/vivere-modena/eventi/2026/stagione-opera-2026-2027/i-salvatori-della-mezzanotte/@@images/image-890-b23142f8fa819a2626774dd548fd87e1.jpeg": [
+      {
+        "file": "Giotto - Legend of St Francis - -13- - Institution of the Crib at Greccio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Giotto_-_Legend_of_St_Francis_-_-13-_-_Institution_of_the_Crib_at_Greccio.jpg",
+        "kind": "historical_subject",
+        "review_required": true,
+        "work_id": "oa-w-000097",
+        "title": "I salvatori della mezzanotte"
+      }
+    ],
+    "https://www.maggiofiorentino.com/uploads/JEANNE_DARK_70x100_INTERNO_ok_5b07c76e9f.jpg": [
+      {
+        "file": "Jules Bastien-Lepage, 1879 - Jeanne d'Arc.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jules_Bastien-Lepage%2C_1879_-_Jeanne_d'Arc.jpg",
+        "kind": "historical_subject",
+        "review_required": true,
+        "work_id": "oa-w-000100",
+        "title": "Jeanne Dark"
+      }
+    ],
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_IL_NOCE_DI_BENEVENTO.png": [
+      {
+        "file": "Teatro São Pedro (São Paulo) 09.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Teatro_S%C3%A3o_Pedro_(S%C3%A3o_Paulo)_09.jpg",
+        "kind": "historical_production_photo",
+        "review_required": true,
+        "work_id": "oa-w-000102",
+        "title": "Il noce di Benevento"
+      }
+    ],
+    "https://www.festivaldellavalleditria.it/wp-content/uploads/2026/03/15.png": [
+      {
+        "file": "Pulcinella (Igor Stravinsky) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 8170.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Pulcinella_(Igor_Stravinsky)_-_LABW_-_Generallandesarchiv_Karlsruhe_57-3_Nr._8170.jpg",
+        "kind": "historical_production_photo",
+        "review_required": true,
+        "work_id": "oa-w-000120",
+        "title": "Pulcinella / La favola di Orfeo"
+      }
+    ],
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf/page3-330px-Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf.jpg": [
+      {
+        "file": "Francesco Provenzale - La bisalba, ò vero, Offendere chi piu s'ama - dramma in musica - libretto (IA labisalbaoveroof20unse).pdf",
+        "source": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s'ama_-_dramma_in_musica_-_libretto_(IA_labisalbaoveroof20unse).pdf",
+        "kind": "archival_document",
+        "review_required": true,
+        "composer_id": "oa-c-000027",
+        "title": "Francesco Provenzale"
       }
     ]
   }

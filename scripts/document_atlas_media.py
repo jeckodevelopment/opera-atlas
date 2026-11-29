@@ -24,10 +24,25 @@ PINS = {
         "author":"Antonio Vivaldi / Antonio Marchi", "institution":"Library of Congress, musschatz.19133",
         "old":"Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png",
     },
+    "Francesco Provenzale - La bisalba, ò vero, Offendere chi piu s'ama - dramma in musica - libretto (IA labisalbaoveroof20unse).pdf": {
+        "directory": "c/c5",
+        "minute": "2020-10-27T03:21",
+        "pages": 86,
+        "page": 3,
+        "author": "Lodovico Cavallo (stampatore)",
+        "institution": "UNC Italian Opera Libretto Collection / Internet Archive",
+        "old": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf/page3-330px-Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf.jpg",
+        "category": "Category:PD US expired",
+        "basis": "Printed in Naples in 1667, centuries beyond Italian term; Commons PD US expired; UNC digitization, exact upload revision."
+    },
 }
 PD_URL = "https://creativecommons.org/publicdomain/mark/1.0/"
 EVIDENCE = "reviewed_pd_document_page"
 NOTICE = "Page 1 rendered from the verified public-domain PDF; encoded as WebP."
+
+
+def document_notice(page):
+    return f"Page {page} rendered from the verified public-domain PDF; encoded as WebP."
 
 
 def endpoints(name, pin):
@@ -103,7 +118,7 @@ def checked_document(name, response):
         "license_short_name": field("LicenseShortName").casefold() in {"public domain","public domain mark","pdm"},
         "license_url": field("LicenseUrl").rstrip("/") in {"", PD_URL.rstrip("/")},
         "restrictions": not field("Restrictions") and not categories & REVIEW_CATEGORIES,
-        "pd_category": bool(categories & {"Category:PD-old-100-expired", PD_MARK_CATEGORY}),
+        "pd_category": bool(categories & ({"Category:PD-old-100-expired", PD_MARK_CATEGORY} | ({pin["category"]} if pin.get("category") else set()))),
     }
     failed = [name for name, ok in checks.items() if not ok]
     if failed:
@@ -112,7 +127,7 @@ def checked_document(name, response):
 
 
 def render_page(payload, number, *, expected_pages=None):
-    if not payload.startswith(b"%PDF-") or number!=1:
+    if not payload.startswith(b"%PDF-") or number not in {pin["page"] for pin in PINS.values()}:
         raise ValueError("unsupported document or page")
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
@@ -122,7 +137,7 @@ def render_page(payload, number, *, expected_pages=None):
             info = subprocess.run(["pdfinfo", str(source)], check=True, timeout=15,
                                   capture_output=True, text=True, env={"LC_ALL":"C","PATH":"/usr/bin:/bin"}).stdout
             count = re.search(r"^Pages:\s+(\d+)\s*$", info, re.M)
-            if not count or int(count.group(1)) != expected_pages:
+            if not count or int(count.group(1)) != expected_pages or number > expected_pages:
                 raise ValueError("local PDF page count mismatch")
             if not re.search(r"^Encrypted:\s+no\s*$", info, re.M):
                 raise ValueError("encrypted or unconfirmed PDF")
@@ -156,7 +171,7 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
     titles = ["File:"+name for name in PINS]
     try:
         response = api(COMMONS,action="query",titles="|".join(titles),redirects=1,prop="imageinfo|categories",
-                       cllimit="max",clcategories="|".join(sorted(REVIEW_CATEGORIES|{"Category:PD-old-100-expired", PD_MARK_CATEGORY})),
+                       cllimit="max",clcategories="|".join(sorted(REVIEW_CATEGORIES|{"Category:PD-old-100-expired", PD_MARK_CATEGORY,"Category:PD US expired"})),
                        iiprop="url|mime|size|sha1|timestamp|extmetadata")
         results = split_batch(response,titles)
     except (OSError,ValueError,RuntimeError,KeyError,TypeError) as exc:

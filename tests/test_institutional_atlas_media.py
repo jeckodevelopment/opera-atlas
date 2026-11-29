@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS
+from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA
 from scripts.prepare_atlas_media import bundle, validate_raster
 from scripts.archive_atlas_media import validate
 
@@ -72,3 +72,27 @@ class InstitutionalTests(unittest.TestCase):
         for pin in (POLITEAMA, SANBAPOLIS):
             with self.subTest(pin=pin['id']):
                 self.check_exact_venue_source_with_attribution(pin)
+
+    def test_pisa_exact_work_photo_not_poster(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root/"cache"
+            cache.mkdir()
+            pin = PISA
+            path = root/pin["registry"]
+            path.parent.mkdir(parents=True)
+            record={"work_id":pin["id"],"image_url":pin["url"],"source_url":pin["work_source_url"],
+                    "provenance_url":pin["source_url"],"credit":pin["credit"],"kind":"official_civic_production_image"}
+            path.write_text(json.dumps({"works":{pin["id"]:record}}))
+            raw=io.BytesIO()
+            Image.new("RGB",(24,24),"green").save(raw,"PNG")
+            report={"entries":{},"attempted":0,"external_review":{}}
+            results=acquire(root,cache,report,validate_raster,download=lambda *args:(raw.getvalue(),"image/png"))
+            self.assertEqual(results[pin["url"]]["status"],"staged")
+            output=root/"bundle"
+            self.assertEqual(bundle(cache,output,report)["ready"],1)
+            archived=json.loads((output/"media-manifest.json").read_text())["entries"]["external:"+pin["id"]]
+            self.assertTrue(validate(archived,output).is_file())
+            record["kind"]="official_production_image"
+            path.write_text(json.dumps({"works":{pin["id"]:record}}))
+            self.assertEqual(acquire(root,cache,report,validate_raster,download=lambda *args:(raw.getvalue(),"image/png"))[pin["url"]]["status"],"rights_review")

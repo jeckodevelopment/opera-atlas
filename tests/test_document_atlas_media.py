@@ -63,6 +63,8 @@ class DocumentPageTests(unittest.TestCase):
         validate_raster(rendered,"png")
         with self.assertRaises(ValueError):
             render_page(output.getvalue(),2)
+        with self.assertRaisesRegex(ValueError,"page count mismatch"):
+            render_page(output.getvalue(),3,expected_pages=1)
 
     def test_download_uses_clean_pin_not_tracking_query(self):
         import tempfile

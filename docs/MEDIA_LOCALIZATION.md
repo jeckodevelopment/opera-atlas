@@ -252,3 +252,10 @@ territorial rights gate rejects it, it remains pending. No external original
 press photograph is authorized by these selections. Source URLs are recorded
 in the candidate registry. The five modern Commons blockers remain open.
 No change to live pages or OVH publication.
+
+## Phase 18 — external civic and historical alternatives
+
+Pisa municipal press-conference photograph for The Turn of the Screw: the exact official municipal article explicitly identifies Ufficio stampa and CC BY 1.0. The existing S3 URL is the underlying file in the article's image link. Pin work ID, image, source, provenance, credit and civic-photo kind; do not treat as stage photo or independently license the background poster. Atlas accepts CC BY 1.0; generic Joomla policy unchanged.
+https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi
+Five external work alternatives: Leloir/Huyot 1894 Dumas illustration (quinto moschettiere, official theatre confirms inspiration); Greccio fresco (I salvatori della mezzanotte, city event confirms subject); Bastien-Lepage's Joan of Arc (Jeanne Dark); São Paulo 2017 Noce di Benevento CC BY-SA 4.0; Karlsruhe 1968 Pulcinella CC BY 4.0 (one work of double bill, not current staging). The same Joan painting is a conditional alternative to the unresolved Honegger clipping. All retain actual author/source/license and accurate historical caption.
+Provenzale: preserve the existing explicitly labeled non-portrait document: render exact page 3 of the 1667 UNC/Internet Archive PDF, pinned upload revision 2020-10-27 03:21, 86 pages, SHA-1 verified against downloaded source. Commons PD US expired, printed in Italy in 1667 (independent historical PD basis); no general PD-US exception. Match exact composer ID and existing verified archival document in audit; no automatic replacement of a portrait with a document. No deployment.

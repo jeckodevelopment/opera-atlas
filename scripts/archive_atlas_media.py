@@ -14,7 +14,7 @@ from scripts.prepare_atlas_media import ALLOWED_LICENSES, MAX_BYTES, MAX_EDGE, v
 from scripts.refresh_composer_portraits import atomic_json
 from scripts.atlas_media_policy import CANONICAL, preserve_integrity, scope
 from scripts.institutional_atlas_media import public_provenance
-from scripts.document_atlas_media import document_provenance, EVIDENCE, NOTICE
+from scripts.document_atlas_media import document_provenance, EVIDENCE, document_notice
 
 PREFIX = "/atlas/assets/images/media/"
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -61,7 +61,7 @@ def validate(record, folder, *, decode=True):
     if record.get("rights_evidence") == EVIDENCE:
         from urllib.parse import unquote
         name = unquote(urlsplit(record["source_url"]).path.removeprefix("/wiki/File:")).replace("_"," ")
-        if not document_provenance(name, record) or record.get("modifications") != NOTICE:
+        if not document_provenance(name, record) or record.get("modifications") != document_notice(record.get("document_page")):
             raise ValueError("Invalid document provenance")
     if record["license"] in CANONICAL and record["license_url"] != CANONICAL[record["license"]]:
         raise ValueError("Invalid license link")
