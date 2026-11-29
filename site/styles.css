@@ -693,3 +693,5 @@ body[data-atlas-directory="festival-detail"] .festival-cover-figure .detail-imag
 .atlas-discovery-note h2{font:italic 600 22px/1.2 Georgia,serif;margin:0 0 6px}
 .atlas-discovery-note p{font-size:12px;margin:0;line-height:1.4}
 @media(max-width:700px){.atlas-home .atlas-discovery-grid{grid-template-columns:minmax(0,1fr);gap:18px}.atlas-home .atlas-discovery-grid .section-heading h2{font-size:23px}.atlas-home .atlas-discovery-grid .section-heading a{font-size:11px}}
+
+.atlas-home .atlas-discovery-grid #festival{padding:0;margin:0}
