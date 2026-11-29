@@ -170,3 +170,7 @@ an alternative Trieste facade are queued. PWM Krauze items are archival
 candidates, not approved portraits. The five bad raster files remain
 rejected unless a genuine validated replacement is selected.
 No changes to live imagery. Remaining external press rights are not inferred.
+
+## Phase 11 — editorial resolution preview
+
+The selection register consolidates 13 Commons alternatives and 5 external work-image alternatives already present in the durable archive. External replacements require an exact work ID in the current audit. A verified original always wins. The two Krauze documents remain candidates, not portraits. No automatic selection of unapproved candidates or remote fallback. A release-disabled preview is generated after archive validation; it includes per-source status and credits derived from the exact selected asset, including modification notices. Same bytes with different source credits are not silently merged. Missing assets remain unresolved. This preview is not deployed; the frontend and existing footer are unchanged.
