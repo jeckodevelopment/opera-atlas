@@ -1,3 +1,4 @@
+import json
 """Atlas redesign 2.0: public navigation, upcoming national inventory and responsive hero."""
 from pathlib import Path
 import re
@@ -97,28 +98,32 @@ assert.deepEqual(futureCatalogCounts(events,"2027-01-01",urls),{productions:0,pe
 
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
     def test_composer_index_fallback_and_validation(self):
-        js=(SITE/"detail.js").read_text()
-        start=js.index("async function loadComposerIndex()")
-        end=js.index("async function appendComposerContext(",start)
-        program=js[start:end]+"""
+        js=(SITE/"composer-client.js").read_text()
+        program= """
 const assert=require("node:assert/strict");
 global.document={baseURI:"https://example.org/atlas/"};
+global.window={};
+const source="""+json.dumps(js)+""";
 (async()=>{
   const valid={schema_version:1,entities:[{type:"composer",id:"oa-c-000001"}]};
   let requests=[];
   global.fetch=async url=>{
-    requests.push(url);
+    requests.push(String(url));
     if(requests.length===1)return {ok:true,json:async()=>({schema_version:99,entities:[]})};
-    return {ok:true,json:async()=>valid};
+    if(requests.length===2)return {ok:true,json:async()=>valid};
+    return {ok:true,json:async()=>({schema_version:1,slugs:{"oa-c-000001":"alberto-franchetti"},profiles:{}})};
   };
-  assert.deepEqual(await loadComposerIndex(),valid);
+  eval(source);
+  const index=await window.OperaAtlasComposers.load();
+  assert.equal(index.entities[0].slug,"alberto-franchetti");
+  assert.equal(window.OperaAtlasComposers.url(index.entities[0]),"/atlas/compositori/alberto-franchetti/");
   assert.equal(requests[0],"https://example.org/atlas/integrations/v1/entities.json");
-  assert.equal(requests.length,2);
+  assert.equal(requests.length,3);
   assert.ok(requests[1].endsWith("/public/integrations/v1/entities.json"));
-  global.fetch=async()=>({ok:true,json:async()=>valid});
-  assert.deepEqual(await loadComposerIndex(),valid);
+  assert.equal(await window.OperaAtlasComposers.load(),index);
   global.fetch=async()=>({ok:false});
-  await assert.rejects(loadComposerIndex(),/Composer index unavailable/);
+  eval(source);
+  await assert.rejects(window.OperaAtlasComposers.load(),/Composer index unavailable/);
 })().catch(e=>{console.error(e);process.exitCode=1;});
 """
         result=subprocess.run(["node","-e",program],capture_output=True,text=True)
@@ -146,7 +151,7 @@ global.document={baseURI:"https://example.org/atlas/"};
 
     def test_composer_static_routes_and_sitemap(self):
         import tempfile
-        from scripts.atlas_seo import published_composers, sitemap
+        from scripts.atlas_seo import published_composers, composer_slugs, sitemap
         from scripts.prerender_atlas import generate
         catalog=ROOT/"public/catalog/v2"
         composers=published_composers(catalog)
@@ -154,11 +159,14 @@ global.document={baseURI:"https://example.org/atlas/"};
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
             (out/"detail.html").write_text((SITE/"detail.html").read_text())
+            (out/".htaccess").write_text((SITE/".htaccess").read_text())
             routes=generate(out,catalog)
             sitemap(out/"sitemap.xml",catalog)
             xml=(out/"sitemap.xml").read_text()
             for c in composers:
-                route="compositori/"+c["id"]+"/"
+                route="compositori/"+composer_slugs()[c["id"]]+"/"
+                self.assertIn(f"RewriteRule ^compositori/{c['id']}/?$ /atlas/{route} [R=301,L,NE]", (out/".htaccess").read_text())
+                self.assertNotIn("https://opera.plus/atlas/compositori/"+c["id"]+"/",xml)
                 self.assertIn(route+"index.html",routes)
                 self.assertIn("https://opera.plus/atlas/"+route,xml)
                 page=(out/route/"index.html").read_text()
