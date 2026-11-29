@@ -76,9 +76,20 @@ def build(root, archive, audit):
                 if record.get("rights_source_url"):
                     credit["rights_source_url"] = record["rights_source_url"]
                 credit.setdefault("uses",[]).append({"source":source,"group":group,"origins":origins})
+    register_path = root / "data/media-rights-pending.json"
+    register = json.loads(register_path.read_text()) if register_path.is_file() else {}
+    pending = {"commons": {}, "external": {}}
+    for group, records in resolutions.items():
+        for source, result in records.items():
+            if "asset" in result:
+                continue
+            review = register.get(group, {}).get(source)
+            pending[group][source] = {"status": result["status"], "reason": result.get("reason"),
+                                       "review": review or {"decision":"review_required"},
+                                       "origins": result["origins"]}
     summary = {group:dict(Counter(r["status"] for r in records.values())) for group,records in resolutions.items()}
     return {"schema_version":1,"release_enabled":False,"summary":summary,
-            "resolutions":resolutions,"credits":credits}
+            "resolutions":resolutions,"credits":credits,"pending_rights":pending}
 
 
 def main():

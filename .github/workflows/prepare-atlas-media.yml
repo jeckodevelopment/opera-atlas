@@ -16,6 +16,7 @@ on:
       - 'scripts/audit_atlas_media.py'
       - 'scripts/plan_atlas_media.py'
       - 'data/media-resolution-selections.json'
+      - 'data/media-rights-pending.json'
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'data/venue-directory.json'
@@ -34,6 +35,7 @@ on:
       - 'scripts/audit_atlas_media.py'
       - 'scripts/plan_atlas_media.py'
       - 'data/media-resolution-selections.json'
+      - 'data/media-rights-pending.json'
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
@@ -135,7 +137,8 @@ jobs:
           fi
           python -m scripts.archive_atlas_media --bundle "$RUNNER_TEMP/atlas-media-review" --archive "$archive"
           python -m scripts.plan_atlas_media --archive "$archive" --audit "$RUNNER_TEMP/atlas-media-review/residual-audit.json" --output "$RUNNER_TEMP/media-resolution-preview.json"
-          git -C "$archive" add -- assets/images/media media-manifest.json
+          cp "$RUNNER_TEMP/media-resolution-preview.json" "$archive/media-resolution-preview.json"
+          git -C "$archive" add -- assets/images/media media-manifest.json media-resolution-preview.json
           if git -C "$archive" diff --cached --quiet; then
             echo "Media library unchanged"
             exit 0
