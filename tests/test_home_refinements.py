@@ -83,6 +83,46 @@ class AtlasHomeRefinementTests(unittest.TestCase):
             self.assertTrue(records[route].get("photo_file"),route)
             self.assertTrue(records[route].get("photo_source_url","").startswith("https://commons.wikimedia.org/"),route)
 
+    def test_single_editorial_tile_layout_matches_mockup(self):
+        html=(SITE/"index.html").read_text()
+        css=(SITE/"styles.css").read_text()
+        js=(SITE/"app.js").read_text()
+        self.assertIn('Tutto il repertorio →',html)
+        self.assertIn('class="atlas-discovery-masks"',html)
+        self.assertIn('grid-template-columns:minmax(0,55%) minmax(0,1fr) 25px',css)
+        self.assertIn('.atlas-home .atlas-discovery-grid .discovery-links{display:block',css)
+        self.assertNotIn('scroll-snap-type:x mandatory',css[css.index('/* Homepage editorial grid'):])
+        self.assertIn('const work=dailyDiscovery(workChoices,todayInItaly())',js)
+        self.assertIn('const venue=dailyDiscovery(venueChoices,todayInItaly())',js)
+        self.assertIn('const selected=nextFestival(festivals,catalog,todayInItaly())',js)
+        self.assertIn('["book","Scheda opera"]',js)
+        self.assertIn('["building","Scheda teatro"]',js)
+        self.assertIn('["calendar",festivalDateRange(dates)]',js)
+        self.assertIn('node("span","discovery-chevron","›")',js)
+
+    @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
+    def test_daily_selection_and_future_festival_dates(self):
+        js=(SITE/"app.js").read_text()
+        daily=js[js.index("function dailyDiscovery("):js.index("function renderDiscoveries()")]
+        festival=js[js.index("function nextFestival("):js.index("async function renderFestivals()")]
+        script=daily+festival+"""
+const assert=require("node:assert/strict");
+const choices=["a","b","c"];
+assert.notEqual(dailyDiscovery(choices,"2026-11-29"),dailyDiscovery(choices,"2026-11-30"));
+assert.equal(dailyDiscovery(choices,"2026-11-29"),dailyDiscovery(choices,"2026-11-29"));
+assert.equal(dailyDiscovery([],"2026-11-29"),null);
+const festivals=[{name:"Later",staging_ids:["l"]},{name:"Next",staging_ids:["n"]},{name:"Cancelled",staging_ids:["c"]}];
+const e=(staging_id,local_date,status)=>({staging_id,local_date,status});
+const performances=[e("l","2027-01-01","confirmed"),e("n","2026-12-01","announced"),e("n","2026-12-02","confirmed"),e("n","2026-12-02","confirmed"),e("n","2026-11-28","confirmed"),e("c","2026-11-29","cancelled"),e("c","2026-11-30","postponed")];
+const result=nextFestival(festivals,performances,"2026-11-29");
+assert.equal(result.festival.name,"Next");
+assert.deepEqual(result.dates,["2026-12-01","2026-12-02"]);
+assert.equal(nextFestival(festivals,performances,"2028-01-01"),null);
+assert.ok(festivalDateRange(result.dates).includes("–"));
+"""
+        result=subprocess.run(["node","-e",script],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
     def test_distinct_archival_works_not_fictional_primary_poster(self):
         result=subprocess.run(["node",str(SITE.parent/"tests/image_client_smoke.cjs")],
