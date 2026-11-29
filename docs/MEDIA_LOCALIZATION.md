@@ -60,3 +60,18 @@ retry; permanent failures do not. Decoding is checked before staging, including
 cached images. Source SHA-1 or timestamp is recorded to detect replacement at
 the same URL on periodic revalidation. Legacy cache records lacking this
 revision are rechecked once. Rights policy remains unchanged.
+
+## Phase 4: durable media library
+
+The successful main-branch acquisition workflow promotes its trusted artifact to
+a separate data-only Git branch, `atlas-media-library`. It is independent of
+expiring Actions caches and artifacts. Git sends content changes only. Every
+promoted asset is checked against its manifest, rights review, license, SHA-256
+and decoded raster. A failed or empty acquisition cannot replace the archive.
+Temporary unavailable/unattempted entries retain the last verified image for
+up to 30 days after its last rights check; explicit rights rejection withdraws
+the reference immediately. Unreferenced previously managed assets are removed
+from the branch's current tree (not from Git history). A suspiciously small
+inventory fails closed. No production deployment is triggered by this job.
+The next gate is consumption of this authoritative branch by every SFTP release,
+then local frontend, SEO and Joomla references and browser audit.
