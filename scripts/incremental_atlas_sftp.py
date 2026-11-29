@@ -183,7 +183,9 @@ def verify_changed(folder, names):
 
 
 def deploy(sftp, folder, destination, generated, *, verifier=verify_changed, force=False):
+    started = time.monotonic()
     current = release(folder, generated)
+    print(f"SFTP planning: {len(current)} managed files", flush=True)
     check_directory(sftp, destination)
     committed = load_manifest(sftp, destination, MANIFEST)
     pending = load_manifest(sftp, destination, PENDING)
@@ -197,11 +199,17 @@ def deploy(sftp, folder, destination, generated, *, verifier=verify_changed, for
     for name, checksum in current.items():
         if not force and pending is None and previous.get(name) == checksum:
             continue
+        # With a verified committed baseline, a known changed file must be
+        # uploaded. Do not download its old bytes just to confirm a difference.
+        if not force and pending is None and name in previous:
+            changed.append(name)
+            continue
         path = remote_path(sftp, destination, name, checked=checked)
         if not force and remote_digest(sftp, path) == checksum:
             continue
         changed.append(name)
     obsolete = sorted(owned_before.keys() - current.keys())
+    print(f"SFTP plan: {len(changed)} uploads, {len(current)-len(changed)} unchanged, {len(obsolete)} removals, recovery={pending is not None}, {time.monotonic()-started:.1f}s", flush=True)
     if committed == current and pending is None and not changed and not obsolete:
         print(f"SFTP delta: 0 uploads, {len(current)} unchanged, 0 removals")
         return {"uploaded": 0, "unchanged": len(current), "removed": 0}
@@ -218,13 +226,19 @@ def deploy(sftp, folder, destination, generated, *, verifier=verify_changed, for
         if name in {"seo-routes.json", "sitemap.xml"}:
             return (2, name)
         return (1, name)
-    for name in sorted(changed, key=priority):
+    upload_started = time.monotonic()
+    for number, name in enumerate(sorted(changed, key=priority), 1):
         path = remote_path(sftp, destination, name, create=True, checked=checked)
         atomic_put(sftp, folder / name, path)
+        if number % 25 == 0 or number == len(changed):
+            print(f"SFTP upload: {number}/{len(changed)} ({time.monotonic()-upload_started:.1f}s)", flush=True)
     # On initial adoption and interrupted releases, verify all public files
     # actually touched/recovered, not a possibly stale journal.
     verify_names = list(current) if pending is not None else changed
+    verify_started = time.monotonic()
+    print(f"HTTPS verification: {len(verify_names)} files", flush=True)
     verifier(folder, verify_names)
+    print(f"HTTPS verification completed in {time.monotonic()-verify_started:.1f}s", flush=True)
     removed = 0
     for name in obsolete:
         path = remote_path(sftp, destination, name, checked=checked)
@@ -237,5 +251,5 @@ def deploy(sftp, folder, destination, generated, *, verifier=verify_changed, for
         removed += 1
     write_manifest(sftp, folder, destination, MANIFEST, current)
     sftp.remove(posixpath.join(destination, PENDING))
-    print(f"SFTP delta: {len(changed)} uploads, {len(current)-len(changed)} unchanged, {removed} removals")
+    print(f"SFTP delta: {len(changed)} uploads, {len(current)-len(changed)} unchanged, {removed} removals; total {time.monotonic()-started:.1f}s")
     return {"uploaded": len(changed), "unchanged": len(current)-len(changed), "removed": removed}
