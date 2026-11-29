@@ -5343,6 +5343,16 @@
       }
     },
     "external": {
+      "https://assets.culturabologna.it/0c669fc8-9bf5-43c3-880a-bd5eccab19bd-26mar21-sollima-giovanni-shobha-copyright.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000038.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://finnegans.it/wp-content/uploads/2021/06/thumbnail-1.jpg": {
         "origins": [
           "data/composer-editorial-images.json.images.oa-c-000057.url"
@@ -5448,6 +5458,16 @@
         },
         "status": "unresolved"
       },
+      "https://www.artearti.net/wp-content/uploads/2018/04/Miniatura_23.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000039.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://www.comune.roma.it/web-resources/cms/images/teatro_nazionale_d0.jpg": {
         "origins": [
           "data/venue-directory.json.venues[55]:oa-vd-000056.photo_url",
@@ -5494,6 +5514,16 @@
         },
         "status": "unresolved"
       },
+      "https://www.impuls.cc/fileadmin/user_upload/Filidei__c__Ricordi__Harald_Hoffmann.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000026.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-16.jpg": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000119:oa-w-000119.image_url"
@@ -5536,36 +5566,6 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
           "subject": "Locandina Ghost Cafè di Carlo Galante"
-        },
-        "status": "unresolved"
-      },
-      "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp": {
-        "origins": [
-          "data/composer-editorial-images.json.images.oa-c-000026.url"
-        ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "review": {
-          "credit": "Olivier Roller — Opéra-Comique. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
-          "decision": "permission_required",
-          "entity_id": "oa-c-000026",
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.opera-comique.com/en/francesco-filidei",
-          "subject": "Francesco Filidei"
-        },
-        "status": "unresolved"
-      },
-      "https://www.quirinale.it/APIRed/api/media/static/6080": {
-        "origins": [
-          "data/composer-editorial-images.json.images.oa-c-000038.url"
-        ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "review": {
-          "credit": "Presidenza della Repubblica — Quirinale, 31 maggio 2017. Uso informativo non commerciale, immagine integra; consultare le condizioni della fonte.",
-          "decision": "permission_required",
-          "entity_id": "oa-c-000038",
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.quirinale.it/it/foto/maestro-giovanni-sollima-durante-prove-concerto-per-festa-nazionale-repubblica-onore-corpo-diplomatico-accreditato-presso-stato-italiano",
-          "subject": "Giovanni Sollima"
         },
         "status": "unresolved"
       },
@@ -9858,7 +9858,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1795963148,
+          "verified_at": 1795969294,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12108,7 +12108,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1795963148,
+          "verified_at": 1795969294,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -12256,6 +12256,13 @@
       }
     },
     "external": {
+      "https://assets.culturabologna.it/0c669fc8-9bf5-43c3-880a-bd5eccab19bd-26mar21-sollima-giovanni-shobha-copyright.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000038.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "status": "unresolved"
+      },
       "https://cultura.comune.salerno.it/wp-content/uploads/2026/03/teatro-verdi-salerno-la-vedova-allegra_thumb.png": {
         "alt": "Documento storico d'archivio — La vedova allegra",
         "asset": {
@@ -12311,7 +12318,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1795963145,
+          "verified_at": 1795969292,
           "width": 1170
         },
         "origins": [
@@ -12459,7 +12466,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1795963145,
+          "verified_at": 1795969292,
           "width": 1170
         },
         "origins": [
@@ -12487,7 +12494,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1795963145,
+          "verified_at": 1795969292,
           "width": 900
         },
         "origins": [
@@ -12641,7 +12648,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1795963148,
+          "verified_at": 1795969294,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -12650,6 +12657,13 @@
           "data/composer-portraits.json.portraits.oa-c-000027.url"
         ],
         "status": "alternative_ready"
+      },
+      "https://www.artearti.net/wp-content/uploads/2018/04/Miniatura_23.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000039.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "status": "unresolved"
       },
       "https://www.comune.modena.it/vivere-modena/eventi/2026/stagione-opera-2026-2027/i-salvatori-della-mezzanotte/@@images/image-890-b23142f8fa819a2626774dd548fd87e1.jpeg": {
         "alt": "Il presepe di Greccio, affresco attribuito a Giotto — soggetto della vicenda",
@@ -12699,7 +12713,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1795963145,
+          "verified_at": 1795969292,
           "width": 380
         },
         "origins": [
@@ -12930,6 +12944,13 @@
         "status": "alternative_ready",
         "work_id": "oa-w-000143"
       },
+      "https://www.impuls.cc/fileadmin/user_upload/Filidei__c__Ricordi__Harald_Hoffmann.jpg": {
+        "origins": [
+          "data/composer-editorial-images.json.images.oa-c-000026.url"
+        ],
+        "reason": "restricted_editorial_review_no_conversion",
+        "status": "unresolved"
+      },
       "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg": {
         "alt": "Miniatura di Georg Friedrich Händel di Christoph Platzer, circa 1710, contemporanea all'oratorio del 1707; non partitura",
         "asset": {
@@ -13036,13 +13057,6 @@
         "status": "alternative_ready",
         "work_id": "oa-w-000100"
       },
-      "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp": {
-        "origins": [
-          "data/composer-editorial-images.json.images.oa-c-000026.url"
-        ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "status": "unresolved"
-      },
       "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg": {
         "alt": "Orazio Sciortino e Richard Rentsch durante un'improvvisazione pianistica con visualizzazione EEG, 22 gennaio 2013 — foto documentaria di entrambi",
         "asset": {
@@ -13098,13 +13112,6 @@
         ],
         "status": "alternative_ready",
         "work_id": "oa-w-000101"
-      },
-      "https://www.quirinale.it/APIRed/api/media/static/6080": {
-        "origins": [
-          "data/composer-editorial-images.json.images.oa-c-000038.url"
-        ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "status": "unresolved"
       },
       "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Il-viaggio-a-Reims.jpg": {
         "alt": "Frontespizio storico del libretto — Il viaggio a Reims",
@@ -13301,7 +13308,7 @@
     "external": {
       "alternative_ready": 27,
       "original_ready": 4,
-      "unresolved": 21
+      "unresolved": 22
     }
   }
 }
