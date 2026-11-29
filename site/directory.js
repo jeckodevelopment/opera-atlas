@@ -93,13 +93,14 @@ function render(){
   grid.replaceChildren();
   const q=normalize(search.value);
   const filtered=entries.filter(x=>(!facet.value||x.facet===facet.value)&&normalize([x.title,x.subtitle,x.description].join(" ")).includes(q))
-    .sort((a,b)=>(sort.value==="reverse"?-1:1)*a.title.localeCompare(b.title,"it"));
+    .sort((a,b)=>params.get("id")&&section==="festival"?0:(sort.value==="reverse"?-1:1)*a.title.localeCompare(b.title,"it"));
   for(const item of filtered){
     const card=node("article","directory-card");
     card.append(imageFor(item));
     const heading=node("h2"),link=node("a",null,item.title);link.href=item.url;heading.append(link);
     card.append(heading,node("p",null,item.subtitle));
     if(item.description)card.append(node("p","directory-description",item.description));
+    if(item.upcoming>0)card.append(node("p","atlas-directory-upcoming",item.upcoming+" recite in programma"));
     const action=node("a","detail-link",section==="opere"?"Scopri l’opera":section==="festival"?(params.get("id")?"Scopri la produzione":"Esplora il festival"):"Scopri il teatro");
     action.href=item.url;card.append(action);grid.append(card);
   }
@@ -253,6 +254,18 @@ async function initialize(){
           description:editorial.synopses[work.id]||""});
       }
     }
+    const byWorkId=new Map([...grouped.values()].filter(x=>x.work_id).map(x=>[x.work_id,x]));
+    const counted=new Map();
+    for(const e of data.performances){
+      if(e.local_date<todayItaly() || !["announced","confirmed"].includes(e.status))continue;
+      const urls=window.OperaAtlasCatalog.urls(e);
+      const targets=section==="opere"?(e.program_id?(e.program_work_ids||[]).map(id=>byWorkId.get(id)):[grouped.get(urls.work)]):[grouped.get(urls.venue)];
+      for(const item of targets.filter(Boolean)){
+        if(!counted.has(item.url))counted.set(item.url,new Set());
+        counted.get(item.url).add(e.id||JSON.stringify([e.staging_id,e.local_date,e.starts_at]));
+      }
+    }
+    for(const item of grouped.values())item.upcoming=counted.get(item.url)?.size||0;
     entries.push(...[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,"it")));
     if(data.warning)status.textContent=data.warning;
     populateDirectoryFacet();render();
@@ -265,4 +278,8 @@ document.querySelectorAll("[data-directory-view]").forEach(button=>button.addEve
   grid.classList.toggle("atlas-directory-list",view==="list");
   document.querySelectorAll("[data-directory-view]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
 }));
+if(section==="teatri"){
+  grid.classList.add("atlas-directory-list");
+  document.querySelectorAll("[data-directory-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.directoryView==="list")));
+}
 initialize();
