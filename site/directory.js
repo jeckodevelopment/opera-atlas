@@ -30,6 +30,9 @@ document.body.dataset.atlasDirectory=section;
 const grid=document.getElementById("directory-grid");
 const search=document.getElementById("directory-search");
 const status=document.getElementById("directory-status");
+const facet=document.getElementById("directory-facet"),sort=document.getElementById("directory-sort");
+const facetLabel=document.getElementById("directory-facet-label");
+facetLabel.firstChild.textContent=section==="opere"?"Compositore ":"Regione ";
 const entries=[];
 let festivalListings=[];
 let editorial={synopses:{},venues:{}};
@@ -79,10 +82,18 @@ function imageFor(item){
   catch(error){console.warn("Atlas image fallback",error);return fallback;}
 }
 function normalize(s){return String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("it");}
+function populateDirectoryFacet(){
+  const previous=facet.value;
+  const options=[...new Set(entries.map(e=>e.facet).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+  const all=node("option",null,section==="opere"?"Tutti i compositori":"Tutte le regioni");all.value="";facet.replaceChildren(all);
+  for(const value of options){const option=node("option",null,value);option.value=value;facet.append(option);}
+  facet.value=options.includes(previous)?previous:"";
+}
 function render(){
   grid.replaceChildren();
   const q=normalize(search.value);
-  const filtered=entries.filter(x=>normalize([x.title,x.subtitle,x.description].join(" ")).includes(q));
+  const filtered=entries.filter(x=>(!facet.value||x.facet===facet.value)&&normalize([x.title,x.subtitle,x.description].join(" ")).includes(q))
+    .sort((a,b)=>(sort.value==="reverse"?-1:1)*a.title.localeCompare(b.title,"it"));
   for(const item of filtered){
     const card=node("article","directory-card");
     card.append(imageFor(item));
@@ -125,6 +136,8 @@ async function initialize(){
         document.getElementById("directory-title").textContent=x.name;
         document.getElementById("directory-desc").textContent=x.description||x.city+" · "+x.region;
         document.body.dataset.atlasDirectory="festival-detail";
+        document.getElementById("directory-toolbar").hidden=true;
+        document.getElementById("directory-view").hidden=true;
         search.hidden=true;
         const searchLabel=search.closest("label");if(searchLabel)searchLabel.hidden=true;
         if(x.photo_file && x.photo_source_url){
@@ -167,13 +180,13 @@ async function initialize(){
         for(const found of festivalListings){
           const x=found.item;
           entries.push({url:"./directory.html?section=festival&id="+encodeURIComponent(x.id),
-            title:x.name,city:x.city,description:x.description||"",
+            title:x.name,city:x.city,facet:x.region,description:x.description||"",
             photo_file:x.photo_file,photo_source_url:x.photo_source_url,
             photo_credit:x.photo_credit,photo_alt:x.photo_alt,
             subtitle:x.city+" · "+x.region+" · "+(found.future.length?found.future.length+" recite future":"Scopri il festival")});
         }
       }
-      render();return;
+      populateDirectoryFacet();render();return;
     }
     const grouped=new Map();
     if(section==="teatri"){
@@ -187,7 +200,7 @@ async function initialize(){
             city_slug:venue.city_slug,venue_slug:venue.slug,municipality:venue.city,venue:venue.name
           }).venue;
         grouped.set(url,{
-          url,title:venue.name,city:venue.city,
+          url,title:venue.name,city:venue.city,facet:venue.region,
           subtitle:venue.city+" · "+venue.region,
           description:venue.description,
           photo_file:venue.photo_file,
@@ -212,7 +225,7 @@ async function initialize(){
         grouped.set(url,{url,title:section==="opere"?e.title:e.venue,work_slug:section==="opere"?e.work_slug:undefined,
           work_id:section==="opere"?e.work_id:undefined,
           composer:section==="opere"?e.composer:undefined,
-          subtitle:section==="opere"?e.composer||"":e.municipality+" · "+(e.region||"Italia"),city:e.municipality,
+          subtitle:section==="opere"?e.composer||"":e.municipality+" · "+(e.region||"Italia"),city:e.municipality,facet:section==="opere"?e.composer:e.region,
           description:section==="opere"?editorial.synopses[e.work_id] || (e.work_slug==="la-boheme"?"":editorial.synopses[e.work_slug]||""):profile?.description||"",
           // Performance-derived venues are not necessarily in the independently
           // reviewed national directory. Carry their sourced editorial photo.
@@ -236,14 +249,20 @@ async function initialize(){
         const url=new URL("./opere/"+(work.route_slug||work.slug)+"/",document.baseURI).pathname;
         if(grouped.has(url))continue;
         grouped.set(url,{url,title:work.title,subtitle:work.composer||"",
-          work_id:work.id,work_slug:work.slug,composer:work.composer,
+          work_id:work.id,work_slug:work.slug,composer:work.composer,facet:work.composer,
           description:editorial.synopses[work.id]||""});
       }
     }
     entries.push(...[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,"it")));
     if(data.warning)status.textContent=data.warning;
-    render();
+    populateDirectoryFacet();render();
   }catch(error){console.error("Atlas directory initialization failed",error);status.textContent="Il catalogo non è momentaneamente consultabile. Riprova tra poco.";}
 }
 search.addEventListener("input",render);
+facet.addEventListener("change",render);sort.addEventListener("change",render);
+document.querySelectorAll("[data-directory-view]").forEach(button=>button.addEventListener("click",()=>{
+  const view=button.dataset.directoryView;
+  grid.classList.toggle("atlas-directory-list",view==="list");
+  document.querySelectorAll("[data-directory-view]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+}));
 initialize();
