@@ -21,20 +21,18 @@ class Parser(HTMLParser):
 class AtlasLegalBrandTests(unittest.TestCase):
     def test_logo_in_every_public_page(self):
         logo=(SITE/"atlas-logo.svg").read_text()
-        self.assertIn('data:image/png;base64,',logo)
+        self.assertNotIn('data:image/png;base64,',logo)
         self.assertIn('viewBox="0 0 324 82"',logo)
         css=(SITE/"styles.css").read_text()
         self.assertIn('.brand-logo{display:block;width:auto;height:52px;max-width:100%;object-fit:contain;background:transparent;',css)
         self.assertIn('.brand-logo{width:auto;height:42px}',css)
-        data=re.search(r'base64,([A-Za-z0-9+/=]+)',logo)
-        self.assertIsNotNone(data)
-        import base64
-        image=base64.b64decode(data.group(1),validate=True)
-        self.assertTrue(image.startswith(b'\x89PNG\r\n\x1a\n'))
-        self.assertGreater(len(image),2000)
-        import struct
-        self.assertEqual(struct.unpack(">II",image[16:24]),(324,82))
-        self.assertIn(b'tRNS',image)
+        from xml.etree import ElementTree
+        root=ElementTree.fromstring(logo)
+        self.assertEqual(root.tag,"{http://www.w3.org/2000/svg}svg")
+        paths=root.findall(".//{http://www.w3.org/2000/svg}path")
+        self.assertGreaterEqual(len(paths),3)
+        self.assertEqual({p.get("fill") for p in paths},{"#fff8e8","#e4b452"})
+        self.assertFalse(root.findall(".//{http://www.w3.org/2000/svg}image"))
         for file in ("index.html","detail.html","directory.html","in-scena.html","credits.html","privacy.html"):
             parsed=Parser()
             parsed.feed((SITE/file).read_text())
