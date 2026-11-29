@@ -112,6 +112,8 @@ def publish(env=None, connector=make_client):
         if media_archive:
             from scripts.stage_atlas_release_media import stage as stage_media
             stage_media(folder, Path(media_archive))
+            from scripts.finalize_atlas_release_media import finalize
+            finalize(folder)
         expected=set(FILES)
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:
