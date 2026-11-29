@@ -3,15 +3,15 @@
   "images": {
     "oa-c-000038": {
       "name": "Giovanni Sollima",
-      "url": "https://www.quirinale.it/APIRed/api/media/static/6080",
-      "alt": "Giovanni Sollima durante le prove del concerto al Quirinale, 31 maggio 2017",
-      "source_url": "https://www.quirinale.it/it/foto/maestro-giovanni-sollima-durante-prove-concerto-per-festa-nazionale-repubblica-onore-corpo-diplomatico-accreditato-presso-stato-italiano",
-      "author": "Presidenza della Repubblica — Quirinale",
-      "license": "Institutional non-commercial editorial use",
-      "license_url": "https://www.quirinale.it/it/pagine/guida-navigazione",
-      "credit": "Presidenza della Repubblica — Quirinale, 31 maggio 2017. Uso informativo non commerciale, immagine integra; consultare le condizioni della fonte.",
-      "media_kind": "documentary_photo",
-      "usage": "noncommercial_public_interest_information",
+      "url": "https://assets.culturabologna.it/0c669fc8-9bf5-43c3-880a-bd5eccab19bd-26mar21-sollima-giovanni-shobha-copyright.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg",
+      "alt": "Giovanni Sollima con il violoncello",
+      "source_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
+      "author": "Shobha",
+      "license": "Editorial photograph — reuse rights not established",
+      "license_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
+      "credit": "© Shobha — Musica Insieme / Archiginnasio, Bologna",
+      "media_kind": "portrait",
+      "usage": "noncommercial_editorial_selection",
       "preserve_integrity": true
     },
     "oa-c-000058": {
@@ -107,15 +107,15 @@
     },
     "oa-c-000026": {
       "name": "Francesco Filidei",
-      "url": "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp",
-      "alt": "Fotografia di Francesco Filidei pubblicata dalla fonte",
-      "source_url": "https://www.opera-comique.com/en/francesco-filidei",
-      "author": "Olivier Roller",
-      "license": "External editorial photograph — reuse rights not established",
-      "license_url": "https://www.opera-comique.com/en/francesco-filidei",
-      "credit": "Olivier Roller — Opéra-Comique. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "url": "https://www.impuls.cc/fileadmin/user_upload/Filidei__c__Ricordi__Harald_Hoffmann.jpg",
+      "alt": "Ritratto di Francesco Filidei",
+      "source_url": "https://www.impuls.cc/archive-since-2022/academy-2025/coaches/filidei",
+      "author": "Ricordi / Harald Hoffmann",
+      "license": "Editorial photograph — reuse rights not established",
+      "license_url": "https://www.impuls.cc/archive-since-2022/academy-2025/coaches/filidei",
+      "credit": "© Ricordi / Harald Hoffmann — impuls Academy 2025",
       "media_kind": "portrait",
-      "usage": "public_source_editorial_link",
+      "usage": "noncommercial_editorial_selection",
       "preserve_integrity": true
     },
     "oa-c-000057": {
