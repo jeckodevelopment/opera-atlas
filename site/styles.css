@@ -705,12 +705,12 @@ body[data-atlas-directory="festival-detail"] .festival-cover-figure .detail-imag
 .atlas-home .atlas-discovery-grid .discovery-meta{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:var(--ink);min-width:0;white-space:normal;overflow-wrap:anywhere}
 .atlas-home .atlas-discovery-grid .discovery-meta svg{width:15px;height:15px;flex:none;color:#a86a14}
 .atlas-home .atlas-discovery-grid .discovery-chevron{font-size:27px;color:var(--atlas-ruby);line-height:1;text-align:center;padding-right:6px}
-.atlas-discovery-note{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;align-self:end;gap:18px;min-height:118px;background:linear-gradient(115deg,#f8ebd7,#fff5e7);border:1px solid #ecdec8;border-radius:10px;padding:14px 22px;color:var(--atlas-bordeaux)}
+.atlas-discovery-note{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;align-self:end;gap:18px;min-height:calc(clamp(100px,9vw,118px) + 2px);background:linear-gradient(115deg,#f8ebd7,#fff5e7);border:1px solid #ecdec8;border-radius:10px;padding:8px 22px;color:var(--atlas-bordeaux)}
 .atlas-discovery-note::after{content:"";position:absolute;z-index:-1;pointer-events:none;bottom:-35px;right:-45px;width:210px;height:78px;border-top:4px solid #e5bd76;border-radius:50%;transform:rotate(-15deg)}
 .atlas-discovery-masks{width:76px;height:64px;flex:none;color:#be851e;padding-right:14px;box-sizing:content-box;border-right:1px solid #ceab6d}
 .atlas-discovery-note h2{font:italic 600 clamp(20px,2vw,26px)/1.15 Georgia,serif;margin:0 0 6px}
 .atlas-discovery-note p{font-size:13px;margin:0;line-height:1.4;color:var(--ink)}
-@media(max-width:900px){.atlas-home .atlas-discovery-grid{gap:18px 18px}.atlas-home .atlas-discovery-grid .discovery-card{grid-template-columns:minmax(0,43%) minmax(0,1fr) 20px}.atlas-discovery-note{padding:12px 15px;gap:12px}.atlas-discovery-masks{width:55px;height:48px;padding-right:10px}}
+@media(max-width:900px){.atlas-home .atlas-discovery-grid{gap:18px 18px}.atlas-home .atlas-discovery-grid .discovery-card{grid-template-columns:minmax(0,43%) minmax(0,1fr) 20px}.atlas-discovery-note{padding:8px 15px;gap:12px}.atlas-discovery-masks{width:55px;height:48px;padding-right:10px}}
 @media(max-width:700px){.atlas-home .atlas-discovery-grid{grid-template-columns:minmax(0,1fr);gap:18px}.atlas-home .atlas-discovery-grid .section-heading h2{font-size:23px}.atlas-home .atlas-discovery-grid .section-heading a{font-size:11px}.atlas-home .atlas-discovery-grid .discovery-card{grid-template-columns:minmax(0,42%) minmax(0,1fr) 22px}.atlas-home .atlas-discovery-grid .discovery-image{height:108px}.atlas-home .atlas-discovery-grid .discovery-card-body{padding:8px 10px}.atlas-home .atlas-discovery-grid .discovery-meta{font-size:11px}}
 
 /* The header starts at the viewport edge; no ivory overscroll strip. */
@@ -781,3 +781,7 @@ body[data-atlas-directory="compositori"] .directory-image{object-fit:contain;bac
 
 body[data-atlas-directory="compositori"] #directory-content .atlas-directory-list .atlas-composer-no-portrait{display:flex;gap:0}
 body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-image)){padding-top:12px}
+
+/* Keep the editorial note compact beside the theatre tile; allow natural height on narrow screens. */
+@media(min-width:901px){.atlas-home .atlas-discovery-note{gap:14px;padding-inline:18px}.atlas-home .atlas-discovery-note h2{font-size:clamp(20px,1.8vw,24px)}}
+@media(max-width:700px){.atlas-home .atlas-discovery-note{min-height:0;padding:14px 15px}}
