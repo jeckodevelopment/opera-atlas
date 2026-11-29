@@ -337,6 +337,45 @@ function todayInItaly() {
   const part = key => parts.find(p=>p.type===key).value;
   return part("year")+"-"+part("month")+"-"+part("day");
 }
+// National inventory, independent of the visitor's geographic and date filters.
+// Published announced and confirmed performances count; cancelled/postponed dates do not.
+function futureCatalogCounts(events, today, urls) {
+  const productions=new Set(), performances=new Set(), works=new Set(), venues=new Set(), cities=new Set();
+  const canonical=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("it").trim();
+  for(const e of events){
+    if(e.local_date<today || !["announced","confirmed"].includes(e.status))continue;
+    const routes=urls(e);
+    const performance=e.id||JSON.stringify([e.staging_id||routes.staging,e.local_date,e.starts_at||null]);
+    if(performances.has(performance))continue;
+    performances.add(performance);
+    productions.add(e.production_group_id||e.staging_id||routes.staging);
+    if(e.program_id){
+      for(const c of e.program_components||[]){
+        const key=c.work_id||((c.title&&c.composer)?canonical(c.title)+"|"+canonical(c.composer):"");
+        if(key)works.add(key);
+      }
+    }else{
+      works.add(e.work_id||routes.work);
+    }
+    const location=e.actual_location;
+    if(location?.venue && location?.municipality){
+      venues.add("location:"+canonical(location.municipality)+"|"+canonical(location.venue));
+    }else{
+      venues.add(e.venue_id||routes.venue);
+    }
+    cities.add(canonical(location?.municipality||e.municipality));
+  }
+  return {productions:productions.size,performances:performances.size,works:works.size,venues:venues.size,cities:cities.size};
+}
+
+function renderFutureCatalogCounts(){
+  const counts=futureCatalogCounts(catalog,todayInItaly(),window.OperaAtlasCatalog.urls);
+  for(const [key,value] of Object.entries(counts)){
+    const element=document.querySelector('[data-atlas-count="'+key+'"]');
+    if(element)element.textContent=new Intl.NumberFormat("it-IT").format(value);
+  }
+}
+
 function defaultPeriod() {
   const today = todayInItaly();
   const end = new Date(today+"T12:00:00Z");
@@ -478,6 +517,7 @@ async function initialize() {
       message.textContent = "Alcuni spettacoli non sono disponibili.";
     }
 
+    renderFutureCatalogCounts();
     fillOptions(controls.city,catalog.map(x=>x.actual_location?.municipality||x.municipality));
     populateLocations();
     renderDiscoveries();
@@ -489,6 +529,7 @@ async function initialize() {
   } catch (error) {
     console.error("Opera Atlas catalog initialization failed",error);
     count.textContent = "Dati non disponibili";
+    document.querySelectorAll("[data-atlas-count]").forEach(el=>{el.textContent="—";});
     list.replaceChildren(node("p","empty","Non è stato possibile caricare il catalogo verificato. Riprova più tardi."));
     pager.hidden = true;
   }
