@@ -107,6 +107,14 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertIn("total>0",self.source)
         self.assertNotIn('audit.catalog_release_sha256===catalog.catalog_release_sha256',self.source)
 
+    def test_local_media_diagnostics_distinguish_archive_from_live_site(self):
+        self.assertIn("media-health", self.dom.ids)
+        self.assertIn("function renderMediaHealth()", self.source)
+        self.assertIn("verified_archive_not_live_deployment", self.source)
+        self.assertIn("pending_rights", self.source)
+        self.assertIn("non immagini uniche né prova di pubblicazione online", self.source)
+        self.assertIn("Non equivalgono a immagini mancanti sul sito", self.source)
+
     def test_no_false_global_completion_percentage(self):
         self.assertIn("non garantisce", self.source)
         self.assertIn("Non misurato", self.source)

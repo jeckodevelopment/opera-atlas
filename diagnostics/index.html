@@ -37,6 +37,7 @@
 <section class="view" id="view-tech" hidden aria-label="Diagnostica tecnica">
 <h2>Diagnostica tecnica</h2><p class="muted">Esiti, tentativi, controlli indipendenti e collegamenti ai log. Un job riuscito non certifica la completezza del catalogo.</p>
 <div class="section"><h2>Workflow</h2><div class="panel table-scroll"><table><thead><tr><th>Workflow</th><th>Ultimo esito</th><th>Ultimo successo</th><th>Errori 24 ore</th><th>Annullati 24 ore</th><th>Log</th></tr></thead><tbody id="workflow-rows"></tbody></table></div></div>
+<div class="section"><h2>Libreria immagini locali</h2><div class="panel" id="media-health"></div></div>
 <div class="section"><h2>Verifica della pubblicazione online</h2><div class="panel" id="live-audit"></div></div>
 <div class="section"><h2>Scansione degli indici stagionali</h2><div class="panel" id="source-classifications"></div></div>
 <div class="section"><h2>Provenienza dei dati</h2><div class="panel" id="feed-details"></div></div>
@@ -198,7 +199,29 @@ function renderCatalog(){
  if(!$("catalog-venues").children.length){const tr=el("tr"),td=el("td","Nessuna candidata attribuita in revisione.");td.colSpan=4;tr.append(td);$("catalog-venues").append(tr)}
 }
 function renderActivity(){clear("activity-list");const filter=$("issue-filter").value;const list=activities.filter(x=>filter==="all"||x.type===filter);if(!list.length)$("activity-list").append(el("div","Nessuna attività di questo tipo nei feed disponibili.","panel"));for(const a of list){const x=el("div",undefined,"panel");x.append(pill(a.priority===3?"Criticità":"Da esaminare",a.priority===3?"bad":"warn"),el("h3",a.title),el("p",a.detail,"muted"));const b=el("button","Vai al dettaglio","btn");b.addEventListener("click",()=>tab(a.target));x.append(b);$("activity-list").append(x)}}
+function renderMediaHealth(){
+ const box=$("media-health");box.replaceChildren();
+ const media=data.ops?.media;
+ if(media?.scope!=="verified_archive_not_live_deployment"||!media.summary?.commons||!media.summary?.external){box.append(el("p","Diagnostica della libreria non disponibile.","muted"));return}
+ box.append(el("p","Riferimenti nell’archivio verificato, non immagini uniche né prova di pubblicazione online. Le selezioni editoriali solo sito possono essere gestite separatamente.","muted"));
+ const grid=el("div",undefined,"grid");
+ const groups=[media.summary.commons,media.summary.external];
+ const pending=Object.entries(media.pending_rights||{}).flatMap(([group,rows])=>Object.entries(rows||{}).map(([source,row])=>({group,source,row})));
+ grid.append(metric(groups.reduce((s,g)=>s+num(g.original_ready),0),"Originali disponibili","Riferimenti"),
+ metric(groups.reduce((s,g)=>s+num(g.alternative_ready),0),"Alternative disponibili","Riferimenti"),
+ metric(pending.length,"Riferimenti da verificare","Non equivalgono a immagini mancanti sul sito"));
+ box.append(grid);
+ if(pending.length){
+  const details=el("details");details.append(el("summary","Dettaglio riferimenti da verificare ("+nf(pending.length)+")"));
+  const list=el("div",undefined,"stack");
+  for(const item of pending){const card=el("div",undefined,"workitem");
+   card.append(el("h3",item.source),el("p",(item.group==="commons"?"Wikimedia Commons":"Fonte esterna")+" · "+String(item.row.status||"Da verificare"),"muted"),el("p",String(item.row.reason||"Verifica editoriale richiesta")));
+   list.append(card)}
+  details.append(list);box.append(details)
+ }
+}
 function renderTech(){
+ renderMediaHealth();
  clear("workflow-rows");for(const w of data.ops.workflows||[]){const tr=el("tr");cell(tr,w.workflow);cell(tr,w.last_conclusion||"Non disponibile");cell(tr,fmt(w.last_success_at));cell(tr,nf(num(w.failures_24h)));cell(tr,nf(num(w.cancelled_24h)));const td=el("td");if(w.last_run_url)td.append(link(w.last_run_url,"Apri esecuzione"));tr.append(td);$("workflow-rows").append(tr)}
  const audit=$("live-audit");audit.replaceChildren();const snap=auditSummary();audit.append(pill(snap.same?"Release del controllo corrispondente":"Audit riferito a release diversa",snap.same?"good":"warn"),el("p","Controllo del "+fmt(snap.date)+". "+(snap.valid?nf(snap.total)+" schede controllate; "+nf(snap.verified)+" verificate online.":"Riepilogo delle verifiche non valido.")+" "+(snap.same?"Il campione si riferisce alla release confrontata.":"Non usare questi risultati come prova di pubblicazione della release corrente.")+" Il controllo non certifica la completezza della stagione.","muted"));
  const classes=data.auto.index_scan_attention?.classifications||{};const box=$("source-classifications");box.replaceChildren();for(const [k,v] of Object.entries(classes))box.append(line(k.replaceAll("_"," "),nf(num(v))));
