@@ -1,0 +1,25 @@
+import tempfile
+import unittest
+from pathlib import Path
+from scripts.finalize_atlas_release_media import rewrite_metadata, credit_list, DEFAULT
+
+
+class FinalizeMediaTests(unittest.TestCase):
+    def test_metadata_and_credits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = "/atlas/assets/images/media/" + "a"*64 + ".webp"
+            file = folder / path.removeprefix("/atlas/")
+            file.parent.mkdir(parents=True)
+            file.write_bytes(b"fixture")
+            record = {"path": path, "alt": "Document <historic>", "source_url": "https://example.org/source", "license_url": "https://creativecommons.org/licenses/by/4.0/", "license": "CC BY 4.0", "credit": "Author", "modifications": "Resized"}
+            registry = {"commons": {"Test file.jpg": record}, "external": {}}
+            remote = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Test_file.jpg?width=720"
+            html = '<meta property="og:image" content="'+remote+'"><meta property="og:image:alt" content="Old"><meta name="twitter:image" content="'+remote+'">'
+            updated = rewrite_metadata(html, registry, folder)
+            self.assertEqual(updated.count("https://opera.plus"+path), 2)
+            self.assertIn("Document &lt;historic&gt;", updated)
+            self.assertNotIn(remote, updated)
+            self.assertIn("Resized", credit_list(registry, {}))
+            file.unlink()
+            self.assertEqual(rewrite_metadata(html, registry, folder).count(DEFAULT), 2)
