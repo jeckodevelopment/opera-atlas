@@ -17,6 +17,23 @@ function node(tag, cls, value) {
   if (value !== undefined) element.textContent = value;
   return element;
 }
+// Keep technical media provenance in the registry, never in public captions.
+function publicImageModificationNotice(image) {
+  const license=String(image?.license||"");
+  const modifications=String(image?.modifications||"").trim();
+  if(!modifications || !/^CC[\s-]+BY(?:[\s-]|$)/i.test(license))return "";
+  if(/^Original bytes preserved; no modification\.$/i.test(modifications))return "";
+  return "Immagine adattata";
+}
+function appendImageModificationNotice(caption,image) {
+  const notice=publicImageModificationNotice(image);
+  if(notice){
+    const label=node("span",null," · "+notice);
+    caption.append(label);
+    return label;
+  }
+  return null;
+}
 function normalize(value) {
   return String(value || "").normalize("NFKC").toLocaleLowerCase("it").trim();
 }
@@ -328,7 +345,7 @@ function arrangeWorkOverview(event) {
     anchor.target="_blank";
     anchor.rel="noopener noreferrer";
     caption.append(anchor);
-    if(imageInfo.modifications)caption.append(node("span",null," · "+imageInfo.modifications));
+    appendImageModificationNotice(caption,imageInfo);
     figure.append(caption);
     poster.addEventListener("error",()=>caption.remove(),{once:true});
   }
@@ -590,7 +607,7 @@ async function renderComposerDetail(id,data,events){
         const photo=node("img");photo.alt=portrait.alt;photo.src=src.href;photo.decoding="async";
         const caption=node("figcaption","work-image-credit");
         const credit=link(portrait.credit||"Fonte del ritratto",safeSource(portrait.source_url),"");
-        credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);if(portrait.modifications && /-SA-|-BY-/.test(portrait.license||""))caption.append(node("span",null," · Immagine adattata"));figure.append(photo,caption);panel.append(figure);
+        credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);appendImageModificationNotice(caption,portrait);figure.append(photo,caption);panel.append(figure);
         photo.addEventListener("error",()=>figure.remove(),{once:true});
       }
     }catch{/* No speculative or external portrait fallback. */}
@@ -791,14 +808,18 @@ async function initialize() {
           const credit=node("a",null,(info.kind==="program_component_image"?"Immagine di una delle opere · ":"")+ (info.credit||"Crediti dell’immagine"));
           credit.href=info.sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";
           caption.append(credit);
-          if(info.license)caption.append(node("span",null," · "+info.license));
-          if(info.modifications)caption.append(node("span",null," · "+info.modifications));
+          const licenseLabel=node("span",null,info.license?" · "+info.license:"");
+          caption.append(licenseLabel);
+          const modificationLabel=appendImageModificationNotice(caption,info);
           figure.append(caption);
           if(!info.fallbackArtwork)poster.addEventListener("error",()=>caption.remove(),{once:true});
           if(info.fallbackArtwork)poster.addEventListener("error",()=>{
             const fallback=info.fallbackArtwork;
             credit.textContent="Immagine di una delle opere · "+(fallback.credit||"Fonte");
             credit.href=fallback.sourceUrl;
+            licenseLabel.textContent=fallback.license?" · "+fallback.license:"";
+            modificationLabel?.remove();
+            appendImageModificationNotice(caption,fallback);
           },{once:true});
         }
       }
@@ -838,7 +859,7 @@ async function initialize() {
         const attribution=link((localPhoto ? verifiedImage.credit+" · "+verifiedImage.license : venueImageEvent.photo_credit) || "Fotografia del teatro · autore e licenza",photoSource,"");
         attribution.target="_blank";attribution.rel="noopener noreferrer";
         caption.append(attribution);
-        if(verifiedImage?.modifications)caption.append(node("span",null," · "+verifiedImage.modifications));
+        appendImageModificationNotice(caption,verifiedImage);
         figure.append(caption);
         venuePicture.addEventListener("error",()=>{caption.remove();},{once:true});
       }
