@@ -72,17 +72,23 @@ def stage_historical(destination, registry, *, download=None):
 
 def stage_institutional(destination, registry, *, download=None):
     """Publish only the reviewed Quirinale original, never archive its bytes."""
-    from scripts.institutional_atlas_media import QUIRINALE, matches_pin
+    from scripts.institutional_atlas_media import QUIRINALE
+    for pin in (QUIRINALE, SCIORTINO):
+        stage_editorial_original(destination, registry, pin, download=download)
+
+
+def stage_editorial_original(destination, registry, pin, *, download=None):
+    from scripts.institutional_atlas_media import matches_pin
     from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
     from PIL import Image
     from io import BytesIO
-    pin = QUIRINALE
+    from urllib.parse import urlsplit
     cid = pin["id"]
     record = json.loads((ROOT / pin["registry"]).read_text())[pin["collection"]].get(cid, {})
     if cid in registry["portraits"] or not matches_pin(record, pin) or record.get("preserve_integrity") is not True or not record.get("author") or not record.get("credit"):
         return
     try:
-        payload, mime = (download or read_remote)(pin["url"], {"www.quirinale.it"}, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
+        payload, mime = (download or read_remote)(pin["url"], {urlsplit(pin["url"]).netloc}, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
         ext = raster_extension(payload, mime)
         with Image.open(BytesIO(payload)) as image:
             width, height = image.size
@@ -102,3 +108,18 @@ def stage_institutional(destination, registry, *, download=None):
         }
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"Institutional portrait unavailable: {cid}: {type(exc).__name__}")
+
+
+# The artist's official media page expressly offers these photographs for press
+# and media use; only the exact credited individual portrait is selected.
+SCIORTINO = {
+    "id": "oa-c-000058",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg",
+    "source_url": "https://www.oraziosciortino.com/media/",
+    "license": "Press and media use",
+    "license_url": "https://www.oraziosciortino.com/media/",
+    "usage": "press_and_media_editorial",
+    "mode": "site_only_original",
+}
