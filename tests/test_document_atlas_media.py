@@ -93,3 +93,25 @@ class DocumentPageTests(unittest.TestCase):
                               download=download,render=lambda *a,**kw:png,now=100)
         self.assertEqual(calls,[url])
         self.assertEqual(report["entries"][name]["status"],"staged")
+
+    def test_provenzale_only_known_missing_author_category(self):
+        name = next(n for n in PINS if n.startswith("Francesco Provenzale"))
+        pin = PINS[name]
+        source, url = endpoints(name,pin)
+        info = {"descriptionurl":source,"url":url,"mime":"application/pdf","pagecount":86,
+                "timestamp":pin["minute"]+":00Z","sha1":pin["sha1"],"size":5729421,
+                "extmetadata":{k:{"value":v} for k,v in {"Copyrighted":"False","License":"pd","LicenseShortName":"Public domain"}.items()}}
+        categories = [{"title":"Category:PD US expired"},{"title":"Category:Files with no machine-readable author"}]
+        response = {"query":{"pages":{"1":{"categories":categories,"imageinfo":[info]}}}}
+        self.assertEqual(checked_document(name,response),(pin["sha1"],5729421))
+        info["sha1"] = "a"*40
+        with self.assertRaisesRegex(ValueError,"source_sha1"):
+            checked_document(name,response)
+        info["sha1"] = pin["sha1"]
+        categories.append({"title":"Category:Deletion requests"})
+        with self.assertRaisesRegex(ValueError,"restrictions"):
+            checked_document(name,response)
+        categories.pop()
+        info["extmetadata"]["Restrictions"]={"value":"Other restrictions"}
+        with self.assertRaisesRegex(ValueError,"restrictions"):
+            checked_document(name,response)

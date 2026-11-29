@@ -27,6 +27,8 @@ PINS = {
     "Francesco Provenzale - La bisalba, ò vero, Offendere chi piu s'ama - dramma in musica - libretto (IA labisalbaoveroof20unse).pdf": {
         "directory": "c/c5",
         "minute": "2020-10-27T03:21",
+        "sha1": "23882879db263ee157fd88e9b227b4282b74ea29",
+        "reviewed_author_category": "Category:Files with no machine-readable author",
         "pages": 86,
         "page": 3,
         "author": "Lodovico Cavallo (stampatore)",
@@ -105,6 +107,11 @@ def checked_document(name, response):
     # API pagecount is optional; validate the actual PDF locally before rendering.
     # Both reviewed Commons pages explicitly show PD-old-100-expired and CC-PD-Mark.
     # A missing optional field must not be confused with a conflicting rights claim.
+    # The 1667 Provenzale scan has no machine-readable author (Commons oldid 1259820338).
+    # Only the exact independently reviewed checksum can use the manually attributed printer.
+    blocked = categories & REVIEW_CATEGORIES
+    if pin.get("reviewed_author_category") and pin.get("sha1") == digest:
+        blocked.discard(pin["reviewed_author_category"])
     checks = {
         "original_url": exact_url(info.get("url"),url,allow_tracking=True),
         "source_url": exact_url(info.get("descriptionurl"),source),
@@ -117,7 +124,7 @@ def checked_document(name, response):
         "copyrighted": field("Copyrighted").casefold() == "false",
         "license_short_name": field("LicenseShortName").casefold() in {"public domain","public domain mark","pdm"},
         "license_url": field("LicenseUrl").rstrip("/") in {"", PD_URL.rstrip("/")},
-        "restrictions": not field("Restrictions") and not categories & REVIEW_CATEGORIES,
+        "restrictions": not field("Restrictions") and not blocked,
         "pd_category": bool(categories & ({"Category:PD-old-100-expired", PD_MARK_CATEGORY} | ({pin["category"]} if pin.get("category") else set()))),
     }
     failed = [name for name, ok in checks.items() if not ok]

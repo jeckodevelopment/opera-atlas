@@ -215,6 +215,30 @@
       "kind": "archival_document",
       "alt": "Frontespizio del libretto La bisalba, Napoli 1667 — documento storico relativo a Francesco Provenzale, non ritratto",
       "composer_id": "oa-c-000027"
+    },
+    "https://operaroma.b-cdn.net/wp-content/uploads/2025/08/PIRANDELLO-5-Foto-pulita-130x95.jpg": {
+      "file": "Luigi Pirandello 01.jpg",
+      "kind": "literary_source_portrait",
+      "alt": "Ritratto di Luigi Pirandello di Mario Nunes Vais — autore delle opere letterarie alla base di La vita nuda, non fotografia della produzione",
+      "work_id": "oa-w-000141"
+    },
+    "https://www.haydn.it/wp-content/uploads/2026/03/Note-to-a-friend_Luca-Del-Pia_5.jpg": {
+      "file": "Ryunosuke Akutagawa 01.jpg",
+      "kind": "literary_source_portrait",
+      "alt": "Ritratto di Ryūnosuke Akutagawa pubblicato sulla rivista Historical Photograph, settembre 1927 — autore dei testi alla base dell'opera",
+      "work_id": "oa-w-000143"
+    },
+    "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-ALPHA-REGIO-YOUNG-1080x1080-PICCOLO-ORSO.png": {
+      "file": "Polar bear (Ursus) maritimus female with its cub, Svalbard (2).jpg",
+      "kind": "subject_illustration",
+      "alt": "Orsi polari sul ghiaccio marino alle Svalbard — immagine naturalistica del tema ambientale dell'opera, non fotografia di scena",
+      "work_id": "oa-w-000105"
+    },
+    "https://www.fondazionepergolesispontini.com/wp-content/uploads/2026/06/Lesecuzione_1024x768.jpg": {
+      "file": "Set by Hohenstein for Act 2 of Tosca 1900.jpg",
+      "kind": "related_historical_work",
+      "alt": "Bozzetto di Adolfo Hohenstein per il secondo atto di Tosca, 1900 — riferimento all'opera di Puccini, non allestimento di L'esecuzione",
+      "work_id": "oa-w-000095"
     }
   }
 }
