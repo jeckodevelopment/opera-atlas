@@ -26,6 +26,7 @@ directorySEO(config[section][0],config[section][1],
 document.querySelectorAll(".primary-nav a, .mobile-nav a").forEach(link=>{
   if(link.getAttribute("href")==="./directory.html?section="+section)link.setAttribute("aria-current","page");
 });
+document.body.dataset.atlasDirectory=section;
 const grid=document.getElementById("directory-grid");
 const search=document.getElementById("directory-search");
 const status=document.getElementById("directory-status");
@@ -88,7 +89,7 @@ function render(){
     const heading=node("h2"),link=node("a",null,item.title);link.href=item.url;heading.append(link);
     card.append(heading,node("p",null,item.subtitle));
     if(item.description)card.append(node("p","directory-description",item.description));
-    const action=node("a","detail-link",section==="opere"?"Scopri l’opera":section==="festival"?"Esplora il festival":"Scopri il teatro");
+    const action=node("a","detail-link",section==="opere"?"Scopri l’opera":section==="festival"?(params.get("id")?"Scopri la produzione":"Esplora il festival"):"Scopri il teatro");
     action.href=item.url;card.append(action);grid.append(card);
   }
   if(!filtered.length){
@@ -107,7 +108,7 @@ async function initialize(){
       const focus=params.get("id");
       festivalListings=records.map(item=>{
         const associated=data.performances.filter(e=>item.staging_ids.includes(e.staging_id));
-        const future=associated.filter(e=>e.local_date>=todayItaly());
+        const future=associated.filter(e=>e.local_date>=todayItaly() && ["announced","confirmed"].includes(e.status));
         return {item,associated,future};
       });
       if(focus){
@@ -123,7 +124,9 @@ async function initialize(){
           new URL("./directory.html?section=festival&id="+encodeURIComponent(x.id),document.baseURI).href);
         document.getElementById("directory-title").textContent=x.name;
         document.getElementById("directory-desc").textContent=x.description||x.city+" · "+x.region;
+        document.body.dataset.atlasDirectory="festival-detail";
         search.hidden=true;
+        const searchLabel=search.closest("label");if(searchLabel)searchLabel.hidden=true;
         if(x.photo_file && x.photo_source_url){
           const cover=node("figure","festival-cover-figure theatre-cover-figure");
           const photo=imageFor({title:x.name,city:x.city,imageKind:"festival",
@@ -136,7 +139,8 @@ async function initialize(){
           attribution.href=x.photo_source_url;
           attribution.target="_blank";attribution.rel="noopener noreferrer";
           caption.append(attribution);cover.append(caption);
-          grid.before(cover);
+          const intro=document.querySelector("#directory-content .intro");
+          if(intro)intro.before(cover);else grid.before(cover);
         }
         const official=node("a","detail-link","Visita il sito del festival");
         official.href=x.official_url;official.target="_blank";official.rel="noopener noreferrer";
@@ -153,6 +157,10 @@ async function initialize(){
           const label="Prossima recita "+dateLabel(next.local_date);
           entries.push({url,title:event.title,subtitle:event.venue+" · "+event.municipality+" · "+label,city:event.municipality,imageKind:event.program_id?"program":"work",programEvent:event,work_slug:event.work_slug,work_id:event.work_id,composer:event.composer});
         }
+        const summary=node("section","atlas-festival-summary");
+        summary.append(node("p","atlas-festival-location",[x.city,x.region].filter(Boolean).join(" · ")),node("p","staging-summary",stages.size+" produzioni in programma · "+found.future.length+" recite future"));
+        const heading=node("h2","atlas-festival-programme-title","Produzioni in programma");heading.id="programma-festival";
+        summary.append(heading);grid.before(summary);
         const footer=node("section","official-links");footer.append(node("h2",null,"Informazioni e biglietti"),official);grid.after(footer);
         if(!entries.length)status.textContent="Nessuna opera attualmente in programma.";
       }else{

@@ -350,12 +350,24 @@ function arrangeWorkOverview(event) {
 // Composer relationships use the stable published integration IDs, never a
 // title-only or fuzzy match. If the companion index is unavailable, the work
 // itself remains fully readable and its performance calendar is unchanged.
+// Prefer the same-origin integration index; the independently published
+// canonical JSON is the fallback when the static frontend does not carry it.
+async function loadComposerIndex(){
+  for(const url of [new URL("integrations/v1/entities.json",document.baseURI).href,
+    "https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/integrations/v1/entities.json"]){
+    try{
+      const response=await fetch(url);
+      if(!response.ok)continue;
+      const index=await response.json();
+      if(index?.schema_version===1 && Array.isArray(index.entities))return index;
+    }catch(error){console.warn("Composer index endpoint unavailable",error);}
+  }
+  throw Error("Composer index unavailable");
+}
 async function appendComposerContext(event, futureEvents, allWorks){
   if(!event.work_id)return;
   try{
-    const response=await fetch(new URL("integrations/v1/entities.json",document.baseURI));
-    if(!response.ok)return;
-    const index=await response.json();
+    const index=await loadComposerIndex();
     if(index.schema_version!==1 || !Array.isArray(index.entities))return;
     const opera=index.entities.find(e=>e.type==="opera" && e.id===event.work_id);
     if(!opera || !Array.isArray(opera.composer_ids))return;
@@ -388,6 +400,7 @@ async function appendComposerContext(event, futureEvents, allWorks){
       }
       const body=node("div","atlas-composer-copy");
       body.append(node("p","eyebrow","Il compositore"),node("h2",null,composer.title));
+      if(/^oa-c-\d{6}$/.test(id))body.append(link("Scopri il compositore",composerDetailURL(id),"atlas-composer-profile-link"));
       const relatedIds=new Set(related.map(w=>w.id));
       const upcoming=new Set();
       for(const e of futureEvents){
@@ -493,6 +506,7 @@ function stagingGroup(events,owner) {
     ? first.venue+" · "+first.municipality
     : first.title,window.OperaAtlasCatalog.urls(first).staging,""));
   section.append(heading);
+  if(owner==="composer")section.append(node("p","staging-composer",first.venue+" · "+first.municipality));
   if(first.project_name)section.append(node("p","staging-composer",first.project_name+" · Produzione itinerante"));
   if(owner==="venue" && first.composer)section.append(node("p","staging-composer",first.composer));
   section.append(dateSelector(events));
@@ -548,6 +562,90 @@ function resolve(events,venues=[],works=[]) {
   }
   return {kind:null,events:[]};
 }
+function composerDetailURL(id){
+  return root+"detail.html?type=composer&key="+encodeURIComponent(id);
+}
+async function renderComposerDetail(id,data,events){
+  if(!/^oa-c-\d{6}$/.test(id)){missing("Compositore non disponibile.");return;}
+  let index;
+  try{
+    index=await loadComposerIndex();
+  }catch(error){
+    console.warn("Composer index unavailable",error);
+    missing("La scheda del compositore non è momentaneamente disponibile.");return;
+  }
+  const entities=index?.schema_version===1 && Array.isArray(index.entities)?index.entities:[];
+  const composer=entities.find(e=>e.type==="composer" && e.id===id);
+  if(!composer || typeof composer.title!=="string" || !composer.title.trim()){
+    missing("Compositore non disponibile.");return;
+  }
+  document.getElementById("atlas-prerender")?.remove();
+  document.body.dataset.atlasDetail="composer";
+  kind.textContent="Compositore";
+  title.textContent=composer.title;
+  const ids=new Set(entities.filter(e=>e.type==="opera" && Array.isArray(e.composer_ids) &&
+    e.composer_ids.includes(id)).map(e=>e.id));
+  const works=(data.works||[]).filter(w=>ids.has(w.id) && /^[a-z0-9-]+$/.test(w.route_slug||w.slug||""));
+  const future=events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status) &&
+    (ids.has(e.work_id)||(e.program_work_ids||[]).some(w=>ids.has(w))));
+  subtitle.textContent=works.length+" opere nel repertorio Atlas · "+future.length+" recite in programma";
+  const panel=node("section","atlas-composer-profile");
+  const portrait=composer.image;
+  if(portrait && portrait.media_kind!=="archival_document" && typeof portrait.alt==="string" && safeSource(portrait.source_url)){
+    try{
+      const src=new URL(portrait.url,document.baseURI);
+      if(src.origin===window.location.origin && src.pathname.startsWith(root+"assets/")){
+        const figure=node("figure","atlas-composer-profile-portrait");
+        const photo=node("img");photo.alt=portrait.alt;photo.src=src.href;photo.decoding="async";
+        const caption=node("figcaption","work-image-credit");
+        const credit=link(portrait.credit||"Fonte del ritratto",safeSource(portrait.source_url),"");
+        credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);figure.append(photo,caption);panel.append(figure);
+        photo.addEventListener("error",()=>figure.remove(),{once:true});
+      }
+    }catch{/* No speculative or external portrait fallback. */}
+  }
+  const copy=node("div","atlas-composer-profile-copy");
+  const intro=document.querySelector(".detail-intro");
+  if(intro)copy.append(intro);
+  if(Array.isArray(composer.aliases) && composer.aliases.some(a=>typeof a==="string"&&a.trim())){
+    copy.append(node("p","atlas-composer-aliases","Conosciuto anche come "+composer.aliases.filter(a=>typeof a==="string"&&a.trim()).join(" · ")));
+  }
+  const metrics=node("div","atlas-detail-metrics");
+  for(const [label,value] of [["Opere",works.length],["Produzioni in programma",new Set(future.map(e=>e.production_group_id||e.staging_id||window.OperaAtlasCatalog.urls(e).staging)).size],["Recite in programma",future.length]]){
+    const cell=node("div");cell.append(node("strong",null,String(value)),node("span",null,label));metrics.append(cell);
+  }
+  copy.append(metrics);panel.append(copy);content.append(panel);
+  const repertoire=node("section","atlas-composer-repertoire");
+  repertoire.append(node("h2",null,"Le opere nel repertorio"));
+  const cards=node("div","atlas-composer-repertoire-grid");
+  const active=new Set(future.flatMap(e=>[e.work_id,...(e.program_work_ids||[])]));
+  for(const work of works.sort((a,b)=>Number(active.has(b.id))-Number(active.has(a.id))||a.title.localeCompare(b.title,"it"))){
+    const card=node("article","atlas-composer-work");
+    const href=root+"opere/"+(work.route_slug||work.slug)+"/";
+    const cover=editorialImage("work",{title:work.title,composer:work.composer,work_id:work.id,work_slug:work.slug});
+    card.append(cover,link(work.title,href,"atlas-composer-work-title"));
+    if(active.has(work.id))card.append(node("span","atlas-upcoming-label","In programma"));
+    cards.append(card);
+  }
+  if(!works.length)repertoire.append(node("p","empty","Non risultano opere pubblicate in Atlas."));
+  else repertoire.append(cards);
+  content.append(repertoire);
+  document.querySelector(".detail-related h2").textContent="Opere in scena";
+  for(const group of grouping(future))stagingGroup(group,"composer");
+  if(!future.length)results.append(node("p","empty","Non risultano prossime rappresentazioni in programma."));
+  const canonical=new URL(composerDetailURL(id),location.origin).href;
+  const description="Le opere di "+composer.title+" nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia.";
+  document.title=composer.title+" — Opera+ Atlas";
+  for(const [selector,value] of [['meta[name="description"]',description],['meta[property="og:title"]',document.title],['meta[property="og:description"]',description],['meta[property="og:url"]',canonical],['meta[name="twitter:title"]',document.title],['meta[name="twitter:description"]',description]]){
+    const tag=document.head.querySelector(selector);if(tag)tag.content=value;
+  }
+  let canonicalTag=document.head.querySelector('link[rel="canonical"]');
+  if(!canonicalTag){canonicalTag=node("link");canonicalTag.rel="canonical";document.head.append(canonicalTag);}
+  canonicalTag.href=canonical;
+  const structured=node("script");structured.type="application/ld+json";
+  structured.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Person","name":composer.title,"url":canonical});document.head.append(structured);
+}
+
 async function initialize() {
   try {
     const data=await window.OperaAtlasCatalog.load();
@@ -555,6 +653,10 @@ async function initialize() {
 
     if(data.warning)status.textContent="Alcuni aggiornamenti non sono momentaneamente disponibili.";
     const events=data.performances.filter(validEvent);
+    const query=new URLSearchParams(window.location.search);
+    if(pathnameIsLegacy() && query.get("type")==="composer"){
+      await renderComposerDetail(query.get("key")||"",data,events);return;
+    }
     const venues=await window.OperaAtlasCatalog.venues();
     const selected=resolve(events,venues,data.works||[]);
     if(!selected.kind || (!selected.events.length && !(selected.kind==="venue" && selected.venue) && !(selected.kind==="work" && selected.work))) {
@@ -604,9 +706,9 @@ async function initialize() {
       theatreProfile=selected.venue
         ? await appendTheatreProfile(first,selected.venue)
         : await appendTheatreProfile(first);
+      const active=future.filter(e=>["announced","confirmed"].includes(e.status));
       if(selected.events.length)content.append(node("p","staging-summary",
-        grouping(selected.events).length+" messe in scena · "+
-        selected.events.length+" repliche"));
+        grouping(active).length+" produzioni in programma · "+active.length+" recite future"));
 
       for(const group of grouping(future))stagingGroup(group,"venue");
       if(!future.length){
@@ -697,6 +799,17 @@ async function initialize() {
       }
       content.prepend(figure);
       content.classList.add("production-detail");
+      const intro=document.querySelector(".detail-intro");
+      if(intro)figure.after(intro);
+      const programme=document.querySelector(".detail-related");programme.id="date-produzione";
+      const actions=node("div","atlas-production-actions");
+      const active=future.filter(e=>["announced","confirmed"].includes(e.status));
+      if(active.length){
+        const days=[...new Set(active.map(e=>e.local_date))].sort();
+        actions.append(node("p","atlas-production-dates",dateLabel(days[0])+(days.length>1?" – "+dateLabel(days[days.length-1]):"")+" · "+active.length+" recite in programma"));
+        actions.append(link("Vai alle recite",detailFragment("date-produzione"),"atlas-solid-action"));
+      }
+      if(intro)intro.append(actions);
     }
     else {
       const venueImageEvent={
@@ -723,6 +836,20 @@ async function initialize() {
         venuePicture.addEventListener("error",()=>{caption.remove();},{once:true});
       }
       content.prepend(figure);
+      const intro=document.querySelector(".detail-intro");
+      if(intro)figure.after(intro);
+      const actions=node("div","atlas-venue-actions");
+      const website=safeSource(theatreProfile?.website||selected.venue?.website);
+      if(website){
+        const a=link("Sito ufficiale",website,"atlas-outline-action");a.target="_blank";a.rel="noopener noreferrer";actions.append(a);
+      }
+      const map=content.querySelector(".theatre-location a");
+      if(map){const a=map.cloneNode(true);a.textContent="Mappa";a.className="atlas-outline-action";actions.append(a);}
+      const programme=document.querySelector(".detail-related");programme.id="programma-teatro";
+      const calendar=link("Programma",detailFragment("programma-teatro"),"atlas-solid-action");actions.append(calendar);
+      if(intro)intro.append(actions);
+      const history=content.querySelector(".theatre-history");
+      if(history){history.id="storia-teatro";actions.append(link("Storia",detailFragment("storia-teatro"),"atlas-outline-action"));}
     }
     if(selected.kind==="work")appendComposerContext(first,events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status)),data.works||[]);
     if(selected.events.length)sourceLinks(selected.events,selected.kind,theatreProfile);

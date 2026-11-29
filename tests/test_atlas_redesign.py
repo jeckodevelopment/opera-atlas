@@ -72,5 +72,55 @@ assert.deepEqual(futureCatalogCounts(events,"2027-01-01",urls),{productions:0,pe
         self.assertIn('window.location.pathname+window.location.search+"#"+id',js)
         self.assertIn('image.addEventListener("error",()=>figure.remove()',js)
 
+    def test_composer_and_venue_profiles_preserve_canonical_relationships(self):
+        js=(SITE/"detail.js").read_text()
+        directory=(SITE/"directory.js").read_text()
+        css=(SITE/"styles.css").read_text()
+        self.assertIn('detail.html?type=composer&key=',js)
+        self.assertIn('await renderComposerDetail(query.get("key")||"",data,events)',js)
+        self.assertIn('e.type==="composer" && e.id===id',js)
+        self.assertIn('e.composer_ids.includes(id)',js)
+        self.assertIn('(e.program_work_ids||[]).some(w=>ids.has(w))',js)
+        self.assertIn('src.origin===window.location.origin && src.pathname.startsWith(root+"assets/")',js)
+        self.assertIn('stagingGroup(group,"composer")',js)
+        self.assertIn('detailFragment("programma-teatro")',js)
+        self.assertIn('detailFragment("date-produzione")',js)
+        self.assertIn('map.cloneNode(true)',js)
+        self.assertIn('location.replace(canonical.href)',directory)
+        self.assertIn('for(const event of found.future)',directory)
+        self.assertIn('intro.before(cover)',directory)
+        self.assertIn('["announced","confirmed"].includes(e.status)',directory)
+        self.assertIn('.atlas-composer-profile',css)
+        self.assertIn('body[data-atlas-directory="festival-detail"]',css)
+
+    @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
+    def test_composer_index_fallback_and_validation(self):
+        js=(SITE/"detail.js").read_text()
+        start=js.index("async function loadComposerIndex()")
+        end=js.index("async function appendComposerContext(",start)
+        program=js[start:end]+"""
+const assert=require("node:assert/strict");
+global.document={baseURI:"https://example.org/atlas/"};
+(async()=>{
+  const valid={schema_version:1,entities:[{type:"composer",id:"oa-c-000001"}]};
+  let requests=[];
+  global.fetch=async url=>{
+    requests.push(url);
+    if(requests.length===1)return {ok:true,json:async()=>({schema_version:99,entities:[]})};
+    return {ok:true,json:async()=>valid};
+  };
+  assert.deepEqual(await loadComposerIndex(),valid);
+  assert.equal(requests[0],"https://example.org/atlas/integrations/v1/entities.json");
+  assert.equal(requests.length,2);
+  assert.ok(requests[1].endsWith("/public/integrations/v1/entities.json"));
+  global.fetch=async()=>({ok:true,json:async()=>valid});
+  assert.deepEqual(await loadComposerIndex(),valid);
+  global.fetch=async()=>({ok:false});
+  await assert.rejects(loadComposerIndex(),/Composer index unavailable/);
+})().catch(e=>{console.error(e);process.exitCode=1;});
+"""
+        result=subprocess.run(["node","-e",program],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+
 if __name__=="__main__":
     unittest.main()
