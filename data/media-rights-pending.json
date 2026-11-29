@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "baseline_archive_entries": 269,
+  "commons": {
+    "Pears death in venice.jpg": {
+      "decision": "permission_required",
+      "reason": "US public-domain evidence alone does not establish Italian reuse.",
+      "source": "https://commons.wikimedia.org/wiki/File:Pears_death_in_venice.jpg"
+    },
+    "Photo Milan. Teatro alla Scala, 1956-57 season. Final scene of Dialogues of the Carmelites, opera by Francis Poulenc. 1957 - Touring Club Italiano 04 1998.jpg": {
+      "decision": "permission_required",
+      "reason": "Confirm photographic scope of VRT permission.",
+      "source": "https://commons.wikimedia.org/wiki/File:Photo_Milan._Teatro_alla_Scala%2C_1956-57_season._Final_scene_of_Dialogues_of_the_Carmelites%2C_opera_by_Francis_Poulenc._1957_-_Touring_Club_Italiano_04_1998.jpg"
+    },
+    "Portrait of Samuel Barber LCCN2004662567.jpg": {
+      "decision": "permission_required",
+      "reason": "Territorial rights and integrity conditions need confirmation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Samuel_Barber_LCCN2004662567.jpg"
+    },
+    "Ralph Benatzky (1884-1957).jpg": {
+      "decision": "permission_required",
+      "reason": "EU anonymous-work status; public archive redistribution eligibility unresolved.",
+      "source": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg"
+    }
+  },
+  "external": {
+    "https://www.comune.roma.it/web-resources/cms/images/teatro_nazionale_d0.jpg": {
+      "entity_id": "oa-vd-000056",
+      "subject": "Teatro Nazionale",
+      "source": "https://www.operaroma.it/luoghi/teatro-nazionale/",
+      "credit": "Roma Capitale — fotografia del Teatro Nazionale (fonte istituzionale)",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.tp24.it/immagini_articoli/05-05-2023/1683241767-0-trapani-riaperto-il-teatro-pardo-a-che-punto-sono-i-lavori-al-tito-marrone.jpg": {
+      "entity_id": "oa-vd-000070",
+      "subject": "Teatro M° Tonino Pardo",
+      "source": "https://www.constp.it/evento/concerto-di-inaugurazione-anno-accademico-2025-2026/",
+      "credit": "TP24 — fotografia pubblicata il 5 maggio 2023",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.quirinale.it/APIRed/api/media/static/6080": {
+      "entity_id": "oa-c-000038",
+      "subject": "Giovanni Sollima",
+      "source": "https://www.quirinale.it/it/foto/maestro-giovanni-sollima-durante-prove-concerto-per-festa-nazionale-repubblica-onore-corpo-diplomatico-accreditato-presso-stato-italiano",
+      "credit": "Presidenza della Repubblica — Quirinale, 31 maggio 2017. Uso informativo non commerciale, immagine integra; consultare le condizioni della fonte.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg": {
+      "entity_id": "oa-c-000058",
+      "subject": "Orazio Sciortino",
+      "source": "https://www.oraziosciortino.com/media/",
+      "credit": "© Marco Perulli — fotogalleria ufficiale di Orazio Sciortino, materiale per stampa e media.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://ownetic.com/news/wp-content/uploads/2013/02/zygmunt-krauze-hong-kong-chiny-2013-02-12.jpg": {
+      "entity_id": "oa-c-000071",
+      "subject": "Zygmunt Krauze",
+      "source": "https://ownetic.com/news/2013/02/14/memories-of-the-east-zygmunt-krauze-chiny/",
+      "credit": "Materiali stampa — Ownetic / archivio O.pl, 14 febbraio 2013; fotografo non indicato. Fonte editoriale; nessuna licenza libera dichiarata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.giovaniartisti.it/sites/default/files/styles/artisti_full/public/artisti/aloisi-gaia/gaia-aloisi0.png?h=5871340f&itok=uJcpNeYj": {
+      "entity_id": "oa-c-000032",
+      "subject": "Gaia Aloisi",
+      "source": "https://www.giovaniartisti.it/artista/aloisi-gaia",
+      "credit": "Gaia Aloisi — Associazione per il Circuito dei Giovani Artisti Italiani (GAI); fotografo non indicato. Riproduzione secondo le note legali della fonte, senza modifiche; rispettare eventuali diritti di terzi.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.teatrolafenice.it/wp-content/uploads/2026/05/IMG_8887-scaled.jpg": {
+      "entity_id": "oa-c-000018",
+      "subject": "Davide Tramontano",
+      "source": "https://www.teatrolafenice.it/event/premio-una-vita-nella-musica-2026/",
+      "credit": "© Ufficio stampa Fondazione Teatro La Fenice — Premio Una vita nella musica Giovani, 3 maggio 2026. Fotografia documentaria dell'area stampa; uso editoriale nel contesto della premiazione, non licenza libera.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://immagini.unionesarda.it/version/c%3AZDhmNzY0ODctMTg0MS00%3AMTkzOWEyZTAtY2I4OC00/image.webp?f=3%3A2&q=0.75&w=3840": {
+      "entity_id": "oa-c-000016",
+      "subject": "Daniele Furlati",
+      "source": "https://www.unionesarda.it/cultura/creuza-de-ma-chiude-la-sua-19-edizione-a-cagliari-due-giorni-di-cinema-muto-e-musica-dal-vivo-f1duczxa",
+      "credit": "Foto ufficio stampa — Creuza de Mà 2025, pubblicata da L’Unione Sarda; fotografo non indicato. Fonte editoriale, nessuna licenza libera dichiarata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://levivier.ca/sites/default/files/styles/mt_member_photo/public/fiches-individuelles/Alessandro%20Solbiati.jpg.webp?itok=sA4aMc_A": {
+      "entity_id": "oa-c-000002",
+      "subject": "Alessandro Solbiati",
+      "source": "https://levivier.ca/en/artists/alessandro-solbiati",
+      "credit": "Fotografo non indicato — Le Vivier. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://images.rockol.it/jmc7MmYUoenwfYwoWFXuaGaMyFE%3D/1200x675/smart/rockol-img/img/foto/upload/carlo-galante.jpg": {
+      "entity_id": "oa-c-000012",
+      "subject": "Carlo Galante",
+      "source": "https://www.rockol.it/news-736812/il-disco-del-giorno-carlo-galante-yeliel",
+      "credit": "Fotografo non indicato — Rockol. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp": {
+      "entity_id": "oa-c-000026",
+      "subject": "Francesco Filidei",
+      "source": "https://www.opera-comique.com/en/francesco-filidei",
+      "credit": "Olivier Roller — Opéra-Comique. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://finnegans.it/wp-content/uploads/2021/06/thumbnail-1.jpg": {
+      "entity_id": "oa-c-000057",
+      "subject": "Nicola Sani",
+      "source": "https://finnegans.it/veneto-contemporanea-unesposizione-di-suoni-e-linguaggi-testo-di-arianna-niero/",
+      "credit": "OPV Press — Finnegans / OPV Press. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://kirart.org/wp-content/uploads/2018/02/GALLERY1-683x1024.jpg": {
+      "entity_id": "oa-c-000019",
+      "subject": "Diana Buscemi",
+      "source": "https://kirart.org/team/diana-buscemi/",
+      "credit": "KirArt — profilo artistico di Diana Buscemi; fotografo non indicato. Immagine collegata alla fonte originale, nessuna licenza di riproduzione accertata.",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Vanessa_2560-x-1440.webp": {
+      "entity_id": "oa-w-000041",
+      "subject": "Grafica ufficiale del Teatro Comunale di Bologna per Vanessa di Samuel Barber, stagione 2027",
+      "source": "https://www.tcbo.it/evento/opera/vanessa-2027/",
+      "credit": "Teatro Comunale di Bologna, materiale ufficiale di stagione 2027",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Accabadora_2560-x-1440.webp": {
+      "entity_id": "oa-w-000044",
+      "subject": "Grafica ufficiale del Teatro Comunale di Bologna per Accabadora di Francesco Filidei, stagione 2027",
+      "source": "https://www.tcbo.it/evento/opera/accabadora-2027/",
+      "credit": "Teatro Comunale di Bologna, materiale ufficiale di stagione 2027",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.ticketone.it/obj/media/IT-eventim/teaser/evo/artwork/2027/code-unknow-biglietti.jpg": {
+      "entity_id": "oa-w-000074",
+      "subject": "Immagine promozionale di Code: Unknown di Nicola Sani, Teatro dell'Opera di Roma",
+      "source": "https://www.operaroma.it/spettacoli/code-unknown/",
+      "credit": "Immagine promozionale dell'evento pubblicata da TicketOne",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-ALPHA-1080x1080-VELENO.png": {
+      "entity_id": "oa-w-000081",
+      "subject": "Grafica originale dell’opera Veleno di Gaia Aloisi, con una V e una mano che versa veleno",
+      "source": "https://www.iteatri.re.it/spettacolo/veleno/",
+      "credit": "Grafica ufficiale Veleno, Fondazione Teatro Regio di Parma, coproduttore dell’opera",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.teatromassimobellini.it/media/2026/11/PHOTO-2026-Orso.jpg": {
+      "entity_id": "oa-w-000082",
+      "subject": "Locandina ufficiale Le nozze dell’orso, musica di Joe Schittino, Teatro Sangiorgi",
+      "source": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
+      "credit": "Manifesto originale ufficiale di Le nozze dell’orso, Teatro Massimo Bellini / Teatro Sangiorgi, novembre 2026",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_DOVE_NASCE_IL_MELOGRANO.png": {
+      "entity_id": "oa-w-000103",
+      "subject": "Immagine della produzione di DOVE NASCE IL MELOGRANO",
+      "source": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
+      "credit": "Immagine della produzione dal sito ufficiale del teatro",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://teatripiacenza.it/wp-content/uploads/2025/05/Callas-e-Pasolini.jpg": {
+      "entity_id": "oa-w-000104",
+      "subject": "Illustrazione ufficiale di Cronaca di un amore. Callas e Pasolini",
+      "source": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini",
+      "credit": "Immagine dell'opera sul sito della Fondazione Teatri di Piacenza, coproduttrice",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-19.jpg": {
+      "entity_id": "oa-w-000116",
+      "subject": "Locandina Fuori Fuoco di Diana Buscemi",
+      "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Fuori Fuoco, 2026",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.lugliomusicale.it/public/828w/260617-lug-manifesti-generale-17.jpg": {
+      "entity_id": "oa-w-000117",
+      "subject": "Locandina Ghost Cafè di Carlo Galante",
+      "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Ghost Cafè, 2026",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-16.jpg": {
+      "entity_id": "oa-w-000119",
+      "subject": "Locandina Magic Words Circus di Orazio Sciortino",
+      "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Magic Words Circus, 2026",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.haydn.it/wp-content/uploads/2026/03/Note-to-a-friend_Luca-Del-Pia_5.jpg": {
+      "entity_id": "oa-w-000143",
+      "subject": "Fotografia di scena di Note to a Friend, produzione Haydn 2026",
+      "source": "https://www.haydn.it/eventi/note-to-a-friend-2",
+      "credit": "Luca Del Pia — Fondazione Haydn di Bolzano e Trento",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg": {
+      "entity_id": "oa-w-000148",
+      "subject": "Prima pagina della partitura manoscritta di Il trionfo del Tempo e del Disinganno HWV 46a, non una locandina della produzione romana del 2026.",
+      "source": "https://www.operaroma.it/spettacoli/il-trionfo-del-tempo-e-del-disinganno/",
+      "credit": "British Library, Royal Music Collection, R.M.19.d.9 (copia manoscritta, circa 1710); riproduzione storica pubblicata su Jaroussky Wiki, https://www.jarousskywiki.com/index.php?title=Il_trionfo_del_Tempo_e_del_Disinganno",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png": {
+      "entity_id": null,
+      "subject": "Grafica ufficiale di L’amor mio / Il tabarro",
+      "source": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
+      "credit": "Fondazione Teatro Carlo Coccia di Novara",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg": {
+      "entity_id": null,
+      "subject": "Manifesto ufficiale di L’opera (forse) / Infinito nero",
+      "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-opera-forse-di-francesco-filidei-infinito-nero-di-salvatore-sciarrino/",
+      "credit": "Ente Luglio Musicale Trapanese",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    },
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png": {
+      "entity_id": null,
+      "subject": "Grafica ufficiale di L’azzardo per un figlio / Il signor Bruschino",
+      "source": "https://www.fondazioneteatrococcia.it/stagione-26-dna-italia-azzardo-figlio-signor-bruschino.html",
+      "credit": "Fondazione Teatro Carlo Coccia di Novara",
+      "decision": "permission_required",
+      "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative."
+    }
+  }
+}

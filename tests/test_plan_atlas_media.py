@@ -24,6 +24,8 @@ class MediaPlanTests(unittest.TestCase):
             self.assertEqual(plan["resolutions"]["commons"]["Old.jpg"]["status"],"alternative_ready")
             self.assertEqual(plan["resolutions"]["external"][url]["status"],"alternative_ready")
             self.assertEqual(plan["resolutions"]["external"][other]["status"],"identity_review")
+            self.assertEqual(plan["pending_rights"]["external"][other]["review"]["decision"],"review_required")
+            self.assertNotIn(url,plan["pending_rights"]["external"])
             self.assertEqual(len(plan["credits"]),1)
             self.assertEqual(len(plan["credits"]["New.jpg"]["uses"]),2)
             with patch("scripts.plan_atlas_media.manifest",return_value={"New.jpg":record,"Old.jpg":record}), patch("scripts.plan_atlas_media.validate"), patch("scripts.plan_atlas_media.inventory",return_value=inv):
