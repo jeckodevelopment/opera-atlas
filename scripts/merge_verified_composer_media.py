@@ -1,5 +1,6 @@
 """Extend reviewed composer media with newly archived, verified portraits."""
 import json
+import re
 from pathlib import Path
 from scripts.local_joomla_index import local_image, ROOT
 from scripts.refresh_composer_portraits import atomic_json
@@ -43,5 +44,27 @@ def merge(folder: Path, index=None):
             if record is not None:
                 portraits["portraits"][cid] = {**record, "url": record["path"],
                     "media_kind": "documentary_photo", "alt": source["alt"]}
+    # Provenzale: exact reviewed public-domain libretto page, not a portrait.
+    # The Atlas frontend can display this documentary fallback; Joomla stays unchanged.
+    cid = "oa-c-000027"
+    if cid not in portraits["portraits"]:
+        source = next((e.get("image") for e in index["entities"]
+                       if e.get("type") == "composer" and e.get("id") == cid), None)
+        expected_source = "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf"
+        expected_url = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf/page3-330px-Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf.jpg"
+        asset = registry["external"].get(expected_url)
+        if (isinstance(source, dict) and source.get("media_kind") == "archival_document"
+                and source.get("source_url") == expected_source and source.get("url") == expected_url
+                and isinstance(asset, dict) and asset.get("kind") == "archival_document"
+                and asset.get("source_url") == expected_source and asset.get("license") == "Public Domain"
+                and asset.get("usage_scope") == "general"
+                and asset.get("rights_evidence") == "reviewed_pd_document_page"
+                and asset.get("document_page") == 3
+                and all(asset.get(k) for k in ("author", "credit", "license_url", "alt"))):
+            relative = asset.get("path", "")
+            if (re.fullmatch(r"/atlas/assets/images/media/[0-9a-f]{64}\.webp", relative)
+                    and (folder / relative.removeprefix("/atlas/")).is_file()):
+                portraits["portraits"][cid] = {**source, **asset, "url": relative,
+                    "media_kind": "archival_document", "alt": source["alt"]}
     atomic_json(path, portraits)
     return portraits

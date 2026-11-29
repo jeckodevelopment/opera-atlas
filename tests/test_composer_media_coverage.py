@@ -18,15 +18,15 @@ class ComposerMediaCoverageTests(TestCase):
     def test_only_staged_assets_count_and_documents_distinct(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            asset = "/atlas/assets/images/media/test.jpg"
+            asset = "/atlas/assets/images/media/" + "a" * 64 + ".jpg"
             path = root / asset.removeprefix("/atlas/")
             path.parent.mkdir(parents=True)
             path.write_bytes(b"test")
             (root / "composer-local-media.json").write_text(json.dumps({"portraits": {
-                "a": {"path": asset, "media_kind": "portrait"},
+                "a": {"path": asset, "url": asset, "media_kind": "portrait"},
                 "b": {"path": "/atlas/assets/images/media/missing.jpg"}
             }}))
             (root / "media-local-resolutions.json").write_text(json.dumps({"commons": {}, "external": {}}))
-            registry = {"composers": [{"id":"a","name":"A"}, {"id":"b","name":"B"}]}
+            registry = {"composers": [{"id":"a","name":"A"}, {"id":"b","name":"B"}, {"id":"oa-c-000027","name":"Provenzale"}]}
             self.assertEqual(coverage(root, registry)["portrait"], ["A"])
-            self.assertEqual(coverage(root, registry)["missing"], ["B"])
+            self.assertEqual(coverage(root, registry)["missing"], ["B", "Provenzale"])

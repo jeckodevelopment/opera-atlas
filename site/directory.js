@@ -68,7 +68,7 @@ function dateLabel(d){return new Intl.DateTimeFormat("it-IT",{day:"numeric",mont
 function imageFor(item){
   if(item.composerEntity){
     const portrait=item.composerEntity.image;
-    try{const url=new URL(portrait.url,document.baseURI);if(url.origin===location.origin&&url.pathname.startsWith("/atlas/assets/")&&portrait.media_kind!=="archival_document"){const img=node("img","directory-image");img.src=url.href;img.alt=portrait.alt||"";img.loading="lazy";return img;}}catch{}
+    try{const url=new URL(portrait.url,document.baseURI);if(url.origin===location.origin&&url.pathname.startsWith("/atlas/assets/")){const img=node("img","directory-image");img.src=url.href;img.alt=portrait.alt||"";img.loading="lazy";return img;}}catch{}
     return null;
   }
   const images=window.OperaAtlasImages;
@@ -103,7 +103,7 @@ function render(){
     .sort((a,b)=>params.get("id")&&section==="festival"?0:(sort.value==="reverse"?-1:1)*a.title.localeCompare(b.title,"it"));
   for(const item of filtered){
     const card=node("article","directory-card");
-    if(item.composerEntity){const image=imageFor(item);if(image)card.append(image);else card.classList.add("atlas-composer-no-portrait");}else card.append(imageFor(item));
+    if(item.composerEntity){const image=imageFor(item);if(image){card.append(image);if(item.composerEntity.image?.media_kind==="archival_document")card.append(node("p","atlas-composer-document-caption","Documento storico"));}else card.classList.add("atlas-composer-no-portrait");}else card.append(imageFor(item));
     const heading=node("h2"),link=node("a",null,item.title);link.href=item.url;heading.append(link);
     card.append(heading,node("p",null,item.subtitle));
     if(item.description)card.append(node("p","directory-description",item.description));
