@@ -72,7 +72,7 @@ def stage_historical(destination, registry, *, download=None):
 
 def stage_institutional(destination, registry, *, download=None):
     """Stage exact selected editorial originals; never archive their bytes."""
-    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
     stage_dal_bianco(destination, registry, download=download)
 
@@ -311,3 +311,16 @@ def stage_dal_bianco(destination, registry, *, download=None):
         stage_selected_record(destination, registry, cid, record, download=download)
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"Dal Bianco portrait unavailable: {type(exc).__name__}: {str(exc)[:160]}")
+
+
+BALDUCCI = {
+    "id": "oa-c-000039",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.artearti.net/wp-content/uploads/2018/04/Miniatura_23.jpg",
+    "source_url": "https://www.archiviodellacomunicazione.it/sicap/OpereArte/600915/?WEB=museive",
+    "license": "Historical artwork — reproduction rights not independently established",
+    "license_url": "https://www.artearti.net/musei/ritratti-in-miniatura-e-altre-memorie-di-epoca-napoleonica",
+    "usage": "noncommercial_editorial_selection",
+    "mode": "site_only_original"
+}
