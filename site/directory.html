@@ -35,8 +35,12 @@
 <main class="container" id="directory-content">
 <p class="breadcrumb"><a href="./">‹ Torna agli spettacoli</a></p>
 <section class="intro"><p class="eyebrow">OPERA+ ATLAS</p><h1 id="directory-title">Esplora il catalogo</h1><p id="directory-desc" class="lede">Il mondo dell’opera, da esplorare.</p></section>
+<div class="atlas-directory-toolbar" id="directory-toolbar">
 <label class="directory-search">Cerca nel catalogo <input type="search" id="directory-search" autocomplete="off" placeholder="Cerca per titolo, compositore, teatro o città"></label>
-<p id="directory-status" role="status" aria-live="polite"></p>
+<label id="directory-facet-label">Filtra <select id="directory-facet"><option value="">Tutti</option></select></label>
+<label>Ordina per <select id="directory-sort"><option value="name">Nome (A–Z)</option><option value="reverse">Nome (Z–A)</option></select></label>
+</div>
+<div class="atlas-directory-results"><p id="directory-status" role="status" aria-live="polite"></p><div id="directory-view" class="atlas-directory-view" role="group" aria-label="Visualizzazione catalogo"><button type="button" data-directory-view="grid" aria-pressed="true">Griglia</button><button type="button" data-directory-view="list" aria-pressed="false">Elenco</button></div></div>
 <div id="directory-grid" class="directory-grid"></div>
 
 </main>

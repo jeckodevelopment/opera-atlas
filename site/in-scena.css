@@ -59,3 +59,26 @@
 
 /* More prominent introductory eyebrow, scoped to In scena only. */
 .today-intro .eyebrow{font-size:clamp(14px,1.55vw,18px);font-weight:800;letter-spacing:.11em;line-height:1.4;margin-bottom:12px}
+
+/* Redesign 2.0 — national daily playbill, same editorial language as home. */
+#in-scena .today-intro.hero{isolation:isolate;display:block;min-height:245px;margin:0 calc(50% - 50vw);padding:30px max(23px,calc((100vw - 1170px)/2)) 65px;background:#400e19;color:#fff8ea}
+#in-scena .today-intro.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#330811 5%,#400e19f0 34%,#400e1975 72%,#400e1926)}
+#in-scena .today-hero-image{position:absolute;inset:0 0 0 auto;width:73%;height:100%;border-radius:0;z-index:-2;object-fit:cover}
+#in-scena .today-hero-copy{max-width:650px;position:relative}
+#in-scena .today-intro h1{color:#fff8ea;font-style:italic;margin:0 0 12px;line-height:1.08}
+#in-scena .today-intro h1::after{content:"";display:block;width:48px;height:3px;background:#dba23d;margin-top:12px}
+#in-scena .today-intro .eyebrow,#in-scena .today-date{color:#f3ce89}
+#in-scena .today-intro .lede{color:#fff8ea}
+#in-scena .today-toolbar{position:relative;margin:-35px 0 14px;background:#fffaf3;border-color:#e4d6c5;box-shadow:0 8px 24px #4a241414}
+#in-scena .today-toolbar-heading h2,#in-scena .today-results h2{color:var(--atlas-bordeaux);font-family:Georgia,serif}
+#in-scena .today-toolbar .today-day.selected{background:var(--atlas-ruby);border-color:var(--atlas-ruby);color:white}
+#in-scena .today-toolbar .today-reset{color:var(--atlas-ruby)}
+#in-scena .today-toolbar .today-search input,#in-scena .today-toolbar .today-filter select{background:#fffaf3;border-color:#ddcdb9}
+#in-scena .today-card{display:grid;grid-template-columns:minmax(90px,33%) minmax(0,1fr);background:#fffaf3;border-color:#e4d6c5;box-shadow:none}
+#in-scena .today-image{height:100%;min-height:170px}
+#in-scena .today-card-body{padding:14px;min-width:0}
+#in-scena .today-card h3{font:italic 600 clamp(19px,2vw,25px)/1.15 Georgia,serif}
+#in-scena .today-card h3 a,#in-scena .today-card .detail-link,#in-scena .today-hour{color:var(--atlas-ruby)}
+#in-scena .today-card .eyebrow{font-size:11px}
+#in-scena .today-no-image{font-size:13px;text-align:center}
+@media(max-width:700px){#in-scena .today-intro.hero{padding:24px 18px 57px;min-height:0}#in-scena .today-hero-image{width:100%}#in-scena .today-intro.hero::before{background:linear-gradient(90deg,#330811f5,#400e19cf 68%,#400e1970)}#in-scena .today-intro h1{font-size:36px}#in-scena .today-toolbar{margin-top:-30px}.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}

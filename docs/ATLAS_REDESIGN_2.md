@@ -37,3 +37,10 @@ I mockup sono riferimenti visivi e non fonti di dati. Nessuna cifra, data, fotog
 - Festival: scheda permanente con copertina, città e programma delle sole recite future attive; mantenuti redirect delle edizioni e crediti fotografici.
 - Produzioni, programmi e coproduzioni: manifesto non ritagliato, titolo, intervallo di date e accesso alle recite; calendario e collegamenti alle fonti invariati.
 - Directory e In scena: identità cromatica e tipografica comune; il redesign specifico delle liste, dei filtri e delle navigazioni resta da completare. Collaudo visuale e verifica effettiva dell'indice e dei ritratti in produzione restano necessari.
+
+## Lotto 3 – directory, In scena e URL compositori
+
+- Directory: ricerca testuale conservata, filtro compositore/regione, ordinamento alfabetico bidirezionale, griglia/elenco accessibili; teatri in elenco per impostazione iniziale. Conteggi delle recite attive da oggi in poi, incluse opere di programmi composti; le schede festival mantengono l'ordine del programma e nascondono i filtri generali.
+- In scena: hero fotografica bordeaux, filtro calendario in sovrapposizione, card compatte, menu mobile a sei voci; preservata la navigazione giorno per giorno e i filtri esistenti.
+- Compositori: URL canonico `/atlas/compositori/oa-c-000000/` (ID effettivo dell'indice pubblicato); le precedenti URL con query restano valide e vengono canonicalizzate dopo risoluzione. Sitemap e prerender derivano dallo stesso indice pubblicato. Nessuna modifica alle identità, né al motore di acquisizione, né all'Osservatorio. L'integration index non cambia URL in questo lotto, in attesa della verifica effettiva del deploy.
+- Verifica residua: rendering reale rispetto ai mockup desktop e mobile, asset localizzati, verifica dei link e dell'SFTP incrementale. Nessuna mappa interattiva nuova nella directory: è un intervento distinto dalla revisione grafica.

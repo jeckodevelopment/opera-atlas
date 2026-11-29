@@ -104,6 +104,19 @@ def png(path: Path) -> None:
            +chunk(b"IDAT",zlib.compress(scan,9))+chunk(b"IEND",b""))
     path.write_bytes(image)
 
+def published_composers(catalog: Path) -> list[dict]:
+    """Only canonical identities already published by the independent index."""
+    path = catalog.parent.parent / "integrations" / "v1" / "entities.json"
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("schema_version") != 1 or not isinstance(doc.get("entities"), list):
+        return []
+    return [e for e in doc["entities"] if isinstance(e, dict) and e.get("type") == "composer"
+            and isinstance(e.get("id"), str) and re.fullmatch(r"oa-c-\d{6}", e["id"])
+            and isinstance(e.get("title"), str) and e["title"].strip()]
+
+
 def sitemap(path: Path, catalog: Path) -> None:
     manifest=json.loads((catalog/"manifest.json").read_text(encoding="utf-8"))
     def channel(name):
@@ -124,6 +137,8 @@ def sitemap(path: Path, catalog: Path) -> None:
         slug=work.get("route_slug") or work.get("slug")
         if isinstance(slug,str) and SLUG.fullmatch(slug):
             urls.add(BASE+"opere/"+slug+"/")
+    for composer in published_composers(catalog):
+        urls.add(BASE+"compositori/"+composer["id"]+"/")
     for venue in venues:
         city,slug=venue.get("city_slug"),venue.get("slug")
         if all(isinstance(v,str) and SLUG.fullmatch(v) for v in (city,slug)):
