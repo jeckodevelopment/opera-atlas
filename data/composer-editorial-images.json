@@ -143,6 +143,19 @@
       "media_kind": "portrait",
       "usage": "public_source_editorial_link",
       "preserve_integrity": true
+    },
+    "oa-c-000039": {
+      "name": "Giuseppe Balducci",
+      "url": "https://www.artearti.net/wp-content/uploads/2018/04/Miniatura_23.jpg",
+      "source_url": "https://www.archiviodellacomunicazione.it/sicap/OpereArte/600915/?WEB=museive",
+      "author": "Maria Matilde Galvez della Sonora Capece Minutolo",
+      "credit": "Maria Matilde Galvez della Sonora Capece Minutolo, 1827 — Museo Correr, inv. Cl. II n. 0895; riproduzione Arte e Arti (mostra 2018). Ritratto attribuito a Giuseppe Balducci.",
+      "license": "Historical artwork — reproduction rights not independently established",
+      "license_url": "https://www.artearti.net/musei/ritratti-in-miniatura-e-altre-memorie-di-epoca-napoleonica",
+      "usage": "noncommercial_editorial_selection",
+      "media_kind": "portrait",
+      "alt": "Probabile ritratto di Giuseppe Balducci, miniatura del 1827",
+      "preserve_integrity": true
     }
   }
 }
