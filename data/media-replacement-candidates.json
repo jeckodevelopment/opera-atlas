@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "commons": {
+    "Arena di Verona esterno.jpg": [
+      {
+        "file": "Arena di Verona.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Arena_di_Verona.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Teatro Comunale Bolzano.jpg": [
+      {
+        "file": "Nuovo Teatro Comunale di Bolzano.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nuovo_Teatro_Comunale_di_Bolzano.jpg",
+        "declared_license": "CC BY-SA 3.0"
+      }
+    ],
+    "Teatro Massimo Bellini, Catania.jpg": [
+      {
+        "file": "Teatro Massimo Bellini Catania.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Teatro_Massimo_Bellini_Catania.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Teatro-la-fenice-sala.jpg": [
+      {
+        "file": "Interior of Teatro La Fenice-Venice.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Teatro_La_Fenice-Venice.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Lucchini-Bellini.jpg": [
+      {
+        "file": "Portrait de Bellini, Vincenzo, (1801-1835), (compositeur italien), PH47044 (1 of 2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47044_(1_of_2).jpg",
+        "declared_license": "CC0"
+      }
+    ],
+    "Don Carlos poster.png": [
+      {
+        "file": "Don Carlos first poster.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Carlos_first_poster.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Don Pasquale in London.png": [
+      {
+        "file": "1926-Don-Pasquale.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1926-Don-Pasquale.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Fidelio.jpg": [
+      {
+        "file": "1940-Fidelio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1940-Fidelio.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Giuseppe Verdi - Hippodrome Opera Company - Aida poster.jpg": [
+      {
+        "file": "Aida LCCN2004675379.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Aida_LCCN2004675379.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Giuseppe Verdi, Simon Boccanegra first edition libretto for the 1881 revision of the opera.jpg": [
+      {
+        "file": "Giuseppe Verdi, Simon Boccanegra first edition libretto for the 1881 revision of the opera - Restoration.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi%2C_Simon_Boccanegra_first_edition_libretto_for_the_1881_revision_of_the_opera_-_Restoration.jpg",
+        "declared_license": "Public Domain (territorial verification required)"
+      }
+    ]
+  }
+}
