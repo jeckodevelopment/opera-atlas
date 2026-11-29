@@ -123,6 +123,12 @@
         "source": "https://commons.wikimedia.org/wiki/File:La_buona_figliuola_-_drama_giccoso_(sic)_per_musica%2C_da_rappresentarsi_nel_Teatro_del_Falcone_nell'estate_dell'anno_1765_%E2%80%A6.jpg",
         "kind": "historical_libretto",
         "review_required": true
+      },
+      {
+        "file": "Piccinni - La buona figliuola - libretto, Rome 1760.pdf",
+        "source": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
+        "kind": "historical_libretto",
+        "review_required": true
       }
     ],
     "Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png": [
@@ -135,6 +141,12 @@
       {
         "file": "Vivaldi - La costanza trionfante - Artabano re de Parti - title page of the libretto, Venice 1718.png",
         "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_Artabano_re_de_Parti_-_title_page_of_the_libretto%2C_Venice_1718.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      },
+      {
+        "file": "Vivaldi - La costanza trionfante - libretto, Venice 1716.pdf",
+        "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
         "kind": "historical_libretto",
         "review_required": true
       }
@@ -176,6 +188,22 @@
         "file": "Engelbert Humperdinck Hänsel und Gretel Otto Böhler.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Engelbert_Humperdinck_H%C3%A4nsel_und_Gretel_Otto_B%C3%B6hler.jpg",
         "kind": "historical_illustration",
+        "review_required": true
+      }
+    ],
+    "\"Muddle instead of music\", Pravda.png": [
+      {
+        "file": "Lady Macbeth of the Mtsensk District.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lady_Macbeth_of_the_Mtsensk_District.jpg",
+        "kind": "production_photo",
+        "review_required": true
+      }
+    ],
+    "Fanciulla del West 1910.jpg": [
+      {
+        "file": "Enrico Caruso dans \"La fille du Far-West\", de Puccini - A. Bert - btv1b8416214x.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso_dans_%22La_fille_du_Far-West%22%2C_de_Puccini_-_A._Bert_-_btv1b8416214x.jpg",
+        "kind": "historical_photo",
         "review_required": true
       }
     ]
