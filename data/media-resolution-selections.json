@@ -138,6 +138,42 @@
       "kind": "historical_costume_design",
       "alt": "Figurino storico di Ivan Bilibin per Boris Godunov",
       "work_id": "oa-w-000063"
+    },
+    "https://www.festivaldellavalleditria.it/wp-content/uploads/2024/02/16.jpg": {
+      "file": "Lo schiavo di sua moglie.jpg",
+      "kind": "historical_production_photo",
+      "alt": "Scenografia di Salvo Lo Iacono per Lo schiavo di sua moglie, Teatro Massimo di Palermo, 1993",
+      "work_id": "oa-w-000118"
+    },
+    "https://opera.krakow.pl/media/spectacle_image/bona-finalny_detail_poster.jpg": {
+      "file": "Bona Sforza (PL MNK XII-537 2017 Overall).jpg",
+      "kind": "historical_subject",
+      "alt": "Ritratto storico della regina Bona Sforza, circa 1553–1556; soggetto dell’opera, non manifesto teatrale",
+      "work_id": "oa-w-000079"
+    },
+    "https://www.provincia.le.it/wp-content/uploads/2026/11/Locandina-PInocchio-240x300.png": {
+      "file": "Pinocchio visto da Enrico Mazzanti (1883).jpg",
+      "kind": "literary_source_illustration",
+      "alt": "Illustrazione di Enrico Mazzanti per il Pinocchio di Collodi, 1883; fonte letteraria, non locandina teatrale",
+      "work_id": "oa-w-000101"
+    },
+    "https://www.teatrolafenice.it/wp-content/uploads/2026/06/arca-di-Noè-scaled-e1780661065359-1498x900.jpg": {
+      "file": "Noahs Ark.jpg",
+      "kind": "historical_subject",
+      "alt": "L’arca di Noè, dipinto di Edward Hicks; soggetto biblico dell’opera, non fotografia di scena",
+      "work_id": "oa-w-000065"
+    },
+    "https://res.cloudinary.com/dwzhqvxaz/image/upload/q_auto/f_auto/umbraco-prod/ogsfnsf4/candide-1.jpg": {
+      "file": "Voltaire - Candide - Dambrun - Moreau.jpg",
+      "kind": "literary_source_illustration",
+      "alt": "Incisione storica di Jean Dambrun da Jean-Michel Moreau per Candide di Voltaire; fonte letteraria dell’operetta",
+      "work_id": "oa-w-000098"
+    },
+    "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/pisa/storage/images/media/images/teatro-verdi-davide-livermore/662059-1-ita-IT/Teatro-verdi-Davide-Livermore_reference.jpg": {
+      "file": "The-Turn-of-the-Screw-LaFarge.jpg",
+      "kind": "literary_source_illustration",
+      "alt": "Illustrazione di John La Farge per il racconto di Henry James pubblicato nel 1898; fonte letteraria dell’opera",
+      "work_id": "oa-w-000135"
     }
   }
 }
