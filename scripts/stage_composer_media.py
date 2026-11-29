@@ -23,7 +23,47 @@ def stage(destination, archive):
         shutil.copyfile(source, target)
     stage_historical(destination, registry)
     stage_institutional(destination, registry)
+    stage_piscitello_cover(destination, registry)
     (destination / "composer-local-media.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
+
+
+
+# The exact editorial cover approved on 29 November 2026. It is not a portrait.
+PISCITELLO_COVER = "data/editorial-media/piscitello-copertina-editoriale.webp"
+PISCITELLO_SHA256 = "199e17275618845b07795ae7fbccb6585d14c714e8a0c5163bbf36304ae6e358"
+
+
+def stage_piscitello_cover(destination, registry):
+    from PIL import Image
+    source = ROOT / PISCITELLO_COVER
+    if not source.is_file() or source.is_symlink():
+        raise ValueError("Approved Piscitello editorial cover is missing")
+    payload = source.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != PISCITELLO_SHA256:
+        raise ValueError("Piscitello cover checksum mismatch")
+    with Image.open(source) as img:
+        if img.format != "WEBP" or img.size != (960, 1200):
+            raise ValueError("Unexpected Piscitello cover format")
+        img.verify()
+    cid = "oa-c-000053"
+    if cid in registry["portraits"]:
+        return
+    relative = "assets/images/media/" + PISCITELLO_SHA256 + ".webp"
+    target = destination / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    path = "/atlas/" + relative
+    registry["portraits"][cid] = {
+        "url": path, "path": path, "sha256": PISCITELLO_SHA256,
+        "bytes": len(payload), "width": 960, "height": 1200, "extension": "webp",
+        "media_kind": "editorial_cover", "usage_scope": "site_only",
+        "author": "Opera+ Atlas / ChatGPT",
+        "credit": "Opera+ Atlas — illustrazione editoriale originale realizzata con ChatGPT",
+        "source_url": "https://github.com/jeckodevelopment/opera-atlas/blob/main/data/editorial-media/piscitello-copertina-editoriale.webp",
+        "license": "Copertina editoriale originale approvata per Opera+ Atlas",
+        "license_url": "https://github.com/jeckodevelopment/opera-atlas/blob/main/data/editorial-media/README.md",
+        "alt": "Copertina editoriale per Massimiliano Piscitello: bosco stilizzato e pentagramma. Non è un ritratto.",
+    }
 
 
 # Reviewed originals are delivered only to the site, never to the Git archive.
