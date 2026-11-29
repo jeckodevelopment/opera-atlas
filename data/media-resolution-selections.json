@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "commons": {
+    "Arena di Verona esterno.jpg": {
+      "file": "Arena di Verona.jpg",
+      "kind": "venue_photo",
+      "alt": "Arena di Verona, esterno"
+    },
+    "Teatro Comunale Bolzano.jpg": {
+      "file": "Nuovo Teatro Comunale di Bolzano.jpg",
+      "kind": "venue_photo",
+      "alt": "Teatro Comunale di Bolzano, esterno"
+    },
+    "Teatro Massimo Bellini, Catania.jpg": {
+      "file": "Teatro Massimo Bellini Catania.jpg",
+      "kind": "venue_photo",
+      "alt": "Teatro Massimo Bellini di Catania, esterno"
+    },
+    "Teatro-la-fenice-sala.jpg": {
+      "file": "Interior of Teatro La Fenice-Venice.jpg",
+      "kind": "venue_photo",
+      "alt": "Interno del Teatro La Fenice di Venezia"
+    },
+    "Lucchini-Bellini.jpg": {
+      "file": "Portrait de Bellini, Vincenzo, (1801-1835), (compositeur italien), PH47044 (1 of 2).jpg",
+      "kind": "portrait",
+      "alt": "Ritratto storico di Vincenzo Bellini"
+    },
+    "Don Pasquale in London.png": {
+      "file": "1926-Don-Pasquale.jpg",
+      "kind": "historical_artwork",
+      "alt": "Manifesto storico di Don Pasquale, 1926"
+    },
+    "Fidelio.jpg": {
+      "file": "1940-Fidelio.jpg",
+      "kind": "historical_artwork",
+      "alt": "Manifesto storico di Fidelio, 1940"
+    },
+    "Giuseppe Verdi - Hippodrome Opera Company - Aida poster.jpg": {
+      "file": "Aida LCCN2004675379.jpg",
+      "kind": "historical_artwork",
+      "alt": "Manifesto storico di Aida"
+    },
+    "Traviata.jpg": {
+      "file": "Giuseppe Verdi, La traviata title page - Restoration.jpg",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio storico di La traviata"
+    },
+    "Stiffelio original 1850 poster.jpg": {
+      "file": "Giuseppe Verdi - Stiffelio - titlepage of the libretto - Milan 1850.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio del libretto di Stiffelio, Milano 1850"
+    },
+    "Samson et Dalila. Opéra de C. Saint-Saens affiche, Georges Antoine Rochegrosse.jpg": {
+      "file": "Jane Margyl, Samson et Dalila flyer.jpg",
+      "kind": "historical_flyer",
+      "alt": "Materiale storico di Samson et Dalila"
+    },
+    "Galuppi - Il filosofo di campagna - libretto, Venice 1754 - title page.png": {
+      "file": "Galuppi - Il filosofo di campagna - libretto, Dresden 1755 - title page.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio del libretto di Il filosofo di campagna, Dresda 1755"
+    },
+    "Donizetti - L'esule di Roma - title page of the libretto, Naples 1828.png": {
+      "file": "\"L'Esule di Roma Musica Del Sig.r Maestro G. Donizetti\". Opéra italien en deux actes, représenté à Naples en 1829. (Volume I) \"Atto Primo\" 174 f. - btv1b108788107 (008 of 223).jpg",
+      "kind": "historical_score",
+      "alt": "Partitura storica di L'esule di Roma"
+    }
+  },
+  "external": {
+    "https://teatrodipisa.it/wp-content/uploads/2026/07/l_occasione-fa-il-ladro-post.png": {
+      "file": "Gioachino Rossini - L’occasione fa il ladro - titlepage of the libretto - Venice 1812.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio storico del libretto — L'occasione fa il ladro",
+      "work_id": "oa-w-000089"
+    },
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Il-viaggio-a-Reims.jpg": {
+      "file": "Gioachino Rossini - Il viaggio a Reims - titlepage of the libretto - Paris 1825.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio storico del libretto — Il viaggio a Reims",
+      "work_id": "oa-w-000113"
+    },
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_La-scala-di-seta.jpg": {
+      "file": "Gioachino Rossini - La scala di seta - titlepage of the libretto - Venice 1812.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio storico del libretto — La scala di seta",
+      "work_id": "oa-w-000114"
+    },
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Le-siege-de-corinthe.jpg": {
+      "file": "Rossini - Le siège de Corinthe - Hippolyte Lecomte - Paris 1826 - 5. Néoclès, M. Adolphe Nourrit.jpg",
+      "kind": "historical_costume_design",
+      "alt": "Figurino storico — Le Siège de Corinthe",
+      "work_id": "oa-w-000112"
+    },
+    "https://cultura.comune.salerno.it/wp-content/uploads/2026/03/teatro-verdi-salerno-la-vedova-allegra_thumb.png": {
+      "file": "Die lustige Witwe (Franz Lehár) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 4478.jpg",
+      "kind": "historical_archival_document",
+      "alt": "Documento storico d'archivio — La vedova allegra",
+      "work_id": "oa-w-000094"
+    }
+  }
+}

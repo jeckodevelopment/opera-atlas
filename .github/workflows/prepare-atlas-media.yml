@@ -12,6 +12,8 @@ on:
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
+      - 'scripts/plan_atlas_media.py'
+      - 'data/media-resolution-selections.json'
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'data/venue-directory.json'
@@ -26,11 +28,14 @@ on:
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
+      - 'scripts/plan_atlas_media.py'
+      - 'data/media-resolution-selections.json'
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
       - 'tests/test_institutional_atlas_media.py'
       - 'tests/test_audit_atlas_media.py'
+      - 'tests/test_plan_atlas_media.py'
       - 'tests/test_policy_atlas_media.py'
       - 'tests/test_archive_atlas_media.py'
       - '.github/workflows/prepare-atlas-media.yml'
@@ -121,6 +126,7 @@ jobs:
             git -C "$archive" switch --orphan atlas-media-library
           fi
           python -m scripts.archive_atlas_media --bundle "$RUNNER_TEMP/atlas-media-review" --archive "$archive"
+          python -m scripts.plan_atlas_media --archive "$archive" --audit "$RUNNER_TEMP/atlas-media-review/residual-audit.json" --output "$RUNNER_TEMP/media-resolution-preview.json"
           git -C "$archive" add -- assets/images/media media-manifest.json
           if git -C "$archive" diff --cached --quiet; then
             echo "Media library unchanged"
@@ -128,3 +134,11 @@ jobs:
           fi
           git -C "$archive" commit -m "Update verified Atlas media library (run $GITHUB_RUN_ID)"
           git -C "$archive" push origin HEAD:refs/heads/atlas-media-library
+
+      - name: Publish non-deploying media resolution preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-media-resolution-preview
+          path: ${{ runner.temp }}/media-resolution-preview.json
+          if-no-files-found: error
+          retention-days: 30
