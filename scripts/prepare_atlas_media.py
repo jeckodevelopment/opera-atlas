@@ -15,6 +15,7 @@ import warnings
 from scripts.stage_atlas_media import ROOT, MAX_BYTES, stage
 from scripts.refresh_composer_portraits import atomic_json
 from scripts.atlas_media_policy import ALLOWED_LICENSES, preserve_integrity, scope
+from scripts.institutional_atlas_media import acquire, public_provenance
 
 MAX_PIXELS = 24_000_000
 MAX_EDGE = 1200
@@ -85,6 +86,9 @@ def bundle(cache, output, report):
                 raise ValueError("invalid cache key")
             if record["license"] not in ALLOWED_LICENSES or not all(record.get(k) for k in ("source_url", "original_url", "author", "license_url", "credit")):
                 raise ValueError("missing reuse rights")
+            institutional = record.get("provenance_kind") == "institutional_public"
+            if institutional and not public_provenance(record):
+                raise ValueError("invalid institutional provenance")
             original = cache / f"{digest}.{ext}"
             if original.is_symlink() or original.stat().st_size > MAX_BYTES:
                 raise ValueError("invalid cache file")
@@ -119,10 +123,14 @@ def bundle(cache, output, report):
                     atomic_json(index, {"sha256": derivative, "width": width, "height": height})
                 extension = "webp"
                 modifications = "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed."
+            if institutional:
+                modifications = modifications.replace("Commons rendition", "Institutional photograph")
             target = assets / f"{derivative}.{extension}"
             if not target.exists():
                 shutil.copyfile(previous, target)
             entries[name] = {k: record[k] for k in ("source_url", "original_url", "author", "license", "license_url", "credit")}
+            if institutional:
+                entries[name].update({k:record[k] for k in ("provenance_kind","rights_source_url","rights_evidence")})
             entries[name].update(path=f"/atlas/assets/images/media/{derivative}.{extension}", sha256=derivative,
                                  original_sha256=digest, width=width, height=height, extension=extension,
                                  usage_scope=scope(record["license"]), bytes=len(data), modifications=modifications)
@@ -143,7 +151,8 @@ def bundle(cache, output, report):
                "pause_reason": report.get("pause_reason", ""),
                "cooldown_until": report.get("cooldown_until", 0),
                "original_fallbacks": sum(v.get("status") == "staged" and v.get("rendition") == "original" for v in report["entries"].values()),
-               "commons_candidates": len(report["entries"]), "attempted": report["attempted"],
+               "commons_candidates": sum(not k.startswith("external:") for k in report["entries"]),
+               "institutional_status": {r["id"]:r["status"] for r in report.get("institutional_review",{}).values()}, "attempted": report["attempted"],
                "status": counts, "ready": len(entries), "unique_assets": len({v["sha256"] for v in entries.values()}),
                "unique_bytes": sum(p.stat().st_size for p in assets.iterdir() if p.is_file()),
                "external_review": len(report["external_review"]), "decode_rejected": rejected}
@@ -164,6 +173,7 @@ def main():
     if args.output.exists():
         parser.error("output must be a fresh directory")
     report = stage(args.root, args.cache, args.limit, freshness_seconds=7*86400, max_seconds=args.max_seconds, validator=validate_raster)
+    acquire(args.root, args.cache, report, validate_raster)
     summary = bundle(args.cache, args.output, report)
     atomic_json(args.output / "rights-review.json", report)
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True))

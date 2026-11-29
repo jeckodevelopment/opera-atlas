@@ -1,0 +1,95 @@
+"""Exact-source institutional media review; restricted assets never enter public Git."""
+from __future__ import annotations
+import hashlib
+import time
+from urllib.parse import urlsplit
+
+from scripts.stage_atlas_media import MAX_BYTES, read_remote, raster_extension, error_details
+
+PALERMO = {
+    "id": "oa-c-000065",
+    "registry": "data/composer-portraits.json",
+    "collection": "portraits",
+    "url": "https://www.comune.palermo.it/wp-content/uploads/2025/01/ed028fbe-7149-4fc8-8f34-9f0fd415ffb6.jpg",
+    "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
+    "rights_source_url": "https://www.comune.palermo.it/note-legali/",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_evidence": "municipal_cc_by_4_0_terms",
+    "mode": "public_archive",
+}
+QUIRINALE = {
+    "id": "oa-c-000038",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.quirinale.it/APIRed/api/media/static/6080",
+    "source_url": "https://www.quirinale.it/it/foto/maestro-giovanni-sollima-durante-prove-concerto-per-festa-nazionale-repubblica-onore-corpo-diplomatico-accreditato-presso-stato-italiano",
+    "license": "Institutional non-commercial editorial use",
+    "license_url": "https://www.quirinale.it/it/pagine/guida-navigazione",
+    "usage": "noncommercial_public_interest_information",
+    "mode": "site_only_original",
+}
+PINS = (PALERMO, QUIRINALE)
+MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
+
+
+def matches_pin(record, pin):
+    return all(record.get(k) == pin[k] for k in MATCH_FIELDS if k in pin)
+
+
+def public_provenance(record):
+    return (record.get("original_url") == PALERMO["url"]
+            and all(record.get(k) == PALERMO[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence"))
+            and record.get("author") == "Ufficio Stampa del Comune di Palermo (fotografo non indicato)")
+
+
+def acquire(root, cache, report, validator, *, download=read_remote, now=None):
+    import json
+    now = int(time.time()) if now is None else now
+    results = {}
+    for pin in PINS:
+        url = pin["url"]
+        key = "external:" + pin["id"]
+        row = {"id":pin["id"],"url":url,"source_url":pin["source_url"],
+               "license":pin["license"],"license_url":pin["license_url"],"mode":pin["mode"]}
+        results[url] = row
+        path = root / pin["registry"]
+        registry = json.loads(path.read_text()) if path.is_file() else {}
+        record = registry.get(pin["collection"], {}).get(pin["id"], {})
+        if (not matches_pin(record, pin) or not record.get("author") or not record.get("credit")
+                or (pin["mode"] == "public_archive" and record.get("verified") is not True)
+                or (pin["mode"] == "site_only_original" and record.get("preserve_integrity") is not True)):
+            row["status"] = "rights_review"
+            if pin["mode"] == "public_archive":
+                report["entries"][key] = {"status":"rights_review","reason":"institutional_pin_mismatch","origins":[pin["registry"]]}
+            continue
+        try:
+            # No arbitrary external URL, no cross-host redirects.
+            payload, mime = download(url, {urlsplit(url).netloc}, MAX_BYTES, {"image/jpeg","image/png","image/webp"})
+            ext = raster_extension(payload, mime)
+            validator(payload, ext)
+            digest = hashlib.sha256(payload).hexdigest()
+            row.update(status="validated", sha256=digest, bytes=len(payload), extension=ext,
+                       credit=record["credit"], author=record["author"])
+            if pin["mode"] == "site_only_original":
+                # Diagnostics only. No bytes saved in public artifact/cache/repo.
+                row["status"] = "site_only_validated"
+                continue
+            entry = {k:record[k] for k in ("source_url","license","license_url","author","credit","rights_source_url","rights_evidence")}
+            entry.update(status="staged",checked_at=now,original_url=url,sha256=digest,extension=ext,
+                         rendition="original",origins=[pin["registry"]],provenance_kind="institutional_public")
+            if not public_provenance(entry):
+                raise ValueError("institutional attribution mismatch")
+            target = cache / (digest + "." + ext)
+            if target.is_symlink():
+                raise ValueError("unsafe institutional cache path")
+            if not target.is_file() or target.read_bytes() != payload:
+                target.write_bytes(payload)
+            report["entries"][key] = entry
+            row["status"] = "staged"
+        except (OSError, ValueError, RuntimeError, Warning) as exc:
+            row.update(status="unavailable",**error_details(exc,"institutional_download"))
+            if pin["mode"] == "public_archive":
+                report["entries"][key] = {"status":"unavailable","origins":[pin["registry"]],**error_details(exc,"institutional_download")}
+    report["institutional_review"] = results
+    return results
