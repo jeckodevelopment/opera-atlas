@@ -33,6 +33,34 @@ class AtlasHomeRefinementTests(unittest.TestCase):
         for field in ("search","city","region","from","to","time-filter","sort"):
             self.assertIn('id="'+field+'"',html)
 
+    def test_opera_ecosystem_banners_are_local_responsive_and_linked(self):
+        import hashlib
+        from scripts.deploy_atlas import FILES
+        html=(SITE/"index.html").read_text()
+        css=(SITE/"styles.css").read_text()
+        section=html.split('<section class="atlas-ecosystem-banners"',1)[1].split("</section>",1)[0]
+        self.assertIn('href="https://opera.plus/"',section)
+        self.assertIn('href="https://opera.plus/magazine/"',section)
+        self.assertEqual(section.count('loading="lazy"'),2)
+        self.assertEqual(section.count('class="atlas-banner-cta"'),2)
+        self.assertNotIn("target=",section)
+        self.assertIn(".atlas-ecosystem-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))",css)
+        self.assertIn(".atlas-ecosystem-banners{grid-template-columns:minmax(0,1fr)",css)
+        self.assertIn(".atlas-banner-copy{position:relative",css)
+        self.assertIn("overflow-wrap:anywhere",css)
+        for name,digest in (
+            ("banner-opera.webp","921f331f45d9de7a53d6226cc2e68ef3682488bb890c85648fe905a171f53935"),
+            ("banner-magazine.webp","a5f004d8b3ccb65521aa89004035198094ae1b60793f3496f9496fe4acf2e4e6"),
+        ):
+            self.assertIn('src="./'+name+'"',section)
+            self.assertIn(name,FILES)
+            self.assertIn("'site/"+name+"'",(SITE.parent/".github/workflows/deploy-atlas.yml").read_text())
+            data=(SITE/name).read_bytes()
+            self.assertEqual(data[:4],b"RIFF")
+            self.assertEqual(data[8:12],b"WEBP")
+            self.assertEqual(hashlib.sha256(data).hexdigest(),digest)
+        self.assertLess(html.index('class="atlas-ecosystem-banners"'),html.index("</main>"))
+
     def test_small_calendars_and_dynamic_count(self):
         js=(SITE/"app.js").read_text()
         css=(SITE/"styles.css").read_text()
