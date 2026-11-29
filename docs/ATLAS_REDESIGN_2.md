@@ -48,3 +48,11 @@ I mockup sono riferimenti visivi e non fonti di dati. Nessuna cifra, data, fotog
 ## Correzione dopo il primo riscontro in produzione
 
 Il confronto dello screenshot pubblicato con il mockup ha mostrato un logo raster deteriorato, una hero sovradimensionata e controlli disallineati. Sostituzione con tracciati SVG, oro uniforme, fascia più compatta, fotografia della Fenice già accreditata, ricerca allineata, composizione editoriale inferiore a due colonne e rimozione della voce ridondante Spettacoli (resta la ricerca). Le schede prerender non incorporano più hash CSS/JS: URL stabili e revalidazione HTTP via Apache; confronto delle build e log per fase SFTP. Il primo deploy di migrazione può ancora aggiornare molte schede, quelli successivi devono essere delta effettivi. Non dichiarare fedeltà grafica o tempi verificati prima del collaudo reale.
+
+## Composizione editoriale della homepage — correzione sul mockup originale
+
+- Riferimento: mockup homepage approvato del 29 novembre 2026, con due colonne e due righe: Prossimi festival / Esplora le opere; Scopri i teatri / riquadro istituzionale.
+- Una sola card orizzontale per sezione, immagine panoramica circa 55%, titolo serif corsivo, metadati con icone, chevron verso la scheda. Nessun carosello o scorrimento laterale. Collegamenti alle directory complete nella testata di ogni sezione.
+- Festival: selezionato per prossima recita attiva; intervallo derivato dalle date future pubblicate, esclusi annullamenti e rinvii. Nessun periodo fittizio. Opere e teatri: rotazione giornaliera deterministica delle selezioni editoriali già approvate, senza rimuovere alcun elemento dal repertorio o directory.
+- Riquadro informativo con maschere teatrali, divisore oro e curva decorativa; su mobile una colonna. Nessuna modifica a ricerca geografica, calendario o acquisizione dati.
+- Collaudo visivo in produzione ancora necessario; immagini del mockup illustrative, non fonti editoriali.
