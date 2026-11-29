@@ -26,6 +26,10 @@ WORKFLOWS = (
     ("collect-candidate-details-fast.yml", "Acquisizione dettagli", 3),
     ("refresh-catalog.yml", "Catalogazione completa", 24),
     ("publish-cached-catalog.yml", "Pubblicazione accelerata", None),
+    ("prepare-atlas-media.yml", "Acquisizione immagini locali", 24),
+    ("refresh-composer-portraits.yml", "Ricerca ritratti", None),
+    ("publish-integration-index.yml", "Indice integrazioni", 24),
+    ("deploy-atlas.yml", "Pubblicazione Atlas e immagini", 24),
 )
 
 
@@ -198,6 +202,13 @@ def main():
         for filename, _, _ in WORKFLOWS:
             runs[filename] = github_runs(filename, token=token, repository=repo, now=now)
     state, report = build(read(CANDIDATES), read(EVIDENCE), prior, runs, now)
+    preview = ROOT / ".atlas-media-observation" / "media-resolution-preview.json"
+    if preview.is_file():
+        media = read(preview)
+        if media.get("schema_version") == 1:
+            report["media"] = {"summary": media.get("summary", {}),
+                               "pending_rights": media.get("pending_rights", {}),
+                               "scope": "verified_archive_not_live_deployment"}
     STATE.write_bytes(payload(state))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_bytes(payload(report))
