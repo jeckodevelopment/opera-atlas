@@ -86,7 +86,21 @@ PARDO = {
     "author": "Comune di Trapani (fotografo non indicato)",
     "credit": "Comune di Trapani — CC BY 4.0",
 }
-PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA, PARDO)
+BENATZKY = {
+    "id": "oa-c-000061",
+    "registry": "data/composer-portraits.json",
+    "collection": "portraits",
+    "url": "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg",
+    "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+    "rights_source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "rights_evidence": "museum_object_explicit_cc0",
+    "mode": "public_archive",
+    "author": "Edith Barakovich",
+    "credit": "Edith Barakovich — Wien Museum, inv. 209985 — CC0"
+}
+PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA, PARDO, BENATZKY)
 MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
 
 
@@ -95,7 +109,7 @@ def matches_pin(record, pin):
 
 
 def public_provenance(record):
-    for pin in (POLITEAMA, SANBAPOLIS, PISA, PARDO):
+    for pin in (POLITEAMA, SANBAPOLIS, PISA, PARDO, BENATZKY):
         if record.get("original_url") == pin["url"]:
             return all(record.get(k) == pin[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
     return (record.get("original_url") == PALERMO["url"]

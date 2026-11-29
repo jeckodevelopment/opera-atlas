@@ -809,19 +809,20 @@
       "wikidata_id": "Q7315"
     },
     "oa-c-000061": {
-      "alt": "Ritratto di Ralph Benatzky",
-      "author": "Autore anonimo",
-      "commons_file": "Ralph Benatzky (1884-1957).jpg",
-      "credit": "Autore anonimo — Wikimedia Commons — Public Domain (verificare ambito territoriale)",
-      "identity_evidence": "wikidata_p18",
-      "license": "Public Domain",
-      "license_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-      "reviewed_on": "2026-11-25",
-      "rights_evidence": "editorial_public_domain_approval",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg",
+      "alt": "Ralph Benatzky con la moglie Melanie Hoffmann, circa 1935 — fotografia storica di coppia",
+      "author": "Edith Barakovich",
+      "credit": "Edith Barakovich — Wien Museum, inv. 209985 — CC0",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "media_kind": "documentary_photo",
+      "reviewed_on": "2026-11-29",
+      "rights_evidence": "museum_object_explicit_cc0",
+      "rights_source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+      "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+      "url": "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg",
       "verified": true,
-      "wikidata_id": "Q213592"
+      "wikidata_id": "Q213592",
+      "identity_evidence": "museum_catalogue_object_987545"
     },
     "oa-c-000062": {
       "alt": "Ritratto di Richard Strauss",
