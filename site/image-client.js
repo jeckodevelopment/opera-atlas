@@ -73,12 +73,20 @@ window.OperaAtlasImages=Object.freeze((()=>{
   // A static site update is needed once to enable this feed; subsequent
   // newly catalogued operas automatically gain an image reference.
   const POSTER_FEED="https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/catalog/work-posters.json";
+  let local={commons:{},external:{}};
   let posters={};
   let posterSchema=0;
   let pending=null;
   function load(){
     if(pending)return pending;
     pending=(async()=>{
+      try{
+        const response=await fetch("/atlas/media-local-resolutions.json",{cache:"no-store"});
+        if(response.ok){
+          const body=await response.json();
+          if(body.schema_version===1 && body.commons && body.external)local=body;
+        }
+      }catch(error){console.warn("Atlas local media unavailable",error);}
       try{
         const response=await fetch(POSTER_FEED,{cache:"no-store"});
         if(!response.ok)throw new Error("poster registry unavailable");
@@ -137,6 +145,27 @@ window.OperaAtlasImages=Object.freeze((()=>{
       '</svg>';
     return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   }
+  function localize(item,title){
+    const src=item.src||"";
+    if(/^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    let record=local.external[src];
+    if(!record){
+      try{
+        const url=new URL(src);
+        if(url.hostname==="commons.wikimedia.org" && url.pathname.startsWith("/wiki/Special:Redirect/file/")){
+          const name=decodeURIComponent(url.pathname.slice("/wiki/Special:Redirect/file/".length)).replaceAll("_"," ");
+          record=local.commons[name];
+        }
+      }catch{}
+    }
+    if(record && /^\/atlas\/assets\/images\/media\/[0-9a-f]{64}\.(webp|jpg|png)$/.test(record.path)){
+      return {src:record.path,alt:record.alt||item.alt,kind:record.kind||item.kind,
+        sourceUrl:record.source_url,credit:record.credit,license:record.license,
+        fallbackSrc:poster(title),modifications:record.modifications,licenseUrl:record.license_url};
+    }
+    if(item.fallbackArtwork)return localize(item.fallbackArtwork,title);
+    return {src:poster(title),alt:"Illustrazione editoriale — "+title,kind:"unavailable"};
+  }
   function photo(file,alt,key){
     return {src:commons(file),alt,fallbackSrc:poster(key||alt)};
   }
@@ -190,7 +219,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
   function program(event){
     // Only verified component identities can supply a repertoire fallback.
     const alternatives=(event?.program_components||[]).filter(c=>c.work_id)
-      .map(c=>work({...c,work_slug:normalize(c.title),work_route_slug:c.work_route_slug}))
+      .map(c=>localize(work({...c,work_slug:normalize(c.title),work_route_slug:c.work_route_slug}),c.title))
       .filter(a=>a.src && a.sourceUrl && a.kind!=="unavailable");
     const fallback=alternatives[0];
     const art=event?.program_artwork;
@@ -270,6 +299,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
     return {src:"",alt:"Fotografia verificata non disponibile",kind:"unavailable"};
   }
   function element(item,cls="card-image"){
+    item=localize(item,item.alt||"Opera");
     const picture=document.createElement("img");
     picture.className=cls;
     picture.alt=item.alt;
@@ -278,11 +308,14 @@ window.OperaAtlasImages=Object.freeze((()=>{
     picture.referrerPolicy="no-referrer";
     picture.addEventListener("error",()=>{
       if(item.fallbackSrc && picture.src!==item.fallbackSrc){
-        picture.src=item.fallbackSrc;
+        picture.src=localize({src:item.fallbackSrc},item.alt||"Opera").src;
         if(item.fallbackArtwork){
           const a=item.fallbackArtwork;
           picture.alt="Immagine di una delle opere del programma: "+a.alt;
           picture.title=(a.credit||"")+(a.license?" · "+a.license:"");
+        }else{
+          picture.alt="Illustrazione editoriale — "+item.alt;
+          picture.removeAttribute("title");
         }
       }
       else {picture.hidden=true;picture.removeAttribute("src");}
@@ -298,5 +331,6 @@ window.OperaAtlasImages=Object.freeze((()=>{
     hero.addEventListener("error",()=>{hero.src=poster("Il teatro d'opera");},{once:true});
   }
   bindHero();
-  return {work,program,venue,festival,element,poster,load,FILES,WORKS};
+  const wrapped=(fn)=>event=>localize(fn(event),event?.title||event?.venue||event?.name||"Opera");
+  return {work:wrapped(work),program:wrapped(program),venue:wrapped(venue),festival:wrapped(festival),element,poster,load,FILES,WORKS};
 })());

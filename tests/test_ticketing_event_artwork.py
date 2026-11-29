@@ -38,8 +38,8 @@ vm.createContext(ctx);vm.runInContext(source,ctx);
 (async()=>{
  const images=ctx.window.OperaAtlasImages;await images.load();
  const good=images.work({title:"Code: Unknown",work_id:"oa-w-000074",composer:"Nicola Sani"});
- assert.equal(good.src,record.image_url);
- assert.equal(good.kind,"ticketing_event_artwork");
+ assert.ok(good.src.startsWith("data:image/svg+xml"));
+ assert.equal(good.kind,"unavailable");
  for(const wrong of [
   {title:"Code: Unknown",work_id:"oa-w-fake",composer:"Nicola Sani"},
   {title:"Code: Unknown",work_id:"oa-w-000074",composer:"Other composer"},
