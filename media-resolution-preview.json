@@ -5301,6 +5301,26 @@
         }
       ]
     },
+    "external:oa-vd-000070": {
+      "author": "Comune di Trapani (fotografo non indicato)",
+      "credit": "Comune di Trapani — CC BY 4.0",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Institutional photograph; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea.webp",
+      "rights_source_url": "https://comune.trapani.it/note-legali/",
+      "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
+      "uses": [
+        {
+          "group": "external",
+          "origins": [
+            "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
+            "public/catalog/venue-directory.json.venues[73]:oa-vd-000070.photo_url"
+          ],
+          "source": "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg"
+        }
+      ]
+    },
     "external:oa-w-000135": {
       "author": "Ufficio stampa del Comune di Pisa",
       "credit": "Comune di Pisa, Ufficio stampa — CC BY 1.0 (foto della conferenza stampa di presentazione)",
@@ -5646,22 +5666,6 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.operaroma.it/spettacoli/code-unknown/",
           "subject": "Immagine promozionale di Code: Unknown di Nicola Sani, Teatro dell'Opera di Roma"
-        },
-        "status": "unresolved"
-      },
-      "https://www.tp24.it/immagini_articoli/05-05-2023/1683241767-0-trapani-riaperto-il-teatro-pardo-a-che-punto-sono-i-lavori-al-tito-marrone.jpg": {
-        "origins": [
-          "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
-          "public/catalog/venue-directory.json.venues[73]:oa-vd-000070.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "credit": "TP24 — fotografia pubblicata il 5 maggio 2023",
-          "decision": "permission_required",
-          "entity_id": "oa-vd-000070",
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.constp.it/evento/concerto-di-inaugurazione-anno-accademico-2025-2026/",
-          "subject": "Teatro M° Tonino Pardo"
         },
         "status": "unresolved"
       }
@@ -9863,7 +9867,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1795978440,
+          "verified_at": 1795981088,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12141,7 +12145,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1795978440,
+          "verified_at": 1795981088,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -12296,6 +12300,35 @@
         "reason": "restricted_editorial_review_no_conversion",
         "status": "unresolved"
       },
+      "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg": {
+        "asset": {
+          "archive_key": "external:oa-vd-000070",
+          "author": "Comune di Trapani (fotografo non indicato)",
+          "bytes": 87104,
+          "credit": "Comune di Trapani — CC BY 4.0",
+          "extension": "webp",
+          "height": 768,
+          "license": "CC-BY-4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "modifications": "Institutional photograph; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "cd5d3e2c1a54f785beb5703fe5b318d24c1d49a72f3703fba21fdcca209914f5",
+          "original_url": "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg",
+          "path": "/atlas/assets/images/media/f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea.webp",
+          "provenance_kind": "institutional_public",
+          "rights_evidence": "municipal_cc_by_4_0_terms",
+          "rights_source_url": "https://comune.trapani.it/note-legali/",
+          "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
+          "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
+          "usage_scope": "general",
+          "verified_at": 1795981085,
+          "width": 1024
+        },
+        "origins": [
+          "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
+          "public/catalog/venue-directory.json.venues[73]:oa-vd-000070.photo_url"
+        ],
+        "status": "original_ready"
+      },
       "https://cultura.comune.salerno.it/wp-content/uploads/2026/03/teatro-verdi-salerno-la-vedova-allegra_thumb.png": {
         "alt": "Documento storico d'archivio — La vedova allegra",
         "asset": {
@@ -12351,7 +12384,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1795978437,
+          "verified_at": 1795981085,
           "width": 1170
         },
         "origins": [
@@ -12499,7 +12532,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1795978437,
+          "verified_at": 1795981085,
           "width": 1170
         },
         "origins": [
@@ -12527,7 +12560,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1795978437,
+          "verified_at": 1795981085,
           "width": 900
         },
         "origins": [
@@ -12681,7 +12714,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1795978440,
+          "verified_at": 1795981088,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -12746,7 +12779,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1795978437,
+          "verified_at": 1795981085,
           "width": 380
         },
         "origins": [
@@ -13312,14 +13345,6 @@
         ],
         "reason": "permission_or_open_alternative_required",
         "status": "unresolved"
-      },
-      "https://www.tp24.it/immagini_articoli/05-05-2023/1683241767-0-trapani-riaperto-il-teatro-pardo-a-che-punto-sono-i-lavori-al-tito-marrone.jpg": {
-        "origins": [
-          "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
-          "public/catalog/venue-directory.json.venues[73]:oa-vd-000070.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
       }
     }
   },
@@ -13332,8 +13357,8 @@
     },
     "external": {
       "alternative_ready": 27,
-      "original_ready": 4,
-      "unresolved": 21
+      "original_ready": 5,
+      "unresolved": 20
     }
   }
 }
