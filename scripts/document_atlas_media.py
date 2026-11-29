@@ -6,7 +6,7 @@ import subprocess
 import re
 import tempfile
 import time
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit, parse_qsl
 
 from scripts.stage_atlas_media import COMMONS, MAX_BYTES, commons_api, split_batch, image_metadata, read_remote, raster_extension, error_details, throttled, retry_delay
 from scripts.refresh_composer_portraits import REVIEW_CATEGORIES, PD_MARK_CATEGORY, plain
@@ -36,8 +36,41 @@ def endpoints(name, pin):
             "https://upload.wikimedia.org/wikipedia/commons/"+pin["directory"]+"/"+file)
 
 
-def exact_url(value, expected):
-    return isinstance(value,str) and urlsplit(value).scheme=="https" and urlsplit(value).netloc==urlsplit(expected).netloc and not urlsplit(value).query and not urlsplit(value).fragment and unquote(urlsplit(value).path)==unquote(urlsplit(expected).path)
+# Only the exact analytics parameters documented on the Commons original-file links.
+# The network request always uses the clean, pinned URL from endpoints().
+TRACKING = {"utm_campaign": "index", "utm_content": "original", "utm_source": "commons.wikimedia.org"}
+
+
+def exact_url(value, expected, *, allow_tracking=False):
+    if not isinstance(value, str):
+        return False
+    try:
+        actual, pin = urlsplit(value), urlsplit(expected)
+        if (actual.scheme != "https" or actual.netloc != pin.netloc or actual.fragment
+                or unquote(actual.path) != unquote(pin.path)):
+            return False
+        if not actual.query:
+            return True
+        if not allow_tracking or actual.netloc != "upload.wikimedia.org":
+            return False
+        pairs = parse_qsl(actual.query, keep_blank_values=True, strict_parsing=True, max_num_fields=3)
+        return len(pairs) == len(TRACKING) and dict(pairs) == TRACKING
+    except ValueError:
+        return False
+
+
+def url_diagnostic(value, expected):
+    # Record only public host/path and parameter names, never unknown query values.
+    if not isinstance(value, str):
+        return {"present": False}
+    try:
+        parsed = urlsplit(value)
+        return {"present": True, "scheme": parsed.scheme, "host": parsed.hostname,
+                "path": parsed.path[:600], "query_keys": sorted({x.split("=",1)[0][:80] for x in parsed.query.split("&") if x}),
+                "fragment_present": bool(parsed.fragment),
+                "canonical_match": exact_url(value, expected, allow_tracking=True)}
+    except ValueError:
+        return {"present": True, "invalid": True}
 
 
 def checked_document(name, response):
@@ -53,7 +86,7 @@ def checked_document(name, response):
     # Both reviewed Commons pages explicitly show PD-old-100-expired and CC-PD-Mark.
     # A missing optional field must not be confused with a conflicting rights claim.
     checks = {
-        "original_url": exact_url(info.get("url"),url),
+        "original_url": exact_url(info.get("url"),url,allow_tracking=True),
         "source_url": exact_url(info.get("descriptionurl"),source),
         "mime": info.get("mime") == "application/pdf",
         "api_pagecount": "pagecount" not in info or info["pagecount"] == pin["pages"],
@@ -137,6 +170,8 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
             digest,size=checked_document(name,response)
         except (ValueError,KeyError,TypeError) as exc:
             entry.update(reason=str(exc), phase="document_rights_check")
+            if "original_url" in str(exc):
+                entry["url_diagnostic"] = url_diagnostic(image_metadata(response).get("url"), endpoints(name,pin)[1])
             continue
         try:
             source,url=endpoints(name,pin)
