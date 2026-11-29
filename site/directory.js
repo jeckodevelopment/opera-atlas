@@ -69,7 +69,7 @@ function imageFor(item){
   if(item.composerEntity){
     const portrait=item.composerEntity.image;
     try{const url=new URL(portrait.url,document.baseURI);if(url.origin===location.origin&&url.pathname.startsWith("/atlas/assets/")&&portrait.media_kind!=="archival_document"){const img=node("img","directory-image");img.src=url.href;img.alt=portrait.alt||"";img.loading="lazy";return img;}}catch{}
-    return node("div","directory-image image-placeholder","Ritratto non disponibile");
+    return null;
   }
   const images=window.OperaAtlasImages;
   const fallback=node("div","directory-image image-placeholder");
@@ -103,7 +103,7 @@ function render(){
     .sort((a,b)=>params.get("id")&&section==="festival"?0:(sort.value==="reverse"?-1:1)*a.title.localeCompare(b.title,"it"));
   for(const item of filtered){
     const card=node("article","directory-card");
-    card.append(imageFor(item));
+    if(item.composerEntity){const image=imageFor(item);if(image)card.append(image);else card.classList.add("atlas-composer-no-portrait");}else card.append(imageFor(item));
     const heading=node("h2"),link=node("a",null,item.title);link.href=item.url;heading.append(link);
     card.append(heading,node("p",null,item.subtitle));
     if(item.description)card.append(node("p","directory-description",item.description));

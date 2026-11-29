@@ -104,6 +104,10 @@ def publish(env=None, connector=make_client):
         folder = Path(tmp)
         build(folder)
         stage_sanbapolis_photo(folder)
+        archive = (os.environ if env is None else env).get("ATLAS_COMPOSER_MEDIA_ARCHIVE")
+        if archive:
+            from scripts.stage_composer_media import stage
+            stage(folder, Path(archive))
         expected=set(FILES)
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:

@@ -118,7 +118,7 @@ const source="""+json.dumps(js)+""";
   assert.equal(index.entities[0].slug,"alberto-franchetti");
   assert.equal(window.OperaAtlasComposers.url(index.entities[0]),"/atlas/compositori/alberto-franchetti/");
   assert.equal(requests[0],"https://example.org/atlas/integrations/v1/entities.json");
-  assert.equal(requests.length,3);
+  assert.equal(requests.length,4);
   assert.ok(requests[1].endsWith("/public/integrations/v1/entities.json"));
   assert.equal(await window.OperaAtlasComposers.load(),index);
   global.fetch=async()=>({ok:false});

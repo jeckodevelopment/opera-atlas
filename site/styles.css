@@ -774,3 +774,6 @@ body[data-atlas-directory="compositori"] #directory-facet-label{display:none}
 body[data-atlas-directory="compositori"] .directory-image{object-fit:contain;background:#f6eee3}
 .atlas-composer-biography{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fffaf3;line-height:1.65}
 .atlas-composer-biography a{display:inline-block;margin-right:16px}
+
+body[data-atlas-directory="compositori"] #directory-content .atlas-directory-list .atlas-composer-no-portrait{display:flex;gap:0}
+body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-image)){padding-top:12px}
