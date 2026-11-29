@@ -22,6 +22,7 @@ def stage(destination, archive):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     stage_historical(destination, registry)
+    stage_institutional(destination, registry)
     (destination / "composer-local-media.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
 
 
@@ -67,3 +68,37 @@ def stage_historical(destination, registry, *, download=None):
             }
         except (OSError, ValueError, RuntimeError) as exc:
             print(f"Historical portrait unavailable: {cid}: {type(exc).__name__}")
+
+
+def stage_institutional(destination, registry, *, download=None):
+    """Publish only the reviewed Quirinale original, never archive its bytes."""
+    from scripts.institutional_atlas_media import QUIRINALE, matches_pin
+    from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
+    from PIL import Image
+    from io import BytesIO
+    pin = QUIRINALE
+    cid = pin["id"]
+    record = json.loads((ROOT / pin["registry"]).read_text())[pin["collection"]].get(cid, {})
+    if cid in registry["portraits"] or not matches_pin(record, pin) or record.get("preserve_integrity") is not True or not record.get("author") or not record.get("credit"):
+        return
+    try:
+        payload, mime = (download or read_remote)(pin["url"], {"www.quirinale.it"}, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
+        ext = raster_extension(payload, mime)
+        with Image.open(BytesIO(payload)) as image:
+            width, height = image.size
+            if width * height > 40_000_000:
+                raise ValueError("Oversized institutional portrait")
+            image.verify()
+        digest = hashlib.sha256(payload).hexdigest()
+        relative = f"assets/images/media/{digest}.{ext}"
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload)
+        registry["portraits"][cid] = {
+            **record, "original_url": pin["url"], "url": "/atlas/" + relative,
+            "path": "/atlas/" + relative, "sha256": digest, "bytes": len(payload),
+            "extension": ext, "width": width, "height": height,
+            "usage_scope": "site_only", "modifications": "",
+        }
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"Institutional portrait unavailable: {cid}: {type(exc).__name__}")
