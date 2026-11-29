@@ -35,6 +35,41 @@
         "source": "https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47044_(1_of_2).jpg",
         "declared_license": "CC0"
       }
+    ],
+    "Don Carlos poster.png": [
+      {
+        "file": "Don Carlos first poster.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Carlos_first_poster.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Don Pasquale in London.png": [
+      {
+        "file": "1926-Don-Pasquale.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1926-Don-Pasquale.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Fidelio.jpg": [
+      {
+        "file": "1940-Fidelio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1940-Fidelio.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Giuseppe Verdi - Hippodrome Opera Company - Aida poster.jpg": [
+      {
+        "file": "Aida LCCN2004675379.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Aida_LCCN2004675379.jpg",
+        "declared_license": "Public Domain Mark"
+      }
+    ],
+    "Giuseppe Verdi, Simon Boccanegra first edition libretto for the 1881 revision of the opera.jpg": [
+      {
+        "file": "Giuseppe Verdi, Simon Boccanegra first edition libretto for the 1881 revision of the opera - Restoration.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi%2C_Simon_Boccanegra_first_edition_libretto_for_the_1881_revision_of_the_opera_-_Restoration.jpg",
+        "declared_license": "Public Domain (territorial verification required)"
+      }
     ]
   }
 }
