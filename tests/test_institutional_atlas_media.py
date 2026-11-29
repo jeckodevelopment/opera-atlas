@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA
+from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS
 from scripts.prepare_atlas_media import bundle, validate_raster
 from scripts.archive_atlas_media import validate
 
@@ -44,13 +44,12 @@ class InstitutionalTests(unittest.TestCase):
                 validate({**record,"original_url":"https://www.comune.palermo.it/other.jpg"},output)
 
 
-    def test_exact_venue_source_with_attribution(self):
+    def check_exact_venue_source_with_attribution(self, pin):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root/"data").mkdir()
             cache = root/"cache"
             cache.mkdir()
-            pin = POLITEAMA
             record = {"id":pin["id"],"photo_url":pin["url"],"photo_source_url":pin["source_url"],
                       "photo_license":"CC BY 4.0","photo_credit":pin["credit"],"photo_status":"verified"}
             (root/pin["registry"]).write_text(json.dumps({"venues":[record]}))
@@ -68,3 +67,8 @@ class InstitutionalTests(unittest.TestCase):
             record["photo_credit"] = "Unknown"
             (root/pin["registry"]).write_text(json.dumps({"venues":[record]}))
             self.assertEqual(acquire(root,cache,report,validate_raster,download=download)[pin["url"]]["status"],"rights_review")
+
+    def test_exact_venue_source_with_attribution(self):
+        for pin in (POLITEAMA, SANBAPOLIS):
+            with self.subTest(pin=pin['id']):
+                self.check_exact_venue_source_with_attribution(pin)

@@ -412,6 +412,8 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                     entry.update(status="unavailable", reason="all_renditions_failed",
                                  phase=phase, attempts=attempts)
                     continue
+            if rights.get("source_sha1") and hashlib.sha1(payload).hexdigest() != rights["source_sha1"]:
+                raise ValueError("historical original checksum mismatch")
             digest = hashlib.sha256(payload).hexdigest()
             asset = output / f"{digest}.{ext}"
             if asset.is_symlink():
@@ -426,6 +428,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],
                          rights_evidence=rights.get("rights_evidence"),
+                         rights_basis=rights.get("rights_basis"), source_sha1=rights.get("source_sha1"),
                          rights_categories=rights.get("rights_categories", []),
                          sha256=digest, extension=ext, bytes=len(payload),
                          filename=asset.name, modifications="Commons rendition, bytes unchanged")

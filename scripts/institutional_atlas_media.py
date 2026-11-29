@@ -43,7 +43,21 @@ POLITEAMA = {
     "author": "Regione Puglia / viaggiareinpuglia.it",
     "credit": "Regione Puglia / viaggiareinpuglia.it — CC BY 4.0 (fonte e attribuzione: Salento Sagre Eventi)",
 }
-PINS = (PALERMO, QUIRINALE, POLITEAMA)
+SANBAPOLIS = {
+    "id": "oa-v-000072",
+    "registry": "data/venue-directory.json",
+    "collection": "venues",
+    "url": "https://flyimg.opencityitalia.it/upload/rf_1%2Co_auto%2Cw_2500%2Ch_2500/https%3A%2F%2Fs3-eu-west-1.amazonaws.com%2Fstatic.opencity.opencontent.it%2Fvar%2Ftrento%2Fstorage%2Fimages%2Fmedia%2Fimages%2Fteatro-sanbapolis%2F37879-2-ita-IT%2FTeatro-Sanbapolis_reference.jpg",
+    "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
+    "rights_source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_evidence": "municipal_photo_explicit_cc_by_4_0",
+    "mode": "public_archive",
+    "author": "Archivio Comune di Trento",
+    "credit": "Archivio Comune di Trento"
+}
+PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS)
 MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
 
 
@@ -52,8 +66,9 @@ def matches_pin(record, pin):
 
 
 def public_provenance(record):
-    if record.get("original_url") == POLITEAMA["url"]:
-        return all(record.get(k) == POLITEAMA[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
+    for pin in (POLITEAMA, SANBAPOLIS):
+        if record.get("original_url") == pin["url"]:
+            return all(record.get(k) == pin[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
     return (record.get("original_url") == PALERMO["url"]
             and all(record.get(k) == PALERMO[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence"))
             and record.get("author") == "Ufficio Stampa del Comune di Palermo (fotografo non indicato)")
@@ -72,7 +87,7 @@ def acquire(root, cache, report, validator, *, download=read_remote, now=None):
         path = root / pin["registry"]
         registry = json.loads(path.read_text()) if path.is_file() else {}
         collection = registry.get(pin["collection"], {})
-        if pin is POLITEAMA:
+        if pin in (POLITEAMA, SANBAPOLIS):
             matches = [r for r in collection if r.get("id") == pin["id"]] if isinstance(collection, list) else []
             venue = matches[0] if len(matches) == 1 else {}
             record = {}
