@@ -739,6 +739,24 @@
       "verified_at": 1795917610,
       "width": 823
     },
+    "Dartagnan-musketeers - Maurice Leloir.jpg": {
+      "author": "Jules Huyot / After Maurice Leloir",
+      "bytes": 225756,
+      "credit": "Jules Huyot / After Maurice Leloir — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 1154,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "b4662398b2fadde20afb321d2780a297e9759ec72809e01a9a17a52e93dd5fbf",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Dartagnan-musketeers_-_Maurice_Leloir.jpg/960px-Dartagnan-musketeers_-_Maurice_Leloir.jpg",
+      "path": "/atlas/assets/images/media/622909fbdbd23a28a61568f857d719fdd8ff9dc9aedb7c58aaee870d6126e1bb.webp",
+      "sha256": "622909fbdbd23a28a61568f857d719fdd8ff9dc9aedb7c58aaee870d6126e1bb",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dartagnan-musketeers_-_Maurice_Leloir.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956781,
+      "width": 960
+    },
     "Dido's lament opening.png": {
       "author": "Henry Purcell",
       "bytes": 31182,
@@ -1585,6 +1603,24 @@
       "verified_at": 1795917610,
       "width": 621
     },
+    "Giotto - Legend of St Francis - -13- - Institution of the Crib at Greccio.jpg": {
+      "author": "Giotto",
+      "bytes": 227854,
+      "credit": "Giotto — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 890,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "4abe16cae54c38aeaeddbede3fa473599f33be4dde59d4aa907150b609f6587b",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Giotto_-_Legend_of_St_Francis_-_-13-_-_Institution_of_the_Crib_at_Greccio.jpg",
+      "path": "/atlas/assets/images/media/855797c54d0676acdbc132f0fa5f0dbf12a848e4026ee39e11ce933864c93e46.webp",
+      "sha256": "855797c54d0676acdbc132f0fa5f0dbf12a848e4026ee39e11ce933864c93e46",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Legend_of_St_Francis_-_-13-_-_Institution_of_the_Crib_at_Greccio.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956781,
+      "width": 812
+    },
     "Giovanni Paisiello - Nina - title page of the libretto - Naples 1789.png": {
       "author": "Giovanni Paisiello, Giuseppe Carpani, Giambattista Lorenzi",
       "bytes": 72228,
@@ -2309,6 +2345,24 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Joseph_Siffred_Duplessis_-_Christoph_Willibald_Gluck_-_Google_Art_Project.jpg",
       "usage_scope": "general",
       "verified_at": 1795917610,
+      "width": 960
+    },
+    "Jules Bastien-Lepage, 1879 - Jeanne d'Arc.jpg": {
+      "author": "Jules Bastien-Lepage",
+      "bytes": 293058,
+      "credit": "Jules Bastien-Lepage — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 865,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "dcd756c3fe650afbab4dc99f9d5ab28fe822fbc53e165728a7fc1b4da879469d",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Jules_Bastien-Lepage%2C_1879_-_Jeanne_d%27Arc.jpg/960px-Jules_Bastien-Lepage%2C_1879_-_Jeanne_d%27Arc.jpg",
+      "path": "/atlas/assets/images/media/04c7a4982ecef4af9f2cf06211b1b06216ee97537afbe49e60499083d5ebb04f.webp",
+      "sha256": "04c7a4982ecef4af9f2cf06211b1b06216ee97537afbe49e60499083d5ebb04f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jules_Bastien-Lepage,_1879_-_Jeanne_d%27Arc.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956781,
       "width": 960
     },
     "Jules Massenet by Eugène Pirou, edit (cropped).jpg": {
@@ -3123,7 +3177,7 @@
       "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
       "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
       "usage_scope": "general",
-      "verified_at": 1795956169,
+      "verified_at": 1795956794,
       "width": 681
     },
     "Piccinni, Niccolò 1.JPG": {
@@ -3326,6 +3380,24 @@
       "usage_scope": "general",
       "verified_at": 1795918291,
       "width": 672
+    },
+    "Pulcinella (Igor Stravinsky) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 8170.jpg": {
+      "author": "Gerd Weiss",
+      "bytes": 103456,
+      "credit": "Gerd Weiss — Wikimedia Commons — CC-BY-4.0",
+      "extension": "webp",
+      "height": 737,
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "bb732dfbe8de160e07ad511bea09cef8ef7d446475f137f2dc109e62592998fd",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pulcinella_%28Igor_Stravinsky%29_-_LABW_-_Generallandesarchiv_Karlsruhe_57-3_Nr._8170.jpg/960px-Pulcinella_%28Igor_Stravinsky%29_-_LABW_-_Generallandesarchiv_Karlsruhe_57-3_Nr._8170.jpg",
+      "path": "/atlas/assets/images/media/eb6311780ff036e9e512214d28834958b09e63df933ed0b1c41ab0b1fdcd510c.webp",
+      "sha256": "eb6311780ff036e9e512214d28834958b09e63df933ed0b1c41ab0b1fdcd510c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pulcinella_(Igor_Stravinsky)_-_LABW_-_Generallandesarchiv_Karlsruhe_57-3_Nr._8170.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956781,
+      "width": 960
     },
     "Reggio nell'Emilia - Teatro Ariosto - 2023-09-16 15-23-40 001.jpeg": {
       "author": "EnveR",
@@ -3996,6 +4068,24 @@
       "verified_at": 1795918291,
       "width": 960
     },
+    "Teatro São Pedro (São Paulo) 09.jpg": {
+      "author": "Sturm",
+      "bytes": 124002,
+      "credit": "Sturm — Wikimedia Commons — CC-BY-SA-4.0",
+      "extension": "webp",
+      "height": 540,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "2ff208ae63a671584f009a57b9fea3ed017159c40d2c2757e737e83f6c3ab23d",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Teatro_S%C3%A3o_Pedro_%28S%C3%A3o_Paulo%29_09.jpg/960px-Teatro_S%C3%A3o_Pedro_%28S%C3%A3o_Paulo%29_09.jpg",
+      "path": "/atlas/assets/images/media/d5b8a3e5ee647ea9a9b19ca146b7406cb40f5171b0b6cec3604e22293d3e13bf.webp",
+      "sha256": "d5b8a3e5ee647ea9a9b19ca146b7406cb40f5171b0b6cec3604e22293d3e13bf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_S%C3%A3o_Pedro_(S%C3%A3o_Paulo)_09.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795956781,
+      "width": 960
+    },
     "Teatro Valli Reggio Emilia.JPG": {
       "author": "Goethe100",
       "bytes": 267220,
@@ -4544,7 +4634,7 @@
       "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
       "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
       "usage_scope": "general",
-      "verified_at": 1795956169,
+      "verified_at": 1795956794,
       "width": 620
     },
     "Voltaire - Candide - Dambrun - Moreau.jpg": {
@@ -4679,7 +4769,7 @@
       "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
       "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
       "usage_scope": "general",
-      "verified_at": 1795956167,
+      "verified_at": 1795956790,
       "width": 380
     },
     "external:oa-v-000072": {
@@ -4700,7 +4790,7 @@
       "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
       "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
       "usage_scope": "general",
-      "verified_at": 1795956167,
+      "verified_at": 1795956790,
       "width": 1170
     },
     "external:oa-vd-000051": {
@@ -4721,8 +4811,29 @@
       "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
       "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
       "usage_scope": "general",
-      "verified_at": 1795956167,
+      "verified_at": 1795956790,
       "width": 900
+    },
+    "external:oa-w-000135": {
+      "author": "Ufficio stampa del Comune di Pisa",
+      "bytes": 159666,
+      "credit": "Comune di Pisa, Ufficio stampa — CC BY 1.0 (foto della conferenza stampa di presentazione)",
+      "extension": "webp",
+      "height": 780,
+      "license": "CC-BY-1.0",
+      "license_url": "https://creativecommons.org/licenses/by/1.0/",
+      "modifications": "Institutional photograph; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "c715fd19f04f64a55bb0e18d545e8d1a3a048bd49f64244e11aa1b3d4ae4a052",
+      "original_url": "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/pisa/storage/images/media/images/teatro-verdi-davide-livermore/662059-1-ita-IT/Teatro-verdi-Davide-Livermore_reference.jpg",
+      "path": "/atlas/assets/images/media/374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69.webp",
+      "provenance_kind": "institutional_public",
+      "rights_evidence": "municipal_photo_explicit_cc_by_1_0",
+      "rights_source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
+      "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
+      "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
+      "usage_scope": "general",
+      "verified_at": 1795956790,
+      "width": 1170
     }
   },
   "policy": "webp-v1",
