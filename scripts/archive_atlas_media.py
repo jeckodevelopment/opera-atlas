@@ -106,7 +106,7 @@ def promote(bundle, archive, *, now=None):
                 or record.get("original_sha256") != review.get("sha256")
                 or any(record.get(k) != review.get(k) for k in ("source_url", "original_url", "author", "license", "license_url", "credit"))
                 or (record.get("provenance_kind") == "institutional_public" and any(record.get(k) != review.get(k) for k in ("rights_source_url", "rights_evidence", "provenance_kind")))
-                or (record.get("rights_evidence") == EVIDENCE and any(record.get(k) != review.get(k) for k in ("rights_evidence","document_sha1","document_page","document_revision")))):
+                or (record.get("rights_evidence") == EVIDENCE and any(record.get(k) != review.get(k) for k in ("rights_evidence","document_sha1","document_page","document_page_count","document_revision")))):
             raise ValueError("Inconsistent acquisition record: " + name)
         sources[name] = validate(record, bundle)
         selected[name] = {**record, "verified_at": checked}
