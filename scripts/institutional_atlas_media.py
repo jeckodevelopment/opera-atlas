@@ -57,7 +57,22 @@ SANBAPOLIS = {
     "author": "Archivio Comune di Trento",
     "credit": "Archivio Comune di Trento"
 }
-PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS)
+PISA = {
+    "id": "oa-w-000135",
+    "registry": "public/catalog/work-posters.json",
+    "collection": "works",
+    "url": "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/pisa/storage/images/media/images/teatro-verdi-davide-livermore/662059-1-ita-IT/Teatro-verdi-Davide-Livermore_reference.jpg",
+    "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
+    "rights_source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
+    "work_source_url": "https://teatrodipisa.it/the-turn-of-the-screw-a-50-anni-dalla-morte-di-britten-per-la-prima-volta-al-teatro-verdi/",
+    "license": "CC-BY-1.0",
+    "license_url": "https://creativecommons.org/licenses/by/1.0/",
+    "rights_evidence": "municipal_photo_explicit_cc_by_1_0",
+    "mode": "public_archive",
+    "author": "Ufficio stampa del Comune di Pisa",
+    "credit": "Comune di Pisa, Ufficio stampa — CC BY 1.0 (foto della conferenza stampa di presentazione)"
+}
+PINS = (PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA)
 MATCH_FIELDS = ("url", "source_url", "license", "license_url", "rights_source_url", "rights_evidence", "usage")
 
 
@@ -66,7 +81,7 @@ def matches_pin(record, pin):
 
 
 def public_provenance(record):
-    for pin in (POLITEAMA, SANBAPOLIS):
+    for pin in (POLITEAMA, SANBAPOLIS, PISA):
         if record.get("original_url") == pin["url"]:
             return all(record.get(k) == pin[k] for k in ("source_url", "license", "license_url", "rights_source_url", "rights_evidence", "author", "credit"))
     return (record.get("original_url") == PALERMO["url"]
@@ -94,6 +109,15 @@ def acquire(root, cache, report, validator, *, download=read_remote, now=None):
             if (venue.get("photo_url") == pin["url"] and venue.get("photo_source_url") == pin["source_url"]
                     and venue.get("photo_license") == "CC BY 4.0" and venue.get("photo_credit") == pin["credit"]
                     and venue.get("photo_status") == "verified"):
+                record = {**pin, "verified": True}
+        elif pin is PISA:
+            work = collection.get(pin["id"], {}) if isinstance(collection, dict) else {}
+            record = {}
+            if (work.get("work_id") == pin["id"] and work.get("image_url") == pin["url"]
+                    and work.get("source_url") == pin["work_source_url"]
+                    and work.get("provenance_url") == pin["source_url"]
+                    and work.get("credit") == pin["credit"]
+                    and work.get("kind") == "official_civic_production_image"):
                 record = {**pin, "verified": True}
         else:
             record = collection.get(pin["id"], {})

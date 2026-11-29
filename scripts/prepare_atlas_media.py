@@ -16,7 +16,7 @@ from scripts.stage_atlas_media import ROOT, MAX_BYTES, stage
 from scripts.refresh_composer_portraits import atomic_json
 from scripts.atlas_media_policy import ALLOWED_LICENSES, preserve_integrity, scope
 from scripts.institutional_atlas_media import acquire, public_provenance
-from scripts.document_atlas_media import acquire_documents, document_provenance, EVIDENCE, NOTICE
+from scripts.document_atlas_media import acquire_documents, document_provenance, EVIDENCE, document_notice
 
 MAX_PIXELS = 24_000_000
 MAX_EDGE = 1200
@@ -128,7 +128,7 @@ def bundle(cache, output, report):
                 extension = "webp"
                 modifications = "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed."
             if document:
-                modifications = NOTICE
+                modifications = document_notice(record["document_page"])
             if institutional:
                 modifications = modifications.replace("Commons rendition", "Institutional photograph")
             target = assets / f"{derivative}.{extension}"

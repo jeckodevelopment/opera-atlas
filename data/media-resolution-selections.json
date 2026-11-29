@@ -100,6 +100,11 @@
       "file": "La Fanciulla del West Caruso Caricature.jpg",
       "kind": "historical_illustration",
       "alt": "Caricatura di Enrico Caruso delle prove della prima di La fanciulla del West (1910)"
+    },
+    "Recueil. \"Jeanne d'Arc au bûcher\" de Paul Claudel - btv1b10507568d (31 of 52).jpg": {
+      "file": "Jules Bastien-Lepage, 1879 - Jeanne d'Arc.jpg",
+      "kind": "historical_subject",
+      "alt": "Giovanna d'Arco, dipinto di Jules Bastien-Lepage del 1879 — soggetto storico dell'oratorio"
     }
   },
   "external": {
@@ -174,6 +179,42 @@
       "kind": "literary_source_illustration",
       "alt": "Illustrazione di John La Farge per il racconto di Henry James pubblicato nel 1898; fonte letteraria dell’opera",
       "work_id": "oa-w-000135"
+    },
+    "https://www.teatromassimobellini.it/media/2025/10/il-quinto-moschettiere.png": {
+      "file": "Dartagnan-musketeers - Maurice Leloir.jpg",
+      "kind": "literary_source_illustration",
+      "alt": "Illustrazione di Maurice Leloir incisa da Jules Huyot per I tre moschettieri di Dumas, 1894 — fonte letteraria",
+      "work_id": "oa-w-000080"
+    },
+    "https://www.comune.modena.it/vivere-modena/eventi/2026/stagione-opera-2026-2027/i-salvatori-della-mezzanotte/@@images/image-890-b23142f8fa819a2626774dd548fd87e1.jpeg": {
+      "file": "Giotto - Legend of St Francis - -13- - Institution of the Crib at Greccio.jpg",
+      "kind": "historical_subject",
+      "alt": "Il presepe di Greccio, affresco attribuito a Giotto — soggetto della vicenda",
+      "work_id": "oa-w-000097"
+    },
+    "https://www.maggiofiorentino.com/uploads/JEANNE_DARK_70x100_INTERNO_ok_5b07c76e9f.jpg": {
+      "file": "Jules Bastien-Lepage, 1879 - Jeanne d'Arc.jpg",
+      "kind": "historical_subject",
+      "alt": "Giovanna d'Arco, dipinto di Jules Bastien-Lepage del 1879 — soggetto storico",
+      "work_id": "oa-w-000100"
+    },
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_IL_NOCE_DI_BENEVENTO.png": {
+      "file": "Teatro São Pedro (São Paulo) 09.jpg",
+      "kind": "historical_production_photo",
+      "alt": "Il noce di Benevento, allestimento del Teatro São Pedro di São Paulo, 23 aprile 2017",
+      "work_id": "oa-w-000102"
+    },
+    "https://www.festivaldellavalleditria.it/wp-content/uploads/2026/03/15.png": {
+      "file": "Pulcinella (Igor Stravinsky) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 8170.jpg",
+      "kind": "historical_production_photo",
+      "alt": "Pulcinella di Igor Stravinskij, fotografia di Gerd Weiss, Karlsruhe 1968 — una delle due opere del programma",
+      "work_id": "oa-w-000120"
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf/page3-330px-Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf.jpg": {
+      "file": "Francesco Provenzale - La bisalba, ò vero, Offendere chi piu s'ama - dramma in musica - libretto (IA labisalbaoveroof20unse).pdf",
+      "kind": "archival_document",
+      "alt": "Frontespizio del libretto La bisalba, Napoli 1667 — documento storico relativo a Francesco Provenzale, non ritratto",
+      "composer_id": "oa-c-000027"
     }
   }
 }

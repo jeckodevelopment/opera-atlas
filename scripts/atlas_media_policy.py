@@ -6,6 +6,8 @@ import re
 from scripts.refresh_composer_portraits import LICENSES, canonical_cc_url
 
 ATLAS_LICENSES = dict(LICENSES)
+# Exact civic photograph: CC BY 1.0 is a valid commercial/reuse license.
+ATLAS_LICENSES['CC BY 1.0'] = ('CC-BY-1.0', 'https://creativecommons.org/licenses/by/1.0/')
 for family in ("BY-NC", "BY-NC-SA", "BY-ND", "BY-NC-ND"):
     for version in ("2.0", "2.5", "3.0", "4.0"):
         label = f"CC {family} {version}"
