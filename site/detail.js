@@ -590,7 +590,7 @@ async function renderComposerDetail(id,data,events){
         const photo=node("img");photo.alt=portrait.alt;photo.src=src.href;photo.decoding="async";
         const caption=node("figcaption","work-image-credit");
         const credit=link(portrait.credit||"Fonte del ritratto",safeSource(portrait.source_url),"");
-        credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);if(portrait.modifications)caption.append(node("span",null," · "+portrait.modifications));figure.append(photo,caption);panel.append(figure);
+        credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);if(portrait.modifications && /-SA-|-BY-/.test(portrait.license||""))caption.append(node("span",null," · Immagine adattata"));figure.append(photo,caption);panel.append(figure);
         photo.addEventListener("error",()=>figure.remove(),{once:true});
       }
     }catch{/* No speculative or external portrait fallback. */}
