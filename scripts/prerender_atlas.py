@@ -147,6 +147,14 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             description=title+" di "+composer+": produzioni e recite nei teatri italiani su Opera+ Atlas.",
             subtitle=composer, summary=title+" è un'opera di "+composer+". Consulta produzioni, teatri e recite nel catalogo nazionale.",
             image=image,alt=alt,entity_type="Opera del repertorio")
+    from scripts.atlas_seo import published_composers
+    for composer in published_composers(catalog):
+        cid, name = composer["id"], composer["title"]
+        description = "Le opere di " + name + " nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia."
+        add("/compositori/" + cid + "/", title=name, heading=name,
+            description=description, subtitle="Compositore", summary=description,
+            image=DEFAULT_IMAGE, alt="Opera+ Atlas — repertorio lirico italiano",
+            entity_type="Compositore")
     for v in directory:
         city,slug = v.get("city_slug"),v.get("slug")
         if not all(isinstance(s,str) and ROUTE.fullmatch(s) for s in (city,slug)):
