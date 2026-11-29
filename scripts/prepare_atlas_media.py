@@ -27,8 +27,8 @@ def sha(payload):
     return hashlib.sha256(payload).hexdigest()
 
 
-def optimize(payload, extension):
-    from PIL import Image, ImageOps
+def validate_raster(payload, extension):
+    from PIL import Image
     if extension not in FORMATS or not 0 < len(payload) <= MAX_BYTES:
         raise ValueError("invalid raster")
     with warnings.catch_warnings():
@@ -39,17 +39,24 @@ def optimize(payload, extension):
             if getattr(probe, "n_frames", 1) != 1:
                 raise ValueError("animated image not supported")
             probe.verify()
-        with Image.open(io.BytesIO(payload)) as source:
-            source.load()
-            picture = ImageOps.exif_transpose(source)
-            picture.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
-            picture = picture.convert("RGBA" if "A" in picture.getbands() or "transparency" in picture.info else "RGB")
-            output = io.BytesIO()
-            picture.save(output, format="WEBP", quality=84, method=4)
-            data = output.getvalue()
-            if not 0 < len(data) <= MAX_BYTES:
-                raise ValueError("invalid optimized size")
-            return data, picture.width, picture.height
+        with Image.open(io.BytesIO(payload)) as decoded:
+            decoded.load()
+
+
+def optimize(payload, extension):
+    from PIL import Image, ImageOps
+    validate_raster(payload, extension)
+    with Image.open(io.BytesIO(payload)) as source:
+        source.load()
+        picture = ImageOps.exif_transpose(source)
+        picture.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+        picture = picture.convert("RGBA" if "A" in picture.getbands() or "transparency" in picture.info else "RGB")
+        output = io.BytesIO()
+        picture.save(output, format="WEBP", quality=84, method=4)
+        data = output.getvalue()
+        if not 0 < len(data) <= MAX_BYTES:
+            raise ValueError("invalid optimized size")
+        return data, picture.width, picture.height
 
 
 def bundle(cache, output, report):
@@ -103,7 +110,16 @@ def bundle(cache, output, report):
     manifest = {"schema_version": 1, "policy": POLICY, "entries": entries}
     atomic_json(output / "media-manifest.json", manifest)
     counts = dict(Counter(v["status"] for v in report["entries"].values()))
-    summary = {"commons_candidates": len(report["entries"]), "attempted": report["attempted"],
+    failures = Counter()
+    for record in report["entries"].values():
+        if record.get("status") != "unavailable":
+            continue
+        for item in record.get("attempts") or [record]:
+            key = item.get("phase", "unknown") + ":" + str(item.get("http_status", item.get("reason", "unknown")))
+            failures[key] += 1
+    summary = {"failure_breakdown": dict(failures),
+               "original_fallbacks": sum(v.get("status") == "staged" and v.get("rendition") == "original" for v in report["entries"].values()),
+               "commons_candidates": len(report["entries"]), "attempted": report["attempted"],
                "status": counts, "ready": len(entries), "unique_assets": len({v["sha256"] for v in entries.values()}),
                "unique_bytes": sum(p.stat().st_size for p in assets.glob("*.webp")),
                "external_review": len(report["external_review"]), "decode_rejected": rejected}
@@ -123,7 +139,7 @@ def main():
         parser.error("invalid acquisition bounds")
     if args.output.exists():
         parser.error("output must be a fresh directory")
-    report = stage(args.root, args.cache, args.limit, freshness_seconds=7*86400, max_seconds=args.max_seconds)
+    report = stage(args.root, args.cache, args.limit, freshness_seconds=7*86400, max_seconds=args.max_seconds, validator=validate_raster)
     summary = bundle(args.cache, args.output, report)
     atomic_json(args.output / "rights-review.json", report)
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True))

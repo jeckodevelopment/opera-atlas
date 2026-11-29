@@ -14,6 +14,7 @@ import re
 import time
 from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
+from urllib.error import HTTPError, URLError
 
 from scripts.refresh_composer_portraits import COMMONS, commons_portrait, atomic_json
 
@@ -106,27 +107,89 @@ def inventory(root):
             for key, values in (("commons", files), ("external_review", external), ("local", local))}
 
 
-class NoRedirect(HTTPRedirectHandler):
+class SafeRedirect(HTTPRedirectHandler):
+    max_redirections = 3
+    max_repeats = 2
+
+    def __init__(self, allowed):
+        self.allowed = allowed
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+        validate_endpoint(newurl, self.allowed)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def read_remote(url, allowed, max_bytes, content_types):
+def validate_endpoint(url, allowed):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc not in allowed
             or parsed.fragment or not parsed.path.startswith("/")):
         raise ValueError("unapproved endpoint")
-    # Exact host allowlist, HTTPS, no proxy from environment, no redirects.
-    opener = build_opener(ProxyHandler({}), NoRedirect())
+
+
+def read_remote(url, allowed, max_bytes, content_types):
+    validate_endpoint(url, allowed)
+    # HTTPS only, exact host allowlist for every redirect, no environment proxy.
+    opener = build_opener(ProxyHandler({}), SafeRedirect(allowed))
     request = Request(url, headers={"User-Agent": "OperaAtlasMedia/1.0 (https://github.com/jeckodevelopment/opera-atlas)"})
-    with opener.open(request, timeout=20) as response:
-        mime = response.headers.get_content_type()
-        if response.status != 200 or mime not in content_types:
-            raise ValueError("unexpected response")
-        payload = response.read(max_bytes + 1)
-    if not payload or len(payload) > max_bytes:
-        raise ValueError("invalid payload size")
-    return payload, mime
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=20) as response:
+                validate_endpoint(response.geturl(), allowed)
+                mime = response.headers.get_content_type()
+                if response.status != 200 or mime not in content_types:
+                    raise ValueError("unexpected response MIME: " + mime)
+                payload = response.read(max_bytes + 1)
+            if not payload or len(payload) > max_bytes:
+                raise ValueError("invalid payload size")
+            return payload, mime
+        except HTTPError as exc:
+            # Retry only transient conditions; never retry permission or 404 errors.
+            retry_after = exc.headers.get("Retry-After", "2") if exc.headers else "2"
+            try:
+                delay = max(2, int(retry_after))
+            except ValueError:
+                delay = 60
+            if attempt or exc.code not in {429, 500, 502, 503, 504} or delay > 10:
+                raise
+            time.sleep(delay)
+        except URLError:
+            if attempt:
+                raise
+            time.sleep(2)
+
+
+def error_details(exc, phase):
+    record = {"phase": phase, "reason": type(exc).__name__}
+    if isinstance(exc, HTTPError):
+        record["http_status"] = exc.code
+        record["host"] = urlsplit(exc.url).hostname
+    elif isinstance(exc, ValueError):
+        record["detail"] = str(exc)[:160]
+    return record
+
+
+def image_metadata(result):
+    pages = result.get("query", {}).get("pages", {})
+    if not isinstance(pages, dict) or len(pages) != 1:
+        return {}
+    infos = next(iter(pages.values())).get("imageinfo", [])
+    return infos[0] if len(infos) == 1 and isinstance(infos[0], dict) else {}
+
+
+def source_version(info):
+    return info.get("sha1") or info.get("timestamp") or ""
+
+
+def candidate_urls(rights, info):
+    # Only URLs returned for the same rights-verified Commons file.
+    urls = [rights["url"]]
+    original = info.get("url")
+    size = info.get("size")
+    if (isinstance(original, str) and original not in urls
+            and info.get("mime") in {"image/jpeg", "image/png", "image/webp"}
+            and isinstance(size, int) and 0 < size <= MAX_BYTES):
+        urls.append(original)
+    return urls
 
 
 def commons_api(endpoint, **params):
@@ -152,7 +215,7 @@ def raster_extension(payload, mime):
 
 
 def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
-          freshness_seconds=0, max_seconds=None):
+          freshness_seconds=0, max_seconds=None, validator=None):
     """Stage bounded batches; reuse validated bytes after rights are checked again."""
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / "manifest.json"
@@ -178,11 +241,17 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
         ext = old.get("extension", "")
         cached = output / f"{digest}.{ext}"
         if (freshness_seconds and old.get("status") == "staged"
+                and (old.get("source_version") or validator is None)
                 and 0 <= now - old.get("checked_at", 0) < freshness_seconds
                 and re.fullmatch(r"[0-9a-f]{64}", digest) and ext in {"jpg", "png", "webp"}
                 and cached.is_file() and not cached.is_symlink() and cached.stat().st_size <= MAX_BYTES
                 and hashlib.sha256(cached.read_bytes()).hexdigest() == digest):
-            entries[name]["status"] = "staged"
+            try:
+                if validator:
+                    validator(cached.read_bytes(), ext)
+                entries[name]["status"] = "staged"
+            except (OSError, ValueError, RuntimeError, Warning):
+                entries[name]["status"] = "cached_pending_revalidation"
     for name in names:
         if freshness_seconds and entries[name]["status"] == "staged":
             continue
@@ -192,24 +261,64 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
         entry = entries[name]
         entry["last_attempt"] = sequence + attempted
         entry["status"] = "rights_review"
+        phase = "rights_api"
+        attempts = []
+        info = {}
+
+        def metadata_call(endpoint, **params):
+            # Request a widely supported rendition and track upstream file revision.
+            params["iiurlwidth"] = 960
+            params["iiprop"] = "url|mime|extmetadata|size|sha1|timestamp"
+            result = commons_api(endpoint, **params)
+            info.update(image_metadata(result))
+            return result
+
         try:
-            rights, reason = review({"name": name}, "Q1", name, commons_api)
+            rights, reason = review({"name": name}, "Q1", name, metadata_call)
             if not rights:
                 entry["reason"] = reason or "unverified"
                 continue
-            url = rights["url"]
-            old = previous.get("entries", {}).get(name, {})
+            version = source_version(info)
+            urls = candidate_urls(rights, info)
+            old = prior.get(name, {})
             ext = old.get("extension", "")
             digest = old.get("sha256", "")
             asset = output / f"{digest}.{ext}"
-            if (old.get("original_url") == url and re.fullmatch(r"[0-9a-f]{64}", digest)
+            payload = None
+            url = rights["url"]
+            phase = "image_download"
+            # At rights revalidation, trust cached bytes only with unchanged upstream
+            # version, not merely identical URL. A legacy cache is rechecked once.
+            if (old.get("original_url") in urls
+                    and ((version and old.get("source_version") == version) or (not info and validator is None))
+                    and re.fullmatch(r"[0-9a-f]{64}", digest)
                     and ext in {"jpg", "png", "webp"} and asset.is_file() and not asset.is_symlink()
                     and asset.stat().st_size <= MAX_BYTES and hashlib.sha256(asset.read_bytes()).hexdigest() == digest):
-                payload = asset.read_bytes()
-                mime = {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp"}[ext]
-            else:
-                payload, mime = download(url, HOSTS, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
-            ext = raster_extension(payload, mime)
+                try:
+                    data = asset.read_bytes()
+                    if validator:
+                        validator(data, ext)
+                    payload = data
+                    url = old["original_url"]
+                except (OSError, ValueError, RuntimeError, Warning):
+                    payload = None
+            if payload is None:
+                for candidate in urls:
+                    try:
+                        data, mime = download(candidate, HOSTS, MAX_BYTES, {"image/jpeg", "image/png", "image/webp"})
+                        ext = raster_extension(data, mime)
+                        if validator:
+                            validator(data, ext)
+                        payload = data
+                        url = candidate
+                        break
+                    except (OSError, ValueError, RuntimeError, Warning) as exc:
+                        attempts.append(error_details(exc, "image_download_or_decode"))
+                if payload is None:
+                    # Do not bypass the rights check to synthesize thumbnail URLs.
+                    entry.update(status="unavailable", reason="all_renditions_failed",
+                                 phase=phase, attempts=attempts)
+                    continue
             digest = hashlib.sha256(payload).hexdigest()
             asset = output / f"{digest}.{ext}"
             if asset.is_symlink():
@@ -218,7 +327,8 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                 asset.write_bytes(payload)
             entry.clear()
             entry.update(status="staged", checked_at=now, last_attempt=sequence + attempted, origins=candidates["commons"][name],
-                         source_url=rights["source_url"], original_url=url,
+                         source_url=rights["source_url"], original_url=url, source_version=version,
+                         rendition="thumbnail" if url == rights["url"] else "original", attempts=attempts,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],
                          rights_evidence=rights.get("rights_evidence"),
@@ -227,7 +337,9 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                          filename=asset.name, modifications="Commons rendition, bytes unchanged")
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
             entry["status"] = "unavailable"
-            entry["reason"] = type(exc).__name__
+            entry.update(error_details(exc, phase))
+            if attempts:
+                entry["attempts"] = attempts
     result = {"schema_version": 1, "attempted": attempted, "entries": entries,
               "external_review": candidates["external_review"], "local": candidates["local"]}
     atomic_json(manifest_path, result)
