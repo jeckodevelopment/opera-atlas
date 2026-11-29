@@ -161,8 +161,9 @@ window.OperaAtlasImages=Object.freeze((()=>{
     if(record && /^\/atlas\/assets\/images\/media\/[0-9a-f]{64}\.(webp|jpg|png)$/.test(record.path)){
       return {src:record.path,alt:record.alt||item.alt,kind:record.kind||item.kind,
         sourceUrl:record.source_url,credit:record.credit,license:record.license,
-        fallbackSrc:poster(title),modifications:record.modifications};
+        fallbackSrc:poster(title),modifications:record.modifications,licenseUrl:record.license_url};
     }
+    if(item.fallbackArtwork)return localize(item.fallbackArtwork,title);
     return {src:poster(title),alt:"Illustrazione editoriale — "+title,kind:"unavailable"};
   }
   function photo(file,alt,key){
@@ -312,6 +313,9 @@ window.OperaAtlasImages=Object.freeze((()=>{
           const a=item.fallbackArtwork;
           picture.alt="Immagine di una delle opere del programma: "+a.alt;
           picture.title=(a.credit||"")+(a.license?" · "+a.license:"");
+        }else{
+          picture.alt="Illustrazione editoriale — "+item.alt;
+          picture.removeAttribute("title");
         }
       }
       else {picture.hidden=true;picture.removeAttribute("src");}
