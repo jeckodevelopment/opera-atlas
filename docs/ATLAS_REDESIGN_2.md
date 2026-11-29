@@ -56,3 +56,10 @@ Il confronto dello screenshot pubblicato con il mockup ha mostrato un logo raste
 - Festival: selezionato per prossima recita attiva; intervallo derivato dalle date future pubblicate, esclusi annullamenti e rinvii. Nessun periodo fittizio. Opere e teatri: rotazione giornaliera deterministica delle selezioni editoriali già approvate, senza rimuovere alcun elemento dal repertorio o directory.
 - Riquadro informativo con maschere teatrali, divisore oro e curva decorativa; su mobile una colonna. Nessuna modifica a ricerca geografica, calendario o acquisizione dati.
 - Collaudo visivo in produzione ancora necessario; immagini del mockup illustrative, non fonti editoriali.
+
+## Rifinitura sullo screenshot reale: larghezze e hero
+
+- Eliminati i selettori legacy per ID che mantenevano tre colonne dentro ciascuna sezione di discovery e causavano il taglio dei titoli. Card a tutta larghezza, testo su più righe, heading allineati e senza divisore superiore estraneo al mockup.
+- Sfondo superiore bordeaux fino al bordo della viewport; nessun margine superiore su html, body e header.
+- Hero locale WebP (1150 × 260), ricavata ritagliando le aree senza testo dell’illustrazione del mockup approvato (sipario a sinistra e palchi dorati a destra), ricomposte su sfondo bordeaux. Non è una fotografia documentaria; nessuna sostituzione con un altro teatro. Asset incluso nell'allowlist e nel trigger incrementale SFTP, crediti espliciti.
+- Verifica residua: confronto visuale sul sito pubblicato alle larghezze reali desktop e mobile.

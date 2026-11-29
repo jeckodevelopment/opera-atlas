@@ -100,6 +100,31 @@ class AtlasHomeRefinementTests(unittest.TestCase):
         self.assertIn('["calendar",festivalDateRange(dates)]',js)
         self.assertIn('node("span","discovery-chevron","›")',js)
 
+    def test_full_width_tiles_and_original_mockup_hero(self):
+        from scripts.deploy_atlas import FILES
+        html=(SITE/"index.html").read_text()
+        css=(SITE/"styles.css").read_text()
+        import re
+        self.assertNotIn("#discover-works,#discover-venues,#discover-festivals{",css)
+        grid=css[css.index("/* Homepage editorial grid"):]
+        for selector in (".discovery-links",".discovery-card"):
+            rule=re.search(r"\.atlas-home \.atlas-discovery-grid "+re.escape(selector)+r"\{([^}]+)\}",grid).group(1)
+            self.assertIn("width:100%",rule)
+            self.assertIn("max-width:none",rule)
+        self.assertIn("overflow-wrap:anywhere",grid)
+        self.assertIn("border-top:0;min-width:0;width:100%",grid)
+        self.assertIn("html{background:var(--atlas-bordeaux);margin:0;padding:0;border:0}",css)
+        self.assertIn('src="./atlas-hero-mockup.webp"',html)
+        self.assertIn("atlas-hero-mockup.webp",FILES)
+        image=(SITE/"atlas-hero-mockup.webp").read_bytes()
+        self.assertEqual(image[:4],b"RIFF")
+        self.assertEqual(image[8:12],b"WEBP")
+        self.assertGreater(len(image),40000)
+        import hashlib
+        self.assertEqual(hashlib.sha256(image).hexdigest(),"318c5011d4844f7ff3d8303b60e0ed0d1003e5315de4575d45b769186712e9c7")
+        self.assertIn("mockup grafico approvato",(SITE/"credits.html").read_text())
+        self.assertIn("'site/atlas-hero-mockup.webp'",(SITE.parent/".github/workflows/deploy-atlas.yml").read_text())
+
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
     def test_daily_selection_and_future_festival_dates(self):
         js=(SITE/"app.js").read_text()
