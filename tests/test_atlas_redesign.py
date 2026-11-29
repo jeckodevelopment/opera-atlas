@@ -27,14 +27,15 @@ class AtlasRedesignTests(unittest.TestCase):
             self.assertEqual(len(menus),2,page)
             for menu in menus:
                 self.assertNotIn("osservatorio",menu.lower(),page)
-                for label in ("Home","In scena","Spettacoli","Opere","Teatri","Festival"):
+                self.assertNotIn(">Spettacoli</a>",menu,page)
+                for label in ("Home","In scena","Opere","Teatri","Festival"):
                     self.assertIn(">"+label+"</a>",menu,page)
 
     def test_responsive_identity_preserves_logo_and_controls(self):
         css=(SITE/"styles.css").read_text()
         self.assertIn("--atlas-bordeaux:#400e19",css)
         self.assertIn(".atlas-home .atlas-home-hero",css)
-        self.assertIn("grid-template-columns:repeat(6,minmax(0,1fr))",css)
+        self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))",css)
         self.assertIn("width:auto;height:52px",css)
         self.assertIn("width:auto;height:42px",css)
 
@@ -138,7 +139,7 @@ global.document={baseURI:"https://example.org/atlas/"};
         css=(SITE/"in-scena.css").read_text()
         self.assertIn('#in-scena .today-intro.hero',css)
         self.assertIn('background:var(--atlas-ruby)',css)
-        self.assertIn('grid-template-columns:repeat(6,minmax(0,1fr))',css)
+        self.assertIn('grid-template-columns:repeat(5,minmax(0,1fr))',css)
         day=(SITE/"in-scena.html").read_text()
         for field in ("day-input","today-query","today-region","today-city","today-time","today-quick-days"):
             self.assertIn(f'id="{field}"',day)
