@@ -492,3 +492,50 @@
   .atlas-home .events>.event>.event-image{width:100%;height:100%;min-height:100%;aspect-ratio:auto;object-fit:cover;grid-row:1}
   .atlas-home .events>.event>.event-main{grid-column:2;grid-row:1;min-width:0}
 }
+
+/* Atlas redesign 2.0 — editorial opera detail and shared detail hierarchy. */
+#dettaglio .breadcrumb{color:#796e67;margin:20px 0 15px}
+#dettaglio .breadcrumb a{color:var(--atlas-ruby)}
+#dettaglio .detail-intro h1{font-family:Georgia,serif;color:var(--atlas-bordeaux);letter-spacing:-.035em}
+#dettaglio .detail-intro .eyebrow{color:#93631d}
+#dettaglio .detail-intro .lede{color:#554044}
+#dettaglio .detail-related>h2,#dettaglio .official-links>h2{font-family:Georgia,serif;color:var(--atlas-bordeaux)}
+#dettaglio .detail-related>h2::after,#dettaglio .atlas-composer-copy h2::after{content:"";display:block;width:45px;height:3px;background:#dba23d;margin-top:9px}
+body[data-atlas-detail="work"] #detail-content .work-overview{display:grid;grid-template-columns:minmax(180px,.68fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:start;padding:clamp(18px,3vw,34px);background:linear-gradient(120deg,#f5ead9,#fffaf3 68%);border:1px solid #e4d6c5;border-radius:15px;margin:14px 0 30px}
+body[data-atlas-detail="work"] .work-overview-figure{grid-column:1;grid-row:1;align-items:flex-start}
+body[data-atlas-detail="work"] .work-overview-copy{grid-column:2;grid-row:1;min-width:0;padding:0}
+body[data-atlas-detail="work"] .work-overview-copy .detail-intro{padding:0;margin:0 0 23px}
+body[data-atlas-detail="work"] .detail-intro h1{font-style:italic;font-size:clamp(34px,4.5vw,58px);line-height:1.09;margin:5px 0 10px}
+body[data-atlas-detail="work"] .work-cover-image{width:100%;max-width:340px;background:#eadcc7;box-shadow:0 8px 20px #4a29171c}
+body[data-atlas-detail="work"] .work-overview-copy h2{color:var(--atlas-bordeaux);font:600 24px/1.2 Georgia,serif}
+body[data-atlas-detail="work"] .work-overview-copy .brief-synopsis p{font-size:15px;line-height:1.7}
+body[data-atlas-detail="work"] .work-overview-copy .staging-summary{padding:11px 14px;border-left:3px solid #c49a4c;background:#f4e8d7;color:#584049;font-weight:600}
+#dettaglio .detail-related{border-top:1px solid var(--line);padding-top:22px}
+#dettaglio .staging-group{background:#fffaf3;border-color:#e4d6c5}
+#dettaglio .staging-group h3 a{color:var(--atlas-bordeaux)!important;font-family:Georgia,serif!important}
+#dettaglio .staging-group .staging-action,#dettaglio .staging-group>.detail-link{color:var(--atlas-ruby)}
+#dettaglio .theatre-cover-figure{max-width:none}
+#dettaglio .theatre-cover-figure .detail-image{max-height:390px;border-radius:13px}
+.atlas-composer-context{margin:28px 0 38px}
+.atlas-composer-card{display:flex;gap:22px;align-items:flex-start;background:#f7eddf;border:1px solid #e4d6c5;border-radius:13px;padding:20px;margin-bottom:12px}
+.atlas-composer-portrait{flex:0 0 125px;margin:0}
+.atlas-composer-portrait img{display:block;width:100%;max-height:175px;object-fit:contain;border-radius:7px;background:#e8dbc9}
+.atlas-composer-portrait figcaption{font-size:10px;color:#766358;overflow-wrap:anywhere;margin-top:6px}
+.atlas-composer-portrait a{color:inherit}
+.atlas-composer-copy{min-width:0;flex:1}
+.atlas-composer-copy h2{font:italic 600 28px/1.15 Georgia,serif;color:var(--atlas-bordeaux);margin:4px 0 13px}
+.atlas-composer-works{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:8px 16px}
+.atlas-composer-works li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;min-width:0}
+.atlas-composer-works a{color:var(--atlas-ruby);font-weight:600}
+.atlas-upcoming-label{color:#654b22;background:#eee0c7;border-radius:4px;padding:2px 5px;font-size:10px}
+@media(max-width:700px){
+ body[data-atlas-detail="work"] #detail-content .work-overview{grid-template-columns:minmax(0,1fr);gap:17px;padding:17px}
+ body[data-atlas-detail="work"] .work-overview-figure{grid-column:1;grid-row:1;align-items:center}
+ body[data-atlas-detail="work"] .work-overview-copy{grid-column:1;grid-row:2}
+ body[data-atlas-detail="work"] .work-cover-image{width:min(70%,240px);max-height:320px}
+ body[data-atlas-detail="work"] .detail-intro h1{font-size:36px}
+ .atlas-composer-card{gap:13px;padding:15px}
+ .atlas-composer-portrait{flex-basis:82px}
+ .atlas-composer-copy h2{font-size:24px}
+ .atlas-composer-works{grid-template-columns:1fr}
+}
