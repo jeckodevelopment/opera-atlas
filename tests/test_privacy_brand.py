@@ -22,15 +22,25 @@ class AtlasLegalBrandTests(unittest.TestCase):
     def test_logo_in_every_public_page(self):
         logo=(SITE/"atlas-logo.svg").read_text()
         self.assertIn('data:image/png;base64,',logo)
-        self.assertIn('filter="url(#remove-paper)"',logo)
-        self.assertIn('-1 -1 -1 0 3',logo)
-        self.assertIn('.brand-logo{display:block;width:96px;height:74px;object-fit:contain;background:transparent;',(SITE/"styles.css").read_text())
+        self.assertIn('viewBox="0 0 324 82"',logo)
+        css=(SITE/"styles.css").read_text()
+        self.assertIn('.brand-logo{display:block;width:auto;height:52px;max-width:100%;object-fit:contain;background:transparent;',css)
+        self.assertIn('.brand-logo{width:auto;height:42px}',css)
         data=re.search(r'base64,([A-Za-z0-9+/=]+)',logo)
         self.assertIsNotNone(data)
         import base64
         image=base64.b64decode(data.group(1),validate=True)
         self.assertTrue(image.startswith(b'\x89PNG\r\n\x1a\n'))
         self.assertGreater(len(image),2000)
+        import struct
+        self.assertEqual(struct.unpack(">II",image[16:24]),(324,82))
+        self.assertIn(b'tRNS',image)
+        for file in ("index.html","detail.html","directory.html","in-scena.html","credits.html","privacy.html"):
+            parsed=Parser()
+            parsed.feed((SITE/file).read_text())
+            brands=[x for x in parsed.images if x.get("src")=="./atlas-logo.svg"]
+            self.assertEqual(len(brands),1,file)
+            self.assertEqual((brands[0].get("width"),brands[0].get("height"),brands[0].get("alt")),("324","82","Opera+ Atlas"),file)
         for file in ("index.html","detail.html","directory.html","credits.html","privacy.html"):
             html=(SITE/file).read_text()
             parsed=Parser()
