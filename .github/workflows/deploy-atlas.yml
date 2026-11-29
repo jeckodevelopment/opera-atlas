@@ -18,6 +18,7 @@ on:
       - 'data/composer-local-media.json'
       - 'scripts/stage_composer_media.py'
       - 'scripts/stage_atlas_release_media.py'
+      - 'scripts/finalize_atlas_release_media.py'
       - 'site/*.css'
       - 'site/*.svg'
       - 'site/atlas-hero-mockup.webp'
