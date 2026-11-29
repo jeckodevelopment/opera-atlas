@@ -2,17 +2,18 @@
   "catalog_reviewed_on": "2026-11-27",
   "diagnostics": {
     "composer_media_coverage": {
-      "default_image": 58,
+      "default_image": 57,
       "editorial_image": 9,
       "missing": [
         "oa-c-000008",
         "oa-c-000026",
         "oa-c-000038",
         "oa-c-000040",
-        "oa-c-000053"
+        "oa-c-000053",
+        "oa-c-000061"
       ],
       "total": 71,
-      "with_image": 66
+      "with_image": 65
     },
     "unresolved_composer_works": [
       {
@@ -1300,16 +1301,7 @@
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-c-000061",
-      "image": {
-        "alt": "Ritratto di Ralph Benatzky",
-        "author": "Autore anonimo",
-        "credit": "Autore anonimo — Wikimedia Commons — Public Domain (verificare ambito territoriale)",
-        "license": "Public Domain",
-        "license_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-        "media_kind": "portrait",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg"
-      },
+      "image": null,
       "subtitle": null,
       "title": "Ralph Benatzky",
       "type": "composer",
@@ -2208,16 +2200,7 @@
       ],
       "fallback_image": null,
       "id": "oa-w-000027",
-      "image": {
-        "alt": "Ritratto di Ralph Benatzky",
-        "author": "Autore anonimo",
-        "credit": "Autore anonimo — Wikimedia Commons — Public Domain (verificare ambito territoriale)",
-        "license": "Public Domain",
-        "license_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-        "media_kind": "portrait",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg"
-      },
+      "image": null,
       "subtitle": "Ralph Benatzky",
       "title": "Al cavallino bianco",
       "type": "opera",
@@ -10731,5 +10714,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "6605b21826148ee8f2b7b24d93c4e4e1f9935a51"
+  "source_revision": "0b957f8ac334eb9548a0c5cf236babb9db3809ce"
 }
