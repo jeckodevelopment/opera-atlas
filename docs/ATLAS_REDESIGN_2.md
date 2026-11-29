@@ -22,3 +22,10 @@ Decisione del 29 novembre 2026: seguire il mockup approvato (bordeaux profondo, 
 5. Collaudo visivo e funzionale desktop (MacBook Air M1), mobile, tastiera, contrasto, performance, asset locali e deploy incrementale.
 
 I mockup sono riferimenti visivi e non fonti di dati. Nessuna cifra, data, fotografia di produzione o metadato dimostrativo deve essere introdotto come fatto nel catalogo. Il collaudo grafico in browser è necessario prima di dichiarare la fedeltà al mockup.
+
+## Lotto 2A – dettaglio opera e contesto compositore
+
+- Composizione editoriale con manifesto verticale non ritagliato a sinistra, titolo, autore, trama e storia a destra; su mobile colonna unica.
+- Collegamenti interni alle sezioni effettivamente disponibili, calendario e fonti esistenti preservati. Conteggio opera limitato alle recite future annunciate/confermate.
+- Contesto compositore da integration index con ID canonici, opere correlate e indicazione delle opere con recite future; nessuna biografia dedotta. Ritratti solo se disponibili come asset locali e corredati di fonte. Il pannello è opzionale e non blocca la scheda.
+- Stile comune titoli, schede produzioni e foto panoramiche dei teatri. La pagina autonoma compositore e il redesign strutturale delle altre tipologie sono ancora da realizzare. Collaudo visivo e disponibilità dell'indice localizzato da verificare sul sito.
