@@ -17,7 +17,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 from urllib.error import HTTPError, URLError
 
 from scripts.refresh_composer_portraits import COMMONS, commons_portrait, atomic_json
-from scripts.atlas_media_policy import POLICY_VERSION
+from scripts.atlas_media_policy import POLICY_VERSION, preserve_integrity
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8_000_000
@@ -346,7 +346,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             entry.clear()
             entry.update(status="staged", checked_at=now, last_attempt=sequence + attempted, origins=candidates["commons"][name],
                          source_url=rights["source_url"], original_url=url, source_version=version,
-                         rendition="thumbnail" if url == rights["url"] else "original", attempts=attempts,
+                         rendition="original" if preserve_integrity(rights["license"]) or url == info.get("url") or url != rights["url"] else "thumbnail", attempts=attempts,
                          rights_audit=rights_audit, policy_version=POLICY_VERSION,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],

@@ -94,7 +94,7 @@ def bundle(cache, output, report):
             if preserve_integrity(record["license"]):
                 from PIL import Image
                 validate_raster(payload, ext)
-                if record.get("rendition") != "original" and not record.get("original_url"):
+                if record.get("rendition") != "original" or not record.get("original_url"):
                     raise ValueError("missing original provenance")
                 with Image.open(io.BytesIO(payload)) as source:
                     width, height = source.size
