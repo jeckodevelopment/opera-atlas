@@ -323,14 +323,14 @@ function arrangeWorkOverview(event) {
   if(imageInfo?.sourceUrl){
     const caption=node("figcaption","work-image-credit");
     const anchor=node("a",null,
-      imageInfo.kind==="archival_work_image"
-        ?"Immagine storica · fonte e licenza"
-        :"Immagine della produzione · fonte ufficiale");
+      (imageInfo.credit||"Fonte dell’immagine")+(imageInfo.license?" · "+imageInfo.license:""));
     anchor.href=imageInfo.sourceUrl;
     anchor.target="_blank";
     anchor.rel="noopener noreferrer";
     caption.append(anchor);
+    if(imageInfo.modifications)caption.append(node("span",null," · "+imageInfo.modifications));
     figure.append(caption);
+    poster.addEventListener("error",()=>caption.remove(),{once:true});
   }
   // Keep the semantic H1 and existing editorial content; the figure occupies
   // the left column visually, with no cropped archival artwork.
@@ -784,13 +784,17 @@ async function initialize() {
       const poster=editorialImage(imageKind,first);
       poster.className="production-cover-image";
       figure.append(poster);
-      if(imageKind==="program"){
-        const info=window.OperaAtlasImages?.program?.(first);
+      if(imageKind){
+        const info=window.OperaAtlasImages?.[imageKind]?.(first);
         if(info?.sourceUrl && safeSource(info.sourceUrl)){
           const caption=node("figcaption","work-image-credit");
           const credit=node("a",null,(info.kind==="program_component_image"?"Immagine di una delle opere · ":"")+ (info.credit||"Crediti dell’immagine"));
           credit.href=info.sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";
-          caption.append(credit);figure.append(caption);
+          caption.append(credit);
+          if(info.license)caption.append(node("span",null," · "+info.license));
+          if(info.modifications)caption.append(node("span",null," · "+info.modifications));
+          figure.append(caption);
+          if(!info.fallbackArtwork)poster.addEventListener("error",()=>caption.remove(),{once:true});
           if(info.fallbackArtwork)poster.addEventListener("error",()=>{
             const fallback=info.fallbackArtwork;
             credit.textContent="Immagine di una delle opere · "+(fallback.credit||"Fonte");
@@ -826,14 +830,16 @@ async function initialize() {
       const venuePicture=editorialImage("venue",venueImageEvent);
       figure.append(venuePicture);
       const verifiedImage=window.OperaAtlasImages?.venue?.(venueImageEvent);
-      const localPhoto=verifiedImage?.kind==="verified_local_venue";
+      const localPhoto=!!verifiedImage?.sourceUrl;
       const photoSource=localPhoto ? verifiedImage.sourceUrl : (venueImageEvent.photo_url && venuePicture?.src===venueImageEvent.photo_url
         ? venueImageEvent.photo_source_url : null);
       if(photoSource && safeSource(photoSource)){
         const caption=node("figcaption","work-image-credit");
         const attribution=link((localPhoto ? verifiedImage.credit+" · "+verifiedImage.license : venueImageEvent.photo_credit) || "Fotografia del teatro · autore e licenza",photoSource,"");
         attribution.target="_blank";attribution.rel="noopener noreferrer";
-        caption.append(attribution);figure.append(caption);
+        caption.append(attribution);
+        if(verifiedImage?.modifications)caption.append(node("span",null," · "+verifiedImage.modifications));
+        figure.append(caption);
         venuePicture.addEventListener("error",()=>{caption.remove();},{once:true});
       }
       content.prepend(figure);
