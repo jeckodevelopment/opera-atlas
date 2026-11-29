@@ -63,3 +63,7 @@ Il confronto dello screenshot pubblicato con il mockup ha mostrato un logo raste
 - Sfondo superiore bordeaux fino al bordo della viewport; nessun margine superiore su html, body e header.
 - Hero locale WebP (1150 × 260), ricavata ritagliando le aree senza testo dell’illustrazione del mockup approvato (sipario a sinistra e palchi dorati a destra), ricomposte su sfondo bordeaux. Non è una fotografia documentaria; nessuna sostituzione con un altro teatro. Asset incluso nell'allowlist e nel trigger incrementale SFTP, crediti espliciti.
 - Verifica residua: confronto visuale sul sito pubblicato alle larghezze reali desktop e mobile.
+
+## Banner Opera+ e Magazine — proposta A
+
+Due collegamenti editoriali prima del footer della homepage, rispettivamente al portale istituzionale e al Magazine. Fondo bordeaux e avorio, palchi dorati e penna su spartito ritagliati dalla proposta A approvata, separatore curvo oro, titoli e CTA HTML. Due colonne desktop, una mobile, focus da tastiera e nessun JavaScript aggiuntivo. Asset WebP locali, caricamento lazy e pubblicazione SFTP incrementale; nessun contenuto Osservatorio aggiunto. Collaudo visivo post-deploy necessario.
