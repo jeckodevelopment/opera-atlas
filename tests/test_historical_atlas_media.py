@@ -29,3 +29,21 @@ class HistoricalReviewTests(unittest.TestCase):
         field = lambda k:fields.get(k,"")
         self.assertIsNotNone(reviewed_pd(name,source,url,image,field,{"Category:Template Unknown (author)"}))
         self.assertIsNone(reviewed_pd(name,source,url,{**image,"timestamp":"2026-11-29T00:00:00Z"},field,set()))
+
+
+    def test_exact_scanned_score_not_generic_flickr_permission(self):
+        name = "Siberia - dramma in tre atti (1903) (14763476032).jpg"
+        pin = PINS[name]
+        from urllib.parse import quote
+        file = quote(name.replace(" ","_"))
+        source = "https://commons.wikimedia.org/wiki/File:" + file
+        url = "https://upload.wikimedia.org/wikipedia/commons/b/b1/" + file
+        fields = {"Artist":pin["author"],"Copyrighted":"True","LicenseShortName":"No restrictions",
+                  "LicenseUrl":"https://www.flickr.com/commons/usage/"}
+        field = lambda k:fields.get(k,"")
+        image = {"mime":"image/jpeg","sha1":pin["sha1"]}
+        self.assertIsNotNone(reviewed_pd(name,source,url,image,field,set()))
+        self.assertIsNone(reviewed_pd(name,source,url,{**image,"sha1":"a"*40},field,set()))
+        self.assertIsNone(reviewed_pd("Unreviewed.jpg",source,url,image,field,set()))
+        fields["LicenseShortName"] = "All rights reserved"
+        self.assertIsNone(reviewed_pd(name,source,url,image,field,set()))
