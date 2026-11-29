@@ -114,10 +114,6 @@ def publish(env=None, connector=make_client):
             stage_media(folder, Path(media_archive))
             from scripts.merge_verified_composer_media import merge
             merge(folder)
-            from scripts.finalize_atlas_release_media import finalize
-            finalize(folder)
-            from scripts.local_joomla_index import build as build_integration
-            build_integration(folder)
         expected=set(FILES)
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:
@@ -142,6 +138,14 @@ def publish(env=None, connector=make_client):
                 else:
                     if not stat.S_ISDIR(info.st_mode):
                         raise ValueError("SFTP target exists but is not a directory")
+                if media_archive:
+                    if archive:
+                        from scripts.stage_composer_media import restore_published_editorial
+                        restore_published_editorial(folder, sftp, destination)
+                    from scripts.finalize_atlas_release_media import finalize
+                    finalize(folder)
+                    from scripts.local_joomla_index import build as build_integration
+                    build_integration(folder)
                 from scripts.incremental_atlas_sftp import deploy
                 deploy(sftp, folder, destination, generated,
                        force=(os.environ if env is None else env).get("ATLAS_SFTP_FORCE", "") == "1")
