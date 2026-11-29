@@ -317,6 +317,9 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             except (OSError, ValueError, RuntimeError, Warning):
                 entries[name]["status"] = "cached_pending_revalidation"
     pending = [n for n in names if not (freshness_seconds and entries[n]["status"] == "staged")]
+    # Prioritize the two outstanding reviewed historical composer portraits.
+    priority = {"Ralph Benatzky (1884-1957).jpg", "Portrait of Samuel Barber LCCN2004662567.jpg"}
+    pending.sort(key=lambda n: n not in priority)
     batch_cache = {}
     batch_requests = 0
     cooldown_until = previous.get("cooldown_until", 0)
