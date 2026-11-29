@@ -59,6 +59,26 @@
         }
       ]
     },
+    "1912 DerTod in Venedig.jpg": {
+      "author": "Foto H.-P.Haack",
+      "credit": "Foto H.-P.Haack — Wikimedia Commons — CC-BY-SA-3.0",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/0d8961fc377daaa27e6475726b737a1a946f6f5b9307cb5ee9c50ee7230fde66.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1912_DerTod_in_Venedig.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013",
+            "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013.image_url",
+            "site/image-client.js:WORKS"
+          ],
+          "source": "Pears death in venice.jpg"
+        }
+      ]
+    },
     "1920-Mozart-Don Giovanni.jpg": {
       "author": "G. Ricordi",
       "credit": "G. Ricordi — Wikimedia Commons — Public Domain",
@@ -945,9 +965,17 @@
           "group": "commons",
           "origins": [
             "data/composer-portraits.json.portraits.oa-c-000058",
-            "data/composer-portraits.json.portraits.oa-c-000058.commons_file"
+            "data/composer-portraits.json.portraits.oa-c-000058.commons_file",
+            "review_candidate:https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg"
           ],
           "source": "EEG piano duel.jpg"
+        },
+        {
+          "group": "external",
+          "origins": [
+            "data/composer-editorial-images.json.images.oa-c-000058.url"
+          ],
+          "source": "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg"
         }
       ]
     },
@@ -1473,6 +1501,24 @@
         }
       ]
     },
+    "Georg Friedrich Händel as a young man.jpg": {
+      "author": "Christoph Platzer (1698-1720)",
+      "credit": "Christoph Platzer (1698-1720) — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/6bbad30799ee2f3316224d8bd1641c38ae3257fe80ae41134a002666286b6832.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_H%C3%A4ndel_as_a_young_man.jpg",
+      "uses": [
+        {
+          "group": "external",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000148:oa-w-000148.image_url"
+          ],
+          "source": "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg"
+        }
+      ]
+    },
     "George Frideric Handel by Balthasar Denner.jpg": {
       "author": "Attributed to Balthasar Denner",
       "credit": "Attributed to Balthasar Denner — Wikimedia Commons — Public Domain",
@@ -1562,9 +1608,17 @@
           "group": "commons",
           "origins": [
             "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086",
-            "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086.image_url"
+            "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086.image_url",
+            "review_candidate:https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png"
           ],
           "source": "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png"
+        },
+        {
+          "group": "external",
+          "origins": [
+            "public/catalog/programs.json.programs[8]:oa-p-f017f07675f24fa5.artwork.image_url"
+          ],
+          "source": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png"
         }
       ]
     },
@@ -2112,9 +2166,17 @@
           "group": "commons",
           "origins": [
             "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091",
-            "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091.image_url"
+            "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091.image_url",
+            "review_candidate:https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png"
           ],
           "source": "Iltabarro-poster.jpg"
+        },
+        {
+          "group": "external",
+          "origins": [
+            "public/catalog/programs.json.programs[3]:oa-p-9837cf3a1cb8aa93.artwork.image_url"
+          ],
+          "source": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png"
         }
       ]
     },
@@ -3792,6 +3854,24 @@
         }
       ]
     },
+    "Santa Maria Maddalena de' Pazzi e il Crocifisso.jpg": {
+      "author": "Luca Giordano",
+      "credit": "Luca Giordano — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/6d1183c36afb39d23202cbe2dc17e3054b210cc3a0ebd9439177ceab4e0cd4f5.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Maddalena_de%27_Pazzi_e_il_Crocifisso.jpg",
+      "uses": [
+        {
+          "group": "external",
+          "origins": [
+            "public/catalog/programs.json.programs[6]:oa-p-dd7baa45131b35e4.artwork.image_url"
+          ],
+          "source": "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg"
+        }
+      ]
+    },
     "Savona - Teatro Gabriello Chiabrera.jpg": {
       "author": "Bubici",
       "credit": "Bubici — Wikimedia Commons — CC-BY-SA-4.0",
@@ -5186,20 +5266,6 @@
   },
   "pending_rights": {
     "commons": {
-      "Pears death in venice.jpg": {
-        "origins": [
-          "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013",
-          "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013.image_url",
-          "site/image-client.js:WORKS"
-        ],
-        "reason": "review_before_copy",
-        "review": {
-          "decision": "permission_required",
-          "reason": "US public-domain evidence alone does not establish Italian reuse.",
-          "source": "https://commons.wikimedia.org/wiki/File:Pears_death_in_venice.jpg"
-        },
-        "status": "unresolved"
-      },
       "Photo Milan. Teatro alla Scala, 1956-57 season. Final scene of Dialogues of the Carmelites, opera by Francis Poulenc. 1957 - Touring Club Italiano 04 1998.jpg": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000132:oa-w-000132",
@@ -5377,21 +5443,6 @@
         },
         "status": "unresolved"
       },
-      "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png": {
-        "origins": [
-          "public/catalog/programs.json.programs[8]:oa-p-f017f07675f24fa5.artwork.image_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "credit": "Fondazione Teatro Carlo Coccia di Novara",
-          "decision": "permission_required",
-          "entity_id": null,
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.fondazioneteatrococcia.it/stagione-26-dna-italia-azzardo-figlio-signor-bruschino.html",
-          "subject": "Grafica ufficiale di L’azzardo per un figlio / Il signor Bruschino"
-        },
-        "status": "unresolved"
-      },
       "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_DOVE_NASCE_IL_MELOGRANO.png": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000103:oa-w-000103.image_url"
@@ -5404,21 +5455,6 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
           "subject": "Immagine della produzione di DOVE NASCE IL MELOGRANO"
-        },
-        "status": "unresolved"
-      },
-      "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png": {
-        "origins": [
-          "public/catalog/programs.json.programs[3]:oa-p-9837cf3a1cb8aa93.artwork.image_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "credit": "Fondazione Teatro Carlo Coccia di Novara",
-          "decision": "permission_required",
-          "entity_id": null,
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
-          "subject": "Grafica ufficiale di L’amor mio / Il tabarro"
         },
         "status": "unresolved"
       },
@@ -5452,21 +5488,6 @@
         },
         "status": "unresolved"
       },
-      "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg": {
-        "origins": [
-          "public/catalog/work-posters.json.works.oa-w-000148:oa-w-000148.image_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "credit": "British Library, Royal Music Collection, R.M.19.d.9 (copia manoscritta, circa 1710); riproduzione storica pubblicata su Jaroussky Wiki, https://www.jarousskywiki.com/index.php?title=Il_trionfo_del_Tempo_e_del_Disinganno",
-          "decision": "permission_required",
-          "entity_id": "oa-w-000148",
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.operaroma.it/spettacoli/il-trionfo-del-tempo-e-del-disinganno/",
-          "subject": "Prima pagina della partitura manoscritta di Il trionfo del Tempo e del Disinganno HWV 46a, non una locandina della produzione romana del 2026."
-        },
-        "status": "unresolved"
-      },
       "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-16.jpg": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000119:oa-w-000119.image_url"
@@ -5479,21 +5500,6 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/",
           "subject": "Locandina Magic Words Circus di Orazio Sciortino"
-        },
-        "status": "unresolved"
-      },
-      "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg": {
-        "origins": [
-          "public/catalog/programs.json.programs[6]:oa-p-dd7baa45131b35e4.artwork.image_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "credit": "Ente Luglio Musicale Trapanese",
-          "decision": "permission_required",
-          "entity_id": null,
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-opera-forse-di-francesco-filidei-infinito-nero-di-salvatore-sciarrino/",
-          "subject": "Manifesto ufficiale di L’opera (forse) / Infinito nero"
         },
         "status": "unresolved"
       },
@@ -5539,21 +5545,6 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.opera-comique.com/en/francesco-filidei",
           "subject": "Francesco Filidei"
-        },
-        "status": "unresolved"
-      },
-      "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg": {
-        "origins": [
-          "data/composer-editorial-images.json.images.oa-c-000058.url"
-        ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "review": {
-          "credit": "© Marco Perulli — fotogalleria ufficiale di Orazio Sciortino, materiale per stampa e media.",
-          "decision": "permission_required",
-          "entity_id": "oa-c-000058",
-          "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
-          "source": "https://www.oraziosciortino.com/media/",
-          "subject": "Orazio Sciortino"
         },
         "status": "unresolved"
       },
@@ -6898,7 +6889,8 @@
         },
         "origins": [
           "data/composer-portraits.json.portraits.oa-c-000058",
-          "data/composer-portraits.json.portraits.oa-c-000058.commons_file"
+          "data/composer-portraits.json.portraits.oa-c-000058.commons_file",
+          "review_candidate:https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg"
         ],
         "status": "original_ready"
       },
@@ -7746,7 +7738,8 @@
         },
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086",
-          "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086.image_url"
+          "public/catalog/work-posters.json.works.oa-w-000086:oa-w-000086.image_url",
+          "review_candidate:https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png"
         ],
         "status": "original_ready"
       },
@@ -8406,7 +8399,8 @@
         },
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091",
-          "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091.image_url"
+          "public/catalog/work-posters.json.works.oa-w-000091:oa-w-000091.image_url",
+          "review_candidate:https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png"
         ],
         "status": "original_ready"
       },
@@ -9773,13 +9767,33 @@
         "status": "original_ready"
       },
       "Pears death in venice.jpg": {
+        "alt": "Legatura originale della prima edizione di Der Tod in Venedig di Thomas Mann, 1912 — fotografia di H.-P. Haack; non immagine di scena",
+        "asset": {
+          "archive_key": "1912 DerTod in Venedig.jpg",
+          "author": "Foto H.-P.Haack",
+          "bytes": 303432,
+          "credit": "Foto H.-P.Haack — Wikimedia Commons — CC-BY-SA-3.0",
+          "extension": "webp",
+          "height": 1073,
+          "license": "CC-BY-SA-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "dc33571e73e43b8261dc636a4e93f156712b00ceb9c43bb9944e7e197e7cc420",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/1912_DerTod_in_Venedig.jpg/960px-1912_DerTod_in_Venedig.jpg",
+          "path": "/atlas/assets/images/media/0d8961fc377daaa27e6475726b737a1a946f6f5b9307cb5ee9c50ee7230fde66.webp",
+          "sha256": "0d8961fc377daaa27e6475726b737a1a946f6f5b9307cb5ee9c50ee7230fde66",
+          "source_url": "https://commons.wikimedia.org/wiki/File:1912_DerTod_in_Venedig.jpg",
+          "usage_scope": "general",
+          "verified_at": 1795959484,
+          "width": 960
+        },
+        "kind": "literary_source_edition",
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013",
           "public/catalog/work-posters.json.works.oa-w-000013:oa-w-000013.image_url",
           "site/image-client.js:WORKS"
         ],
-        "reason": "review_before_copy",
-        "status": "unresolved"
+        "status": "alternative_ready"
       },
       "Peter-grimes-the-borough-1812.jpg": {
         "asset": {
@@ -9838,7 +9852,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1795958625,
+          "verified_at": 1795959496,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12088,7 +12102,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1795958625,
+          "verified_at": 1795959496,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -12291,7 +12305,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1795958621,
+          "verified_at": 1795959492,
           "width": 1170
         },
         "origins": [
@@ -12439,7 +12453,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1795958621,
+          "verified_at": 1795959492,
           "width": 1170
         },
         "origins": [
@@ -12467,7 +12481,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1795958621,
+          "verified_at": 1795959492,
           "width": 900
         },
         "origins": [
@@ -12597,7 +12611,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1795958625,
+          "verified_at": 1795959496,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -12655,7 +12669,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1795958621,
+          "verified_at": 1795959492,
           "width": 380
         },
         "origins": [
@@ -12756,11 +12770,33 @@
         "work_id": "oa-w-000095"
       },
       "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png": {
+        "alt": "Frontespizio del libretto di Il signor Bruschino, Venezia 1813; una delle due opere del programma",
+        "asset": {
+          "archive_key": "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png",
+          "author": "Gioachino Rossini, Giuseppe Maria Foppa",
+          "bytes": 36886,
+          "credit": "Gioachino Rossini, Giuseppe Maria Foppa — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 884,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "f698045a16bc83be7d4d2e21b470a86c135e5b1ae32cfeda7ecfd3f2733581c7",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Gioachino_Rossini_-_Il_signor_Bruschino_-_titlepage_of_the_libretto_-_Venice_1813.png",
+          "path": "/atlas/assets/images/media/2ce67e1abf92f12f91fd1988815fc3e93f84c927e6ea2151a927d02b64d89eb7.webp",
+          "sha256": "2ce67e1abf92f12f91fd1988815fc3e93f84c927e6ea2151a927d02b64d89eb7",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini_-_Il_signor_Bruschino_-_titlepage_of_the_libretto_-_Venice_1813.png",
+          "usage_scope": "general",
+          "verified_at": 1795917610,
+          "width": 540
+        },
+        "component_title": "Il signor Bruschino",
+        "kind": "historical_program_component",
         "origins": [
           "public/catalog/programs.json.programs[8]:oa-p-f017f07675f24fa5.artwork.image_url"
         ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
+        "program_id": "oa-p-f017f07675f24fa5",
+        "status": "alternative_ready"
       },
       "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_DOVE_NASCE_IL_MELOGRANO.png": {
         "origins": [
@@ -12798,11 +12834,33 @@
         "work_id": "oa-w-000102"
       },
       "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png": {
+        "alt": "Manifesto storico di Il tabarro (1918), una delle due opere del programma; non locandina del dittico",
+        "asset": {
+          "archive_key": "Iltabarro-poster.jpg",
+          "author": "Leopoldo Metlicovitz",
+          "bytes": 19324,
+          "credit": "Leopoldo Metlicovitz — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 280,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "4687f1c51723bf2547886fce6cca113d1e0f84c0ff20818cbcdd1b2cfc5b8283",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Iltabarro-poster.jpg",
+          "path": "/atlas/assets/images/media/cb74afc91b42822ecf3a6a025ffd437409e7a4ef0046320b53e92a04723ba0ba.webp",
+          "sha256": "cb74afc91b42822ecf3a6a025ffd437409e7a4ef0046320b53e92a04723ba0ba",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Iltabarro-poster.jpg",
+          "usage_scope": "general",
+          "verified_at": 1795917610,
+          "width": 189
+        },
+        "component_title": "Il tabarro",
+        "kind": "historical_program_component",
         "origins": [
           "public/catalog/programs.json.programs[3]:oa-p-9837cf3a1cb8aa93.artwork.image_url"
         ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
+        "program_id": "oa-p-9837cf3a1cb8aa93",
+        "status": "alternative_ready"
       },
       "https://www.giovaniartisti.it/sites/default/files/styles/artisti_full/public/artisti/aloisi-gaia/gaia-aloisi0.png?h=5871340f&itok=uJcpNeYj": {
         "origins": [
@@ -12819,11 +12877,32 @@
         "status": "unresolved"
       },
       "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg": {
+        "alt": "Miniatura di Georg Friedrich Händel di Christoph Platzer, circa 1710, contemporanea all'oratorio del 1707; non partitura",
+        "asset": {
+          "archive_key": "Georg Friedrich Händel as a young man.jpg",
+          "author": "Christoph Platzer (1698-1720)",
+          "bytes": 98172,
+          "credit": "Christoph Platzer (1698-1720) — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 1091,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "210d155b70e50a7da348b326628bf732ead238b651f30159a8304296d8808906",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Georg_Friedrich_H%C3%A4ndel_as_a_young_man.jpg",
+          "path": "/atlas/assets/images/media/6bbad30799ee2f3316224d8bd1641c38ae3257fe80ae41134a002666286b6832.webp",
+          "sha256": "6bbad30799ee2f3316224d8bd1641c38ae3257fe80ae41134a002666286b6832",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_H%C3%A4ndel_as_a_young_man.jpg",
+          "usage_scope": "general",
+          "verified_at": 1795959484,
+          "width": 800
+        },
+        "kind": "historical_composer_portrait",
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000148:oa-w-000148.image_url"
         ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
+        "status": "alternative_ready",
+        "work_id": "oa-w-000148"
       },
       "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-16.jpg": {
         "origins": [
@@ -12833,11 +12912,33 @@
         "status": "unresolved"
       },
       "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg": {
+        "alt": "Santa Maria Maddalena de' Pazzi e il Crocifisso, Luca Giordano, circa 1694 — soggetto di Infinito nero, una delle due opere del programma",
+        "asset": {
+          "archive_key": "Santa Maria Maddalena de' Pazzi e il Crocifisso.jpg",
+          "author": "Luca Giordano",
+          "bytes": 154058,
+          "credit": "Luca Giordano — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1200,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "e401fe578749f0b19bf33b8d893f029509086fea9d98cbadcd0c9162276945d0",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Santa_Maria_Maddalena_de%27_Pazzi_e_il_Crocifisso.jpg/960px-Santa_Maria_Maddalena_de%27_Pazzi_e_il_Crocifisso.jpg",
+          "path": "/atlas/assets/images/media/6d1183c36afb39d23202cbe2dc17e3054b210cc3a0ebd9439177ceab4e0cd4f5.webp",
+          "sha256": "6d1183c36afb39d23202cbe2dc17e3054b210cc3a0ebd9439177ceab4e0cd4f5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Maddalena_de%27_Pazzi_e_il_Crocifisso.jpg",
+          "usage_scope": "general",
+          "verified_at": 1795959484,
+          "width": 806
+        },
+        "component_title": "Infinito nero",
+        "kind": "historical_program_component",
         "origins": [
           "public/catalog/programs.json.programs[6]:oa-p-dd7baa45131b35e4.artwork.image_url"
         ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
+        "program_id": "oa-p-dd7baa45131b35e4",
+        "status": "alternative_ready"
       },
       "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-19.jpg": {
         "origins": [
@@ -12889,11 +12990,32 @@
         "status": "unresolved"
       },
       "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg": {
+        "alt": "Orazio Sciortino e Richard Rentsch durante un'improvvisazione pianistica con visualizzazione EEG, 22 gennaio 2013 — foto documentaria di entrambi",
+        "asset": {
+          "archive_key": "EEG piano duel.jpg",
+          "author": "Arbitrarily0",
+          "bytes": 78100,
+          "credit": "Arbitrarily0 — Wikimedia Commons — CC-BY-SA-3.0",
+          "extension": "webp",
+          "height": 574,
+          "license": "CC-BY-SA-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "7f124869c72bec2178e612310582e273e171f1c4be9c95d93b7cca52fef0f11e",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/EEG_piano_duel.jpg/960px-EEG_piano_duel.jpg",
+          "path": "/atlas/assets/images/media/23a9da2e4ca7e8c59b14b305885afed1642d9e1e627e931f1a093eae032b7353.webp",
+          "sha256": "23a9da2e4ca7e8c59b14b305885afed1642d9e1e627e931f1a093eae032b7353",
+          "source_url": "https://commons.wikimedia.org/wiki/File:EEG_piano_duel.jpg",
+          "usage_scope": "general",
+          "verified_at": 1795917610,
+          "width": 960
+        },
+        "composer_id": "oa-c-000058",
+        "kind": "documentary_photo",
         "origins": [
           "data/composer-editorial-images.json.images.oa-c-000058.url"
         ],
-        "reason": "restricted_editorial_review_no_conversion",
-        "status": "unresolved"
+        "status": "alternative_ready"
       },
       "https://www.provincia.le.it/wp-content/uploads/2026/11/Locandina-PInocchio-240x300.png": {
         "alt": "Illustrazione di Enrico Mazzanti per il Pinocchio di Collodi, 1883; fonte letteraria, non locandina teatrale",
@@ -13118,14 +13240,14 @@
   "schema_version": 1,
   "summary": {
     "commons": {
-      "alternative_ready": 21,
+      "alternative_ready": 22,
       "original_ready": 219,
-      "unresolved": 4
+      "unresolved": 3
     },
     "external": {
-      "alternative_ready": 20,
+      "alternative_ready": 25,
       "original_ready": 4,
-      "unresolved": 28
+      "unresolved": 23
     }
   }
 }
