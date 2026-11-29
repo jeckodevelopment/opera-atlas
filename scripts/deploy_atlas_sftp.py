@@ -112,6 +112,8 @@ def publish(env=None, connector=make_client):
         if media_archive:
             from scripts.stage_atlas_release_media import stage as stage_media
             stage_media(folder, Path(media_archive))
+            from scripts.merge_verified_composer_media import merge
+            merge(folder)
             from scripts.finalize_atlas_release_media import finalize
             finalize(folder)
             from scripts.local_joomla_index import build as build_integration

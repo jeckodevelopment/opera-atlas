@@ -1,5 +1,9 @@
 name: Publish Opera Atlas to opera.plus/atlas
 on:
+  workflow_run:
+    workflows: ["Prepare Atlas media library", "Publish Atlas integration index"]
+    types: [completed]
+    branches: [main]
   schedule:
     # Refresh SEO HTML from the latest published catalog without re-crawling sources.
     - cron: '11 13 * * *'
@@ -20,6 +24,8 @@ on:
       - 'scripts/stage_atlas_release_media.py'
       - 'scripts/finalize_atlas_release_media.py'
       - 'scripts/local_joomla_index.py'
+      - 'scripts/publish_integration_index.py'
+      - 'scripts/merge_verified_composer_media.py'
       - 'site/*.css'
       - 'site/*.svg'
       - 'site/atlas-hero-mockup.webp'
@@ -45,7 +51,7 @@ jobs:
   publish:
     # Publish frontend changes to production automatically after each main merge.
     # The job runs the entire test suite before any SFTP connection is opened.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
@@ -55,6 +61,7 @@ jobs:
       - name: Checkout Opera Atlas
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          ref: main
           persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -77,6 +84,8 @@ jobs:
           # Reserved program-component works may have new authentic artwork
           # before the previously committed public poster feed is rebuilt.
           python -m scripts.publish_work_posters
+          # Build the Joomla index from this exact release snapshot; never use a stale committed export.
+          python -m scripts.publish_integration_index --revision "$(git rev-parse HEAD)"
       - name: Verify canonical routes and app
         run: |
           python -m unittest discover -s tests -v

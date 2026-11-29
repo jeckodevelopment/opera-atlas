@@ -1,5 +1,9 @@
 name: Prepare Atlas media library
 on:
+  workflow_run:
+    workflows: ["Publish Atlas integration index"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '41 4 * * *'
@@ -22,6 +26,11 @@ on:
       - 'data/venue-directory.json'
       - 'data/composer-portraits.json'
       - 'data/archival-work-images.json'
+      - 'data/composer-editorial-images.json'
+      - 'public/catalog/work-posters.json'
+      - 'public/catalog/programs.json'
+      - 'public/catalog/v2/festival-directory.json'
+      - 'public/catalog/venue-directory.json'
       - '.github/workflows/prepare-atlas-media.yml'
   pull_request:
     paths:
@@ -54,6 +63,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
