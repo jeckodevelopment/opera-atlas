@@ -290,17 +290,8 @@ RESIDUAL_EDITORIAL = [
     }
 ]
 
-SOLLIMA_ALTERNATIVE = {
-    "id": "oa-c-000038",
-    "registry": "data/composer-editorial-images.json",
-    "collection": "images",
-    "url": "https://assets.culturabologna.it/0c669fc8-9bf5-43c3-880a-bd5eccab19bd-26mar21-sollima-giovanni-shobha-copyright.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg",
-    "source_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
-    "license": "Editorial photograph — reuse rights not established",
-    "license_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
-    "usage": "noncommercial_editorial_selection",
-    "mode": "site_only_original"
-}
+# Exact official source authorizes non-commercial public-interest reproduction with source and integrity.
+from scripts.institutional_atlas_media import QUIRINALE as SOLLIMA_ALTERNATIVE
 
 
 # Seven Press labels the photograph with the composer's exact name.
