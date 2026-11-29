@@ -308,6 +308,7 @@ function appendHomonymousWorks(current, allEvents) {
   section.append(list);
   content.append(section);
 }
+function detailFragment(id){return window.location.pathname+window.location.search+"#"+id;}
 function arrangeWorkOverview(event) {
   // The copy and cover belong to one editorial composition; listings stay below.
   const layout=node("div","work-overview");
@@ -337,6 +338,14 @@ function arrangeWorkOverview(event) {
   if(intro)copy.prepend(intro);
   layout.append(copy,figure);
   content.append(layout);
+  const navigation=node("nav","atlas-work-nav");
+  navigation.setAttribute("aria-label","Sezioni della scheda opera");
+  const synopsis=copy.querySelector(".brief-synopsis"),history=copy.querySelector(".work-history");
+  if(synopsis){synopsis.id="trama-opera";navigation.append(link("Sinossi",detailFragment("trama-opera"),""));}
+  if(history){history.id="storia-opera";navigation.append(link("Storia",detailFragment("storia-opera"),""));}
+  const programme=document.querySelector(".detail-related");
+  if(programme){programme.id="produzioni-opera";navigation.append(link("Produzioni in scena",detailFragment("produzioni-opera"),""));}
+  content.append(navigation);
 }
 // Composer relationships use the stable published integration IDs, never a
 // title-only or fuzzy match. If the companion index is unavailable, the work
@@ -352,6 +361,8 @@ async function appendComposerContext(event, futureEvents, allWorks){
     if(!opera || !Array.isArray(opera.composer_ids))return;
     const canonicalWorks=new Map(allWorks.map(w=>[w.id,w]));
     const section=node("section","atlas-composer-context");
+    section.id="compositori-opera";
+    section.setAttribute("aria-label","Compositori e opere correlate");
     for(const id of new Set(opera.composer_ids)){
       const composer=index.entities.find(e=>e.type==="composer" && e.id===id);
       if(!composer || typeof composer.title!=="string" || !composer.title.trim())continue;
@@ -399,7 +410,11 @@ async function appendComposerContext(event, futureEvents, allWorks){
       }
       card.append(body);section.append(card);
     }
-    if(section.childElementCount)document.querySelector(".detail-related")?.after(section);
+    if(section.childElementCount){
+      document.querySelector(".detail-related")?.after(section);
+      const nav=document.querySelector(".atlas-work-nav");
+      if(nav)nav.append(link("Compositore",detailFragment("compositori-opera"),""));
+    }
   }catch(error){console.warn("Atlas composer context unavailable",error);}
 }
 
@@ -573,9 +588,9 @@ async function initialize() {
       await appendHistory(first);
       appendHomonymousWorks(first,events);
       content.append(node("p","staging-summary",
-        grouping(future).length+" produzioni in programma · "+
-        future.length+" recite future in Italia"));
-      appendComposerContext(first,events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status)),data.works||[]);
+        grouping(future.filter(e=>["announced","confirmed"].includes(e.status))).length+" produzioni in programma · "+
+        future.filter(e=>["announced","confirmed"].includes(e.status)).length+" recite future in Italia"));
+
       for(const group of grouping(future))stagingGroup(group,"work");
       if(!future.length)results.append(node("p","empty","Non risultano prossime rappresentazioni verificate di questa opera nel catalogo Atlas."));
     }else if(selected.kind==="venue") {
@@ -709,6 +724,7 @@ async function initialize() {
       }
       content.prepend(figure);
     }
+    if(selected.kind==="work")appendComposerContext(first,events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status)),data.works||[]);
     if(selected.events.length)sourceLinks(selected.events,selected.kind,theatreProfile);
     else sourceLinks([first],selected.kind,theatreProfile);
     document.title=title.textContent+" — Opera+ Atlas";
