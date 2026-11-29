@@ -331,9 +331,78 @@ function arrangeWorkOverview(event) {
     caption.append(anchor);
     figure.append(caption);
   }
+  // Keep the semantic H1 and existing editorial content; the figure occupies
+  // the left column visually, with no cropped archival artwork.
+  const intro=document.querySelector(".detail-intro");
+  if(intro)copy.prepend(intro);
   layout.append(copy,figure);
   content.append(layout);
 }
+// Composer relationships use the stable published integration IDs, never a
+// title-only or fuzzy match. If the companion index is unavailable, the work
+// itself remains fully readable and its performance calendar is unchanged.
+async function appendComposerContext(event, futureEvents, allWorks){
+  if(!event.work_id)return;
+  try{
+    const response=await fetch(new URL("integrations/v1/entities.json",document.baseURI));
+    if(!response.ok)return;
+    const index=await response.json();
+    if(index.schema_version!==1 || !Array.isArray(index.entities))return;
+    const opera=index.entities.find(e=>e.type==="opera" && e.id===event.work_id);
+    if(!opera || !Array.isArray(opera.composer_ids))return;
+    const canonicalWorks=new Map(allWorks.map(w=>[w.id,w]));
+    const section=node("section","atlas-composer-context");
+    for(const id of new Set(opera.composer_ids)){
+      const composer=index.entities.find(e=>e.type==="composer" && e.id===id);
+      if(!composer || typeof composer.title!=="string" || !composer.title.trim())continue;
+      const related=index.entities.filter(e=>e.type==="opera" && e.id!==event.work_id &&
+        Array.isArray(e.composer_ids) && e.composer_ids.includes(id) && canonicalWorks.has(e.id));
+      const card=node("article","atlas-composer-card");
+      const photo=composer.image;
+      if(photo && typeof photo.alt==="string" && safeSource(photo.source_url)){
+        let src=null;
+        try{
+          const u=new URL(photo.url,document.baseURI);
+          if(u.origin===window.location.origin && u.pathname.startsWith(root+"assets/"))src=u.href;
+        }catch{/* No unverified or offsite image fallback. */}
+        if(src){
+          const figure=node("figure","atlas-composer-portrait");
+          const image=node("img");image.src=src;image.alt=photo.alt;image.loading="lazy";image.decoding="async";
+          const credit=node("figcaption");
+          const source=link(photo.credit||"Fonte del ritratto",safeSource(photo.source_url),"");
+          source.target="_blank";source.rel="noopener noreferrer";credit.append(source);
+          figure.append(image,credit);card.append(figure);
+          image.addEventListener("error",()=>figure.remove(),{once:true});
+        }
+      }
+      const body=node("div","atlas-composer-copy");
+      body.append(node("p","eyebrow","Il compositore"),node("h2",null,composer.title));
+      const relatedIds=new Set(related.map(w=>w.id));
+      const upcoming=new Set();
+      for(const e of futureEvents){
+        for(const workId of [e.work_id,...(e.program_work_ids||[])]){
+          if(relatedIds.has(workId))upcoming.add(workId);
+        }
+      }
+      if(related.length){
+        body.append(node("p",null,related.length+" altre opere nel repertorio Atlas"+(upcoming.size?" · "+upcoming.size+" con recite in programma":"")));
+        const list=node("ul","atlas-composer-works");
+        for(const item of related.sort((a,b)=>Number(upcoming.has(b.id))-Number(upcoming.has(a.id))||a.title.localeCompare(b.title,"it")).slice(0,8)){
+          const w=canonicalWorks.get(item.id),slug=w.route_slug||w.slug;
+          if(!/^[a-z0-9-]+$/.test(slug||""))continue;
+          const li=node("li");
+          li.append(link(w.title,root+"opere/"+slug+"/",""));
+          if(upcoming.has(w.id))li.append(node("span","atlas-upcoming-label","In programma"));
+          list.append(li);
+        }
+        body.append(list);
+      }
+      card.append(body);section.append(card);
+    }
+    if(section.childElementCount)document.querySelector(".detail-related")?.after(section);
+  }catch(error){console.warn("Atlas composer context unavailable",error);}
+}
+
 function validEvent(e) {
   return e && typeof e.id==="string" && typeof e.title==="string" && e.title
     && typeof e.venue==="string" && e.venue
@@ -493,6 +562,7 @@ async function initialize() {
       city_slug:selected.venue.city_slug
     } : null);
     const future=selected.events.filter(e=>e.local_date>=todayInItaly());
+    document.body.dataset.atlasDetail=selected.kind;
     let theatreProfile=null;
     if(selected.kind==="work") {
       kind.textContent="Opera del repertorio";
@@ -503,10 +573,9 @@ async function initialize() {
       await appendHistory(first);
       appendHomonymousWorks(first,events);
       content.append(node("p","staging-summary",
-        grouping(selected.events).length+" messe in scena · "+
-        selected.events.length+" repliche censite in Italia"));
-      content.append(node("p",null,
-        "Le prossime rappresentazioni nei teatri italiani."));
+        grouping(future).length+" produzioni in programma · "+
+        future.length+" recite future in Italia"));
+      appendComposerContext(first,events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status)),data.works||[]);
       for(const group of grouping(future))stagingGroup(group,"work");
       if(!future.length)results.append(node("p","empty","Non risultano prossime rappresentazioni verificate di questa opera nel catalogo Atlas."));
     }else if(selected.kind==="venue") {
