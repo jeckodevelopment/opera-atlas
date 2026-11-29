@@ -12,11 +12,13 @@ from scripts.refresh_composer_portraits import atomic_json
 
 def review_queue(root, report):
     by_url = {}
-    def visit(obj, composer_id=None):
+    def visit(obj, composer_id=None, program=None):
         if isinstance(obj, list):
             for value in obj:
-                visit(value, composer_id)
+                visit(value, composer_id, program)
         elif isinstance(obj, dict):
+            if isinstance(obj.get("id"), str) and obj["id"].startswith("oa-p-") and isinstance(obj.get("components"), list):
+                program = {"program_id":obj["id"], "component_titles":[c["title"] for c in obj["components"] if isinstance(c,dict) and isinstance(c.get("title"),str)]}
             for key in ("image_url", "photo_url", "url"):
                 url = obj.get(key)
                 if isinstance(url, str) and url in report["external_review"]:
@@ -25,10 +27,10 @@ def review_queue(root, report):
                                            "source_url", "photo_source_url", "author", "photo_credit",
                                            "credit", "license", "photo_license", "license_url",
                                            "rights_source_url", "rights_evidence", "usage", "media_kind",
-                                           "preserve_integrity", "verified") if k in obj} | ({"composer_id":composer_id} if composer_id else {}))
+                                           "preserve_integrity", "verified") if k in obj} | ({"composer_id":composer_id} if composer_id else {}) | (program or {}))
             for key, value in obj.items():
                 if isinstance(value, (dict, list)):
-                    visit(value, key if key.startswith("oa-c-") else composer_id)
+                    visit(value, key if key.startswith("oa-c-") else composer_id, program)
     for name in MEDIA_PATHS:
         path = root / name
         if path.is_file():

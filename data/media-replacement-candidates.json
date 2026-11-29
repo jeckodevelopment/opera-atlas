@@ -226,6 +226,14 @@
         "kind": "historical_subject",
         "review_required": true
       }
+    ],
+    "Pears death in venice.jpg": [
+      {
+        "file": "1912 DerTod in Venedig.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1912_DerTod_in_Venedig.jpg",
+        "kind": "literary_source_edition",
+        "review_required": true
+      }
     ]
   },
   "external": {
@@ -474,6 +482,54 @@
         "work_id": "oa-w-000095",
         "title": "L'esecuzione. Sotto lo sguardo di Tosca",
         "review_required": true
+      }
+    ],
+    "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg": [
+      {
+        "file": "Georg Friedrich Händel as a young man.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_H%C3%A4ndel_as_a_young_man.jpg",
+        "kind": "historical_composer_portrait",
+        "review_required": true,
+        "work_id": "oa-w-000148"
+      }
+    ],
+    "https://www.oraziosciortino.com/wp-content/uploads/2025/07/fotogallery-Orazio-Sciortino-3-scaled.jpg": [
+      {
+        "file": "EEG piano duel.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:EEG_piano_duel.jpg",
+        "kind": "documentary_photo",
+        "review_required": true,
+        "composer_id": "oa-c-000058"
+      }
+    ],
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png": [
+      {
+        "file": "Iltabarro-poster.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Iltabarro-poster.jpg",
+        "kind": "historical_program_component",
+        "review_required": true,
+        "program_id": "oa-p-9837cf3a1cb8aa93",
+        "component_title": "Il tabarro"
+      }
+    ],
+    "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-26/1920x950_SIGNOR_BRUSCHINO.png": [
+      {
+        "file": "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini_-_Il_signor_Bruschino_-_titlepage_of_the_libretto_-_Venice_1813.png",
+        "kind": "historical_program_component",
+        "review_required": true,
+        "program_id": "oa-p-f017f07675f24fa5",
+        "component_title": "Il signor Bruschino"
+      }
+    ],
+    "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg": [
+      {
+        "file": "Santa Maria Maddalena de' Pazzi e il Crocifisso.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Maddalena_de'_Pazzi_e_il_Crocifisso.jpg",
+        "kind": "historical_program_component",
+        "review_required": true,
+        "program_id": "oa-p-dd7baa45131b35e4",
+        "component_title": "Infinito nero"
       }
     ]
   }

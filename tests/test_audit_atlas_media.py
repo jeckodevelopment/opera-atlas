@@ -43,3 +43,14 @@ class AuditMediaTests(unittest.TestCase):
             self.assertEqual(queue["summary"]["commons"],0)
             self.assertEqual(queue["summary"]["document_status"],{"rights_review":1})
             self.assertEqual(queue["documents"]["Source.pdf"]["reason"],"document check failed: original_url")
+
+    def test_program_identity_is_carried_to_artwork(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            path=root/"public/catalog/programs.json"
+            path.parent.mkdir(parents=True)
+            url="https://example.org/program.jpg"
+            path.write_text(json.dumps({"programs":[{"id":"oa-p-example","components":[{"title":"Il tabarro"}],"artwork":{"image_url":url}}]}))
+            result=review_queue(root,{"entries":{},"external_review":{url:["programs"]}})
+            self.assertEqual(result["external"][url]["records"][0]["program_id"],"oa-p-example")
+            self.assertEqual(result["external"][url]["records"][0]["component_titles"],["Il tabarro"])
