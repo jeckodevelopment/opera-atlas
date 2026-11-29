@@ -136,7 +136,7 @@ def bundle(cache, output, report):
                 shutil.copyfile(previous, target)
             entries[name] = {k: record[k] for k in ("source_url", "original_url", "author", "license", "license_url", "credit")}
             if document:
-                entries[name].update({k:record[k] for k in ("rights_evidence","document_sha1","document_page","document_revision")})
+                entries[name].update({k:record[k] for k in ("rights_evidence","document_sha1","document_page","document_page_count","document_revision")})
             if record.get("rights_evidence") == "editorial_historical_pd":
                 entries[name].update({k:record[k] for k in ("rights_evidence","rights_basis","source_sha1")})
             if institutional:

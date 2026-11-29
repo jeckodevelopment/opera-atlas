@@ -3,12 +3,13 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 import subprocess
+import re
 import tempfile
 import time
 from urllib.parse import quote, unquote, urlsplit
 
 from scripts.stage_atlas_media import COMMONS, MAX_BYTES, commons_api, split_batch, image_metadata, read_remote, raster_extension, error_details, throttled, retry_delay
-from scripts.refresh_composer_portraits import REVIEW_CATEGORIES, plain
+from scripts.refresh_composer_portraits import REVIEW_CATEGORIES, PD_MARK_CATEGORY, plain
 from scripts.reviewed_historical_atlas_media import normalized_sha1
 
 PINS = {
@@ -48,26 +49,45 @@ def checked_document(name, response):
     metadata = info.get("extmetadata",{})
     field = lambda k: plain(metadata.get(k,{}).get("value",""))
     digest = normalized_sha1(info.get("sha1"))
-    if (not exact_url(info.get("url"),url) or not exact_url(info.get("descriptionurl"),source)
-            or info.get("mime")!="application/pdf" or info.get("pagecount")!=pin["pages"]
-            or not str(info.get("timestamp","")).startswith(pin["minute"]+":")
-            or not digest or (pin.get("sha1") and digest!=pin["sha1"])
-            or not isinstance(info.get("size"),int) or not 0<info["size"]<=MAX_BYTES
-            or field("License").casefold()!="pd" or field("Copyrighted").casefold()!="false"
-            or field("LicenseShortName").casefold() not in {"public domain","public domain mark","pdm"}
-            or field("Restrictions") or categories & REVIEW_CATEGORIES
-            or "Category:PD-old-100-expired" not in categories):
-        raise ValueError("document rights or identity changed")
+    # API pagecount is optional; validate the actual PDF locally before rendering.
+    # Both reviewed Commons pages explicitly show PD-old-100-expired and CC-PD-Mark.
+    # A missing optional field must not be confused with a conflicting rights claim.
+    checks = {
+        "original_url": exact_url(info.get("url"),url),
+        "source_url": exact_url(info.get("descriptionurl"),source),
+        "mime": info.get("mime") == "application/pdf",
+        "api_pagecount": "pagecount" not in info or info["pagecount"] == pin["pages"],
+        "revision": str(info.get("timestamp","")).startswith(pin["minute"]+":"),
+        "source_sha1": bool(digest) and (not pin.get("sha1") or digest == pin["sha1"]),
+        "size": isinstance(info.get("size"),int) and 0 < info["size"] <= MAX_BYTES,
+        "license_code": field("License").casefold() == "pd",
+        "copyrighted": field("Copyrighted").casefold() == "false",
+        "license_short_name": field("LicenseShortName").casefold() in {"public domain","public domain mark","pdm"},
+        "license_url": field("LicenseUrl").rstrip("/") in {"", PD_URL.rstrip("/")},
+        "restrictions": not field("Restrictions") and not categories & REVIEW_CATEGORIES,
+        "pd_category": bool(categories & {"Category:PD-old-100-expired", PD_MARK_CATEGORY}),
+    }
+    failed = [name for name, ok in checks.items() if not ok]
+    if failed:
+        raise ValueError("document check failed: " + ", ".join(failed))
     return digest, info["size"]
 
 
-def render_page(payload, number):
+def render_page(payload, number, *, expected_pages=None):
     if not payload.startswith(b"%PDF-") or number!=1:
         raise ValueError("unsupported document or page")
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         source = root/"source.pdf"
         source.write_bytes(payload)
+        if expected_pages is not None:
+            info = subprocess.run(["pdfinfo", str(source)], check=True, timeout=15,
+                                  capture_output=True, text=True, env={"LC_ALL":"C","PATH":"/usr/bin:/bin"}).stdout
+            count = re.search(r"^Pages:\s+(\d+)\s*$", info, re.M)
+            if not count or int(count.group(1)) != expected_pages:
+                raise ValueError("local PDF page count mismatch")
+            if not re.search(r"^Encrypted:\s+no\s*$", info, re.M):
+                raise ValueError("encrypted or unconfirmed PDF")
         subprocess.run(["pdftoppm","-f",str(number),"-l",str(number),"-singlefile","-scale-to","1200","-png",str(source),str(root/"page")],
                        check=True,timeout=30,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         target = root/"page.png"
@@ -85,6 +105,7 @@ def document_provenance(name, record):
             and record.get("license")=="Public Domain" and record.get("license_url")==PD_URL
             and record.get("author")==pin["author"] and record.get("credit")==pin["author"]+" — "+pin["institution"]+" — Wikimedia Commons — Public Domain"
             and record.get("rights_evidence")==EVIDENCE and record.get("document_page")==pin["page"]
+            and record.get("document_page_count")==pin["pages"]
             and bool(normalized_sha1(record.get("document_sha1")))
             and (not pin.get("sha1") or record.get("document_sha1")==pin["sha1"])
             and str(record.get("document_revision","")).startswith(pin["minute"]+":"))
@@ -97,7 +118,7 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
     titles = ["File:"+name for name in PINS]
     try:
         response = api(COMMONS,action="query",titles="|".join(titles),redirects=1,prop="imageinfo|categories",
-                       cllimit="max",clcategories="|".join(sorted(REVIEW_CATEGORIES|{"Category:PD-old-100-expired"})),
+                       cllimit="max",clcategories="|".join(sorted(REVIEW_CATEGORIES|{"Category:PD-old-100-expired", PD_MARK_CATEGORY})),
                        iiprop="url|mime|size|sha1|timestamp|extmetadata")
         results = split_batch(response,titles)
     except (OSError,ValueError,RuntimeError,KeyError,TypeError) as exc:
@@ -115,14 +136,14 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
             response = results["File:"+name]
             digest,size=checked_document(name,response)
         except (ValueError,KeyError,TypeError) as exc:
-            entry.update(reason=str(exc))
+            entry.update(reason=str(exc), phase="document_rights_check")
             continue
         try:
             source,url=endpoints(name,pin)
             data,_=download(url,{"upload.wikimedia.org"},MAX_BYTES,{"application/pdf"})
             if len(data)!=size or hashlib.sha1(data).hexdigest()!=digest:
                 raise ValueError("PDF source digest mismatch")
-            png=render(data,pin["page"])
+            png=render(data,pin["page"],expected_pages=pin["pages"])
             ext=raster_extension(png,"image/png")
             validator(png,ext)
             hashed=hashlib.sha256(png).hexdigest()
@@ -135,7 +156,7 @@ def acquire_documents(cache, report, validator, *, api=commons_api, download=rea
                          author=pin["author"],license="Public Domain",license_url=PD_URL,
                          credit=pin["author"]+" — "+pin["institution"]+" — Wikimedia Commons — Public Domain",
                          sha256=hashed,extension=ext,rights_evidence=EVIDENCE,
-                         document_sha1=digest,document_page=pin["page"],document_revision=image_metadata(response)["timestamp"])
+                         document_sha1=digest,document_page=pin["page"],document_page_count=pin["pages"],document_revision=image_metadata(response)["timestamp"])
         except (OSError,ValueError,RuntimeError,Warning,subprocess.SubprocessError) as exc:
             entry.update(status="unavailable",**error_details(exc,"document_render"))
             if throttled(exc):

@@ -205,6 +205,18 @@
         "source": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso_dans_%22La_fille_du_Far-West%22%2C_de_Puccini_-_A._Bert_-_btv1b8416214x.jpg",
         "kind": "historical_photo",
         "review_required": true
+      },
+      {
+        "file": "La Fanciulla del West Caruso Caricature.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Caruso_Caricature.jpg",
+        "kind": "historical_illustration",
+        "review_required": true
+      },
+      {
+        "file": "La Fanciulla del West Autograph Score.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Autograph_Score.jpg",
+        "kind": "historical_score",
+        "review_required": true
       }
     ]
   },
