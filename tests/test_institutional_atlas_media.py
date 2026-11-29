@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA
+from scripts.institutional_atlas_media import acquire, PALERMO, QUIRINALE, POLITEAMA, SANBAPOLIS, PISA, PARDO
 from scripts.prepare_atlas_media import bundle, validate_raster
 from scripts.archive_atlas_media import validate
 
@@ -69,7 +69,7 @@ class InstitutionalTests(unittest.TestCase):
             self.assertEqual(acquire(root,cache,report,validate_raster,download=download)[pin["url"]]["status"],"rights_review")
 
     def test_exact_venue_source_with_attribution(self):
-        for pin in (POLITEAMA, SANBAPOLIS):
+        for pin in (POLITEAMA, SANBAPOLIS, PARDO):
             with self.subTest(pin=pin['id']):
                 self.check_exact_venue_source_with_attribution(pin)
 
