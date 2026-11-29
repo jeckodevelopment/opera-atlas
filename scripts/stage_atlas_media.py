@@ -157,16 +157,21 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote)
     previous = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
     entries = {}
     candidates = inventory(root)
-    names = sorted(candidates["commons"], key=lambda n: (n in previous.get("entries", {}), n))
+    prior = previous.get("entries", {})
+    # A persisted round-robin counter prevents the first batch from starving
+    # the remaining candidates, including failed and previously cached files.
+    names = sorted(candidates["commons"], key=lambda n: (prior.get(n, {}).get("last_attempt", 0), n))
+    sequence = max((v.get("last_attempt", 0) for v in prior.values()), default=0)
     for name in names:
-        old = previous.get("entries", {}).get(name, {})
-        entries[name] = {"status": "not_attempted", "origins": candidates["commons"][name]}
-        if old.get("status") == "staged":
-            entries[name] = {**old, "status": "cached_pending_revalidation", "origins": candidates["commons"][name]}
+        old = prior.get(name, {})
+        entries[name] = {**old, "status": "not_attempted", "origins": candidates["commons"][name]}
+        if old.get("status") in {"staged", "cached_pending_revalidation"}:
+            entries[name]["status"] = "cached_pending_revalidation"
     attempted = 0
     for name in names[:limit]:
         attempted += 1
         entry = entries[name]
+        entry["last_attempt"] = sequence + attempted
         entry["status"] = "rights_review"
         try:
             rights, reason = review({"name": name}, "Q1", name, commons_api)
@@ -193,7 +198,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote)
             if not asset.is_file() or asset.read_bytes() != payload:
                 asset.write_bytes(payload)
             entry.clear()
-            entry.update(status="staged", origins=candidates["commons"][name],
+            entry.update(status="staged", last_attempt=sequence + attempted, origins=candidates["commons"][name],
                          source_url=rights["source_url"], original_url=url,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],
