@@ -62,7 +62,7 @@ def stage_piscitello_cover(destination, registry):
         "source_url": "https://github.com/jeckodevelopment/opera-atlas/blob/main/data/editorial-media/piscitello-copertina-editoriale.webp",
         "license": "Copertina editoriale originale approvata per Opera+ Atlas",
         "license_url": "https://github.com/jeckodevelopment/opera-atlas/blob/main/data/editorial-media/README.md",
-        "alt": "Copertina editoriale per Massimiliano Piscitello: bosco stilizzato e pentagramma. Non è un ritratto.",
+        "alt": "Copertina editoriale per Massimiliano Piscitello: bosco stilizzato e pentagramma. Ritratto non disponibile.",
     }
 
 
