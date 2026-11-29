@@ -13,12 +13,12 @@ import tempfile
 import warnings
 
 from scripts.stage_atlas_media import ROOT, MAX_BYTES, stage
-from scripts.refresh_composer_portraits import atomic_json, LICENSES
+from scripts.refresh_composer_portraits import atomic_json
+from scripts.atlas_media_policy import ALLOWED_LICENSES, preserve_integrity, scope
 
 MAX_PIXELS = 24_000_000
 MAX_EDGE = 1200
 POLICY = "webp-v1"
-ALLOWED_LICENSES = {v[0] for v in LICENSES.values()} | {"Public Domain"}
 HASH = re.compile(r"[0-9a-f]{64}")
 FORMATS = {"jpg": "JPEG", "png": "PNG", "webp": "WEBP"}
 
@@ -91,28 +91,41 @@ def bundle(cache, output, report):
             payload = original.read_bytes()
             if sha(payload) != digest:
                 raise ValueError("cache checksum mismatch")
-            index = optimized / f"{digest}.json"
-            saved = json.loads(index.read_text()) if index.is_file() else {}
-            derivative = saved.get("sha256", "")
-            previous = optimized / f"{derivative}.webp"
-            if (HASH.fullmatch(derivative) and previous.is_file() and not previous.is_symlink()
-                    and previous.stat().st_size <= MAX_BYTES and sha(previous.read_bytes()) == derivative
-                    and all(isinstance(saved.get(k), int) and 0 < saved[k] <= MAX_EDGE for k in ("width", "height"))):
-                data = previous.read_bytes()
-                width, height = saved["width"], saved["height"]
+            if preserve_integrity(record["license"]):
+                from PIL import Image
+                validate_raster(payload, ext)
+                if record.get("rendition") != "original" or not record.get("original_url"):
+                    raise ValueError("missing original provenance")
+                with Image.open(io.BytesIO(payload)) as source:
+                    width, height = source.size
+                data, derivative, extension = payload, digest, ext
+                previous = original
+                modifications = "Original bytes preserved; no modification."
             else:
-                data, width, height = optimize(payload, ext)
-                derivative = sha(data)
+                index = optimized / f"{digest}.json"
+                saved = json.loads(index.read_text()) if index.is_file() else {}
+                derivative = saved.get("sha256", "")
                 previous = optimized / f"{derivative}.webp"
-                previous.write_bytes(data)
-                atomic_json(index, {"sha256": derivative, "width": width, "height": height})
-            target = assets / f"{derivative}.webp"
+                if (HASH.fullmatch(derivative) and previous.is_file() and not previous.is_symlink()
+                        and previous.stat().st_size <= MAX_BYTES and sha(previous.read_bytes()) == derivative
+                        and all(isinstance(saved.get(k), int) and 0 < saved[k] <= MAX_EDGE for k in ("width", "height"))):
+                    data = previous.read_bytes()
+                    width, height = saved["width"], saved["height"]
+                else:
+                    data, width, height = optimize(payload, ext)
+                    derivative = sha(data)
+                    previous = optimized / f"{derivative}.webp"
+                    previous.write_bytes(data)
+                    atomic_json(index, {"sha256": derivative, "width": width, "height": height})
+                extension = "webp"
+                modifications = "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed."
+            target = assets / f"{derivative}.{extension}"
             if not target.exists():
                 shutil.copyfile(previous, target)
             entries[name] = {k: record[k] for k in ("source_url", "original_url", "author", "license", "license_url", "credit")}
-            entries[name].update(path=f"/atlas/assets/images/media/{derivative}.webp", sha256=derivative,
-                                 original_sha256=digest, width=width, height=height,
-                                 bytes=len(data), modifications="Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.")
+            entries[name].update(path=f"/atlas/assets/images/media/{derivative}.{extension}", sha256=derivative,
+                                 original_sha256=digest, width=width, height=height, extension=extension,
+                                 usage_scope=scope(record["license"]), bytes=len(data), modifications=modifications)
         except (OSError, ValueError, RuntimeError, KeyError, TypeError, Warning) as exc:
             rejected[name] = type(exc).__name__
     manifest = {"schema_version": 1, "policy": POLICY, "entries": entries}
@@ -129,7 +142,7 @@ def bundle(cache, output, report):
                "original_fallbacks": sum(v.get("status") == "staged" and v.get("rendition") == "original" for v in report["entries"].values()),
                "commons_candidates": len(report["entries"]), "attempted": report["attempted"],
                "status": counts, "ready": len(entries), "unique_assets": len({v["sha256"] for v in entries.values()}),
-               "unique_bytes": sum(p.stat().st_size for p in assets.glob("*.webp")),
+               "unique_bytes": sum(p.stat().st_size for p in assets.iterdir() if p.is_file()),
                "external_review": len(report["external_review"]), "decode_rejected": rejected}
     atomic_json(output / "acquisition-report.json", summary)
     return summary
