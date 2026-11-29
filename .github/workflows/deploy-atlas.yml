@@ -86,7 +86,7 @@ jobs:
       - name: Checkout reviewed composer media archive
         uses: actions/checkout@v4
         with:
-          ref: 76bd925c47b53db4429eea367ff7e5a7cf601ba5
+          ref: 514c47c1e8d1ee752f3c2b451eaf871cc1269d36
           path: .composer-media-archive
           persist-credentials: false
       - name: Install SFTP transport

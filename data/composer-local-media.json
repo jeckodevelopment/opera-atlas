@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "archive_commit": "76bd925c47b53db4429eea367ff7e5a7cf601ba5",
+  "archive_commit": "514c47c1e8d1ee752f3c2b451eaf871cc1269d36",
   "portraits": {
     "oa-c-000001": {
       "author": "Varischi e Artico",
@@ -905,27 +905,6 @@
       "media_kind": "portrait",
       "url": "/atlas/assets/images/media/846ba2509eb990b5c004cd0ff8cda626e29f2e179e641ac822a0ac659faa25ad.webp"
     },
-    "oa-c-000058": {
-      "author": "Arbitrarily0",
-      "bytes": 78100,
-      "credit": "Arbitrarily0 — Wikimedia Commons — CC-BY-SA-3.0",
-      "extension": "webp",
-      "height": 574,
-      "license": "CC-BY-SA-3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
-      "original_sha256": "7f124869c72bec2178e612310582e273e171f1c4be9c95d93b7cca52fef0f11e",
-      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/EEG_piano_duel.jpg/960px-EEG_piano_duel.jpg",
-      "path": "/atlas/assets/images/media/23a9da2e4ca7e8c59b14b305885afed1642d9e1e627e931f1a093eae032b7353.webp",
-      "sha256": "23a9da2e4ca7e8c59b14b305885afed1642d9e1e627e931f1a093eae032b7353",
-      "source_url": "https://commons.wikimedia.org/wiki/File:EEG_piano_duel.jpg",
-      "usage_scope": "general",
-      "verified_at": 1795917610,
-      "width": 960,
-      "alt": "Orazio Sciortino e Richard Rentsch durante un concerto di improvvisazione, 22 gennaio 2013",
-      "media_kind": "documentary_photo",
-      "url": "/atlas/assets/images/media/23a9da2e4ca7e8c59b14b305885afed1642d9e1e627e931f1a093eae032b7353.webp"
-    },
     "oa-c-000059": {
       "author": "unknown, upload by Adrian Michael",
       "bytes": 174726,
@@ -1117,6 +1096,48 @@
       "alt": "Ritratto di Wolfgang Amadeus Mozart",
       "media_kind": "portrait",
       "url": "/atlas/assets/images/media/1d4ab3c9d999cdee2d24f93b9f3a3001b3dbc405e1a28be3648871b087badf8d.webp"
+    },
+    "oa-c-000069": {
+      "author": "Neurdein, Etienne (03–12–1832 - 27–02–1918), photographe",
+      "bytes": 125260,
+      "credit": "Neurdein, Etienne (03–12–1832 - 27–02–1918), photographe — Wikimedia Commons — CC0-1.0",
+      "extension": "webp",
+      "height": 1200,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "6802291646baaee60470a5870147b3ff2051b1058c04536f110773541b683696",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Portrait_de_Bellini%2C_Vincenzo%2C_%281801-1835%29%2C_%28compositeur_italien%29%2C_PH47044_%281_of_2%29.jpg/960px-Portrait_de_Bellini%2C_Vincenzo%2C_%281801-1835%29%2C_%28compositeur_italien%29%2C_PH47044_%281_of_2%29.jpg",
+      "path": "/atlas/assets/images/media/378fb5328368f338fa0a0ba9d01b3de3b3176f11476fe00f62dcb6aca429ac17.webp",
+      "sha256": "378fb5328368f338fa0a0ba9d01b3de3b3176f11476fe00f62dcb6aca429ac17",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47044_(1_of_2).jpg",
+      "usage_scope": "general",
+      "verified_at": 1795918291,
+      "width": 736,
+      "alt": "Ritratto di Vincenzo Bellini",
+      "media_kind": "portrait",
+      "url": "/atlas/assets/images/media/378fb5328368f338fa0a0ba9d01b3de3b3176f11476fe00f62dcb6aca429ac17.webp"
+    },
+    "oa-c-000071": {
+      "author": "Elżbieta Dziębowska",
+      "bytes": 145094,
+      "credit": "Elżbieta Dziębowska — Wikimedia Commons — CC-BY-SA-3.0",
+      "extension": "webp",
+      "height": 1200,
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "16a40f7ae5508d348d8b3cae75a5c79dc1e2ab3c79d5d7e4bc487184d22c3487",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PWM_Krauze_Zygmunt_1.jpg/960px-PWM_Krauze_Zygmunt_1.jpg",
+      "path": "/atlas/assets/images/media/f404eb4361908b63294933d78346be2a1b28a9c82882841c63bc5b139d4eb2f4.webp",
+      "sha256": "f404eb4361908b63294933d78346be2a1b28a9c82882841c63bc5b139d4eb2f4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PWM_Krauze_Zygmunt_1.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795951834,
+      "width": 505,
+      "alt": "Ritratto di Zygmunt Krauze",
+      "media_kind": "portrait",
+      "url": "/atlas/assets/images/media/f404eb4361908b63294933d78346be2a1b28a9c82882841c63bc5b139d4eb2f4.webp"
     }
   }
 }
