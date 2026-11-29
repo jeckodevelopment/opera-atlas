@@ -64,6 +64,22 @@
       "verified_at": 1795914696,
       "width": 684
     },
+    "1926-Don-Pasquale.jpg": {
+      "author": "A. Barion editore",
+      "bytes": 57658,
+      "credit": "A. Barion editore — Wikimedia Commons — Public Domain",
+      "height": 1005,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "48ab1f580c982cb6d3ab67c49865c83bafe86b21cfb3a15434afdb82753ec1f9",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Gaetano_Donizetti_-_Don_Pasquale_-_title_page%2C_1926.jpg",
+      "path": "/atlas/assets/images/media/ad72eb366037c0643d40e28861e40751120c737697b2b08ba016b210c1175e82.webp",
+      "sha256": "ad72eb366037c0643d40e28861e40751120c737697b2b08ba016b210c1175e82",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_-_Don_Pasquale_-_title_page,_1926.jpg",
+      "verified_at": 1795916232,
+      "width": 676
+    },
     "1930-Italiana-in-Algeri.jpg": {
       "author": "A. Barion editore",
       "bytes": 74018,
@@ -79,6 +95,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:1930-Italiana-in-Algeri.jpg",
       "verified_at": 1795914696,
       "width": 672
+    },
+    "1940-Fidelio.jpg": {
+      "author": "A. Barion editore",
+      "bytes": 31412,
+      "credit": "A. Barion editore — Wikimedia Commons — Public Domain",
+      "height": 711,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "20152ffdf5c4a4964957c9154d7b4aa55545191af3ab74df70efdb1cf71f57e3",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/1940-Fidelio.jpg",
+      "path": "/atlas/assets/images/media/87f0cef763df5f1c89a9aa58ac3e75556615598316ecf8cd8f591d57d64a4a07.webp",
+      "sha256": "87f0cef763df5f1c89a9aa58ac3e75556615598316ecf8cd8f591d57d64a4a07",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1940-Fidelio.jpg",
+      "verified_at": 1795916232,
+      "width": 473
     },
     "5Interior of Teatro Sociale (Bergamo).jpg": {
       "author": "Nazasca",
@@ -111,6 +143,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Adolfo_Hohenstein_-_Poster_for_first_French_production_of_Giuseppe_Verdi%27s_Falstaff.png",
       "verified_at": 1795914696,
       "width": 846
+    },
+    "Aida LCCN2004675379.jpg": {
+      "author": "Performing Arts Posters",
+      "bytes": 168080,
+      "credit": "Performing Arts Posters — Wikimedia Commons — Public Domain",
+      "height": 770,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "0c0824029644f9a95abdc75c5ce50a8d086893cb28bd84f3369e08b8b0aee5bb",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Aida_LCCN2004675379.jpg/960px-Aida_LCCN2004675379.jpg",
+      "path": "/atlas/assets/images/media/3d5fc06e8f907f9b45c32c210143ead7cf037edf0b6f4396be8ec731dbd138c9.webp",
+      "sha256": "3d5fc06e8f907f9b45c32c210143ead7cf037edf0b6f4396be8ec731dbd138c9",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aida_LCCN2004675379.jpg",
+      "verified_at": 1795916232,
+      "width": 960
     },
     "Alberto Franchetti (1902) - Archivio Storico Ricordi FOTO000791 C.jpg": {
       "author": "Varischi e Artico",
@@ -191,6 +239,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Antonio_Vivaldi.jpg",
       "verified_at": 1795914696,
       "width": 511
+    },
+    "Arena di Verona.jpg": {
+      "author": "This Photo was taken by Andrea Bertozzi . Feel free to use my photos, but please mention me as the author and send me a message .",
+      "bytes": 136242,
+      "credit": "This Photo was taken by Andrea Bertozzi . Feel free to use my photos, but please mention me as the author and send me a message . — Wikimedia Commons — CC-BY-SA-4.0",
+      "height": 598,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "515d50f234fef8f342cb0336d6d6c39596c868dcf0bab1e4e729044668b0b485",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Arena_di_Verona.jpg",
+      "path": "/atlas/assets/images/media/eba988f1d6efd1e86ad736c0d5377df4cc5b1a1e45331c51f9ab5a22e94ea7ef.webp",
+      "sha256": "eba988f1d6efd1e86ad736c0d5377df4cc5b1a1e45331c51f9ab5a22e94ea7ef",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arena_di_Verona.jpg",
+      "verified_at": 1795916232,
+      "width": 900
     },
     "Aroldo, libretto in 4 atti di F. M. Piave. Riduzzione per canto con acc.to di pianoforte di Luigi e Alessandro Truzzi - bpt6k323620f (024 of 291).jpg": {
       "author": "Verdi, Giuseppe (1813-1901). Compositeur",
@@ -575,6 +639,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Dmitri_Shostakovich_credit_Deutsche_Fotothek_adjusted.jpg",
       "verified_at": 1795914696,
       "width": 860
+    },
+    "Don Carlos first poster.jpg": {
+      "author": "D. Alexánder Rodríguez G.",
+      "bytes": 98538,
+      "credit": "D. Alexánder Rodríguez G. — Wikimedia Commons — CC-BY-SA-4.0",
+      "height": 700,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "9c6272663d1ef9278d885bfdaa5780da753a4f1fd5ecae86ddf49f64ff9aa413",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Don_Carlos_first_poster.jpg",
+      "path": "/atlas/assets/images/media/f0ce9952b538e10d8c3104d6ee0d450c9418078fb6d67eb4d97a9d16c41c648e.webp",
+      "sha256": "f0ce9952b538e10d8c3104d6ee0d450c9418078fb6d67eb4d97a9d16c41c648e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Don_Carlos_first_poster.jpg",
+      "verified_at": 1795916232,
+      "width": 497
     },
     "Donizetti - Enrico di Borgogna - title page of the libretto, Venice 1818.png": {
       "author": "Gaetano Donizetti / Bartolomeo Merelli",
@@ -1488,6 +1568,22 @@
       "verified_at": 1795914696,
       "width": 960
     },
+    "Interior of Teatro La Fenice-Venice.jpg": {
+      "author": "Yair Haklai",
+      "bytes": 135300,
+      "credit": "Yair Haklai — Wikimedia Commons — CC-BY-SA-4.0",
+      "height": 540,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "6dcddd682ee0000a792751d0591669a1fccb54515c4fb784813668409119f03d",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Interior_of_Teatro_La_Fenice-Venice.jpg/960px-Interior_of_Teatro_La_Fenice-Venice.jpg",
+      "path": "/atlas/assets/images/media/baac1721bb2ae4a3dd32973a7730e35236d2b7c4f07c5cd4d9bb671f7c4f4bd0.webp",
+      "sha256": "baac1721bb2ae4a3dd32973a7730e35236d2b7c4f07c5cd4d9bb671f7c4f4bd0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Teatro_La_Fenice-Venice.jpg",
+      "verified_at": 1795916232,
+      "width": 960
+    },
     "Interior of Teatro Massimo (Palermo) SAM 0420.JPG": {
       "author": "Muesse",
       "bytes": 186328,
@@ -1968,6 +2064,22 @@
       "verified_at": 1795914696,
       "width": 960
     },
+    "Nuovo Teatro Comunale di Bolzano.jpg": {
+      "author": "Luca83",
+      "bytes": 80392,
+      "credit": "Luca83 — Wikimedia Commons — CC-BY-SA-3.0",
+      "height": 720,
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "49889526b4b7aadf4e0a7022bd96346ed7481131b92ccd87e163c4a3c0707427",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Nuovo_Teatro_Comunale_di_Bolzano.jpg/960px-Nuovo_Teatro_Comunale_di_Bolzano.jpg",
+      "path": "/atlas/assets/images/media/9b06752a90772051afb3eadbc45d4d114a254d2bf7b8a13b44cf84f25bbb6065.webp",
+      "sha256": "9b06752a90772051afb3eadbc45d4d114a254d2bf7b8a13b44cf84f25bbb6065",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nuovo_Teatro_Comunale_di_Bolzano.jpg",
+      "verified_at": 1795916232,
+      "width": 960
+    },
     "Open-air Grand Theatre Puccini, Torre del Lago, Tuscany, Italy.jpg": {
       "author": "Albarubescens",
       "bytes": 128600,
@@ -2095,6 +2207,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni,_Niccol%C3%B2_1.JPG",
       "verified_at": 1795914696,
       "width": 960
+    },
+    "Portrait de Bellini, Vincenzo, (1801-1835), (compositeur italien), PH47044 (1 of 2).jpg": {
+      "author": "Neurdein, Etienne (03–12–1832 - 27–02–1918), photographe",
+      "bytes": 125260,
+      "credit": "Neurdein, Etienne (03–12–1832 - 27–02–1918), photographe — Wikimedia Commons — CC0-1.0",
+      "height": 1200,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "6802291646baaee60470a5870147b3ff2051b1058c04536f110773541b683696",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Portrait_de_Bellini%2C_Vincenzo%2C_%281801-1835%29%2C_%28compositeur_italien%29%2C_PH47044_%281_of_2%29.jpg/960px-Portrait_de_Bellini%2C_Vincenzo%2C_%281801-1835%29%2C_%28compositeur_italien%29%2C_PH47044_%281_of_2%29.jpg",
+      "path": "/atlas/assets/images/media/378fb5328368f338fa0a0ba9d01b3de3b3176f11476fe00f62dcb6aca429ac17.webp",
+      "sha256": "378fb5328368f338fa0a0ba9d01b3de3b3176f11476fe00f62dcb6aca429ac17",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47044_(1_of_2).jpg",
+      "verified_at": 1795916232,
+      "width": 736
     },
     "Porträt des Komponisten Pjotr I. Tschaikowski (1840-1893).jpg": {
       "author": "Nikolai Kuznetsov",
@@ -2542,6 +2670,22 @@
       "sha256": "50d78164b91c5ee7408888b89febf5474d8d35142ac9709d31d050d5956a17d4",
       "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Marrucino_Chieti.jpg",
       "verified_at": 1795914696,
+      "width": 960
+    },
+    "Teatro Massimo Bellini Catania.jpg": {
+      "author": "CorVoTorVo71",
+      "bytes": 130468,
+      "credit": "CorVoTorVo71 — Wikimedia Commons — CC-BY-SA-4.0",
+      "height": 442,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "05d35d6c0dbf678466fd8ceeec0a2662befaa503f82e647b19d247ecc55d3058",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Teatro_Massimo_Bellini_Catania.jpg/960px-Teatro_Massimo_Bellini_Catania.jpg",
+      "path": "/atlas/assets/images/media/e2d9143d630564152423cd6812316a53c0e9d85d66024adbaa7f5009c156cd2a.webp",
+      "sha256": "e2d9143d630564152423cd6812316a53c0e9d85d66024adbaa7f5009c156cd2a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Massimo_Bellini_Catania.jpg",
+      "verified_at": 1795916232,
       "width": 960
     },
     "Teatro Municipale - Piacenza.jpg": {
