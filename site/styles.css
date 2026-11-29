@@ -673,3 +673,23 @@ body[data-atlas-directory="festival-detail"] .festival-cover-figure .detail-imag
  .atlas-hero-stat dd{font-size:19px}
  .atlas-home #spettacoli{margin-top:-30px;padding:12px}
 }
+
+/* Keep editorial discovery compact without deleting any curated destination. */
+.atlas-home .atlas-discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start;margin:8px 0 32px}
+.atlas-home .atlas-discovery-grid .discovery-section{padding:0;margin:0;min-width:0}
+.atlas-home .atlas-discovery-grid .section-heading{align-items:center;flex-direction:row;gap:8px}
+.atlas-home .atlas-discovery-grid .section-heading h2{font-size:25px}
+.atlas-home .atlas-discovery-grid .section-heading h2::after{width:40px;margin-top:6px}
+.atlas-home .atlas-discovery-grid .section-heading .eyebrow{display:none}
+.atlas-home .atlas-discovery-grid .discovery-section>p{font-size:12px;margin:7px 0 10px}
+.atlas-home .atlas-discovery-grid .discovery-links{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:5px}
+.atlas-home .atlas-discovery-grid .discovery-card{display:grid;grid-template-columns:54% minmax(0,1fr);align-items:center;scroll-snap-align:start;border-radius:9px}
+.atlas-home .atlas-discovery-grid .discovery-image{width:100%;height:102px;object-fit:cover;border-radius:8px;aspect-ratio:auto}
+.atlas-home .atlas-discovery-grid .discovery-card-body{padding:10px 13px;min-width:0}
+.atlas-home .atlas-discovery-grid .discovery-card-body strong{font-size:19px}
+.atlas-home .atlas-discovery-grid .discovery-description{display:none}
+.atlas-discovery-note{display:flex;align-items:center;gap:16px;align-self:center;background:#f4e8d5;border-radius:9px;padding:18px;color:var(--atlas-bordeaux)}
+.atlas-discovery-note>span{color:#a8752b;font-size:32px}
+.atlas-discovery-note h2{font:italic 600 22px/1.2 Georgia,serif;margin:0 0 6px}
+.atlas-discovery-note p{font-size:12px;margin:0;line-height:1.4}
+@media(max-width:700px){.atlas-home .atlas-discovery-grid{grid-template-columns:minmax(0,1fr);gap:18px}.atlas-home .atlas-discovery-grid .section-heading h2{font-size:23px}.atlas-home .atlas-discovery-grid .section-heading a{font-size:11px}}
