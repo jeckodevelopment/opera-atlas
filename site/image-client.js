@@ -312,7 +312,6 @@ window.OperaAtlasImages=Object.freeze((()=>{
         if(item.fallbackArtwork){
           const a=item.fallbackArtwork;
           picture.alt="Immagine di una delle opere del programma: "+a.alt;
-          picture.title=(a.credit||"")+(a.license?" · "+a.license:"");
         }else{
           picture.alt="Illustrazione editoriale — "+item.alt;
           picture.removeAttribute("title");
@@ -320,7 +319,6 @@ window.OperaAtlasImages=Object.freeze((()=>{
       }
       else {picture.hidden=true;picture.removeAttribute("src");}
     },{once:true});
-    if(item.credit)picture.title=item.credit+(item.license?" · "+item.license:"");
     if(item.src)picture.src=item.src;
     else picture.hidden=true;
     return picture;

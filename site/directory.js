@@ -164,11 +164,6 @@ async function initialize(){
             photo_credit:x.photo_credit,photo_alt:x.photo_alt});
           photo.className="detail-image";
           cover.append(photo);
-          const caption=node("figcaption");
-          const attribution=node("a",null,x.photo_credit||"Fotografia della sede · Wikimedia Commons");
-          attribution.href=x.photo_source_url;
-          attribution.target="_blank";attribution.rel="noopener noreferrer";
-          caption.append(attribution);cover.append(caption);
           const intro=document.querySelector("#directory-content .intro");
           if(intro)intro.before(cover);else grid.before(cover);
         }

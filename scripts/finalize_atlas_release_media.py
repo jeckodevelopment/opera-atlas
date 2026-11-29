@@ -66,7 +66,9 @@ def credit_list(registry, composers):
             lines.append("<li>" + escape(caption) + " — " +
                          safe_link(record.get("source_url"), record.get("credit") or record.get("author") or "Fonte") +
                          " · " + safe_link(record.get("license_url"), record.get("license") or "Condizioni di riutilizzo") +
-                         (" · " + escape(record["modifications"]) if record.get("modifications") else "") + "</li>")
+                         (" · Immagine adattata" if record.get("modifications") and
+                          record["modifications"] != "Original bytes preserved; no modification."
+                          and record["modifications"] != "Commons rendition, bytes unchanged" else "") + "</li>")
     return "<h2>Immagini locali e attribuzioni</h2><p>Documenti storici, fotografie e illustrazioni contestuali: non necessariamente immagini della produzione in calendario.</p><ul>" + "\n".join(lines) + "</ul>"
 
 

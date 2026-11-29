@@ -55,6 +55,16 @@ class DetailPolishTests(unittest.TestCase):
         self.assertIn('border-top:1px solid #dfd9cd;margin-top:auto;',css)
         self.assertIn('.detail-related .theatre-production .mini-calendar{min-height:68px',css)
 
+    def test_image_credits_are_exclusive_to_dedicated_page(self):
+        for file in ("detail.js", "directory.js"):
+            js=(SITE/file).read_text(encoding="utf-8")
+            self.assertNotIn('node("figcaption"',js)
+            self.assertNotIn("work-image-credit",js)
+        js=(SITE/"image-client.js").read_text(encoding="utf-8")
+        self.assertNotIn("picture.title=",js)
+        self.assertNotIn(".modifications", (SITE/"detail.js").read_text(encoding="utf-8"))
+        self.assertIn("Crediti fotografici",(SITE/"credits.html").read_text(encoding="utf-8"))
+
     @unittest.skipUnless(shutil.which("node"),"Node.js not installed")
     def test_detail_js_syntax(self):
         r=subprocess.run(["node","--check",str(SITE/"detail.js")],capture_output=True,text=True)

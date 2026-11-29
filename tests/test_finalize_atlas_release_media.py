@@ -20,6 +20,16 @@ class FinalizeMediaTests(unittest.TestCase):
             self.assertEqual(updated.count("https://opera.plus"+path), 2)
             self.assertIn("Document &lt;historic&gt;", updated)
             self.assertNotIn(remote, updated)
-            self.assertIn("Resized", credit_list(registry, {}))
+            credits = credit_list(registry, {})
+            self.assertIn("Immagine adattata", credits)
+            self.assertIn("Author", credits)
+            self.assertIn("https://example.org/source", credits)
+            self.assertIn("CC BY 4.0", credits)
+            self.assertIn("https://creativecommons.org/licenses/by/4.0/", credits)
+            self.assertNotIn("Resized", credits)
+            record["modifications"] = "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed."
+            self.assertNotIn("EXIF", credit_list(registry, {}))
+            record["modifications"] = "Original bytes preserved; no modification."
+            self.assertNotIn("Immagine adattata", credit_list(registry, {}))
             file.unlink()
             self.assertEqual(rewrite_metadata(html, registry, folder).count(DEFAULT), 2)

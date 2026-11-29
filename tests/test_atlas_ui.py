@@ -119,7 +119,7 @@ class AtlasInterfaceTests(unittest.TestCase):
         self.assertIn('card.append(imageFor(item))', directory)
         self.assertNotIn('festival-image-credit', directory)
         self.assertIn('grid.before(cover)', directory)
-        self.assertIn('cover.append(caption)', directory)
+        self.assertNotIn('cover.append(caption)', directory)
         image_client = (SITE / "image-client.js").read_text(encoding="utf-8")
         self.assertIn("verified_festival_venue", image_client)
 
