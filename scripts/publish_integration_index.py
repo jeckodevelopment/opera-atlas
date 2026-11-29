@@ -168,6 +168,16 @@ def load_editorial_media(root, composers):
                 and record.get("name") == composers[key]["name"], "Editorial image identity mismatch")
         require(all(isinstance(record.get(k), str) and record[k].strip() for k in fields),
                 "Missing editorial image fields")
+        if record["usage"] == "noncommercial_editorial_selection":
+            # Atlas-only selections are handled by the site's staging policy.
+            # They are not approved integration images or reusable media.
+            require(record["media_kind"] == "portrait"
+                    and record.get("preserve_integrity") is True
+                    and record["license"] in {
+                        "Editorial photograph — reuse rights not established",
+                        "Historical artwork — reproduction rights not independently established"},
+                    "Invalid site-only editorial selection")
+            continue
         if record["usage"] == "public_source_editorial_link":
             require(public_source_pins.get(key) == (record["name"], record["url"], record["source_url"], record["author"])
                     and record["license"] == "External editorial photograph — reuse rights not established"

@@ -125,6 +125,28 @@ class IntegrationIndexTests(unittest.TestCase):
         self.write("data/composer-portraits.json", {"schema_version": 1, "portraits": {"c1": photo}})
         self.assertIsNone(next(e for e in build(self.root, REV)["entities"] if e["type"] == "composer")["image"])
 
+    def test_site_only_editorial_selection_never_exported(self):
+        photo = {"name": "Composer", "url": "https://example.org/photo.jpg",
+                 "alt": "Portrait", "source_url": "https://example.org/profile",
+                 "author": "Author", "credit": "Credit",
+                 "license": "Editorial photograph — reuse rights not established",
+                 "license_url": "https://example.org/profile",
+                 "media_kind": "portrait", "usage": "noncommercial_editorial_selection",
+                 "preserve_integrity": True}
+        for license_name in ("Editorial photograph — reuse rights not established",
+                             "Historical artwork — reproduction rights not independently established"):
+            self.write("data/composer-editorial-images.json", {"schema_version": 1,
+                       "images": {"c1": dict(photo, license=license_name)}})
+            entities = build(self.root, REV)["entities"]
+            composer = next(e for e in entities if e["type"] == "composer")
+            self.assertIsNone(composer["image"])
+            self.assertNotIn("editorial_image", composer)
+            self.assertNotIn(photo["url"], json.dumps(entities))
+        self.write("data/composer-editorial-images.json", {"schema_version": 1,
+                   "images": {"c1": dict(photo, preserve_integrity=False)}})
+        with self.assertRaises(ValueError):
+            build(self.root, REV)
+
     def test_editorial_image_does_not_become_default_image(self):
         photo = {"name": "Composer", "url": "https://www.quirinale.it/APIRed/api/media/static/6080",
                  "alt": "Photo", "source_url": "https://www.quirinale.it/it/foto/example",
