@@ -76,7 +76,8 @@ assert.deepEqual(futureCatalogCounts(events,"2027-01-01",urls),{productions:0,pe
         js=(SITE/"detail.js").read_text()
         directory=(SITE/"directory.js").read_text()
         css=(SITE/"styles.css").read_text()
-        self.assertIn('detail.html?type=composer&key=',js)
+        self.assertIn('root+"compositori/"+encodeURIComponent(id)+"/"',js)
+        self.assertIn('await renderComposerDetail(composerRoute[1],data,events)',js)
         self.assertIn('await renderComposerDetail(query.get("key")||"",data,events)',js)
         self.assertIn('e.type==="composer" && e.id===id',js)
         self.assertIn('e.composer_ids.includes(id)',js)
@@ -121,6 +122,47 @@ global.document={baseURI:"https://example.org/atlas/"};
 """
         result=subprocess.run(["node","-e",program],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
+
+    def test_directory_controls_and_daily_playbill(self):
+        html=(SITE/"directory.html").read_text()
+        js=(SITE/"directory.js").read_text()
+        for field in ("directory-search","directory-facet","directory-sort","directory-view"):
+            self.assertIn(f'id="{field}"',html)
+        self.assertIn('facet.addEventListener("change",render)',js)
+        self.assertIn('sort.addEventListener("change",render)',js)
+        self.assertIn('grid.classList.toggle("atlas-directory-list",view==="list")',js)
+        self.assertIn('!facet.value||x.facet===facet.value',js)
+        self.assertIn('e.local_date<todayItaly()',js)
+        self.assertIn('e.program_work_ids||[]',js)
+        self.assertIn('document.getElementById("directory-toolbar").hidden=true',js)
+        css=(SITE/"in-scena.css").read_text()
+        self.assertIn('#in-scena .today-intro.hero',css)
+        self.assertIn('background:var(--atlas-ruby)',css)
+        self.assertIn('grid-template-columns:repeat(6,minmax(0,1fr))',css)
+        day=(SITE/"in-scena.html").read_text()
+        for field in ("day-input","today-query","today-region","today-city","today-time","today-quick-days"):
+            self.assertIn(f'id="{field}"',day)
+
+    def test_composer_static_routes_and_sitemap(self):
+        import tempfile
+        from scripts.atlas_seo import published_composers, sitemap
+        from scripts.prerender_atlas import generate
+        catalog=ROOT/"public/catalog/v2"
+        composers=published_composers(catalog)
+        self.assertTrue(composers)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            (out/"detail.html").write_text((SITE/"detail.html").read_text())
+            routes=generate(out,catalog)
+            sitemap(out/"sitemap.xml",catalog)
+            xml=(out/"sitemap.xml").read_text()
+            for c in composers:
+                route="compositori/"+c["id"]+"/"
+                self.assertIn(route+"index.html",routes)
+                self.assertIn("https://opera.plus/atlas/"+route,xml)
+                page=(out/route/"index.html").read_text()
+                self.assertIn('id="atlas-prerender"',page)
+                self.assertIn('rel="canonical" href="https://opera.plus/atlas/'+route+'"',page)
 
 if __name__=="__main__":
     unittest.main()
