@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import time
+from email.utils import parsedate_to_datetime
 from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 from urllib.error import HTTPError, URLError
@@ -21,6 +22,9 @@ from scripts.atlas_media_policy import POLICY_VERSION, preserve_integrity
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8_000_000
+API_BATCH = 10
+MIN_COOLDOWN = 900
+API_INTERVAL = 1.0
 HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
 MEDIA_FIELDS = {"image_url", "photo_url", "photo_file", "commons_file"}
 MEDIA_PATHS = (
@@ -155,7 +159,7 @@ def read_remote(url, allowed, max_bytes, content_types):
                 delay = max(2, int(retry_after))
             except ValueError:
                 delay = 60
-            if attempt or exc.code not in {429, 500, 502, 503, 504} or delay > 10:
+            if attempt or exc.code not in {500, 502, 503, 504} or delay > 10:
                 raise
             time.sleep(delay)
         except URLError:
@@ -204,8 +208,57 @@ def commons_api(endpoint, **params):
     payload, _ = read_remote(endpoint + "?" + urlencode(dict(params, format="json", maxlag=5)),
                              {"commons.wikimedia.org"}, 4_000_000, {"application/json"})
     result = json.loads(payload)
+    if isinstance(result, dict) and result.get("error", {}).get("code") in {"maxlag", "ratelimited", "readonly"}:
+        raise UpstreamPause("Commons API temporarily limited")
     if not isinstance(result, dict) or "error" in result:
         raise ValueError("Commons API failed")
+    return result
+
+
+class UpstreamPause(RuntimeError):
+    """A provider throttle, including an API-level maxlag response."""
+
+
+def retry_delay(error, now):
+    raw = error.headers.get("Retry-After", "") if isinstance(error, HTTPError) and error.headers else ""
+    try:
+        seconds = int(raw)
+    except ValueError:
+        try:
+            seconds = int(parsedate_to_datetime(raw).timestamp() - now)
+        except (ValueError, TypeError, OverflowError):
+            seconds = MIN_COOLDOWN
+    return max(MIN_COOLDOWN, seconds)
+
+
+def throttled(error):
+    return isinstance(error, UpstreamPause) or isinstance(error, HTTPError) and error.code == 429
+
+
+def split_batch(response, titles):
+    """Resolve exact title mappings, never use another file's rights metadata."""
+    query = response.get("query", {})
+    pages = query.get("pages", {})
+    if not isinstance(pages, dict) or response.get("continue"):
+        raise ValueError("incomplete batch metadata")
+    aliases = {}
+    for key in ("normalized", "redirects"):
+        for item in query.get(key, []):
+            aliases[item["from"]] = item["to"]
+    by_title = {p.get("title"): (key, p) for key, p in pages.items()}
+    result = {}
+    for title in titles:
+        resolved = title
+        seen = set()
+        while resolved in aliases:
+            if resolved in seen:
+                raise ValueError("circular Commons redirect")
+            seen.add(resolved)
+            resolved = aliases[resolved]
+        if resolved not in by_title:
+            raise ValueError("missing requested Commons title")
+        key, page = by_title[resolved]
+        result[title] = {"query": {"pages": {key: page}}}
     return result
 
 
@@ -231,13 +284,15 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
     prior = previous.get("entries", {})
     # A persisted round-robin counter prevents the first batch from starving
     # the remaining candidates, including failed and previously cached files.
-    names = sorted(candidates["commons"], key=lambda n: (prior.get(n, {}).get("last_attempt", 0), n))
+    names = sorted(candidates["commons"], key=lambda n: (bool(prior.get(n, {}).get("checked_at") and prior.get(n, {}).get("sha256")), prior.get(n, {}).get("last_attempt", 0), n))
     sequence = max((v.get("last_attempt", 0) for v in prior.values()), default=0)
     for name in names:
         old = prior.get(name, {})
         entries[name] = {**old, "status": "not_attempted", "origins": candidates["commons"][name]}
-        if old.get("status") in {"staged", "cached_pending_revalidation"}:
+        if old.get("status") in {"staged", "cached_pending_revalidation"} or (old.get("status") == "unavailable" and old.get("checked_at") and old.get("sha256")):
             entries[name]["status"] = "cached_pending_revalidation"
+        elif old.get("status") == "rights_review":
+            entries[name]["status"] = "rights_review"
     attempted = 0
     started = time.monotonic()
     now = int(time.time())
@@ -259,9 +314,14 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                 entries[name]["status"] = "staged"
             except (OSError, ValueError, RuntimeError, Warning):
                 entries[name]["status"] = "cached_pending_revalidation"
-    for name in names:
-        if freshness_seconds and entries[name]["status"] == "staged":
-            continue
+    pending = [n for n in names if not (freshness_seconds and entries[n]["status"] == "staged")]
+    batch_cache = {}
+    batch_requests = 0
+    cooldown_until = previous.get("cooldown_until", 0)
+    pause_reason = "persisted_cooldown" if cooldown_until > now else ""
+    for index, name in enumerate(pending):
+        if pause_reason:
+            break
         if attempted >= limit or (max_seconds is not None and time.monotonic() - started >= max_seconds):
             break
         attempted += 1
@@ -279,7 +339,19 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             # Request a widely supported rendition and track upstream file revision.
             params["iiurlwidth"] = 960
             params["iiprop"] = "url|mime|extmetadata|size|sha1|timestamp"
-            result = commons_api(endpoint, **params)
+            nonlocal batch_requests
+            if review is commons_portrait:
+                title = params["titles"]
+                if title not in batch_cache:
+                    titles = ["File:" + item for item in pending[index:index + min(API_BATCH, limit-attempted+1)]]
+                    params["titles"] = "|".join(titles)
+                    if batch_requests:
+                        time.sleep(API_INTERVAL)
+                    batch_requests += 1
+                    batch_cache.update(split_batch(commons_api(endpoint, **params), titles))
+                result = batch_cache.pop(title)
+            else:
+                result = commons_api(endpoint, **params)
             info.update(image_metadata(result))
             return result
 
@@ -329,8 +401,9 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
                         break
                     except (OSError, ValueError, RuntimeError, Warning) as exc:
                         attempts.append(error_details(exc, "image_download_or_decode"))
-                        if isinstance(exc, HTTPError) and exc.code == 429:
-                            # A rate limit is not a missing thumbnail; defer to a later run.
+                        if throttled(exc):
+                            cooldown_until = int(time.time()) + retry_delay(exc, int(time.time()))
+                            pause_reason = "image_download_throttle"
                             break
                 if payload is None:
                     # Do not bypass the rights check to synthesize thumbnail URLs.
@@ -359,7 +432,13 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             entry.update(error_details(exc, phase))
             if attempts:
                 entry["attempts"] = attempts
+            if throttled(exc):
+                cooldown_until = int(time.time()) + retry_delay(exc, int(time.time()))
+                pause_reason = "rights_api_throttle"
+                break
     result = {"schema_version": 1, "attempted": attempted, "entries": entries,
+              "batch_requests": batch_requests, "pause_reason": pause_reason,
+              "cooldown_until": cooldown_until if pause_reason else 0,
               "external_review": candidates["external_review"], "local": candidates["local"]}
     atomic_json(manifest_path, result)
     return result

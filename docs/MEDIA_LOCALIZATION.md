@@ -111,3 +111,16 @@ external cases still require a separate pinned source acquisition workflow.
 Credits: existing footer link on every page; no card overlays; detailed
 image attribution below images on detail pages; full generated credits page.
 No OVH deployment or frontend switch yet. One final cutover after residual audit.
+
+## Phase 7 — upstream request budgeting
+
+Run 46213697207 was rate-limited (150 HTTP 429); archive retained all 207 assets.
+Commons metadata queries now batch up to ten exact file titles, respecting
+normalized titles and redirects without mixing rights metadata. One second
+between metadata batches, no immediate retry on HTTP 429, and a circuit breaker
+for API or image download throttles. Retry-After is respected with a minimum
+15-minute persisted cooldown; the next run resumes unattempted files. Missing
+or incomplete batch responses never become rights approvals. Prioritize unresolved
+files ahead of previously verified ones; preserve explicit prior rights-review
+decisions on unattempted records. A transient incomplete bundle never withdraws
+a previously verified asset within the archive grace period. No production cutover.
