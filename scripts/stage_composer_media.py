@@ -72,9 +72,10 @@ def stage_historical(destination, registry, *, download=None):
 
 def stage_institutional(destination, registry, *, download=None):
     """Stage exact selected editorial originals; never archive their bytes."""
-    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
     stage_dal_bianco(destination, registry, download=download)
+    stage_guerrera(destination, registry, download=download)
 
 
 def restore_published_editorial(destination, sftp, remote):
@@ -104,7 +105,7 @@ def restore_published_editorial(destination, sftp, remote):
     previous = json.loads(raw)
     if previous.get("schema_version") != 1 or not isinstance(previous.get("portraits"), dict):
         return
-    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, *RESIDUAL_EDITORIAL):
         cid = pin["id"]
         if cid in registry["portraits"]:
             continue
@@ -296,6 +297,18 @@ from scripts.institutional_atlas_media import QUIRINALE as SOLLIMA_ALTERNATIVE
 
 # Seven Press labels the photograph with the composer's exact name.
 # Resolve only a uniquely named image from this particular editorial article.
+DAL_BIANCO_PRESS = {
+    "id": "oa-c-000008",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.mentelocale.it/repository/contenuti/horizontal/148896.jpg?v=1795793435",
+    "source_url": "https://www.mentelocale.it/genova/148896-impressioni-sonore-dei-compositori-francesi-concerto-di-arturo-dal-bianco.htm",
+    "license": "Editorial photograph — reuse rights not established",
+    "license_url": "https://www.mentelocale.it/genova/148896-impressioni-sonore-dei-compositori-francesi-concerto-di-arturo-dal-bianco.htm",
+    "usage": "noncommercial_editorial_selection",
+    "mode": "site_only_original"
+}
+
 DAL_BIANCO_SOURCE = "https://www.sevenpress.com/genova-operaland-fest-al-museo-con-lorient-a-la-francaise-impressioni-sonore-dei-compositori-francesi/2026/11/27/554451/"
 
 
@@ -362,6 +375,86 @@ def stage_dal_bianco(destination, registry, *, download=None):
         stage_selected_record(destination, registry, cid, record, download=download)
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"Dal Bianco portrait unavailable: {type(exc).__name__}: {str(exc)[:160]}")
+
+
+
+# Exact dated article with a caption naming both performers. Never use unrelated
+# featured images or search by name (the pianist has a similarly named colleague).
+GUERRERA_SOURCE = "https://gottoweb.wordpress.com/2013/03/19/associazione-musicale-mandanici-1a-stagione-concertistica-citta-di-barcellona-p-g-in-scena-il-duo-beltrametti-poggi/"
+GUERRERA_CAPTION = "giuseppe guerrera e lia santamaria nel precedente concerto della 1ª stagione concertistica, 23 febbraio 2013."
+GUERRERA_HOSTS = {"gottoweb.files.wordpress.com", "gottoweb.wordpress.com"}
+
+def guerrera_image(html):
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin, urlsplit
+
+    class CaptionedImage(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.blocks = []
+            self.matches = set()
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            classes = attrs.get("class", "").split()
+            if tag == "figure" or (tag == "div" and "wp-caption" in classes):
+                self.blocks.append({"tag": tag, "depth": 1, "images": set(), "caption": [], "reading": None})
+                return
+            if not self.blocks:
+                return
+            b = self.blocks[-1]
+            if tag == b["tag"]:
+                b["depth"] += 1
+            if tag == "figcaption" or (tag == "p" and "wp-caption-text" in classes):
+                b["reading"] = tag
+            if tag == "img":
+                url = urljoin(GUERRERA_SOURCE, attrs.get("data-src") or attrs.get("src") or "")
+                p = urlsplit(url)
+                if (p.scheme == "https" and p.netloc in GUERRERA_HOSTS
+                        and re.fullmatch(r"/(?:wp-content/uploads/)?2013/(?:02|03)/[^/]+\.(?:jpe?g|png|webp)", p.path, re.I)
+                        and not p.fragment):
+                    b["images"].add(url)
+
+        def handle_data(self, data):
+            if self.blocks and self.blocks[-1]["reading"]:
+                self.blocks[-1]["caption"].append(data)
+
+        def handle_endtag(self, tag):
+            if not self.blocks:
+                return
+            b = self.blocks[-1]
+            if tag == b["reading"]:
+                b["reading"] = None
+            if tag == b["tag"]:
+                b["depth"] -= 1
+                if b["depth"] == 0:
+                    self.blocks.pop()
+                    caption = " ".join(" ".join(b["caption"]).split()).casefold()
+                    if caption == GUERRERA_CAPTION and len(b["images"]) == 1:
+                        self.matches.update(b["images"])
+
+    parser = CaptionedImage()
+    parser.feed(html)
+    if len(parser.matches) != 1:
+        raise ValueError("No unique exact Guerrera concert caption")
+    return next(iter(parser.matches))
+
+def stage_guerrera(destination, registry, *, download=None):
+    from scripts.stage_atlas_media import read_remote
+    cid = "oa-c-000040"
+    if cid in registry["portraits"]:
+        return
+    try:
+        payload, _ = (download or read_remote)(GUERRERA_SOURCE, {"gottoweb.wordpress.com"}, 4_000_000, {"text/html"})
+        url = guerrera_image(payload.decode("utf-8", errors="replace"))
+        record = {"name": "Giuseppe Guerrera", "url": url, "source_url": GUERRERA_SOURCE,
+                  "author": "Fotografo non indicato", "credit": "GottoWeb / Associazione Musicale Mandanici — fotografo non indicato",
+                  "license": "Editorial photograph — reuse rights not established", "license_url": GUERRERA_SOURCE,
+                  "media_kind": "documentary_photo", "alt": "Giuseppe Guerrera e Lia Santamaria, concerto del 23 febbraio 2013",
+                  "preserve_integrity": True}
+        stage_selected_record(destination, registry, cid, record, download=download)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"Guerrera photograph unavailable: {type(exc).__name__}: {str(exc)[:160]}")
 
 
 BALDUCCI = {

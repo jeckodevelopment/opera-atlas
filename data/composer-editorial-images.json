@@ -156,6 +156,19 @@
       "media_kind": "portrait",
       "alt": "Probabile ritratto di Giuseppe Balducci, miniatura del 1827",
       "preserve_integrity": true
+    },
+    "oa-c-000008": {
+      "name": "Arturo Dal Bianco",
+      "url": "https://www.mentelocale.it/repository/contenuti/horizontal/148896.jpg?v=1795793435",
+      "source_url": "https://www.mentelocale.it/genova/148896-impressioni-sonore-dei-compositori-francesi-concerto-di-arturo-dal-bianco.htm",
+      "alt": "Arturo Dal Bianco, fotografia pubblicata per il concerto OperaLand del 28 novembre 2026",
+      "author": "Fotografo non indicato",
+      "credit": "Mentelocale / OperaLand — fotografo non indicato",
+      "license": "Editorial photograph — reuse rights not established",
+      "license_url": "https://www.mentelocale.it/genova/148896-impressioni-sonore-dei-compositori-francesi-concerto-di-arturo-dal-bianco.htm",
+      "usage": "noncommercial_editorial_selection",
+      "media_kind": "portrait",
+      "preserve_integrity": true
     }
   }
 }
