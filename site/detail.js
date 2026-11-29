@@ -563,7 +563,7 @@ function resolve(events,venues=[],works=[]) {
   return {kind:null,events:[]};
 }
 function composerDetailURL(id){
-  return root+"detail.html?type=composer&key="+encodeURIComponent(id);
+  return root+"compositori/"+encodeURIComponent(id)+"/";
 }
 async function renderComposerDetail(id,data,events){
   if(!/^oa-c-\d{6}$/.test(id)){missing("Compositore non disponibile.");return;}
@@ -642,6 +642,7 @@ async function renderComposerDetail(id,data,events){
   let canonicalTag=document.head.querySelector('link[rel="canonical"]');
   if(!canonicalTag){canonicalTag=node("link");canonicalTag.rel="canonical";document.head.append(canonicalTag);}
   canonicalTag.href=canonical;
+  if(pathnameIsLegacy())window.history.replaceState(null,"",composerDetailURL(id));
   const structured=node("script");structured.type="application/ld+json";
   structured.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Person","name":composer.title,"url":canonical});document.head.append(structured);
 }
@@ -654,6 +655,8 @@ async function initialize() {
     if(data.warning)status.textContent="Alcuni aggiornamenti non sono momentaneamente disponibili.";
     const events=data.performances.filter(validEvent);
     const query=new URLSearchParams(window.location.search);
+    const composerRoute=window.location.pathname.startsWith(root)?window.location.pathname.slice(root.length).match(/^compositori\/(oa-c-\d{6})\/?$/):null;
+    if(composerRoute){await renderComposerDetail(composerRoute[1],data,events);return;}
     if(pathnameIsLegacy() && query.get("type")==="composer"){
       await renderComposerDetail(query.get("key")||"",data,events);return;
     }
