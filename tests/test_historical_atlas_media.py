@@ -60,3 +60,13 @@ class HistoricalReviewTests(unittest.TestCase):
         self.assertIsNone(reviewed_pd(name,source,url,{**image,"timestamp":"2026-11-29T00:00:00Z"},field,set()))
         fields["Restrictions"] = "permission required"
         self.assertIsNone(reviewed_pd(name,source,url,image,field,set()))
+
+    def test_akutagawa_historical_portrait_exact_checksum(self):
+        name = "Ryunosuke Akutagawa 01.jpg"
+        source = "https://commons.wikimedia.org/wiki/File:Ryunosuke_Akutagawa_01.jpg"
+        url = "https://upload.wikimedia.org/wikipedia/commons/a/aa/Ryunosuke_Akutagawa_01.jpg"
+        fields = {"Artist":PINS[name]["author"],"Copyrighted":"False","License":"pd","LicenseShortName":"Public domain"}
+        field = lambda k: fields.get(k,"")
+        image = {"mime":"image/jpeg","sha1":PINS[name]["sha1"]}
+        self.assertIsNotNone(reviewed_pd(name,source,url,image,field,{"Category:Template Unknown (author)"}))
+        self.assertIsNone(reviewed_pd(name,source,url,{**image,"sha1":"0"*40},field,set()))
