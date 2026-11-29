@@ -81,4 +81,4 @@
 #in-scena .today-card h3 a,#in-scena .today-card .detail-link,#in-scena .today-hour{color:var(--atlas-ruby)}
 #in-scena .today-card .eyebrow{font-size:11px}
 #in-scena .today-no-image{font-size:13px;text-align:center}
-@media(max-width:700px){#in-scena .today-intro.hero{padding:24px 18px 57px;min-height:0}#in-scena .today-hero-image{width:100%}#in-scena .today-intro.hero::before{background:linear-gradient(90deg,#330811f5,#400e19cf 68%,#400e1970)}#in-scena .today-intro h1{font-size:36px}#in-scena .today-toolbar{margin-top:-30px}.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){#in-scena .today-intro.hero{padding:24px 18px 57px;min-height:0}#in-scena .today-hero-image{width:100%}#in-scena .today-intro.hero::before{background:linear-gradient(90deg,#330811f5,#400e19cf 68%,#400e1970)}#in-scena .today-intro h1{font-size:36px}#in-scena .today-toolbar{margin-top:-30px}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
