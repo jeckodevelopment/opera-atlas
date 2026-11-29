@@ -350,12 +350,24 @@ function arrangeWorkOverview(event) {
 // Composer relationships use the stable published integration IDs, never a
 // title-only or fuzzy match. If the companion index is unavailable, the work
 // itself remains fully readable and its performance calendar is unchanged.
+// Prefer the same-origin integration index; the independently published
+// canonical JSON is the fallback when the static frontend does not carry it.
+async function loadComposerIndex(){
+  for(const url of [new URL("integrations/v1/entities.json",document.baseURI).href,
+    "https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/integrations/v1/entities.json"]){
+    try{
+      const response=await fetch(url);
+      if(!response.ok)continue;
+      const index=await response.json();
+      if(index?.schema_version===1 && Array.isArray(index.entities))return index;
+    }catch(error){console.warn("Composer index endpoint unavailable",error);}
+  }
+  throw Error("Composer index unavailable");
+}
 async function appendComposerContext(event, futureEvents, allWorks){
   if(!event.work_id)return;
   try{
-    const response=await fetch(new URL("integrations/v1/entities.json",document.baseURI));
-    if(!response.ok)return;
-    const index=await response.json();
+    const index=await loadComposerIndex();
     if(index.schema_version!==1 || !Array.isArray(index.entities))return;
     const opera=index.entities.find(e=>e.type==="opera" && e.id===event.work_id);
     if(!opera || !Array.isArray(opera.composer_ids))return;
@@ -494,6 +506,7 @@ function stagingGroup(events,owner) {
     ? first.venue+" · "+first.municipality
     : first.title,window.OperaAtlasCatalog.urls(first).staging,""));
   section.append(heading);
+  if(owner==="composer")section.append(node("p","staging-composer",first.venue+" · "+first.municipality));
   if(first.project_name)section.append(node("p","staging-composer",first.project_name+" · Produzione itinerante"));
   if(owner==="venue" && first.composer)section.append(node("p","staging-composer",first.composer));
   section.append(dateSelector(events));
@@ -556,9 +569,7 @@ async function renderComposerDetail(id,data,events){
   if(!/^oa-c-\d{6}$/.test(id)){missing("Compositore non disponibile.");return;}
   let index;
   try{
-    const response=await fetch(new URL("integrations/v1/entities.json",document.baseURI));
-    if(!response.ok)throw Error("Composer index unavailable");
-    index=await response.json();
+    index=await loadComposerIndex();
   }catch(error){
     console.warn("Composer index unavailable",error);
     missing("La scheda del compositore non è momentaneamente disponibile.");return;
@@ -620,7 +631,7 @@ async function renderComposerDetail(id,data,events){
   else repertoire.append(cards);
   content.append(repertoire);
   document.querySelector(".detail-related h2").textContent="Opere in scena";
-  for(const group of grouping(future))stagingGroup(group,"work");
+  for(const group of grouping(future))stagingGroup(group,"composer");
   if(!future.length)results.append(node("p","empty","Non risultano prossime rappresentazioni in programma."));
   const canonical=new URL(composerDetailURL(id),location.origin).href;
   const description="Le opere di "+composer.title+" nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia.";
@@ -628,7 +639,9 @@ async function renderComposerDetail(id,data,events){
   for(const [selector,value] of [['meta[name="description"]',description],['meta[property="og:title"]',document.title],['meta[property="og:description"]',description],['meta[property="og:url"]',canonical],['meta[name="twitter:title"]',document.title],['meta[name="twitter:description"]',description]]){
     const tag=document.head.querySelector(selector);if(tag)tag.content=value;
   }
-  const canonicalTag=document.head.querySelector('link[rel="canonical"]');if(canonicalTag)canonicalTag.href=canonical;
+  let canonicalTag=document.head.querySelector('link[rel="canonical"]');
+  if(!canonicalTag){canonicalTag=node("link");canonicalTag.rel="canonical";document.head.append(canonicalTag);}
+  canonicalTag.href=canonical;
   const structured=node("script");structured.type="application/ld+json";
   structured.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Person","name":composer.title,"url":canonical});document.head.append(structured);
 }
