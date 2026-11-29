@@ -58,7 +58,13 @@ class DetailPolishTests(unittest.TestCase):
     def test_image_credits_are_exclusive_to_dedicated_page(self):
         for file in ("detail.js", "directory.js"):
             js=(SITE/file).read_text(encoding="utf-8")
-            self.assertNotIn('node("figcaption"',js)
+            # An archival-document description is not a photographic credit.
+            # Keep the prohibition on all other inline image captions.
+            without_document_caption = js.replace(
+                'node("figcaption","atlas-composer-document-caption",portrait.alt)', "")
+            self.assertNotIn('node("figcaption"',without_document_caption)
+            self.assertNotIn("portrait.credit", js)
+            self.assertNotIn("portrait.license", js)
             self.assertNotIn("work-image-credit",js)
         js=(SITE/"image-client.js").read_text(encoding="utf-8")
         self.assertNotIn("picture.title=",js)
