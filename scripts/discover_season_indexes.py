@@ -1532,17 +1532,32 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 if isinstance(exc,AccessDenied):
                     diagnostic="access_denied_or_robots_disallowed"
                 elif isinstance(exc,FetchUnavailable):
-                    # Preserve operational stage without copying the remote
-                    # exception body, response or page contents into health.
-                    # Every source uses exactly the same safe taxonomy.
-                    cause=str(exc)
-                    if cause.startswith("robots.txt"):
-                        diagnostic="official_robots_unavailable_or_invalid"
-                    elif cause in ("page unavailable","unexpected HTTP status",
-                                   "not an HTML page","HTML response too large"):
-                        diagnostic="official_html_unavailable_or_invalid"
+                    # A missing page is an expected discovery outcome only
+                    # for explicitly reviewed future-season endpoints. Keep
+                    # 5xx, network errors and all other HTTP statuses technical.
+                    future_endpoints={
+                        "modena-municipal-opera-2027-28",
+                        "ferrara-season-opera-2027-28",
+                        "jesi-opera-season-2027",
+                        "ancona-opera-season-2027",
+                        "treviso-del-monaco-season-2027-28",
+                        "lecce-provincia-season-2027",
+                    }
+                    if (item["key"] in future_endpoints
+                            and exc.status_code in (404,410)):
+                        diagnostic="future_official_programme_unverified"
                     else:
-                        diagnostic="official_source_unavailable"
+                        # Preserve operational stage without copying the remote
+                        # exception body, response or page contents into health.
+                        # Every source uses exactly the same safe taxonomy.
+                        cause=str(exc)
+                        if cause.startswith("robots.txt"):
+                            diagnostic="official_robots_unavailable_or_invalid"
+                        elif cause in ("page unavailable","unexpected HTTP status",
+                                       "not an HTML page","HTML response too large"):
+                            diagnostic="official_html_unavailable_or_invalid"
+                        else:
+                            diagnostic="official_source_unavailable"
                 elif item["key"]=="napoli-san-carlo-rolling-opera" and str(exc).startswith("San Carlo security challenge"):
                     diagnostic="official_anti_bot_challenge"
                 elif (item["key"]=="salerno-verdi-rolling-opera" and
