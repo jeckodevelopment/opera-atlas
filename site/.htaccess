@@ -28,4 +28,7 @@ RewriteRule ^(opere/[a-z0-9-]+|programmi/oa-p-[a-z0-9-]+|produzioni/oa-g-[a-z0-9
   <FilesMatch "[.](css|js|svg|html)$">
     Header always set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  <Files "atlas-hero-mockup.webp">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </Files>
 </IfModule>

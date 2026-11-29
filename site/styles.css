@@ -155,7 +155,6 @@
 .directory-card h2{padding:17px 17px 0;font-size:21px;line-height:1.2}
 .directory-card p{padding:6px 17px 0;font-size:12px}
 .directory-card .detail-link{padding:13px 17px 18px;margin-top:auto}
-#discover-works,#discover-venues,#discover-festivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .discovery-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-width:0}
 .discovery-image{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e7dfd0}
 .discovery-card-body{padding:13px 15px 17px;display:flex;flex-direction:column;gap:4px}
@@ -188,7 +187,6 @@
 .directory-card h2{padding:12px 11px 0;font-size:18px}
 .directory-card p{padding:5px 11px;font-size:11px}
 .directory-card .detail-link{padding:9px 11px 14px;font-size:11px}
-#discover-works,#discover-venues,#discover-festivals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .discovery-card-body{padding:10px}.discovery-card-body strong{font-size:17px}
 }
 @media(max-width:370px){.events{grid-template-columns:1fr}}
@@ -675,26 +673,38 @@ body[data-atlas-directory="festival-detail"] .festival-cover-figure .detail-imag
 }
 
 /* Homepage editorial grid — original approved mockup, one card per section. */
-.atlas-home .atlas-discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;align-items:end;margin:8px 0 32px}
-.atlas-home .atlas-discovery-grid .discovery-section,.atlas-home .atlas-discovery-grid #festival{padding:0;margin:0;min-width:0}
+.atlas-home .atlas-discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;align-items:start;margin:8px 0 32px}
+.atlas-home .atlas-discovery-grid .discovery-section,.atlas-home .atlas-discovery-grid #festival{padding:0;margin:0;border-top:0;min-width:0;width:100%}
 .atlas-home .atlas-discovery-grid .section-heading{align-items:center;flex-direction:row;justify-content:space-between;gap:12px;margin:0 0 10px}
 .atlas-home .atlas-discovery-grid .section-heading h2{font-size:clamp(24px,2.3vw,29px);line-height:1.12;font-style:normal}
 .atlas-home .atlas-discovery-grid .section-heading h2::after{width:40px;margin-top:6px}
 .atlas-home .atlas-discovery-grid .section-heading .eyebrow{display:none}
 .atlas-home .atlas-discovery-grid .section-heading a{font-size:12px;text-align:right;flex-shrink:0}
-.atlas-home .atlas-discovery-grid .discovery-links{display:block;padding:0;min-width:0;overflow:visible}
-.atlas-home .atlas-discovery-grid .discovery-card{display:grid;grid-template-columns:minmax(0,55%) minmax(0,1fr) 25px;align-items:center;gap:0;border-radius:10px;min-height:100px;overflow:hidden}
+.atlas-home .atlas-discovery-grid .discovery-links{display:block;padding:0;min-width:0;width:100%;max-width:none;overflow:visible}
+.atlas-home .atlas-discovery-grid .discovery-card{display:grid;grid-template-columns:minmax(0,55%) minmax(0,1fr) 25px;align-items:center;gap:0;border-radius:10px;min-height:100px;width:100%;max-width:none;min-width:0;overflow:hidden}
 .atlas-home .atlas-discovery-grid .discovery-image{display:block;width:100%;height:clamp(100px,9vw,118px);object-fit:cover;border-radius:9px;aspect-ratio:auto}
-.atlas-home .atlas-discovery-grid .discovery-card-body{padding:8px 12px 8px 15px;min-width:0;gap:5px}
-.atlas-home .atlas-discovery-grid .discovery-card-body strong{font:italic 600 clamp(18px,1.7vw,22px)/1.17 Georgia,serif;color:var(--atlas-bordeaux)}
+.atlas-home .atlas-discovery-grid .discovery-card-body{padding:8px 12px 8px 15px;min-width:0;max-width:100%;gap:5px;overflow-wrap:anywhere;white-space:normal}
+.atlas-home .atlas-discovery-grid .discovery-card-body strong{font:italic 600 clamp(18px,1.7vw,22px)/1.17 Georgia,serif;color:var(--atlas-bordeaux);white-space:normal;overflow-wrap:anywhere}
 .atlas-home .atlas-discovery-grid .discovery-description{display:none}
-.atlas-home .atlas-discovery-grid .discovery-meta{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:var(--ink)}
+.atlas-home .atlas-discovery-grid .discovery-meta{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:var(--ink);min-width:0;white-space:normal;overflow-wrap:anywhere}
 .atlas-home .atlas-discovery-grid .discovery-meta svg{width:15px;height:15px;flex:none;color:#a86a14}
 .atlas-home .atlas-discovery-grid .discovery-chevron{font-size:27px;color:var(--atlas-ruby);line-height:1;text-align:center;padding-right:6px}
-.atlas-discovery-note{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:18px;min-height:118px;background:linear-gradient(115deg,#f8ebd7,#fff5e7);border:1px solid #ecdec8;border-radius:10px;padding:14px 22px;color:var(--atlas-bordeaux)}
+.atlas-discovery-note{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;align-self:end;gap:18px;min-height:118px;background:linear-gradient(115deg,#f8ebd7,#fff5e7);border:1px solid #ecdec8;border-radius:10px;padding:14px 22px;color:var(--atlas-bordeaux)}
 .atlas-discovery-note::after{content:"";position:absolute;z-index:-1;pointer-events:none;bottom:-35px;right:-45px;width:210px;height:78px;border-top:4px solid #e5bd76;border-radius:50%;transform:rotate(-15deg)}
 .atlas-discovery-masks{width:76px;height:64px;flex:none;color:#be851e;padding-right:14px;box-sizing:content-box;border-right:1px solid #ceab6d}
 .atlas-discovery-note h2{font:italic 600 clamp(20px,2vw,26px)/1.15 Georgia,serif;margin:0 0 6px}
 .atlas-discovery-note p{font-size:13px;margin:0;line-height:1.4;color:var(--ink)}
 @media(max-width:900px){.atlas-home .atlas-discovery-grid{gap:18px 18px}.atlas-home .atlas-discovery-grid .discovery-card{grid-template-columns:minmax(0,43%) minmax(0,1fr) 20px}.atlas-discovery-note{padding:12px 15px;gap:12px}.atlas-discovery-masks{width:55px;height:48px;padding-right:10px}}
 @media(max-width:700px){.atlas-home .atlas-discovery-grid{grid-template-columns:minmax(0,1fr);gap:18px}.atlas-home .atlas-discovery-grid .section-heading h2{font-size:23px}.atlas-home .atlas-discovery-grid .section-heading a{font-size:11px}.atlas-home .atlas-discovery-grid .discovery-card{grid-template-columns:minmax(0,42%) minmax(0,1fr) 22px}.atlas-home .atlas-discovery-grid .discovery-image{height:108px}.atlas-home .atlas-discovery-grid .discovery-card-body{padding:8px 10px}.atlas-home .atlas-discovery-grid .discovery-meta{font-size:11px}}
+
+/* The header starts at the viewport edge; no ivory overscroll strip. */
+html{background:var(--atlas-bordeaux);margin:0;padding:0;border:0}
+body{margin:0;padding-top:0;border-top:0}
+.site-header{display:block;margin:0;padding:0;border-top:0;background:var(--atlas-bordeaux)}
+/* Original approved mockup artwork, cropped to remove the prototype UI. */
+.atlas-home .atlas-home-hero .hero-image{width:100%;height:100%;object-position:center center;filter:none}
+.atlas-home .atlas-home-hero::before{background:linear-gradient(90deg,#33081126 0%,#33081138 30%,#33081120 48%,transparent 60%)}
+@media(max-width:700px){
+ .atlas-home .atlas-home-hero .hero-image{object-position:68% center}
+ .atlas-home .atlas-home-hero::before{background:linear-gradient(90deg,#330811f0 0%,#400e19c0 60%,#400e1950 100%)}
+}
