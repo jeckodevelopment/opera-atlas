@@ -56,5 +56,21 @@ assert.deepEqual(futureCatalogCounts(events,"2027-01-01",urls),{productions:0,pe
         result=subprocess.run(["node","-e",program],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
 
+    def test_work_detail_editorial_layout_and_composer_identity(self):
+        js=(SITE/"detail.js").read_text()
+        css=(SITE/"styles.css").read_text()
+        self.assertIn('copy.prepend(intro)',js)
+        self.assertIn('body[data-atlas-detail="work"] .work-overview-figure{grid-column:1',css)
+        self.assertIn('body[data-atlas-detail="work"] .work-overview-copy{grid-column:2',css)
+        self.assertIn('e.type==="opera" && e.id===event.work_id',js)
+        self.assertIn('e.composer_ids.includes(id)',js)
+        self.assertIn('canonicalWorks.has(e.id)',js)
+        self.assertIn('u.origin===window.location.origin',js)
+        self.assertIn('u.pathname.startsWith(root+"assets/")',js)
+        self.assertIn('if(section.childElementCount)',js)
+        self.assertIn('detailFragment("produzioni-opera")',js)
+        self.assertIn('window.location.pathname+window.location.search+"#"+id',js)
+        self.assertIn('image.addEventListener("error",()=>figure.remove()',js)
+
 if __name__=="__main__":
     unittest.main()
