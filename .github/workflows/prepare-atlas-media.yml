@@ -1,0 +1,66 @@
+name: Prepare Atlas media library
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/stage_atlas_media.py'
+      - 'scripts/prepare_atlas_media.py'
+      - 'data/venue-directory.json'
+      - 'data/composer-portraits.json'
+      - 'data/archival-work-images.json'
+      - '.github/workflows/prepare-atlas-media.yml'
+  pull_request:
+    paths:
+      - 'scripts/stage_atlas_media.py'
+      - 'scripts/prepare_atlas_media.py'
+      - 'tests/test_prepare_atlas_media.py'
+      - '.github/workflows/prepare-atlas-media.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-media-preparation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install raster decoder
+        run: python -m pip install 'Pillow==12.0.0'
+      - name: Test acquisition and decoder
+        run: |
+          python -m unittest discover -s tests -p 'test_*atlas_media.py' -v
+      - name: Restore persistent media cache
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: .atlas-media-cache
+          key: atlas-media-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            atlas-media-v1-
+      - name: Acquire and optimize licensed images
+        if: github.event_name != 'pull_request'
+        run: python -m scripts.prepare_atlas_media --cache .atlas-media-cache --output media-review --limit 1000 --max-seconds 1200
+      - name: Save persistent media cache
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .atlas-media-cache
+          key: atlas-media-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Archive review bundle and diagnostics
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-media-review
+          path: media-review/
+          if-no-files-found: warn
+          retention-days: 30
