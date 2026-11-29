@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from scripts.prepare_atlas_media import ALLOWED_LICENSES, MAX_BYTES, MAX_EDGE, validate_raster
 from scripts.refresh_composer_portraits import atomic_json
 from scripts.atlas_media_policy import CANONICAL, preserve_integrity, scope
+from scripts.institutional_atlas_media import public_provenance
 
 PREFIX = "/atlas/assets/images/media/"
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -51,7 +52,10 @@ def validate(record, folder, *, decode=True):
     extension = record.get("extension", "webp")
     if record["license"] not in ALLOWED_LICENSES or not all(record.get(k) for k in ("author", "credit", "modifications", "license_url")):
         raise ValueError("Missing rights information")
-    if not secure_url(record["source_url"], {"commons.wikimedia.org"}) or not secure_url(record["original_url"], {"upload.wikimedia.org", "thumb.wikimedia.org"}):
+    if record.get("provenance_kind") == "institutional_public":
+        if not public_provenance(record):
+            raise ValueError("Invalid institutional provenance")
+    elif not secure_url(record["source_url"], {"commons.wikimedia.org"}) or not secure_url(record["original_url"], {"upload.wikimedia.org", "thumb.wikimedia.org"}):
         raise ValueError("Invalid media provenance")
     if record["license"] in CANONICAL and record["license_url"] != CANONICAL[record["license"]]:
         raise ValueError("Invalid license link")
@@ -94,7 +98,8 @@ def promote(bundle, archive, *, now=None):
         if (review.get("status") != "staged" or not isinstance(checked, int)
                 or not 0 <= now - checked <= GRACE
                 or record.get("original_sha256") != review.get("sha256")
-                or any(record.get(k) != review.get(k) for k in ("source_url", "original_url", "author", "license", "license_url", "credit"))):
+                or any(record.get(k) != review.get(k) for k in ("source_url", "original_url", "author", "license", "license_url", "credit"))
+                or (record.get("provenance_kind") == "institutional_public" and any(record.get(k) != review.get(k) for k in ("rights_source_url", "rights_evidence", "provenance_kind")))):
             raise ValueError("Inconsistent acquisition record: " + name)
         sources[name] = validate(record, bundle)
         selected[name] = {**record, "verified_at": checked}

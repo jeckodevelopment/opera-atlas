@@ -124,3 +124,20 @@ or incomplete batch responses never become rights approvals. Prioritize unresolv
 files ahead of previously verified ones; preserve explicit prior rights-review
 decisions on unattempted records. A transient incomplete bundle never withdraws
 a previously verified asset within the archive grace period. No production cutover.
+
+## Phase 8 — pinned institutional sources
+
+Reviewed 2026-11-29: the Palermo municipal press-office article about the
+3 January 2024 delivery of La sirena di Palermo links directly to the exact
+registry JPEG. Municipal legal terms grant CC BY 4.0, except third-party
+content; the article identifies the municipal press office and no separate
+photo credit. The exact pre-existing reviewed record is permitted in the
+public media archive, with source and rights URL; no general domain approval.
+https://www.comune.palermo.it/note-legali/
+The Quirinale navigation guide authorizes noncommercial public-interest
+information use with integrity and attribution. The exact Sollima registry
+asset is checked in memory only: no public Git binary, cache or artifact copy.
+https://www.quirinale.it/it/pagine/guida-navigazione
+A later release step must handle site-only originals separately, with explicit
+scope and no transformation. Neither operation changes live URLs or OVH.
+Other press and third-party images remain pending individual review.

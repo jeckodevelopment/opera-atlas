@@ -37,7 +37,7 @@ def review_queue(root, report):
     alternatives = json.loads(path.read_text())["commons"] if path.is_file() else {}
     commons = {}
     for name, record in sorted(report["entries"].items()):
-        if record["status"] == "staged":
+        if name.startswith("external:") or record["status"] == "staged":
             continue
         if all(o.startswith("review_candidate:") for o in record["origins"]):
             continue
@@ -60,8 +60,13 @@ def review_queue(root, report):
             action = "restricted_editorial_review_no_conversion"
         else:
             action = "permission_or_open_alternative_required"
+        institutional = report.get("institutional_review", {}).get(url, {})
+        if institutional.get("status") == "staged":
+            action = "institutional_public_staged"
+        elif institutional.get("status") == "site_only_validated":
+            action = "institutional_site_only_validated"
         external[url] = {"origins": origins, "records": records, "decision": action,
-                         "copy_allowed": False}
+                         "acquisition": institutional, "copy_allowed": institutional.get("status") == "staged"}
     return {"schema_version": 1, "commons": commons, "external": external,
             "summary": {"commons": len(commons), "external": len(external),
                         "external_decisions": dict(Counter(r["decision"] for r in external.values())),
