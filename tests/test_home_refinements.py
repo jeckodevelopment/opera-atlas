@@ -17,6 +17,22 @@ class AtlasHomeRefinementTests(unittest.TestCase):
         self.assertIn("@media(max-width:350px)",mobile)
         self.assertIn("grid-column:1;grid-row:2",mobile)
         self.assertNotIn("scroll-snap",mobile)
+    def test_mobile_advanced_filters_fit_safari_viewport(self):
+        css=(SITE/"styles.css").read_text()
+        html=(SITE/"index.html").read_text()
+        mobile=css.split("/* iOS Safari: advanced filters",1)[1]
+        self.assertIn("@media(max-width:700px)",mobile)
+        self.assertIn(".atlas-home #advanced-filters .advanced-grid{display:grid;grid-template-columns:minmax(0,1fr)",mobile)
+        self.assertIn("grid-column:auto;gap:6px;min-width:0;width:100%;max-width:100%",mobile)
+        self.assertIn("box-sizing:border-box;min-width:0;width:100%;max-width:100%;height:44px",mobile)
+        self.assertIn("font-size:16px",mobile)
+        self.assertIn('input[type="date"]::-webkit-date-and-time-value',mobile)
+        self.assertIn('input[type="date"]::-webkit-datetime-edit',mobile)
+        self.assertNotIn(".form-grid.advanced-grid{grid-template-columns:repeat(2",css)
+        self.assertIn('<details class="advanced-filters" id="advanced-filters">',html)
+        for field in ("search","city","region","from","to","time-filter","sort"):
+            self.assertIn('id="'+field+'"',html)
+
     def test_small_calendars_and_dynamic_count(self):
         js=(SITE/"app.js").read_text()
         css=(SITE/"styles.css").read_text()
