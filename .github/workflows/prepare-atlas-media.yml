@@ -11,6 +11,7 @@ on:
       - 'scripts/refresh_composer_portraits.py'
       - 'scripts/reviewed_historical_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/document_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
       - 'scripts/plan_atlas_media.py'
@@ -28,6 +29,7 @@ on:
       - 'scripts/refresh_composer_portraits.py'
       - 'scripts/reviewed_historical_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/document_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
       - 'scripts/plan_atlas_media.py'
@@ -35,6 +37,7 @@ on:
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
+      - 'tests/test_document_atlas_media.py'
       - 'tests/test_institutional_atlas_media.py'
       - 'tests/test_audit_atlas_media.py'
       - 'tests/test_plan_atlas_media.py'
@@ -60,6 +63,8 @@ jobs:
           python-version: '3.12'
       - name: Install raster decoder
         run: python -m pip install 'Pillow==12.0.0'
+      - name: Install PDF rasterizer
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Test acquisition and decoder
         run: |
           python -m unittest discover -s tests -p 'test_*atlas_media.py' -v

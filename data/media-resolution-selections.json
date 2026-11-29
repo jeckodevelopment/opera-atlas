@@ -67,14 +67,14 @@
       "alt": "Partitura storica di L'esule di Roma"
     },
     "Piccinni - La buona figliuola - title page of the libretto, Rome 1760.png": {
-      "file": "La buona figliuola - drama giccoso (sic) per musica, da rappresentarsi nel Teatro del Falcone nell'estate dell'anno 1765 ….jpg",
+      "file": "Piccinni - La buona figliuola - libretto, Rome 1760.pdf",
       "kind": "historical_libretto",
-      "alt": "Libretto storico di La buona figliuola, 1765"
+      "alt": "Frontespizio originale del libretto, Roma 1760 — pagina 1"
     },
     "Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png": {
-      "file": "Vivaldi - La costanza trionfante - Artabano re de Parti - title page of the libretto, Venice 1718.png",
+      "file": "Vivaldi - La costanza trionfante - libretto, Venice 1716.pdf",
       "kind": "historical_libretto",
-      "alt": "Frontespizio storico di Artabano re de Parti, Venezia 1718"
+      "alt": "Frontespizio originale del libretto, Venezia 1716 — pagina 1"
     },
     "Les Contes d'Hoffmann, opéra fantastique en 4 actes. J. Barbier. J. Offenbach affiche, L. d'Ausbourg.jpg": {
       "file": "Pierre-Auguste Lamy (?) - Les contes d'Hoffmann by Jacques Offenbach, prologue.png",
@@ -90,6 +90,16 @@
       "file": "Engelbert Humperdinck Hänsel und Gretel Otto Böhler.jpg",
       "kind": "historical_illustration",
       "alt": "Illustrazione di Otto Böhler per Hänsel und Gretel"
+    },
+    "\"Muddle instead of music\", Pravda.png": {
+      "file": "Lady Macbeth of the Mtsensk District.jpg",
+      "kind": "production_photo",
+      "alt": "Lady Macbeth del distretto di Mcensk, Teatro Comunale di Bologna, 2014"
+    },
+    "Fanciulla del West 1910.jpg": {
+      "file": "Enrico Caruso dans \"La fille du Far-West\", de Puccini - A. Bert - btv1b8416214x.jpg",
+      "kind": "historical_photo",
+      "alt": "Enrico Caruso ne La fanciulla del West, fotografia di Auguste Bert, 1912"
     }
   },
   "external": {
