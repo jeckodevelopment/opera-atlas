@@ -73,5 +73,66 @@
     "oa-c-000070": "wolfgang-amadeus-mozart",
     "oa-c-000071": "zygmunt-krauze"
   },
-  "profiles": {}
+  "profiles": {
+    "oa-c-000041": {
+      "years": "1813–1901",
+      "birth": "Roncole di Busseto, 10 ottobre 1813",
+      "death": "Milano, 27 gennaio 1901",
+      "biography": "La carriera di Giuseppe Verdi attraversa gran parte dell’Ottocento italiano. Dopo la formazione a Busseto e Milano, si affermò alla Scala con Nabucco. Il suo teatro musicale pone al centro i conflitti fra responsabilità pubbliche, legami familiari e aspirazioni individuali. In Rigoletto, Il trovatore e La traviata, la costruzione melodica diventa uno strumento per delineare personalità e tensioni drammatiche. Nelle opere della maturità, da Aida a Otello, il rapporto fra parola, orchestra e azione acquista ulteriore complessità. Falstaff, tratto da Shakespeare, conclude la sua produzione operistica con una commedia di straordinaria mobilità musicale. La sua eredità comprende anche la Messa da Requiem e l’impegno a favore dei musicisti anziani.",
+      "sources": [
+        {
+          "label": "Treccani",
+          "url": "https://www.treccani.it/enciclopedia/giuseppe-verdi/"
+        }
+      ]
+    },
+    "oa-c-000035": {
+      "years": "1858–1924",
+      "birth": "Lucca, 22 dicembre 1858",
+      "death": "Bruxelles, 29 novembre 1924",
+      "biography": "Proveniente da una famiglia di musicisti lucchesi, Giacomo Puccini completò la propria formazione al Conservatorio di Milano. L’incontro con l’editore Giulio Ricordi fu decisivo per l’avvio della sua attività teatrale. Dopo Le Villi ed Edgar, Manon Lescaut gli procurò un successo internazionale. Con La bohème, Tosca e Madama Butterfly sviluppò una scrittura musicale capace di far convivere intimità dei personaggi, ambientazioni riconoscibili e tensione scenica. La fanciulla del West e il Trittico testimoniano la continua ricerca di linguaggi e forme differenti. La morte interruppe il lavoro a Turandot, completata successivamente da Franco Alfano. La sensibilità per i dettagli orchestrali e il ritmo dell’azione fanno del suo teatro un punto di riferimento del repertorio mondiale.",
+      "sources": [
+        {
+          "label": "Puccini Museum",
+          "url": "https://www.puccinimuseum.org/giacomo-puccini/la-vita/"
+        }
+      ]
+    },
+    "oa-c-000036": {
+      "years": "1792–1868",
+      "birth": "Pesaro, 29 febbraio 1792",
+      "death": "Passy, 13 novembre 1868",
+      "biography": "Figlio di due musicisti, Gioachino Rossini ricevette la sua formazione fra Lugo e Bologna. Si impose rapidamente sulle scene italiane, lavorando tanto nell’opera comica quanto in quella seria. Il barbiere di Siviglia, L’italiana in Algeri e La Cenerentola mostrano la precisione con cui organizza il ritmo teatrale, la vocalità e il gioco degli equivoci. Tancredi, Semiramide e le opere napoletane testimoniano invece la varietà della sua ricerca drammatica. Trasferitosi a Parigi, affrontò le esigenze del teatro francese, culminando nel Guillaume Tell del 1829. Pur abbandonando la composizione operistica ancora giovane, continuò a scrivere musica vocale e da camera. La Petite messe solennelle appartiene all’ultima stagione della sua attività.",
+      "sources": [
+        {
+          "label": "Museo Nazionale Rossini",
+          "url": "https://museonazionalerossini.it/gioachino-rossini-biografia/"
+        }
+      ]
+    },
+    "oa-c-000031": {
+      "years": "1797–1848",
+      "birth": "Bergamo, 29 novembre 1797",
+      "death": "Bergamo, 8 aprile 1848",
+      "biography": "Gaetano Donizetti iniziò gli studi musicali a Bergamo sotto la guida di Johann Simon Mayr, perfezionandosi poi a Bologna. Lavorò per numerosi teatri italiani ed europei, sviluppando una produzione che comprende sia opere serie sia commedie. Anna Bolena segnò una tappa importante della sua affermazione, mentre Lucia di Lammermoor esprime la forza drammatica della sua scrittura vocale. Nell’Elisir d’amore e in Don Pasquale il compositore unisce il ritmo della commedia a momenti di grande delicatezza sentimentale. La sua attività parigina portò alla nascita di opere come La fille du régiment e La favorite. Il suo teatro occupa una posizione centrale nella storia del belcanto, per la capacità di conciliare virtuosismo, espressione e sviluppo dell’azione.",
+      "sources": [
+        {
+          "label": "Treccani",
+          "url": "https://www.treccani.it/enciclopedia/gaetano-donizetti/"
+        }
+      ]
+    },
+    "oa-c-000069": {
+      "years": "1801–1835",
+      "birth": "Catania, 3 novembre 1801",
+      "death": "Puteaux, 23 settembre 1835",
+      "biography": "Vincenzo Bellini crebbe in una famiglia di musicisti a Catania e proseguì gli studi a Napoli. Dopo i primi lavori teatrali, il successo del Pirata consolidò la collaborazione con il librettista Felice Romani. Nelle opere composte negli anni milanesi, fra cui La sonnambula, Norma e I Capuleti e i Montecchi, il canto assume un ruolo fondamentale nella definizione dei sentimenti e dei conflitti dei personaggi. La linea melodica, spesso distesa in ampie frasi, si intreccia con una particolare attenzione alla parola poetica. Dopo l’esperienza londinese si stabilì a Parigi, dove compose I puritani, la sua ultima opera. La brevità della carriera non impedì alla sua produzione di esercitare un’influenza duratura sulla vocalità romantica.",
+      "sources": [
+        {
+          "label": "Museo Vincenzo Bellini",
+          "url": "https://www.museovincenzobellini.it/vincenzo-bellini/"
+        }
+      ]
+    }
+  }
 }
