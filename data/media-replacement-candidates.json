@@ -117,12 +117,24 @@
         "source": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_Das_gute_M%C3%A4dchen_-_title_page_of_the_libretto%2C_Leipzig_1783.png",
         "kind": "historical_libretto",
         "review_required": true
+      },
+      {
+        "file": "La buona figliuola - drama giccoso (sic) per musica, da rappresentarsi nel Teatro del Falcone nell'estate dell'anno 1765 ….jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:La_buona_figliuola_-_drama_giccoso_(sic)_per_musica%2C_da_rappresentarsi_nel_Teatro_del_Falcone_nell'estate_dell'anno_1765_%E2%80%A6.jpg",
+        "kind": "historical_libretto",
+        "review_required": true
       }
     ],
     "Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png": [
       {
         "file": "Vivaldi - La costanza trionfante - Doriclea - italian title page of the libretto, Prague 1732.png",
         "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_Doriclea_-_italian_title_page_of_the_libretto%2C_Prague_1732.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      },
+      {
+        "file": "Vivaldi - La costanza trionfante - Artabano re de Parti - title page of the libretto, Venice 1718.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_Artabano_re_de_Parti_-_title_page_of_the_libretto%2C_Venice_1718.png",
         "kind": "historical_libretto",
         "review_required": true
       }
@@ -142,6 +154,30 @@
         "kind": "venue_photo",
         "review_required": true
       }
+    ],
+    "Les Contes d'Hoffmann, opéra fantastique en 4 actes. J. Barbier. J. Offenbach affiche, L. d'Ausbourg.jpg": [
+      {
+        "file": "Pierre-Auguste Lamy (?) - Les contes d'Hoffmann by Jacques Offenbach, prologue.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Lamy_(%3F)_-_Les_contes_d'Hoffmann_by_Jacques_Offenbach%2C_prologue.png",
+        "kind": "historical_illustration",
+        "review_required": true
+      }
+    ],
+    "Andrea Chenier Poster.jpg": [
+      {
+        "file": "Libretto Cover Andrea Chenier.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Libretto_Cover_Andrea_Chenier.jpg",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Hansel and Gretel by Engelbert Humperdinck (theatre adaptation).jpg": [
+      {
+        "file": "Engelbert Humperdinck Hänsel und Gretel Otto Böhler.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Engelbert_Humperdinck_H%C3%A4nsel_und_Gretel_Otto_B%C3%B6hler.jpg",
+        "kind": "historical_illustration",
+        "review_required": true
+      }
     ]
   },
   "external": {
@@ -153,6 +189,13 @@
         "review_required": true,
         "work_id": "oa-w-000063",
         "title": "Boris Godunov"
+      },
+      {
+        "file": "Ivan Bilibin - tsarevitch-costume-design-for-the-opera-boris-godunov-by-modest-mussorgsky.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ivan_Bilibin_-_tsarevitch-costume-design-for-the-opera-boris-godunov-by-modest-mussorgsky.jpg",
+        "kind": "historical_costume_design",
+        "review_required": true,
+        "work_id": "oa-w-000063"
       }
     ],
     "https://teatrodipisa.it/wp-content/uploads/2026/07/l_occasione-fa-il-ladro-post.png": [

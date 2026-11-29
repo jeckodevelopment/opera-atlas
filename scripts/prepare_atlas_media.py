@@ -129,6 +129,8 @@ def bundle(cache, output, report):
             if not target.exists():
                 shutil.copyfile(previous, target)
             entries[name] = {k: record[k] for k in ("source_url", "original_url", "author", "license", "license_url", "credit")}
+            if record.get("rights_evidence") == "editorial_historical_pd":
+                entries[name].update({k:record[k] for k in ("rights_evidence","rights_basis","source_sha1")})
             if institutional:
                 entries[name].update({k:record[k] for k in ("provenance_kind","rights_source_url","rights_evidence")})
             entries[name].update(path=f"/atlas/assets/images/media/{derivative}.{extension}", sha256=derivative,

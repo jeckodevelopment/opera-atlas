@@ -9,6 +9,7 @@ on:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/atlas_media_policy.py'
       - 'scripts/refresh_composer_portraits.py'
+      - 'scripts/reviewed_historical_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
@@ -25,6 +26,7 @@ on:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/atlas_media_policy.py'
       - 'scripts/refresh_composer_portraits.py'
+      - 'scripts/reviewed_historical_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/institutional_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
@@ -37,6 +39,7 @@ on:
       - 'tests/test_audit_atlas_media.py'
       - 'tests/test_plan_atlas_media.py'
       - 'tests/test_policy_atlas_media.py'
+      - 'tests/test_historical_atlas_media.py'
       - 'tests/test_archive_atlas_media.py'
       - '.github/workflows/prepare-atlas-media.yml'
 permissions:

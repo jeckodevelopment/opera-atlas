@@ -65,6 +65,31 @@
       "file": "\"L'Esule di Roma Musica Del Sig.r Maestro G. Donizetti\". Opéra italien en deux actes, représenté à Naples en 1829. (Volume I) \"Atto Primo\" 174 f. - btv1b108788107 (008 of 223).jpg",
       "kind": "historical_score",
       "alt": "Partitura storica di L'esule di Roma"
+    },
+    "Piccinni - La buona figliuola - title page of the libretto, Rome 1760.png": {
+      "file": "La buona figliuola - drama giccoso (sic) per musica, da rappresentarsi nel Teatro del Falcone nell'estate dell'anno 1765 ….jpg",
+      "kind": "historical_libretto",
+      "alt": "Libretto storico di La buona figliuola, 1765"
+    },
+    "Vivaldi - La costanza trionfante - title page of the libretto, Venice 1716.png": {
+      "file": "Vivaldi - La costanza trionfante - Artabano re de Parti - title page of the libretto, Venice 1718.png",
+      "kind": "historical_libretto",
+      "alt": "Frontespizio storico di Artabano re de Parti, Venezia 1718"
+    },
+    "Les Contes d'Hoffmann, opéra fantastique en 4 actes. J. Barbier. J. Offenbach affiche, L. d'Ausbourg.jpg": {
+      "file": "Pierre-Auguste Lamy (?) - Les contes d'Hoffmann by Jacques Offenbach, prologue.png",
+      "kind": "historical_illustration",
+      "alt": "Illustrazione storica del prologo di Les contes d'Hoffmann, 1881"
+    },
+    "Andrea Chenier Poster.jpg": {
+      "file": "Libretto Cover Andrea Chenier.jpg",
+      "kind": "historical_libretto",
+      "alt": "Copertina storica del libretto di Andrea Chénier"
+    },
+    "Hansel and Gretel by Engelbert Humperdinck (theatre adaptation).jpg": {
+      "file": "Engelbert Humperdinck Hänsel und Gretel Otto Böhler.jpg",
+      "kind": "historical_illustration",
+      "alt": "Illustrazione di Otto Böhler per Hänsel und Gretel"
     }
   },
   "external": {
@@ -97,6 +122,12 @@
       "kind": "historical_archival_document",
       "alt": "Documento storico d'archivio — La vedova allegra",
       "work_id": "oa-w-000094"
+    },
+    "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-BORIS-GODUNOV.png": {
+      "file": "Ivan Bilibin - tsarevitch-costume-design-for-the-opera-boris-godunov-by-modest-mussorgsky.jpg",
+      "kind": "historical_costume_design",
+      "alt": "Figurino storico di Ivan Bilibin per Boris Godunov",
+      "work_id": "oa-w-000063"
     }
   }
 }

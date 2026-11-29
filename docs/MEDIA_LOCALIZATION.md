@@ -174,3 +174,17 @@ No changes to live imagery. Remaining external press rights are not inferred.
 ## Phase 11 — editorial resolution preview
 
 The selection register consolidates 13 Commons alternatives and 5 external work-image alternatives already present in the durable archive. External replacements require an exact work ID in the current audit. A verified original always wins. The two Krauze documents remain candidates, not portraits. No automatic selection of unapproved candidates or remote fallback. A release-disabled preview is generated after archive validation; it includes per-source status and credits derived from the exact selected asset, including modification notices. Same bytes with different source credits are not silently merged. Missing assets remain unresolved. This preview is not deployed; the frontend and existing footer are unchanged.
+
+## Phase 12 — exact historical rights review and Trento municipal image
+
+Seven historical originals reviewed individually (Ariadne, Simon Boccanegra,
+Die Entführung, Pagliacci, Otello, Jenufa, Nozze di Figaro). The evidence module
+requires exact filename, author metadata, original source identity, historical
+SHA-1 or reviewed upload revision, present PD status and no conflicting rights.
+Download bytes must match the upstream original SHA-1; no modified rendition
+is substituted for these exceptions. Other callers and generic Joomla policy
+remain unchanged. Each rationale is recorded in the staged manifest. Sanbàpolis
+is pinned to the exact photo on the Comune di Trento page, explicitly credited
+Archivio Comune under CC BY 4.0; the prior local-reference guess was not enough.
+Six new historical alternatives are selected conditionally on verified archive
+availability. Original images retain priority. No deployment or live URL changes.
