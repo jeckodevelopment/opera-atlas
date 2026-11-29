@@ -786,6 +786,17 @@ async function initialize() {
       }
       content.prepend(figure);
       content.classList.add("production-detail");
+      const intro=document.querySelector(".detail-intro");
+      if(intro)figure.after(intro);
+      const programme=document.querySelector(".detail-related");programme.id="date-produzione";
+      const actions=node("div","atlas-production-actions");
+      const active=future.filter(e=>["announced","confirmed"].includes(e.status));
+      if(active.length){
+        const days=[...new Set(active.map(e=>e.local_date))].sort();
+        actions.append(node("p","atlas-production-dates",dateLabel(days[0])+(days.length>1?" – "+dateLabel(days[days.length-1]):"")+" · "+active.length+" recite in programma"));
+        actions.append(link("Vai alle recite",detailFragment("date-produzione"),"atlas-solid-action"));
+      }
+      if(intro)intro.append(actions);
     }
     else {
       const venueImageEvent={
@@ -814,7 +825,6 @@ async function initialize() {
       content.prepend(figure);
       const intro=document.querySelector(".detail-intro");
       if(intro)figure.after(intro);
-      const active=future.filter(e=>["announced","confirmed"].includes(e.status));
       const actions=node("div","atlas-venue-actions");
       const website=safeSource(theatreProfile?.website||selected.venue?.website);
       if(website){
