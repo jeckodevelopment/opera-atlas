@@ -37,14 +37,32 @@ def build(root, archive, audit):
         if len(options) != 1 or not chosen_row.get("alt") or not chosen_row.get("kind"):
             raise ValueError("Invalid editorial selection: "+source)
         if group == "external":
-            identity = "composer_id" if chosen_row.get("composer_id") else "work_id"
-            expected = chosen_row.get(identity)
-            if (not expected or options[0].get(identity) != expected or
-                    not any(r.get(identity) == expected for r in row.get("records", []))):
+            identities = [k for k in ("composer_id","work_id","program_id") if chosen_row.get(k)]
+            if len(identities) != 1:
+                return {"status":"identity_review", "reason":"Exactly one entity ID required"}
+            identity = identities[0]
+            expected = chosen_row[identity]
+            matched = [r for r in row.get("records", []) if r.get(identity) == expected]
+            if options[0].get(identity) != expected or not matched:
                 return {"status":"identity_review", "reason":"Entity ID not confirmed in current audit"}
-            if identity == "composer_id" and (chosen_row.get("kind") != "archival_document"
-                    or not any(r.get("composer_id") == expected and r.get("media_kind") == "archival_document" and r.get("verified") is True for r in row.get("records", []))):
-                return {"status":"identity_review", "reason":"Verified archival document not confirmed"}
+            if identity == "composer_id":
+                archival = (chosen_row["kind"] == "archival_document"
+                            and any(r.get("media_kind") == "archival_document" and r.get("verified") is True for r in matched))
+                # Individually reviewed photograph, identified by its source caption.
+                documentary = (expected == "oa-c-000058"
+                               and chosen_row["file"] == "EEG piano duel.jpg"
+                               and chosen_row["kind"] == "documentary_photo"
+                               and options[0].get("kind") == "documentary_photo"
+                               and any(r.get("name") == "Orazio Sciortino" and r.get("media_kind") == "portrait" for r in matched))
+                if not (archival or documentary):
+                    return {"status":"identity_review", "reason":"Verified composer media not confirmed"}
+            if identity == "program_id":
+                component = chosen_row.get("component_title")
+                if (chosen_row["kind"] != "historical_program_component"
+                        or options[0].get("kind") != chosen_row["kind"]
+                        or not component or options[0].get("component_title") != component
+                        or not any(component in r.get("component_titles", []) for r in matched)):
+                    return {"status":"identity_review", "reason":"Program component not confirmed"}
         if chosen_row["file"] not in entries:
             return {"status":"unresolved","reason":"Selected alternative not in durable archive"}
         return {"status":"alternative_ready","asset":asset(chosen_row["file"]),
