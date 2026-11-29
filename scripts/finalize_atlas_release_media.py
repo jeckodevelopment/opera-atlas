@@ -84,4 +84,16 @@ def finalize(folder):
     end = html.index('<h2 id="composer-credits">', start)
     sanbapolis = '<h2>Fotografie dei teatri</h2><p>Sanbàpolis, Trento: <a href="https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis">Archivio Comune di Trento</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>'
     html = html[:start] + sanbapolis + credit_list(registry, composers) + html[end:]
+    profiles = json.loads((folder / "composer-profiles.json").read_text()).get("profiles", {})
+    index = json.loads((Path(__file__).resolve().parents[1] / "public/integrations/v1/entities.json").read_text())
+    names = {e["id"]: e["title"] for e in index["entities"] if e["type"] == "composer"}
+    sources = []
+    for cid, profile in sorted(profiles.items(), key=lambda item: names.get(item[0], item[0])):
+        links = [safe_link(x.get("url"), x.get("label") or "Fonte") for x in profile.get("sources", [])]
+        if links:
+            sources.append("<li>" + escape(names.get(cid, cid)) + ": " + " · ".join(links) + "</li>")
+    html = re.sub(r'<h2 id="composer-credits">.*?</ul>', "", html, count=1, flags=re.S)
+    html = re.sub(r'(<ul id="composer-biography-source-list"[^>]*>).*?(</ul>)',
+                  lambda m: m[1] + "".join(sources) + m[2], html, count=1, flags=re.S)
+    html = html.replace('<script src="./composer-credits.js" defer></script>', "")
     path.write_text(html, encoding="utf-8")
