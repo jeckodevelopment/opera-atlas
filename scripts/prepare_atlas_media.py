@@ -139,6 +139,9 @@ def bundle(cache, output, report):
             key = item.get("phase", "unknown") + ":" + str(item.get("http_status", item.get("reason", "unknown")))
             failures[key] += 1
     summary = {"failure_breakdown": dict(failures),
+               "batch_requests": report.get("batch_requests", 0),
+               "pause_reason": report.get("pause_reason", ""),
+               "cooldown_until": report.get("cooldown_until", 0),
                "original_fallbacks": sum(v.get("status") == "staged" and v.get("rendition") == "original" for v in report["entries"].values()),
                "commons_candidates": len(report["entries"]), "attempted": report["attempted"],
                "status": counts, "ready": len(entries), "unique_assets": len({v["sha256"] for v in entries.values()}),
