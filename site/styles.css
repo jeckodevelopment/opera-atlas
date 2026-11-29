@@ -785,3 +785,5 @@ body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-ima
 /* Keep the editorial note compact beside the theatre tile; allow natural height on narrow screens. */
 @media(min-width:901px){.atlas-home .atlas-discovery-note{gap:14px;padding-inline:18px}.atlas-home .atlas-discovery-note h2{font-size:clamp(20px,1.8vw,24px)}}
 @media(max-width:700px){.atlas-home .atlas-discovery-note{min-height:0;padding:14px 15px}}
+
+.atlas-composer-document-caption{font-size:.8rem;line-height:1.4;margin:.35rem 0;color:inherit}

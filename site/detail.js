@@ -566,13 +566,15 @@ async function renderComposerDetail(id,data,events){
   subtitle.textContent=profile.years||"";subtitle.hidden=!profile.years;
   const panel=node("section","atlas-composer-profile");
   const portrait=composer.image;
-  if(portrait && portrait.media_kind!=="archival_document" && typeof portrait.alt==="string" && safeSource(portrait.source_url)){
+  if(portrait && typeof portrait.alt==="string" && safeSource(portrait.source_url)){
     try{
       const src=new URL(portrait.url,document.baseURI);
       if(src.origin===window.location.origin && src.pathname.startsWith(root+"assets/")){
         const figure=node("figure","atlas-composer-profile-portrait");
         const photo=node("img");photo.alt=portrait.alt;photo.src=src.href;photo.decoding="async";
-        figure.append(photo);panel.append(figure);
+        figure.append(photo);
+        if(portrait.media_kind==="archival_document")figure.append(node("figcaption","atlas-composer-document-caption",portrait.alt));
+        panel.append(figure);
         photo.addEventListener("error",()=>figure.remove(),{once:true});
       }
     }catch{/* No speculative or external portrait fallback. */}
