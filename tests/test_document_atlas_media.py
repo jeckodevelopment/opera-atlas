@@ -78,16 +78,16 @@ class DocumentPageTests(unittest.TestCase):
                 "extmetadata":{k:{"value":v} for k,v in {"Copyrighted":"False","License":"pd","LicenseShortName":"Public domain"}.items()}}
         page = {"title":"File:"+name,"categories":[{"title":"Category:PD-old-100-expired"}],"imageinfo":[info]}
         response = {"query":{"pages":{"1":page}}}
-        from PIL import Image
-        output=io.BytesIO()
-        Image.new("RGB",(20,20),"white").save(output,format="PNG")
+        # A minimal PNG-signature fixture isolates the URL/download contract;
+        # raster decoding is covered by the separate Poppler/Pillow test.
+        png = b"\x89PNG\r\n\x1a\n" + b"IEND\xaeB\x60\x82"
         calls=[]
         def download(address, hosts, limit, mimes):
             calls.append(address)
             return payload,"application/pdf"
         report={"entries":{}}
         with tempfile.TemporaryDirectory() as folder, patch("scripts.document_atlas_media.PINS",{name:pin}):
-            acquire_documents(Path(folder),report,validate_raster,api=lambda *a,**kw:response,
-                              download=download,render=lambda *a,**kw:output.getvalue(),now=100)
+            acquire_documents(Path(folder),report,lambda data, ext: None,api=lambda *a,**kw:response,
+                              download=download,render=lambda *a,**kw:png,now=100)
         self.assertEqual(calls,[url])
         self.assertEqual(report["entries"][name]["status"],"staged")
