@@ -22,7 +22,9 @@ class AccessDenied(ValueError):
 
 
 class FetchUnavailable(RuntimeError):
-    pass
+    def __init__(self, message: str, *, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
 
 
 @dataclass(frozen=True)
@@ -114,7 +116,7 @@ def fetch_official_html(
         except HTTPError as exc:
             if attempt == 0 and 500 <= exc.code <= 599:
                 continue
-            raise FetchUnavailable("page unavailable") from exc
+            raise FetchUnavailable("page unavailable", status_code=exc.code) from exc
         except (URLError, OSError, TimeoutError) as exc:
             if attempt == 0:
                 continue
