@@ -47,3 +47,16 @@ class HistoricalReviewTests(unittest.TestCase):
         self.assertIsNone(reviewed_pd("Unreviewed.jpg",source,url,image,field,set()))
         fields["LicenseShortName"] = "All rights reserved"
         self.assertIsNone(reviewed_pd(name,source,url,image,field,set()))
+
+    def test_reviewed_callas_png_only(self):
+        name = "Pescucci Callas 1969.png"
+        source = "https://commons.wikimedia.org/wiki/File:Pescucci_Callas_1969.png"
+        url = "https://upload.wikimedia.org/wikipedia/commons/a/aa/Pescucci_Callas_1969.png"
+        image = {"mime":"image/png","sha1":"a"*40,"timestamp":"2025-11-24T14:41:00Z"}
+        fields = {"Artist":PINS[name]["author"],"Copyrighted":"False","License":"pd","LicenseShortName":"Public domain"}
+        field = lambda k: fields.get(k,"")
+        self.assertIsNotNone(reviewed_pd(name,source,url,image,field,set()))
+        self.assertIsNone(reviewed_pd(name,source,url,{**image,"mime":"image/jpeg"},field,set()))
+        self.assertIsNone(reviewed_pd(name,source,url,{**image,"timestamp":"2026-11-29T00:00:00Z"},field,set()))
+        fields["Restrictions"] = "permission required"
+        self.assertIsNone(reviewed_pd(name,source,url,image,field,set()))
