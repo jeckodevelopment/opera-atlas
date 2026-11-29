@@ -2,6 +2,8 @@
 # No dynamic backend or PHP; all catalog data comes from GitHub's public JSON.
 RewriteEngine On
 RewriteBase /atlas/
+RewriteRule ^compositori$ /atlas/compositori/ [R=301,L,NE]
+RewriteRule ^compositori/$ directory.html?section=compositori [L,QSA]
 # Retired temporary venue: canonical Bologna theatre page (permanent redirect).
 RewriteRule ^bologna/teatro-comunale-nouveau/?$ /atlas/bologna/teatro-comunale-di-bologna/ [R=301,L,NE]
 RewriteRule ^trento/teatro-sociale/la-clemenza-di-tito-la-clemenza-di-tito/?$ /atlas/trento/teatro-sociale/la-clemenza-di-tito/ [R=301,L,NE]

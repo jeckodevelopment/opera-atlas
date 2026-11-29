@@ -768,3 +768,9 @@ body{margin:0;padding-top:0;border-top:0}
   .atlas-banner-copy>span:not(.atlas-banner-cta){font-size:12px}
   .atlas-banner-cta{padding:6px 8px;font-size:12px}
 }
+
+/* Composer directory and editorial profiles */
+body[data-atlas-directory="compositori"] #directory-facet-label{display:none}
+body[data-atlas-directory="compositori"] .directory-image{object-fit:contain;background:#f6eee3}
+.atlas-composer-biography{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fffaf3;line-height:1.65}
+.atlas-composer-biography a{display:inline-block;margin-right:16px}

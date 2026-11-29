@@ -352,18 +352,7 @@ function arrangeWorkOverview(event) {
 // itself remains fully readable and its performance calendar is unchanged.
 // Prefer the same-origin integration index; the independently published
 // canonical JSON is the fallback when the static frontend does not carry it.
-async function loadComposerIndex(){
-  for(const url of [new URL("integrations/v1/entities.json",document.baseURI).href,
-    "https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/integrations/v1/entities.json"]){
-    try{
-      const response=await fetch(url);
-      if(!response.ok)continue;
-      const index=await response.json();
-      if(index?.schema_version===1 && Array.isArray(index.entities))return index;
-    }catch(error){console.warn("Composer index endpoint unavailable",error);}
-  }
-  throw Error("Composer index unavailable");
-}
+async function loadComposerIndex(){return window.OperaAtlasComposers.load();}
 async function appendComposerContext(event, futureEvents, allWorks){
   if(!event.work_id)return;
   try{
@@ -400,7 +389,7 @@ async function appendComposerContext(event, futureEvents, allWorks){
       }
       const body=node("div","atlas-composer-copy");
       body.append(node("p","eyebrow","Il compositore"),node("h2",null,composer.title));
-      if(/^oa-c-\d{6}$/.test(id))body.append(link("Scopri il compositore",composerDetailURL(id),"atlas-composer-profile-link"));
+      if(/^oa-c-\d{6}$/.test(id))body.append(link("Scopri il compositore",window.OperaAtlasComposers.url(composer),"atlas-composer-profile-link"));
       const relatedIds=new Set(related.map(w=>w.id));
       const upcoming=new Set();
       for(const e of futureEvents){
@@ -566,7 +555,7 @@ function composerDetailURL(id){
   return root+"compositori/"+encodeURIComponent(id)+"/";
 }
 async function renderComposerDetail(id,data,events){
-  if(!/^oa-c-\d{6}$/.test(id)){missing("Compositore non disponibile.");return;}
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)){missing("Compositore non disponibile.");return;}
   let index;
   try{
     index=await loadComposerIndex();
@@ -575,10 +564,12 @@ async function renderComposerDetail(id,data,events){
     missing("La scheda del compositore non è momentaneamente disponibile.");return;
   }
   const entities=index?.schema_version===1 && Array.isArray(index.entities)?index.entities:[];
-  const composer=entities.find(e=>e.type==="composer" && e.id===id);
+  const composer=entities.find(e=>e.type==="composer" && (e.id===id || e.slug===id));
   if(!composer || typeof composer.title!=="string" || !composer.title.trim()){
     missing("Compositore non disponibile.");return;
   }
+  id=composer.id;
+  const profile=composer.profile||{};
   document.getElementById("atlas-prerender")?.remove();
   document.body.dataset.atlasDetail="composer";
   kind.textContent="Compositore";
@@ -615,6 +606,13 @@ async function renderComposerDetail(id,data,events){
     const cell=node("div");cell.append(node("strong",null,String(value)),node("span",null,label));metrics.append(cell);
   }
   copy.append(metrics);panel.append(copy);content.append(panel);
+  if(profile.biography){
+    const bio=node("section","atlas-composer-biography");bio.append(node("h2",null,"Biografia"));
+    for(const fact of [profile.birth,profile.death].filter(Boolean))bio.append(node("p","atlas-composer-aliases",fact));
+    for(const paragraph of profile.biography.split("\n\n"))bio.append(node("p",null,paragraph));
+    for(const source of profile.sources||[]){const href=safeSource(source.url);if(href){const a=link(source.label,href,"");a.target="_blank";a.rel="noopener noreferrer";bio.append(a);}}
+    content.append(bio);
+  }
   const repertoire=node("section","atlas-composer-repertoire");
   repertoire.append(node("h2",null,"Le opere nel repertorio"));
   const cards=node("div","atlas-composer-repertoire-grid");
@@ -633,8 +631,8 @@ async function renderComposerDetail(id,data,events){
   document.querySelector(".detail-related h2").textContent="Opere in scena";
   for(const group of grouping(future))stagingGroup(group,"composer");
   if(!future.length)results.append(node("p","empty","Non risultano prossime rappresentazioni in programma."));
-  const canonical=new URL(composerDetailURL(id),location.origin).href;
-  const description="Le opere di "+composer.title+" nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia.";
+  const canonical=new URL(window.OperaAtlasComposers.url(composer),location.origin).href;
+  const description=profile.biography?.slice(0,160)||"Le opere di "+composer.title+" nel repertorio di Opera+ Atlas e le prossime rappresentazioni in Italia.";
   document.title=composer.title+" — Opera+ Atlas";
   for(const [selector,value] of [['meta[name="description"]',description],['meta[property="og:title"]',document.title],['meta[property="og:description"]',description],['meta[property="og:url"]',canonical],['meta[name="twitter:title"]',document.title],['meta[name="twitter:description"]',description]]){
     const tag=document.head.querySelector(selector);if(tag)tag.content=value;
@@ -642,7 +640,7 @@ async function renderComposerDetail(id,data,events){
   let canonicalTag=document.head.querySelector('link[rel="canonical"]');
   if(!canonicalTag){canonicalTag=node("link");canonicalTag.rel="canonical";document.head.append(canonicalTag);}
   canonicalTag.href=canonical;
-  if(pathnameIsLegacy())window.history.replaceState(null,"",composerDetailURL(id));
+  if(pathnameIsLegacy() || location.pathname!==window.OperaAtlasComposers.url(composer))window.history.replaceState(null,"",window.OperaAtlasComposers.url(composer));
   const structured=node("script");structured.type="application/ld+json";
   structured.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Person","name":composer.title,"url":canonical});document.head.append(structured);
 }
@@ -655,7 +653,7 @@ async function initialize() {
     if(data.warning)status.textContent="Alcuni aggiornamenti non sono momentaneamente disponibili.";
     const events=data.performances.filter(validEvent);
     const query=new URLSearchParams(window.location.search);
-    const composerRoute=window.location.pathname.startsWith(root)?window.location.pathname.slice(root.length).match(/^compositori\/(oa-c-\d{6})\/?$/):null;
+    const composerRoute=window.location.pathname.startsWith(root)?window.location.pathname.slice(root.length).match(/^compositori\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/):null;
     if(composerRoute){await renderComposerDetail(composerRoute[1],data,events);return;}
     if(pathnameIsLegacy() && query.get("type")==="composer"){
       await renderComposerDetail(query.get("key")||"",data,events);return;

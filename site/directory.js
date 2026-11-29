@@ -1,7 +1,7 @@
 "use strict";
 const params=new URLSearchParams(location.search);
-const section=["opere","teatri","festival"].includes(params.get("section"))?params.get("section"):"opere";
-const config={opere:["Le opere","Scopri le storie che prendono vita nei teatri italiani."],teatri:["I teatri","I luoghi dove l’opera prende vita, città dopo città."],festival:["I festival","L’opera nei grandi festival italiani: stagioni, città e spettacoli."]};
+const section=location.pathname.endsWith("/compositori/")?"compositori":["opere","teatri","festival","compositori"].includes(params.get("section"))?params.get("section"):"opere";
+const config={compositori:["I compositori","Le persone che hanno dato voce al repertorio lirico."],opere:["Le opere","Scopri le storie che prendono vita nei teatri italiani."],teatri:["I teatri","I luoghi dove l’opera prende vita, città dopo città."],festival:["I festival","L’opera nei grandi festival italiani: stagioni, città e spettacoli."]};
 document.getElementById("directory-title").textContent=config[section][0];
 document.getElementById("directory-desc").textContent=config[section][1];
 document.title=config[section][0]+" — Opera+ Atlas";
@@ -21,7 +21,7 @@ function directorySEO(name,description,canonical) {
   link.href=canonical;
 }
 directorySEO(config[section][0],config[section][1],
-  new URL("./directory.html?section="+section,document.baseURI).href);
+  new URL(section==="compositori"?"./compositori/":"./directory.html?section="+section,document.baseURI).href);
 
 document.querySelectorAll(".primary-nav a, .mobile-nav a").forEach(link=>{
   if(link.getAttribute("href")==="./directory.html?section="+section)link.setAttribute("aria-current","page");
@@ -33,6 +33,8 @@ const status=document.getElementById("directory-status");
 const facet=document.getElementById("directory-facet"),sort=document.getElementById("directory-sort");
 const facetLabel=document.getElementById("directory-facet-label");
 facetLabel.firstChild.textContent=section==="opere"?"Compositore ":"Regione ";
+if(section==="opere"){const a=document.createElement("a");a.href="./compositori/";a.className="detail-link";a.textContent="Esplora i compositori →";document.querySelector("#directory-content .intro").append(a);}
+if(section==="compositori"){facetLabel.hidden=true;search.placeholder="Cerca un compositore";}
 const entries=[];
 let festivalListings=[];
 let editorial={synopses:{},venues:{}};
@@ -64,6 +66,11 @@ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.classNa
 function todayItaly(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=k=>p.find(x=>x.type===k).value;return v("year")+"-"+v("month")+"-"+v("day");}
 function dateLabel(d){return new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));}
 function imageFor(item){
+  if(item.composerEntity){
+    const portrait=item.composerEntity.image;
+    try{const url=new URL(portrait.url,document.baseURI);if(url.origin===location.origin&&url.pathname.startsWith("/atlas/assets/")&&portrait.media_kind!=="archival_document"){const img=node("img","directory-image");img.src=url.href;img.alt=portrait.alt||"";img.loading="lazy";return img;}}catch{}
+    return node("div","directory-image image-placeholder","Ritratto non disponibile");
+  }
   const images=window.OperaAtlasImages;
   const fallback=node("div","directory-image image-placeholder");
   fallback.setAttribute("role","img");fallback.setAttribute("aria-label","Fotografia non disponibile");
@@ -101,7 +108,7 @@ function render(){
     card.append(heading,node("p",null,item.subtitle));
     if(item.description)card.append(node("p","directory-description",item.description));
     if(item.upcoming>0)card.append(node("p","atlas-directory-upcoming",item.upcoming+" recite in programma"));
-    const action=node("a","detail-link",section==="opere"?"Scopri l’opera":section==="festival"?(params.get("id")?"Scopri la produzione":"Esplora il festival"):"Scopri il teatro");
+    const action=node("a","detail-link",section==="compositori"?"Scopri il compositore":section==="opere"?"Scopri l’opera":section==="festival"?(params.get("id")?"Scopri la produzione":"Esplora il festival"):"Scopri il teatro");
     action.href=item.url;card.append(action);grid.append(card);
   }
   if(!filtered.length){
@@ -114,6 +121,15 @@ async function initialize(){
     const data=await window.OperaAtlasCatalog.load();
     await window.OperaAtlasImages?.load?.();
 
+    if(section==="compositori"){
+      const index=await window.OperaAtlasComposers.load();
+      const workIds=new Set((data.works||[]).map(w=>w.id));
+      for(const e of index.entities.filter(e=>e.type==="composer")){
+        const count=index.entities.filter(w=>w.type==="opera"&&workIds.has(w.id)&&w.composer_ids?.includes(e.id)).length;
+        entries.push({url:window.OperaAtlasComposers.url(e),title:e.title,subtitle:[e.profile?.years,count+" opere"].filter(Boolean).join(" · "),composerEntity:e});
+      }
+      render();return;
+    }
     await loadEditorial();
     if(section==="festival"){
       const records=await window.OperaAtlasFestivals.load();
