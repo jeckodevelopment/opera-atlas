@@ -169,6 +169,20 @@
       "usage": "noncommercial_editorial_selection",
       "media_kind": "portrait",
       "preserve_integrity": true
+    },
+    "oa-c-000053": {
+      "name": "Massimiliano Piscitello",
+      "url": "https://www.vocenews.it/wp-content/uploads/2023/01/ippolito2-212x300.jpg",
+      "source_url": "https://www.vocenews.it/ippolito-palladium/",
+      "author": "Autore grafico non indicato",
+      "credit": "Locandina di Ippolito — La chambre magique / Conservatorio di Frosinone / Teatro Palladium; fonte Voce News",
+      "license": "Promotional poster — reuse rights not established",
+      "license_url": "https://www.vocenews.it/ippolito-palladium/",
+      "usage": "site_only_production_document",
+      "media_kind": "archival_document",
+      "document_label": "Locandina",
+      "alt": "Locandina di Ippolito, Teatro Palladium, Roma, 18–19 gennaio 2023 — musiche originali di Massimiliano Piscitello e altri compositori; non un ritratto",
+      "preserve_integrity": true
     }
   }
 }

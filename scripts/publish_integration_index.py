@@ -168,6 +168,16 @@ def load_editorial_media(root, composers):
                 and record.get("name") == composers[key]["name"], "Editorial image identity mismatch")
         require(all(isinstance(record.get(k), str) and record[k].strip() for k in fields),
                 "Missing editorial image fields")
+        if record["usage"] == "site_only_production_document":
+            require(key == "oa-c-000053" and record["url"] == "https://www.vocenews.it/wp-content/uploads/2023/01/ippolito2-212x300.jpg"
+                    and record["source_url"] == "https://www.vocenews.it/ippolito-palladium/"
+                    and record["license_url"] == record["source_url"]
+                    and record["license"] == "Promotional poster — reuse rights not established"
+                    and record["media_kind"] == "archival_document"
+                    and record.get("document_label") == "Locandina"
+                    and record.get("preserve_integrity") is True,
+                    "Invalid site-only production document")
+            continue
         if record["usage"] == "noncommercial_editorial_selection":
             # Atlas-only selections are handled by the site's staging policy.
             # They are not approved integration images or reusable media.

@@ -72,7 +72,7 @@ def stage_historical(destination, registry, *, download=None):
 
 def stage_institutional(destination, registry, *, download=None):
     """Stage exact selected editorial originals; never archive their bytes."""
-    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, PISCITELLO_POSTER, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
     stage_dal_bianco(destination, registry, download=download)
     stage_guerrera(destination, registry, download=download)
@@ -105,7 +105,7 @@ def restore_published_editorial(destination, sftp, remote):
     previous = json.loads(raw)
     if previous.get("schema_version") != 1 or not isinstance(previous.get("portraits"), dict):
         return
-    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, DAL_BIANCO_PRESS, PISCITELLO_POSTER, *RESIDUAL_EDITORIAL):
         cid = pin["id"]
         if cid in registry["portraits"]:
             continue
@@ -306,6 +306,19 @@ DAL_BIANCO_PRESS = {
     "license": "Editorial photograph — reuse rights not established",
     "license_url": "https://www.mentelocale.it/genova/148896-impressioni-sonore-dei-compositori-francesi-concerto-di-arturo-dal-bianco.htm",
     "usage": "noncommercial_editorial_selection",
+    "mode": "site_only_original"
+}
+
+# Exact reviewed production poster, never a portrait or reusable integration image.
+PISCITELLO_POSTER = {
+    "id": "oa-c-000053",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.vocenews.it/wp-content/uploads/2023/01/ippolito2-212x300.jpg",
+    "source_url": "https://www.vocenews.it/ippolito-palladium/",
+    "license": "Promotional poster — reuse rights not established",
+    "license_url": "https://www.vocenews.it/ippolito-palladium/",
+    "usage": "site_only_production_document",
     "mode": "site_only_original"
 }
 
