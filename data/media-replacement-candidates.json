@@ -435,6 +435,46 @@
         "composer_id": "oa-c-000027",
         "title": "Francesco Provenzale"
       }
+    ],
+    "https://operaroma.b-cdn.net/wp-content/uploads/2025/08/PIRANDELLO-5-Foto-pulita-130x95.jpg": [
+      {
+        "file": "Luigi Pirandello 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Luigi_Pirandello_01.jpg",
+        "kind": "literary_source_portrait",
+        "work_id": "oa-w-000141",
+        "title": "La vita nuda",
+        "review_required": true
+      }
+    ],
+    "https://www.haydn.it/wp-content/uploads/2026/03/Note-to-a-friend_Luca-Del-Pia_5.jpg": [
+      {
+        "file": "Ryunosuke Akutagawa 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ryunosuke_Akutagawa_01.jpg",
+        "kind": "literary_source_portrait",
+        "work_id": "oa-w-000143",
+        "title": "Note to a Friend",
+        "review_required": true
+      }
+    ],
+    "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-ALPHA-REGIO-YOUNG-1080x1080-PICCOLO-ORSO.png": [
+      {
+        "file": "Polar bear (Ursus) maritimus female with its cub, Svalbard (2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Polar_bear_(Ursus)_maritimus_female_with_its_cub%2C_Svalbard_(2).jpg",
+        "kind": "subject_illustration",
+        "work_id": "oa-w-000105",
+        "title": "Piccolo Orso e la montagna di ghiaccio",
+        "review_required": true
+      }
+    ],
+    "https://www.fondazionepergolesispontini.com/wp-content/uploads/2026/06/Lesecuzione_1024x768.jpg": [
+      {
+        "file": "Set by Hohenstein for Act 2 of Tosca 1900.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Set_by_Hohenstein_for_Act_2_of_Tosca_1900.jpg",
+        "kind": "related_historical_work",
+        "work_id": "oa-w-000095",
+        "title": "L'esecuzione. Sotto lo sguardo di Tosca",
+        "review_required": true
+      }
     ]
   }
 }
