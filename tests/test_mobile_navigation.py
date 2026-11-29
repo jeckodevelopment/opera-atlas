@@ -1,4 +1,4 @@
-"""Regression coverage for the six-item mobile navigation."""
+"""Regression coverage for the five-item mobile navigation."""
 import re
 import unittest
 from pathlib import Path
@@ -9,11 +9,10 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 
 
 class MobileNavigationTests(unittest.TestCase):
-    def test_all_pages_have_the_same_six_destinations(self):
+    def test_all_pages_have_the_same_five_destinations(self):
         expected = [
             ("./", "Home"),
             ("./in-scena", "In scena"),
-            ("./#spettacoli", "Spettacoli"),
             ("./directory.html?section=opere", "Opere"),
             ("./directory.html?section=teatri", "Teatri"),
             ("./directory.html?section=festival", "Festival"),
@@ -27,7 +26,7 @@ class MobileNavigationTests(unittest.TestCase):
 
     def test_single_row_and_touch_targets(self):
         css = (SITE / "styles.css").read_text(encoding="utf-8")
-        self.assertIn("grid-template-columns:repeat(6,minmax(0,1fr))", css)
+        self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))", css)
         self.assertNotIn(".mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(4,", css)
         rule = re.search(r'\.mobile-nav a\{([^}]+)\}', css).group(1)
         self.assertIn("min-height:44px", rule)
