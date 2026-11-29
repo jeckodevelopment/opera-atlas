@@ -5242,6 +5242,25 @@
         }
       ]
     },
+    "external:oa-c-000061": {
+      "author": "Edith Barakovich",
+      "credit": "Edith Barakovich — Wien Museum, inv. 209985 — CC0",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Institutional photograph; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f.webp",
+      "rights_source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+      "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+      "uses": [
+        {
+          "group": "external",
+          "origins": [
+            "data/composer-portraits.json.portraits.oa-c-000061.url"
+          ],
+          "source": "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg"
+        }
+      ]
+    },
     "external:oa-c-000065": {
       "author": "Ufficio Stampa del Comune di Palermo (fotografo non indicato)",
       "credit": "Ufficio Stampa del Comune di Palermo — consegna della partitura La sirena di Palermo, 3 gennaio 2024 — CC BY 4.0 secondo le note legali del Comune; fotografo non indicato",
@@ -5366,19 +5385,6 @@
           "decision": "permission_required",
           "reason": "Territorial rights and integrity conditions need confirmation.",
           "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Samuel_Barber_LCCN2004662567.jpg"
-        },
-        "status": "unresolved"
-      },
-      "Ralph Benatzky (1884-1957).jpg": {
-        "origins": [
-          "data/composer-portraits.json.portraits.oa-c-000061",
-          "data/composer-portraits.json.portraits.oa-c-000061.commons_file"
-        ],
-        "reason": "review_before_copy",
-        "review": {
-          "decision": "permission_required",
-          "reason": "EU anonymous-work status; public archive redistribution eligibility unresolved.",
-          "source": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg"
         },
         "status": "unresolved"
       }
@@ -9867,7 +9873,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1795981088,
+          "verified_at": 1795983033,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -10098,14 +10104,6 @@
           "data/composer-portraits.json.portraits.oa-c-000035.commons_file"
         ],
         "status": "original_ready"
-      },
-      "Ralph Benatzky (1884-1957).jpg": {
-        "origins": [
-          "data/composer-portraits.json.portraits.oa-c-000061",
-          "data/composer-portraits.json.portraits.oa-c-000061.commons_file"
-        ],
-        "reason": "review_before_copy",
-        "status": "unresolved"
       },
       "Recueil. \"Jeanne d'Arc au bûcher\" de Paul Claudel - btv1b10507568d (31 of 52).jpg": {
         "alt": "Giovanna d'Arco, dipinto di Jules Bastien-Lepage del 1879 — soggetto storico dell'oratorio",
@@ -12145,7 +12143,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1795981088,
+          "verified_at": 1795983033,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -12320,7 +12318,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1795981085,
+          "verified_at": 1795983027,
           "width": 1024
         },
         "origins": [
@@ -12384,7 +12382,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1795981085,
+          "verified_at": 1795983027,
           "width": 1170
         },
         "origins": [
@@ -12532,7 +12530,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1795981085,
+          "verified_at": 1795983027,
           "width": 1170
         },
         "origins": [
@@ -12560,12 +12558,40 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1795981085,
+          "verified_at": 1795983027,
           "width": 900
         },
         "origins": [
           "data/venue-directory.json.venues[49]:oa-vd-000051.photo_url",
           "public/catalog/venue-directory.json.venues[61]:oa-vd-000051.photo_url"
+        ],
+        "status": "original_ready"
+      },
+      "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg": {
+        "asset": {
+          "archive_key": "external:oa-c-000061",
+          "author": "Edith Barakovich",
+          "bytes": 55282,
+          "credit": "Edith Barakovich — Wien Museum, inv. 209985 — CC0",
+          "extension": "webp",
+          "height": 876,
+          "license": "CC0-1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modifications": "Institutional photograph; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "9b247af1df173fa1b531aa2123f735856a21b485b23d77da61a3aaf5624f1826",
+          "original_url": "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg",
+          "path": "/atlas/assets/images/media/e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f.webp",
+          "provenance_kind": "institutional_public",
+          "rights_evidence": "museum_object_explicit_cc0",
+          "rights_source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+          "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
+          "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
+          "usage_scope": "general",
+          "verified_at": 1795983027,
+          "width": 1200
+        },
+        "origins": [
+          "data/composer-portraits.json.portraits.oa-c-000061.url"
         ],
         "status": "original_ready"
       },
@@ -12714,7 +12740,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1795981088,
+          "verified_at": 1795983033,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -12779,7 +12805,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1795981085,
+          "verified_at": 1795983027,
           "width": 380
         },
         "origins": [
@@ -13353,11 +13379,11 @@
     "commons": {
       "alternative_ready": 22,
       "original_ready": 220,
-      "unresolved": 3
+      "unresolved": 2
     },
     "external": {
       "alternative_ready": 27,
-      "original_ready": 5,
+      "original_ready": 6,
       "unresolved": 20
     }
   }
