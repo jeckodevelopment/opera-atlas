@@ -1,0 +1,87 @@
+"""Finalize public image metadata and credits from the staged release, offline."""
+import json
+import re
+from html import escape, unescape
+from urllib.parse import unquote, urlsplit
+from pathlib import Path
+
+ROOT = "https://opera.plus"
+DEFAULT = ROOT + "/atlas/og-atlas.png"
+LOCAL = re.compile(r"/atlas/assets/images/media/[0-9a-f]{64}\.(webp|jpg|png)")
+
+
+def resolve(source, registry, folder):
+    if source in (DEFAULT, ROOT + "/atlas/assets/images/venues/sanbapolis-platea.jpg"):
+        return source, None
+    record = registry["external"].get(source)
+    url = urlsplit(source)
+    if not record and url.hostname == "commons.wikimedia.org" and url.path.startswith("/wiki/Special:Redirect/file/"):
+        filename = unquote(url.path.removeprefix("/wiki/Special:Redirect/file/")).replace("_", " ")
+        record = registry["commons"].get(filename)
+    if record:
+        path = record.get("path", "")
+        if LOCAL.fullmatch(path) and (folder / path.removeprefix("/atlas/")).is_file():
+            return ROOT + path, record
+    return DEFAULT, None
+
+
+def rewrite_metadata(html, registry, folder):
+    pattern = r'(<meta (?:property="og:image"|name="twitter:image") content=")([^"]*)(">)'
+    def change(match):
+        source = unescape(match[2])
+        local, _ = resolve(source, registry, folder)
+        return match[1] + escape(local, quote=True) + match[3]
+    match = re.search(r'<meta property="og:image" content="([^"]*)">', html)
+    if match:
+        source = unescape(match[1])
+        local, record = resolve(source, registry, folder)
+        caption = record.get("alt") if record else None
+        if local == DEFAULT and source != DEFAULT:
+            caption = "Opera+ Atlas — repertorio lirico italiano"
+        if caption:
+            html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)',
+                          lambda m: m[1] + escape(caption, quote=True) + m[2], html)
+    return re.sub(pattern, change, html)
+
+
+def safe_link(url, label):
+    parsed = urlsplit(url or "")
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return escape(label)
+    return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
+
+
+def credit_list(registry, composers):
+    seen = set()
+    lines = []
+    for group in (registry["commons"], registry["external"], composers):
+        for name, record in sorted(group.items()):
+            key = tuple(record.get(k, "") for k in ("path", "source_url", "credit", "license", "modifications"))
+            if key in seen:
+                continue
+            seen.add(key)
+            caption = record.get("alt") or name
+            if caption.startswith("https://"):
+                caption = "Documento iconografico"
+            lines.append("<li>" + escape(caption) + " — " +
+                         safe_link(record.get("source_url"), record.get("credit") or record.get("author") or "Fonte") +
+                         " · " + safe_link(record.get("license_url"), record.get("license") or "Condizioni di riutilizzo") +
+                         (" · " + escape(record["modifications"]) if record.get("modifications") else "") + "</li>")
+    return "<h2>Immagini locali e attribuzioni</h2><p>Documenti storici, fotografie e illustrazioni contestuali: non necessariamente immagini della produzione in calendario.</p><ul>" + "\n".join(lines) + "</ul>"
+
+
+def finalize(folder):
+    registry = json.loads((folder / "media-local-resolutions.json").read_text())
+    composers = json.loads((folder / "composer-local-media.json").read_text()).get("portraits", {})
+    routes = json.loads((folder / "seo-routes.json").read_text())["files"]
+    for relative in routes:
+        path = folder / relative
+        html = path.read_text(encoding="utf-8")
+        path.write_text(rewrite_metadata(html, registry, folder), encoding="utf-8")
+    path = folder / "credits.html"
+    html = path.read_text(encoding="utf-8")
+    start = html.index('<h2>Fotografie dei teatri</h2>')
+    end = html.index('<h2 id="composer-credits">', start)
+    sanbapolis = '<h2>Fotografie dei teatri</h2><p>Sanbàpolis, Trento: <a href="https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis">Archivio Comune di Trento</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>'
+    html = html[:start] + sanbapolis + credit_list(registry, composers) + html[end:]
+    path.write_text(html, encoding="utf-8")
