@@ -72,8 +72,7 @@ def stage_historical(destination, registry, *, download=None):
 
 def stage_institutional(destination, registry, *, download=None):
     """Stage exact selected editorial originals; never archive their bytes."""
-    from scripts.institutional_atlas_media import QUIRINALE
-    for pin in (QUIRINALE, SCIORTINO, ALOISI, *RESIDUAL_EDITORIAL):
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, *RESIDUAL_EDITORIAL):
         stage_editorial_original(destination, registry, pin, download=download)
 
 
@@ -107,7 +106,7 @@ def stage_editorial_original(destination, registry, pin, *, download=None):
             "usage_scope": "site_only", "modifications": "",
         }
     except (OSError, ValueError, RuntimeError) as exc:
-        print(f"Institutional portrait unavailable: {cid}: {type(exc).__name__}")
+        print(f"Institutional portrait unavailable: {cid}: {type(exc).__name__}: {str(exc)[:160]}")
 
 
 # The artist's official media page expressly offers these photographs for press
@@ -201,11 +200,11 @@ RESIDUAL_EDITORIAL = [
         "id": "oa-c-000026",
         "registry": "data/composer-editorial-images.json",
         "collection": "images",
-        "url": "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp",
-        "source_url": "https://www.opera-comique.com/en/francesco-filidei",
-        "license": "External editorial photograph — reuse rights not established",
-        "license_url": "https://www.opera-comique.com/en/francesco-filidei",
-        "usage": "public_source_editorial_link",
+        "url": "https://www.impuls.cc/fileadmin/user_upload/Filidei__c__Ricordi__Harald_Hoffmann.jpg",
+        "source_url": "https://www.impuls.cc/archive-since-2022/academy-2025/coaches/filidei",
+        "license": "Editorial photograph — reuse rights not established",
+        "license_url": "https://www.impuls.cc/archive-since-2022/academy-2025/coaches/filidei",
+        "usage": "noncommercial_editorial_selection",
         "mode": "site_only_original"
     },
     {
@@ -220,3 +219,15 @@ RESIDUAL_EDITORIAL = [
         "mode": "site_only_original"
     }
 ]
+
+SOLLIMA_ALTERNATIVE = {
+    "id": "oa-c-000038",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://assets.culturabologna.it/0c669fc8-9bf5-43c3-880a-bd5eccab19bd-26mar21-sollima-giovanni-shobha-copyright.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg",
+    "source_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
+    "license": "Editorial photograph — reuse rights not established",
+    "license_url": "https://www.archiginnasio.it/lang/en/objects/giovanni-sollima-26mar2021",
+    "usage": "noncommercial_editorial_selection",
+    "mode": "site_only_original"
+}
