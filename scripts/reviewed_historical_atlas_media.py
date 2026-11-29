@@ -7,6 +7,13 @@ from urllib.parse import unquote, urlsplit
 import re
 
 PINS = {
+    "Ryunosuke Akutagawa 01.jpg": {
+        "author": "Unknown author Unknown author",
+        "sha1": "83e4ebbce2d6b4b7d0d4edb7afd17fb30a40c7b2",
+        "credit_author": "Fotografo non identificato — Historical Photograph, Rekishi-Shasin Kai",
+        "basis": "Published September 1927 in Historical Photograph; anonymous historical publication over 70 years ago, PD-Japan-oldphoto and PD-1996; US pre-1931 publication.",
+        "review_source": "https://commons.wikimedia.org/w/index.php?title=File:Ryunosuke_Akutagawa_01.jpg&oldid=1173029458",
+    },
     "Pescucci Callas 1969.png": {
         "author": "Unknown author Unknown author",
         "mime": "image/png",
