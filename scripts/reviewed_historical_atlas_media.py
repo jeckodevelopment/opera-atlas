@@ -7,6 +7,14 @@ from urllib.parse import unquote, urlsplit
 import re
 
 PINS = {
+    "Pescucci Callas 1969.png": {
+        "author": "Unknown author Unknown author",
+        "mime": "image/png",
+        "revision_minute": "2025-11-24T14:41",
+        "credit_author": "Fotografo non identificato — Cinecittà News",
+        "basis": "1969 documentary photograph of Gabriella Pescucci and Maria Callas on the Medea set; Commons explicitly records PD-Italy (simple photograph) and PD-1996 (US). Reviewed source and exact upload revision only.",
+        "review_source": "https://commons.wikimedia.org/wiki/File:Pescucci_Callas_1969.png",
+    },
     "Ariadne Auf Naxos.jpg": {
         "author": "Ernst Stern († 1954)", "sha1": "c788aceab5c3a2852bfade6569307a3df9d4c234",
         "basis": "Boston Public Library, title page published 1912; author died 1954 (life+70 expired); US pre-1931 publication.",
@@ -128,7 +136,7 @@ def reviewed_pd(filename, source, original, image, field, blocked):
                      and field("License").casefold() == "pd"
                      and field("LicenseShortName").casefold() == "public domain"
                      and field("LicenseUrl") in ("", "https://creativecommons.org/publicdomain/mark/1.0/"))
-    if (not source or not original or image.get("mime") != "image/jpeg"
+    if (not source or not original or image.get("mime") != pin.get("mime", "image/jpeg")
             or unquote(urlsplit(source).path) != "/wiki/File:" + filename.replace(" ", "_")
             or unquote(urlsplit(original).path).rsplit("/", 1)[-1] != filename.replace(" ", "_")
             or field("Artist") != pin["author"]
