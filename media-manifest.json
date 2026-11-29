@@ -2365,6 +2365,42 @@
       "verified_at": 1795918291,
       "width": 562
     },
+    "La Fanciulla del West Autograph Score.jpg": {
+      "author": "The original uploader was Voceditenore at English Wikipedia .",
+      "bytes": 42208,
+      "credit": "The original uploader was Voceditenore at English Wikipedia . — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 400,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "dde38cbcb668effc0e8ccb0a2cfb25de56ee3b35244a1e7b9debeb6becc147f3",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/La_Fanciulla_del_West_Autograph_Score.jpg",
+      "path": "/atlas/assets/images/media/4bb95982d9a7bb5526582ed456863d428535c7ceebeaea80529f103e07d178fd.webp",
+      "sha256": "4bb95982d9a7bb5526582ed456863d428535c7ceebeaea80529f103e07d178fd",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Autograph_Score.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795954940,
+      "width": 314
+    },
+    "La Fanciulla del West Caruso Caricature.jpg": {
+      "author": "Enrico Caruso",
+      "bytes": 116178,
+      "credit": "Enrico Caruso — Wikimedia Commons — Public Domain",
+      "extension": "webp",
+      "height": 747,
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "original_sha256": "c3765db6c3e5f75d73999366517abbd7222a44c490ec687af58122a2ff8b88f7",
+      "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/La_Fanciulla_del_West_Caruso_Caricature.jpg/960px-La_Fanciulla_del_West_Caruso_Caricature.jpg",
+      "path": "/atlas/assets/images/media/b4fa632d73ff5d0209c5e0fb9489a13b54a7eb677ff014546e776eba5b6f75a2.webp",
+      "sha256": "b4fa632d73ff5d0209c5e0fb9489a13b54a7eb677ff014546e776eba5b6f75a2",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Caruso_Caricature.jpg",
+      "usage_scope": "general",
+      "verified_at": 1795954940,
+      "width": 960
+    },
     "La bohème by Leoncavallo - poster for the 1897 premiere.jpg": {
       "author": "Autore non identificato — Teatro La Fenice",
       "bytes": 190652,
@@ -4507,7 +4543,7 @@
       "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
       "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
       "usage_scope": "general",
-      "verified_at": 1795954313,
+      "verified_at": 1795954946,
       "width": 380
     },
     "external:oa-v-000072": {
@@ -4528,7 +4564,7 @@
       "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
       "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
       "usage_scope": "general",
-      "verified_at": 1795954313,
+      "verified_at": 1795954946,
       "width": 1170
     },
     "external:oa-vd-000051": {
@@ -4549,7 +4585,7 @@
       "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
       "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
       "usage_scope": "general",
-      "verified_at": 1795954313,
+      "verified_at": 1795954946,
       "width": 900
     }
   },
