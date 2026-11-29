@@ -8,6 +8,8 @@ on:
     paths:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/audit_atlas_media.py'
+      - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'data/venue-directory.json'
       - 'data/composer-portraits.json'
@@ -17,8 +19,11 @@ on:
     paths:
       - 'scripts/stage_atlas_media.py'
       - 'scripts/prepare_atlas_media.py'
+      - 'scripts/audit_atlas_media.py'
+      - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
+      - 'tests/test_audit_atlas_media.py'
       - 'tests/test_archive_atlas_media.py'
       - '.github/workflows/prepare-atlas-media.yml'
 permissions:
@@ -53,6 +58,12 @@ jobs:
       - name: Acquire and optimize licensed images
         if: github.event_name != 'pull_request'
         run: python -m scripts.prepare_atlas_media --cache .atlas-media-cache --output media-review --limit 1000 --max-seconds 1200
+      - name: Build residual rights audit
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          if test -f media-review/rights-review.json; then
+            python -m scripts.audit_atlas_media --report media-review/rights-review.json --output media-review/residual-audit.json
+          fi
       - name: Save persistent media cache
         if: always() && github.event_name != 'pull_request'
         uses: actions/cache/save@v4

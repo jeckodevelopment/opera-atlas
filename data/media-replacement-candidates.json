@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "commons": {
+    "Arena di Verona esterno.jpg": [
+      {
+        "file": "Arena di Verona.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Arena_di_Verona.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Teatro Comunale Bolzano.jpg": [
+      {
+        "file": "Nuovo Teatro Comunale di Bolzano.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nuovo_Teatro_Comunale_di_Bolzano.jpg",
+        "declared_license": "CC BY-SA 3.0"
+      }
+    ],
+    "Teatro Massimo Bellini, Catania.jpg": [
+      {
+        "file": "Teatro Massimo Bellini Catania.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Teatro_Massimo_Bellini_Catania.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Teatro-la-fenice-sala.jpg": [
+      {
+        "file": "Interior of Teatro La Fenice-Venice.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Teatro_La_Fenice-Venice.jpg",
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "Lucchini-Bellini.jpg": [
+      {
+        "file": "Portrait de Bellini, Vincenzo, (1801-1835), (compositeur italien), PH47044 (1 of 2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47044_(1_of_2).jpg",
+        "declared_license": "CC0"
+      }
+    ]
+  }
+}

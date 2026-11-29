@@ -103,6 +103,11 @@ def inventory(root):
         body = path.read_text(encoding="utf-8")
         for value in re.findall(r'<img\b[^>]*?\bsrc=["\x27]([^"\x27]+)', body, re.I):
             add(value, path.relative_to(root).as_posix())
+    candidates = root / "data/media-replacement-candidates.json"
+    if candidates.is_file():
+        for old, records in json.loads(candidates.read_text())["commons"].items():
+            for candidate in records:
+                add(candidate["file"], "review_candidate:" + old, filename=True)
     return {key: {k: sorted(v) for k, v in sorted(values.items())}
             for key, values in (("commons", files), ("external_review", external), ("local", local))}
 
@@ -266,6 +271,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
         phase = "rights_api"
         attempts = []
         info = {}
+        rights_audit = {}
 
         def metadata_call(endpoint, **params):
             # Request a widely supported rendition and track upstream file revision.
@@ -276,7 +282,12 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             return result
 
         try:
-            rights, reason = review({"name": name}, "Q1", name, metadata_call)
+            if review is commons_portrait:
+                rights, reason = review({"name": name}, "Q1", name, metadata_call, audit=rights_audit)
+            else:
+                rights, reason = review({"name": name}, "Q1", name, metadata_call)
+            if rights_audit:
+                entry["rights_audit"] = rights_audit
             if not rights:
                 entry["reason"] = reason or "unverified"
                 continue
@@ -334,6 +345,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             entry.update(status="staged", checked_at=now, last_attempt=sequence + attempted, origins=candidates["commons"][name],
                          source_url=rights["source_url"], original_url=url, source_version=version,
                          rendition="thumbnail" if url == rights["url"] else "original", attempts=attempts,
+                         rights_audit=rights_audit,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],
                          rights_evidence=rights.get("rights_evidence"),

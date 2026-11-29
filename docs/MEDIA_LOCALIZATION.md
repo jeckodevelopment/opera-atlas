@@ -75,3 +75,20 @@ from the branch's current tree (not from Git history). A suspiciously small
 inventory fails closed. No production deployment is triggered by this job.
 The next gate is consumption of this authoritative branch by every SFTP release,
 then local frontend, SEO and Joomla references and browser audit.
+
+## Phase 5: residual review before the single cutover
+
+Baseline artifact 15288968621: 47 unresolved Commons files (21 license,
+20 restrictions, 1 author, 5 invalid raster) and 52 external URLs:
+32 work artwork, 11 composer editorial, 4 venue, 3 program, 2 verified
+composer registry entries. No OVH deploy or frontend switch until review.
+The new residual-audit.json contains each source, origins, reported license
+metadata and restriction flags, candidate alternatives, and the original
+external registry evidence. No external record is approved automatically.
+Sanbàpolis is already local; Palermo municipal CC BY is a pinned candidate
+subject to third-party exclusions; Provenzale's PDF-page image needs a
+page-specific document acquisition; editorial press and integrity-restricted
+images require separate permission/alternative or local placeholder.
+Five source-reviewed alternative Commons images are queued (Arena, Bolzano,
+Catania, Fenice, Bellini); no canonical reference changes yet. Even a staged
+alternative must be reviewed for exact identity and attribution.
