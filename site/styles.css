@@ -561,7 +561,7 @@ body[data-atlas-detail="work"] .work-overview-copy .staging-summary{padding:11px
 @media(max-width:700px){.atlas-work-nav{gap:6px 15px;font-size:12px}}
 
 /* Redesign 2.0 — composer, theatre, festival and production profiles. */
-.atlas-composer-profile{display:flex;align-items:flex-start;gap:clamp(20px,4vw,44px);padding:clamp(18px,3vw,34px);background:linear-gradient(120deg,#f5ead9,#fffaf3 70%);border:1px solid #e4d6c5;border-radius:15px;margin:14px 0 28px}
+.atlas-composer-profile{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(20px,4vw,44px);padding:clamp(18px,3vw,34px);background:linear-gradient(120deg,#f5ead9,#fffaf3 70%);border:1px solid #e4d6c5;border-radius:15px;margin:14px 0 28px}
 .atlas-composer-profile-portrait{flex:0 0 min(29%,235px);margin:0;min-width:0}
 .atlas-composer-profile-portrait img{display:block;width:100%;max-height:310px;object-fit:contain;border-radius:10px;background:#eadcc7}
 .atlas-composer-profile-copy{flex:1;min-width:0}
@@ -772,8 +772,12 @@ body{margin:0;padding-top:0;border-top:0}
 /* Composer directory and editorial profiles */
 body[data-atlas-directory="compositori"] #directory-facet-label{display:none}
 body[data-atlas-directory="compositori"] .directory-image{object-fit:contain;background:#f6eee3}
-.atlas-composer-biography{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fffaf3;line-height:1.65}
-.atlas-composer-biography a{display:inline-block;margin-right:16px}
+.atlas-composer-biography{margin:0;line-height:1.65}
+.atlas-composer-biography p{margin:0 0 .85em}
+.atlas-composer-biography p:last-child{margin-bottom:0}
+.atlas-composer-profile > .atlas-detail-metrics{flex:0 0 100%;width:100%;min-width:0;margin:0;padding-top:18px;border-top:1px solid #e4d6c5}
+@media(max-width:700px){.atlas-composer-profile > .atlas-detail-metrics{flex-basis:auto}}
+
 
 body[data-atlas-directory="compositori"] #directory-content .atlas-directory-list .atlas-composer-no-portrait{display:flex;gap:0}
 body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-image)){padding-top:12px}

@@ -579,7 +579,7 @@ async function renderComposerDetail(id,data,events){
   const works=(data.works||[]).filter(w=>ids.has(w.id) && /^[a-z0-9-]+$/.test(w.route_slug||w.slug||""));
   const future=events.filter(e=>e.local_date>=todayInItaly() && ["announced","confirmed"].includes(e.status) &&
     (ids.has(e.work_id)||(e.program_work_ids||[]).some(w=>ids.has(w))));
-  subtitle.textContent=works.length+" opere nel repertorio Atlas · "+future.length+" recite in programma";
+  subtitle.textContent=profile.years||"";subtitle.hidden=!profile.years;
   const panel=node("section","atlas-composer-profile");
   const portrait=composer.image;
   if(portrait && portrait.media_kind!=="archival_document" && typeof portrait.alt==="string" && safeSource(portrait.source_url)){
@@ -601,18 +601,18 @@ async function renderComposerDetail(id,data,events){
   if(Array.isArray(composer.aliases) && composer.aliases.some(a=>typeof a==="string"&&a.trim())){
     copy.append(node("p","atlas-composer-aliases","Conosciuto anche come "+composer.aliases.filter(a=>typeof a==="string"&&a.trim()).join(" · ")));
   }
+  if(profile.biography){
+    const bio=node("div","atlas-composer-biography");
+    const facts=[profile.birth,profile.death].filter(Boolean);
+    if(facts.length)bio.append(node("p","atlas-composer-aliases",facts.join(" · ")));
+    for(const paragraph of profile.biography.split("\n\n"))bio.append(node("p",null,paragraph));
+    copy.append(bio);
+  }
   const metrics=node("div","atlas-detail-metrics");
   for(const [label,value] of [["Opere",works.length],["Produzioni in programma",new Set(future.map(e=>e.production_group_id||e.staging_id||window.OperaAtlasCatalog.urls(e).staging)).size],["Recite in programma",future.length]]){
     const cell=node("div");cell.append(node("strong",null,String(value)),node("span",null,label));metrics.append(cell);
   }
-  copy.append(metrics);panel.append(copy);content.append(panel);
-  if(profile.biography){
-    const bio=node("section","atlas-composer-biography");bio.append(node("h2",null,"Biografia"));
-    for(const fact of [profile.birth,profile.death].filter(Boolean))bio.append(node("p","atlas-composer-aliases",fact));
-    for(const paragraph of profile.biography.split("\n\n"))bio.append(node("p",null,paragraph));
-    for(const source of profile.sources||[]){const href=safeSource(source.url);if(href){const a=link(source.label,href,"");a.target="_blank";a.rel="noopener noreferrer";bio.append(a);}}
-    content.append(bio);
-  }
+  panel.append(copy,metrics);content.append(panel);
   const repertoire=node("section","atlas-composer-repertoire");
   repertoire.append(node("h2",null,"Le opere nel repertorio"));
   const cards=node("div","atlas-composer-repertoire-grid");
