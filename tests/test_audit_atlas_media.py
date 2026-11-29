@@ -20,3 +20,17 @@ class AuditMediaTests(unittest.TestCase):
             self.assertEqual(queue["commons"]["Old.jpg"]["decision"],"review_before_copy")
             self.assertFalse(queue["external"][url]["copy_allowed"])
             self.assertEqual(queue["external"][url]["decision"],"restricted_editorial_review_no_conversion")
+
+
+    def test_external_candidate_staged_does_not_authorize_original(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"data").mkdir()
+            url = "https://example.org/production.jpg"
+            (root/"data/media-replacement-candidates.json").write_text(json.dumps({"commons":{},"external":{url:[{"file":"Historical.jpg","work_id":"work-a"}]}}))
+            report = {"entries":{"Historical.jpg":{"status":"staged","origins":["review_candidate:"+url]}},
+                      "external_review":{url:["work-a"]}}
+            result = review_queue(root, report)
+            self.assertEqual(result["summary"]["external_with_ready_alternative"],1)
+            self.assertFalse(result["external"][url]["copy_allowed"])
+            self.assertEqual(result["external"][url]["alternatives"][0]["work_id"],"work-a")

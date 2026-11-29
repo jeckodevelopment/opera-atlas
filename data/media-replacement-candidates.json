@@ -70,6 +70,100 @@
         "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi%2C_Simon_Boccanegra_first_edition_libretto_for_the_1881_revision_of_the_opera_-_Restoration.jpg",
         "declared_license": "Public Domain (territorial verification required)"
       }
+    ],
+    "Traviata.jpg": [
+      {
+        "file": "Giuseppe Verdi, La traviata title page - Restoration.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi%2C_La_traviata_title_page_-_Restoration.jpg",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Stiffelio original 1850 poster.jpg": [
+      {
+        "file": "Giuseppe Verdi - Stiffelio - titlepage of the libretto - Milan 1850.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_-_Stiffelio_-_titlepage_of_the_libretto_-_Milan_1850.png",
+        "kind": "historical_libretto",
+        "review_required": true
+      }
+    ],
+    "Pagliacci Original Score Cover.jpg": [
+      {
+        "file": "Leoncavallo - l'entrata dei pagliacci, il prologo detto da Maurel, il duetto d'amore, la catastrofe - estampe - disegno dal vero di... - btv1b531170866.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Leoncavallo_-_l'entrata_dei_pagliacci%2C_il_prologo_detto_da_Maurel%2C_il_duetto_d'amore%2C_la_catastrofe_-_estampe_-_disegno_dal_vero_di..._-_btv1b531170866.jpg",
+        "kind": "historical_illustration",
+        "review_required": true
+      }
+    ],
+    "Samson et Dalila. Opéra de C. Saint-Saens affiche, Georges Antoine Rochegrosse.jpg": [
+      {
+        "file": "Jane Margyl, Samson et Dalila flyer.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jane_Margyl%2C_Samson_et_Dalila_flyer.jpg",
+        "kind": "historical_flyer",
+        "review_required": true
+      }
+    ]
+  },
+  "external": {
+    "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-BORIS-GODUNOV.png": [
+      {
+        "file": "Bilibin Boris Godunov cover.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bilibin_Boris_Godunov_cover.jpg",
+        "kind": "historical_program_cover",
+        "review_required": true,
+        "work_id": "oa-w-000063",
+        "title": "Boris Godunov"
+      }
+    ],
+    "https://teatrodipisa.it/wp-content/uploads/2026/07/l_occasione-fa-il-ladro-post.png": [
+      {
+        "file": "Gioachino Rossini - L’occasione fa il ladro - titlepage of the libretto - Venice 1812.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini_-_L%E2%80%99occasione_fa_il_ladro_-_titlepage_of_the_libretto_-_Venice_1812.png",
+        "kind": "historical_libretto",
+        "review_required": true,
+        "work_id": "oa-w-000089",
+        "title": "L'occasione fa il ladro"
+      }
+    ],
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Il-viaggio-a-Reims.jpg": [
+      {
+        "file": "Gioachino Rossini - Il viaggio a Reims - titlepage of the libretto - Paris 1825.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini_-_Il_viaggio_a_Reims_-_titlepage_of_the_libretto_-_Paris_1825.png",
+        "kind": "historical_libretto",
+        "review_required": true,
+        "work_id": "oa-w-000113",
+        "title": "Il viaggio a Reims"
+      }
+    ],
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_La-scala-di-seta.jpg": [
+      {
+        "file": "Gioachino Rossini - La scala di seta - titlepage of the libretto - Venice 1812.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini_-_La_scala_di_seta_-_titlepage_of_the_libretto_-_Venice_1812.png",
+        "kind": "historical_libretto",
+        "review_required": true,
+        "work_id": "oa-w-000114",
+        "title": "La scala di seta"
+      }
+    ],
+    "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Le-siege-de-corinthe.jpg": [
+      {
+        "file": "Rossini - Le siège de Corinthe - Hippolyte Lecomte - Paris 1826 - 5. Néoclès, M. Adolphe Nourrit.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rossini_-_Le_si%C3%A8ge_de_Corinthe_-_Hippolyte_Lecomte_-_Paris_1826_-_5._N%C3%A9ocl%C3%A8s%2C_M._Adolphe_Nourrit.jpg",
+        "kind": "historical_costume_design",
+        "review_required": true,
+        "work_id": "oa-w-000112",
+        "title": "Le Siège de Corinthe"
+      }
+    ],
+    "https://cultura.comune.salerno.it/wp-content/uploads/2026/03/teatro-verdi-salerno-la-vedova-allegra_thumb.png": [
+      {
+        "file": "Die lustige Witwe (Franz Lehár) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 4478.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Die_lustige_Witwe_(Franz_Leh%C3%A1r)_-_LABW_-_Generallandesarchiv_Karlsruhe_57-3_Nr._4478.jpg",
+        "kind": "historical_archival_document",
+        "review_required": true,
+        "work_id": "oa-w-000094",
+        "title": "La vedova allegra"
+      }
     ]
   }
 }
