@@ -77,6 +77,66 @@ def stage_institutional(destination, registry, *, download=None):
     stage_dal_bianco(destination, registry, download=download)
 
 
+def restore_published_editorial(destination, sftp, remote):
+    """Retain an exact previously published original when its source is temporarily unavailable.
+
+    Only the last committed release, current exact editorial pin and verified bytes
+    are accepted. No archive export, no new permission and no changed source fallback.
+    """
+    from scripts.incremental_atlas_sftp import MANIFEST, load_manifest, remote_path, regular, digest, MAX_MANIFEST
+    from scripts.institutional_atlas_media import matches_pin
+    from scripts.stage_atlas_media import MAX_BYTES
+    from scripts.refresh_composer_portraits import atomic_json
+    import posixpath
+
+    path = destination / "composer-local-media.json"
+    registry = json.loads(path.read_text())
+    published = load_manifest(sftp, remote, MANIFEST) or {}
+    name = "composer-local-media.json"
+    old_path = posixpath.join(remote, name)
+    info = regular(sftp, old_path)
+    if name not in published or info is None or info.st_size > MAX_MANIFEST:
+        return
+    with sftp.open(old_path, "rb") as handle:
+        raw = handle.read(MAX_MANIFEST + 1)
+    if len(raw) > MAX_MANIFEST or digest(raw) != published[name]:
+        return
+    previous = json.loads(raw)
+    if previous.get("schema_version") != 1 or not isinstance(previous.get("portraits"), dict):
+        return
+    for pin in (SOLLIMA_ALTERNATIVE, SCIORTINO, ALOISI, BALDUCCI, *RESIDUAL_EDITORIAL):
+        cid = pin["id"]
+        if cid in registry["portraits"]:
+            continue
+        record = json.loads((ROOT / pin["registry"]).read_text())[pin["collection"]].get(cid, {})
+        old = previous["portraits"].get(cid, {})
+        if not matches_pin(record, pin) or record.get("preserve_integrity") is not True or not record.get("author") or not record.get("credit"):
+            continue
+        if not isinstance(old, dict) or old.get("usage_scope") != "site_only" or old.get("modifications") != "":
+            continue
+        if old.get("original_url") != record.get("url") or any(old.get(k) != v for k, v in record.items() if k != "url"):
+            continue
+        relative = str(old.get("url", "")).removeprefix("/atlas/")
+        if not re.fullmatch(r"assets/images/media/[0-9a-f]{64}\.(jpg|png|webp)", relative):
+            continue
+        checksum = Path(relative).stem
+        if old.get("path") != "/atlas/" + relative or old.get("sha256") != checksum or published.get(relative) != checksum:
+            continue
+        source = remote_path(sftp, remote, relative)
+        info = regular(sftp, source) if source else None
+        if info is None or not 0 < info.st_size <= MAX_BYTES or old.get("bytes") != info.st_size:
+            continue
+        with sftp.open(source, "rb") as handle:
+            payload = handle.read(MAX_BYTES + 1)
+        if len(payload) != info.st_size or digest(payload) != checksum:
+            continue
+        mime = {".jpg":"image/jpeg", ".png":"image/png", ".webp":"image/webp"}[Path(relative).suffix]
+        stage_selected_record(destination, registry, cid, record, download=lambda *_: (payload, mime))
+        if cid in registry["portraits"]:
+            print(f"Previously published composer photo retained: {cid}")
+    atomic_json(path, registry)
+
+
 def stage_editorial_original(destination, registry, pin, *, download=None):
     from scripts.institutional_atlas_media import matches_pin
     from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
