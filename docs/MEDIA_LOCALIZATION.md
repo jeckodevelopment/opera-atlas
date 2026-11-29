@@ -141,3 +141,16 @@ https://www.quirinale.it/it/pagine/guida-navigazione
 A later release step must handle site-only originals separately, with explicit
 scope and no transformation. Neither operation changes live URLs or OVH.
 Other press and third-party images remain pending individual review.
+
+## Phase 9 — historical alternatives for external artwork
+
+Six external artwork URLs have exact work-ID-bound Commons candidates: Boris
+Godunov (Bilibin historical programme), L'occasione fa il ladro, Il viaggio a
+Reims and La scala di seta (historical title pages), Le Siège de Corinthe
+(1826 costume design), La vedova allegra (state archive document).
+Four more candidates for unresolved Commons works: La traviata, Stiffelio,
+Pagliacci and Samson et Dalila. Source pages reviewed for subject identity;
+acquisition still requires the existing rights gates. An acquired alternative
+does not authorize copying the original external image and must be presented
+as historical material, not as a current production image. Residual audit
+now counts ready alternatives separately. No frontend changes or deployment.

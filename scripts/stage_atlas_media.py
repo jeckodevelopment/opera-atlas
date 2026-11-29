@@ -110,9 +110,11 @@ def inventory(root):
             add(value, path.relative_to(root).as_posix())
     candidates = root / "data/media-replacement-candidates.json"
     if candidates.is_file():
-        for old, records in json.loads(candidates.read_text())["commons"].items():
-            for candidate in records:
-                add(candidate["file"], "review_candidate:" + old, filename=True)
+        registry = json.loads(candidates.read_text())
+        for collection in ("commons", "external"):
+            for old, records in registry.get(collection, {}).items():
+                for candidate in records:
+                    add(candidate["file"], "review_candidate:" + old, filename=True)
     return {key: {k: sorted(v) for k, v in sorted(values.items())}
             for key, values in (("commons", files), ("external_review", external), ("local", local))}
 

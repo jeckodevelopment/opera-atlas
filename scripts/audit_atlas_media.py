@@ -34,15 +34,20 @@ def review_queue(root, report):
         if path.is_file():
             visit(json.loads(path.read_text()))
     path = root / "data/media-replacement-candidates.json"
-    alternatives = json.loads(path.read_text())["commons"] if path.is_file() else {}
+    registry = json.loads(path.read_text()) if path.is_file() else {}
+    alternatives = registry.get("commons", {})
+    external_alternatives = registry.get("external", {})
+
+    def options_for(items):
+        return [{**candidate, "acquisition_status": report["entries"].get(candidate["file"], {}).get("status","not_attempted")}
+                for candidate in items]
     commons = {}
     for name, record in sorted(report["entries"].items()):
         if name.startswith("external:") or record["status"] == "staged":
             continue
         if all(o.startswith("review_candidate:") for o in record["origins"]):
             continue
-        options = [{**candidate, "acquisition_status": report["entries"].get(candidate["file"], {}).get("status","not_attempted")}
-                   for candidate in alternatives.get(name, [])]
+        options = options_for(alternatives.get(name, []))
         commons[name] = {"source": "https://commons.wikimedia.org/wiki/File:" + quote(name.replace(" ", "_")),
                          "origins": record["origins"], "status": record["status"], "reason": record.get("reason"),
                          "evidence": record.get("rights_audit", {}), "attempts": record.get("attempts", []),
@@ -65,10 +70,14 @@ def review_queue(root, report):
             action = "institutional_public_staged"
         elif institutional.get("status") == "site_only_validated":
             action = "institutional_site_only_validated"
+        options = options_for(external_alternatives.get(url, []))
         external[url] = {"origins": origins, "records": records, "decision": action,
+                         "alternatives": options,
                          "acquisition": institutional, "copy_allowed": institutional.get("status") == "staged"}
     return {"schema_version": 1, "commons": commons, "external": external,
             "summary": {"commons": len(commons), "external": len(external),
+                        "commons_with_ready_alternative": sum(any(x["acquisition_status"]=="staged" for x in r["alternatives"]) for r in commons.values()),
+                        "external_with_ready_alternative": sum(any(x["acquisition_status"]=="staged" for x in r["alternatives"]) for r in external.values()),
                         "external_decisions": dict(Counter(r["decision"] for r in external.values())),
                         "commons_reasons": dict(Counter(r["reason"] or "unknown" for r in commons.values()))}}
 
