@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import time
 from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 
@@ -150,7 +151,8 @@ def raster_extension(payload, mime):
     raise ValueError("not an approved raster signature")
 
 
-def stage(root, output, limit, *, review=commons_portrait, download=read_remote):
+def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
+          freshness_seconds=0, max_seconds=None):
     """Stage bounded batches; reuse validated bytes after rights are checked again."""
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / "manifest.json"
@@ -168,7 +170,24 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote)
         if old.get("status") in {"staged", "cached_pending_revalidation"}:
             entries[name]["status"] = "cached_pending_revalidation"
     attempted = 0
-    for name in names[:limit]:
+    started = time.monotonic()
+    now = int(time.time())
+    for name in names:
+        old = prior.get(name, {})
+        digest = old.get("sha256", "")
+        ext = old.get("extension", "")
+        cached = output / f"{digest}.{ext}"
+        if (freshness_seconds and old.get("status") == "staged"
+                and 0 <= now - old.get("checked_at", 0) < freshness_seconds
+                and re.fullmatch(r"[0-9a-f]{64}", digest) and ext in {"jpg", "png", "webp"}
+                and cached.is_file() and not cached.is_symlink() and cached.stat().st_size <= MAX_BYTES
+                and hashlib.sha256(cached.read_bytes()).hexdigest() == digest):
+            entries[name]["status"] = "staged"
+    for name in names:
+        if freshness_seconds and entries[name]["status"] == "staged":
+            continue
+        if attempted >= limit or (max_seconds is not None and time.monotonic() - started >= max_seconds):
+            break
         attempted += 1
         entry = entries[name]
         entry["last_attempt"] = sequence + attempted
@@ -198,7 +217,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote)
             if not asset.is_file() or asset.read_bytes() != payload:
                 asset.write_bytes(payload)
             entry.clear()
-            entry.update(status="staged", last_attempt=sequence + attempted, origins=candidates["commons"][name],
+            entry.update(status="staged", checked_at=now, last_attempt=sequence + attempted, origins=candidates["commons"][name],
                          source_url=rights["source_url"], original_url=url,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],

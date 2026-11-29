@@ -28,3 +28,22 @@ revalidation or rejected by the rights policy must never be published.
   statements or close #919 before that verification.
 
 This phase does not change the website or publish downloaded assets.
+
+## Phase 2: acquisition and optimized review bundle
+
+The independent **Prepare Atlas media library** workflow runs after merge and daily.
+It restores a rolling GitHub Actions cache (evictable; a cache miss rebuilds from
+sources), skips unchanged verified entries for seven days, and attempts up to 1000
+candidates within a 20-minute acquisition budget. Previously accepted records
+must pass a new rights check after expiry; failures are not included in the bundle.
+A fresh output directory contains SHA-256 named WebP files, a provenance manifest,
+and separate rights and acquisition reports. Pillow validates dimensions, format,
+decoding and animation status; only licenses that allow adaptation are admitted.
+Repeated inputs reuse cached encoded bytes. Review bundle is a workflow artifact,
+not a live site publication. No SFTP credentials or deploy are used by this job.
+
+Next release gate: inspect actual acquisition totals and unresolved rights,
+then wire the validated bundle into the existing incremental SFTP deployment,
+frontend/SEO and Joomla with local fallback. GitHub cache is not an authoritative
+long-term archive; production deployment will need a durable last-known-good
+asset policy and must not delete assets on an incomplete acquisition.
