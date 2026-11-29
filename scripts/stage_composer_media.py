@@ -73,7 +73,7 @@ def stage_historical(destination, registry, *, download=None):
 def stage_institutional(destination, registry, *, download=None):
     """Publish only the reviewed Quirinale original, never archive its bytes."""
     from scripts.institutional_atlas_media import QUIRINALE
-    for pin in (QUIRINALE, SCIORTINO):
+    for pin in (QUIRINALE, SCIORTINO, ALOISI):
         stage_editorial_original(destination, registry, pin, download=download)
 
 
@@ -122,4 +122,18 @@ SCIORTINO = {
     "license_url": "https://www.oraziosciortino.com/media/",
     "usage": "press_and_media_editorial",
     "mode": "site_only_original",
+}
+
+
+# GAI legal notice permits reproduction with original source and unchanged content.
+ALOISI = {
+    "id": "oa-c-000032",
+    "registry": "data/composer-editorial-images.json",
+    "collection": "images",
+    "url": "https://www.giovaniartisti.it/sites/default/files/styles/artisti_full/public/artisti/aloisi-gaia/gaia-aloisi0.png?h=5871340f&itok=uJcpNeYj",
+    "source_url": "https://www.giovaniartisti.it/artista/aloisi-gaia",
+    "license": "GAI reproduction terms",
+    "license_url": "https://www.giovaniartisti.it/note-legali",
+    "usage": "gai_noncommercial_editorial",
+    "mode": "site_only_original"
 }
