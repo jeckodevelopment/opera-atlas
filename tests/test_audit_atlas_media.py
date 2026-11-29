@@ -34,3 +34,12 @@ class AuditMediaTests(unittest.TestCase):
             self.assertEqual(result["summary"]["external_with_ready_alternative"],1)
             self.assertFalse(result["external"][url]["copy_allowed"])
             self.assertEqual(result["external"][url]["alternatives"][0]["work_id"],"work-a")
+
+    def test_document_diagnostic_is_not_counted_as_an_original(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            report = {"entries":{"Source.pdf":{"status":"rights_review","origins":["review_candidate:Original.png"],"reason":"document check failed: original_url","phase":"document_rights_check","url_diagnostic":{"host":"upload.wikimedia.org","query_keys":["utm_source"]}}},"external_review":{}}
+            queue = review_queue(root,report)
+            self.assertEqual(queue["summary"]["commons"],0)
+            self.assertEqual(queue["summary"]["document_status"],{"rights_review":1})
+            self.assertEqual(queue["documents"]["Source.pdf"]["reason"],"document check failed: original_url")

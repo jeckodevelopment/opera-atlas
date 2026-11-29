@@ -3,7 +3,7 @@ import hashlib
 import unittest
 import shutil
 from urllib.parse import quote
-from scripts.document_atlas_media import PINS, checked_document, endpoints, render_page
+from scripts.document_atlas_media import PINS, checked_document, endpoints, render_page, exact_url, url_diagnostic
 from scripts.prepare_atlas_media import validate_raster
 
 class DocumentPageTests(unittest.TestCase):
@@ -17,6 +17,20 @@ class DocumentPageTests(unittest.TestCase):
         page={"categories":[{"title":"Category:PD-old-100-expired"}],"imageinfo":[info]}
         response={"query":{"pages":{"1":page}}}
         self.assertEqual(checked_document(name,response),(pin["sha1"],4060166))
+        # Reproduce the documented original-file link returned by Commons.
+        tracked = url.replace("%2C", ",") + "?utm_campaign=index&utm_content=original&utm_source=commons.wikimedia.org"
+        info["url"] = tracked
+        self.assertEqual(checked_document(name,response),(pin["sha1"],4060166))
+        self.assertFalse(exact_url(tracked,url))
+        self.assertTrue(exact_url(tracked,url,allow_tracking=True))
+        for invalid in (tracked+"&download=1",tracked.replace("utm_source=commons.wikimedia.org","utm_source=other"),
+                        tracked+"#page=2",tracked.replace("upload.wikimedia.org","example.org"),
+                        tracked.replace("/9/9b/","/a/ab/"),tracked.replace("utm_content=original","utm_campaign=index")):
+            info["url"] = invalid
+            with self.assertRaisesRegex(ValueError,"original_url"):
+                checked_document(name,response)
+        self.assertNotIn("secret",str(url_diagnostic(url+"?x=secret",url)))
+        info["url"] = url
         del info["pagecount"]
         self.assertEqual(checked_document(name,response),(pin["sha1"],4060166))
         page["categories"]=[{"title":"Category:CC-PD-Mark"}]

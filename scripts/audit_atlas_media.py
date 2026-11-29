@@ -74,8 +74,11 @@ def review_queue(root, report):
         external[url] = {"origins": origins, "records": records, "decision": action,
                          "alternatives": options,
                          "acquisition": institutional, "copy_allowed": institutional.get("status") == "staged"}
-    return {"schema_version": 1, "commons": commons, "external": external,
+    documents = {name: {k: record[k] for k in ("status","phase","reason","detail","url_diagnostic","document_page","document_page_count","document_sha1","source_url") if k in record}
+                 for name, record in sorted(report["entries"].items()) if name.endswith(".pdf")}
+    return {"schema_version": 1, "commons": commons, "external": external, "documents": documents,
             "summary": {"commons": len(commons), "external": len(external),
+                        "document_status": dict(Counter(r["status"] for r in documents.values())),
                         "commons_with_ready_alternative": sum(any(x["acquisition_status"]=="staged" for x in r["alternatives"]) for r in commons.values()),
                         "external_with_ready_alternative": sum(any(x["acquisition_status"]=="staged" for x in r["alternatives"]) for r in external.values()),
                         "external_decisions": dict(Counter(r["decision"] for r in external.values())),

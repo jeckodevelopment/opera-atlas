@@ -201,3 +201,32 @@ The exact Rome 1760 Piccinni and Venice 1716 Vivaldi PDF scans were visually che
 
 Run 46260923112: both pinned PDFs failed the generic document identity/rights check before download; the Caruso/Bert photograph failed territorial PD license verification. Rechecked Commons file pages for the two PDFs: 60/62 pages, exact July 2021 upload revisions, combined PD-old-100-expired and PD mark, original attribution. Check failures now identify individual fields. Missing API pagecount is permitted only because pdfinfo must confirm exact page count and non-encrypted status after verified download and before bounded render. Either of the explicitly documented PD categories is sufficient for these two pinned sources, with all other checks retained. Page count persisted in manifest and validated during archive promotion. No unrelated PDF approval. For Fanciulla, select Enrico Caruso's own 1910 caricature of the premiere rehearsals, Commons public-domain mark; autograph score by Puccini is another candidate. Both are historical material, not a production photo. The original US-only White photograph and Bert photograph remain unresolved rights-wise. No deploy.
 Sources: https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto,_Rome_1760.pdf ; https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto,_Venice_1716.pdf ; https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Caruso_Caricature.jpg ; https://commons.wikimedia.org/wiki/File:La_Fanciulla_del_West_Autograph_Score.jpg .
+
+## Phase 16 — exact original URL diagnostics and outstanding Commons rights
+
+Run 46261855680, artifact 15310905489: both PDF records explicitly failed only
+`original_url`. Reviewed original-file links on both Commons file pages append
+utm_campaign=index, utm_content=original, utm_source=commons.wikimedia.org.
+Accept only that exact query tuple on the matching upload.wikimedia.org path;
+never send those parameters in the download. All revision, checksum, size,
+license, local page count and page identity checks remain. If the actual API
+response differs, the next audit includes public host/path and query names
+(no unknown query values) and exact diagnostic reason. Document diagnostics
+are shown separately from the original image inventory.
+
+Five non-document Commons cases remain unresolved, not approved for archive:
+- Pears death in venice.jpg: PD-US-no notice for 1974 Tampa Tribune publication;
+  no adequate evidence for Italian use.
+- Photo Milan. Teatro alla Scala, 1956-57 season. Final scene of Dialogues of the Carmelites, opera by Francis Poulenc. 1957 - Touring Club Italiano 04 1998.jpg:
+  VRT #2022090510003181 and CC BY-SA 4.0, TCI credit; permission template text
+  explicitly mentions maps, photographer unknown. Confirm scope for this photograph
+  before adding an exception.
+- Portrait of Samuel Barber LCCN2004662567.jpg: LOC Van Vechten notice,
+  author died 1964; integrity request and territorial rights need separate review.
+- Ralph Benatzky (1884-1957).jpg: Commons PD-anon-70-EU, pre-1929 photo;
+  evidence of first publication and US archive eligibility not established.
+- Recueil. "Jeanne d'Arc au bûcher" de Paul Claudel - btv1b10507568d (31 of 52).jpg:
+  BnF 1939 press clippings, PD-France only and no machine-readable author;
+  do not assume public-domain status worldwide or identify it as a production photo.
+Use no remote fallback; do not publish any of the above until adequate evidence
+or an explicitly reviewed safe alternative is available. No production changes.
