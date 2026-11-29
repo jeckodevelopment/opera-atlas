@@ -6,6 +6,17 @@ import shutil
 
 SITE=Path(__file__).resolve().parents[1]/"site"
 class AtlasHomeRefinementTests(unittest.TestCase):
+    def test_mobile_nearby_results_use_full_width_and_wrap_titles(self):
+        css=(SITE/"styles.css").read_text()
+        mobile=css.split("/* Mobile search results:",1)[1].split("/* Atlas redesign",1)[0]
+        self.assertIn(".atlas-home #events.events{grid-template-columns:minmax(0,1fr)",mobile)
+        self.assertIn(".atlas-home #events.events>.event{width:100%;max-width:none",mobile)
+        self.assertIn("overflow-wrap:anywhere",mobile)
+        self.assertIn("max-height:260px",mobile)
+        self.assertIn("flex-wrap:wrap",mobile)
+        self.assertIn("@media(max-width:350px)",mobile)
+        self.assertIn("grid-column:1;grid-row:2",mobile)
+        self.assertNotIn("scroll-snap",mobile)
     def test_small_calendars_and_dynamic_count(self):
         js=(SITE/"app.js").read_text()
         css=(SITE/"styles.css").read_text()
