@@ -11,12 +11,12 @@ import time
 from urllib.parse import urlsplit
 
 from scripts.prepare_atlas_media import ALLOWED_LICENSES, MAX_BYTES, MAX_EDGE, validate_raster
-from scripts.refresh_composer_portraits import atomic_json, LICENSES
+from scripts.refresh_composer_portraits import atomic_json
+from scripts.atlas_media_policy import CANONICAL, preserve_integrity, scope
 
 PREFIX = "/atlas/assets/images/media/"
 HASH = re.compile(r"[0-9a-f]{64}")
 GRACE = 30 * 86400
-CANONICAL = {v[0]: v[1] for v in LICENSES.values()}
 
 
 def read(path):
@@ -37,10 +37,18 @@ def secure_url(value, hosts):
     return url.scheme == "https" and url.netloc in hosts and not url.fragment
 
 
+def asset_name(record):
+    digest = record["sha256"]
+    ext = record.get("extension", "webp")
+    if not HASH.fullmatch(digest) or ext not in {"webp", "jpg", "png"} or record["path"] != PREFIX + digest + "." + ext:
+        raise ValueError("Invalid media path")
+    return digest + "." + ext
+
+
 def validate(record, folder, *, decode=True):
     digest = record["sha256"]
-    if not HASH.fullmatch(digest) or record["path"] != PREFIX + digest + ".webp":
-        raise ValueError("Invalid media path")
+    filename = asset_name(record)
+    extension = record.get("extension", "webp")
     if record["license"] not in ALLOWED_LICENSES or not all(record.get(k) for k in ("author", "credit", "modifications", "license_url")):
         raise ValueError("Missing rights information")
     if not secure_url(record["source_url"], {"commons.wikimedia.org"}) or not secure_url(record["original_url"], {"upload.wikimedia.org", "thumb.wikimedia.org"}):
@@ -49,16 +57,23 @@ def validate(record, folder, *, decode=True):
         raise ValueError("Invalid license link")
     if record["license"] == "Public Domain" and not (record["license_url"] == "https://creativecommons.org/publicdomain/mark/1.0/" or record["license_url"] == record["source_url"]):
         raise ValueError("Invalid public domain evidence")
-    if not all(isinstance(record.get(k), int) and 0 < record[k] <= MAX_EDGE for k in ("width", "height")):
+    integrity = preserve_integrity(record["license"])
+    if record.get("usage_scope", scope(record["license"])) != scope(record["license"]):
+        raise ValueError("Invalid usage scope")
+    if integrity and (digest != record.get("original_sha256") or record["modifications"] != "Original bytes preserved; no modification."):
+        raise ValueError("Integrity-restricted asset changed")
+    if not all(isinstance(record.get(k), int) and 0 < record[k] for k in ("width", "height")):
         raise ValueError("Invalid media dimensions")
-    path = folder / "assets/images/media" / (digest + ".webp")
+    if record["width"] * record["height"] > 24_000_000 or (not integrity and max(record["width"], record["height"]) > MAX_EDGE):
+        raise ValueError("Invalid media dimensions")
+    path = folder / "assets/images/media" / filename
     if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= MAX_BYTES:
         raise ValueError("Missing or unsafe media file")
     payload = path.read_bytes()
     if len(payload) != record["bytes"] or hashlib.sha256(payload).hexdigest() != digest:
         raise ValueError("Media digest mismatch")
     if decode:
-        validate_raster(payload, "webp")
+        validate_raster(payload, extension)
     return path
 
 
@@ -102,18 +117,18 @@ def promote(bundle, archive, *, now=None):
     assets = archive / "assets/images/media"
     assets.mkdir(parents=True, exist_ok=True)
     for name, record in selected.items():
-        target = assets / (record["sha256"] + ".webp")
+        target = assets / asset_name(record)
         source = sources[name]
         if source != target:
             if target.exists():
                 validate(record, archive, decode=False)
             else:
                 shutil.copyfile(source, target)
-    wanted = {v["sha256"] + ".webp" for v in selected.values()}
+    wanted = {asset_name(v) for v in selected.values()}
     # Delete only digests present in the previous authoritative manifest.
-    obsolete = {v["sha256"] + ".webp" for v in prior.values()} - wanted
+    obsolete = {asset_name(v) for v in prior.values()} - wanted
     for filename in obsolete:
-        if not re.fullmatch(r"[0-9a-f]{64}\.webp", filename):
+        if not re.fullmatch(r"[0-9a-f]{64}\.(webp|jpg|png)", filename):
             raise ValueError("Invalid prior media path")
         (assets / filename).unlink(missing_ok=True)
     atomic_json(archive / "media-manifest.json", {"schema_version": 1, "policy": "webp-v1", "entries": selected})

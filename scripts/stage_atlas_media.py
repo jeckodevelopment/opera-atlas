@@ -17,6 +17,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 from urllib.error import HTTPError, URLError
 
 from scripts.refresh_composer_portraits import COMMONS, commons_portrait, atomic_json
+from scripts.atlas_media_policy import POLICY_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8_000_000
@@ -246,6 +247,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
         ext = old.get("extension", "")
         cached = output / f"{digest}.{ext}"
         if (freshness_seconds and old.get("status") == "staged"
+                and (old.get("policy_version") == POLICY_VERSION or validator is None)
                 and (old.get("source_version") or validator is None)
                 and 0 <= now - old.get("checked_at", 0) < freshness_seconds
                 and re.fullmatch(r"[0-9a-f]{64}", digest) and ext in {"jpg", "png", "webp"}
@@ -283,7 +285,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
 
         try:
             if review is commons_portrait:
-                rights, reason = review({"name": name}, "Q1", name, metadata_call, audit=rights_audit)
+                rights, reason = review({"name": name}, "Q1", name, metadata_call, audit=rights_audit, atlas=True)
             else:
                 rights, reason = review({"name": name}, "Q1", name, metadata_call)
             if rights_audit:
@@ -345,7 +347,7 @@ def stage(root, output, limit, *, review=commons_portrait, download=read_remote,
             entry.update(status="staged", checked_at=now, last_attempt=sequence + attempted, origins=candidates["commons"][name],
                          source_url=rights["source_url"], original_url=url, source_version=version,
                          rendition="thumbnail" if url == rights["url"] else "original", attempts=attempts,
-                         rights_audit=rights_audit,
+                         rights_audit=rights_audit, policy_version=POLICY_VERSION,
                          author=rights["author"], license=rights["license"],
                          license_url=rights["license_url"], credit=rights["credit"],
                          rights_evidence=rights.get("rights_evidence"),

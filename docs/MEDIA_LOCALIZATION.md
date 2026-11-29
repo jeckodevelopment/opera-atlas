@@ -92,3 +92,22 @@ images require separate permission/alternative or local placeholder.
 Five source-reviewed alternative Commons images are queued (Arena, Bolzano,
 Catania, Fenice, Bellini); no canonical reference changes yet. Even a staged
 alternative must be reviewed for exact identity and attribution.
+
+## Phase 6 — Atlas noncommercial licensing
+
+Atlas is free, cultural, noncommercial and advertising-free. The Atlas-only
+policy admits PD, CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND
+and CC BY-NC-ND with matching canonical license evidence. NC and SA conditions
+remain attached to assets; ND originals are preserved byte-for-byte and
+validated. The generic Joomla verified_image policy is not broadened.
+Historical anonymous documents are admitted only with combined territorial
+public-domain evidence and no other restriction; unknown attribution is
+explicitly recorded. Wikimedia Commons generally excludes NC/ND-only media;
+external sources must be reviewed individually. Site-specific permissions
+must not automatically imply public Git redistribution. Quirinale permits
+public-interest noncommercial reproduction with integrity and source credit;
+Palermo generally applies CC BY 4.0 excluding third-party content. Those
+external cases still require a separate pinned source acquisition workflow.
+Credits: existing footer link on every page; no card overlays; detailed
+image attribution below images on detail pages; full generated credits page.
+No OVH deployment or frontend switch yet. One final cutover after residual audit.

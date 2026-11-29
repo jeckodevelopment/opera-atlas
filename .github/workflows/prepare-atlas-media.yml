@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/stage_atlas_media.py'
+      - 'scripts/atlas_media_policy.py'
+      - 'scripts/refresh_composer_portraits.py'
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
       - 'data/media-replacement-candidates.json'
@@ -18,12 +20,15 @@ on:
   pull_request:
     paths:
       - 'scripts/stage_atlas_media.py'
+      - 'scripts/atlas_media_policy.py'
+      - 'scripts/refresh_composer_portraits.py'
       - 'scripts/prepare_atlas_media.py'
       - 'scripts/audit_atlas_media.py'
       - 'data/media-replacement-candidates.json'
       - 'scripts/archive_atlas_media.py'
       - 'tests/test_prepare_atlas_media.py'
       - 'tests/test_audit_atlas_media.py'
+      - 'tests/test_policy_atlas_media.py'
       - 'tests/test_archive_atlas_media.py'
       - '.github/workflows/prepare-atlas-media.yml'
 permissions:
