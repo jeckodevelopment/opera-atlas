@@ -29,3 +29,11 @@ I mockup sono riferimenti visivi e non fonti di dati. Nessuna cifra, data, fotog
 - Collegamenti interni alle sezioni effettivamente disponibili, calendario e fonti esistenti preservati. Conteggio opera limitato alle recite future annunciate/confermate.
 - Contesto compositore da integration index con ID canonici, opere correlate e indicazione delle opere con recite future; nessuna biografia dedotta. Ritratti solo se disponibili come asset locali e corredati di fonte. Il pannello è opzionale e non blocca la scheda.
 - Stile comune titoli, schede produzioni e foto panoramiche dei teatri. La pagina autonoma compositore e il redesign strutturale delle altre tipologie sono ancora da realizzare. Collaudo visivo e disponibilità dell'indice localizzato da verificare sul sito.
+
+## Lotto 2B – compositori, teatri, festival e produzioni
+
+- Schede autonome compositore con URL `detail.html?type=composer&key=<id canonico>`, accessibili dalle schede opera, elenco del repertorio e rappresentazioni future attive (incluse le componenti di programmi). Non sono ancora route prerenderizzate. L'indice pubblico di integrazione viene validato, con fallback al JSON canonico su GitHub se la copia locale non è disponibile. Nessuna biografia inventata; immagini solo da asset locali con fonte. Le URL dell'indice di integrazione rimangono invariate fino alla verifica della nuova route in produzione.
+- Teatro: copertina panoramica, titolo, accessi a mappa e sito ufficiale solo quando verificati, storia e programma; conservati i collegamenti e l'indicazione di calendario non acquisito.
+- Festival: scheda permanente con copertina, città e programma delle sole recite future attive; mantenuti redirect delle edizioni e crediti fotografici.
+- Produzioni, programmi e coproduzioni: manifesto non ritagliato, titolo, intervallo di date e accesso alle recite; calendario e collegamenti alle fonti invariati.
+- Directory e In scena: identità cromatica e tipografica comune; il redesign specifico delle liste, dei filtri e delle navigazioni resta da completare. Collaudo visuale e verifica effettiva dell'indice e dei ritratti in produzione restano necessari.
