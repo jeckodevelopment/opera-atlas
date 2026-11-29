@@ -47,3 +47,16 @@ then wire the validated bundle into the existing incremental SFTP deployment,
 frontend/SEO and Joomla with local fallback. GitHub cache is not an authoritative
 long-term archive; production deployment will need a durable last-known-good
 asset policy and must not delete assets on an incomplete acquisition.
+
+## Recovery after first live acquisition
+
+Run 46209414184 produced 103 ready WebP assets, with 119 HTTP errors, one
+validation error, twenty rights-review cases and two invalid raster decodes.
+Phase 3 records the HTTP status and stage (API or binary acquisition), requests
+a 960-pixel Commons rendition and falls back to the same rights-verified original
+only when its reported format and size meet the raster policy. Redirects remain
+restricted to the exact allowed HTTPS hosts. Transient requests receive a bounded
+retry; permanent failures do not. Decoding is checked before staging, including
+cached images. Source SHA-1 or timestamp is recorded to detect replacement at
+the same URL on periodic revalidation. Legacy cache records lacking this
+revision are rechecked once. Rights policy remains unchanged.
