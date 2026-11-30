@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-30T00:12:13+00:00",
+  "checked_at": "2026-11-30T00:45:32+00:00",
   "scope": "national",
   "attempted": 25,
   "outcomes": [
@@ -40,9 +40,8 @@
     },
     {
       "candidate_id": "oa-index-2583140715d654277a2b",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-a4402559616047a0367b",
@@ -61,21 +60,18 @@
     },
     {
       "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-535b054411d3b3c9ea01",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-70313ef8895b42a91a5b",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
@@ -84,9 +80,8 @@
     },
     {
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
@@ -100,9 +95,8 @@
     },
     {
       "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
@@ -121,15 +115,13 @@
     },
     {
       "candidate_id": "oa-index-d1c1b3127d4e683424be",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-e44f89c2a6d468342e8a",
