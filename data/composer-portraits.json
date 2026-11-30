@@ -488,6 +488,22 @@
       "verified": true,
       "wikidata_id": "Q202303"
     },
+    "oa-c-000038": {
+      "alt": "Giovanni Sollima con i partecipanti al festival di masterclass Màsterà Muzyki, Mosca, 15 novembre 2013 — fotografia di gruppo",
+      "author": "Olga Gosh",
+      "commons_file": "Мастера Музыки 2013.jpg",
+      "credit": "Olga Gosh — Wikimedia Commons — CC BY-SA 4.0",
+      "identity_evidence": "commons_caption_and_structured_depicts_Q585101",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "media_kind": "documentary_photo",
+      "reviewed_on": "2026-11-29",
+      "rights_evidence": "commons_license_metadata_editorial_review",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0_%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B8_2013.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0_%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B8_2013.jpg",
+      "verified": true,
+      "wikidata_id": "Q585101"
+    },
     "oa-c-000039": {
       "alt": "Prima pagina della partitura autografa di Boabdil, re di Granata (1827), Giuseppe Balducci — non ritratto",
       "author": "Giuseppe Balducci",
@@ -812,6 +828,7 @@
       "alt": "Ralph Benatzky con la moglie Melanie Hoffmann, circa 1935 — fotografia storica di coppia",
       "author": "Edith Barakovich",
       "credit": "Edith Barakovich — Wien Museum, inv. 209985 — CC0",
+      "identity_evidence": "museum_catalogue_object_987545",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "media_kind": "documentary_photo",
@@ -821,8 +838,7 @@
       "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
       "url": "https://sammlung.wienmuseum.at/images/objects/987545/595843_full.jpg",
       "verified": true,
-      "wikidata_id": "Q213592",
-      "identity_evidence": "museum_catalogue_object_987545"
+      "wikidata_id": "Q213592"
     },
     "oa-c-000062": {
       "alt": "Ritratto di Richard Strauss",
@@ -970,22 +986,6 @@
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/960px-Wolfgang-amadeus-mozart_1.jpg",
       "verified": true,
       "wikidata_id": "Q254"
-    },
-    "oa-c-000038": {
-      "alt": "Giovanni Sollima con i partecipanti al festival di masterclass Màsterà Muzyki, Mosca, 15 novembre 2013 — fotografia di gruppo",
-      "author": "Olga Gosh",
-      "commons_file": "Мастера Музыки 2013.jpg",
-      "credit": "Olga Gosh — Wikimedia Commons — CC BY-SA 4.0",
-      "identity_evidence": "commons_caption_and_structured_depicts_Q585101",
-      "license": "CC-BY-SA-4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "media_kind": "documentary_photo",
-      "reviewed_on": "2026-11-29",
-      "rights_evidence": "commons_license_metadata_editorial_review",
-      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0_%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B8_2013.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0_%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B8_2013.jpg",
-      "verified": true,
-      "wikidata_id": "Q585101"
     }
   },
   "schema_version": 1
