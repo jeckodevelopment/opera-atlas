@@ -1,16 +1,21 @@
 {
-  "checked_at": "2026-11-29T19:25:19+00:00",
+  "checked_at": "2026-11-30T00:12:13+00:00",
   "groups": [
     {
       "candidate_ids": [
+        "oa-index-1dd93cb76e66a1b616a1",
         "oa-index-adcaf50673c64d4d07c9"
       ],
       "category": "new_work_candidate",
       "composer": "Silvia Colasanti",
       "exact_title_matches": [],
       "possible_canonical_match": null,
-      "recite_observed": 1,
+      "recite_observed": 2,
       "sources": [
+        {
+          "source_key": "haydn-rolling-opera",
+          "url": "https://www.haydn.it/eventi/anna-a-2"
+        },
         {
           "source_key": "haydn-rolling-opera",
           "url": "https://www.haydn.it/eventi/anna-a"
@@ -23,12 +28,12 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 1,
+    "candidates_checked": 5,
     "candidates_without_facts": 0,
-    "facts_examined": 1,
-    "facts_resolved": 0,
+    "facts_examined": 11,
+    "facts_resolved": 9,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 1,
+    "unmatched_facts": 2,
     "unmatched_groups": 1
   },
   "truncated": false
