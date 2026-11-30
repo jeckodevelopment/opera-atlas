@@ -1,0 +1,1429 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "method": "exact official-website hostname match; unverified candidates only",
+  "warning": "Neither a successful current scan nor a matching hostname proves historical 2026 coverage.",
+  "inventory_venues": 74,
+  "configured_source_indexes": 88,
+  "venues": [
+    {
+      "venue_id": "oa-v-000001",
+      "venue": "Teatro Regio di Torino",
+      "city": "Torino",
+      "official_website": "https://www.teatroregio.torino.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000002",
+      "venue": "Teatro Sociale",
+      "city": "Como",
+      "official_website": "https://teatrosocialecomo.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000003",
+      "venue": "Teatro Fraschini",
+      "city": "Pavia",
+      "official_website": "https://www.teatrofraschini.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000004",
+      "venue": "Teatro Grande",
+      "city": "Brescia",
+      "official_website": "https://www.teatrogrande.it/",
+      "source_leads": [
+        {
+          "source_key": "teatro-grande-opera-2026",
+          "calendar_url": "https://teatrogrande.it/it",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000005",
+      "venue": "Teatro Ponchielli",
+      "city": "Cremona",
+      "official_website": "https://www.teatroponchielli.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000006",
+      "venue": "Teatro alla Scala",
+      "city": "Milano",
+      "official_website": "https://www.teatroallascala.org/",
+      "source_leads": [
+        {
+          "source_key": "scala-season-2026-27",
+          "calendar_url": "https://www.teatroallascala.org/it/stagione/2026-2027/index.html",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000007",
+      "venue": "Arena di Verona",
+      "city": "Verona",
+      "official_website": "https://www.arena.it/",
+      "source_leads": [
+        {
+          "source_key": "arena-festival-2027",
+          "calendar_url": "https://www.arena.it/arena-opera-festival/spettacoli/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "filarmonico-verona-opera-2027",
+          "calendar_url": "https://www.arena.it/teatro-filarmonico-verona/spettacoli-prossima-stagione/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "filarmonico-verona-rolling-opera",
+          "calendar_url": "https://www.arena.it/prossime-stagioni/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000008",
+      "venue": "Teatro La Fenice",
+      "city": "Venezia",
+      "official_website": "https://www.teatrolafenice.it/",
+      "source_leads": [
+        {
+          "source_key": "fenice-opera-2026-27",
+          "calendar_url": "https://www.teatrolafenice.it/event-category/opera-2026-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000009",
+      "venue": "Teatro Massimo",
+      "city": "Palermo",
+      "official_website": "https://www.teatromassimo.it/",
+      "source_leads": [
+        {
+          "source_key": "massimo-season-2026-27",
+          "calendar_url": "https://www.teatromassimo.it/la-stagione-2026-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000010",
+      "venue": "Teatro Regio di Parma",
+      "city": "Parma",
+      "official_website": "https://teatroregioparma.it/",
+      "source_leads": [
+        {
+          "source_key": "parma-opera-2027",
+          "calendar_url": "https://teatroregioparma.it/categoria-spettacoli/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "festival-verdi-rolling",
+          "calendar_url": "https://teatroregioparma.it/categoria-spettacoli/edizione-27-festival-verdi/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000011",
+      "venue": "Teatro Coccia",
+      "city": "Novara",
+      "official_website": "https://www.fondazioneteatrococcia.it/",
+      "source_leads": [
+        {
+          "source_key": "coccia-novara-opera-2027",
+          "calendar_url": "https://www.fondazioneteatrococcia.it/spettacoli.html",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "coccia-novara-rolling-opera",
+          "calendar_url": "https://www.fondazioneteatrococcia.it/spettacoli_opera_danza_concerti.html",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000012",
+      "venue": "Teatro Donizetti",
+      "city": "Bergamo",
+      "official_website": "https://www.teatrodonizetti.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000013",
+      "venue": "Teatro Valli",
+      "city": "Reggio Emilia",
+      "official_website": "https://www.iteatri.re.it/",
+      "source_leads": [
+        {
+          "source_key": "reggio-valli-opera-2026-27",
+          "calendar_url": "https://www.iteatri.re.it/tipo/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000014",
+      "venue": "Teatro Dante Alighieri",
+      "city": "Ravenna",
+      "official_website": "https://comune.ravenna.it/vivere-il-comune/luoghi/teatro/teatro-dante-alighieri/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000015",
+      "venue": "Teatro Alfieri",
+      "city": "Asti",
+      "official_website": "https://www.teatroalfieriasti.it/",
+      "source_leads": [
+        {
+          "source_key": "asti-alfieri-rolling-opera",
+          "calendar_url": "https://www.teatroalfieriasti.it/events/categoria/fuori-abbonamento/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000016",
+      "venue": "Teatro Carlo Felice",
+      "city": "Genova",
+      "official_website": "https://www.carlofelice.it/",
+      "source_leads": [
+        {
+          "source_key": "carlo-felice-season-2026-27",
+          "calendar_url": "https://www.carlofelice.it/rassegna-stagione-opera-danza-musical-2026-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000017",
+      "venue": "Teatro Gabriello Chiabrera",
+      "city": "Savona",
+      "official_website": "https://www.comune.savona.it/it/vivere/teatro-gabriello-chiabrera",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000018",
+      "venue": "Teatro Lirico Giuseppe Verdi",
+      "city": "Trieste",
+      "official_website": "https://www.teatroverdi-trieste.com/",
+      "source_leads": [
+        {
+          "source_key": "verdi-trieste-season-2026-27",
+          "calendar_url": "https://www.teatroverdi-trieste.com/it/calendario-spettacoli/?a=0&t=lirica",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000019",
+      "venue": "Teatro Filarmonico",
+      "city": "Verona",
+      "official_website": "https://www.arena.it/teatro-filarmonico-verona/",
+      "source_leads": [
+        {
+          "source_key": "arena-festival-2027",
+          "calendar_url": "https://www.arena.it/arena-opera-festival/spettacoli/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "filarmonico-verona-opera-2027",
+          "calendar_url": "https://www.arena.it/teatro-filarmonico-verona/spettacoli-prossima-stagione/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "filarmonico-verona-rolling-opera",
+          "calendar_url": "https://www.arena.it/prossime-stagioni/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000020",
+      "venue": "Teatro Comunale Mario del Monaco",
+      "city": "Treviso",
+      "official_website": "https://artbonus.gov.it/teatri-e-umaneimo-latino-spa-%28teatro-comunale-mario-del-monaco%29.html",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000021",
+      "venue": "Teatro Verdi",
+      "city": "Padova",
+      "official_website": "https://www.teatrostabileveneto.it/teatro-verdi-padova",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000022",
+      "venue": "Teatro Sociale",
+      "city": "Rovigo",
+      "official_website": "https://www.visitrovigo.it/it/scopri-la-citt%C3%A0/i-musei/teatro-sociale",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000023",
+      "venue": "Teatro Comunale di Bolzano",
+      "city": "Bolzano",
+      "official_website": "https://www.haydn.it/",
+      "source_leads": [
+        {
+          "source_key": "haydn-rolling-opera",
+          "calendar_url": "https://www.haydn.it/eventi/area/opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000024",
+      "venue": "Teatro Sociale",
+      "city": "Trento",
+      "official_website": "https://www.haydn.it/",
+      "source_leads": [
+        {
+          "source_key": "haydn-rolling-opera",
+          "calendar_url": "https://www.haydn.it/eventi/area/opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000025",
+      "venue": "Teatro Comunale di Bologna",
+      "city": "Bologna",
+      "official_website": "https://www.tcbo.it/",
+      "source_leads": [
+        {
+          "source_key": "bologna-comunale-opera-2026",
+          "calendar_url": "https://www.tcbo.it/stagione-presente/?_tipo=opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "bologna-comunale-opera-2027",
+          "calendar_url": "https://www.tcbo.it/stagione-futura/?_tipo=opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000027",
+      "venue": "Teatro Municipale",
+      "city": "Piacenza",
+      "official_website": "https://teatripiacenza.it/fondazione/spazi-luoghi/teatro-municipale/",
+      "source_leads": [
+        {
+          "source_key": "piacenza-opera-2026-27",
+          "calendar_url": "https://teatripiacenza.it/stagioni/stagione-26-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000028",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "city": "Modena",
+      "official_website": "https://www.teatrocomunalemodena.it/",
+      "source_leads": [
+        {
+          "source_key": "modena-teatro-opera-2026-27",
+          "calendar_url": "https://www.teatrocomunalemodena.it/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000029",
+      "venue": "Teatro Comunale Claudio Abbado",
+      "city": "Ferrara",
+      "official_website": "https://cartellone.emiliaromagnacultura.it/it/rassegna/opera-danza-2026-2027/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000030",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "city": "Firenze",
+      "official_website": "https://www.maggiofiorentino.com/",
+      "source_leads": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "calendar_url": "https://www.maggiofiorentino.com/calendario/2027/01/opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000031",
+      "venue": "Teatro del Giglio Giacomo Puccini",
+      "city": "Lucca",
+      "official_website": "https://www.teatrodelgigliogiacomopuccini.it/it/",
+      "source_leads": [
+        {
+          "source_key": "giglio-lucca-opera-2026-27",
+          "calendar_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000032",
+      "venue": "Teatro Verdi",
+      "city": "Pisa",
+      "official_website": "https://www.comune.pisa.it/Vivere-il-Comune/Luoghi/Teatro-Verdi",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000033",
+      "venue": "Teatro Goldoni",
+      "city": "Livorno",
+      "official_website": "https://www.goldoniteatro.it/",
+      "source_leads": [
+        {
+          "source_key": "goldoni-livorno-dido-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-rolling-lirica",
+          "calendar_url": "https://www.goldoniteatro.it/tipo-spettacolo/lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-otello-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-elisir-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000034",
+      "venue": "Gran Teatro Giacomo Puccini",
+      "city": "Torre del Lago Puccini",
+      "official_website": "https://www.puccinimuseum.org/giacomo-puccini/i-luoghi/gran-teatro-allaperto-giacomo-puccini/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000035",
+      "venue": "Teatro delle Muse",
+      "city": "Ancona",
+      "official_website": "https://www.fondazionemuse.org/teatro-delle-muse/",
+      "source_leads": [
+        {
+          "source_key": "ancona-elisir-opera-2026",
+          "calendar_url": "https://www.fondazionemuse.org/stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "ancona-cavalleria-program-2026",
+          "calendar_url": "https://www.fondazionemuse.org/stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "ancona-opera-season-2027",
+          "calendar_url": "https://www.fondazionemuse.org/stagione-lirica-2027/",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000036",
+      "venue": "Arena Sferisterio",
+      "city": "Macerata",
+      "official_website": "https://www.sferisterio.it/",
+      "source_leads": [
+        {
+          "source_key": "macerata-festival-2027",
+          "calendar_url": "https://www.sferisterio.it/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "macerata-festival-rolling",
+          "calendar_url": "https://www.sferisterio.it/macerata-opera-festival-2027",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000037",
+      "venue": "Teatro Giovan Battista Pergolesi",
+      "city": "Jesi",
+      "official_website": "https://www.fondazionepergolesispontini.com/teatro-g-b-pergolesi-jesi/",
+      "source_leads": [
+        {
+          "source_key": "jesi-trittico-opera-2026",
+          "calendar_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "jesi-don-pasquale-opera-2026",
+          "calendar_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "jesi-esecuzione-opera-2026",
+          "calendar_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "jesi-nabucco-opera-2026",
+          "calendar_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "jesi-opera-season-2027",
+          "calendar_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2027/",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000038",
+      "venue": "Teatro Gioachino Rossini",
+      "city": "Pesaro",
+      "official_website": "https://www.comune.pesaro.pu.it/cultura/teatri-arene-e-spazi-per-la-musica/teatri/teatro-rossini/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000039",
+      "venue": "Teatro Nuovo Gian Carlo Menotti",
+      "city": "Spoleto",
+      "official_website": "https://www.comune.spoleto.pg.it/it/vivere/730770",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000040",
+      "venue": "Teatro dell'Opera di Roma",
+      "city": "Roma",
+      "official_website": "https://www.operaroma.it/",
+      "source_leads": [
+        {
+          "source_key": "opera-roma-season-2026-27",
+          "calendar_url": "https://www.operaroma.it/genre/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000041",
+      "venue": "Teatro di San Carlo",
+      "city": "Napoli",
+      "official_website": "https://www.teatrosancarlo.it/",
+      "source_leads": [
+        {
+          "source_key": "napoli-san-carlo-rolling-opera",
+          "calendar_url": "https://www.teatrosancarlo.it/spettacoli/",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000042",
+      "venue": "Teatro Municipale Giuseppe Verdi",
+      "city": "Salerno",
+      "official_website": "https://cultura.comune.salerno.it/luoghi/teatro-municipale-giuseppe-verdi/",
+      "source_leads": [
+        {
+          "source_key": "salerno-verdi-opera-2026",
+          "calendar_url": "https://cultura.comune.salerno.it/teatro-verdi/la-stagione/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "salerno-verdi-rolling-opera",
+          "calendar_url": "https://cultura.comune.salerno.it/teatro-verdi/la-stagione/",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000043",
+      "venue": "Teatro Petruzzelli",
+      "city": "Bari",
+      "official_website": "https://www.fondazionepetruzzelli.it/",
+      "source_leads": [
+        {
+          "source_key": "petruzzelli-opera-2026",
+          "calendar_url": "https://www.fondazionepetruzzelli.it/opera-e-balletto-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "petruzzelli-opera-2027",
+          "calendar_url": "https://www.fondazionepetruzzelli.it/opera-e-balletto-2027/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000044",
+      "venue": "Palazzo Ducale di Martina Franca",
+      "city": "Martina Franca",
+      "official_website": "https://www.festivaldellavalleditria.it/programma-2026",
+      "source_leads": [
+        {
+          "source_key": "martina-valle-itria-2026",
+          "calendar_url": "https://www.festivaldellavalleditria.it/programma-2026",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000045",
+      "venue": "Teatro Marrucino",
+      "city": "Chieti",
+      "official_website": "https://comune.chieti.it/amministrazione/unita_organizzativa/teatro-marrucino/",
+      "source_leads": [
+        {
+          "source_key": "chieti-marrucino-lirica-2026",
+          "calendar_url": "https://comune.chieti.it/novita/presentata-la-stagione-lirica-2026-del-teatro-marrucino-tra-tradizione-innovazione-e-celebrazioni-culturali/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "chieti-marrucino-season-2027",
+          "calendar_url": "https://comune.chieti.it/?s=stagione+lirica+2027+marrucino",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000046",
+      "venue": "Teatro Massimo Bellini",
+      "city": "Catania",
+      "official_website": "https://www.teatromassimobellini.it/",
+      "source_leads": [
+        {
+          "source_key": "bellini-catania-opera-2026-27",
+          "calendar_url": "https://www.teatromassimobellini.it/opere-e-balletto/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000047",
+      "venue": "Teatro Vittorio Emanuele",
+      "city": "Messina",
+      "official_website": "https://www.teatrovittorioemanuele.it/",
+      "source_leads": [
+        {
+          "source_key": "messina-vittorio-opera-2026-27",
+          "calendar_url": "https://www.teatrovittorioemanuele.it/event_listing_type/opera-26-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000048",
+      "venue": "Teatro Giuseppe Di Stefano",
+      "city": "Trapani",
+      "official_website": "https://www.lugliomusicale.it/",
+      "source_leads": [
+        {
+          "source_key": "trapani-luglio-musicale-2026",
+          "calendar_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000049",
+      "venue": "Teatro Lirico di Cagliari",
+      "city": "Cagliari",
+      "official_website": "https://www.liricocagliari.it/",
+      "source_leads": [
+        {
+          "source_key": "lirico-cagliari-opera-2027",
+          "calendar_url": "https://www.liricocagliari.it/categoria-evento/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000050",
+      "venue": "Teatro Comunale di Sassari",
+      "city": "Sassari",
+      "official_website": "https://www.marialisadecarolis.it/",
+      "source_leads": [
+        {
+          "source_key": "sassari-de-carolis-opera-2026",
+          "calendar_url": "https://www.marialisadecarolis.it/opere-liriche.aspx",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "sassari-de-carolis-rolling-opera",
+          "calendar_url": "https://www.marialisadecarolis.it/opere-liriche.aspx",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000051",
+      "venue": "Teatro Politeama Greco",
+      "city": "Lecce",
+      "official_website": "https://www.politeamagreco.it/",
+      "source_leads": [
+        {
+          "source_key": "lecce-politeama-opera-2026",
+          "calendar_url": "https://www.politeamagreco.it/programmazione.asp?categoria=1",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000052",
+      "venue": "Teatro Apollo",
+      "city": "Lecce",
+      "official_website": "https://www.comune.lecce.it/aree-tematiche/cultura-e-tempo-libero/servizi-comunali/utilizzo-teatri-paisiello-apollo",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000053",
+      "venue": "Teatro Auditorium Manzoni",
+      "city": "Bologna",
+      "official_website": "https://www.tcbo.it/il-teatro/teatroauditorimmanzoni/",
+      "source_leads": [
+        {
+          "source_key": "bologna-comunale-opera-2026",
+          "calendar_url": "https://www.tcbo.it/stagione-presente/?_tipo=opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "bologna-comunale-opera-2027",
+          "calendar_url": "https://www.tcbo.it/stagione-futura/?_tipo=opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000021",
+      "venue": "Teatro Malibran",
+      "city": "Venezia",
+      "official_website": "https://www.teatrolafenice.it/",
+      "source_leads": [
+        {
+          "source_key": "fenice-opera-2026-27",
+          "calendar_url": "https://www.teatrolafenice.it/event-category/opera-2026-27/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000054",
+      "venue": "Teatro Goldoni",
+      "city": "Firenze",
+      "official_website": "https://www.maggiofiorentino.com/teatri-2/",
+      "source_leads": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "calendar_url": "https://www.maggiofiorentino.com/calendario/2027/01/opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000055",
+      "venue": "Teatro Valle Franca Valeri",
+      "city": "Roma",
+      "official_website": "https://www.teatrodiroma.net/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000056",
+      "venue": "Teatro Nazionale",
+      "city": "Roma",
+      "official_website": "https://www.operaroma.it/",
+      "source_leads": [
+        {
+          "source_key": "opera-roma-season-2026-27",
+          "calendar_url": "https://www.operaroma.it/genre/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000030",
+      "venue": "Teatro Sangiorgi",
+      "city": "Catania",
+      "official_website": "https://www.teatromassimobellini.it/il-teatro-sangiorgi/",
+      "source_leads": [
+        {
+          "source_key": "bellini-catania-opera-2026-27",
+          "calendar_url": "https://www.teatromassimobellini.it/opere-e-balletto/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000031",
+      "venue": "Teatro Ariosto",
+      "city": "Reggio Emilia",
+      "official_website": "https://www.iteatri.re.it/scoprire-il-teatro-ariosto/",
+      "source_leads": [
+        {
+          "source_key": "reggio-valli-opera-2026-27",
+          "calendar_url": "https://www.iteatri.re.it/tipo/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000037",
+      "venue": "Teatro Sociale",
+      "city": "Bergamo",
+      "official_website": "https://www.teatrodonizetti.it/it/il-teatro-sociale-bergamo/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000057",
+      "venue": "Teatro Sociale di Mantova",
+      "city": "Mantova",
+      "official_website": "https://www.teatrosocialemantova.it/",
+      "source_leads": [
+        {
+          "source_key": "mantova-sociale-rolling-opera",
+          "calendar_url": "https://www.teatrosocialemantova.it/it-it/ricerca.aspx?fti=opera+lirica",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000058",
+      "venue": "Teatro Alfonso Rendano",
+      "city": "Cosenza",
+      "official_website": "https://www.teatrorendanocosenza.it/",
+      "source_leads": [
+        {
+          "source_key": "cosenza-rendano-rolling-opera",
+          "calendar_url": "https://www.teatrorendanocosenza.it/lirica-2/",
+          "last_scan_status": "unavailable_or_invalid",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000059",
+      "venue": "Teatro Olimpico",
+      "city": "Vicenza",
+      "official_website": "https://www.teatroolimpico.vicenza.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000060",
+      "venue": "Teatro all'Antica",
+      "city": "Sabbioneta",
+      "official_website": "https://www.comune.sabbioneta.mn.it/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000061",
+      "venue": "Teatro Antico di Taormina",
+      "city": "Taormina",
+      "official_website": "https://parchiarcheologici.regione.sicilia.it/taormina/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000062",
+      "venue": "Auditorium Scavolini",
+      "city": "Pesaro",
+      "official_website": "https://www.rossinioperafestival.it/luoghi/auditorium-scavolini/",
+      "source_leads": [
+        {
+          "source_key": "pesaro-rof-2026",
+          "calendar_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000052",
+      "venue": "Forte della Maddalena",
+      "city": "Alghero",
+      "official_website": "https://www.marialisadecarolis.it/",
+      "source_leads": [
+        {
+          "source_key": "sassari-de-carolis-opera-2026",
+          "calendar_url": "https://www.marialisadecarolis.it/opere-liriche.aspx",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "sassari-de-carolis-rolling-opera",
+          "calendar_url": "https://www.marialisadecarolis.it/opere-liriche.aspx",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000051",
+      "venue": "Piazza Goldoni",
+      "city": "Livorno",
+      "official_website": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
+      "source_leads": [
+        {
+          "source_key": "goldoni-livorno-dido-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-rolling-lirica",
+          "calendar_url": "https://www.goldoniteatro.it/tipo-spettacolo/lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-otello-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "goldoni-livorno-elisir-2026-27",
+          "calendar_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000056",
+      "venue": "Giardini di Palazzo Natta",
+      "city": "Novara",
+      "official_website": "https://www.fondazioneteatrococcia.it/",
+      "source_leads": [
+        {
+          "source_key": "coccia-novara-opera-2027",
+          "calendar_url": "https://www.fondazioneteatrococcia.it/spettacoli.html",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        },
+        {
+          "source_key": "coccia-novara-rolling-opera",
+          "calendar_url": "https://www.fondazioneteatrococcia.it/spettacoli_opera_danza_concerti.html",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000069",
+      "venue": "Chiostro del Carmine",
+      "city": "Martina Franca",
+      "official_website": "https://www.festivaldellavalleditria.it/programma-2026",
+      "source_leads": [
+        {
+          "source_key": "martina-valle-itria-2026",
+          "calendar_url": "https://www.festivaldellavalleditria.it/programma-2026",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-vd-000070",
+      "venue": "Teatro M° Tonino Pardo",
+      "city": "Trapani",
+      "official_website": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/",
+      "source_leads": [
+        {
+          "source_key": "trapani-luglio-musicale-2026",
+          "calendar_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": true,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000066",
+      "venue": "Teatro Giuseppe Verdi",
+      "city": "Busseto",
+      "official_website": "https://comune.busseto.pr.it/luoghi/2692046/teatro-giuseppe-verdi",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000068",
+      "venue": "Villa Pisani Bonetti",
+      "city": "Lonigo",
+      "official_website": "https://www.comune.lonigo.vi.it/vivere-il-comune/luoghi/villa-pisani-bonetti/",
+      "source_leads": [],
+      "source_review_status": "no_exact_host_candidate",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000072",
+      "venue": "Sanbàpolis",
+      "city": "Trento",
+      "official_website": "https://www.haydn.it/",
+      "source_leads": [
+        {
+          "source_key": "haydn-rolling-opera",
+          "calendar_url": "https://www.haydn.it/eventi/area/opera",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    },
+    {
+      "venue_id": "oa-v-000074",
+      "venue": "Circo Massimo",
+      "city": "Roma",
+      "official_website": "https://www.operaroma.it/",
+      "source_leads": [
+        {
+          "source_key": "opera-roma-season-2026-27",
+          "calendar_url": "https://www.operaroma.it/genre/opera/",
+          "last_scan_status": "success",
+          "last_attempt_at": "2026-11-30T08:10:54+00:00",
+          "year_2026_mentioned": false,
+          "association": "hostname_candidate_not_verified",
+          "full_2026_calendar_verified": false
+        }
+      ],
+      "source_review_status": "candidate_sources_to_review",
+      "2026_complete": null
+    }
+  ]
+}
