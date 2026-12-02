@@ -9,9 +9,10 @@
         "oa-c-000026",
         "oa-c-000040",
         "oa-c-000053",
-        "oa-c-000061"
+        "oa-c-000061",
+        "oa-c-000072"
       ],
-      "total": 71,
+      "total": 72,
       "with_image": 66
     },
     "unresolved_composer_works": [
@@ -38,10 +39,6 @@
       {
         "composer": "Lucia Ronchetti",
         "work_id": "oa-w-000147"
-      },
-      {
-        "composer": "Silvia Colasanti",
-        "work_id": "oa-w-000149"
       }
     ]
   },
@@ -1534,6 +1531,34 @@
       "title": "Zygmunt Krauze",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/zygmunt-krauze/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000072",
+      "image": null,
+      "source_reference": {
+        "identity_evidence": [
+          "https://www.federazionecemat.it/index.php?cat=comp&id=5.1&lg=it&pag=bio&wh=287",
+          "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/poesia-contro-il-potere-anna-a-intervista-silvia-colasanti.html",
+          "https://www.haydn.it/eventi/anna-a"
+        ],
+        "identity_status": "confirmed_by_named_sources",
+        "kind": "profile",
+        "media_candidates": [
+          "https://www.teatroallascala.org/static/upload/sil/silvia-colasanti.jpg"
+        ],
+        "media_review": "Ritratto nominativo della rivista del Teatro alla Scala; foto di Brescia e Amisano, utilizzo editoriale limitato al sito secondo le condizioni del teatro, non licenza aperta.",
+        "rights_status": "reuse_not_established",
+        "source": "Casa Ricordi — biografia ufficiale",
+        "source_url": "https://www.ricordi.com/it-IT/Composers/C/Colasanti-Silvia.aspx",
+        "usage": "external_link_only"
+      },
+      "subtitle": null,
+      "title": "Silvia Colasanti",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/silvia-colasanti/"
     },
     {
       "aliases": [],
@@ -4724,7 +4749,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000072"
+      ],
       "fallback_image": null,
       "id": "oa-w-000149",
       "image": null,
@@ -9958,7 +9985,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000072"
+      ],
       "fallback_image": null,
       "id": "oa-s-000374",
       "image": null,
@@ -10784,5 +10813,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "0c94522247ae7625403d5f9afdd94af28073bba6"
+  "source_revision": "e529ef4b936ec5bdd5cbb8b98a6bafcf49a41100"
 }
