@@ -6,6 +6,7 @@ canonical checks and saves the actual public programs feed atomically.
 """
 import unittest
 from pathlib import Path
+from scripts.catalog_finalize import commands_for
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=(
@@ -64,7 +65,8 @@ class CompositeProgramCheckpointOrderTests(unittest.TestCase):
         first=yml.index("python -m scripts.publish_programs")
         promotion=yml.index("python -m scripts.auto_catalogue")
         second=yml.index("python -m scripts.publish_programs",first+1)
-        check=yml.index("python -m scripts.publish_programs --check")
+        check=yml.index("python -m scripts.catalog_finalize --profile cached")
+        self.assertIn(("scripts.publish_programs", "--check"), commands_for("cached"))
         saved=yml.index("git add data/work-poster-evidence.json")
         self.assertLess(first,promotion)
         self.assertLess(promotion,second)

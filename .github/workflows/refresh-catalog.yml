@@ -421,34 +421,7 @@ jobs:
         run: python -m scripts.discovery_queue
       - name: Regenerate and verify editorial snapshot and canonical feed
         run: |
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          # Reconcile once more against the *final* canonical release, not
-          # only the pre-generation staging snapshot. Refresh both audit
-          # registries before deriving coverage and publication diagnostics.
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.work_identity_review
-          python -m scripts.publish_work_editorial
-          python -m scripts.publish_venue_directory
-          python -m scripts.sync_source_registry
-          python -m scripts.source_coverage
-          python -m scripts.recite_coverage
-          python -m scripts.source_automation
-          python -m scripts.catalogation_diagnostics
-          python -m scripts.candidate_publication_evidence
-          python -m scripts.sync_source_registry --check
-          python -m scripts.source_coverage --check
-          python -m scripts.recite_coverage --check
-          python -m scripts.source_automation --check
-          python -m scripts.catalogation_diagnostics --check
-          python -m scripts.candidate_publication_evidence --check
-          python -m scripts.build_verified_catalog --check
-          python -m scripts.publish_catalog_v2 --check
-          python -m scripts.publish_work_editorial --check
-          python -m scripts.publish_venue_directory --check
-          python -m scripts.publish_work_posters --check
-          python -m scripts.publish_programs --check
+          python -m scripts.catalog_finalize --profile acquisition
           python -m unittest discover -s tests -v
       # Read-only diagnostics also run when an earlier acquisition or final
       # validation step fails; no candidate is promoted by this report.
@@ -507,28 +480,7 @@ jobs:
           python -m scripts.auto_catalogue
           python -m scripts.publish_work_posters
           python -m scripts.publish_programs
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.work_identity_review
-          python -m scripts.publish_work_editorial
-          python -m scripts.publish_venue_directory
-          python -m scripts.sync_source_registry
-          python -m scripts.source_coverage
-          python -m scripts.recite_coverage
-          python -m scripts.source_automation
-          python -m scripts.catalogation_diagnostics
-          python -m scripts.candidate_publication_evidence
-          python -m scripts.discovery_queue
-          python -m scripts.editorial_review_queue
-          python -m scripts.venue_editorial_review_queue
-          python -m scripts.build_verified_catalog --check
-          python -m scripts.publish_catalog_v2 --check
-          python -m scripts.publish_work_editorial --check
-          python -m scripts.publish_venue_directory --check
-          python -m scripts.publish_work_posters --check
-          python -m scripts.publish_programs --check
+          python -m scripts.catalog_finalize --profile recovery
           python -m unittest discover -s tests -v
       - name: Explain checkpoint candidate blockers even after failure
         if: ${{ always() }}
