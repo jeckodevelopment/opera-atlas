@@ -428,6 +428,12 @@
       "name": "Zygmunt Krauze",
       "aliases": [],
       "url": null
+    },
+    {
+      "id": "oa-c-000072",
+      "name": "Silvia Colasanti",
+      "aliases": [],
+      "url": null
     }
   ],
   "work_composers": {
@@ -841,6 +847,9 @@
     ],
     "oa-w-000136": [
       "oa-c-000006"
+    ],
+    "oa-w-000149": [
+      "oa-c-000072"
     ]
   }
 }

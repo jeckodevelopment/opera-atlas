@@ -169,6 +169,19 @@
       "usage": "noncommercial_editorial_selection",
       "media_kind": "portrait",
       "preserve_integrity": true
+    },
+    "oa-c-000072": {
+      "name": "Silvia Colasanti",
+      "url": "https://www.teatroallascala.org/static/upload/sil/silvia-colasanti.jpg",
+      "alt": "Ritratto di Silvia Colasanti, 2023",
+      "source_url": "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/poesia-contro-il-potere-anna-a-intervista-silvia-colasanti.html",
+      "author": "Brescia e Amisano",
+      "credit": "Brescia e Amisano — Teatro alla Scala, intervista Poesia contro il potere",
+      "license": "Scala non-commercial education and editorial research terms",
+      "license_url": "https://www.teatroallascala.org/en/media/disclaimer.html",
+      "media_kind": "portrait",
+      "usage": "scala_noncommercial_editorial",
+      "preserve_integrity": true
     }
   }
 }

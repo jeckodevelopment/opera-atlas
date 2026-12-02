@@ -23,7 +23,7 @@ class RetainPublishedComposerMedia(unittest.TestCase):
             sftp = FakeSFTP(remote)
             sftp.mkdir("/atlas")
             cid = "oa-c-000002"
-            pin = media.RESIDUAL_EDITORIAL[0]
+            pin = next(p for p in media.RESIDUAL_EDITORIAL if p['id'] == cid)
             record = {k: v for k, v in pin.items() if k not in ("id", "registry", "collection", "mode")}
             record.update(author="Fixture author", credit="Fixture credit", alt="Fixture portrait",
                           name="Fixture", preserve_integrity=True, media_kind="portrait")

@@ -170,6 +170,20 @@ def load_editorial_media(root, composers):
                 and record.get("name") == composers[key]["name"], "Editorial image identity mismatch")
         require(all(isinstance(record.get(k), str) and record[k].strip() for k in fields),
                 "Missing editorial image fields")
+        if record["usage"] == "scala_noncommercial_editorial":
+            # The theatre permits non-commercial educational/research/press
+            # uses, not general redistribution. Restrict this exact image
+            # to the Atlas editorial site, never the public integration.
+            require(key == "oa-c-000072" and record["name"] == "Silvia Colasanti"
+                    and record["url"] == "https://www.teatroallascala.org/static/upload/sil/silvia-colasanti.jpg"
+                    and record["source_url"] == "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/poesia-contro-il-potere-anna-a-intervista-silvia-colasanti.html"
+                    and record["license_url"] == "https://www.teatroallascala.org/en/media/disclaimer.html"
+                    and record["license"] == "Scala non-commercial education and editorial research terms"
+                    and record["author"] == "Brescia e Amisano"
+                    and record["media_kind"] == "portrait"
+                    and record.get("preserve_integrity") is True,
+                    "Invalid Scala site-only portrait")
+            continue
         if record["usage"] == "noncommercial_editorial_selection":
             # Atlas-only selections are handled by the site's staging policy.
             # They are not approved integration images or reusable media.
