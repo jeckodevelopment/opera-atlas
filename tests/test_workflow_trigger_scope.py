@@ -1,6 +1,7 @@
 """The slow catalog and fast publisher must not rerun for diagnostics-only edits."""
 from pathlib import Path
 import unittest
+from tests.workflow_contracts import expand_catalog_commands
 
 ROOT = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 
@@ -57,7 +58,7 @@ class TriggerScopeTests(unittest.TestCase):
         # Regeneration must precede the consistency assertion, otherwise
         # refresh aborts before it can acquire and publish the new catalog.
         workflow=(ROOT / "refresh-catalog.yml").read_text(encoding="utf-8")
-        header=workflow.split(
+        header=expand_catalog_commands(workflow).split(
             "      - name: Validate current public catalog before acquisition",1)[1]
         validation=header.split("      - name: Collect San Carlo secondary candidates",1)[0]
         regenerate="python -m scripts.reconcile_published_candidates\n"

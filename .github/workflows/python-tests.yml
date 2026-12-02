@@ -18,14 +18,6 @@ jobs:
         run: python -m pip install 'Pillow==12.0.0'
       - name: Unit tests
         run: |
-          # Source-bound composite evidence may have been checkpointed since
-          # the last public program snapshot; validate its derived feed first.
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          python -m scripts.publish_work_editorial
-          python -m scripts.publish_programs
-          python -m scripts.publish_work_posters
-          python -m scripts.publish_venue_directory
-          # Exercise the real editorial registries, not only synthetic fixtures.
+          python -m scripts.catalog_finalize --profile preflight-ci
           python -m scripts.publish_integration_index --revision "$(git rev-parse HEAD)"
           python -m unittest discover -s tests -v

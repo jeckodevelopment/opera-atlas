@@ -1,6 +1,7 @@
 """Fast cached feed is independent of cancelable national acquisition."""
 import unittest
 from scripts.publish_catalog_v2 import ROOT
+from tests.workflow_contracts import expand_catalog_commands
 
 class CachedFeedWorkflowTests(unittest.TestCase):
     def test_independent_retry_and_no_external_network_crawl(self):
@@ -19,7 +20,7 @@ class CachedFeedWorkflowTests(unittest.TestCase):
         for workflow in (fast,slow):
             self.assertIn("git add data/verified-launch-catalog.json",workflow)
             self.assertIn("site/work-synopses.json site/work-history.json",workflow)
-        self.assertIn("python -m scripts.publish_catalog_v2 --check",fast)
+        self.assertIn("python -m scripts.publish_catalog_v2 --check",expand_catalog_commands(fast))
         self.assertIn("python -m unittest discover -s tests -v",fast)
         self.assertIn("[skip ci]",fast)
         self.assertNotIn("--allow-network",fast)
