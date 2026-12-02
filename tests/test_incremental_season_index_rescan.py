@@ -36,9 +36,18 @@ class IncrementalSeasonIndexRescanTests(unittest.TestCase):
         self.assertEqual(rescan_source_keys(self.config, self.health, self.baseline), set())
         fetcher = Mock(side_effect=AssertionError("unexpected network request"))
         result, rows = scan(self.config, {"schema_version": 1, "candidates": []},
-                            source_keys=set(), network_enabled=True, fetcher=fetcher)
+                            source_keys=set(), network_enabled=True, fetcher=fetcher,
+                            allow_empty_selection=True)
         self.assertEqual(rows, [])
         self.assertEqual(result["candidates"], [])
+        fetcher.assert_not_called()
+        with self.assertRaises(ValueError):
+            scan(self.config, {"schema_version": 1, "candidates": []},
+                 source_keys=set(), network_enabled=True, fetcher=fetcher)
+        with self.assertRaises(ValueError):
+            scan(self.config, {"schema_version": 1, "candidates": []},
+                 source_keys={"not-approved"}, network_enabled=True, fetcher=fetcher,
+                 allow_empty_selection=True)
         fetcher.assert_not_called()
 
     def test_failures_future_probe_failures_and_changed_url_are_retried(self):

@@ -1410,11 +1410,12 @@ def unscanned_source_keys(config:dict,previous:dict)->set[str]:
 def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
          network_enabled:bool=False,now:str|None=None,
          check_next_season:bool=False,
-         source_keys:set[str]|None=None,priority_keys:set[str]|None=None):
+         source_keys:set[str]|None=None,priority_keys:set[str]|None=None,
+         allow_empty_selection:bool=False):
     entries=validate_config(config)
     if source_keys is not None:
         approved={row["key"] for row in entries if row["access_status"]=="approved"}
-        if not source_keys<=approved:
+        if (not source_keys and not allow_empty_selection) or not source_keys<=approved:
             raise ValueError("source-specific scan requires approved index keys")
         entries=[row for row in entries if row["key"] in source_keys]
     if priority_keys:
@@ -1791,7 +1792,8 @@ def main():
         config,current,network_enabled=args.allow_network,
         check_next_season=args.allow_network,
         source_keys=selected,
-        priority_keys=priorities)
+        priority_keys=priorities,
+        allow_empty_selection=args.resume_scan is not None)
     checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")
     health=source_health_history(health,previous,checked_at=checked_at)
     if selected is not None:
