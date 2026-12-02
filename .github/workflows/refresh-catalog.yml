@@ -114,6 +114,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     outputs:
+      evidence_handoff: ${{ steps.preserve_evidence.outputs.ready }}
       recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
     steps:
       - name: Checkout canonical data
@@ -375,8 +376,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=atlas-notification-reconcile
-      # Deferred writes are recovered from latest committed data by the
-      # checkpoint recovery job below; never queue another full network scan.
+      # Preserve committed review inputs even when main advanced during acquisition.
+      - name: Prepare deferred evidence handoff
+        id: preserve_evidence
+        if: ${{ always() && (failure() || steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true') }}
+        run: |
+          python -m scripts.recover_source_evidence export --base "$GITHUB_SHA" --file "$RUNNER_TEMP/atlas-evidence-handoff.json"
+      - name: Preserve review-only acquisition evidence
+        if: ${{ always() && steps.preserve_evidence.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: atlas-evidence-handoff-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-evidence-handoff.json
+          if-no-files-found: error
+          retention-days: 30
+      # Never queue another full network scan to recover a deferred publication.
 
   # If a late publication/validation step fails, use source checkpoints that
   # were already committed by the acquisition job. This job never crawls.
@@ -397,6 +411,15 @@ jobs:
           python-version: '3.12'
       - name: Install image validation dependency
         run: python -m pip install 'Pillow==12.0.0'
+      - name: Retrieve committed review evidence from acquisition
+        if: needs.update.outputs.evidence_handoff == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093a # v4
+        with:
+          name: atlas-evidence-handoff-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-evidence-handoff
+      - name: Reconcile independent evidence against latest main
+        if: needs.update.outputs.evidence_handoff == 'true'
+        run: python -m scripts.recover_source_evidence import --file "$RUNNER_TEMP/atlas-evidence-handoff/atlas-evidence-handoff.json"
       - name: Rebuild and validate canonical feed without network access
         run: |
           python -m scripts.catalog_finalize --profile recovery-prepare
