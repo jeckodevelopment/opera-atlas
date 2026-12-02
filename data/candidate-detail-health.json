@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T06:06:23+00:00",
+  "checked_at": "2026-12-02T03:30:06+00:00",
   "scope": "national",
   "attempted": 25,
   "outcomes": [
@@ -39,7 +39,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-2583140715d654277a2b",
+      "candidate_id": "oa-index-d1c1b3127d4e683424be",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -114,11 +114,6 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-d1c1b3127d4e683424be",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
       "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
       "outcome": "facts_found",
       "rows": 1
@@ -130,6 +125,11 @@
     },
     {
       "candidate_id": "oa-index-f3d0b1311d04c3e46c05",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-2583140715d654277a2b",
       "outcome": "facts_found",
       "rows": 1
     }
