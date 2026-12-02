@@ -1,6 +1,6 @@
-"""Shared offline finalization of an already promoted Atlas catalog.
+"""Shared offline preparation and finalization of the Atlas catalog.
 
-The three profiles preserve their existing order and scope. Acquiring facts,
+The profiles preserve their existing order and scope. Acquiring facts,
 promoting works, the full unittest suite and committing data remain with
 the caller. Each command must succeed before the next one runs.
 """
@@ -32,10 +32,33 @@ RECOVERY_QUEUES = (
 ACQUISITION_CHECKS = DERIVED[2:] + DIAGNOSTICS
 CORE_CHECKS = CANONICAL + ("publish_work_editorial",)
 MEDIA_CHECKS = ("publish_work_posters", "publish_programs")
+# The source registry can be newer than the derived public feeds. Rebuild
+# those feeds before the full suite, not against a stale checkpoint.
+PREFLIGHT = CANONICAL + ("publish_work_editorial", "publish_programs", "publish_work_posters")
+PROFILES = (
+    "acquisition", "cached", "recovery", "preflight", "preflight-ci",
+    "preflight-check-acquisition", "preflight-check-cached",
+)
 
 
 def commands_for(profile: str) -> tuple[tuple[str, ...], ...]:
     """Return the exact offline module/argument plan for one publication path."""
+    if profile in ("preflight", "preflight-ci"):
+        extra = "work_identity_review" if profile == "preflight" else "publish_venue_directory"
+        return tuple((f"scripts.{name}",) for name in PREFLIGHT + (extra,))
+    if profile == "preflight-check-acquisition":
+        # Approved source/genre changes may legitimately change candidate
+        # classifications. Reconcile before checking the generated queues.
+        return (
+            ("scripts.build_verified_catalog", "--check"),
+            ("scripts.publish_catalog_v2", "--check"),
+            ("scripts.reconcile_published_candidates",),
+            ("scripts.reconcile_work_intelligence_health",),
+            ("scripts.reconcile_published_candidates", "--check"),
+            ("scripts.publish_work_editorial", "--check"),
+        )
+    if profile == "preflight-check-cached":
+        return tuple((f"scripts.{name}", "--check") for name in CORE_CHECKS)
     if profile == "acquisition":
         generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS
         verify = ACQUISITION_CHECKS + CORE_CHECKS + ("publish_venue_directory",) + MEDIA_CHECKS
@@ -60,7 +83,7 @@ def finalize(profile: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", required=True, choices=("acquisition", "cached", "recovery"))
+    parser.add_argument("--profile", required=True, choices=PROFILES)
     args = parser.parse_args()
     finalize(args.profile)
 

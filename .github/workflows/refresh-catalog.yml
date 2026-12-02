@@ -128,32 +128,9 @@ jobs:
         run: python -m pip install 'Pillow==12.0.0'
       - name: Validate current public catalog before acquisition
         run: |
-          # Regenerate the deterministic composite-ticket companion before
-          # comparing it with newly checkpointed source-bound evidence.
-          # The immutable source registry may be ahead of the derived
-          # content-addressed public channels after an approved PR merge.
-          # Regenerate the dependent feeds before asserting consistency.
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          python -m scripts.publish_work_editorial
-          python -m scripts.publish_programs
-          python -m scripts.publish_work_posters
-          # Reconcile the identity report against the just regenerated
-          # canonical registry, not an outdated snapshot from a prior run.
-          python -m scripts.work_identity_review
+          python -m scripts.catalog_finalize --profile preflight
           python -m unittest discover -s tests -v
-          python -m scripts.build_verified_catalog --check
-          python -m scripts.publish_catalog_v2 --check
-          # Changes to approved source and genre rules legitimately alter
-          # cached candidate classifications. Reconcile locally before the
-          # strict consistency check, then publish both derived queues in
-          # the existing atomic catalog checkpoint later in this workflow.
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.reconcile_published_candidates --check
-          python -m scripts.publish_work_editorial --check
-          # A newly-reviewed observation may legitimately differ from the previous public v2 snapshot.
-          # Validate the regenerated manifest only after rebuilding all referenced channels.
+          python -m scripts.catalog_finalize --profile preflight-check-acquisition
       # Corroborated cross-source evidence is a source-neutral candidate
       # input: issuer repertoire + independently checked external showtimes.
       # It never bypasses the canonical candidate publisher or robots gates.

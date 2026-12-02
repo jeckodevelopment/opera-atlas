@@ -106,12 +106,14 @@ class IncorrectPetruzzelliRepairTests(unittest.TestCase):
 
     def test_both_workflows_repair_before_public_catalog_promotion(self):
         from scripts.publish_catalog_v2 import ROOT
+        from tests.workflow_contracts import expand_catalog_commands
         for path in (".github/workflows/publish-cached-catalog.yml",
                      ".github/workflows/refresh-catalog.yml"):
-            content=(ROOT/path).read_text(encoding="utf-8")
+            content=expand_catalog_commands((ROOT/path).read_text(encoding="utf-8"))
             self.assertLess(content.index("python -m scripts.repair_petruzzelli_mixed_program"),
                             content.index("python -m scripts.publish_cached_known"))
-            self.assertIn("python -m scripts.publish_catalog_v2",content)
+            promotion=content.index("python -m scripts.publish_cached_known")
+            self.assertIn("python -m scripts.publish_catalog_v2",content[promotion:])
 
 if __name__=="__main__":
     unittest.main()

@@ -8,6 +8,35 @@ from unittest.mock import patch
 from scripts.catalog_finalize import ROOT, commands_for, finalize
 
 EXPECTED = {
+    "preflight": (
+        "build_verified_catalog",
+        "publish_catalog_v2",
+        "publish_work_editorial",
+        "publish_programs",
+        "publish_work_posters",
+        "work_identity_review",
+    ),
+    "preflight-ci": (
+        "build_verified_catalog",
+        "publish_catalog_v2",
+        "publish_work_editorial",
+        "publish_programs",
+        "publish_work_posters",
+        "publish_venue_directory",
+    ),
+    "preflight-check-acquisition": (
+        "build_verified_catalog --check",
+        "publish_catalog_v2 --check",
+        "reconcile_published_candidates",
+        "reconcile_work_intelligence_health",
+        "reconcile_published_candidates --check",
+        "publish_work_editorial --check",
+    ),
+    "preflight-check-cached": (
+        "build_verified_catalog --check",
+        "publish_catalog_v2 --check",
+        "publish_work_editorial --check",
+    ),
     "acquisition": (
         "build_verified_catalog",
         "publish_catalog_v2",
@@ -114,6 +143,25 @@ class CatalogFinalizeTests(unittest.TestCase):
                 final = workflow.split(token, 1)[1]
                 self.assertLess(final.index("python -m unittest discover -s tests -v"),
                                 final.index("git commit -m"))
+
+    def test_preflight_suite_and_postchecks_keep_legacy_order(self):
+        root = ROOT / ".github" / "workflows"
+        for filename, profile, postcheck in (
+            ("refresh-catalog.yml", "preflight", "preflight-check-acquisition"),
+            ("publish-cached-catalog.yml", "preflight", "preflight-check-cached"),
+            ("python-tests.yml", "preflight-ci", None),
+        ):
+            with self.subTest(workflow=filename):
+                workflow = (root / filename).read_text(encoding="utf-8")
+                start = workflow.index(f"python -m scripts.catalog_finalize --profile {profile}\n")
+                suite = workflow.index("python -m unittest discover -s tests -v")
+                self.assertLess(start, suite)
+                if postcheck:
+                    self.assertLess(suite, workflow.index(
+                        f"python -m scripts.catalog_finalize --profile {postcheck}"))
+                else:
+                    self.assertLess(start, workflow.index("python -m scripts.publish_integration_index"))
+                    self.assertLess(workflow.index("python -m scripts.publish_integration_index"), suite)
 
     def test_unknown_profile_rejected(self):
         with self.assertRaises(ValueError):

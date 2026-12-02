@@ -2,6 +2,7 @@
 import unittest
 from pathlib import Path
 from scripts.catalog_finalize import commands_for
+from tests.workflow_contracts import expand_catalog_commands
 
 ROOT=Path(__file__).resolve().parents[1]
 WORKFLOW=ROOT/".github/workflows/publish-cached-catalog.yml"
@@ -18,7 +19,7 @@ class FastCompleteOperaPublication(unittest.TestCase):
 
     def test_same_universal_strict_work_and_image_pipeline_precedes_publication(self):
         source=WORKFLOW.read_text(encoding="utf-8")
-        lines=source.splitlines()
+        expanded=expand_catalog_commands(source)
         for token in (
             "python -m scripts.publish_cached_known",
             "python -m scripts.auto_catalogue",
@@ -30,7 +31,7 @@ class FastCompleteOperaPublication(unittest.TestCase):
             "python -m scripts.catalog_finalize --profile cached",
             "python -m scripts.safe_push_catalog",
         ):
-            self.assertIn(token,source)
+            self.assertIn(token,source if "catalog_finalize" in token else expanded)
         build_after_promotion=source.index("python -m scripts.catalog_finalize --profile cached",
                                             source.index("python -m scripts.auto_catalogue"))
         plan = commands_for("cached")
