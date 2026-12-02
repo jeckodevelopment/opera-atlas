@@ -1,0 +1,54 @@
+"""Queued acquisitions start from current main; retries cannot self-recurse."""
+from pathlib import Path
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]/".github/workflows"
+
+
+class CatalogWorkflowCoordinationTests(unittest.TestCase):
+    def test_acquisition_records_actual_checkout_not_event_sha(self):
+        workflow=(ROOT/"refresh-catalog.yml").read_text(encoding="utf-8")
+        update,recovery=workflow.split("\n  recover_from_checkpoint:",1)
+        checkout=update.split("- name: Checkout canonical data",1)[1].split(
+            "- name: Record actual acquisition baseline",1)[0]
+        self.assertIn("ref: main",checkout)
+        self.assertIn('echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"',update)
+        self.assertLess(update.index("id: acquisition_base"),
+                        update.index("Validate current public catalog before acquisition"))
+        self.assertIn("ATLAS_ACQUISITION_BASE: ${{ steps.acquisition_base.outputs.sha }}",update)
+        self.assertIn('export --base "$ATLAS_ACQUISITION_BASE"',update)
+        self.assertNotIn('export --base "$GITHUB_SHA"',update)
+        self.assertIn("steps.acquisition_base.outputs.sha != ''",update)
+        self.assertIn("ref: main",recovery)
+
+    def test_cached_retry_is_distinct_from_fresh_detail_dispatch_and_bounded(self):
+        workflow=(ROOT/"publish-cached-catalog.yml").read_text(encoding="utf-8")
+        detail=(ROOT/"collect-candidate-details-fast.yml").read_text(encoding="utf-8")
+        self.assertIn("types: [cached-catalog-retry, cached-catalog-contention-retry]",workflow)
+        self.assertEqual(workflow.count("-f event_type=cached-catalog-contention-retry"),1)
+        self.assertNotIn("-f event_type=cached-catalog-retry",workflow)
+        self.assertIn("-f event_type=cached-catalog-retry",detail)
+        queue,report=workflow.split("- name: Report persistent cached publication contention",1)
+        self.assertIn("github.event.action != 'cached-catalog-contention-retry'",queue)
+        self.assertIn("github.event.action == 'cached-catalog-contention-retry'",report)
+        self.assertIn("exit 1",report)
+        self.assertNotIn("gh api",report)
+        self.assertNotIn("--allow-network",workflow)
+
+    def test_short_workflows_remain_independent_of_long_crawl(self):
+        groups={
+            "refresh-catalog.yml":"opera-atlas-public-feed",
+            "publish-cached-catalog.yml":"opera-atlas-cached-feed",
+            "collect-candidate-details-fast.yml":"opera-atlas-official-detail-evidence",
+            "refresh-source-health.yml":"opera-atlas-source-health",
+        }
+        for file,group in groups.items():
+            with self.subTest(file=file):
+                workflow=(ROOT/file).read_text(encoding="utf-8")
+                self.assertIn(f"group: {group}",workflow)
+                self.assertIn("cancel-in-progress: false",workflow)
+                self.assertIn("ref: main",workflow)
+
+
+if __name__=="__main__":
+    unittest.main()

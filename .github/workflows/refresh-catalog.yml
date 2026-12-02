@@ -120,7 +120,13 @@ jobs:
       - name: Checkout canonical data
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          # A queued acquisition may start long after the triggering commit.
+          # Work on current main, as do the independent fast workflows.
+          ref: main
           persist-credentials: true
+      - name: Record actual acquisition baseline
+        id: acquisition_base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -379,9 +385,11 @@ jobs:
       # Preserve committed review inputs even when main advanced during acquisition.
       - name: Prepare deferred evidence handoff
         id: preserve_evidence
-        if: ${{ always() && (failure() || steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true') }}
+        if: ${{ always() && steps.acquisition_base.outputs.sha != '' && (failure() || steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true') }}
+        env:
+          ATLAS_ACQUISITION_BASE: ${{ steps.acquisition_base.outputs.sha }}
         run: |
-          python -m scripts.recover_source_evidence export --base "$GITHUB_SHA" --file "$RUNNER_TEMP/atlas-evidence-handoff.json"
+          python -m scripts.recover_source_evidence export --base "$ATLAS_ACQUISITION_BASE" --file "$RUNNER_TEMP/atlas-evidence-handoff.json"
       - name: Preserve review-only acquisition evidence
         if: ${{ always() && steps.preserve_evidence.outputs.ready == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
