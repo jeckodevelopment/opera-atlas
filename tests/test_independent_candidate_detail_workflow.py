@@ -88,7 +88,7 @@ class IndependentEvidenceWorkflowTests(unittest.TestCase):
         self.assertIn("published=false",fast)
         self.assertIn("published=true",fast)
         source=expand_catalog_commands((ROOT/".github/workflows/publish-cached-catalog.yml").read_text(encoding="utf-8"))
-        self.assertIn("types: [cached-catalog-retry]",source)
+        self.assertIn("types: [cached-catalog-retry, cached-catalog-contention-retry]",source)
         self.assertIn("python -m scripts.auto_catalogue",source)
         self.assertIn("python -m scripts.reconcile_published_candidates",source)
 

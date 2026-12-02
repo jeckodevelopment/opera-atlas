@@ -2,7 +2,9 @@ name: Publish cached verified Opera Atlas recite
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [cached-catalog-retry]
+    # The existing event is also a fresh publication request from detail
+    # acquisition. A distinct contention event permits exactly one retry.
+    types: [cached-catalog-retry, cached-catalog-contention-retry]
   push:
     branches: [main]
     paths:
@@ -102,9 +104,14 @@ jobs:
             git commit -m "data(catalog): publish cached verified recite [skip ci]"
             python -m scripts.safe_push_catalog
           fi
-      - name: Retry on latest main after a safe push deferral
-        if: steps.commit_catalog.outputs.deferred == 'true'
+      - name: Queue one fresh cached publication after a safe push deferral
+        if: steps.commit_catalog.outputs.deferred == 'true' && github.event.action != 'cached-catalog-contention-retry'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=cached-catalog-retry
+          gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=cached-catalog-contention-retry
+      - name: Report persistent cached publication contention
+        if: steps.commit_catalog.outputs.deferred == 'true' && github.event.action == 'cached-catalog-contention-retry'
+        run: |
+          echo "::error::Cached publication deferred after one clean retry; committed source evidence remains available."
+          exit 1
