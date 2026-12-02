@@ -1,23 +1,10 @@
 {
   "schema_version": 1,
-  "new_stagings": 1,
-  "new_recite": 2,
+  "new_stagings": 0,
+  "new_recite": 0,
   "consolidated_stagings": 0,
-  "auto_skipped": [
-    {
-      "candidate_id": "oa-index-1fe77fd9fb19fecb3f31",
-      "reason": "unsupported_or_untrusted_source"
-    },
-    {
-      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
-      "reason": "unknown_work_needs_authority_data"
-    },
-    {
-      "candidate_id": "oa-index-1fe77fd9fb19fecb3f31",
-      "reason": "unsupported_or_untrusted_source"
-    }
-  ],
-  "new_works": 1,
+  "auto_skipped": [],
+  "new_works": 0,
   "enriched_recite_times": 0,
   "normalized_work_titles": 0
 }
