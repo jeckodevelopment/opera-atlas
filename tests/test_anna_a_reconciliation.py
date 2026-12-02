@@ -55,6 +55,16 @@ class AnnaAReconciliationTests(unittest.TestCase):
         self.assertEqual(len(rows),1,(first,second,rows))
         self.assertEqual(dict(rows[0]["dates"]),ANNA_CLOCKS)
         self.assertEqual(rows[0]["ticket_source_urls"],ANNA_TICKETS)
+        from scripts.reconcile_published_candidates import verified_haydn_replica_urls
+        # The mixed live registry can contain Tito and other productions.
+        self.assertEqual(verified_haydn_replica_urls(facts,evidence),wanted)
+        self.assertTrue(wanted.issubset(
+            verified_haydn_replica_urls(facts,read(DETAILS))))
+        conflicting=copy.deepcopy(evidence)
+        conflicting["evidence"][0]["event_facts"][0]["starts_at"]=(
+            conflicting["evidence"][0]["event_facts"][0]["date"]+"T12:00:00+01:00")
+        self.assertEqual(verified_haydn_replica_urls(facts,conflicting),
+                         wanted-{conflicting["evidence"][0]["source_url"]})
         assemble(facts,registry,approved_extra=set(urls))
         build_editorial(facts,registry,editorial,approved_extra=set(urls),history=history)
         again=promote(facts,registry,evidence,candidates,urls,
