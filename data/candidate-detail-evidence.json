@@ -1030,8 +1030,8 @@
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
       "source_key": "haydn-rolling-opera",
       "source_url": "https://www.haydn.it/eventi/anna-a-2",
-      "content_sha256": "6bd89fcbeb3fe96a82fd5da05ef6fbce7b400603e9e38c7b567084479a45e2b1",
-      "checked_at": "2026-12-02T03:29:57+00:00",
+      "content_sha256": "c2e446e2affcfc1be7aff042602fb4ff470c52cf0b43477fe62441318eb53267",
+      "checked_at": "2026-12-02T20:47:51+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6714,8 +6714,8 @@
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
       "source_key": "haydn-rolling-opera",
       "source_url": "https://www.haydn.it/eventi/anna-a",
-      "content_sha256": "cbbc0b4104435f99166f261e6e6b600ea840ad0e0231d6ab5aaa1b4ebe856669",
-      "checked_at": "2026-12-02T03:29:42+00:00",
+      "content_sha256": "2f117955f20891931ff1297968f5c54d4d9285171a018c6d085d4df42f1d2f7d",
+      "checked_at": "2026-12-02T20:47:23+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {

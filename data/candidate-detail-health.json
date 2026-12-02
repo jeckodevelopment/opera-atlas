@@ -1,161 +1,15 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T15:19:08+00:00",
+  "checked_at": "2026-12-02T20:47:58+00:00",
   "scope": "national",
-  "attempted": 40,
+  "attempted": 18,
   "outcomes": [
     {
-      "candidate_id": "oa-index-01370cc00b6cc78dc294",
+      "candidate_id": "oa-index-684d72122ed302ff8068",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-f28f6994e13a5d761a5a",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-59710f07c60abb84e3ea",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-f3d0b1311d04c3e46c05",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e5301e900e7fefdfd2a5",
-      "outcome": "verified_other_season",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-9c8f948971aebfd24d5e",
-      "outcome": "verified_other_season",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1fe77fd9fb19fecb3f31",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-a4402559616047a0367b",
-      "outcome": "facts_found",
-      "rows": 5
-    },
-    {
-      "candidate_id": "oa-index-795566dacc905fc5e7f2",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e831cbf742e2f848f44b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-f4226333be6c3f44d995",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-fc3e8431db6a18e38c0d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no official Fenice performance venue",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-13202fe64f5a55ee98dc",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1a752995a7abc85aa89d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1e9e61c52881e988c29c",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-222fb4e04c3931ccae02",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no official Fenice performance venue",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-29a97cbfe16cbbc935b9",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:no official Fenice performance venue",
-        "schema_event:no_evidence"
       ],
       "rows": 0
     },
@@ -172,19 +26,15 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
+      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
       "outcome": "facts_found",
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-535b054411d3b3c9ea01",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
-      "outcome": "facts_found",
-      "rows": 2
+      "candidate_id": "oa-index-1fe77fd9fb19fecb3f31",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-628c46ba47b149ece9e2",
@@ -197,25 +47,6 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-684d72122ed302ff8068",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-70313ef8895b42a91a5b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
-      "outcome": "facts_found",
-      "rows": 1
     },
     {
       "candidate_id": "oa-index-8013b5f1f00e279b654d",
@@ -263,46 +94,102 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-9871aa4f1201e959bf0b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "candidate_id": "oa-index-f28f6994e13a5d761a5a",
       "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-cab03dfcd8aeff155178",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-2583140715d654277a2b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-b4aaa5341d6c996550c0",
+      "candidate_id": "oa-index-fc3e8431db6a18e38c0d",
       "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no official Fenice performance venue",
+        "schema_event:no_evidence"
+      ],
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-d1c1b3127d4e683424be",
+      "candidate_id": "oa-index-01370cc00b6cc78dc294",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Cosenza event is not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-13202fe64f5a55ee98dc",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1a752995a7abc85aa89d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
       "outcome": "facts_found",
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
-      "outcome": "facts_found",
-      "rows": 1
+      "candidate_id": "oa-index-1e9e61c52881e988c29c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-222fb4e04c3931ccae02",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no official Fenice performance venue",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-29a97cbfe16cbbc935b9",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:no official Fenice performance venue",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
   ]
 }
