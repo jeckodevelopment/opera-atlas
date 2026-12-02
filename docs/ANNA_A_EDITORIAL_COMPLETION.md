@@ -9,3 +9,7 @@ The canonical work oa-w-000149 and its two Bolzano performances were already pub
 - Follow-up architecture requirement: each newly published canonical work must trigger a source-bound composer identity check and durable editorial/media queue, including identity, profile, artwork rights, local media publication, and diagnostics. Missing optional rights evidence must not fabricate a portrait or block unrelated verified recite.
 
 Acceptance: after cached poster regeneration, media archive and site deployment, inspect the work page, composer block, composer canonical route and all local asset requests. Source-only media rights are not general reuse licences.
+
+## Follow-up: media inventory after concurrent publication
+
+The cached catalog retry committed the Anna A. Commons reference, but the earlier media bundle had inventoried the Haydn URL before that successful retry. Subscribe the media workflow directly to both canonical publishers as well as the integration index. Non-PR acquisition checks out current main, and archive promotion uses the exact acquired revision so its resolution inventory matches the bundle. This also shortens the catalog-to-media-to-deploy workflow chain. All existing licence, raster and checksum gates remain mandatory. A successful workflow alone is not proof of local coverage; verify the exact Anna A. resolution and deployed asset.

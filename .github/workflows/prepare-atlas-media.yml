@@ -1,7 +1,10 @@
 name: Prepare Atlas media library
 on:
   workflow_run:
-    workflows: ["Publish Atlas integration index"]
+    # A cached catalog retry can commit new artwork after an earlier index
+    # refresh. Listen to the catalog publishers directly, too, instead of
+    # relying on a long workflow_run chain or bot-commit push events.
+    workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -66,10 +69,16 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    outputs:
+      revision: ${{ steps.snapshot.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
           persist-credentials: false
+      - name: Record actual media inventory revision
+        id: snapshot
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -121,6 +130,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -55,7 +55,11 @@ class MediaLifecycleTests(unittest.TestCase):
         prepare = read("prepare-atlas-media.yml")
         deploy = read("deploy-atlas.yml")
         self.assertIn("Publish cached verified Opera Atlas recite", index)
-        self.assertIn('workflows: ["Publish Atlas integration index"]', prepare)
+        self.assertIn('workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog"]', prepare)
+        self.assertIn("ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}", prepare)
+        self.assertIn("revision: ${{ steps.snapshot.outputs.sha }}", prepare)
+        self.assertIn('echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"', prepare)
+        self.assertIn("ref: ${{ needs.prepare.outputs.revision }}", prepare)
         self.assertIn('workflows: ["Prepare Atlas media library", "Publish Atlas integration index"]', deploy)
         for workflow in (index, prepare, deploy):
             self.assertIn("github.event.workflow_run.conclusion == 'success'", workflow)
