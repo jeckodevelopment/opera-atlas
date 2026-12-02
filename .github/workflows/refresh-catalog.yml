@@ -113,6 +113,10 @@ jobs:
   update:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
+    # Once a push is deferred, preserve subsequent local checkpoints and
+    # hand them to recovery instead of repeatedly attempting a stale push.
+    env:
+      ATLAS_DEFER_REMAINING_CHECKPOINTS: 'true'
     outputs:
       evidence_handoff: ${{ steps.preserve_evidence.outputs.ready }}
       recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
@@ -126,7 +130,10 @@ jobs:
           persist-credentials: true
       - name: Record actual acquisition baseline
         id: acquisition_base
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -190,8 +197,6 @@ jobs:
       - name: Checkpoint national pending-candidate evidence and diagnostics
         id: early_national_checkpoint
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/candidate-detail-evidence.json data/candidate-detail-health.json public/catalog/candidate-detail-evidence.json public/catalog/work-identity-review.json
           # Preserve the cross-source gate outcome even when no recita passed.
           git add data/corroborated-performance-health.json
@@ -217,8 +222,6 @@ jobs:
       - name: Publish cached recite before slow source scans
         id: cached_publication
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/verified-launch-catalog.json data/identity-registry.json data/auto-source-urls.json data/verified-time-evidence.json site/work-synopses.json site/work-history.json site/performances.json public/catalog/v2/ public/catalog/work-editorial.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/catalogation-diagnostics.json public/catalog/candidate-publication-evidence.json public/catalog/venue-directory.json
           git add data/work-poster-evidence.json data/work-poster-health.json public/catalog/work-posters.json data/autonomous-catalogue-health.json public/catalog/programs.json
           git add data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json
@@ -242,8 +245,6 @@ jobs:
       - name: Checkpoint first-party Roma candidate classifications
         id: roma_checkpoint
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m scripts.work_identity_review
           git add public/catalog/work-identity-review.json data/candidate-detail-evidence.json data/candidate-detail-health-partial.json public/catalog/candidate-detail-evidence.json data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json
           if git diff --cached --quiet; then
@@ -272,8 +273,6 @@ jobs:
       - name: Checkpoint current season-index status and candidate URLs
         id: early_season_checkpoint
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/season-index-health.json data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json public/catalog/source-automation.json public/catalog/catalogation-diagnostics.json public/catalog/candidate-publication-evidence.json public/catalog/season-lifecycle.json
           if git diff --cached --quiet; then
             echo "deferred=false" >> "$GITHUB_OUTPUT"
@@ -288,8 +287,6 @@ jobs:
       - name: Safely checkpoint fully validated early canonical work publication
         id: early_verified_publish
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/verified-launch-catalog.json data/identity-registry.json data/auto-source-urls.json data/verified-time-evidence.json data/autonomous-catalogue-health.json
           git add data/auto-work-intelligence.json data/auto-work-intelligence-health.json data/candidate-reconciliation-health.json data/season-index-candidates.json public/catalog/season-index-candidates.json
           git add site/work-synopses.json site/work-history.json site/performances.json public/catalog/v2/ public/catalog/work-editorial.json public/catalog/work-posters.json data/work-poster-evidence.json data/work-poster-health.json
@@ -325,8 +322,6 @@ jobs:
           # Source discovery and official details are independently useful
           # even when subsequent authority research or poster enrichment fails.
           # These are REVIEW-ONLY inputs; do not publish unverified recite here.
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/season-index-config.json data/season-rollover-health.json data/season-index-candidates.json data/season-index-health.json data/candidate-reconciliation-health.json public/catalog/season-index-candidates.json public/catalog/season-lifecycle.json
           git add data/candidate-detail-evidence.json data/candidate-detail-health.json data/maggio-calendar-health.json public/catalog/candidate-detail-evidence.json data/maggio-calendar-health.json
           if git diff --cached --quiet; then
@@ -364,8 +359,6 @@ jobs:
         id: publish_catalog
         run: |
           echo "baseline=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/editorial-review-queue.json data/venue-editorial-review-queue.json public/catalog/work-identity-review.json
           git add public/catalog/programs.json public/catalog/venue-directory.json data/work-poster-evidence.json data/work-poster-health.json public/catalog/work-posters.json data/candidate-reconciliation-health.json data/season-index-config.json data/season-rollover-health.json data/sources.json site/work-synopses.json data/auto-work-intelligence.json data/auto-work-intelligence-health.json site/work-history.json public/catalog/v2/ public/catalog/candidate-detail-evidence.json data/candidate-detail-evidence.json data/candidate-detail-health.json data/candidate-detail-health-partial.json data/auto-source-urls.json data/autonomous-catalogue-health.json public/catalog/season-lifecycle.json public/catalog/season-index-candidates.json data/season-index-candidates.json data/season-index-health.json public/catalog/work-editorial.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/catalogation-diagnostics.json public/catalog/candidate-publication-evidence.json public/catalog/discovery.json data/discovery-candidates.json data/verified-launch-catalog.json data/identity-registry.json data/verified-time-evidence.json site/performances.json
           if [ -f data/catalog-source-health.json ]; then git add data/catalog-source-health.json; fi
