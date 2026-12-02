@@ -62,6 +62,19 @@ class IntegrationIndexTests(unittest.TestCase):
         self.assertIsNone(next(e for e in entities if e["type"]=="composer")["url"])
         self.assertEqual(next(e for e in entities if e["type"]=="opera")["composer_ids"], ["c1"])
 
+    def test_canonical_composer_routes(self):
+        self.write("data/composer-registry.json", {"schema_version": 1,
+                   "composers": [{"id": "oa-c-000041", "name": "Giuseppe Verdi"},
+                                 {"id": "oa-c-999999", "name": "New composer"}],
+                   "work_composers": {"w1": ["oa-c-000041"]}})
+        self.write("site/composer-profiles.json", {"slugs": {"oa-c-000041": "giuseppe-verdi"}})
+        entities = {e["id"]: e for e in build(self.root, REV)["entities"]}
+        self.assertEqual(entities["oa-c-000041"]["url"], "https://opera.plus/atlas/compositori/giuseppe-verdi/")
+        self.assertEqual(entities["oa-c-999999"]["url"], "https://opera.plus/atlas/compositori/oa-c-999999/")
+        self.write("site/composer-profiles.json", {"slugs": {"oa-c-000041": "../unsafe"}})
+        with self.assertRaises(ValueError):
+            build(self.root, REV)
+
     def test_invalid_digest_preserves_previous_export(self):
         publish(self.root, REV)
         target = self.root / "public/integrations/v1/entities.json"

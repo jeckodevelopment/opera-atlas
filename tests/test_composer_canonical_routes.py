@@ -20,3 +20,10 @@ class ComposerCanonicalRoutes(unittest.TestCase):
         self.assertIn('^compositori/$', (site / ".htaccess").read_text())
         self.assertIn('composer-profiles.json', (ROOT / "scripts/deploy_atlas.py").read_text())
         self.assertIn('R=301,L,NE', (ROOT / "scripts/prerender_atlas.py").read_text())
+
+    def test_module_credit_section_uses_local_index(self):
+        site = ROOT / "site"
+        self.assertIn('id="module-image-credit-list"', (site / "credits.html").read_text())
+        js = (site / "composer-credits.js").read_text()
+        for fragment in ('entities-local.json', 'entity.fallback_image', 'module-image-', 'photo.source_url', 'photo.license_url', 'photo.modifications'):
+            self.assertIn(fragment, js)

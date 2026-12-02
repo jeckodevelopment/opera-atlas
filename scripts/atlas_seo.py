@@ -104,8 +104,8 @@ def png(path: Path) -> None:
            +chunk(b"IDAT",zlib.compress(scan,9))+chunk(b"IEND",b""))
     path.write_bytes(image)
 
-def composer_slugs() -> dict[str, str]:
-    path = Path(__file__).resolve().parents[1] / "site" / "composer-profiles.json"
+def composer_slugs(root: Path | None = None) -> dict[str, str]:
+    path = (root if root is not None else Path(__file__).resolve().parents[1]) / "site" / "composer-profiles.json"
     mapping = json.loads(path.read_text(encoding="utf-8"))["slugs"]
     if len(set(mapping.values())) != len(mapping) or any(
         not re.fullmatch(r"oa-c-\d{6}", key) or not SLUG.fullmatch(value)

@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import unicodedata
 
+from scripts.atlas_seo import composer_slugs
+
 ROOT = "https://opera.plus/atlas/"
 SLUG = re.compile(r"[a-z0-9-]+")
 ID = re.compile(r"[a-zA-Z0-9_-]+")
@@ -300,9 +302,12 @@ def build(root, revision):
                              composer_ids=list(composer_ids), image=image, fallback_image=fallback_image,
                              aliases=list(aliases), **extra))
 
+    # Share the canonical route registry with sitemap and prerender. Stable IDs
+    # are the supported fallback route for canonical identities without a slug.
+    slugs = composer_slugs(root) if (root / "site/composer-profiles.json").is_file() else {}
     for key, c in composers.items():
-        # No composer route is published yet.
-        add("composer", key, c["name"], aliases=c.get("aliases", []), image=portraits.get(key),
+        url = route("compositori", slugs.get(key, key)) if re.fullmatch(r"oa-c-\d{6}", key) else None
+        add("composer", key, c["name"], url=url, aliases=c.get("aliases", []), image=portraits.get(key),
             **({"editorial_image": editorial[key]} if key in editorial else {}),
             **({"source_reference": source_references[key]} if key in source_references and not portraits.get(key) and key not in editorial else {}))
     for key, w in works.items():
