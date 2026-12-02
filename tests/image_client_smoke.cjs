@@ -20,13 +20,20 @@ const asset=(name)=>({path:"/atlas/assets/images/media/"+crypto.createHash("sha2
 const programFeed=JSON.parse(fs.readFileSync(path.join(root,"public/catalog/programs.json"),"utf8")).programs;
 const programArt=programFeed.find(p=>p.id==="oa-p-f017f07675f24fa5").artwork;
 const manifest={schema_version:1,commons:{},external:{[programArt.image_url]:asset(programArt.image_url)}};
-const context={window:{},document:doc,console,URL,fetch:async url=>({ok:true,json:async()=>url.includes("media-local-resolutions")?manifest:{schema_version:2,works:{}}})};
+const anna=asset("Anna Akhmatova local fixture");
+manifest.works={"oa-w-000149":{...anna,work_id:"oa-w-000149",kind:"archival_work_image",alt:"Anna Achmatova"}};
+const context={window:{},document:doc,console,URL,fetch:async url=>({ok:true,json:async()=>url.includes("media-local-resolutions")?manifest:{schema_version:2,works:{"oa-w-000149":{work_id:"oa-w-000149",kind:"official_production_image",image_url:"https://example.org/stale-haydn.jpg"}}}})};
 vm.runInNewContext(source,context);
 const lib=context.window.OperaAtlasImages;
 assert.ok(lib,"image library must initialize");
 for(const name of [...Object.values(lib.FILES),...Object.values(lib.WORKS)])manifest.commons[name]=asset(name);
 (async()=>{
 await lib.load();
+const annaWork=lib.work({title:"Anna A.",composer:"Silvia Colasanti",work_id:"oa-w-000149"});
+assert.equal(annaWork.src,anna.path,"staged work art wins over stale remote feed");
+assert.equal(annaWork.alt,"Anna Achmatova");
+assert.equal(lib.element(annaWork).src,anna.path);
+assert.equal(lib.work({title:"Anna A.",work_id:"oa-w-000150"}).kind,"unavailable","no title-only inheritance");
 assert.equal(Object.keys(lib.FILES).length,15,"one theatre photo per city and a separate festival venue");
 assert.ok(Object.keys(lib.WORKS).length>=12,"opera-specific historic posters");
 const venues=[
