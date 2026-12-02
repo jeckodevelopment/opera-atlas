@@ -100,8 +100,26 @@ def commands_for(profile: str) -> tuple[tuple[str, ...], ...]:
     )
 
 
+def execution_commands(profile: str) -> tuple[tuple[str, ...], ...]:
+    """Coalesce adjacent canonical generators, never checks or separated phases."""
+    plan = commands_for(profile)
+    result = []
+    i = 0
+    pair = (("scripts.build_verified_catalog",), ("scripts.publish_catalog_v2",))
+    while i < len(plan):
+        if plan[i:i+2] == pair:
+            with_editorial = plan[i+2:i+3] == (("scripts.publish_work_editorial",),)
+            result.append(("scripts.publish_core_snapshot", "--with-editorial")
+                          if with_editorial else ("scripts.publish_core_snapshot",))
+            i += 3 if with_editorial else 2
+        else:
+            result.append(plan[i])
+            i += 1
+    return tuple(result)
+
+
 def finalize(profile: str) -> None:
-    for command in commands_for(profile):
+    for command in execution_commands(profile):
         print(f"[catalog:{profile}] python -m {' '.join(command)}", flush=True)
         subprocess.run([sys.executable, "-m", *command], cwd=ROOT, check=True)
 

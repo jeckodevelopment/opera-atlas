@@ -39,6 +39,11 @@ def normalized(value: str) -> str:
 
 def assemble(facts: dict, registry: dict, *, approved_extra: set[str] | None = None) -> dict:
     legacy = legacy_build(facts, approved_extra=approved_extra)
+    return _assemble_from_legacy(facts, registry, legacy)
+
+
+def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
+    """Assemble from the validated legacy snapshot of these same facts."""
     by_legacy = {item["id"]: item for item in legacy["performances"]}
     if registry.get("schema_version") != 1:
         raise ValueError("unknown identity registry")
@@ -170,7 +175,10 @@ def payload(data: object) -> bytes:
 
 
 def release_parts(facts: dict, registry: dict) -> tuple[dict[str, bytes], dict]:
-    channels = assemble(facts, registry)
+    return _release_parts_from_graph(facts, assemble(facts, registry))
+
+
+def _release_parts_from_graph(facts: dict, channels: dict) -> tuple[dict[str, bytes], dict]:
     blobs = {}
     entries = {}
     for channel in CHANNELS:
@@ -340,6 +348,11 @@ def publish(*, check: bool = False) -> dict:
     facts = json.loads(MANIFEST.read_text(encoding="utf-8"))
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     blobs, manifest = release_parts(facts, registry)
+    return _publish_release(registry, blobs, manifest, check=check)
+
+
+def _publish_release(registry: dict, blobs: dict[str, bytes], manifest: dict,
+                     *, check: bool = False) -> dict:
     sync_festival_index(registry, check=check)
     sync_festival_identities(registry, check=check)
     if check:

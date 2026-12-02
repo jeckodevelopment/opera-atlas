@@ -36,10 +36,16 @@ def validate_history(entry: object) -> bool:
 def build_editorial(facts: dict, registry: dict, editorial: dict, *,
                     approved_extra: set[str] | None = None,
                     history: dict | None = None) -> dict:
+    return _build_editorial_from_graph(
+        assemble(facts, registry, approved_extra=approved_extra), registry,
+        editorial, history=history)
+
+
+def _build_editorial_from_graph(graph: dict, registry: dict, editorial: dict, *,
+                                history: dict | None = None) -> dict:
     if (editorial.get("schema_version") != 1 or editorial.get("language") != "it"
             or not isinstance(editorial.get("synopses"), dict)):
         raise ValueError("invalid editorial work source")
-    graph = assemble(facts, registry, approved_extra=approved_extra)
     works = graph["works"]
     if history is None:history=json.loads(HISTORY.read_text(encoding="utf-8"))
     if history.get("schema_version")!=1 or not isinstance(history.get("works"),dict):
@@ -132,6 +138,10 @@ def publish(check: bool=False) -> dict:
     editorial=json.loads(EDITORIAL.read_text(encoding="utf-8"))
     history=json.loads(HISTORY.read_text(encoding="utf-8"))
     result=build_editorial(facts,registry,editorial,history=history)
+    return _publish_result(result, check=check)
+
+
+def _publish_result(result: dict, *, check: bool=False) -> dict:
     data=payload(result)
     if check:
         if not OUTPUT.exists() or OUTPUT.read_bytes()!=data:

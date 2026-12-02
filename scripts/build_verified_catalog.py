@@ -1399,6 +1399,12 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     return {"schema_version": 1, "performances": events}
 
 
+def write_catalog(expected: dict) -> None:
+    """Write an already validated legacy catalog using the canonical encoding."""
+    OUTPUT.write_text(json.dumps(expected, ensure_ascii=False, indent=2)+"\n",
+                      encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true",
@@ -1411,8 +1417,7 @@ def main() -> None:
             raise SystemExit("Public catalog differs from reviewed source manifest")
         print(f"Verified {len(expected['performances'])} reviewed recite in public catalog")
     else:
-        OUTPUT.write_text(json.dumps(expected, ensure_ascii=False, indent=2)+"\n",
-                          encoding="utf-8")
+        write_catalog(expected)
         print(f"Wrote {len(expected['performances'])} reviewed recite")
 
 
