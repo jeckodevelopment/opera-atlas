@@ -9,6 +9,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/publish_integration_index.py'
+      - 'scripts/atlas_seo.py'
+      - 'site/composer-profiles.json'
       - 'data/composer-registry.json'
       - 'data/composer-portraits.json'
       - 'data/composer-editorial-images.json'
