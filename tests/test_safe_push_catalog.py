@@ -174,6 +174,39 @@ class SafePushTests(unittest.TestCase):
                         safe_push_catalog.main()
                 self.assertEqual(output.read_text(),expected)
 
+    def test_acquisition_preserves_later_checkpoints_without_repeated_pushes(self):
+        with TemporaryDirectory() as tmp:
+            output=Path(tmp)/"github_output"
+            env=Path(tmp)/"github_env"
+            with patch.dict(os.environ,{"GITHUB_OUTPUT":str(output),
+                                         "GITHUB_ENV":str(env),
+                                         "ATLAS_DEFER_REMAINING_CHECKPOINTS":"true",
+                                         "ATLAS_CHECKPOINT_PUSH_DEFERRED":"false"}):
+                with patch.object(safe_push_catalog,"safe_push",return_value="deferred") as push:
+                    safe_push_catalog.main()
+                    self.assertEqual(env.read_text(),"ATLAS_CHECKPOINT_PUSH_DEFERRED=true\n")
+                    self.assertEqual(output.read_text(),"deferred=true\n")
+                    os.environ["ATLAS_CHECKPOINT_PUSH_DEFERRED"]="true"
+                    output.write_text("")
+                    safe_push_catalog.main()
+                    self.assertEqual(output.read_text(),"deferred=true\n")
+                    push.assert_called_once()
+
+    def test_recovery_and_health_pushes_do_not_inherit_acquisition_deferral(self):
+        with TemporaryDirectory() as tmp:
+            output=Path(tmp)/"github_output"
+            with patch.dict(os.environ,{"GITHUB_OUTPUT":str(output),
+                                         "ATLAS_CHECKPOINT_PUSH_DEFERRED":"true",
+                                         "ATLAS_DEFER_REMAINING_CHECKPOINTS":"false"}):
+                with patch.object(safe_push_catalog,"safe_push",return_value="published") as push:
+                    safe_push_catalog.main()
+                    self.assertEqual(output.read_text(),"deferred=false\n")
+                    os.environ["ATLAS_DEFER_REMAINING_CHECKPOINTS"]="true"
+                    output.write_text("")
+                    safe_push_catalog.main(["--source-health"])
+                    self.assertEqual(output.read_text(),"deferred=false\n")
+                    self.assertEqual(push.call_count,2)
+
     def test_sensitive_prefixes_cover_registry_catalog_and_code(self):
         self.assertTrue(source_affecting(["data/identity-registry.json"]))
         self.assertTrue(source_affecting(["public/catalog/v2/manifest.json"]))

@@ -113,9 +113,24 @@ def main(argv:list[str]|None=None):
     source_health = args == ["--source-health"]
     if args and not source_health:
         raise SystemExit("usage: python -m scripts.safe_push_catalog [--source-health]")
-    result=safe_push(Path.cwd(),verify=validate_after_rebase,
-                     conflict_checker=(source_health_conflicting
-                                       if source_health else source_affecting))
+    # The long acquisition can have several later local checkpoint commits.
+    # Once a substantive divergence was detected, let its single recovery
+    # job reconcile those observations against latest main. Other workflows
+    # (including the recovery job itself) retain independent bounded pushes.
+    consolidate=(not source_health and
+                 os.environ.get("ATLAS_DEFER_REMAINING_CHECKPOINTS")=="true")
+    env_file=os.environ.get("GITHUB_ENV")
+    if consolidate and os.environ.get("ATLAS_CHECKPOINT_PUSH_DEFERRED")=="true":
+        result="deferred"
+        print("::notice::Checkpoint retained locally for evidence recovery; "
+              "skipping another push after earlier divergence.")
+    else:
+        result=safe_push(Path.cwd(),verify=validate_after_rebase,
+                         conflict_checker=(source_health_conflicting
+                                           if source_health else source_affecting))
+        if consolidate and result=="deferred" and env_file:
+            with open(env_file,"a",encoding="utf-8") as stream:
+                stream.write("ATLAS_CHECKPOINT_PUSH_DEFERRED=true\n")
     print(f"Catalog push result: {result}")
     output=os.environ.get("GITHUB_OUTPUT")
     if output:
