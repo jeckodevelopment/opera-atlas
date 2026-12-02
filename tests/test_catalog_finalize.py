@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.catalog_finalize import ROOT, commands_for, finalize
+from scripts.catalog_finalize import ROOT, commands_for, execution_commands, finalize
 
 EXPECTED = {
     "promote-cached": (
@@ -189,10 +189,32 @@ class CatalogFinalizeTests(unittest.TestCase):
                 self.assertFalse(any("--allow-network" in command
                                      for command in commands_for(profile)))
 
-    def test_runs_in_order_and_stops_on_first_failure(self):
+    def test_execution_groups_only_adjacent_generation_and_preserves_every_check(self):
         for profile in EXPECTED:
             with self.subTest(profile=profile):
                 plan = commands_for(profile)
+                actual = execution_commands(profile)
+                expanded = []
+                for command in actual:
+                    if command[0] == "scripts.publish_core_snapshot":
+                        expanded.extend((("scripts.build_verified_catalog",),
+                                         ("scripts.publish_catalog_v2",)))
+                        if "--with-editorial" in command:
+                            expanded.append(("scripts.publish_work_editorial",))
+                    else:
+                        expanded.append(command)
+                self.assertEqual(tuple(expanded), plan)
+                self.assertEqual([x for x in actual if "--check" in x],
+                                 [x for x in plan if "--check" in x])
+        self.assertIn(("scripts.publish_core_snapshot", "--with-editorial"),
+                      execution_commands("early-cached"))
+        self.assertIn(("scripts.publish_core_snapshot",), execution_commands("acquisition"))
+        self.assertLess(len(execution_commands("preflight")), len(commands_for("preflight")))
+
+    def test_runs_in_order_and_stops_on_first_failure(self):
+        for profile in EXPECTED:
+            with self.subTest(profile=profile):
+                plan = execution_commands(profile)
                 with patch("scripts.catalog_finalize.subprocess.run") as run:
                     run.side_effect = [None, subprocess.CalledProcessError(1, ["python"])]
                     with self.assertRaises(subprocess.CalledProcessError):
