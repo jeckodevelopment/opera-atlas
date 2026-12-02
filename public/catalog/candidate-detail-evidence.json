@@ -1030,8 +1030,8 @@
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
       "source_key": "haydn-rolling-opera",
       "source_url": "https://www.haydn.it/eventi/anna-a-2",
-      "content_sha256": "c9be17cc76971d0267fd05efcde8587335654e6b30e108eef3068f06583e8bfb",
-      "checked_at": "2026-12-02T22:33:01+00:00",
+      "content_sha256": "3f2a5b8811dbbcaf4c69df0914772ca4b7304a5e3ffe05065fc6319250c2bfe5",
+      "checked_at": "2026-12-02T23:01:20+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1297,7 +1297,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/guida-allopera-loccasione-fa-il-ladro/",
       "content_sha256": "d64d9d4b1bb05f57dd2cefb55a2a0a6cfa87985693cda9518fa81d87349ad3ec",
-      "checked_at": "2026-12-02T22:33:04+00:00",
+      "checked_at": "2026-12-02T23:01:16+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6714,8 +6714,8 @@
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
       "source_key": "haydn-rolling-opera",
       "source_url": "https://www.haydn.it/eventi/anna-a",
-      "content_sha256": "9675e30bfd777437c1287db997789edfba46533c04708de4c478e648bafeb57e",
-      "checked_at": "2026-12-02T22:32:30+00:00",
+      "content_sha256": "86374dd8e94c78635306a96b877ad8db0dc416a75d38e4d99dc6653795690d08",
+      "checked_at": "2026-12-02T23:01:14+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
