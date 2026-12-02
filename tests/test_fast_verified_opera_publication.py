@@ -1,6 +1,7 @@
 """Cached validated new operas may publish without national network rescans."""
 import unittest
 from pathlib import Path
+from scripts.catalog_finalize import commands_for
 
 ROOT=Path(__file__).resolve().parents[1]
 WORKFLOW=ROOT/".github/workflows/publish-cached-catalog.yml"
@@ -26,13 +27,19 @@ class FastCompleteOperaPublication(unittest.TestCase):
             "python -m scripts.build_verified_catalog",
             "python -m scripts.publish_catalog_v2",
             "python -m scripts.publish_work_editorial",
-            "python -m scripts.publish_work_posters --check",
-            "python -m scripts.publish_programs --check",
+            "python -m scripts.catalog_finalize --profile cached",
             "python -m scripts.safe_push_catalog",
         ):
             self.assertIn(token,source)
-        build_after_promotion=source.index("python -m scripts.build_verified_catalog",
+        build_after_promotion=source.index("python -m scripts.catalog_finalize --profile cached",
                                             source.index("python -m scripts.auto_catalogue"))
+        plan = commands_for("cached")
+        for command in (("scripts.build_verified_catalog",),
+                        ("scripts.publish_catalog_v2",),
+                        ("scripts.publish_work_editorial",),
+                        ("scripts.publish_work_posters", "--check"),
+                        ("scripts.publish_programs", "--check")):
+            self.assertIn(command, plan)
         self.assertLess(source.index("python -m scripts.auto_catalogue"),
                         build_after_promotion)
         self.assertLess(source.index("python -m scripts.publish_work_posters"),
