@@ -9,6 +9,39 @@
     a.textContent = label;
     return a;
   };
+  // Exact attribution for the localized images reused in Magazine cards.
+  const moduleList = document.getElementById("module-image-credit-list");
+  if (moduleList) {
+    fetch(new URL("entities-local.json", document.baseURI)).then(response => {
+      if (!response.ok) throw new Error("Index unavailable");
+      return response.json();
+    }).then(index => {
+      const byImage = new Map();
+      for (const entity of index.entities) {
+        for (const photo of [entity.image, entity.fallback_image].filter(Boolean)) {
+          const match = /^https:\/\/opera\.plus\/atlas\/assets\/images\/media\/([a-f0-9]{64}\.(?:webp|jpg|png))$/.exec(photo.url);
+          if (!match) continue;
+          const key = match[1];
+          if (!byImage.has(key)) byImage.set(key, {photo, titles: new Set()});
+          byImage.get(key).titles.add(entity.title);
+        }
+      }
+      const fragment = document.createDocumentFragment();
+      for (const [key, {photo, titles}] of byImage) {
+        const li = document.createElement("li");
+        li.id = "module-image-" + key;
+        li.append([...titles].sort((a,b) => a.localeCompare(b,"it")).join(", ") + ": " +
+          photo.credit + " — " + photo.author + " — ",
+          link(photo.source_url, "Fonte"), " · ", link(photo.license_url, photo.license));
+        if (photo.modifications) li.append(" · " + photo.modifications);
+        fragment.append(li);
+      }
+      moduleList.replaceChildren(fragment);
+      if (!byImage.size) moduleList.textContent = "Nessuna immagine disponibile.";
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && moduleList.contains(target)) target.scrollIntoView();
+    }).catch(() => { moduleList.textContent = "Crediti temporaneamente non disponibili."; });
+  }
   const biographyList = document.getElementById("composer-biography-source-list");
   if (biographyList) {
     Promise.all([
