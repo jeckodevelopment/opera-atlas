@@ -1325,11 +1325,12 @@
     },
     "oa-w-000149": {
       "work_id": "oa-w-000149",
-      "image_url": "https://www.haydn.it/wp-content/uploads/2026/05/Anna-A_1200x1200_1.jpg",
-      "source_url": "https://www.haydn.it/eventi/anna-a-2",
-      "credit": "Immagine della produzione dal sito ufficiale del teatro",
-      "alt": "Immagine della produzione di Anna A.",
-      "kind": "official_production_image"
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kuzma_petrov-vodkin%2C_ritratto_di_anna_akhmatova%2C_1922.JPG?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kuzma_petrov-vodkin%2C_ritratto_di_anna_akhmatova%2C_1922.JPG",
+      "alt": "Ritratto di Anna Achmatova, dipinto di Kuzma Petrov-Vodkin (1922), utilizzato dalla Scala nella presentazione di Anna A.; non fotografia dell’allestimento di Bolzano",
+      "credit": "Kuzma Petrov-Vodkin (dipinto, 1922); fotografia di Sailko, Wikimedia Commons",
+      "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
     }
   }
 }
