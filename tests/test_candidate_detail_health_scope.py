@@ -27,7 +27,7 @@ class CandidateDetailHealthScopeTests(unittest.TestCase):
         with patch.object(details.argparse.ArgumentParser, "parse_args",
                           return_value=details.argparse.Namespace(
                               allow_network=False, priority_only=False,
-                              source_key="opera-roma-season-2026-27")), \
+                              source_key="opera-roma-season-2026-27",run_state=None)), \
              patch.object(details, "validate_config", return_value=[
                  {"key":"opera-roma-season-2026-27","access_status":"approved"}]), \
              patch.object(Path, "read_text", contents), \

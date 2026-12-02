@@ -159,12 +159,12 @@ jobs:
       - name: Acquire first-party Rovigo Traviata before national backlog
         run: |
           python -m scripts.discover_season_indexes --allow-network --source-key rovigo-sociale-opera-2026-27
-          python -m scripts.collect_candidate_details --allow-network --source-key rovigo-sociale-opera-2026-27
+          python -m scripts.collect_candidate_details --allow-network --source-key rovigo-sociale-opera-2026-27 --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
       # Take a national checkpoint before the expensive source crawl. This
       # recovers the existing review backlog even if a later adapter or
       # knowledge-service step times out. Each detail fetch respects robots.
       - name: Acquire pending official detail pages before slow discovery
-        run: python -m scripts.collect_candidate_details --allow-network
+        run: python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
       # This editor-approved, source-labelled record is kept in stable
       # configuration, not merged into high-churn generated JSON by a PR.
       # Apply it only after attempting stronger live first-party evidence;
@@ -229,7 +229,7 @@ jobs:
         run: gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=atlas-notification-reconcile
       - name: Reconcile pending Roma official detail pages ahead of slow crawl
         run: |
-          python -m scripts.collect_candidate_details --allow-network --source-key opera-roma-season-2026-27
+          python -m scripts.collect_candidate_details --allow-network --source-key opera-roma-season-2026-27 --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
           python -m scripts.reconcile_published_candidates
           python -m scripts.reconcile_work_intelligence_health
       - name: Checkpoint first-party Roma candidate classifications
@@ -308,7 +308,7 @@ jobs:
       - name: Refresh lifecycle diagnostics after index rollover
         run: python -m scripts.season_lifecycle_health
       - name: Collect structured facts from bounded discovered detail pages
-        run: python -m scripts.collect_candidate_details --allow-network
+        run: python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
       - name: Collect exact monthly opera performances in Firenze
         run: python -m scripts.collect_maggio_calendar --allow-network
       - name: Persist source discovery and verified detail evidence early

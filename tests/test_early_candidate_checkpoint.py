@@ -14,7 +14,7 @@ class EarlyCandidateCheckpointTests(unittest.TestCase):
         self.assertLess(national,roma)
         self.assertLess(national,checkpoint)
         self.assertLess(checkpoint,source)
-        self.assertIn("python -m scripts.collect_candidate_details --allow-network\n",workflow[national:checkpoint])
+        self.assertIn('python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"\n',workflow[national:checkpoint])
         self.assertIn("git add data/candidate-detail-evidence.json data/candidate-detail-health.json public/catalog/candidate-detail-evidence.json",workflow[checkpoint:source])
         self.assertIn("python -m scripts.safe_push_catalog",workflow[checkpoint:source])
 

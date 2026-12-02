@@ -1222,7 +1222,7 @@ def selected_candidates(candidates:dict,*,today:date|None=None)->list[dict]:
 
 def collect(candidates:dict,previous:dict,*,network_enabled:bool,
             fetcher=fetch_official_html,today:date|None=None,
-            pause=None):
+            pause=None,reusable:dict|None=None):
     if previous.get("schema_version")!=1 or not isinstance(previous.get("evidence"),list):
         raise ValueError("invalid previous evidence")
     retained={x["candidate_id"]:x.copy() for x in previous["evidence"]}
@@ -1248,6 +1248,15 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
         migrate(db)
         for index,item in enumerate(chosen):
             source=sources[item["source_key"]]
+            # Reuse only exact successful evidence collected earlier in this
+            # runner. The selection budget and per-source order stay intact.
+            if network_enabled and reusable:
+                record=reusable.get(item["id"],{})
+                evidence=retained.get(item["id"])
+                if reusable_detail(record,item,source,evidence):
+                    health.append({**record["outcome"],"reused_in_run":True,
+                                   "observed_at":evidence["checked_at"]})
+                    continue
             # Rate-limit actual network requests only; an in-memory,
             # source-scoped cache hit does not contact the official host.
             try:
@@ -1932,6 +1941,71 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
         db.close()
     return {"schema_version":1,"evidence":sorted(retained.values(),key=lambda x:x["candidate_id"])},health
 
+# Only positive, structured first-party observations qualify. Missing
+# showtimes, pending documents, failed requests and zero-row outcomes retry.
+REUSABLE_DETAIL_OUTCOMES=frozenset({
+    "facts_found","verified_first_party_press","verified_first_party_ticket_calendar",
+    "reviewed_first_party_2026_ticket_office","verified_first_party_press_calendar",
+    "verified_first_party_season_calendar","verified_first_party_historical_public_calendar",
+    "verified_composite_program","verified_first_party_double_bill",
+})
+
+
+def reusable_detail(record,item,source,evidence):
+    """Match the exact candidate, approved policy and still-retained evidence."""
+    if not isinstance(record,dict) or not isinstance(evidence,dict):
+        return False
+    outcome=record.get("outcome")
+    facts=evidence.get("event_facts")
+    return (
+        source.get("access_status")=="approved"
+        and record.get("source")==source
+        and record.get("evidence")==evidence
+        and evidence.get("candidate_id")==item.get("id")
+        and evidence.get("source_key")==item.get("source_key")
+        and evidence.get("source_url")==item.get("official_url")
+        and item.get("status")=="needs_review"
+        and evidence.get("status") in ("needs_editorial_review","needs_program_review")
+        and isinstance(evidence.get("checked_at"),str)
+        and isinstance(evidence.get("content_sha256"),str)
+        and isinstance(facts,list) and bool(facts)
+        and isinstance(outcome,dict)
+        and outcome.get("candidate_id")==item.get("id")
+        and outcome.get("outcome") in REUSABLE_DETAIL_OUTCOMES
+        and outcome.get("rows")==len(facts)
+        and not outcome.get("reused_in_run")
+    )
+
+
+def load_detail_run_state(path):
+    try:
+        state=json.loads(path.read_text(encoding="utf-8"))
+        if state.get("schema_version")==1 and isinstance(state.get("records"),dict):
+            return state["records"]
+    except (OSError,ValueError,AttributeError):
+        pass
+    return {}
+
+
+def update_detail_run_state(records,candidates,sources,result,health):
+    """Save successes only; invalidate an attempted record on failure/change."""
+    updated=dict(records)
+    by_id={row["id"]:row for row in candidates["candidates"]}
+    evidence={row["candidate_id"]:row for row in result["evidence"]}
+    for outcome in health:
+        key=outcome["candidate_id"]
+        if outcome.get("reused_in_run"):
+            continue
+        updated.pop(key,None)
+        item=by_id.get(key,{})
+        source=sources.get(item.get("source_key"),{})
+        row=evidence.get(key)
+        record={"source":source,"evidence":row,"outcome":outcome}
+        if reusable_detail(record,item,source,row):
+            updated[key]=record
+    return {"schema_version":1,"records":updated}
+
+
 def main():
     args=argparse.ArgumentParser()
     args.add_argument("--allow-network",action="store_true")
@@ -1939,7 +2013,11 @@ def main():
                       help="First-party complete-card candidates before broad crawls")
     args.add_argument("--source-key",default=None,
                       help="Bounded first-pass scan of one approved source")
+    args.add_argument("--run-state",type=Path,default=None,
+                      help="Reuse successful evidence only within one acquisition runner")
     parsed=args.parse_args()
+    if parsed.run_state is not None and not parsed.allow_network:
+        args.error("--run-state requires --allow-network")
     candidates=json.loads(INDEX.read_text(encoding="utf-8"))
     if parsed.source_key is not None:
         approved={x["key"] for x in validate_config(
@@ -1969,8 +2047,16 @@ def main():
     previous=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {
         "schema_version":1,"evidence":[]}
     import time
+    options={}
+    if parsed.run_state is not None:
+        records=load_detail_run_state(parsed.run_state)
+        sources={row["key"]:row for row in validate_config(
+            json.loads(CONFIG.read_text(encoding="utf-8")))}
+        options["reusable"]=records
     result,health=collect(candidates,previous,network_enabled=parsed.allow_network,
-                          pause=time.sleep)
+                          pause=time.sleep,**options)
+    reused=sum(bool(row.get("reused_in_run")) for row in health)
+    attempted=len(health)-reused
     _write_atomic(OUTPUT,result)
     _write_atomic(PUBLIC,result)
     # The Roma and priority fast passes are deliberately partial. Never
@@ -1983,9 +2069,15 @@ def main():
         "scope":("source" if parsed.source_key else "priority" if parsed.priority_only
                  else "national"),
         **({"source_key":parsed.source_key} if parsed.source_key else {}),
-        "attempted":len(health),"outcomes":health})
-    print(json.dumps({"evidence":len(result["evidence"]),"attempts":len(health),
-                      "structured":sum(x["outcome"]=="facts_found" for x in health)}))
+        "attempted":attempted,"outcomes":health,
+        **({"reused_in_run":reused} if parsed.run_state is not None else {})})
+    if parsed.run_state is not None:
+        _write_atomic(parsed.run_state,
+                      update_detail_run_state(records,candidates,sources,result,health))
+    print(json.dumps({"evidence":len(result["evidence"]),"attempts":attempted,
+                      "structured":sum(x["outcome"]=="facts_found" and not x.get("reused_in_run")
+                                       for x in health),
+                      **({"reused_in_run":reused} if parsed.run_state is not None else {})}))
 
 if __name__=="__main__":
     main()
