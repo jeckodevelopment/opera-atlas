@@ -32,8 +32,8 @@ class FastCompleteOperaPublication(unittest.TestCase):
             "python -m scripts.safe_push_catalog",
         ):
             self.assertIn(token,source if "catalog_finalize" in token else expanded)
-        build_after_promotion=source.index("python -m scripts.catalog_finalize --profile cached",
-                                            source.index("python -m scripts.auto_catalogue"))
+        build_after_promotion=expanded.index("python -m scripts.build_verified_catalog",
+                                              expanded.index("python -m scripts.auto_catalogue"))
         plan = commands_for("cached")
         for command in (("scripts.build_verified_catalog",),
                         ("scripts.publish_catalog_v2",),
@@ -41,9 +41,9 @@ class FastCompleteOperaPublication(unittest.TestCase):
                         ("scripts.publish_work_posters", "--check"),
                         ("scripts.publish_programs", "--check")):
             self.assertIn(command, plan)
-        self.assertLess(source.index("python -m scripts.auto_catalogue"),
+        self.assertLess(expanded.index("python -m scripts.auto_catalogue"),
                         build_after_promotion)
-        self.assertLess(source.index("python -m scripts.publish_work_posters"),
+        self.assertLess(expanded.index("python -m scripts.publish_work_posters", expanded.index("python -m scripts.auto_catalogue")),
                         build_after_promotion)
         self.assertNotIn("--allow-network",source)
         for output in ("data/work-poster-evidence.json",

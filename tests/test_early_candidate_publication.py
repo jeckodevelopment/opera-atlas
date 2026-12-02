@@ -1,11 +1,12 @@
 """A fully verified candidate must not wait for unrelated national scans."""
 from pathlib import Path
 import unittest
+from tests.workflow_contracts import expand_catalog_commands
 
 class FastCandidatePublication(unittest.TestCase):
     def test_cache_and_authority_promotion_precede_network(self):
-        workflow=(Path(__file__).resolve().parents[1]/
-                  ".github/workflows/refresh-catalog.yml").read_text()
+        workflow=expand_catalog_commands((Path(__file__).resolve().parents[1]/
+                  ".github/workflows/refresh-catalog.yml").read_text())
         early=workflow.index("      - name: Early publish previously verified known-opera recite")
         crawl=workflow.index("      - name: Incrementally scan only explicitly approved official pages")
         section=workflow[early:crawl]

@@ -206,34 +206,7 @@ jobs:
           # fetched composer/title/venue/time evidence verified by Atlas.
           python -m scripts.repair_petruzzelli_mixed_program
           python -m scripts.publish_cached_known
-          # Immediately publish completed candidate evidence, independently of
-          # the slower national discovery crawl. Uses no new network requests.
-          python -m scripts.auto_catalogue
-          python -m scripts.publish_work_posters
-          python -m scripts.publish_programs
-          # A cached new opera may be published before the slow discovery
-          # phase. Close its candidate in the SAME early checkpoint.
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.work_identity_review
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          python -m scripts.publish_work_editorial
-          python -m scripts.editorial_review_queue
-          python -m scripts.publish_venue_directory
-          # Verified performance venues may precede optional editorial profiles.
-          python -m scripts.venue_editorial_review_queue
-          python -m scripts.sync_source_registry
-          python -m scripts.source_coverage
-          python -m scripts.recite_coverage
-          python -m scripts.source_automation
-          python -m scripts.catalogation_diagnostics
-          python -m scripts.candidate_publication_evidence
-          python -m scripts.build_verified_catalog --check
-          python -m scripts.publish_catalog_v2 --check
-          python -m scripts.publish_work_editorial --check
-          python -m scripts.publish_programs --check
-          python -m scripts.editorial_review_queue --check
+          python -m scripts.catalog_finalize --profile early-cached
       - name: Publish cached recite before slow source scans
         id: cached_publication
         run: |
@@ -304,35 +277,7 @@ jobs:
           fi
       - name: Promote already verified cached works before external acquisition
         run: |
-          python -m scripts.auto_catalogue
-          python -m scripts.publish_work_posters
-          python -m scripts.publish_programs
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.discovery_queue
-          python -m scripts.build_verified_catalog
-          python -m scripts.publish_catalog_v2
-          python -m scripts.publish_work_editorial
-          python -m scripts.publish_venue_directory
-          python -m scripts.sync_source_registry
-          python -m scripts.source_coverage
-          python -m scripts.recite_coverage
-          python -m scripts.source_automation
-          python -m scripts.catalogation_diagnostics
-          python -m scripts.candidate_publication_evidence
-          python -m scripts.sync_source_registry --check
-          python -m scripts.source_coverage --check
-          python -m scripts.recite_coverage --check
-          python -m scripts.source_automation --check
-          python -m scripts.catalogation_diagnostics --check
-          python -m scripts.candidate_publication_evidence --check
-          python -m scripts.build_verified_catalog --check
-          python -m scripts.publish_catalog_v2 --check
-          python -m scripts.publish_work_editorial --check
-          python -m scripts.publish_venue_directory --check
-          python -m scripts.venue_editorial_review_queue --check
-          python -m scripts.publish_work_posters --check
-          python -m scripts.publish_programs --check
+          python -m scripts.catalog_finalize --profile early-verified
       - name: Safely checkpoint fully validated early canonical work publication
         id: early_verified_publish
         run: |
@@ -451,12 +396,7 @@ jobs:
         run: python -m pip install 'Pillow==12.0.0'
       - name: Rebuild and validate canonical feed without network access
         run: |
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.work_identity_review
-          python -m scripts.auto_catalogue
-          python -m scripts.publish_work_posters
-          python -m scripts.publish_programs
+          python -m scripts.catalog_finalize --profile recovery-prepare
           python -m scripts.catalog_finalize --profile recovery
           python -m unittest discover -s tests -v
       - name: Explain checkpoint candidate blockers even after failure

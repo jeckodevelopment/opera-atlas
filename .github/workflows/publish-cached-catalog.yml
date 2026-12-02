@@ -82,16 +82,7 @@ jobs:
         run: python -m scripts.publish_cached_known
       - name: Complete source-verified new works from cached evidence
         run: |
-          # Same shared fail-closed identity, factual editorial and authentic
-          # artwork gates as the national refresh; NO network or bespoke venues.
-          python -m scripts.auto_catalogue
-          python -m scripts.publish_work_posters
-          python -m scripts.publish_programs
-          # Candidate status must close in the same atomic cached
-          # publication as the newly verified canonical opera and recite.
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-          python -m scripts.work_identity_review
+          python -m scripts.catalog_finalize --profile promote-cached
       - name: Rebuild and validate public data without a new network crawl
         run: |
           python -m scripts.catalog_finalize --profile cached
