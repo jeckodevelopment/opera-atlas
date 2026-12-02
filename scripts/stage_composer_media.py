@@ -253,6 +253,17 @@ ALOISI = {
 # of reuse rights. Preserve originals and source attribution; no public Git copies.
 RESIDUAL_EDITORIAL = [
     {
+        "id": "oa-c-000072",
+        "registry": "data/composer-editorial-images.json",
+        "collection": "images",
+        "url": "https://www.teatroallascala.org/static/upload/sil/silvia-colasanti.jpg",
+        "source_url": "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/poesia-contro-il-potere-anna-a-intervista-silvia-colasanti.html",
+        "license": "Scala non-commercial education and editorial research terms",
+        "license_url": "https://www.teatroallascala.org/en/media/disclaimer.html",
+        "usage": "scala_noncommercial_editorial",
+        "mode": "site_only_original"
+    },
+    {
         "id": "oa-c-000002",
         "registry": "data/composer-editorial-images.json",
         "collection": "images",
