@@ -232,7 +232,12 @@ def scan_approved(
                     product = matches[0]
                 else:
                     venue, city, day, hour = record
-                    product = _find_production(updated_facts, item, venue, city)
+                    try:
+                        product = _find_production(updated_facts, item, venue, city)
+                    except ValueError:
+                        anomalies.append({"kind":"unknown_or_ambiguous_staging",
+                                          "venue":venue,"city":city})
+                        continue
                 if product is None:
                     anomalies.append({"kind":"unknown_staging","venue":venue,"city":city})
                     candidates.append({"title":item["title"],"composer":item["composer"],

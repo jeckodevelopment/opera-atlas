@@ -167,6 +167,10 @@ def parse_month(html:str,*,url:str,registry:dict,today:date,
         rows[key]=row
     return sorted(rows.values(),key=lambda x:(x["official_url"],x["date"]))
 
+class ObservationConflict(ValueError):
+    """Conflicting source observations require review, not a catalog rollback."""
+
+
 def combine(candidates:dict,evidence:dict,observations:list[dict],*,at:str):
     """Atomically add official facts while retaining previous verified data."""
     if candidates.get("schema_version")!=1 or evidence.get("schema_version")!=1:
@@ -203,13 +207,37 @@ def combine(candidates:dict,evidence:dict,observations:list[dict],*,at:str):
                     all(former.get(field)==fact.get(field) for field in
                         ("event_title","venue","date","starts_at")))
                 if not only_missing_credit:
-                    raise ValueError("conflicting published source timing requires review")
+                    raise ObservationConflict("conflicting published source timing requires review")
             merged[day]=fact
         facts[cid]={"candidate_id":cid,"source_key":SOURCE,"source_url":url,
                     "checked_at":at,"status":"needs_editorial_review",
                     "event_facts":[merged[day] for day in sorted(merged)]}
     return ({"schema_version":1,"candidates":sorted(updated.values(),key=lambda x:x["id"])},
             {"schema_version":1,"evidence":sorted(facts.values(),key=lambda x:x["candidate_id"])})
+
+def combine_independent_productions(candidates:dict,evidence:dict,observations:list[dict],*,at:str):
+    """Quarantine a conflicting production without discarding other observations.
+
+    Registry corruption, identifier collisions and invalid input still fail
+    closed. All dates from one production are accepted or withheld together.
+    """
+    if candidates.get("schema_version")!=1 or evidence.get("schema_version")!=1:
+        raise ValueError("invalid existing candidate catalog")
+    groups={}
+    for item in observations:
+        groups.setdefault(item["official_url"],[]).append(item)
+    conflicts=[]
+    accepted=0
+    for url,rows in sorted(groups.items()):
+        try:
+            candidates,evidence=combine(candidates,evidence,rows,at=at)
+        except ObservationConflict:
+            conflicts.append({"official_url":url,"status":"review_required",
+                              "reason":"conflicting_source_timing"})
+        else:
+            accepted+=len(rows)
+    return candidates,evidence,conflicts,accepted
+
 
 def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
          horizon:int=12):
@@ -242,9 +270,12 @@ def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
                                "reason":type(exc).__name__})
     finally:
         db.close()
-    next_candidates,next_evidence=combine(candidates,evidence,observations,at=timestamp)
+    next_candidates,next_evidence,conflicts,accepted=combine_independent_productions(
+        candidates,evidence,observations,at=timestamp)
     return next_candidates,next_evidence,{"schema_version":1,"checked_at":timestamp,
-                                          "sources":status,"observed_recite":len(observations)}
+                                          "sources":status,"observed_recite":accepted,
+                                          "parsed_recite":len(observations),
+                                          "production_conflicts":conflicts}
 
 def main():
     parser=argparse.ArgumentParser()
@@ -257,7 +288,8 @@ def main():
     _write_atomic(EVIDENCE_PUBLIC,evidence)
     _write_atomic(HEALTH,health)
     print(json.dumps({"florence_known_recite":health["observed_recite"],
-                      "monthly_results":health["sources"]},ensure_ascii=False))
+                      "monthly_results":health["sources"],
+                      "production_conflicts":health["production_conflicts"]},ensure_ascii=False))
 
 if __name__=="__main__":
     main()

@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from opera_atlas.controlled_fetch import FetchResult
 from scripts.collect_maggio_calendar import (
-    SOURCE,month_url,months_from,parse_month,combine
+    SOURCE,month_url,months_from,parse_month,combine,combine_independent_productions
 )
 from scripts.auto_catalogue import promote, SOURCE_ALLOWLIST
 from scripts.build_verified_catalog import MANIFEST
@@ -103,6 +103,28 @@ class FlorenceCalendarTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             combine({"schema_version":1,"candidates":[]},changed,
                     found,at="2026-11-21T18:00:00+00:00")
+
+    def test_conflicting_production_does_not_discard_independent_verified_recite(self):
+        rows=parse_month(page(),url=INDEX,registry=self.registry,today=date(2026,11,21))
+        good=[x for x in rows if x["official_url"]==DETAIL]
+        self.assertEqual(len(good),4)
+        other={**good[0],"official_url":OTHER,"event_title":"Il mondo alla roversa",
+               "composer":"Baldassarre Galuppi","venue":"Teatro Goldoni"}
+        empty_c={"schema_version":1,"candidates":[]}
+        empty_e={"schema_version":1,"evidence":[]}
+        old_c,old_e=combine(empty_c,empty_e,[other],at="2026-11-21T12:00:00+00:00")
+        conflict={**other,"starts_at":other["date"]+"T22:00:00+01:00"}
+        c,e,problems,accepted=combine_independent_productions(
+            old_c,old_e,[conflict]+good,at="2026-11-21T18:00:00+00:00")
+        self.assertEqual(accepted,4)
+        self.assertEqual(problems,[{"official_url":OTHER,"status":"review_required",
+                                   "reason":"conflicting_source_timing"}])
+        by_url={x["source_url"]:x for x in e["evidence"]}
+        self.assertEqual(by_url[OTHER],old_e["evidence"][0])
+        self.assertEqual(len(by_url[DETAIL]["event_facts"]),4)
+        self.assertEqual(len(c["candidates"]),2)
+        with self.assertRaises(ValueError):
+            combine_independent_productions({"schema_version":0},old_e,good,at="invalid")
 
     def test_unknown_work_other_venue_and_invalid_month_are_not_facts(self):
         wrong=parse_month(page().replace("La traviata Giuseppe Verdi",
