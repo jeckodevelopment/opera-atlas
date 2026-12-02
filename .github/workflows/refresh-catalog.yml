@@ -248,7 +248,7 @@ jobs:
           fi
       - name: Discover approved season indexes ahead of slow details
         run: |
-          python -m scripts.discover_season_indexes --allow-network
+          python -m scripts.discover_season_indexes --allow-network --save-scan-state "$RUNNER_TEMP/atlas-index-scan.json"
           # Index discovery can append candidates or reset provisional
           # states. Reconcile the same registry before any health snapshot
           # is shown in the diagnostics UI.
@@ -300,7 +300,9 @@ jobs:
         run: python -m scripts.rollover_season_indexes --allow-network
       - name: Discover production links from approved national season indexes
         run: |
-          python -m scripts.discover_season_indexes --allow-network
+          # Recheck changed configurations and failed/partial observations,
+          # not every already verified, unchanged index from this same run.
+          python -m scripts.discover_season_indexes --allow-network --resume-scan "$RUNNER_TEMP/atlas-index-scan.json"
           python -m scripts.reconcile_published_candidates
           python -m scripts.reconcile_work_intelligence_health
       - name: Refresh lifecycle diagnostics after index rollover

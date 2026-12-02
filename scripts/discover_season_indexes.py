@@ -1414,7 +1414,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
     entries=validate_config(config)
     if source_keys is not None:
         approved={row["key"] for row in entries if row["access_status"]=="approved"}
-        if not source_keys or not source_keys<=approved:
+        if not source_keys<=approved:
             raise ValueError("source-specific scan requires approved index keys")
         entries=[row for row in entries if row["key"] in source_keys]
     if priority_keys:
@@ -1699,6 +1699,63 @@ def source_health_history(current:list[dict],previous:dict,*,checked_at:str):
     return rows
 
 
+def rescan_source_keys(config:dict, previous:dict, baseline:dict)->set[str]|None:
+    """Select changed or unsuccessful indexes after a full scan in this run.
+
+    None means a full scan is needed. A snapshot is only trusted for unchanged
+    approved sources with an identical, freshly verified health observation.
+    An unsuccessful future-season probe still receives its normal retry.
+    """
+    entries=validate_config(config)
+    try:
+        if baseline.get("schema_version")!=1:
+            return None
+        before=validate_config(baseline["config"])
+        health=baseline["health"]
+        if (health.get("schema_version")!=1 or previous.get("schema_version")!=1
+                or not isinstance(health.get("checked_at"),str)
+                or not isinstance(health.get("sources"),list)
+                or not isinstance(previous.get("sources"),list)):
+            return None
+        old_config={row["key"]:row for row in before}
+        old_health={row["key"]:row for row in health["sources"]}
+        current_health={row["key"]:row for row in previous["sources"]}
+        keys={row["key"] for row in entries}
+        if (set(old_config)-keys or set(old_health)!=set(old_config)
+                or set(current_health)!=set(old_config)
+                or len(old_health)!=len(health["sources"])
+                or len(current_health)!=len(previous["sources"])):
+            return None
+        selected=set()
+        for row in entries:
+            key=row["key"]
+            old=old_health.get(key,{})
+            if row["access_status"]!="approved":
+                # A changed approval decision needs the full scanner's
+                # non-network status handling, never an approved-only scan.
+                if row!=old_config.get(key) or old!=current_health.get(key):
+                    return None
+                continue
+            if (row!=old_config.get(key) or old!=current_health.get(key)
+                    or old.get("status")!="success"
+                    or old.get("current_scan_verified") is not True
+                    or old.get("last_attempt_at")!=health["checked_at"]
+                    or old.get("next_season_status")=="unavailable_or_invalid"):
+                selected.add(key)
+        return selected
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+
+def merge_scan_health(previous:dict, scanned:list[dict])->list[dict]:
+    """Retain the original observation and timestamp for unscanned sources."""
+    old=previous.get("sources",[]) if previous.get("schema_version")==1 else []
+    by_key={row["key"]:row for row in old
+            if isinstance(row,dict) and isinstance(row.get("key"),str)}
+    by_key.update({row["key"]:row for row in scanned})
+    return [by_key[key] for key in sorted(by_key)]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--allow-network",action="store_true")
@@ -1706,31 +1763,49 @@ def main():
                         help="Scan one approved index before the full crawl")
     parser.add_argument("--dry-run",action="store_true",
                         help="Check a source without committing candidates or health files")
+    state=parser.add_mutually_exclusive_group()
+    state.add_argument("--save-scan-state",type=Path,
+                       help="Save this run's full scan configuration and health to a local checkpoint")
+    state.add_argument("--resume-scan",type=Path,
+                       help="Retry changed or unverified indexes from this run's full scan checkpoint")
     args=parser.parse_args()
+    if (args.save_scan_state or args.resume_scan) and (
+            not args.allow_network or args.source_key is not None or args.dry_run):
+        parser.error("scan state options require a full network scan")
     if args.dry_run and args.source_key is None:
         parser.error("--dry-run requires --source-key: select exactly one connector")
     config=json.loads(CONFIG.read_text(encoding="utf-8"))
     current=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {"schema_version":1,"candidates":[]}
     previous=json.loads(HEALTH.read_text(encoding="utf-8")) if HEALTH.exists() else {}
+    selected={args.source_key} if args.source_key is not None else None
+    if args.resume_scan:
+        try:
+            baseline=json.loads(args.resume_scan.read_text(encoding="utf-8"))
+        except (OSError,ValueError):
+            baseline={}
+        selected=rescan_source_keys(config,previous,baseline)
+        print(json.dumps({"index_rescan": "full" if selected is None else "incremental",
+                          "selected_keys": sorted(selected) if selected is not None else None}))
     priorities=unscanned_source_keys(config,previous) if args.source_key is None else set()
     result,health=scan(
         config,current,network_enabled=args.allow_network,
         check_next_season=args.allow_network,
-        source_keys={args.source_key} if args.source_key is not None else None,
+        source_keys=selected,
         priority_keys=priorities)
     checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")
     health=source_health_history(health,previous,checked_at=checked_at)
-    if args.source_key is not None:
-        # A priority source cannot erase health for theatres not rescanned.
-        old=previous.get("sources",[]) if previous.get("schema_version")==1 else []
-        by_key={row["key"]:row for row in old
-                if isinstance(row,dict) and isinstance(row.get("key"),str)}
-        by_key.update({row["key"]:row for row in health})
-        health=[by_key[key] for key in sorted(by_key)]
+    if selected is not None:
+        # A partial scan cannot erase health for theatres not rescanned.
+        health=merge_scan_health(previous,health)
+        if not selected:
+            checked_at=previous["checked_at"]
+    report={"schema_version":1,"checked_at":checked_at,"sources":health}
     if not args.dry_run:
         _write_atomic(OUTPUT,result)
         _write_atomic(PUBLIC,result)
-        _write_atomic(HEALTH,{"schema_version":1,"checked_at":checked_at,"sources":health})
+        _write_atomic(HEALTH,report)
+        if args.save_scan_state:
+            _write_atomic(args.save_scan_state,{"schema_version":1,"config":config,"health":report})
     print(json.dumps({"dry_run":args.dry_run,
                       "candidates":len(result["candidates"]),
                       "healthy_sources":sum(x["current_scan_verified"] for x in health),
