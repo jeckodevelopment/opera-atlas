@@ -1,12 +1,102 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T22:46:15+00:00",
+  "checked_at": "2026-12-02T23:14:04+00:00",
   "total": 488,
   "states": {
-    "already_catalogued": 288,
+    "already_catalogued": 290,
     "not_in_official_season": 19,
-    "needs_review": 18,
-    "excluded_nonopera": 163
+    "excluded_nonopera": 179
   },
-  "changes": []
+  "changes": [
+    {
+      "candidate_id": "oa-index-01370cc00b6cc78dc294",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-13202fe64f5a55ee98dc",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-1a752995a7abc85aa89d",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-1e9e61c52881e988c29c",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-1fe77fd9fb19fecb3f31",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-222fb4e04c3931ccae02",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-29a97cbfe16cbbc935b9",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-38a5cf65e6a1b4165dd6",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-628c46ba47b149ece9e2",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-684d72122ed302ff8068",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-8013b5f1f00e279b654d",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-8f798964d360ff75b20b",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-91e3de2a24337caf114a",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-978397634c9a59b01494",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-f28f6994e13a5d761a5a",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-fc3e8431db6a18e38c0d",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    }
+  ]
 }

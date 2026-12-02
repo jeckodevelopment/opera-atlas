@@ -953,6 +953,13 @@
       "title": "Il trionfo del Tempo e del Disinganno",
       "composer": "Georg Friedrich Händel",
       "authority_url": "https://www.operaroma.it/spettacoli/il-trionfo-del-tempo-e-del-disinganno/"
+    },
+    "anna a.|silvia colasanti": {
+      "id": "oa-w-000149",
+      "slug": "anna-a",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "authority_url": "https://www.haydn.it/eventi/anna-a-2"
     }
   },
   "venues": {
@@ -4488,6 +4495,18 @@
       "slug": "anna-bolena",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
       "season": "2027"
+    },
+    "auto-1dd93cb76e66a1b6": {
+      "id": "oa-s-000374",
+      "work_id": "oa-w-000149",
+      "venue_id": "oa-v-000071",
+      "slug": "anna-a",
+      "source_url": "https://www.haydn.it/eventi/anna-a-2",
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.haydn.it/eventi/anna-a",
+        "https://www.haydn.it/eventi/anna-a-2"
+      ]
     }
   },
   "performances": {
@@ -13204,6 +13223,19 @@
       "staging_id": "oa-s-000373",
       "original_date": "2027-11-14",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    "auto-1dd93cb76e66a1b6|2027-03-07": {
+      "id": "oa-r-001480",
+      "staging_id": "oa-s-000374",
+      "original_date": "2027-03-07",
+      "source_url": "https://www.haydn.it/eventi/anna-a-2"
+    },
+    "auto-1dd93cb76e66a1b6|2027-03-06": {
+      "id": "oa-r-001481",
+      "staging_id": "oa-s-000374",
+      "original_date": "2027-03-06",
+      "source_url": "https://www.haydn.it/eventi/anna-a-2",
+      "original_ticket_source_url": "https://www.haydn.it/eventi/anna-a"
     }
   },
   "reserved_works": {

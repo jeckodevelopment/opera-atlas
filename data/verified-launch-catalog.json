@@ -9859,6 +9859,29 @@
           "15:30"
         ]
       ]
+    },
+    {
+      "key": "auto-1dd93cb76e66a1b6",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "venue": "Teatro Comunale di Bolzano",
+      "municipality": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "source_url": "https://www.haydn.it/eventi/anna-a-2",
+      "dates": [
+        [
+          "2027-03-06",
+          "20:00"
+        ],
+        [
+          "2027-03-07",
+          "16:00"
+        ]
+      ],
+      "ticket_source_urls": {
+        "2027-03-07": "https://www.haydn.it/eventi/anna-a-2",
+        "2027-03-06": "https://www.haydn.it/eventi/anna-a"
+      }
     }
   ]
 }

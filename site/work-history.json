@@ -1398,6 +1398,18 @@
         "https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA67681%2F2",
         "https://www.operaroma.it/spettacoli/il-trionfo-del-tempo-e-del-disinganno/"
       ]
+    },
+    "anna-a": {
+      "librettist": "Paolo Nori con la collaborazione di Fabrizio Sinisi",
+      "premiere_year": 2025,
+      "premiere_date": "2025-09-28",
+      "premiere_venue": "Teatro alla Scala",
+      "premiere_city": "Milano",
+      "sources": [
+        "https://www.teatroallascala.org/it/stagione/2024-2025/grandi-spettacoli-per-piccoli-e-famiglie/opera/anna-a.html",
+        "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/scrivere-il-libretto-di-anna-a-paolo-nori-e-silvia-colasanti.html",
+        "https://www.haydn.it/eventi/anna-a-2"
+      ]
     }
   },
   "works_by_id": {

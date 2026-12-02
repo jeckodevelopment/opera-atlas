@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T22:06:17+00:00",
+  "checked_at": "2026-12-02T23:14:04+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
@@ -226,6 +226,13 @@
       "work_id": "oa-w-000025",
       "source_key": "bellini-catania-opera-2026-27",
       "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000149",
+      "source_key": "haydn-rolling-opera",
+      "official_url": "https://www.haydn.it/eventi/anna-a-2"
     },
     {
       "candidate_id": "oa-index-1e15e89ae5b2a2ec45f9",

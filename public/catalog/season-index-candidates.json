@@ -29,7 +29,7 @@
       "id": "oa-index-01370cc00b6cc78dc294",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/neri-per-caso-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T21:55:09+00:00"
     },
@@ -325,7 +325,7 @@
       "id": "oa-index-13202fe64f5a55ee98dc",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/stanislavkochanovskyglinkakorsakovtchaikovsky/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -421,7 +421,7 @@
       "id": "oa-index-1a752995a7abc85aa89d",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/concerto-di-capodanno-2027/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -477,7 +477,7 @@
       "id": "oa-index-1dd93cb76e66a1b616a1",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/anna-a-2",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-30T00:03:46+00:00",
       "last_seen": "2026-12-02T21:55:09+00:00"
     },
@@ -517,7 +517,7 @@
       "id": "oa-index-1e9e61c52881e988c29c",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/les-etoiles/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -565,7 +565,7 @@
       "id": "oa-index-1fe77fd9fb19fecb3f31",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/guida-allopera-loccasione-fa-il-ladro/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T21:20:32+00:00"
     },
@@ -637,7 +637,7 @@
       "id": "oa-index-222fb4e04c3931ccae02",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/concerto-di-natale-duomo-di-mestre/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -725,7 +725,7 @@
       "id": "oa-index-29a97cbfe16cbbc935b9",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/marco-gemmani-e-la-cappella-marciana/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -885,7 +885,7 @@
       "id": "oa-index-38a5cf65e6a1b4165dd6",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/saverio-tasca-vibes-trio/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -1429,7 +1429,7 @@
       "id": "oa-index-628c46ba47b149ece9e2",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/gyorgy-kurtag-compie-100-anni/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -1549,7 +1549,7 @@
       "id": "oa-index-684d72122ed302ff8068",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/prova-generale-le-nozze-di-figaro-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T21:55:09+00:00"
     },
@@ -1853,7 +1853,7 @@
       "id": "oa-index-8013b5f1f00e279b654d",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/alevtinaiofferachmaninovtchaikovsky/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -2069,7 +2069,7 @@
       "id": "oa-index-8f798964d360ff75b20b",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-completa-teatro-rendano-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-11-30T00:03:46+00:00",
       "last_seen": "2026-12-01T15:57:09+00:00"
     },
@@ -2101,7 +2101,7 @@
       "id": "oa-index-91e3de2a24337caf114a",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/il-ritorno-degli-aiutanti-di-babbo-natale-per-le-famiglie/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -2213,7 +2213,7 @@
       "id": "oa-index-978397634c9a59b01494",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/alevtinaioffeunder35/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -2605,7 +2605,7 @@
       "id": "oa-index-adcaf50673c64d4d07c9",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/anna-a",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-28T00:07:24+00:00",
       "last_seen": "2026-12-02T21:55:09+00:00"
     },
@@ -3637,7 +3637,7 @@
       "id": "oa-index-f28f6994e13a5d761a5a",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/vinicio-capossela-e-pierpaolo-capovilla/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },
@@ -3829,7 +3829,7 @@
       "id": "oa-index-fc3e8431db6a18e38c0d",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/gaia-banfi-lultima-maccaia/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-02T15:05:01+00:00",
       "last_seen": "2026-12-02T22:01:16+00:00"
     },

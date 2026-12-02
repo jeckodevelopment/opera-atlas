@@ -16074,6 +16074,25 @@
       ]
     },
     {
+      "id": "curated:auto-1dd93cb76e66a1b6:2027-03-06",
+      "starts_at": "2027-03-06T20:00:00+01:00",
+      "local_date": "2027-03-06",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "venue": "Teatro Comunale di Bolzano",
+      "municipality": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.haydn.it/eventi/anna-a",
+        "https://www.haydn.it/eventi/anna-a-2"
+      ]
+    },
+    {
       "id": "curated:auto-cfd5a4967756ff1d:2027-03-06",
       "starts_at": "2027-03-06T20:00:00+01:00",
       "local_date": "2027-03-06",
@@ -16197,6 +16216,24 @@
       "longitude": null,
       "sources": [
         "https://teatripiacenza.it/event/la-clemenza-di-tito/"
+      ]
+    },
+    {
+      "id": "curated:auto-1dd93cb76e66a1b6:2027-03-07",
+      "starts_at": "2027-03-07T16:00:00+01:00",
+      "local_date": "2027-03-07",
+      "time_known": true,
+      "time_label": "16:00",
+      "status": "announced",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "venue": "Teatro Comunale di Bolzano",
+      "municipality": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.haydn.it/eventi/anna-a-2"
       ]
     },
     {
