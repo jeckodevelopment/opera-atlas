@@ -1,8 +1,7 @@
 """Shared offline preparation and finalization of the Atlas catalog.
 
 The profiles preserve their existing order and scope. Acquiring facts,
-promoting works, the full unittest suite and committing data remain with
-the caller. Each command must succeed before the next one runs.
+the full unittest suite and committing data remain with the caller. Each command must succeed before the next one runs.
 """
 import argparse
 import subprocess
@@ -32,12 +31,14 @@ RECOVERY_QUEUES = (
 ACQUISITION_CHECKS = DERIVED[2:] + DIAGNOSTICS
 CORE_CHECKS = CANONICAL + ("publish_work_editorial",)
 MEDIA_CHECKS = ("publish_work_posters", "publish_programs")
+PROMOTE = ("auto_catalogue", "publish_work_posters", "publish_programs")
 # The source registry can be newer than the derived public feeds. Rebuild
 # those feeds before the full suite, not against a stale checkpoint.
 PREFLIGHT = CANONICAL + ("publish_work_editorial", "publish_programs", "publish_work_posters")
 PROFILES = (
     "acquisition", "cached", "recovery", "preflight", "preflight-ci",
     "preflight-check-acquisition", "preflight-check-cached",
+    "promote-cached", "early-cached", "early-verified", "recovery-prepare",
 )
 
 
@@ -59,7 +60,31 @@ def commands_for(profile: str) -> tuple[tuple[str, ...], ...]:
         )
     if profile == "preflight-check-cached":
         return tuple((f"scripts.{name}", "--check") for name in CORE_CHECKS)
-    if profile == "acquisition":
+    if profile == "promote-cached":
+        generate, verify = PROMOTE + RECONCILE, ()
+    elif profile == "early-cached":
+        # Close candidate state before building the checkpoint's canonical feed.
+        generate = (
+            PROMOTE + RECONCILE + CANONICAL
+            + ("publish_work_editorial", "editorial_review_queue",
+               "publish_venue_directory", "venue_editorial_review_queue")
+            + DERIVED[2:] + DIAGNOSTICS
+        )
+        verify = CORE_CHECKS + ("publish_programs", "editorial_review_queue")
+    elif profile == "early-verified":
+        # Preserve the second checkpoint's discovery and stricter audit scope.
+        generate = (
+            PROMOTE + RECONCILE[:2] + ("discovery_queue",)
+            + CANONICAL + DERIVED + DIAGNOSTICS
+        )
+        verify = (
+            ACQUISITION_CHECKS + CORE_CHECKS
+            + ("publish_venue_directory", "venue_editorial_review_queue")
+            + MEDIA_CHECKS
+        )
+    elif profile == "recovery-prepare":
+        generate, verify = RECONCILE + PROMOTE, ()
+    elif profile == "acquisition":
         generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS
         verify = ACQUISITION_CHECKS + CORE_CHECKS + ("publish_venue_directory",) + MEDIA_CHECKS
     elif profile == "recovery":

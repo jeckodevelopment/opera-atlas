@@ -8,6 +8,78 @@ from unittest.mock import patch
 from scripts.catalog_finalize import ROOT, commands_for, finalize
 
 EXPECTED = {
+    "promote-cached": (
+        "auto_catalogue",
+        "publish_work_posters",
+        "publish_programs",
+        "reconcile_published_candidates",
+        "reconcile_work_intelligence_health",
+        "work_identity_review",
+    ),
+    "early-cached": (
+        "auto_catalogue",
+        "publish_work_posters",
+        "publish_programs",
+        "reconcile_published_candidates",
+        "reconcile_work_intelligence_health",
+        "work_identity_review",
+        "build_verified_catalog",
+        "publish_catalog_v2",
+        "publish_work_editorial",
+        "editorial_review_queue",
+        "publish_venue_directory",
+        "venue_editorial_review_queue",
+        "sync_source_registry",
+        "source_coverage",
+        "recite_coverage",
+        "source_automation",
+        "catalogation_diagnostics",
+        "candidate_publication_evidence",
+        "build_verified_catalog --check",
+        "publish_catalog_v2 --check",
+        "publish_work_editorial --check",
+        "publish_programs --check",
+        "editorial_review_queue --check",
+    ),
+    "early-verified": (
+        "auto_catalogue",
+        "publish_work_posters",
+        "publish_programs",
+        "reconcile_published_candidates",
+        "reconcile_work_intelligence_health",
+        "discovery_queue",
+        "build_verified_catalog",
+        "publish_catalog_v2",
+        "publish_work_editorial",
+        "publish_venue_directory",
+        "sync_source_registry",
+        "source_coverage",
+        "recite_coverage",
+        "source_automation",
+        "catalogation_diagnostics",
+        "candidate_publication_evidence",
+        "sync_source_registry --check",
+        "source_coverage --check",
+        "recite_coverage --check",
+        "source_automation --check",
+        "catalogation_diagnostics --check",
+        "candidate_publication_evidence --check",
+        "build_verified_catalog --check",
+        "publish_catalog_v2 --check",
+        "publish_work_editorial --check",
+        "publish_venue_directory --check",
+        "venue_editorial_review_queue --check",
+        "publish_work_posters --check",
+        "publish_programs --check",
+    ),
+    "recovery-prepare": (
+        "reconcile_published_candidates",
+        "reconcile_work_intelligence_health",
+        "work_identity_review",
+        "auto_catalogue",
+        "publish_work_posters",
+        "publish_programs",
+    ),
     "preflight": (
         "build_verified_catalog",
         "publish_catalog_v2",
@@ -138,7 +210,8 @@ class CatalogFinalizeTests(unittest.TestCase):
         for profile, workflow in (("acquisition", acquisition), ("recovery", recovery),
                                   ("cached", cached)):
             with self.subTest(profile=profile):
-                token = f"python -m scripts.catalog_finalize --profile {profile}"
+                # Match the complete invocation, not a prefix of recovery-prepare.
+                token = f"python -m scripts.catalog_finalize --profile {profile}\n"
                 self.assertEqual(workflow.count(token), 1)
                 final = workflow.split(token, 1)[1]
                 self.assertLess(final.index("python -m unittest discover -s tests -v"),
@@ -162,6 +235,22 @@ class CatalogFinalizeTests(unittest.TestCase):
                 else:
                     self.assertLess(start, workflow.index("python -m scripts.publish_integration_index"))
                     self.assertLess(workflow.index("python -m scripts.publish_integration_index"), suite)
+
+    def test_intermediate_profiles_precede_their_validated_publication(self):
+        workflows = ROOT / ".github" / "workflows"
+        refresh = (workflows / "refresh-catalog.yml").read_text(encoding="utf-8")
+        acquisition, recovery = refresh.split("\n  recover_from_checkpoint:", 1)
+        cached = (workflows / "publish-cached-catalog.yml").read_text(encoding="utf-8")
+        for source, profile, boundary in (
+            (acquisition, "early-cached", "id: cached_publication"),
+            (acquisition, "early-verified", "id: early_verified_publish"),
+            (cached, "promote-cached", "python -m scripts.catalog_finalize --profile cached\n"),
+            (recovery, "recovery-prepare", "python -m scripts.catalog_finalize --profile recovery\n"),
+        ):
+            with self.subTest(profile=profile):
+                token = f"python -m scripts.catalog_finalize --profile {profile}\n"
+                self.assertEqual(source.count(token), 1)
+                self.assertLess(source.index(token), source.index(boundary))
 
     def test_unknown_profile_rejected(self):
         with self.assertRaises(ValueError):

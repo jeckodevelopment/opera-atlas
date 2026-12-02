@@ -1,5 +1,6 @@
 """Independent early first-party source collection must never publish works."""
 import unittest
+from tests.workflow_contracts import expand_catalog_commands
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -86,7 +87,7 @@ class IndependentEvidenceWorkflowTests(unittest.TestCase):
         self.assertNotIn("event_type=catalog-refresh-retry",fast)
         self.assertIn("published=false",fast)
         self.assertIn("published=true",fast)
-        source=(ROOT/".github/workflows/publish-cached-catalog.yml").read_text(encoding="utf-8")
+        source=expand_catalog_commands((ROOT/".github/workflows/publish-cached-catalog.yml").read_text(encoding="utf-8"))
         self.assertIn("types: [cached-catalog-retry]",source)
         self.assertIn("python -m scripts.auto_catalogue",source)
         self.assertIn("python -m scripts.reconcile_published_candidates",source)

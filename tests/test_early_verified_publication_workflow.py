@@ -1,12 +1,13 @@
 """Workflow must publish cached first-party works before external crawl."""
 import unittest
+from tests.workflow_contracts import expand_catalog_commands
 from pathlib import Path
 
 WORKFLOW=Path(__file__).resolve().parents[1]/".github/workflows/refresh-catalog.yml"
 
 class EarlyVerifiedPublicationTests(unittest.TestCase):
     def test_source_verified_work_publishes_before_slow_acquisition(self):
-        yml=WORKFLOW.read_text(encoding="utf-8")
+        yml=expand_catalog_commands(WORKFLOW.read_text(encoding="utf-8"))
         fast=yml.index("- name: Promote already verified cached works before external acquisition")
         checkpoint=yml.index("- name: Safely checkpoint fully validated early canonical work publication")
         crawl=yml.index("- name: Acquire pending official detail pages before slow discovery")
@@ -34,7 +35,7 @@ class EarlyVerifiedPublicationTests(unittest.TestCase):
                         stage.index("python -m scripts.reconcile_published_candidates"))
 
     def test_checkpoint_is_derived_atomic_and_safe(self):
-        yml=WORKFLOW.read_text(encoding="utf-8")
+        yml=expand_catalog_commands(WORKFLOW.read_text(encoding="utf-8"))
         start=yml.index("- name: Safely checkpoint fully validated early canonical work publication")
         stop=yml.index("- name: Incrementally scan only explicitly approved official pages")
         stage=yml[start:stop]
