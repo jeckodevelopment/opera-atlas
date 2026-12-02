@@ -25470,6 +25470,24 @@
       ]
     },
     {
+      "id": "curated:auto-e2e3cbbcdcf3ba1e:2027-11-07",
+      "starts_at": "2027-11-07T17:00:00+01:00",
+      "local_date": "2027-11-07",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Anna Bolena",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.maggiofiorentino.com/events/anna-bolena"
+      ]
+    },
+    {
       "id": "curated:auto-8a4ea2e4cf761a14:2027-11-07",
       "starts_at": "2027-11-07T17:30:00+01:00",
       "local_date": "2027-11-07",
@@ -25506,6 +25524,24 @@
       ]
     },
     {
+      "id": "curated:auto-e2e3cbbcdcf3ba1e:2027-11-09",
+      "starts_at": "2027-11-09T20:00:00+01:00",
+      "local_date": "2027-11-09",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Anna Bolena",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.maggiofiorentino.com/events/anna-bolena"
+      ]
+    },
+    {
       "id": "curated:auto-58413a3bbbee689b:2027-11-10",
       "starts_at": "2027-11-10T20:00:00+01:00",
       "local_date": "2027-11-10",
@@ -25524,6 +25560,24 @@
       ]
     },
     {
+      "id": "curated:auto-e2e3cbbcdcf3ba1e:2027-11-12",
+      "starts_at": "2027-11-12T20:00:00+01:00",
+      "local_date": "2027-11-12",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Anna Bolena",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.maggiofiorentino.com/events/anna-bolena"
+      ]
+    },
+    {
       "id": "curated:auto-58413a3bbbee689b:2027-11-13",
       "starts_at": "2027-11-13T20:00:00+01:00",
       "local_date": "2027-11-13",
@@ -25539,6 +25593,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2026-2027/opera/dido-and-aeneas.html"
+      ]
+    },
+    {
+      "id": "curated:auto-e2e3cbbcdcf3ba1e:2027-11-14",
+      "starts_at": "2027-11-14T15:30:00+01:00",
+      "local_date": "2027-11-14",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Anna Bolena",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.maggiofiorentino.com/events/anna-bolena"
       ]
     },
     {

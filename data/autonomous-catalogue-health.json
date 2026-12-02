@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "new_stagings": 0,
-  "new_recite": 0,
+  "new_stagings": 1,
+  "new_recite": 4,
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
@@ -22,6 +22,10 @@
     },
     {
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "reason": "incomplete_work_editorial"
     },
     {

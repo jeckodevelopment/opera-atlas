@@ -4480,6 +4480,14 @@
       "slug": "das-rheingold",
       "source_url": "https://www.teatromassimobellini.it/eventi/das-rheingold-loro-del-reno-2/",
       "season": "2027"
+    },
+    "auto-e2e3cbbcdcf3ba1e": {
+      "id": "oa-s-000373",
+      "work_id": "oa-w-000035",
+      "venue_id": "oa-v-000016",
+      "slug": "anna-bolena",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
+      "season": "2027"
     }
   },
   "performances": {
@@ -13172,6 +13180,30 @@
       "staging_id": "oa-s-000372",
       "original_date": "2027-04-16",
       "source_url": "https://www.teatromassimobellini.it/eventi/das-rheingold-loro-del-reno-2/"
+    },
+    "auto-e2e3cbbcdcf3ba1e|2027-11-07": {
+      "id": "oa-r-001476",
+      "staging_id": "oa-s-000373",
+      "original_date": "2027-11-07",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    "auto-e2e3cbbcdcf3ba1e|2027-11-09": {
+      "id": "oa-r-001477",
+      "staging_id": "oa-s-000373",
+      "original_date": "2027-11-09",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    "auto-e2e3cbbcdcf3ba1e|2027-11-12": {
+      "id": "oa-r-001478",
+      "staging_id": "oa-s-000373",
+      "original_date": "2027-11-12",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    "auto-e2e3cbbcdcf3ba1e|2027-11-14": {
+      "id": "oa-r-001479",
+      "staging_id": "oa-s-000373",
+      "original_date": "2027-11-14",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena"
     }
   },
   "reserved_works": {

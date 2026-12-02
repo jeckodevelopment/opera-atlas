@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-27",
+  "reviewed_on": "2026-12-02",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -9830,6 +9830,33 @@
         [
           "2027-04-16",
           "17:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-e2e3cbbcdcf3ba1e",
+      "title": "Anna Bolena",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
+      "dates": [
+        [
+          "2027-11-07",
+          "17:00"
+        ],
+        [
+          "2027-11-09",
+          "20:00"
+        ],
+        [
+          "2027-11-12",
+          "20:00"
+        ],
+        [
+          "2027-11-14",
+          "15:30"
         ]
       ]
     }

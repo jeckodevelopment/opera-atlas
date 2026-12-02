@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-29T17:48:29+00:00",
+  "checked_at": "2026-12-02T22:06:17+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
@@ -1521,6 +1521,13 @@
       "work_id": "oa-w-000042",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/i-due-foscari/"
+    },
+    {
+      "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000035",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
     },
     {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
