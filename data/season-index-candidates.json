@@ -26,6 +26,14 @@
       "last_seen": "2026-11-23T13:50:17+00:00"
     },
     {
+      "id": "oa-index-01370cc00b6cc78dc294",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/neri-per-caso-cosenza",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-01efa4320f81204200f1",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-lac-des-cygnes-il-lago-dei-cigni-12-15-novembre/",
@@ -314,6 +322,14 @@
       "last_seen": "2026-11-22T21:06:36+00:00"
     },
     {
+      "id": "oa-index-13202fe64f5a55ee98dc",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/stanislavkochanovskyglinkakorsakovtchaikovsky/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-144db2827af86d96232c",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
@@ -402,6 +418,14 @@
       "last_seen": "2026-11-22T20:57:27+00:00"
     },
     {
+      "id": "oa-index-1a752995a7abc85aa89d",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/concerto-di-capodanno-2027/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-1b9c2f52afd0351d539c",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/fidelio/",
@@ -455,7 +479,7 @@
       "official_url": "https://www.haydn.it/eventi/anna-a-2",
       "status": "needs_review",
       "first_seen": "2026-11-30T00:03:46+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-1e15e89ae5b2a2ec45f9",
@@ -488,6 +512,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:48:36+00:00",
       "last_seen": "2026-11-22T15:48:36+00:00"
+    },
+    {
+      "id": "oa-index-1e9e61c52881e988c29c",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/les-etoiles/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-1ea669503ea5640af931",
@@ -528,6 +560,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-20T21:13:13+00:00",
       "last_seen": "2026-11-20T21:15:46+00:00"
+    },
+    {
+      "id": "oa-index-1fe77fd9fb19fecb3f31",
+      "source_key": "pisa-future-calendar",
+      "official_url": "https://teatrodipisa.it/calendario/guida-allopera-loccasione-fa-il-ladro/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-1ff65671c5a1982280bf",
@@ -594,6 +634,14 @@
       "last_seen": "2026-11-22T20:57:27+00:00"
     },
     {
+      "id": "oa-index-222fb4e04c3931ccae02",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/concerto-di-natale-duomo-di-mestre/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-240224d9236ab1e13afe",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/quartetto-vocale-faraualla/",
@@ -623,7 +671,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-25a49d03498e16ccbf46",
@@ -672,6 +720,14 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-20T21:01:08+00:00",
       "last_seen": "2026-11-20T21:01:08+00:00"
+    },
+    {
+      "id": "oa-index-29a97cbfe16cbbc935b9",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/marco-gemmani-e-la-cappella-marciana/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-29df705488a5f9fee812",
@@ -824,6 +880,14 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T22:26:09+00:00",
       "last_seen": "2026-11-23T01:37:09+00:00"
+    },
+    {
+      "id": "oa-index-38a5cf65e6a1b4165dd6",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/saverio-tasca-vibes-trio/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-38d6a0376cd3960e14fe",
@@ -983,7 +1047,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello-3/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-424f0996b47508273e69",
@@ -1151,7 +1215,7 @@
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia-2/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-53ec78e7155f5b9f3210",
@@ -1223,7 +1287,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-59710f07c60abb84e3ea",
@@ -1231,7 +1295,7 @@
       "official_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
       "status": "needs_review",
       "first_seen": "2026-11-22T00:27:03+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-59b4a6e5b8f0087fd73d",
@@ -1362,6 +1426,14 @@
       "last_seen": "2026-11-27T21:08:59+00:00"
     },
     {
+      "id": "oa-index-628c46ba47b149ece9e2",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/gyorgy-kurtag-compie-100-anni/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-62a197e1c73fd8752cb5",
       "source_key": "mantova-sociale-rolling-opera",
       "official_url": "https://www.teatrosocialemantova.it/it-it/erogazioni-ministeriali.aspx",
@@ -1474,6 +1546,14 @@
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
     {
+      "id": "oa-index-684d72122ed302ff8068",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/prova-generale-le-nozze-di-figaro-cosenza",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-695c37583a2d6ffd8ca6",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/romeo-e-giulietta/",
@@ -1559,7 +1639,7 @@
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-71feb2c03e06415fa1c9",
@@ -1703,7 +1783,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-7c5094030a6e57d37a84",
@@ -1768,6 +1848,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:17:13+00:00",
       "last_seen": "2026-11-22T16:17:13+00:00"
+    },
+    {
+      "id": "oa-index-8013b5f1f00e279b654d",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/alevtinaiofferachmaninovtchaikovsky/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-808c1bd6d5fa592d62af",
@@ -2010,6 +2098,14 @@
       "last_seen": "2026-11-23T13:50:17+00:00"
     },
     {
+      "id": "oa-index-91e3de2a24337caf114a",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/il-ritorno-degli-aiutanti-di-babbo-natale-per-le-famiglie/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-92b69a8ac1040b0537be",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/the-rake-s-progress.html",
@@ -2114,6 +2210,14 @@
       "last_seen": "2026-11-23T13:50:17+00:00"
     },
     {
+      "id": "oa-index-978397634c9a59b01494",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/alevtinaioffeunder35/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-97a48278e09ca0497348",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/food-ensemble/",
@@ -2143,7 +2247,7 @@
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-991f446bf3f27044b019",
@@ -2191,7 +2295,7 @@
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-notte-di-san-nicola-25-28-29-maggio/",
       "status": "needs_review",
       "first_seen": "2026-11-21T14:28:24+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-9cc762326bf4b9f73be2",
@@ -2359,7 +2463,7 @@
       "official_url": "https://operagiocosa.it/",
       "status": "needs_review",
       "first_seen": "2026-11-22T17:52:01+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-a50d4128ef4b9605dc15",
@@ -2503,7 +2607,7 @@
       "official_url": "https://www.haydn.it/eventi/anna-a",
       "status": "needs_review",
       "first_seen": "2026-11-28T00:07:24+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-addcc48a211cf5aea678",
@@ -2615,7 +2719,7 @@
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
       "status": "needs_review",
       "first_seen": "2026-11-22T18:52:31+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-b4ae738f2728d4430578",
@@ -2839,7 +2943,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-cc0051e23e563b2a9b20",
@@ -2871,7 +2975,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello-2/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-cd84917faf717ff6c4ca",
@@ -2967,7 +3071,7 @@
       "official_url": "https://teatrodipisa.it/calendario/aida/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-d23bf6d97c388939e0da",
@@ -3199,7 +3303,7 @@
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
       "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-11-30T08:04:06+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-df584882c5e7e377064c",
@@ -3271,7 +3375,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-e1bb2cc8491121303ddb",
@@ -3311,7 +3415,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-e5301e900e7fefdfd2a5",
@@ -3319,7 +3423,7 @@
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-notte-di-san-nicola-25-28-29-maggio/",
       "status": "needs_review",
       "first_seen": "2026-11-21T15:00:58+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-e559c661c59ed30ea597",
@@ -3375,7 +3479,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-e89b9abe4c2c6b6c247d",
@@ -3522,6 +3626,14 @@
       "last_seen": "2026-11-23T01:37:09+00:00"
     },
     {
+      "id": "oa-index-f28f6994e13a5d761a5a",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/vinicio-capossela-e-pierpaolo-capovilla/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
+    },
+    {
       "id": "oa-index-f2967730d1933deb0e00",
       "source_key": "mantova-sociale-rolling-opera",
       "official_url": "https://www.teatrosocialemantova.it/it-it/top-ricerche.aspx",
@@ -3575,7 +3687,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
       "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-01T15:57:09+00:00"
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-f437d2811434d3e312c2",
@@ -3704,6 +3816,14 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-20T21:13:13+00:00",
       "last_seen": "2026-11-20T21:15:46+00:00"
+    },
+    {
+      "id": "oa-index-fc3e8431db6a18e38c0d",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/gaia-banfi-lultima-maccaia/",
+      "status": "needs_review",
+      "first_seen": "2026-12-02T15:05:01+00:00",
+      "last_seen": "2026-12-02T15:05:01+00:00"
     },
     {
       "id": "oa-index-fcae59bb4ff1c5166bcc",
