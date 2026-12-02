@@ -38,6 +38,10 @@
       {
         "composer": "Lucia Ronchetti",
         "work_id": "oa-w-000147"
+      },
+      {
+        "composer": "Silvia Colasanti",
+        "work_id": "oa-w-000149"
       }
     ]
   },
@@ -4717,6 +4721,17 @@
       "title": "Il trionfo del Tempo e del Disinganno",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/il-trionfo-del-tempo-e-del-disinganno/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000149",
+      "image": null,
+      "subtitle": "Silvia Colasanti",
+      "title": "Anna A.",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/anna-a/"
     },
     {
       "aliases": [],
@@ -9945,6 +9960,18 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-s-000374",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bolzano",
+      "title": "Anna A.",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/anna-a/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-v-000001",
       "image": null,
       "subtitle": "Torino",
@@ -10757,5 +10784,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "2777e4d101f33c96a6ec52df4614c921455a6194"
+  "source_revision": "0c94522247ae7625403d5f9afdd94af28073bba6"
 }
