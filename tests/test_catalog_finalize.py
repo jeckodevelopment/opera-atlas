@@ -210,7 +210,8 @@ class CatalogFinalizeTests(unittest.TestCase):
         for profile, workflow in (("acquisition", acquisition), ("recovery", recovery),
                                   ("cached", cached)):
             with self.subTest(profile=profile):
-                token = f"python -m scripts.catalog_finalize --profile {profile}"
+                # Match the complete invocation, not a prefix of recovery-prepare.
+                token = f"python -m scripts.catalog_finalize --profile {profile}\n"
                 self.assertEqual(workflow.count(token), 1)
                 final = workflow.split(token, 1)[1]
                 self.assertLess(final.index("python -m unittest discover -s tests -v"),
