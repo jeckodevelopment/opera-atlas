@@ -183,6 +183,17 @@ window.OperaAtlasImages=Object.freeze((()=>{
         kind:"archival_work_image"};
     }
 
+    // Prefer a work-ID binding staged alongside these exact local bytes.
+    // The independently cached GitHub poster feed may lag behind a release.
+    const released=local.works?.[event?.work_id];
+    if(released && released.work_id===event?.work_id &&
+       /^\/atlas\/assets\/images\/media\/[0-9a-f]{64}\.(?:webp|jpg|png)$/.test(released.path)){
+      return {src:released.path,alt:released.alt||"Immagine autentica dell’opera "+title,
+        kind:released.kind,sourceUrl:released.source_url,credit:released.credit,
+        license:released.license,licenseUrl:released.license_url,
+        modifications:released.modifications,fallbackSrc:poster(title)};
+    }
+
     // V2 is keyed by permanent work ID, not by title; e.g. Puccini and
     // Leoncavallo both have an opera called La bohème.
     // Legacy title-keyed artwork is not authoritative for a canonical work.
