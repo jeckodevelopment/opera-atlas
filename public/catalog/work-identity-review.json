@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T03:30:06+00:00",
+  "checked_at": "2026-12-02T15:19:08+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -22,19 +22,36 @@
         }
       ],
       "title": "Anna A."
+    },
+    {
+      "candidate_ids": [
+        "oa-index-1fe77fd9fb19fecb3f31"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 1,
+      "sources": [
+        {
+          "source_key": "pisa-future-calendar",
+          "url": "https://teatrodipisa.it/calendario/guida-allopera-loccasione-fa-il-ladro/"
+        }
+      ],
+      "title": "Guida all&#8217;Opera | L&#8217;Occasione fa il ladro"
     }
   ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 5,
+    "candidates_checked": 6,
     "candidates_without_facts": 0,
-    "facts_examined": 11,
+    "facts_examined": 12,
     "facts_resolved": 9,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 2,
-    "unmatched_groups": 1
+    "unmatched_facts": 3,
+    "unmatched_groups": 2
   },
   "truncated": false
 }
