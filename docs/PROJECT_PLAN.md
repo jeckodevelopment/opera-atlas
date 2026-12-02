@@ -49,6 +49,10 @@ Sono esclusi dalla prima release: account personali, vendita diretta di bigliett
 
 **Criterio di uscita:** matrice nazionale completa con stato reale di ogni connettore, pipeline autonoma e idempotente, KPI di copertura supportati da prove ufficiali; backlog residuo di fonti o evidenze non disponibili esplicito, non occultato. Non serve dimostrare accessibilità di future stagioni non pubblicate, ma il sistema deve saperle scoprire quando compaiono.
 
+#### F2 — Evoluzione dell'orchestrazione (decisione 2 dicembre 2026)
+
+La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION.md) integra F2, senza creare una nuova fase di prodotto né modificare la priorità di F1/F3/F4. I lotti A1–A8 e i relativi criteri di accettazione sono definiti nella specifica. La migrazione conserva i parser, i controlli di accesso, la provenienza e i checkpoint già implementati; nessuna fonte viene disabilitata o dichiarata migrata soltanto per semplificare il workflow.
+
 ### F3 — Portale pubblico e qualità dell'esperienza
 
 **Scopo:** completare l'esperienza approvata, senza confonderla con la diagnostica amministrativa.

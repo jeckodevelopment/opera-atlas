@@ -2,6 +2,8 @@
 
 Il workflow `refresh-catalog.yml` di Opera Atlas esegue giornalmente validazione, acquisizione **solo da pagine esplicitamente approvate** e pubblicazione JSON direttamente dal repository. Nessuna modifica dati invoca SFTP.
 
+> **Evoluzione F2 (2 dicembre 2026):** vedere [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION.md) per il futuro onboarding dichiarativo, gli stati amministrativi e operativi e i limiti condivisi. Le regole di approvazione e accesso qui definite restano vincolanti; i conteggi della fase pilota riportati nel documento sono storici.
+
 ## Autorizzazione per singola pagina
 
 Le due pagine iniziali sono in `data/daily-source-config.json` con `access_status: pending`: **non vengono scaricate automaticamente**. Prima di impostare `approved`, controllare manualmente e documentare:

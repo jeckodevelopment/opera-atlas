@@ -169,9 +169,16 @@ class SafePushTests(unittest.TestCase):
             for result,expected in (("deferred","deferred=true\n"),
                                     ("published","deferred=false\n")):
                 output.write_text("")
-                with patch.dict(os.environ,{"GITHUB_OUTPUT":str(output)}):
-                    with patch.object(safe_push_catalog,"safe_push",return_value=result):
+                # The full suite also runs inside a real acquisition after a
+                # checkpoint has been deferred. Never inherit its state or
+                # append test results to the real runner's GITHUB_ENV.
+                with patch.dict(os.environ,{"GITHUB_OUTPUT":str(output),
+                                             "GITHUB_ENV":str(Path(tmp)/"github_env"),
+                                             "ATLAS_DEFER_REMAINING_CHECKPOINTS":"false",
+                                             "ATLAS_CHECKPOINT_PUSH_DEFERRED":"false"}):
+                    with patch.object(safe_push_catalog,"safe_push",return_value=result) as push:
                         safe_push_catalog.main()
+                        push.assert_called_once()
                 self.assertEqual(output.read_text(),expected)
 
     def test_acquisition_preserves_later_checkpoints_without_repeated_pushes(self):

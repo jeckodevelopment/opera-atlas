@@ -2,6 +2,10 @@
 
 **Decisione confermata 2026-11-20:** il catalogo vive su GitHub, il frontend su un hosting statico esistente. Il dataset si aggiorna senza trasferire nuovamente il frontend con SFTP.
 
+## Evoluzione approvata — 2 dicembre 2026
+
+L'architettura obiettivo della fase F2 è definita in [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION.md): registro estensibile, N connettori per organizzatore/sede/festival, esecuzione granulare con stati amministrativi e operativi separati, parallelismo controllato esclusivamente in acquisizione, riconciliazione e pubblicazione canonica centralizzate. È una decisione di progetto, **non** una dichiarazione di implementazione già completata. Restano validi Git, feed statici, ID immutabili, provenienza e controllo dei costi. Le descrizioni della fase pilota qui sotto sono storiche; non sono inventari correnti dei connettori.
+
 ## Ruoli e responsabilità
 
 | Livello | Repository / hosting | Funzione | Costo infrastrutturale incrementale |
