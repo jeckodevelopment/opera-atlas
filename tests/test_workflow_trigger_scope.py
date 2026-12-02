@@ -111,6 +111,21 @@ class TriggerScopeTests(unittest.TestCase):
             recovery.index("python -m unittest discover -s tests -v"),
             recovery.index("git commit -m"))
 
+    def test_catalog_validation_jobs_install_image_dependency_before_tests(self):
+        # The full suite imports PIL even in jobs that never acquire media.
+        refresh = (ROOT / "refresh-catalog.yml").read_text(encoding="utf-8")
+        acquisition, recovery = refresh.split("\n  recover_from_checkpoint:", 1)
+        cached = (ROOT / "publish-cached-catalog.yml").read_text(encoding="utf-8")
+        ci = (ROOT / "python-tests.yml").read_text(encoding="utf-8")
+        install = "python -m pip install 'Pillow==12.0.0'"
+        suite = "python -m unittest discover -s tests -v"
+        for name, job in (("acquisition", acquisition), ("recovery", recovery),
+                          ("cached publication", cached), ("python CI", ci)):
+            with self.subTest(job=name):
+                self.assertIn(install, job)
+                self.assertIn(suite, job)
+                self.assertLess(job.index(install), job.index(suite))
+
     def test_source_health_still_runs_when_scanner_changes(self):
         patterns = push_paths("refresh-source-health.yml")
         for path in ("scripts/discover_season_indexes.py",
