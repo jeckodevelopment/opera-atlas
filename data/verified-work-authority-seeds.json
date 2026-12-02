@@ -1273,6 +1273,44 @@
           "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
         ]
       }
+    },
+    {
+      "source_key": "haydn-rolling-opera",
+      "source_url": "https://www.haydn.it/eventi/anna-a",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "synopsis": "La poetessa Anna Achmatova ripercorre la propria vita tra persecuzioni sovietiche, lutti e attese davanti al carcere del figlio. I ricordi e le voci delle persone a lei vicine raccontano la resistenza della poesia alla repressione.",
+      "history": {
+        "librettist": "Paolo Nori con la collaborazione di Fabrizio Sinisi",
+        "premiere_year": 2025,
+        "premiere_date": "2025-09-28",
+        "premiere_venue": "Teatro alla Scala",
+        "premiere_city": "Milano",
+        "sources": [
+          "https://www.teatroallascala.org/it/stagione/2024-2025/grandi-spettacoli-per-piccoli-e-famiglie/opera/anna-a.html",
+          "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/scrivere-il-libretto-di-anna-a-paolo-nori-e-silvia-colasanti.html",
+          "https://www.haydn.it/eventi/anna-a"
+        ]
+      }
+    },
+    {
+      "source_key": "haydn-rolling-opera",
+      "source_url": "https://www.haydn.it/eventi/anna-a-2",
+      "title": "Anna A.",
+      "composer": "Silvia Colasanti",
+      "synopsis": "La poetessa Anna Achmatova ripercorre la propria vita tra persecuzioni sovietiche, lutti e attese davanti al carcere del figlio. I ricordi e le voci delle persone a lei vicine raccontano la resistenza della poesia alla repressione.",
+      "history": {
+        "librettist": "Paolo Nori con la collaborazione di Fabrizio Sinisi",
+        "premiere_year": 2025,
+        "premiere_date": "2025-09-28",
+        "premiere_venue": "Teatro alla Scala",
+        "premiere_city": "Milano",
+        "sources": [
+          "https://www.teatroallascala.org/it/stagione/2024-2025/grandi-spettacoli-per-piccoli-e-famiglie/opera/anna-a.html",
+          "https://www.teatroallascala.org/it/media/la-scala-rivista-del-teatro/scrivere-il-libretto-di-anna-a-paolo-nori-e-silvia-colasanti.html",
+          "https://www.haydn.it/eventi/anna-a-2"
+        ]
+      }
     }
   ]
 }
