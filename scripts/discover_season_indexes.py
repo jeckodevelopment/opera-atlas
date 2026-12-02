@@ -101,6 +101,11 @@ EXCLUDED_PATHS={
         # Teatro dell'Acquario's 29 Nov 2026 Odyssey is spoken theatre
         # at Cinema Teatro Italia/Tieri, not an opera at Teatro Rendano.
         "odissea-cosenza",
+        # Reviewed non-opera concert, age-restricted rehearsal and season
+        # overview; individual public opera ticket pages remain eligible.
+        "neri-per-caso-cosenza",
+        "prova-generale-le-nozze-di-figaro-cosenza",
+        "stagione-completa-teatro-rendano-cosenza",
     }),
     # Exact published 2026 ROF concert, outreach and recital pages.
     # Keep productions such as Il viaggio a Reims, La scala di seta,
@@ -240,7 +245,24 @@ EXCLUDED_PATHS={
         # Never conflate this title with Rossini's La Cenerentola.
         "le-cenerentole-quattro-donne-una-storia",
     }),
+    "pisa-future-calendar": frozenset({
+        # Pre-performance introduction in the Ridotto, not the public opera.
+        "guida-allopera-loccasione-fa-il-ladro",
+    }),
     "fenice-opera-2026-27": frozenset({
+        # Individually reviewed December events: concerts, dance and education.
+        "stanislavkochanovskyglinkakorsakovtchaikovsky",
+        "concerto-di-capodanno-2027",
+        "les-etoiles",
+        "concerto-di-natale-duomo-di-mestre",
+        "marco-gemmani-e-la-cappella-marciana",
+        "saverio-tasca-vibes-trio",
+        "gyorgy-kurtag-compie-100-anni",
+        "alevtinaiofferachmaninovtchaikovsky",
+        "il-ritorno-degli-aiutanti-di-babbo-natale-per-le-famiglie",
+        "alevtinaioffeunder35",
+        "vinicio-capossela-e-pierpaolo-capovilla",
+        "gaia-banfi-lultima-maccaia",
         "piccolo-orso-e-la-montagna-di-ghiaccio",
         "zsigmond-gerloczy",
         "percorsi-della-danza-cinema-e-danza-il-musical",

@@ -19,6 +19,15 @@ CLOCKS = {"2026-11-27": "20:00", "2026-11-29": "16:00"}
 REPLICA_GROUP = "https://www.haydn.it/eventi/area/opera?repliche=la-clemenza-di-tito"
 GROUP = re.compile(r"https://www\.haydn\.it/eventi/area/opera\?repliche=[a-z0-9][a-z0-9-]*")
 
+# The official Haydn pages independently document the same opera, cast,
+# conductor, director, hall and season, with separate public ticket URLs.
+ANNA_TICKETS = {
+    "2027-03-06": "https://www.haydn.it/eventi/anna-a",
+    "2027-03-07": "https://www.haydn.it/eventi/anna-a-2",
+}
+ANNA_CLOCKS = {"2027-03-06": "20:00", "2027-03-07": "16:00"}
+REVIEWED_TICKET_URLS = frozenset(TICKETS.values()) | frozenset(ANNA_TICKETS.values())
+
 
 def valid_group(value):
     return isinstance(value,str) and bool(GROUP.fullmatch(value))
@@ -68,15 +77,22 @@ def consolidate(facts:dict, registry:dict):
 
 
 def reviewed_match(item, production, dates):
-    """Explicitly reviewed pair: neither slug suffix nor time proximity proves identity."""
-    return (item.get("source_key")=="haydn-rolling-opera"
-            and production.get("title")==TITLE and production.get("composer")==COMPOSER
-            and production.get("municipality")=="Trento" and production.get("venue")=="Teatro Sociale"
-            and production.get("source_url") in TICKETS.values()
-            and all(CLOCKS.get(d)==h and TICKETS.get(d)==item.get("source_url")
+    """Match only source-reviewed ticket groups; never infer from slug suffix."""
+    if item.get("source_key")!="haydn-rolling-opera" or not dates:
+        return False
+    for title,composer,city,venue,tickets,clocks in (
+        (TITLE,COMPOSER,"Trento","Teatro Sociale",TICKETS,CLOCKS),
+        ("Anna A.","Silvia Colasanti","Bolzano","Teatro Comunale di Bolzano",
+         ANNA_TICKETS,ANNA_CLOCKS),
+    ):
+        if (production.get("title")==title and production.get("composer")==composer
+            and production.get("municipality")==city and production.get("venue")==venue
+            and production.get("source_url") in tickets.values()
+            and all(clocks.get(d)==h and tickets.get(d)==item.get("source_url")
                     for d,h in dates.items())
-            and bool(dates)
-            and all(CLOCKS.get(d)==h for d,h in production["dates"]))
+            and all(clocks.get(d)==h for d,h in production["dates"])):
+            return True
+    return False
 
 
 def same_replica_group(item, other, production, dates):

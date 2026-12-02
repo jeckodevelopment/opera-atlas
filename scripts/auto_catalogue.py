@@ -625,7 +625,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
     from scripts.consolidate_goldoni_mascagni import consolidate
     facts,registry,consolidated_stagings=consolidate(facts,registry)
     from scripts.haydn_replica_identity import (consolidate as consolidate_tito,
-        reviewed_match, same_replica_group, valid_group, TICKETS as TITO_TICKETS)
+        reviewed_match, same_replica_group, valid_group, REVIEWED_TICKET_URLS)
     facts,registry,tito_migrated=consolidate_tito(facts,registry)
     consolidated_stagings+=tito_migrated
     next_facts=copy.deepcopy(facts)
@@ -885,7 +885,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 continue
             if len(shared)==1:
                 exact=shared
-            elif colliding and (url in TITO_TICKETS.values() or valid_group(item.get("replica_group_url"))):
+            elif colliding and (url in REVIEWED_TICKET_URLS or valid_group(item.get("replica_group_url"))):
                 # A replica-labelled page without corroborated staging identity
                 # stays in review instead of creating a duplicate automatically.
                 issues.append({"candidate_id":cid,"reason":"unresolved_haydn_replica_group"})
