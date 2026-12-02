@@ -114,7 +114,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     outputs:
-      recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
+      recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
     steps:
       - name: Checkout canonical data
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -289,6 +289,7 @@ jobs:
           git add public/catalog/programs.json public/catalog/discovery.json data/discovery-candidates.json public/catalog/venue-directory.json
           git add data/sources.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/catalogation-diagnostics.json public/catalog/candidate-publication-evidence.json
           if git diff --cached --quiet; then
+            echo "deferred=false" >> "$GITHUB_OUTPUT"
             echo "No newly verified works to publish before acquisition."
           else
             git commit -m "data(catalog): publish verified works before external crawl [skip ci]"
@@ -409,10 +410,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Only existing tracked outputs are staged, never unverified source
-          # observations from the failed run or arbitrary scratch artifacts.
+          # Rebuild from committed evidence, not from stale runner files.
+          # Include new content-addressed blobs referenced by the validated
+          # manifest, otherwise a recovered manifest could point at missing data.
           git add -u data/ site/ public/catalog/
+          python -m scripts.stage_recovery_feed
           if git diff --cached --quiet; then
+            echo "deferred=false" >> "$GITHUB_OUTPUT"
             echo "No verified catalog changes to recover."
           else
             git commit -m "data(catalog): recover verified feed from committed checkpoint [skip ci]"

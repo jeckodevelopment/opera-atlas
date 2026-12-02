@@ -12,7 +12,7 @@ class BoundedRefreshRetryTests(unittest.TestCase):
         acquisition,recovery=workflow.split("  recover_from_checkpoint:",1)
         for checkpoint in (
             "early_national_checkpoint","cached_publication","roma_checkpoint",
-            "early_season_checkpoint","source_checkpoint","publish_catalog"):
+            "early_season_checkpoint","early_verified_publish","source_checkpoint","publish_catalog"):
             self.assertIn("steps."+checkpoint+".outputs.deferred == 'true'",acquisition)
         self.assertIn("needs.update.result == 'failure'",recovery)
         self.assertNotIn("--allow-network",recovery)

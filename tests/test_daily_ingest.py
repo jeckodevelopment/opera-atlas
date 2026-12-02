@@ -146,6 +146,24 @@ class DailyIngestionTests(unittest.TestCase):
         self.assertEqual(registry,self.registry)
         self.assertEqual(health[0]["outcome"],"review_required")
 
+    def test_independent_source_failure_does_not_discard_new_verified_date(self):
+        other=next(x for x in self.config["sources"]
+                   if x["url"]!=self.source["url"] and x["access_status"]=="approved")
+        def fetch(db,*,source_id,url,network_enabled):
+            if url==self.source["url"]:
+                return self.fetcher(self.html(extra="2027-03-11"))(db)
+            raise FetchUnavailable("independent official source unavailable")
+        for sources in ([self.source,other],[other,self.source]):
+            with self.subTest(order=[x["key"] for x in sources]):
+                facts,registry,health,added=scan_approved(
+                    self.facts,self.registry,sources,network_enabled=True,
+                    fetcher=fetch,today=date(2026,11,20))
+                self.assertEqual(added,1)
+                self.assertEqual({x["key"]:x["outcome"] for x in health},
+                                 {self.source["key"]:"success",other["key"]:"unavailable_or_invalid"})
+                self.assertIn("regio-traviata-2027|2027-03-11",registry["performances"])
+                self.assertEqual(len(registry["performances"]),len(self.registry["performances"])+1)
+
     def test_fetch_failure_preserves_last_known_good(self):
         def unavailable(*args,**kwargs):
             raise FetchUnavailable("robots.txt unavailable")
