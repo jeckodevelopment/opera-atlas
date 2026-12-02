@@ -3,7 +3,7 @@ import json
 import unittest
 
 from scripts.build_verified_catalog import MANIFEST
-from scripts.source_automation import build, INDEX_VENUES, DIRECTORY, DAILY, DAILY_HEALTH, INDEX, INDEX_HEALTH
+from scripts.source_automation import build, INDEX_VENUES, DIRECTORY, DAILY, INDEX
 
 class BergamoSocialeSourceCoverageTests(unittest.TestCase):
     def test_approved_programme_links_two_real_venues(self):
@@ -22,21 +22,52 @@ class BergamoSocialeSourceCoverageTests(unittest.TestCase):
         self.assertTrue(production["source_url"].startswith(
             "https://www.donizettiopera.org/it/evento/alahor-in-granata/"))
 
-    def test_scanned_donizetti_index_counts_for_both_venues(self):
+    def _report_for_donizetti_scan(self, scan):
+        # Source configuration and venue mappings are real, but a live scan
+        # can fail independently of the correctness of the software.
         def read(path):
             return json.loads(path.read_text(encoding="utf-8"))
-        index=read(INDEX)
-        health=read(INDEX_HEALTH)
-        row=next(x for x in health["sources"] if x["key"]=="donizetti-opera-2026")
-        self.assertEqual(row["status"],"success")
-        self.assertTrue(row["current_scan_verified"])
-        result=build(read(DIRECTORY),read(DAILY),read(DAILY_HEALTH),
-                     index,health)
-        bergamo={x["venue"]:x for x in result["venues"] if x["city"]=="Bergamo"}
-        for venue in ("Teatro Donizetti","Teatro Sociale"):
-            self.assertEqual(bergamo[venue]["status"],"operational")
-            self.assertTrue(any(x["source_key"]=="donizetti-opera-2026"
-                                and x["recent_success"] for x in bergamo[venue]["sources"]))
+
+        return build(read(DIRECTORY), read(DAILY), {"sources": []},
+                     read(INDEX), {"sources": [scan]})
+
+    def test_scanned_donizetti_index_counts_for_both_venues(self):
+        key = "donizetti-opera-2026"
+        result = self._report_for_donizetti_scan({
+            "key": key, "status": "success", "current_scan_verified": True,
+        })
+        bergamo = {x["venue"]: x for x in result["venues"]
+                   if x["city"] == "Bergamo"}
+        for venue in ("Teatro Donizetti", "Teatro Sociale"):
+            with self.subTest(venue=venue):
+                self.assertEqual(bergamo[venue]["status"], "operational")
+                self.assertTrue(any(x["source_key"] == key and x["recent_success"]
+                                    for x in bergamo[venue]["sources"]))
+
+    def test_unavailable_donizetti_index_is_reported_for_both_venues(self):
+        key = "donizetti-opera-2026"
+        diagnostic = "official_html_unavailable_or_invalid"
+        result = self._report_for_donizetti_scan({
+            "key": key, "status": "unavailable_or_invalid",
+            "current_scan_verified": False, "diagnostic": diagnostic,
+            "last_success_at": "2026-12-01T10:00:00+00:00",
+            "last_attempt_at": "2026-12-02T10:00:00+00:00",
+        })
+        bergamo = {x["venue"]: x for x in result["venues"]
+                   if x["city"] == "Bergamo"}
+        for venue in ("Teatro Donizetti", "Teatro Sociale"):
+            with self.subTest(venue=venue):
+                row = bergamo[venue]
+                self.assertEqual(row["status"], "configured_not_operational")
+                source = next(x for x in row["sources"] if x["source_key"] == key)
+                self.assertTrue(source["configured"])
+                self.assertFalse(source["recent_success"])
+                self.assertEqual(source["last_status"], "unavailable_or_invalid")
+                self.assertEqual(source["failure_reason"], diagnostic)
+        attention = next(x for x in result["index_scan_attention"]["sources"]
+                         if x["source_key"] == key)
+        self.assertEqual(attention["scan_classification"], "fetch_unavailable")
+
 
 if __name__=="__main__":
     unittest.main()
