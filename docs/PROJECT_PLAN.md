@@ -1,6 +1,6 @@
 # Opera+ Atlas — piano di sviluppo 1.0.0
 
-> **Piano operativo riallineato il 23 novembre 2026.** Questo documento sostituisce le precedenti fotografie incrementali della fase pilota. Il dettaglio storico resta nella cronologia Git e nelle PR; le diagnosi correnti sono nei feed machine-readable, non nei numeri statici di questa pagina.
+> **Piano operativo riallineato il 3 dicembre 2026 (riconciliazione dei requisiti originari).** Questo documento sostituisce le precedenti fotografie incrementali della fase pilota. Il dettaglio storico resta nella cronologia Git e nelle PR; le diagnosi correnti sono nei feed machine-readable, non nei numeri statici di questa pagina.
 >
 > **Stato release:** 1.0.0 in sviluppo, non dichiarata completa. Le percentuali non sono assegnate senza matrice verificata dei requisiti.
 
@@ -8,11 +8,11 @@
 
 Opera+ Atlas è il **catalogo nazionale delle rappresentazioni operistiche in Italia**, con ricerca, luoghi, festival e osservatorio statistico; si alimenta da programmi ufficiali, conserva la provenienza e non inventa date, orari, immagini o attribuzioni. Il prodotto serve gli utenti su **https://opera.plus/atlas/**. Il **centro di governo e diagnostica**, su `jeckodevelopment.com/dev/atlas`, è un'interfaccia amministrativa distinta: non sostituisce l'osservatorio pubblico.
 
-Sono esclusi dalla prima release: account personali, vendita diretta di biglietti, social, streaming, raccolta di coordinate personali, motore proprietario di percorsi stradali e riutilizzo non autorizzato di fotografie o testi. Sono ammessi i generi lirici concordati, inclusi operetta e oratorio drammatico quando classificati correttamente; spettacoli pop, crossover, concerti, prosa, balletti e produzioni didattiche/non aperte al pubblico generale non diventano automaticamente opere pubblicabili. Un programma composto ha una sola recita/biglietto con collegamenti alle opere eseguite.
+Sono esclusi dalla prima release: account personali, vendita diretta di biglietti, social, streaming, raccolta di coordinate personali, mappa interattiva Leaflet/OSM (decisione approvata il 3 dicembre 2026; ricerca geografica e indicazioni esterne restano incluse), motore proprietario di percorsi stradali e riutilizzo non autorizzato di fotografie o testi. Sono ammessi i generi lirici concordati, inclusi operetta e oratorio drammatico quando classificati correttamente; spettacoli pop, crossover, concerti, prosa, balletti e produzioni didattiche/non aperte al pubblico generale non diventano automaticamente opere pubblicabili. Un programma composto ha una sola recita/biglietto con collegamenti alle opere eseguite.
 
 ## Principi del riallineamento
 
-1. **Non siamo più nella fase di un singolo teatro pilota.** Il progetto copre circa 70 teatri con connettori realizzati o censiti; il numero operativo e la completezza effettiva vanno **misurati** nei feed aggiornati. Le issue #4 e #5 sono requisiti storici di accettazione dei primi adapter, non la roadmap corrente della piattaforma.
+1. **Non siamo più nella fase di un singolo teatro pilota.** Il progetto copre circa 70 teatri con connettori realizzati o censiti; il numero operativo e la completezza effettiva vanno **misurati** nei feed aggiornati. Le issue #4 e #5 sono requisiti storici implementati, con evidenze CI e scansioni attuali nel registro; chiusura proposta dopo merge. La copertura continua resta nei tracker nazionali.
 2. **Connettore operativo ≠ cartellone completo.** Un fetch riuscito, un fallback o la presenza del teatro nel catalogo non dimostrano che tutte le recite ufficiali siano presenti. Separare copertura tecnica, contenuti ed effettiva pubblicazione.
 3. **Acquisizione, riconciliazione e pubblicazione devono essere autonome e idempotenti.** Non ricorrere a riconciliazione manuale per i casi ordinari e non inventare la soluzione per quelli privi di prove.
 4. **Non aprire una nuova fase senza chiudere i suoi requisiti fondamentali.** Un'anomalia editoriale non bloccante va nel backlog di qualità, non deve far dimenticare F3 e F4.
@@ -45,7 +45,7 @@ Sono esclusi dalla prima release: account personali, vendita diretta di bigliett
 - [ ] Gestire variazioni, rinvii, annullamenti, aggiornamenti immagine e provenienza senza cancellazioni silenziose; testare idempotenza e riconciliazione inter-fonte.
 - [ ] Misurare copertura per sede/stagione confrontando tutte le date ufficiali reperibili con le date pubblicate; indicare esplicitamente gli indici non verificabili e le stagioni non ancora pubblicate.
 - [ ] Completare audit automatico della pubblicazione **live** separato dalla scansione GitHub e dalla dashboard di governo.
-- [ ] Trattare #53 (otto fonti iniziali) e #4/#5 (pilota) come sottoinsiemi storici, #178 come riferimento nazionale su stagioni/copertura, #679 per anomalie sorgenti e #685 per riconciliazioni residue. Nessun duplicato di tracker.
+- [x] Riconciliare #4/#5 come requisiti storici implementati, con evidenze nel registro; #53 già assorbita da #178. Copertura #178, anomalie #679, riconciliazioni #685 e festival #730 rimangono aperti.
 
 **Criterio di uscita:** matrice nazionale completa con stato reale di ogni connettore, pipeline autonoma e idempotente, KPI di copertura supportati da prove ufficiali; backlog residuo di fonti o evidenze non disponibili esplicito, non occultato. Non serve dimostrare accessibilità di future stagioni non pubblicate, ma il sistema deve saperle scoprire quando compaiono.
 
@@ -59,10 +59,10 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 
 - [ ] Verificare homepage e menu Spettacoli/Opere/Teatri/Festival, ricerca nazionale e locale, filtri data/compositore/teatro/area, ordinamenti e assenza risultati.
 - [ ] Validare schede opera, allestimento/produzione, recita, teatro e festival, inclusi legami produzione–festival–venue, tournée, programmi composti e link a fonte/biglietteria ufficiale.
-- [ ] Validare viste elenco e calendario; completare mappa cartografica Leaflet/OSM con coordinate delle **sedi** verificate, raggruppamenti, filtri, attribuzioni, link esterni indicazioni, consenso opt-in e fallback senza geolocalizzazione. La mappa schematica delle città non soddisfa di per sé la #8.
+- [x] Viste elenco e calendario implementate. Mappa interattiva Leaflet/OSM esclusa dal perimetro 1.0.0 per decisione approvata il 3/12 (#8 not planned proposta; PR #94). Conservare ricerca geografica per raggio, consenso opt-in, fallback manuale e link esterni alle indicazioni.
 - [ ] Rivedere immagini, crediti/diritti, schede prive di immagine, descrizioni rivolte al pubblico, accessibilità WCAG applicabile, mobile/tastiera, SEO/deep link e dati incompleti.
 - [ ] Conservare un'unica pagina canonica per entità omonime/alias verificati e disambiguazione di opere con lo stesso titolo.
-- [ ] Chiudere #7 e #8 quando i criteri specifici sono verificati, non solo perché esiste una pagina pubblica.
+- [x] Riconciliare #7 come implementata (PR #929 e smoke #917) e #8 come fuori perimetro. Chiusure proposte dopo merge; collaudi manuali, accessibilità e regressioni restano nel piano.
 
 **Criterio di uscita:** percorsi principali e tutti i casi limite collaudabili con dati reali; audit accessibilità/SEO e correttezza editoriale; nessuna funzionalità originaria F3 data per completata solo per equivalenza approssimativa.
 
@@ -70,12 +70,13 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 
 **Scopo:** completare il prodotto che il piano originario prevedeva, non soltanto il catalogo.
 
-- [ ] KPI distinti di opere canoniche, produzioni/allestimenti, recite, teatri attivi e distribuzione regionale per periodo/stagione, senza usare come denominatore i soli record acquisiti.
-- [ ] Classifiche, opere rare, distribuzione geografica/temporale, filtri e aggregati esportabili; metodologia, periodo e limiti di completezza pubblici.
-- [ ] Dashboard **statistica pubblica** distinta dal centro di governo interno; verifica dei conteggi contro fixture note e casi di doppia fonte/annullamenti.
+- [x] KPI distinti di opere canoniche, produzioni/allestimenti, recite, sedi attive nel campione e distribuzione regionale per periodo/stagione. Metodologia esplicita: campione osservato, non stima della copertura nazionale.
+- [x] Classifiche, opere rare, distribuzione geografica/temporale, filtri e aggregati CSV/PDF; metodologia e limiti pubblici (PR #904/#905/#908).
+- [x] Osservatorio pubblico ed Esplora i dati distinti dal centro di governo; motore comune, fixture e regressioni su programmi composti, duplicati e annullamenti (PR #901/#908/#917).
 - [ ] CI e test unitari/integrati end-to-end; prova di recupero da errore di fonte, rollback, pubblicazione statica e deep link HTTPS; verifica delle policy di immagini/robots/licenze.
 - [ ] Documentazione d'installazione, runbook, dizionario KPI, changelog SemVer, note di rilascio e pacchetto di evidenze per la 1.0.0.
-- [ ] Chiusura #9 e #10 al soddisfacimento dei rispettivi criteri.
+- [x] Riconciliazione implementativa #9, chiusura proposta dopo merge. Collaudi manuali separati.
+- [ ] Completamento #10 e dossier di rilascio 1.0.0.
 
 **Criterio di uscita:** osservatorio pubblico utilizzabile e metodologicamente corretto; rilascio riproducibile, tracciato e collaudabile.
 
@@ -89,6 +90,8 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 
 ## Registro dei requisiti e issue aperte
 
+Riconciliazione 3/12/2026: #4, #5, #7 e #9 implementate con evidenze documentate nel registro; #8 esclusa dal perimetro con approvazione del proprietario. Chiusure da effettuare dopo merge, rispettivamente completed e not planned. #1, #6, #10 e tutti i tracker successivi restano aperti. Il collaudo manuale non è dichiarato eseguito; la 1.0.0 non è dichiarata completa.
+
 Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze richieste e la sequenza di audit sono nel [registro dei requisiti 1.0.0](REQUIREMENTS_STATUS.md). Il tracker festival [#730](https://github.com/jeckodevelopment/opera-atlas/issues/730) integra **F2** per acquisizione/relazioni canoniche e **F3** per directory/edizioni; non sostituisce le issue nazionali #178/#685.
 
 ## Backlog di riallineamento e precedenze
@@ -98,8 +101,8 @@ Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze
 | 0 | Bonifica backlog e baseline | #1–#10, #53, #178, #679, #685 | Issue senza duplicazioni, tracciate per fase; chiudere quelle provate risolte |
 | 1 | F1 modello e identità | #1, #2, #3 | Test e invarianti consolidati |
 | 2 | F2 piattaforma nazionale | #4, #5, #6, #53, #178, #679, #685 | Matrice copertura, pipeline affidabile, casi residui motivati |
-| 3 | F3 UX pubblica | #7, #8 | Portale completo rispetto alla UX approvata |
-| 4 | F4 osservatorio e rilascio | #9, #10 | KPI pubblici, CI, qualità e 1.0.0 |
+| 3 | F3 UX pubblica | #7 (implementata), #8 (fuori perimetro), #730 | Collaudi residui, regressioni e UX approvata |
+| 4 | F4 osservatorio e rilascio | #9 (implementata), #10 | Consolidamento CI, qualità, collaudi e 1.0.0 |
 
 I numeri delle issue pilota restano come tracciabilità storica e **non stabiliscono l'ordine dei lavori**. La priorità non è incrementare indefinitamente il numero di connettori; nuovi teatri/nuove stagioni entrano nel normale ciclo di gestione della copertura.
 
