@@ -1,15 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T23:14:04+00:00",
+  "checked_at": "2026-12-03T09:16:35+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
-      "status": "automatic_retry",
-      "reason": "authority_not_unique",
-      "source_key": "haydn-rolling-opera",
-      "official_url": "https://www.haydn.it/eventi/anna-a",
-      "title_hint": "Anna A."
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
