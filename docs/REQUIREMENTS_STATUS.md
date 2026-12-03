@@ -28,7 +28,6 @@
 | [#679](https://github.com/jeckodevelopment/opera-atlas/issues/679) | F2 | Tracker tecnico | Anomalie scan/index e gestione delle future stagioni: distinguere fetch, parser, policy e assenza di programma. |
 | [#685](https://github.com/jeckodevelopment/opera-atlas/issues/685) | F2 | Tracker riconciliazione | Candidati residui, prove, pubblicazione automatica, coverage e differenze per sede; ha assorbito #320. |
 | [#730](https://github.com/jeckodevelopment/opera-atlas/issues/730) | F2/F3 | Tracker festival | Copertura edizioni italiane e relazioni festival–produzione–venue; feed automatico e directory senza schede vuote. Parte pubblica in F3, ingestione in F2. |
-
 | [#738](https://github.com/jeckodevelopment/opera-atlas/issues/738) | F2 | Tracker orchestrazione | Checkpoint e separazione acquisizione/pubblicazione, coordinare #6. |
 | [#806](https://github.com/jeckodevelopment/opera-atlas/issues/806) | Evoluzione | Aperta | Identità di stagione e inaugurazioni. |
 | [#833](https://github.com/jeckodevelopment/opera-atlas/issues/833) | Integrazione | Aperta | Export Joomla e registro ritratti; fuori da questo audit. |
