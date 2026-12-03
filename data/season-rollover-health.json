@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-29T17:43:25+00:00",
+  "checked_at": "2026-12-03T09:11:59+00:00",
   "outcomes": [
     {
       "key": "spoleto-tls-lirica-2026",
       "status": "kept_last_known_good",
-      "reason": "ValueError"
+      "reason": "AccessDenied"
     },
     {
       "key": "trapani-luglio-musicale-2026",
@@ -15,7 +15,7 @@
     {
       "key": "martina-valle-itria-2026",
       "status": "kept_last_known_good",
-      "reason": "ValueError"
+      "reason": "FetchUnavailable"
     },
     {
       "key": "pesaro-rof-2026",
