@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T22:31:55+00:00",
+  "checked_at": "2026-12-03T09:02:01+00:00",
   "sources": [
     {
       "key": "ancona-cavalleria-program-2026",
@@ -1044,9 +1044,9 @@
         "social_api": "title_missing",
         "event_page": "title_missing"
       },
-      "last_attempt_at": "2026-12-02T22:31:55+00:00",
+      "last_attempt_at": "2026-12-03T09:02:01+00:00",
       "first_failure_at": "2026-11-27T23:26:38+00:00",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_success_at": null,
       "last_successful_links": null,
       "current_scan_verified": false
