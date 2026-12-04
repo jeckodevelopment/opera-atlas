@@ -2,7 +2,7 @@
 
 Catalogo nazionale delle rappresentazioni operistiche in Italia e osservatorio statistico del progetto culturale Opera+.
 
-**Stato:** piattaforma pubblica operativa, versione 1.0.0 in preparazione. Il completamento implementativo dei requisiti originari non equivale al rilascio SemVer né all'esecuzione di tutti i collaudi manuali. Seguire il [piano](docs/PROJECT_PLAN.md), il [registro dei requisiti](docs/REQUIREMENTS_STATUS.md) e il [dossier di rilascio](docs/RELEASE_READINESS.md).
+**Stato:** piattaforma pubblica operativa, versione 1.0.0 in preparazione. Le dieci issue originarie sono state riconciliate e chiuse; collaudi e rilascio restano in [#1015](https://github.com/jeckodevelopment/opera-atlas/issues/1015). Il completamento implementativo dei requisiti originari non equivale al rilascio SemVer né all'esecuzione di tutti i collaudi manuali. Seguire il [piano](docs/PROJECT_PLAN.md), il [registro dei requisiti](docs/REQUIREMENTS_STATUS.md) e il [dossier di rilascio](docs/RELEASE_READINESS.md).
 
 ## Servizi
 

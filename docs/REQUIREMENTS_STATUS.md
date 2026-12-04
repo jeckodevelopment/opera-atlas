@@ -14,16 +14,16 @@
 
 | Issue | Fase | Ruolo/stato di audit | Verifica / passo necessario |
 | --- | --- | --- | --- |
-| [#1](https://github.com/jeckodevelopment/opera-atlas/issues/1) | F1 | Chiusa `completed` | Censimento originario implementato; #1011. Casi incerti e copertura continuativa #178/#679/#730; collaudi e policy non attestati in #10. |
+| [#1](https://github.com/jeckodevelopment/opera-atlas/issues/1) | F1 | Chiusa `completed` | Censimento originario implementato; #1011. Casi incerti e copertura continuativa #178/#679/#730; collaudi e policy non attestati in #1015. |
 | [#2](https://github.com/jeckodevelopment/opera-atlas/issues/2) | F1 | Chiusa (audit precedente) | Schema e migrazioni: evidenze nell'audit precedente. |
 | [#3](https://github.com/jeckodevelopment/opera-atlas/issues/3) | F1 | Chiusa (audit precedente) | Identità e deduplicazione: evidenze nell'audit precedente. |
 | [#4](https://github.com/jeckodevelopment/opera-atlas/issues/4) | F2 | Chiusa `completed` | Parser, fixture, idempotenza e provenienza; PR #35; copertura continuativa #178. |
 | [#5](https://github.com/jeckodevelopment/opera-atlas/issues/5) | F2 | Chiusa `completed` | PR #70, #608, #896; tour, sedi, deduplicazione e rollover; copertura #178/#730. |
-| [#6](https://github.com/jeckodevelopment/opera-atlas/issues/6) | F2 | Chiusa `completed` | Pipeline schedulata/manuale, log, esiti, retry, cache, variazioni e salvaguardie; evoluzione #738, collaudi residui #10. |
+| [#6](https://github.com/jeckodevelopment/opera-atlas/issues/6) | F2 | Chiusa `completed` | Pipeline schedulata/manuale, log, esiti, retry, cache, variazioni e salvaguardie; evoluzione #738, collaudi residui #1015. |
 | [#7](https://github.com/jeckodevelopment/opera-atlas/issues/7) | F3 | Chiusa `completed` | PR #44, #929, #917; CI e smoke pubblico storico. Collaudi manuali separati. |
 | [#8](https://github.com/jeckodevelopment/opera-atlas/issues/8) | F3 | Chiusa `not_planned` | Decisione approvata 3/12; PR #94 ha rimosso mappa schematica. Conservare ricerca geografica opt-in e indicazioni esterne; Leaflet non implementato. |
 | [#9](https://github.com/jeckodevelopment/opera-atlas/issues/9) | F4 | Chiusa `completed` | Osservatorio ed Esplora, KPI, confronti, rare, CSV/PDF, metodologia. PR #780/#901/#904/#905/#908/#917. |
-| [#10](https://github.com/jeckodevelopment/opera-atlas/issues/10) | F4 | Da verificare / completare | Test, release SemVer, quality gates, diritti/licenze, rollback, deployment e collaudi/documentazione. |
+| [#10](https://github.com/jeckodevelopment/opera-atlas/issues/10) | F4 | Chiusa `completed` (riconciliazione implementativa) | #1014: CI, feed statici, sicurezza, deployment e documentazione; verifiche residue e rilascio effettivo trasferiti a #1015. |
 | [#178](https://github.com/jeckodevelopment/opera-atlas/issues/178) | F2 | Tracker nazionale | Copertura effettiva per tutte le sedi e stagioni, continuità pluriennale. Include il sottoinsieme storico delle otto fonti di #53. |
 | [#679](https://github.com/jeckodevelopment/opera-atlas/issues/679) | F2 | Tracker tecnico | Anomalie scan/index e gestione delle future stagioni: distinguere fetch, parser, policy e assenza di programma. |
 | [#685](https://github.com/jeckodevelopment/opera-atlas/issues/685) | F2 | Tracker riconciliazione | Candidati residui, prove, pubblicazione automatica, coverage e differenze per sede; ha assorbito #320. |
@@ -32,7 +32,7 @@
 | [#806](https://github.com/jeckodevelopment/opera-atlas/issues/806) | Evoluzione | Aperta | Identità di stagione e inaugurazioni. |
 | [#833](https://github.com/jeckodevelopment/opera-atlas/issues/833) | Integrazione | Aperta | Export Joomla e registro ritratti; fuori da questo audit. |
 
-**Censimento 4/12:** 8 issue originarie chiuse (7 completed, 1 not planned); #6 chiusa dopo merge #1013; #10 aperta. Restano 8 issue complessive se nessun altro tracker cambia. Non è una percentuale di completamento software.
+**Censimento 4/12 dopo riconciliazione:** tutte le 10 issue originarie chiuse (9 completed, 1 not planned). Restano 8 tracker complessivi, incluso #1015 per i collaudi e il rilascio. Non è una percentuale di completamento software.
 
 ## Duplicati amministrativi consolidati
 
@@ -43,10 +43,10 @@
 
 ## Sequenza operativa di verifica
 
-1. **F1:** #1–#3 chiuse per il perimetro implementativo originario. Verifiche manuali e condizioni d'uso non attestate restano nel dossier #10; copertura e anomalie nei tracker continuativi.
+1. **F1:** #1–#3 chiuse per il perimetro implementativo originario. Verifiche manuali e condizioni d'uso non attestate restano nel dossier #1015; copertura e anomalie nei tracker continuativi.
 2. **F2:** #4/#5 chiuse, #6 riconciliata come requisito originario implementato; #738 per evoluzione dell'orchestrazione. Monitorare #178/#679/#685/#730 senza duplicazioni.
 3. **F3:** conservare regressioni #7, registrare #8 fuori perimetro e completare #730.
-4. **F4:** mantenere regressioni #9 e completare #10 fino alla release 1.0.0.
+4. **F4:** mantenere regressioni #9 e completare #1015 fino alla release 1.0.0.
 
 ## Evidence gate per chiusura
 
@@ -66,7 +66,7 @@ PR mergiate e run CI conclusi con successo letti da Actions; nessuna nuova esecu
 
 ## Riconciliazione F1/F2 — 4 dicembre 2026
 
-**#1:** chiusa il 4/12 con decisione del proprietario. PR #1011, CI [47343545935](https://github.com/jeckodevelopment/opera-atlas/actions/runs/47343545935); 74 sedi, 19 organizzazioni, 107 fonti, 73 sedi operative e nessuna senza connettore nel checkpoint 4/12. Casi incerti conservati; non prova di completezza perpetua o di termini verificati. #1012 chiusa senza merge. Campione manuale regionale e condizioni d'uso residue trasferiti a #10; copertura e anomalie a #178/#679/#730.
+**#1:** chiusa il 4/12 con decisione del proprietario. PR #1011, CI [47343545935](https://github.com/jeckodevelopment/opera-atlas/actions/runs/47343545935); 74 sedi, 19 organizzazioni, 107 fonti, 73 sedi operative e nessuna senza connettore nel checkpoint 4/12. Casi incerti conservati; non prova di completezza perpetua o di termini verificati. #1012 chiusa senza merge. Campione manuale regionale e condizioni d'uso residue trasferiti a #10 e successivamente a #1015; copertura e anomalie a #178/#679/#730.
 
 **#6:** criterio originario distinto dal refactoring #738. Riscontri sul codice corrente, senza attestare una nuova esecuzione dei test:
 
@@ -79,4 +79,8 @@ PR mergiate e run CI conclusi con successo letti da Actions; nessuna nuova esecu
 | Variazioni, annullamenti e rinvii | `opera_atlas/changes.py`, `opera_atlas/incremental.py`, `docs/REGIO_CONNECTOR.md`: transizioni con prova, modifiche in review, no cancellazione per omissione |
 | Run positivo, variazione e guasto isolato | `tests/test_scan.py`, `tests/test_batch.py` (savepoint), `tests/test_incremental.py` (date cambiate, snapshot vuoti, date scomparse, ID stabili) |
 
-Il runbook operativo di riferimento è la sezione F2 del piano, con procedura di recupero e riscontri nei documenti di deployment e del connettore. Il collaudo end-to-end con timeout/annullamento e fonte singola indisponibile resta nel dossier #10; l'isolamento completo, i budget/cache per unità e replay duraturo sono requisiti evolutivi #738/A1–A8, non prerequisiti retroattivi della #6. #6 chiusa dopo merge #1013 (CI 47355876215); #10 e tracker continuativi restano aperti. Il dossier di rilascio è in [RELEASE_READINESS.md](RELEASE_READINESS.md).
+Il runbook operativo di riferimento è la sezione F2 del piano, con procedura di recupero e riscontri nei documenti di deployment e del connettore. Il collaudo end-to-end con timeout/annullamento e fonte singola indisponibile resta nel dossier #1015; l'isolamento completo, i budget/cache per unità e replay duraturo sono requisiti evolutivi #738/A1–A8, non prerequisiti retroattivi della #6. #6 chiusa dopo merge #1013 (CI 47355876215); #1015 e tracker continuativi restano aperti. Il dossier di rilascio è in [RELEASE_READINESS.md](RELEASE_READINESS.md).
+
+## Chiusura della riconciliazione originaria — 4 dicembre 2026
+
+#10 chiusa con approvazione del proprietario dopo #1014 (commit `4f4d9f82`, CI [47359553550](https://github.com/jeckodevelopment/opera-atlas/actions/runs/47359553550)). Tutti i residui sono conservati nel tracker [#1015](https://github.com/jeckodevelopment/opera-atlas/issues/1015), stesso milestone, e nel dossier. Nessuna attestazione di lint completo, collaudi manuali, licenza generale o release effettiva. Restano autonomi #178/#679/#685/#730/#738/#806/#833.

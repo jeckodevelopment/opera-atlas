@@ -14,10 +14,10 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 
 ### Decisioni di perimetro
 - Mappa Leaflet/OSM esclusa dalla 1.0.0 (#8); restano ricerca geografica e indicazioni esterne.
-- Riconciliazione dei requisiti originari: #1010, #1011, #1013; evoluzione dell'orchestrazione separata in #738.
+- Riconciliazione dei requisiti originari: #1010, #1011, #1013, #1014; tutte le issue originarie chiuse (9 completed, 1 not planned); evoluzione dell'orchestrazione separata in #738.
 
 ### Prima del rilascio
-- Completare il dossier [RELEASE_READINESS](docs/RELEASE_READINESS.md) e approvare i collaudi ancora pendenti.
+- Completare #1015 e il dossier [RELEASE_READINESS](docs/RELEASE_READINESS.md) e approvare i collaudi ancora pendenti.
 - Verificare che il commit candidato corrisponda alle evidenze e alle note di rilascio.
 - Solo dopo approvazione esplicita, promuovere questa sezione a 1.0.0 con data effettiva e riferimento immutabile al commit/tag.
 
