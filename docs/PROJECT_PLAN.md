@@ -79,7 +79,7 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 - [x] Classifiche, opere rare, distribuzione geografica/temporale, filtri e aggregati CSV/PDF; metodologia e limiti pubblici (PR #904/#905/#908).
 - [x] Osservatorio pubblico ed Esplora i dati distinti dal centro di governo; motore comune, fixture e regressioni su programmi composti, duplicati e annullamenti (PR #901/#908/#917).
 - [ ] CI e test unitari/integrati end-to-end; prova di recupero da errore di fonte, rollback, pubblicazione statica e deep link HTTPS; verifica delle policy di immagini/robots/licenze.
-- [ ] Documentazione d'installazione, runbook, dizionario KPI, changelog SemVer, note di rilascio e pacchetto di evidenze per la 1.0.0.
+- [ ] Consolidare le evidenze del candidato, note SemVer e collaudi secondo [dossier di rilascio](RELEASE_READINESS.md); README, runbook e changelog Unreleased disponibili.
 - [x] Riconciliazione implementativa #9, chiusa completed. Collaudi manuali separati.
 - [ ] Completamento #10 e dossier di rilascio 1.0.0.
 
@@ -95,7 +95,7 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 
 ## Registro dei requisiti e issue aperte
 
-Riconciliazione 3–4/12/2026: #1–#5, #7 e #9 chiuse completed, #8 chiusa not planned. #6 implementata nel perimetro originario, chiusura proposta dopo merge di questa riconciliazione. #738 conserva il refactoring evolutivo; #10 conserva il consolidamento di rilascio e i collaudi manuali, non dichiarati eseguiti. Tutti i tracker continuativi restano aperti; la 1.0.0 non è dichiarata completa.
+Riconciliazione 3–4/12/2026: #1–#5, #7 e #9 chiuse completed, #8 chiusa not planned. #6 chiusa completed nel perimetro originario dopo merge #1013. #738 conserva il refactoring evolutivo; #10 conserva il consolidamento di rilascio e i collaudi manuali, non dichiarati eseguiti. Tutti i tracker continuativi restano aperti; la 1.0.0 non è dichiarata completa.
 
 Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze richieste e la sequenza di audit sono nel [registro dei requisiti 1.0.0](REQUIREMENTS_STATUS.md). Il tracker festival [#730](https://github.com/jeckodevelopment/opera-atlas/issues/730) integra **F2** per acquisizione/relazioni canoniche e **F3** per directory/edizioni; non sostituisce le issue nazionali #178/#685.
 
@@ -105,7 +105,7 @@ Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze
 | --- | --- | --- | --- |
 | 0 | Bonifica backlog e baseline | #1–#10, #53, #178, #679, #685 | Issue senza duplicazioni, tracciate per fase; chiudere quelle provate risolte |
 | 1 | F1 modello e identità | #1, #2, #3 | Test e invarianti consolidati |
-| 2 | F2 piattaforma nazionale | #4/#5 (chiuse), #6 (implementata), #178, #679, #685, #738 | Matrice copertura, pipeline affidabile, casi residui motivati |
+| 2 | F2 piattaforma nazionale | #4/#5/#6 (chiuse), #178, #679, #685, #738 | Matrice copertura, pipeline affidabile, casi residui motivati |
 | 3 | F3 UX pubblica | #7 (implementata), #8 (fuori perimetro), #730 | Collaudi residui, regressioni e UX approvata |
 | 4 | F4 osservatorio e rilascio | #9 (implementata), #10 | Consolidamento CI, qualità, collaudi e 1.0.0 |
 
