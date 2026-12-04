@@ -1,0 +1,24 @@
+# Changelog
+
+Le modifiche significative sono registrate qui secondo Semantic Versioning. Le revisioni dei dati, le nuove recite e la normale acquisizione non costituiscono da sole una nuova versione del software.
+
+## Unreleased — preparazione 1.0.0
+
+### Funzionalità consolidate
+- Catalogo nazionale di opere, produzioni, recite, compositori, sedi, organizzatori e festival; identità canoniche, deduplicazione e provenienza.
+- Pipeline automatica di acquisizione controllata, riconciliazione, checkpoint e pubblicazione verificata.
+- Portale statico con ricerca, filtri, elenco/calendario e pagine canoniche; ricerca geografica facoltativa.
+- Osservatorio pubblico ed Esplora con motore statistico condiviso, metodologia, filtri ed export CSV/PDF.
+- Feed statici versionati, integrazione Joomla, media verificati e deployment frontend indipendente dai dati.
+- Diagnostica delle fonti e degli esiti di pubblicazione.
+
+### Decisioni di perimetro
+- Mappa Leaflet/OSM esclusa dalla 1.0.0 (#8); restano ricerca geografica e indicazioni esterne.
+- Riconciliazione dei requisiti originari: #1010, #1011, #1013; evoluzione dell'orchestrazione separata in #738.
+
+### Prima del rilascio
+- Completare il dossier [RELEASE_READINESS](docs/RELEASE_READINESS.md) e approvare i collaudi ancora pendenti.
+- Verificare che il commit candidato corrisponda alle evidenze e alle note di rilascio.
+- Solo dopo approvazione esplicita, promuovere questa sezione a 1.0.0 con data effettiva e riferimento immutabile al commit/tag.
+
+Non è stata pubblicata una release 1.0.0 con l'introduzione di questo changelog. La cronologia precedente è consultabile nelle PR e nella cronologia Git; non si attribuiscono versioni retroattive senza evidenze.
