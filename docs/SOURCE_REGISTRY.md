@@ -183,3 +183,12 @@ Delle otto fonti iniziali, sette hanno ora almeno una produzione documentata nel
 
 ## Stato di copertura pubblico e controllabile
 La dashboard JSON `public/catalog/coverage.json` elenca tutte e otto le fonti originali, con contatori di record canonici e il risultato dell'ultimo controllo disponibile. `calendar_index_verified` segnala una scansione dell'indice riuscita, non prova che la programmazione annuale sia completa. `detail_pages_verified` segnala solo singole produzioni monitorate. `editorial_only` significa date manualmente verificate ma nessun connettore attivo. `not_started` significa che non ci sono eventi verificati. Tutte le fonti hanno inizialmente `season_complete: false`; la promozione richiederà un confronto di titoli/date con l'indice ufficiale e una decisione documentata. Il report viene aggiornato dalla repository prodotto assieme al catalogo, senza SFTP.
+
+
+## Inventario di evidenze per fonte (F1, #1 — 4 dicembre 2026)
+
+Eseguire `python -m scripts.audit_source_registry` per ottenere, oltre ai controlli preesistenti, `source_evidence`: una riga per ogni fonte di stagione e di dettaglio configurata, con URL, policy configurata, autorizzazione, associazioni esplicite a sedi canoniche, stato dell'ultima scansione, timestamp e diagnostica. Le associazioni delle fonti di dettaglio sono a livello adapter, non prova dell'effettiva sede di ogni singola recita. Le fonti senza mapping restano non verificate; nessuna associazione dedotta dalla città. `source_evidence_summary` conta separatamente mapping, scansioni verificate e timestamp mancanti.
+
+Baseline versionata: 74 sedi, 19 organizzazioni correlate, 88 indici e 19 fonti di dettaglio. Checkpoint degli indici 4/12/2026 09:44 UTC; dettagli 3/12/2026 09:11 UTC. Feed pubblico: 73 sedi operative, una configurata non operativa, nessuna priva di connettore. Non sono prove di completezza dei programmi né di verifica dei termini d'uso.
+
+L'audit è read-only e offline: non attesta condizioni contrattuali, non effettua nuove richieste robots, non modifica mapping, autorizzazioni, workflow o dati canonici. La policy di accesso runtime resta invariata. Rimangono da verificare i termini e le fonti controverse, le relazioni con organizzatori/festival e il campione manuale regionale; #1 resta aperta, anomalie tecniche in #679 e copertura in #178.
