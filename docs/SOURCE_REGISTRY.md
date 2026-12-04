@@ -192,3 +192,15 @@ Eseguire `python -m scripts.audit_source_registry` per ottenere, oltre ai contro
 Baseline versionata: 74 sedi, 19 organizzazioni correlate, 88 indici e 19 fonti di dettaglio. Checkpoint degli indici 4/12/2026 09:44 UTC; dettagli 3/12/2026 09:11 UTC. Feed pubblico: 73 sedi operative, una configurata non operativa, nessuna priva di connettore. Non sono prove di completezza dei programmi né di verifica dei termini d'uso.
 
 L'audit è read-only e offline: non attesta condizioni contrattuali, non effettua nuove richieste robots, non modifica mapping, autorizzazioni, workflow o dati canonici. La policy di accesso runtime resta invariata. Rimangono da verificare i termini e le fonti controverse, le relazioni con organizzatori/festival e il campione manuale regionale; #1 resta aperta, anomalie tecniche in #679 e copertura in #178.
+
+### Triage delle associazioni non verificate (4 dicembre 2026)
+
+Il checkpoint del 4/12 alle 09:44 UTC registra 11 indici senza mapping esplicito, tutti senza scansione verificata. L'audit espone `review_disposition` e `unmapped_index_review_summary`, usando la stessa classificazione diagnostica del feed di automazione. Nessuna promozione automatica a sede verificata.
+
+| Destinazione del riesame | Chiavi fonte al checkpoint | Tracker |
+| --- | --- | --- |
+| Attendere programma ufficiale verificato | chieti-marrucino-season-2027, ferrara-season-opera-2027-28, jesi-opera-season-2027, ancona-opera-season-2027, salerno-verdi-rolling-opera, treviso-del-monaco-season-2027-28, padova-verdi-season-2027, rovigo-sociale-season-2027-28, lecce-provincia-season-2027 | #178 |
+| Diagnostica tecnica: struttura non riconosciuta | donizetti-opera-2027 | #679 |
+| Diagnostica tecnica: HTML non disponibile o invalido | modena-municipal-opera-2027-28 | #679 |
+
+Quando una scansione diventa verificata, il caso passa a `review_physical_venue_evidence`: serve comunque riscontro esplicito delle sedi, non una deduzione dalla chiave. Un indice senza esito classificabile resta `await_verified_scan`. Questi stati sono di triage, non attestazioni di termini d'uso, verifica manuale regionale o chiusura #1. La tabella è una fotografia storica; il comando audit restituisce lo stato dinamico dei checkpoint presenti nel repository.
