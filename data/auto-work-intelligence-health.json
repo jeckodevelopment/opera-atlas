@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T09:16:35+00:00",
+  "checked_at": "2026-12-04T16:11:06+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-9bdf15ff9795daaac4db",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
+      "title_hint": "guida allascolto 2"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
