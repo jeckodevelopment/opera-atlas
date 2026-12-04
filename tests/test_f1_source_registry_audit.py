@@ -129,6 +129,42 @@ class SourceRegistryAuditTests(unittest.TestCase):
         )
         self.assertEqual(result["duplicate_index_keys"], ["duplicated"])
 
+    def test_source_inventory_includes_all_configured_sources(self):
+        daily_health = load("data/catalog-source-health.json")
+        report = audit(self.directory, self.index, self.daily, self.health,
+                       daily_health=daily_health)
+        rows = report["source_evidence"]
+        self.assertEqual(len(rows), len(self.index["sources"]) + len(self.daily["sources"]))
+        expected = {(kind, source["key"]) for kind, config in
+                    (("season_index", self.index), ("detail_or_calendar", self.daily))
+                    for source in config["sources"]}
+        self.assertEqual({(r["source_type"], r["source_key"]) for r in rows}, expected)
+        self.assertEqual(report["source_evidence_summary"]["configured_sources"], len(rows))
+        self.assertTrue(all(r["terms_review"] == "not_attested_by_this_audit" for r in rows))
+        self.assertEqual(report["daily_missing_health"],
+                         sorted({s["key"] for s in self.daily["sources"]} -
+                                {s["key"] for s in daily_health["sources"]}))
+
+    def test_inventory_does_not_confuse_approval_scan_and_mapping(self):
+        source = {"key": "future", "url": "https://example.org/calendar",
+                  "official_url": "https://example.org/", "access_status": "approved"}
+        detail = dict(source, key="detail", adapter="fixture")
+        report = audit(self.directory, {"sources": [source]}, {"sources": [detail]},
+                       {"sources": [{"key": "future", "status": "success",
+                                     "current_scan_verified": False}]},
+                       index_venues={}, daily_venues={},
+                       daily_health={"sources": [{"key": "detail", "outcome": "success",
+                                                   "last_attempt_at": "2026-12-04T09:00:00Z"}]})
+        rows = {r["source_key"]: r for r in report["source_evidence"]}
+        self.assertEqual(rows["future"]["access_status"], "approved")
+        self.assertFalse(rows["future"]["verified_scan_success"])
+        self.assertEqual(rows["future"]["mapped_venues"], [])
+        self.assertEqual(rows["future"]["mapping_status"], "unverified")
+        self.assertTrue(rows["detail"]["verified_scan_success"])
+        self.assertEqual(rows["detail"]["mapping_scope"], "adapter")
+        self.assertEqual(rows["detail"]["terms_review"], "not_attested_by_this_audit")
+        self.assertEqual(report["source_evidence_summary"]["unverified_mapping"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
