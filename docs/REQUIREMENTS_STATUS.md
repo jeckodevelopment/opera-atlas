@@ -19,7 +19,7 @@
 | [#3](https://github.com/jeckodevelopment/opera-atlas/issues/3) | F1 | Chiusa (audit precedente) | Identità e deduplicazione: evidenze nell'audit precedente. |
 | [#4](https://github.com/jeckodevelopment/opera-atlas/issues/4) | F2 | Chiusa `completed` | Parser, fixture, idempotenza e provenienza; PR #35; copertura continuativa #178. |
 | [#5](https://github.com/jeckodevelopment/opera-atlas/issues/5) | F2 | Chiusa `completed` | PR #70, #608, #896; tour, sedi, deduplicazione e rollover; copertura #178/#730. |
-| [#6](https://github.com/jeckodevelopment/opera-atlas/issues/6) | F2 | Implementata, chiusura proposta | Pipeline schedulata/manuale, log, esiti, retry, cache, variazioni e salvaguardie; evoluzione #738, collaudi residui #10. |
+| [#6](https://github.com/jeckodevelopment/opera-atlas/issues/6) | F2 | Chiusa `completed` | Pipeline schedulata/manuale, log, esiti, retry, cache, variazioni e salvaguardie; evoluzione #738, collaudi residui #10. |
 | [#7](https://github.com/jeckodevelopment/opera-atlas/issues/7) | F3 | Chiusa `completed` | PR #44, #929, #917; CI e smoke pubblico storico. Collaudi manuali separati. |
 | [#8](https://github.com/jeckodevelopment/opera-atlas/issues/8) | F3 | Chiusa `not_planned` | Decisione approvata 3/12; PR #94 ha rimosso mappa schematica. Conservare ricerca geografica opt-in e indicazioni esterne; Leaflet non implementato. |
 | [#9](https://github.com/jeckodevelopment/opera-atlas/issues/9) | F4 | Chiusa `completed` | Osservatorio ed Esplora, KPI, confronti, rare, CSV/PDF, metodologia. PR #780/#901/#904/#905/#908/#917. |
@@ -32,7 +32,7 @@
 | [#806](https://github.com/jeckodevelopment/opera-atlas/issues/806) | Evoluzione | Aperta | Identità di stagione e inaugurazioni. |
 | [#833](https://github.com/jeckodevelopment/opera-atlas/issues/833) | Integrazione | Aperta | Export Joomla e registro ritratti; fuori da questo audit. |
 
-**Censimento 4/12:** 8 issue originarie chiuse (7 completed, 1 not planned); #6 candidata alla chiusura dopo merge, #10 aperta. Dopo #6 restano 8 issue complessive se nessun altro tracker cambia. Non è una percentuale di completamento software.
+**Censimento 4/12:** 8 issue originarie chiuse (7 completed, 1 not planned); #6 chiusa dopo merge #1013; #10 aperta. Restano 8 issue complessive se nessun altro tracker cambia. Non è una percentuale di completamento software.
 
 ## Duplicati amministrativi consolidati
 
@@ -79,4 +79,4 @@ PR mergiate e run CI conclusi con successo letti da Actions; nessuna nuova esecu
 | Variazioni, annullamenti e rinvii | `opera_atlas/changes.py`, `opera_atlas/incremental.py`, `docs/REGIO_CONNECTOR.md`: transizioni con prova, modifiche in review, no cancellazione per omissione |
 | Run positivo, variazione e guasto isolato | `tests/test_scan.py`, `tests/test_batch.py` (savepoint), `tests/test_incremental.py` (date cambiate, snapshot vuoti, date scomparse, ID stabili) |
 
-Il runbook operativo di riferimento è la sezione F2 del piano, con procedura di recupero e riscontri nei documenti di deployment e del connettore. Il collaudo end-to-end con timeout/annullamento e fonte singola indisponibile resta nel dossier #10; l'isolamento completo, i budget/cache per unità e replay duraturo sono requisiti evolutivi #738/A1–A8, non prerequisiti retroattivi della #6. Chiusura #6 proposta dopo merge; #10 e tracker continuativi restano aperti.
+Il runbook operativo di riferimento è la sezione F2 del piano, con procedura di recupero e riscontri nei documenti di deployment e del connettore. Il collaudo end-to-end con timeout/annullamento e fonte singola indisponibile resta nel dossier #10; l'isolamento completo, i budget/cache per unità e replay duraturo sono requisiti evolutivi #738/A1–A8, non prerequisiti retroattivi della #6. #6 chiusa dopo merge #1013 (CI 47355876215); #10 e tracker continuativi restano aperti. Il dossier di rilascio è in [RELEASE_READINESS.md](RELEASE_READINESS.md).
