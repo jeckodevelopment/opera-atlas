@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts.source_automation import INDEX_VENUES, DAILY_VENUES, ROOT
+from scripts.source_automation import INDEX_VENUES, DAILY_VENUES, ROOT, classify_index_scan
 
 
 def audit(directory: dict, indexes: dict, daily: dict, health: dict,
@@ -77,6 +77,9 @@ def audit(directory: dict, indexes: dict, daily: dict, health: dict,
                                  and check.get("current_scan_verified") is True),
             "last_attempt_at": check.get("last_attempt_at"),
             "mapping_action": "requires_verified_physical_venue_evidence",
+            "scan_classification": classify_index_scan(check),
+            "review_disposition": _mapping_review_disposition(check),
+            "last_success_at": check.get("last_success_at"),
         })
     # Keep configured approval, observed scan outcome and venue association
     # distinct. An approved policy is not proof of robots permission or terms.
@@ -140,6 +143,9 @@ def audit(directory: dict, indexes: dict, daily: dict, health: dict,
         "duplicate_health_keys": duplicates(health_keys),
         "index_missing_explicit_mapping": index_missing_mapping,
         "unmapped_index_evidence": unmapped_index_evidence,
+        "unmapped_index_review_summary": dict(sorted(Counter(
+            row["review_disposition"] for row in unmapped_index_evidence
+        ).items())),
         "index_stale_mapping": index_stale_mapping,
         "index_unknown_venue_targets": index_unknown_venues,
         "daily_unmapped_adapters": daily_unknown_adapters,
@@ -153,6 +159,18 @@ def audit(directory: dict, indexes: dict, daily: dict, health: dict,
             "no association is inferred or changed."
         ),
     }
+
+
+def _mapping_review_disposition(check: dict) -> str:
+    """Route evidence gaps without assigning a venue or claiming completeness."""
+    classification = classify_index_scan(check)
+    if classification == "future_programme_not_verified":
+        return "await_official_programme"
+    if classification == "verified_success":
+        return "review_physical_venue_evidence"
+    if classification == "not_checked":
+        return "await_verified_scan"
+    return "technical_diagnostic_review"
 
 
 def _http_url(url: object) -> bool:
