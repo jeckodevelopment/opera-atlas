@@ -1,4 +1,4 @@
-# Dossier di rilascio 1.0.0 — #10
+# Dossier di rilascio 1.0.0 — #1015 (residui #10)
 
 Stato: preparazione, 4 dicembre 2026. Nessun tag o rilascio creato. Il dossier distingue i controlli implementati da quelli effettivamente eseguiti sul candidato. I tracker #178, #679, #685, #730 e #738 sono attività di copertura, qualità e refactoring; non diventano automaticamente nuovi criteri originari di #10.
 
@@ -43,4 +43,4 @@ Lo smoke storico #917 (run 46084543571) e la CI storica #1013 (run 47355876215) 
 4. Usare il publisher esistente e la guida DEPLOY_OPERA_PLUS; verificare HTTPS, manifest e asset. Non pubblicare dati tramite SFTP né avviare un deploy estraneo.
 5. In caso di errore, interrompere la promozione, conservare evidenze e utilizzare il recupero documentato. Non dichiarare rollback globale automatico; per un ritorno a una revisione precedente occorre un intervento controllato e verificato.
 
-La chiusura di #10 richiede una decisione sulla release e le evidenze dei criteri residui. La presente documentazione non dichiara superati i collaudi o pubblicata la versione.
+#10 chiusa il 4/12 per riconciliazione implementativa, dopo #1014. La chiusura di [#1015](https://github.com/jeckodevelopment/opera-atlas/issues/1015) richiede una decisione sulla release e le evidenze dei criteri residui. La presente documentazione non dichiara superati i collaudi o pubblicata la versione.
