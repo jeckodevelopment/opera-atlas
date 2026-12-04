@@ -30,7 +30,7 @@ Sono esclusi dalla prima release: account personali, vendita diretta di bigliett
 - [ ] Validare programmi composti e co-produzioni, sedi fisiche separate dagli organizzatori, cambi data, annullamenti e casi ambigui.
 - [ ] Consolidare tassonomia dei generi, policy editoriale, regole sui dati incompleti e test di regressione.
 - [x] Issue storiche #2 e #3 chiuse dopo audit e test di regressione; collaudi manuali restano separati.
-- [x] #1 chiusa il 4/12: censimento e infrastruttura di verifica implementati (#1011). Casi incerti, copertura e anomalie nei tracker continuativi; condizioni d'uso non attestate e campioni manuali regionali nel dossier #10.
+- [x] #1 chiusa il 4/12: censimento e infrastruttura di verifica implementati (#1011). Casi incerti, copertura e anomalie nei tracker continuativi; condizioni d'uso non attestate e campioni manuali regionali nel dossier #1015.
 
 **Criterio di uscita:** modello e identificazione canonica stabili, import ripetibili senza duplicati né fusioni improprie; test positivi su casi reali multi-fonte, omonimi, stagioni e programmi composti. Eventuali collaudi manuali pendenti identificati separatamente.
 
@@ -52,7 +52,7 @@ Sono esclusi dalla prima release: account personali, vendita diretta di bigliett
 
 #### F2 — Runbook operativo della pipeline esistente (#6)
 
-Avviare il workflow refresh-catalog da Actions (schedule o Run workflow). Controllare i log del run, i checkpoint `data/season-index-health.json` e `data/catalog-source-health.json`, e il feed `public/catalog/source-automation.json`. Un errore di fonte non equivale a una cancellazione: mantenere le evidenze precedenti e classificare il guasto in #679; programmi futuri in #178. Per variazioni di data verificare la prova ufficiale e la coda di riconciliazione, senza dedurre annullamenti da omissioni (vedere [REGIO_CONNECTOR.md](REGIO_CONNECTOR.md)). Timeout/retry limitati e rispettosi delle policy. Se fallisce la pubblicazione, consultare il job recover_from_checkpoint e i workflow di recupero/cache, senza forzare una nuova scansione nazionale; verificare il feed pubblico dopo il recupero secondo [DEPLOY_OPERA_PLUS.md](DEPLOY_OPERA_PLUS.md). Non forzare push o ignorare gate di integrità. Collaudi end-to-end residui nel dossier #10; evoluzione strutturale in #738.
+Avviare il workflow refresh-catalog da Actions (schedule o Run workflow). Controllare i log del run, i checkpoint `data/season-index-health.json` e `data/catalog-source-health.json`, e il feed `public/catalog/source-automation.json`. Un errore di fonte non equivale a una cancellazione: mantenere le evidenze precedenti e classificare il guasto in #679; programmi futuri in #178. Per variazioni di data verificare la prova ufficiale e la coda di riconciliazione, senza dedurre annullamenti da omissioni (vedere [REGIO_CONNECTOR.md](REGIO_CONNECTOR.md)). Timeout/retry limitati e rispettosi delle policy. Se fallisce la pubblicazione, consultare il job recover_from_checkpoint e i workflow di recupero/cache, senza forzare una nuova scansione nazionale; verificare il feed pubblico dopo il recupero secondo [DEPLOY_OPERA_PLUS.md](DEPLOY_OPERA_PLUS.md). Non forzare push o ignorare gate di integrità. Collaudi end-to-end residui nel dossier #1015; evoluzione strutturale in #738.
 
 #### F2 — Evoluzione dell'orchestrazione (decisione 2 dicembre 2026)
 
@@ -81,7 +81,8 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 - [ ] CI e test unitari/integrati end-to-end; prova di recupero da errore di fonte, rollback, pubblicazione statica e deep link HTTPS; verifica delle policy di immagini/robots/licenze.
 - [ ] Consolidare le evidenze del candidato, note SemVer e collaudi secondo [dossier di rilascio](RELEASE_READINESS.md); README, runbook e changelog Unreleased disponibili.
 - [x] Riconciliazione implementativa #9, chiusa completed. Collaudi manuali separati.
-- [ ] Completamento #10 e dossier di rilascio 1.0.0.
+- [x] #10 riconciliata e chiusa dopo #1014; dossier disponibile.
+- [ ] Collaudi finali e rilascio 1.0.0 in #1015.
 
 **Criterio di uscita:** osservatorio pubblico utilizzabile e metodologicamente corretto; rilascio riproducibile, tracciato e collaudabile.
 
@@ -95,7 +96,7 @@ La specifica [Contratto dei connettori e orchestrazione](CONNECTOR_ORCHESTRATION
 
 ## Registro dei requisiti e issue aperte
 
-Riconciliazione 3–4/12/2026: #1–#5, #7 e #9 chiuse completed, #8 chiusa not planned. #6 chiusa completed nel perimetro originario dopo merge #1013. #738 conserva il refactoring evolutivo; #10 conserva il consolidamento di rilascio e i collaudi manuali, non dichiarati eseguiti. Tutti i tracker continuativi restano aperti; la 1.0.0 non è dichiarata completa.
+Riconciliazione 3–4/12/2026: #1–#5, #7 e #9 chiuse completed, #8 chiusa not planned. #6 chiusa completed nel perimetro originario dopo merge #1013. #10 chiusa dopo #1014. Tutte le dieci issue originarie sono chiuse (9 completed, #8 not planned); #738 conserva il refactoring evolutivo e #1015 conserva verifiche residue, collaudi e rilascio, non dichiarati eseguiti. Tutti i tracker continuativi restano aperti; la 1.0.0 non è dichiarata completa.
 
 Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze richieste e la sequenza di audit sono nel [registro dei requisiti 1.0.0](REQUIREMENTS_STATUS.md). Il tracker festival [#730](https://github.com/jeckodevelopment/opera-atlas/issues/730) integra **F2** per acquisizione/relazioni canoniche e **F3** per directory/edizioni; non sostituisce le issue nazionali #178/#685.
 
@@ -107,7 +108,7 @@ Il censimento datato delle issue, i casi di chiusura amministrativa, le evidenze
 | 1 | F1 modello e identità | #1, #2, #3 | Test e invarianti consolidati |
 | 2 | F2 piattaforma nazionale | #4/#5/#6 (chiuse), #178, #679, #685, #738 | Matrice copertura, pipeline affidabile, casi residui motivati |
 | 3 | F3 UX pubblica | #7 (implementata), #8 (fuori perimetro), #730 | Collaudi residui, regressioni e UX approvata |
-| 4 | F4 osservatorio e rilascio | #9 (implementata), #10 | Consolidamento CI, qualità, collaudi e 1.0.0 |
+| 4 | F4 osservatorio e rilascio | #9/#10 (chiuse), #1015 | Consolidamento CI, qualità, collaudi e 1.0.0 |
 
 I numeri delle issue pilota restano come tracciabilità storica e **non stabiliscono l'ordine dei lavori**. La priorità non è incrementare indefinitamente il numero di connettori; nuovi teatri/nuove stagioni entrano nel normale ciclo di gestione della copertura.
 
