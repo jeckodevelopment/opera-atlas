@@ -15,7 +15,8 @@ from scripts.source_automation import INDEX_VENUES, DAILY_VENUES, ROOT
 
 def audit(directory: dict, indexes: dict, daily: dict, health: dict,
           *, index_venues: dict | None = None,
-          daily_venues: dict | None = None) -> dict:
+          daily_venues: dict | None = None,
+          daily_health: dict | None = None) -> dict:
     index_venues = INDEX_VENUES if index_venues is None else index_venues
     daily_venues = DAILY_VENUES if daily_venues is None else daily_venues
     venues = directory["venues"]
@@ -77,7 +78,56 @@ def audit(directory: dict, indexes: dict, daily: dict, health: dict,
             "last_attempt_at": check.get("last_attempt_at"),
             "mapping_action": "requires_verified_physical_venue_evidence",
         })
+    # Keep configured approval, observed scan outcome and venue association
+    # distinct. An approved policy is not proof of robots permission or terms.
+    profiles_by_name = {v["city"] + "|" + v["name"]: v for v in venues}
+    daily_checks = {row["key"]: row for row in (daily_health or {}).get("sources", [])}
+    evidence = []
+    for kind, sources, records, mapping in (
+        ("season_index", configured, health_by_key, index_venues),
+        ("detail_or_calendar", details, daily_checks, daily_venues),
+    ):
+        for source in sorted(sources, key=lambda row: row["key"]):
+            key = source["key"]
+            targets = mapping.get(key if kind == "season_index" else source["adapter"], ())
+            check = records.get(key, {})
+            evidence.append({
+                "source_type": kind,
+                "source_key": key,
+                "official_url": source.get("official_url"),
+                "calendar_or_detail_url": source.get("url"),
+                "access_status": source.get("access_status", "not_recorded"),
+                "approval_evidence": source.get("approval_evidence"),
+                "configured_policy": indexes.get("policy") if kind == "season_index" else daily.get("policy"),
+                "mapped_venues": [
+                    {"profile": target, "venue_id": profiles_by_name[target]["id"],
+                     "region": profiles_by_name[target]["region"]}
+                    for target in sorted(set(targets)) if target in profiles_by_name
+                ],
+                "unknown_venue_targets": sorted(set(targets) - set(profiles_by_name)),
+                "mapping_status": "explicit" if targets else "unverified",
+                "mapping_scope": "source" if kind == "season_index" else "adapter",
+                "scan_status": check.get("status", check.get("outcome", "not_checked")),
+                "last_attempt_at": check.get("last_attempt_at"),
+                "last_success_at": check.get("last_success_at"),
+                "diagnostic": check.get("diagnostic") or check.get("reason") or check.get("error"),
+                "verified_scan_success": (
+                    check.get("status") == "success" and check.get("current_scan_verified") is True
+                    if kind == "season_index" else check.get("outcome") == "success"
+                ),
+                "terms_review": "not_attested_by_this_audit",
+            })
     return {
+        "source_evidence": evidence,
+        "source_evidence_summary": {
+            "configured_sources": len(evidence),
+            "explicit_mapping": sum(r["mapping_status"] == "explicit" for r in evidence),
+            "unverified_mapping": sum(r["mapping_status"] == "unverified" for r in evidence),
+            "verified_scan_success": sum(r["verified_scan_success"] for r in evidence),
+            "missing_attempt_timestamp": sum(not r["last_attempt_at"] for r in evidence),
+        },
+        "daily_missing_health": sorted(set(detail_keys) - set(daily_checks)) if daily_health is not None else None,
+        "daily_stale_health": sorted(set(daily_checks) - set(detail_keys)) if daily_health is not None else None,
         "scope": "read_only_source_to_venue_mapping",
         "venues": len(venues),
         "index_sources": len(configured),
@@ -120,6 +170,7 @@ def main() -> None:
         load("data/season-index-config.json"),
         load("data/daily-source-config.json"),
         load("data/season-index-health.json"),
+        daily_health=load("data/catalog-source-health.json"),
     )
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
 
