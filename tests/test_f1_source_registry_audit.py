@@ -165,6 +165,34 @@ class SourceRegistryAuditTests(unittest.TestCase):
         self.assertEqual(rows["detail"]["terms_review"], "not_attested_by_this_audit")
         self.assertEqual(report["source_evidence_summary"]["unverified_mapping"], 2)
 
+    def test_unmapped_review_dispositions_do_not_promote_sources(self):
+        keys = ("future", "verified", "technical", "unchecked")
+        indexes = {"sources": [
+            {"key": key, "official_url": "https://example.org/",
+             "url": "https://example.org/" + key, "access_status": "approved"}
+            for key in keys
+        ]}
+        health = {"sources": [
+            {"key": "future", "status": "unavailable_or_invalid",
+             "diagnostic": "future_official_programme_unverified"},
+            {"key": "verified", "status": "success", "current_scan_verified": True},
+            {"key": "technical", "status": "unavailable_or_invalid",
+             "diagnostic": "official_html_unavailable_or_invalid"},
+        ]}
+        report = audit(self.directory, indexes, {"sources": []}, health,
+                       index_venues={}, daily_venues={})
+        rows = {r["source_key"]: r for r in report["unmapped_index_evidence"]}
+        expected = {"future": "await_official_programme",
+                    "verified": "review_physical_venue_evidence",
+                    "technical": "technical_diagnostic_review",
+                    "unchecked": "await_verified_scan"}
+        self.assertEqual({key: row["review_disposition"] for key, row in rows.items()},
+                         expected)
+        self.assertEqual(report["unmapped_index_review_summary"],
+                         {value: 1 for value in expected.values()})
+        self.assertEqual(report["index_missing_explicit_mapping"], sorted(keys))
+        self.assertTrue(all(not row["mapped_venues"] for row in report["source_evidence"]))
+
 
 if __name__ == "__main__":
     unittest.main()
