@@ -1,13 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T16:11:06+00:00",
+  "checked_at": "2026-12-05T16:37:34+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-687b2ad1492a3b96c132",
+      "status": "automatic_retry",
+      "reason": "authority_not_unique",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
+      "title_hint": "La fiaba di Hänsel e Gretel"
+    },
     {
       "candidate_id": "oa-index-9bdf15ff9795daaac4db",
       "status": "awaiting_official_identity_evidence",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
       "title_hint": "guida allascolto 2"
+    },
+    {
+      "candidate_id": "oa-index-20e63ac15284ae8e4ed4",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/langelo-vola-sulle-ali-della-pace/",
+      "title_hint": "langelo vola sulle ali della pace"
+    },
+    {
+      "candidate_id": "oa-index-3f806b512b64bcb4c6a0",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/tomorrows-jazz-night/",
+      "title_hint": "tomorrows jazz night"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
