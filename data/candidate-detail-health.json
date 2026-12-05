@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T16:37:21+00:00",
+  "checked_at": "2026-12-05T18:23:30+00:00",
   "scope": "national",
-  "attempted": 3,
+  "attempted": 4,
   "outcomes": [
     {
       "candidate_id": "oa-index-20e63ac15284ae8e4ed4",
@@ -31,9 +31,7 @@
     {
       "candidate_id": "oa-index-687b2ad1492a3b96c132",
       "outcome": "facts_found",
-      "rows": 10,
-      "reused_in_run": true,
-      "observed_at": "2026-12-05T16:22:48+00:00"
+      "rows": 10
     },
     {
       "candidate_id": "oa-index-3f806b512b64bcb4c6a0",
@@ -47,6 +45,5 @@
       ],
       "rows": 0
     }
-  ],
-  "reused_in_run": 1
+  ]
 }
