@@ -1,17 +1,35 @@
 {
-  "checked_at": "2026-12-05T03:11:59+00:00",
-  "groups": [],
+  "checked_at": "2026-12-05T11:57:03+00:00",
+  "groups": [
+    {
+      "candidate_ids": [
+        "oa-index-687b2ad1492a3b96c132"
+      ],
+      "category": "new_work_candidate",
+      "composer": "Engelbert Humperdinck Nuova",
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 10,
+      "sources": [
+        {
+          "source_key": "verdi-trieste-season-2026-27",
+          "url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+        }
+      ],
+      "title": "La fiaba di Hänsel e Gretel"
+    }
+  ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 0,
+    "candidates_checked": 4,
     "candidates_without_facts": 0,
-    "facts_examined": 0,
-    "facts_resolved": 0,
+    "facts_examined": 19,
+    "facts_resolved": 9,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 0,
-    "unmatched_groups": 0
+    "unmatched_facts": 10,
+    "unmatched_groups": 1
   },
   "truncated": false
 }
