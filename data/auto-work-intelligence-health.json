@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T16:37:34+00:00",
+  "checked_at": "2026-12-06T16:36:45+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-687b2ad1492a3b96c132",
@@ -9,13 +9,6 @@
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "title_hint": "La fiaba di Hänsel e Gretel"
-    },
-    {
-      "candidate_id": "oa-index-9bdf15ff9795daaac4db",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "parma-opera-2027",
-      "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
-      "title_hint": "guida allascolto 2"
     },
     {
       "candidate_id": "oa-index-20e63ac15284ae8e4ed4",
@@ -30,6 +23,13 @@
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/tomorrows-jazz-night/",
       "title_hint": "tomorrows jazz night"
+    },
+    {
+      "candidate_id": "oa-index-9bdf15ff9795daaac4db",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
+      "title_hint": "guida allascolto 2"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
