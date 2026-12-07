@@ -36,7 +36,7 @@ def hostname(url: str) -> str:
     return host.lower().removeprefix("www.")
 
 
-def build_coverage(sources: dict, facts: dict, config: dict, health: dict | None) -> dict:
+def build_coverage(sources: dict, facts: dict, config: dict, health: dict | None, programs: dict | None = None) -> dict:
     if sources.get("schema_version") != 1 or len(sources.get("sources", [])) != 8:
         raise ValueError("unexpected primary source registry")
     if set(p["key"] for p in sources["sources"]) != set(DOMAINS):
@@ -51,7 +51,11 @@ def build_coverage(sources: dict, facts: dict, config: dict, health: dict | None
             p for p in facts["productions"]
             if hostname(p["source_url"]) in official_hosts
         ]
+        composite = [p for p in (programs or {}).get("programs", [])
+                     if any(hostname(u) in official_hosts for u in
+                            p.get("source_urls", [p["source_url"]]))]
         owned_urls = {p["source_url"] for p in matching}
+        owned_urls.update(p["source_url"] for p in composite)
         monitored = [
             s for s in scheduled if hostname(s["official_url"]) in official_hosts
         ]
@@ -65,7 +69,7 @@ def build_coverage(sources: dict, facts: dict, config: dict, health: dict | None
             monitor = "detail_pages_verified"
         elif monitored:
             monitor = "configured_not_verified"
-        elif matching:
+        elif matching or composite:
             monitor = "editorial_only"
         else:
             monitor = "not_started"
@@ -76,8 +80,8 @@ def build_coverage(sources: dict, facts: dict, config: dict, health: dict | None
             "region":item["region"],
             "calendar_url":item["calendar_url"],
             "monitoring":monitor,
-            "verified_stagings":len(matching),
-            "verified_recite":sum(len(p["dates"]) for p in matching),
+            "verified_stagings":len(matching) + len(composite),
+            "verified_recite":sum(len(p["dates"]) for p in matching) + sum(len(p["performances"]) for p in composite),
             "verified_detail_pages":len(owned_urls),
             "scheduled_pages":len(monitored),
             "last_scan_outcomes":{
@@ -101,7 +105,9 @@ def publish(check: bool=False) -> dict:
     facts=json.loads(MANIFEST.read_text(encoding="utf-8"))
     config=json.loads(CONFIG.read_text(encoding="utf-8"))
     health=json.loads(HEALTH.read_text(encoding="utf-8")) if HEALTH.exists() else None
-    report=build_coverage(sources,facts,config,health)
+    programs_path=ROOT/"public/catalog/programs.json"
+    programs=json.loads(programs_path.read_text(encoding="utf-8")) if programs_path.exists() else None
+    report=build_coverage(sources,facts,config,health,programs)
     expected=payload(report)
     if check:
         if not OUT.exists() or OUT.read_bytes()!=expected:
