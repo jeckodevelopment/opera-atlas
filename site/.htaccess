@@ -2,6 +2,11 @@
 # No dynamic backend or PHP; all catalog data comes from GitHub's public JSON.
 RewriteEngine On
 RewriteBase /atlas/
+# Former room pages and the productions previously published beneath them.
+RewriteRule ^trieste/sala-victor-de-sabata/?$ /atlas/trieste/teatro-lirico-giuseppe-verdi/ [R=301,L,NE]
+RewriteRule ^trieste/sala-victor-de-sabata/hansel-und-gretel/?$ /atlas/trieste/teatro-lirico-giuseppe-verdi/hansel-und-gretel/ [R=301,L,NE]
+RewriteRule ^rovigo/ridotto-del-teatro-sociale/?$ /atlas/rovigo/teatro-sociale/ [R=301,L,NE]
+RewriteRule ^rovigo/ridotto-del-teatro-sociale/pimpinone/?$ /atlas/rovigo/teatro-sociale/pimpinone/ [R=301,L,NE]
 RewriteRule ^compositori$ /atlas/compositori/ [R=301,L,NE]
 RewriteRule ^compositori/$ directory.html?section=compositori [L,QSA]
 # Retired temporary venue: canonical Bologna theatre page (permanent redirect).

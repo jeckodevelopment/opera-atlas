@@ -63,7 +63,8 @@ class TriesteReduction(unittest.TestCase):
         products=[p for p in after["productions"] if p["source_url"]==family.URL]
         self.assertEqual(len(products),1)
         p=products[0]
-        self.assertEqual(p["venue"],family.VENUE)
+        self.assertEqual(p["venue"],"Teatro Lirico Giuseppe Verdi")
+        self.assertNotIn("Trieste|"+family.VENUE,ids["venues"])
         self.assertEqual(p["production_title"],family.PRODUCTION_TITLE)
         self.assertEqual(sorted(map(tuple,p["dates"])),list(family.SLOTS))
         self.assertEqual(len({ids["performances"][replica_registry_key(p,d,h)]["id"] for d,h in family.SLOTS}),13)

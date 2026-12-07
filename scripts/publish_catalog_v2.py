@@ -56,6 +56,13 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
     all_ids += [item["id"] for item in reserved.values()]
     all_ids += list(registry.get("retired_performances", {}))
     all_ids += list(registry.get("retired_stagings", {}))
+    retired_venues = registry.get("retired_venues", {})
+    active_venues = {v["id"] for v in registry["venues"].values()}
+    if not isinstance(retired_venues, dict) or any(
+            not re.fullmatch(r"oa-v-\d{6}", key) or not isinstance(target, str) or target not in active_venues
+            for key, target in retired_venues.items()):
+        raise ValueError("invalid retired venue identity mapping")
+    all_ids += list(retired_venues)
     if len(all_ids) != len(set(all_ids)):
         raise ValueError("catalog IDs must be unique across entities")
 
