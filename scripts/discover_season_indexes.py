@@ -687,6 +687,8 @@ def eligible(key:str,url:str)->bool:
                         "/teatrosociale/dettaglio-teatro/teatrosociale-info/stagione-slider-2026-2027",
                         "/teatrosociale/dettaglio-teatro/eventi/aida",
                         "/teatrosociale/dettaglio-teatro/eventi/cenerentola",
+                        "/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+                        "/teatrosociale/dettaglio-teatro/eventi/the-telephone",
                     }))
     if key=="padova-verdi-opera-2026":
         return (parsed.scheme=="https" and parsed.hostname=="padovacultura.padovanet.it"
