@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T17:02:27+00:00",
+  "checked_at": "2026-12-07T17:09:48+00:00",
   "checked_pages": 0,
   "official_images": 14,
   "archival_images": 117,
   "editorial_fallbacks": 0,
-  "missing_images": 2,
+  "missing_images": 4,
   "missing_work_ids": [
     "oa-w-000150",
-    "oa-w-000151"
+    "oa-w-000151",
+    "oa-w-000152",
+    "oa-w-000153"
   ],
   "missing_works": [
     {
@@ -20,6 +22,16 @@
       "work_id": "oa-w-000151",
       "title": "La piccola Cubana",
       "composer": "Hans Werner Henze"
+    },
+    {
+      "work_id": "oa-w-000152",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti"
+    },
+    {
+      "work_id": "oa-w-000153",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti"
     }
   ],
   "outcomes": []

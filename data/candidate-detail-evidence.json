@@ -232,7 +232,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -642,7 +642,7 @@
       "candidate_id": "oa-index-144db2827af86d96232c",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1492,7 +1492,7 @@
       "candidate_id": "oa-index-20f405e0ffdc62c59cf3",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1904,6 +1904,37 @@
       }
     },
     {
+      "candidate_id": "oa-index-2cb0a39848cf6c5ef3e3",
+      "source_key": "donizetti-fille-opera-2027",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "content_sha256": "f8b309ae6eb4e7542e26cb94a36b23257b201f4fab0ec4affd8352ba155f9c96",
+      "checked_at": "2026-12-07T17:08:37+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La fille du régiment",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-14",
+          "starts_at": "2027-11-14T15:30:00+01:00"
+        },
+        {
+          "event_title": "La fille du régiment",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-19",
+          "starts_at": "2027-11-19T20:00:00+01:00"
+        },
+        {
+          "event_title": "La fille du régiment",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-27",
+          "starts_at": "2027-11-27T20:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-2ee53a13c924e5c8aa9f",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/otello/",
@@ -2202,7 +2233,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6312,7 +6343,7 @@
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7599,7 +7630,7 @@
       "candidate_id": "oa-index-b932c89149fad91c3518",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7950,6 +7981,37 @@
           "venue": "Teatro Goldoni",
           "date": "2027-04-18",
           "starts_at": "2027-04-18T16:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-cba6318304dc4958be8a",
+      "source_key": "donizetti-poliuto-opera-2027",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "content_sha256": "f8b309ae6eb4e7542e26cb94a36b23257b201f4fab0ec4affd8352ba155f9c96",
+      "checked_at": "2026-12-07T17:08:37+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Poliuto",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-12",
+          "starts_at": "2027-11-12T20:00:00+01:00"
+        },
+        {
+          "event_title": "Poliuto",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-20",
+          "starts_at": "2027-11-20T20:00:00+01:00"
+        },
+        {
+          "event_title": "Poliuto",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Donizetti",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T15:30:00+01:00"
         }
       ]
     },
@@ -9007,7 +9069,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9400,7 +9462,7 @@
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9607,6 +9669,37 @@
           "date": "2027-09-26",
           "starts_at": "2027-09-26T20:00:00+02:00",
           "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-ecaa15758bd1e8573d58",
+      "source_key": "donizetti-opera-2027",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "content_sha256": "f8b309ae6eb4e7542e26cb94a36b23257b201f4fab0ec4affd8352ba155f9c96",
+      "checked_at": "2026-12-07T17:08:37+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Sociale",
+          "date": "2027-11-13",
+          "starts_at": "2027-11-13T20:00:00+01:00"
+        },
+        {
+          "event_title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Sociale",
+          "date": "2027-11-21",
+          "starts_at": "2027-11-21T15:30:00+01:00"
+        },
+        {
+          "event_title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Sociale",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
         }
       ]
     },
@@ -10680,7 +10773,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-07T16:00:06+00:00",
+      "checked_at": "2026-12-07T17:08:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {

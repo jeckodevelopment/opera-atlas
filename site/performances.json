@@ -25939,6 +25939,24 @@
       ]
     },
     {
+      "id": "curated:auto-cba6318304dc4958:2027-11-12",
+      "starts_at": "2027-11-12T20:00:00+01:00",
+      "local_date": "2027-11-12",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
+      ]
+    },
+    {
       "id": "curated:auto-e2e3cbbcdcf3ba1e:2027-11-12",
       "starts_at": "2027-11-12T20:00:00+01:00",
       "local_date": "2027-11-12",
@@ -25972,6 +25990,42 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2026-2027/opera/dido-and-aeneas.html"
+      ]
+    },
+    {
+      "id": "curated:auto-ecaa15758bd1e857:2027-11-13",
+      "starts_at": "2027-11-13T20:00:00+01:00",
+      "local_date": "2027-11-13",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Sociale",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
+      ]
+    },
+    {
+      "id": "curated:auto-2cb0a39848cf6c5e:2027-11-14",
+      "starts_at": "2027-11-14T15:30:00+01:00",
+      "local_date": "2027-11-14",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
       ]
     },
     {
@@ -26011,6 +26065,24 @@
       ]
     },
     {
+      "id": "curated:auto-2cb0a39848cf6c5e:2027-11-19",
+      "starts_at": "2027-11-19T20:00:00+01:00",
+      "local_date": "2027-11-19",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
+      ]
+    },
+    {
       "id": "curated:auto-bce266e873c77688:2027-11-19",
       "starts_at": "2027-11-19T20:00:00+01:00",
       "local_date": "2027-11-19",
@@ -26047,6 +26119,24 @@
       ]
     },
     {
+      "id": "curated:auto-cba6318304dc4958:2027-11-20",
+      "starts_at": "2027-11-20T20:00:00+01:00",
+      "local_date": "2027-11-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
+      ]
+    },
+    {
       "id": "curated:auto-991f446bf3f27044:2027-11-21",
       "starts_at": "2027-11-21T15:30:00+01:00",
       "local_date": "2027-11-21",
@@ -26080,6 +26170,24 @@
       "longitude": null,
       "sources": [
         "https://teatripiacenza.it/event/aida/"
+      ]
+    },
+    {
+      "id": "curated:auto-ecaa15758bd1e857:2027-11-21",
+      "starts_at": "2027-11-21T15:30:00+01:00",
+      "local_date": "2027-11-21",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Sociale",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
       ]
     },
     {
@@ -26245,6 +26353,24 @@
       ]
     },
     {
+      "id": "curated:auto-ecaa15758bd1e857:2027-11-26",
+      "starts_at": "2027-11-26T20:00:00+01:00",
+      "local_date": "2027-11-26",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Sociale",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
+      ]
+    },
+    {
       "id": "curated:auto-f7e2bc909527aff1:2027-11-26",
       "starts_at": "2027-11-26T20:00:00+01:00",
       "local_date": "2027-11-26",
@@ -26260,6 +26386,24 @@
       "longitude": null,
       "sources": [
         "https://www.tcbo.it/evento/opera/accabadora-2027/"
+      ]
+    },
+    {
+      "id": "curated:auto-2cb0a39848cf6c5e:2027-11-27",
+      "starts_at": "2027-11-27T20:00:00+01:00",
+      "local_date": "2027-11-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
       ]
     },
     {
@@ -26296,6 +26440,24 @@
       "longitude": null,
       "sources": [
         "https://www.arena.it/teatro-filarmonico-verona/2027/cristoforo-colombo/"
+      ]
+    },
+    {
+      "id": "curated:auto-cba6318304dc4958:2027-11-28",
+      "starts_at": "2027-11-28T15:30:00+01:00",
+      "local_date": "2027-11-28",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.donizettiopera.org/it/opere-2027/"
       ]
     },
     {

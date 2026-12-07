@@ -1432,6 +1432,28 @@
         "https://www.hans-werner-henze-stiftung.de/en/hans-werner-henze/detail/la-piccola-cubana",
         "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
       ]
+    },
+    "la-fille-du-regiment": {
+      "librettist": "Jules-Henri Vernoy de Saint-Georges e Jean-François-Alfred Bayard",
+      "premiere_year": 1840,
+      "premiere_date": "1840-02-11",
+      "premiere_venue": "Opéra-Comique",
+      "premiere_city": "Parigi",
+      "sources": [
+        "https://www.teatroregio.torino.it/opera-e-balletto-2023/la-figlia-del-reggimento",
+        "https://corago.unibo.it/opera/Z000002155"
+      ]
+    },
+    "poliuto": {
+      "librettist": "Salvadore Cammarano",
+      "premiere_year": 1848,
+      "premiere_date": "1848-11-30",
+      "premiere_venue": "Teatro di San Carlo",
+      "premiere_city": "Napoli",
+      "sources": [
+        "https://archiviostorico.operaroma.it/opera/poliuto/",
+        "https://corago.unibo.it/evento/Z000037539"
+      ]
     }
   },
   "works_by_id": {

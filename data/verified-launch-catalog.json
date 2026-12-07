@@ -10004,6 +10004,75 @@
           "21:15"
         ]
       ]
+    },
+    {
+      "key": "auto-ecaa15758bd1e857",
+      "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Sociale",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "dates": [
+        [
+          "2027-11-13",
+          "20:00"
+        ],
+        [
+          "2027-11-21",
+          "15:30"
+        ],
+        [
+          "2027-11-26",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-2cb0a39848cf6c5e",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "dates": [
+        [
+          "2027-11-14",
+          "15:30"
+        ],
+        [
+          "2027-11-19",
+          "20:00"
+        ],
+        [
+          "2027-11-27",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-cba6318304dc4958",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "dates": [
+        [
+          "2027-11-12",
+          "20:00"
+        ],
+        [
+          "2027-11-20",
+          "20:00"
+        ],
+        [
+          "2027-11-28",
+          "15:30"
+        ]
+      ]
     }
   ]
 }

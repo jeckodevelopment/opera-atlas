@@ -974,6 +974,20 @@
       "title": "La piccola Cubana",
       "composer": "Hans Werner Henze",
       "authority_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+    },
+    "la fille du régiment|gaetano donizetti": {
+      "id": "oa-w-000152",
+      "slug": "la-fille-du-regiment",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "authority_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "poliuto|gaetano donizetti": {
+      "id": "oa-w-000153",
+      "slug": "poliuto",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "authority_url": "https://www.donizettiopera.org/it/opere-2027/"
     }
   },
   "venues": {
@@ -4586,6 +4600,30 @@
       "venue_id": "oa-v-000049",
       "slug": "la-rondine",
       "source_url": "https://www.puccinifestival.it/biglietteria/",
+      "season": "2027"
+    },
+    "auto-ecaa15758bd1e857": {
+      "id": "oa-s-000379",
+      "work_id": "oa-w-000109",
+      "venue_id": "oa-v-000037",
+      "slug": "otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "season": "2027"
+    },
+    "auto-2cb0a39848cf6c5e": {
+      "id": "oa-s-000380",
+      "work_id": "oa-w-000152",
+      "venue_id": "oa-v-000012",
+      "slug": "la-fille-du-regiment",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "season": "2027"
+    },
+    "auto-cba6318304dc4958": {
+      "id": "oa-s-000381",
+      "work_id": "oa-w-000153",
+      "venue_id": "oa-v-000012",
+      "slug": "poliuto",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
       "season": "2027"
     }
   },
@@ -13430,6 +13468,60 @@
       "staging_id": "oa-s-000378",
       "original_date": "2027-08-22",
       "source_url": "https://www.puccinifestival.it/biglietteria/"
+    },
+    "auto-ecaa15758bd1e857|2027-11-13": {
+      "id": "oa-r-001501",
+      "staging_id": "oa-s-000379",
+      "original_date": "2027-11-13",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-ecaa15758bd1e857|2027-11-21": {
+      "id": "oa-r-001502",
+      "staging_id": "oa-s-000379",
+      "original_date": "2027-11-21",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-ecaa15758bd1e857|2027-11-26": {
+      "id": "oa-r-001503",
+      "staging_id": "oa-s-000379",
+      "original_date": "2027-11-26",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-2cb0a39848cf6c5e|2027-11-14": {
+      "id": "oa-r-001504",
+      "staging_id": "oa-s-000380",
+      "original_date": "2027-11-14",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-2cb0a39848cf6c5e|2027-11-19": {
+      "id": "oa-r-001505",
+      "staging_id": "oa-s-000380",
+      "original_date": "2027-11-19",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-2cb0a39848cf6c5e|2027-11-27": {
+      "id": "oa-r-001506",
+      "staging_id": "oa-s-000380",
+      "original_date": "2027-11-27",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-cba6318304dc4958|2027-11-12": {
+      "id": "oa-r-001507",
+      "staging_id": "oa-s-000381",
+      "original_date": "2027-11-12",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-cba6318304dc4958|2027-11-20": {
+      "id": "oa-r-001508",
+      "staging_id": "oa-s-000381",
+      "original_date": "2027-11-20",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-cba6318304dc4958|2027-11-28": {
+      "id": "oa-r-001509",
+      "staging_id": "oa-s-000381",
+      "original_date": "2027-11-28",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/"
     }
   },
   "reserved_works": {
