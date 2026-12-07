@@ -1,0 +1,179 @@
+"""Stage explicitly selected artwork for the noncommercial Atlas site only.
+
+No third-party bytes are committed to the public media archive. Never grant
+a new license by staging an image. Keep the entire image and its attribution.
+"""
+import hashlib
+import io
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+from concurrent.futures import ThreadPoolExecutor
+
+from scripts.stage_atlas_media import MAX_BYTES, read_remote, raster_extension, commons_name
+from scripts.refresh_composer_portraits import atomic_json
+
+ROOT = Path(__file__).resolve().parents[1]
+MEDIA = re.compile(r"/atlas/assets/images/media/[0-9a-f]{64}\.webp")
+TYPES = {"image/jpeg", "image/png", "image/webp"}
+
+
+def approved_pins(root=ROOT):
+    pins = json.loads((root / "data/site-work-artwork.json").read_text())
+    if pins.get("schema_version") != 1:
+        raise ValueError("Invalid site artwork pins")
+    return pins["works"]
+
+
+def exact(poster, pin, wid):
+    return (poster.get("work_id") == pin.get("work_id") == wid
+            and all(poster.get(k) == pin.get(k) and pin.get(k)
+                    for k in ("image_url", "source_url", "kind", "credit", "alt"))
+            and poster.get("license") == pin.get("license"))
+
+
+def webp(payload, mime):
+    from PIL import Image, ImageOps
+    raster_extension(payload, mime)
+    with Image.open(io.BytesIO(payload)) as image:
+        if image.width * image.height > 40_000_000 or getattr(image, "n_frames", 1) != 1:
+            raise ValueError("Unsupported artwork dimensions or animation")
+        image.verify()
+    with Image.open(io.BytesIO(payload)) as image:
+        image = ImageOps.exif_transpose(image)
+        image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+        image = image.convert("RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB")
+        result = io.BytesIO()
+        image.save(result, "WEBP", quality=88, method=6)
+        data = result.getvalue()
+    validate_webp(data)
+    return data
+
+
+def validate_webp(data):
+    from PIL import Image
+    if not 0 < len(data) <= MAX_BYTES:
+        raise ValueError("Invalid WebP size")
+    with Image.open(io.BytesIO(data)) as image:
+        if image.format != "WEBP" or image.width * image.height > 40_000_000:
+            raise ValueError("Invalid WebP artwork")
+        image.verify()
+
+
+def acquire(pin, download):
+    url = pin["image_url"]
+    parsed = urlsplit(url)
+    hosts = {parsed.netloc}
+    if parsed.hostname == "commons.wikimedia.org":
+        hosts.update({"upload.wikimedia.org", "thumb.wikimedia.org"})
+    payload, mime = download(url, hosts, MAX_BYTES, TYPES)
+    return webp(payload, mime)
+
+
+def restore(folder, sftp, remote, registry, pins, posters):
+    """Recover exact earlier site-only copies, verified against release manifest."""
+    import posixpath
+    from scripts.incremental_atlas_sftp import MANIFEST, MAX_MANIFEST, load_manifest, regular, remote_path
+    previous = load_manifest(sftp, remote, MANIFEST) or {}
+    name = "media-local-resolutions.json"
+    location = posixpath.join(remote, name)
+    info = regular(sftp, location)
+    if name not in previous or info is None or info.st_size > MAX_MANIFEST:
+        return
+    with sftp.open(location, "rb") as handle:
+        raw = handle.read(MAX_MANIFEST + 1)
+    if hashlib.sha256(raw).hexdigest() != previous[name]:
+        return
+    old = json.loads(raw).get("works", {})
+    for wid, pin in pins.items():
+        if wid in registry["works"] or not exact(posters.get(wid, {}), pin, wid):
+            continue
+        record = old.get(wid, {})
+        path = record.get("path", "")
+        if (record.get("work_id") != wid or record.get("original_url") != pin["image_url"]
+                or record.get("source_url") != pin.get("original_source_url", pin["source_url"])
+                or record.get("credit") != pin["credit"] or record.get("usage_scope") != "site_only"
+                or not MEDIA.fullmatch(path)):
+            continue
+        relative = path.removeprefix("/atlas/")
+        checksum = Path(relative).stem
+        if previous.get(relative) != checksum:
+            continue
+        source = remote_path(sftp, remote, relative)
+        info = regular(sftp, source) if source else None
+        if info is None or not 0 < info.st_size <= MAX_BYTES:
+            continue
+        with sftp.open(source, "rb") as handle:
+            data = handle.read(MAX_BYTES + 1)
+        if hashlib.sha256(data).hexdigest() != checksum:
+            continue
+        validate_webp(data)
+        install(folder, registry, wid, pin, data)
+
+
+def install(folder, registry, wid, pin, data):
+    digest = hashlib.sha256(data).hexdigest()
+    relative = f"assets/images/media/{digest}.webp"
+    target = folder / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    source = pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"]
+    record = {
+        "work_id": wid, "path": "/atlas/" + relative, "original_url": pin["image_url"],
+        "source_url": source, "credit": pin["credit"], "alt": pin["alt"], "kind": pin["kind"],
+        "license": pin.get("license") or "Diritti dei rispettivi titolari; uso editoriale sul sito Atlas",
+        "license_url": source, "usage_scope": "site_only",
+        "modifications": "Conversione WebP e ridimensionamento proporzionale; nessun ritaglio.",
+    }
+    registry["works"][wid] = record
+    # Metadata and credits only; the Joomla integration rejects site_only.
+    registry["external"][pin["image_url"]] = record
+
+
+def stage(folder, sftp, remote, *, root=ROOT, download=read_remote):
+    path = folder / "media-local-resolutions.json"
+    registry = json.loads(path.read_text())
+    feed = json.loads((root / "public/catalog/work-posters.json").read_text())
+    posters = feed["works"]
+    pins = approved_pins(root)
+    restore(folder, sftp, remote, registry, pins, posters)
+    def one(item):
+        wid, pin = item
+        if not exact(posters.get(wid, {}), pin, wid):
+            # A newly reviewed archive original may supersede this pin.
+            if wid in registry["works"]:
+                return wid, None, None
+            return wid, None, "canonical source changed"
+        if wid in registry["works"] and MEDIA.fullmatch(registry["works"][wid].get("path", "")):
+            return wid, None, None
+        try:
+            return wid, acquire(pin, download), None
+        except (OSError, ValueError, RuntimeError, Warning) as exc:
+            return wid, None, f"{type(exc).__name__}: {str(exc)[:160]}"
+    errors = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for wid, data, error in pool.map(one, pins.items()):
+            if error:
+                errors[wid] = error
+            elif data is not None:
+                install(folder, registry, wid, pins[wid], data)
+                print("Local WebP artwork staged:", wid, flush=True)
+    expected = set(posters) | set(feed.get("missing_work_ids", []))
+    ready = set()
+    for wid, record in registry["works"].items():
+        local = record.get("path", "")
+        if MEDIA.fullmatch(local):
+            data = (folder / local.removeprefix("/atlas/")).read_bytes()
+            if hashlib.sha256(data).hexdigest() != Path(local).stem:
+                raise ValueError("Artwork checksum mismatch: " + wid)
+            validate_webp(data)
+            ready.add(wid)
+    missing = sorted(expected - ready)
+    registry["work_coverage"] = {"total": len(expected), "local_webp": len(expected & ready),
+                                 "missing_work_ids": missing, "errors": errors}
+    atomic_json(path, registry)
+    print("Local work WebP coverage:", json.dumps(registry["work_coverage"], ensure_ascii=False), flush=True)
+    if missing:
+        raise RuntimeError("Incomplete local artwork; release stopped before upload: " + ", ".join(missing))
+    return registry
