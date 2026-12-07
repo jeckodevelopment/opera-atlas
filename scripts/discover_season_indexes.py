@@ -463,6 +463,61 @@ class AnchorParser(HTMLParser):
             url=dict(attrs).get("href")
             if isinstance(url,str):self.links.append(url)
 
+class TeatroGrandeSeasonCards(HTMLParser):
+    """Collect only canonical detail links from first-party opera cards."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.cards=[]
+        self.card=None
+        self.category_depth=None
+        self.depth=0
+    def handle_starttag(self,tag,attrs):
+        self.depth+=1
+        attributes=dict(attrs)
+        classes=set((attributes.get("class") or "").split())
+        if tag=="article" and "card" in classes:
+            self.card={"category":[],"links":[]}
+        elif self.card is not None:
+            if tag in ("div","span") and "card-category" in classes:
+                self.category_depth=self.depth
+            if tag=="a" and "card-link" in classes:
+                href=attributes.get("href")
+                if isinstance(href,str):self.card["links"].append(href)
+    def handle_data(self,data):
+        if self.card is not None and self.category_depth is not None:
+            self.card["category"].append(data)
+    def handle_endtag(self,tag):
+        if self.card is not None and self.category_depth==self.depth:
+            self.category_depth=None
+        if self.card is not None and tag=="article":
+            category=" ".join(" ".join(self.card["category"]).split()).casefold()
+            if category=="opera":self.cards.extend(self.card["links"])
+            self.card=None
+            self.category_depth=None
+        self.depth=max(0,self.depth-1)
+
+def _teatro_grande_links(index_url:str,html:str,min_links:int)->list[str]:
+    index=urlsplit(index_url)
+    if (index.scheme!="https" or index.hostname!="teatrogrande.it"
+            or index.path!="/it/stagione" or index.query or index.fragment
+            or index.username or index.password or index.port is not None):
+        raise ValueError("invalid official Teatro Grande season URL")
+    parser=TeatroGrandeSeasonCards()
+    parser.feed(html)
+    results=set()
+    for href in parser.cards:
+        target=urljoin(index_url,href)
+        candidate=urlsplit(target)
+        if (candidate.scheme=="https" and candidate.hostname==index.hostname
+                and not candidate.query and not candidate.fragment
+                and not candidate.username and not candidate.password
+                and candidate.port is None
+                and eligible("teatro-grande-opera-2026",target)):
+            results.add(target)
+    if len(results)<min_links:
+        raise ValueError("season index incomplete or structure changed")
+    return sorted(results)
+
 class ScopedSeasonAnchors(HTMLParser):
     """Read production anchors only from the official season content block.
 
@@ -888,6 +943,8 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    if key=="teatro-grande-opera-2026":
+        return _teatro_grande_links(index_url,html,min_links)
     if key=="cosenza-inprimafila-rolling-opera":
         from opera_atlas.cosenza_inprimafila_opera import extract_index
         return extract_index(html,url=index_url,min_links=min_links)
@@ -1134,7 +1191,7 @@ def validate_config(config:dict)->list[dict]:
         "donizetti-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
         "donizetti-poliuto-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
         "donizetti-fille-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
-        "teatro-grande-opera-2026":("teatrogrande.it","/it"),
+        "teatro-grande-opera-2026":("teatrogrande.it","/it/stagione"),
         "maggio-fiorentino-calendar-2027":("www.maggiofiorentino.com","/calendario/2027/01/opera"),
         "opera-roma-season-2026-27":("www.operaroma.it","/genre/opera/"),
         "bologna-comunale-opera-2026":("www.tcbo.it","/stagione-presente/"),
@@ -1207,7 +1264,7 @@ def validate_config(config:dict)->list[dict]:
             season=re.fullmatch(r"/it/opere-(20\d{2})/",index.path)
             valid_season=bool(season and 2026<=int(season[1])<=2098)
         elif key=="teatro-grande-opera-2026":
-            valid_season=index.path=="/it"
+            valid_season=index.path=="/it/stagione" and not index.query
         elif key=="maggio-fiorentino-calendar-2027":
             season=re.fullmatch(r"/calendario/(20\d{2})/01/opera",index.path)
             valid_season=bool(season and 2027<=int(season[1])<=2099

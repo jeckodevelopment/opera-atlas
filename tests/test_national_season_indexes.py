@@ -2,6 +2,7 @@
 import copy
 import json
 import unittest
+from pathlib import Path
 from opera_atlas.controlled_fetch import FetchResult,FetchUnavailable
 from scripts.discover_season_indexes import CONFIG,extract,scan,classify,eligible,reviewed_source_urls,unscanned_source_keys
 
@@ -149,15 +150,21 @@ class NationalIndexTests(unittest.TestCase):
                      "https://www.donizettiopera.org/it/evento/the-donizetti-brunch/2026-11-29/"))
 
     def test_teatro_grande_index_scoped_to_opera_not_concerts(self):
-        url="https://teatrogrande.it/it"
-        html='<h2>Opera e Balletto</h2>'
-        html+='<a href="/it/stagioni/2026/l-italiana-in-algeri">Italiana</a>'
-        html+='<a href="/it/stagioni/2026/cavalleria-rusticana-pagliacci">Dittico</a>'
-        html+='<h2>Concerti</h2>'
-        html+='<a href="/it/stagioni/2026/brahms-e-kancheli">Concerto</a>'
-        urls=extract("teatro-grande-opera-2026",url,html,2)
-        self.assertEqual(len(urls),2)
-        self.assertFalse(any("brahms" in x for x in urls))
+        url="https://teatrogrande.it/it/stagione"
+        fixture=Path(__file__).parent/"fixtures"/"teatro-grande-season.html"
+        urls=extract("teatro-grande-opera-2026",url,
+                     fixture.read_text(encoding="utf-8"),2)
+        self.assertEqual(urls,[
+            "https://teatrogrande.it/it/stagioni/2026/cavalleria-rusticana-pagliacci",
+            "https://teatrogrande.it/it/stagioni/2026/il-barbiere-di-siviglia",
+        ])
+        with self.assertRaisesRegex(ValueError,"incomplete or structure changed"):
+            extract("teatro-grande-opera-2026",url,
+                    '<article class="card"><div class="card-category">educational</div>'
+                    '<a class="card-link" href="/it/stagioni/2027/opera-domani">Opera</a>'
+                    '</article>',1)
+        with self.assertRaisesRegex(ValueError,"invalid official"):
+            extract("teatro-grande-opera-2026","https://teatrogrande.it/it",fixture.read_text(),1)
 
     def test_all_forty_eight_indexes_are_explicitly_configured(self):
         self.assertEqual({x["key"] for x in self.config["sources"]},{
