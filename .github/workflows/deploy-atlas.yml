@@ -22,6 +22,9 @@ on:
       - 'data/composer-local-media.json'
       - 'scripts/stage_composer_media.py'
       - 'scripts/stage_atlas_release_media.py'
+      - 'scripts/stage_site_work_artwork.py'
+      - 'scripts/verify_public_work_artwork.py'
+      - 'data/site-work-artwork.json'
       - 'scripts/finalize_atlas_release_media.py'
       - 'scripts/local_joomla_index.py'
       - 'scripts/publish_integration_index.py'
@@ -142,3 +145,6 @@ jobs:
               assert r.read(4096).startswith(b"\xff\xd8\xff"), "Invalid JPEG"
           print("Sanbàpolis: public page photo metadata and actual image response verified")
           PY
+
+      - name: Verify every public local WebP work cover
+        run: python -m scripts.verify_public_work_artwork
