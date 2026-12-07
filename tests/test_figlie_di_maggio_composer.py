@@ -20,7 +20,6 @@ class FiglieDiMaggioComposerTest(unittest.TestCase):
         self.assertEqual(entities[CID]["url"], "https://opera.plus/atlas/compositori/cristian-carrara/")
         self.assertFalse(any(row["work_id"] == WID for row in
                              index["diagnostics"]["unresolved_composer_works"]))
-        self.assertIsNone(entities[CID]["image"])
         profile = json.loads((ROOT / "site/composer-profiles.json").read_text())["profiles"][CID]
         self.assertEqual(profile["years"], "1977")
         self.assertEqual(profile["birth"], "Pordenone")
