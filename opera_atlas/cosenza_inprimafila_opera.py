@@ -37,6 +37,7 @@ NONOPERA = re.compile(
     r"educational|scuole|per\s+le\s+scuole)\b",re.I,
 )
 VENUE = re.compile(r"\bTeatro\s+(?:Alfonso\s*|A\.\s*)?Rendano\s*-\s*Cosenza\b",re.I)
+PREVIEW = re.compile(r"(?i)\bprova\s+generale\b")
 DATE_ENTRY = re.compile(
     r"(?i)\b(?:luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|"
     r"venerd[iì]|sabato|domenica)\s+"
@@ -123,6 +124,9 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
         raise ValueError("Cosenza composer not independently credited")
     # The full local clock line is before the venue and production title.
     date_header=body.split("Teatro A.Rendano",1)[0]
+    # The ticket page appends a separately advertised general rehearsal
+    # after the two public performances. It is not a canonical recita.
+    date_header=PREVIEW.split(date_header,maxsplit=1)[0]
     entries=DATE_ENTRY.findall(date_header[:230])
     if not entries or len(entries)>15:
         raise ValueError("Cosenza ticket recitals missing")
@@ -162,6 +166,7 @@ def parse_season_summary(html:str,*,url:str)->list[tuple[str,str,str,list[tuple[
         # In the real Joomla page the date and "Ore HH.MM" are separate
         # text nodes; mixed productions may have two dates in four nodes.
         raw_clock=" ".join(parts[max(0,i-5):i])
+        raw_clock=PREVIEW.split(raw_clock,maxsplit=1)[0]
         if not DATE_ENTRY.search(raw_clock):
             continue
         first_title=parts[i+1] if i+1<len(parts) else ""
