@@ -814,6 +814,15 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         if not dates:
             issues.append({"candidate_id":cid,"reason":"unreliable_event_dates"})
             continue
+        from scripts.reviewed_double_bills import reviewed_slot
+        covered = {day: reviewed_slot(next_registry, city, venue, work["title"],
+                                     work["composer"], day) for day in dates}
+        if any(hour is not None and hour != dates[day] for day, hour in covered.items()):
+            issues.append({"candidate_id":cid,"reason":"reviewed_composite_time_changed"})
+            continue
+        dates = {day: hour for day, hour in dates.items() if covered[day] is None}
+        if not dates:
+            continue
         # Production URL is an exact identity. A second staging of the same
         # opera at one theatre must not silently share an ambiguous route.
         colliding=[x for x in next_facts["productions"]
@@ -1126,6 +1135,9 @@ def promote_calendar(facts:dict,registry:dict,health:dict,*,today:date):
                 skipped.append({"title":title,"city":city,"reason":"identity_requires_more_evidence"})
                 continue
             work=works[0]
+            from scripts.reviewed_double_bills import reviewed_slot
+            if reviewed_slot(next_registry, city, venue, work["title"], work["composer"], day) is not None:
+                continue
             collisions=[x for x in next_facts["productions"]
                         if x["municipality"]==city and x["venue"]==venue
                         and normalized(x["title"])==normalized(work["title"])
