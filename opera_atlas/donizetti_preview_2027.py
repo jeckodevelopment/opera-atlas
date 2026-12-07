@@ -14,6 +14,9 @@ KEY="donizetti-opera-2027"
 POLIUTO="donizetti-poliuto-opera-2027"
 FILLE="donizetti-fille-opera-2027"
 KEYS=frozenset((KEY,POLIUTO,FILLE))
+# Fixed acquisition scopes share the parent official index;
+# only the parent discovers future editions.
+DELEGATED_SCOPES={POLIUTO:KEY,FILLE:KEY}
 COMPOSER="Gaetano Donizetti"
 WORKS={
     POLIUTO:("Poliuto","POLIUTO","Teatro Donizetti",((12,"20:00"),(20,"20:00"),(28,"15:30"))),

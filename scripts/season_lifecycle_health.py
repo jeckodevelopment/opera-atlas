@@ -46,6 +46,21 @@ def build(config:dict,policy:dict,health:dict,rollover_health:dict,
         successor_for[legacy]=successor
     if evergreen_audit is None:
         evergreen_audit=json.loads(EVERGREEN_AUDIT.read_text(encoding="utf-8"))
+    from opera_atlas.donizetti_preview_2027 import DELEGATED_SCOPES, URL as preview_url
+    from scripts.rollover_season_indexes import ROLLOVER_KEYS
+    indexed={row["key"]:row for row in sources}
+    for key,plan in plans.items():
+        if plan["strategy"]!="legacy_year_bound" or plan["verification"]=="legacy_baseline_2026_11_22":
+            continue
+        parent=DELEGATED_SCOPES.get(key)
+        # A scoped candidate is not an independent season source: allow it
+        # only with exact first-party identity and a verified rolling parent.
+        if (parent is None or successor_for.get(key)!=parent or parent not in ROLLOVER_KEYS
+                or plans[parent]["strategy"]!="verified_rollover"
+                or indexed[key]["url"]!=preview_url
+                or indexed[key]["official_url"]!=indexed[parent]["official_url"]
+                or indexed[parent]["access_status"]!="approved"):
+            raise ValueError("new fixed source lacks verified shared-index scope")
     evergreen_keys={key for key,plan in plans.items()
                     if plan["strategy"]=="evergreen_index"}
     if evergreen_audit.get("schema_version")!=1 or not isinstance(

@@ -40,6 +40,18 @@ class DonizettiPreview(unittest.TestCase):
                     HTML.replace("LA FILLE DU RÉGIMENT","GALA")):
             with self.assertRaises(ValueError):preview.parse_preview(bad,url=preview.URL)
 
+    def test_scoped_sources_cannot_lose_their_rolling_parent(self):
+        from scripts.season_lifecycle_health import build,POLICY,SUCCESSORS
+        from scripts.rollover_season_indexes import next_index
+        config,policy,successors=read(CONFIG),read(POLICY),read(SUCCESSORS)
+        parent=next(x for x in config["sources"] if x["key"]==preview.KEY)
+        self.assertEqual(next_index(dict(parent,url=preview.URL),today=date(2027,9,1)),
+                         preview.URL.replace("2027","2028"))
+        for child in preview.DELEGATED_SCOPES:
+            broken={**successors,"mappings":[x for x in successors["mappings"] if x["legacy_source_key"]!=child]}
+            with self.assertRaises(ValueError):
+                build(config,policy,{"sources":[]},{"outcomes":[]},broken)
+
     def test_publication_all_three_identities_without_duplicate_stagings(self):
         manifest,registry=read(MANIFEST),read(REGISTRY)
         candidates={"schema_version":1,"candidates":[]}

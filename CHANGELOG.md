@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Formalizzati i due ambiti di acquisizione della stessa anteprima Donizetti: il connettore padre mantiene il rollover verificato, mentre le identità figlie non possono esistere senza collegamento esplicito alla fonte padre approvata. Nessuna nuova eccezione generica per fonti annuali.
 - Donizetti Opera 2027: acquisizione delle tre produzioni e nove recite dall'anteprima ufficiale, anche senza collegamenti a schede individuali; identità, teatri e storia verificati separatamente, senza inventare URL o duplicare opere (#679, #685, #178).
 - Ripristinata la dipendenza Pillow nel refresh delle fonti, necessaria alla validazione canonica durante il salvataggio concorrente dei checkpoint (#679).
 - Festival Puccini: acquisizione del Trittico come programma composito con tre opere e due sole serate, dopo verifica concordante del programma italiano e della biglietteria; nessuna duplicazione dei componenti (#679, #685).
