@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- La diagnostica degli indici conserva il codice HTTP osservato e distingue accesso negato e limitazione di frequenza, senza registrare contenuti remoti (#679).
 - Ripristinata la discovery ufficiale del Teatro Grande di Brescia sul calendario stagione; estrazione limitata alle schede `opera`, con deduplicazione delle date ed esclusione di concerti ed eventi didattici (#679).
 - Audit Teatro Regio di Torino: 13 recite storiche del 2026 recuperate (8 ordinarie di Tosca e 5 anteprime con biglietteria Under 30); verifica di 102 appuntamenti da fonti ufficiali e correzione del preflight offline dei workflow mirati (#679, #685).
 - Riconciliazione dei quattro dittici storici Cavalleria rusticana / Pagliacci (Torino, Como, Cremona, Pavia): 30 righe individuali sostituite da 15 recite di programma, con alias permanenti, gruppi condivisi e protezione dalla reimportazione (#679, #685).
