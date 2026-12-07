@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Corretta la diagnostica recite per sedi omonime: ID canonici, alias circoscritti alla città, risoluzione delle evidenze tramite connettore e separazione delle identità non risolte (#679, #685).
 - Ripristinata la dipendenza Pillow nel workflow di riconciliazione Petruzzelli prima della suite; estesa la protezione di regressione ai workflow mirati di Bari, Roma e Reggio (#679, #685).
 - Formalizzati i due ambiti di acquisizione della stessa anteprima Donizetti: il connettore padre mantiene il rollover verificato, mentre le identità figlie non possono esistere senza collegamento esplicito alla fonte padre approvata. Nessuna nuova eccezione generica per fonti annuali.
 - Donizetti Opera 2027: acquisizione delle tre produzioni e nove recite dall'anteprima ufficiale, anche senza collegamenti a schede individuali; identità, teatri e storia verificati separatamente, senza inventare URL o duplicare opere (#679, #685, #178).
