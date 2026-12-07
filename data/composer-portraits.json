@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "portraits": {
     "oa-c-000001": {
       "alt": "Ritratto di Alberto Franchetti",
@@ -1002,7 +1003,83 @@
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg",
       "verified": true,
       "wikidata_id": "Q21207479"
+    },
+    "oa-c-000074": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Portrait_de_Gounod_Charles,_(1818-1893),_(compositeur),_PH28969.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Gounod_Charles,_(1818-1893),_(compositeur),_PH28969.jpg",
+      "alt": "Ritratto di Charles Gounod",
+      "author": "Pierre Petit",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Pierre Petit / Paris Musées — CC0 1.0",
+      "commons_file": "Portrait de Gounod Charles, (1818-1893), (compositeur), PH28969.jpg"
+    },
+    "oa-c-000075": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/David_Lang_at_le_poisson_rouge_(cropped).jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:David_Lang_at_le_poisson_rouge_(cropped).jpg",
+      "alt": "Ritratto di David Lang",
+      "author": "Louisa Dedalus",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Louisa Dedalus / Wikimedia Commons — CC BY-SA 3.0",
+      "commons_file": "David Lang at le poisson rouge (cropped).jpg"
+    },
+    "oa-c-000076": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hans_Werner_Henze,_1962_-_collezione_Tino_Barindelli.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Werner_Henze,_1962_-_collezione_Tino_Barindelli.jpg",
+      "alt": "Ritratto di Hans Werner Henze",
+      "author": "Autore non identificato; Collezione Tino Barindelli",
+      "license": "Public Domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Hans_Werner_Henze,_1962_-_collezione_Tino_Barindelli.jpg",
+      "credit": "Collezione Tino Barindelli / Wikimedia Commons — Public Domain",
+      "commons_file": "Hans Werner Henze, 1962 - collezione Tino Barindelli.jpg"
+    },
+    "oa-c-000077": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/LuciaRonchetti_StefanoCorso2012.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LuciaRonchetti_StefanoCorso2012.jpg",
+      "alt": "Ritratto di Lucia Ronchetti",
+      "author": "Stefano Corso",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Stefano Corso / Wikimedia Commons — CC BY-SA 3.0",
+      "commons_file": "LuciaRonchetti StefanoCorso2012.jpg"
+    },
+    "oa-c-000078": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Maurice_Ravel_1925.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_1925.jpg",
+      "alt": "Ritratto di Maurice Ravel",
+      "author": "Autore non identificato; Bibliothèque nationale de France",
+      "license": "Public Domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_1925.jpg",
+      "credit": "Bibliothèque nationale de France / Wikimedia Commons — Public Domain",
+      "commons_file": "Maurice Ravel 1925.jpg"
+    },
+    "oa-c-000079": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Nino_Rota.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota.jpg",
+      "alt": "Ritratto di Nino Rota",
+      "author": "Autore non identificato",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Autore non identificato / Wikimedia Commons — CC BY-SA 4.0",
+      "commons_file": "Nino Rota.jpg"
+    },
+    "oa-c-000080": {
+      "verified": true,
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/TommasoAlbinoni.jpg?width=960",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TommasoAlbinoni.jpg",
+      "alt": "Ritratto di Tomaso Albinoni",
+      "author": "Autore non identificato",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Autore non identificato / Wikimedia Commons — Public Domain",
+      "commons_file": "TommasoAlbinoni.jpg"
     }
-  },
-  "schema_version": 1
+  }
 }

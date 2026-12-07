@@ -182,6 +182,19 @@
       "media_kind": "portrait",
       "usage": "scala_noncommercial_editorial",
       "preserve_integrity": true
+    },
+    "oa-c-000081": {
+      "name": "Matteo D’Amico",
+      "url": "https://www.matteodamico.it/Img/matteo04.jpg",
+      "alt": "Ritratto di Matteo D’Amico",
+      "source_url": "https://www.matteodamico.it/",
+      "author": "Matteo D’Amico / sito ufficiale",
+      "license": "Editorial photo selected by Atlas owner",
+      "license_url": "https://www.matteodamico.it/",
+      "credit": "Matteo D’Amico — foto dal sito ufficiale",
+      "media_kind": "portrait",
+      "usage": "user_provided_source_editorial",
+      "preserve_integrity": true
     }
   }
 }

@@ -73,7 +73,15 @@
     "oa-c-000070": "wolfgang-amadeus-mozart",
     "oa-c-000071": "zygmunt-krauze",
     "oa-c-000072": "silvia-colasanti",
-    "oa-c-000073": "cristian-carrara"
+    "oa-c-000073": "cristian-carrara",
+    "oa-c-000074": "charles-gounod",
+    "oa-c-000075": "david-lang",
+    "oa-c-000076": "hans-werner-henze",
+    "oa-c-000077": "lucia-ronchetti",
+    "oa-c-000078": "maurice-ravel",
+    "oa-c-000079": "nino-rota",
+    "oa-c-000080": "tomaso-albinoni",
+    "oa-c-000081": "matteo-damico"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1190,6 +1198,134 @@
         }
       ],
       "editorial_status": "source_review_pending"
+    },
+    "oa-c-000074": {
+      "years": "1818–1893",
+      "birth": "Parigi",
+      "biography": "Charles Gounod fu un compositore francese dell’Ottocento. Studiò al Conservatorio di Parigi e vinse il Prix de Rome nel 1839. La sua produzione comprende opere, musica corale e composizioni sacre; tra i titoli teatrali più noti figurano Faust, Mireille e Roméo et Juliette.",
+      "sources": [
+        {
+          "label": "Opéra national de Paris — Charles Gounod",
+          "url": "https://www.operadeparis.fr/en/artists/charles-gounod"
+        },
+        {
+          "label": "Metropolitan Opera — Gounod timeline",
+          "url": "https://www.metopera.org/learn/education/timeline-gounod/"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000075": {
+      "years": "1957",
+      "birth": "Los Angeles",
+      "biography": "David Lang è un compositore statunitense nato a Los Angeles nel 1957. Ha studiato alla Stanford University, all’Università dello Iowa e a Yale. Nel 1987 ha fondato con Julia Wolfe e Michael Gordon il collettivo Bang on a Can. Il suo catalogo comprende lavori per orchestra, ensemble, voce e teatro musicale; The Little Match Girl Passion ha ricevuto il Premio Pulitzer per la musica nel 2008.",
+      "sources": [
+        {
+          "label": "Sito ufficiale di David Lang — Biography",
+          "url": "https://davidlangmusic.com/about/"
+        },
+        {
+          "label": "Pulitzer Prize — David Lang",
+          "url": "https://www.pulitzer.org/winners/david-lang"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000076": {
+      "years": "1926–2012",
+      "birth": "Gütersloh",
+      "biography": "Hans Werner Henze fu un compositore tedesco attivo tra opera, balletto, musica orchestrale e da camera. Studiò con Wolfgang Fortner a Heidelberg; dal 1953 visse in Italia, dove sviluppò una voce musicale personale, aperta a linguaggi diversi e al teatro. Tra le sue opere sceniche figurano König Hirsch, The Bassarids e Der junge Lord.",
+      "sources": [
+        {
+          "label": "Hans Werner Henze Stiftung — Life",
+          "url": "https://www.hans-werner-henze-stiftung.de/en/hans-werner-henze/life"
+        },
+        {
+          "label": "IRCAM — Hans Werner Henze",
+          "url": "https://brahms4.ircam.fr/en/composer/hans-werner-henze"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000077": {
+      "years": "1963",
+      "birth": "Roma",
+      "biography": "Lucia Ronchetti è una compositrice italiana nata a Roma nel 1963. Ha studiato composizione e computer music al Conservatorio di Santa Cecilia e si è laureata in lettere alla Sapienza. La sua produzione attraversa musica da camera, radiofonica e teatro musicale; fra le opere sceniche figurano Inferno, Pinocchio, una storia parallela e Le avventure di Pinocchio.",
+      "sources": [
+        {
+          "label": "IRCAM — Lucia Ronchetti, biografia",
+          "url": "https://brahms.ircam.fr/en/composer/lucia-ronchetti/biography"
+        },
+        {
+          "label": "Teatro dell’Opera di Roma — Inferno",
+          "url": "https://www.operaroma.it/spettacoli/inferno/"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000078": {
+      "years": "1875–1937",
+      "birth": "Ciboure",
+      "biography": "Maurice Ravel fu un compositore e pianista francese. Studiò al Conservatorio di Parigi e costruì un linguaggio riconoscibile per precisione formale, raffinatezza timbrica e interesse per la danza. Scrisse opere orchestrali, musica da camera, pagine per pianoforte e lavori per il teatro; fra le composizioni più note figurano Daphnis et Chloé, Boléro e L’heure espagnole.",
+      "sources": [
+        {
+          "label": "IRCAM — Maurice Ravel",
+          "url": "https://ressources.ircam.fr/en/composer/maurice-ravel/biography"
+        },
+        {
+          "label": "Bibliothèque nationale de France — Ravel",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13898693n"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000079": {
+      "years": "1911–1979",
+      "birth": "Milano",
+      "biography": "Nino Rota, all’anagrafe Giovanni Rota Rinaldi, fu un compositore e pianista italiano. Si formò a Milano e negli Stati Uniti e svolse una lunga attività come autore di musica da concerto, opere e colonne sonore. Per il cinema collaborò a lungo con Federico Fellini e compose le musiche di film di Francis Ford Coppola, tra cui Il padrino. Scrisse anche per il teatro musicale, inclusa l’opera Il cappello di paglia di Firenze.",
+      "sources": [
+        {
+          "label": "IRCAM — Nino Rota",
+          "url": "https://ressources.ircam.fr/en/nino-rota"
+        },
+        {
+          "label": "Fondazione Cineteca di Bologna — Nino Rota",
+          "url": "https://www.cinetecadibologna.it/"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000080": {
+      "years": "1671–1751",
+      "birth": "Venezia",
+      "biography": "Tomaso Giovanni Albinoni fu un compositore e violinista veneziano del periodo barocco. Scrisse musica strumentale, concerti e numerose opere per i teatri italiani. La sua attività si svolse in larga parte a Venezia, dove pubblicò raccolte di sonate e concerti che contribuirono alla diffusione della sua musica in Europa.",
+      "sources": [
+        {
+          "label": "Store norske leksikon — Tomaso Albinoni",
+          "url": "https://snl.no/Tomaso_Albinoni"
+        },
+        {
+          "label": "Wikimedia Commons — ritratto di Tomaso Albinoni",
+          "url": "https://commons.wikimedia.org/wiki/File:TommasoAlbinoni.jpg"
+        }
+      ],
+      "editorial_status": "source_reviewed"
+    },
+    "oa-c-000081": {
+      "years": "1955",
+      "birth": "Roma",
+      "biography": "Matteo D’Amico è un compositore italiano nato a Roma nel 1955. Ha studiato composizione al Conservatorio di Santa Cecilia con Barbara Giuranna, Luigi Andrea Gigante, Guido Turchi e Irma Ravinale; si è perfezionato con Franco Donatoni. Il suo catalogo comprende musica sinfonica e da camera, opere e lavori vocali, spesso legati alla letteratura e alla poesia.",
+      "sources": [
+        {
+          "label": "Villa Composers — Matteo D’Amico",
+          "url": "https://www.villacomposers.org/composers/damico-matteo-1955-roma.php"
+        },
+        {
+          "label": "Fondazione Petruzzelli — Matteo D’Amico",
+          "url": "https://www.fondazionepetruzzelli.it/"
+        }
+      ],
+      "editorial_status": "source_reviewed"
     }
   }
 }

@@ -162,6 +162,17 @@ def load_editorial_media(root, composers):
         "oa-c-000026": ("Francesco Filidei", "https://www.opera-comique.com/sites/default/files/styles/width_776px/public/2023-01/2023_bio_photos_Filidei%C2%A9Olivier-Roller_1620x1080.jpg.webp", "https://www.opera-comique.com/en/francesco-filidei", "Olivier Roller"),
         "oa-c-000057": ("Nicola Sani", "https://finnegans.it/wp-content/uploads/2021/06/thumbnail-1.jpg", "https://finnegans.it/veneto-contemporanea-unesposizione-di-suoni-e-linguaggi-testo-di-arianna-niero/", "OPV Press"),
     }
+    # The Atlas owner supplied this exact official-site portrait for editorial
+    # use. Keep it as a source link and preserve the original bytes; do not
+    # treat it as an open-license asset or add it to the shared media archive.
+    user_supplied_portrait = {
+        "oa-c-000081": (
+            "Matteo D’Amico",
+            "https://www.matteodamico.it/Img/matteo04.jpg",
+            "https://www.matteodamico.it/",
+            "Matteo D’Amico / sito ufficiale",
+        )
+    }
     result = {}
     fields = ("url", "alt", "source_url", "author", "license", "license_url",
               "credit", "media_kind", "usage")
@@ -203,6 +214,17 @@ def load_editorial_media(root, composers):
                     "External editorial source identity or attribution mismatch")
             result[key] = {**{k: record[k] for k in fields}, "preserve_integrity": True,
                            "rights_status": "reuse_not_established"}
+            continue
+        if record["usage"] == "user_provided_source_editorial":
+            require(user_supplied_portrait.get(key) ==
+                    (record["name"], record["url"], record["source_url"], record["author"])
+                    and record["license"] == "Editorial photo selected by Atlas owner"
+                    and record["license_url"] == record["source_url"]
+                    and record["media_kind"] == "portrait"
+                    and record.get("preserve_integrity") is True,
+                    "Invalid user-supplied editorial portrait")
+            result[key] = {**{k: record[k] for k in fields}, "preserve_integrity": True,
+                           "rights_status": "owner_selected_editorial_source"}
             continue
         if record["usage"] == "furlati_press_material_editorial":
             require(key == "oa-c-000016" and record["name"] == "Daniele Furlati"

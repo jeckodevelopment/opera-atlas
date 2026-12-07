@@ -16,7 +16,7 @@ window.OperaAtlasComposers=(()=>{
         const slug=registry.slugs?.[entity.id];
         entity.slug=typeof slug==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:entity.id;
         entity.profile=registry.profiles?.[entity.id]||{};
-        entity.image=local[entity.id]||null;
+        entity.image=local[entity.id]||entity.editorial_image||null;
       }
       return index;
     })();
