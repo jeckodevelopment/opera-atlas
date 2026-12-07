@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-06T16:36:45+00:00",
+  "checked_at": "2026-12-07T13:51:08+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-687b2ad1492a3b96c132",
@@ -9,27 +9,6 @@
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "title_hint": "La fiaba di Hänsel e Gretel"
-    },
-    {
-      "candidate_id": "oa-index-20e63ac15284ae8e4ed4",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "fenice-opera-2026-27",
-      "official_url": "https://www.teatrolafenice.it/event/langelo-vola-sulle-ali-della-pace/",
-      "title_hint": "langelo vola sulle ali della pace"
-    },
-    {
-      "candidate_id": "oa-index-3f806b512b64bcb4c6a0",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "fenice-opera-2026-27",
-      "official_url": "https://www.teatrolafenice.it/event/tomorrows-jazz-night/",
-      "title_hint": "tomorrows jazz night"
-    },
-    {
-      "candidate_id": "oa-index-9bdf15ff9795daaac4db",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "parma-opera-2027",
-      "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
-      "title_hint": "guida allascolto 2"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -319,6 +298,12 @@
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/bona-sforza-krautze-14-20-settembre/"
     },
     {
+      "candidate_id": "oa-index-20e63ac15284ae8e4ed4",
+      "status": "excluded_nonopera",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/langelo-vola-sulle-ali-della-pace/"
+    },
+    {
       "candidate_id": "oa-index-20f405e0ffdc62c59cf3",
       "status": "already_catalogued",
       "work_id": "oa-w-000059",
@@ -429,6 +414,12 @@
       "work_id": "oa-w-000116",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/"
+    },
+    {
+      "candidate_id": "oa-index-3f806b512b64bcb4c6a0",
+      "status": "excluded_nonopera",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/tomorrows-jazz-night/"
     },
     {
       "candidate_id": "oa-index-3fa0cb85b2727f9e1e71",
@@ -1052,6 +1043,12 @@
       "work_id": "oa-w-000015",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/aida-ed-stefano-poda/"
+    },
+    {
+      "candidate_id": "oa-index-9bdf15ff9795daaac4db",
+      "status": "excluded_nonopera",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/"
     },
     {
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
