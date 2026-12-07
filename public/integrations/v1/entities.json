@@ -47,6 +47,10 @@
       {
         "composer": "Hans Werner Henze",
         "work_id": "oa-w-000151"
+      },
+      {
+        "composer": "Tomaso Albinoni",
+        "work_id": "oa-w-000154"
       }
     ]
   },
@@ -4836,6 +4840,17 @@
     },
     {
       "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000154",
+      "image": null,
+      "subtitle": "Tomaso Albinoni",
+      "title": "Pimpinone",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/pimpinone/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [
         "oa-c-000041"
       ],
@@ -4972,6 +4987,18 @@
       "title": "La chatte métamorphosée en femme / Un mari à la porte",
       "type": "production",
       "url": "https://opera.plus/atlas/programmi/oa-p-67ef6842ba33e2d6/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-p-76cca53f505514d7",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Sociale",
+      "title": "The Telephone / Trouble in Tahiti",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-76cca53f505514d7/"
     },
     {
       "aliases": [],
@@ -10183,6 +10210,18 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-s-000382",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Ridotto del Teatro Sociale",
+      "title": "Pimpinone",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rovigo/ridotto-del-teatro-sociale/pimpinone/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-v-000001",
       "image": null,
       "subtitle": "Torino",
@@ -11003,8 +11042,19 @@
       "title": "Sala Victor de Sabata",
       "type": "theatre",
       "url": "https://opera.plus/atlas/trieste/sala-victor-de-sabata/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000076",
+      "image": null,
+      "subtitle": "Rovigo",
+      "title": "Ridotto del Teatro Sociale",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rovigo/ridotto-del-teatro-sociale/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "972ea4127fafa7759aa22cb07996c8735cdd4464"
+  "source_revision": "2dbc367353ad490633f8a1f963efbe6b210e7dae"
 }
