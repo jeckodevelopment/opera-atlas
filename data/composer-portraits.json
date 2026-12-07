@@ -1002,6 +1002,129 @@
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg",
       "verified": true,
       "wikidata_id": "Q21207479"
+    },
+    "oa-c-000074": {
+      "alt": "Ritratto di Nino Rota",
+      "author": "Agence de presse Meurisse",
+      "commons_file": "Nino Rota 1923.jpg",
+      "credit": "Agence de presse Meurisse — Wikimedia Commons — Public Domain",
+      "identity_evidence": "editorial_source_review",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [
+        "Category:CC-PD-Mark"
+      ],
+      "rights_evidence": "commons_public_domain_mark",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota_1923.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nino_Rota_1923.jpg",
+      "verified": true,
+      "wikidata_id": "Q214665"
+    },
+    "oa-c-000075": {
+      "alt": "Maurice Ravel e Vaslav Nijinsky al pianoforte, fotografia di Alfredo Casella",
+      "author": "Casella, Alfredo (1883-1947). Photographe",
+      "commons_file": "Maurice Ravel et Vaslav Nijinsky (au piano) - photo de Alfredo Casella - btv1b7002397v.jpg",
+      "credit": "Casella, Alfredo (1883-1947). Photographe — Wikimedia Commons — Public Domain",
+      "identity_evidence": "editorial_source_review",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [
+        "Category:CC-PD-Mark",
+        "Category:PD-old-75-expired"
+      ],
+      "rights_evidence": "commons_public_domain_mark",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_et_Vaslav_Nijinsky_(au_piano)_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg/960px-Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg",
+      "verified": true,
+      "wikidata_id": "Q1178"
+    },
+    "oa-c-000076": {
+      "alt": "Ritratto di David Lang",
+      "author": "Louisa Dedalus",
+      "commons_file": "David Lang at le poisson rouge (cropped).jpg",
+      "credit": "Louisa Dedalus — Wikimedia Commons — CC-BY-SA-3.0",
+      "identity_evidence": "editorial_source_review",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [],
+      "rights_evidence": "commons_license_metadata",
+      "source_url": "https://commons.wikimedia.org/wiki/File:David_Lang_at_le_poisson_rouge_(cropped).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/David_Lang_at_le_poisson_rouge_%28cropped%29.jpg/960px-David_Lang_at_le_poisson_rouge_%28cropped%29.jpg",
+      "verified": true,
+      "wikidata_id": "Q3018260"
+    },
+    "oa-c-000077": {
+      "alt": "Ritratto di Charles Gounod",
+      "author": "Nadar / Adam Cuerden",
+      "commons_file": "Charles Gounod (1890) by Nadar.jpg",
+      "credit": "Nadar / Adam Cuerden — Wikimedia Commons — Public Domain",
+      "identity_evidence": "editorial_source_review",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [
+        "Category:CC-PD-Mark",
+        "Category:PD-old-100-expired"
+      ],
+      "rights_evidence": "commons_public_domain_mark",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Gounod_(1890)_by_Nadar.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Charles_Gounod_%281890%29_by_Nadar.jpg/960px-Charles_Gounod_%281890%29_by_Nadar.jpg",
+      "verified": true,
+      "wikidata_id": "Q180278"
+    },
+    "oa-c-000078": {
+      "alt": "Ritratto di Lucia Ronchetti",
+      "author": "Stefano Corso",
+      "commons_file": "Lucia Ronchetti Reading.jpg",
+      "credit": "Stefano Corso — Wikimedia Commons — CC-BY-SA-3.0",
+      "identity_evidence": "editorial_source_review",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [],
+      "rights_evidence": "commons_license_metadata",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lucia_Ronchetti_Reading.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Lucia_Ronchetti_Reading.jpg/960px-Lucia_Ronchetti_Reading.jpg",
+      "verified": true,
+      "wikidata_id": "Q3838480"
+    },
+    "oa-c-000079": {
+      "alt": "Ritratto di Hans Werner Henze",
+      "author": "EytanPessen",
+      "commons_file": "Hans Werner Henze.jpg",
+      "credit": "EytanPessen — Wikimedia Commons — CC-BY-SA-3.0",
+      "identity_evidence": "editorial_source_review",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [],
+      "rights_evidence": "commons_license_metadata",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Werner_Henze.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Hans_Werner_Henze.jpg/960px-Hans_Werner_Henze.jpg",
+      "verified": true,
+      "wikidata_id": "Q76915"
+    },
+    "oa-c-000080": {
+      "alt": "Tomaso Albinoni, Domenico Gizzi e Giuseppe Colla in un’incisione di Pietro Bettelini",
+      "author": "Pietro Bettelini",
+      "commons_file": "Albinoni - Egizio - Colla by Pietro Bettelini.png",
+      "credit": "Pietro Bettelini — Wikimedia Commons — Public Domain",
+      "identity_evidence": "editorial_source_review",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-08",
+      "rights_categories": [
+        "Category:CC-PD-Mark",
+        "Category:PD-old-100-expired"
+      ],
+      "rights_evidence": "commons_public_domain_mark",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png",
+      "verified": true,
+      "wikidata_id": "Q174606"
     }
   },
   "schema_version": 1
