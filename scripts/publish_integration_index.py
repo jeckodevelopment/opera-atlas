@@ -345,12 +345,15 @@ def build(root, revision):
         path = s["url"]
         require(isinstance(path, str) and re.fullmatch(r"/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+/", path), "Invalid staging route")
         add("production", key, w["title"], v.get("display_name") or v["name"], ROOT + path[1:], mapping.get(w["id"], []), production_kind="staging")
+    programs = index(read(catalog / "programs.json")["programs"])
+    legacy_members = {c["legacy_staging_id"]: c["work_id"] for p in programs.values()
+                      for c in p["components"] if c.get("legacy_staging_id")}
     groups = index(read(base / "production-groups.json")["groups"])
     for key, g in groups.items():
         w = works[g["work_id"]]
-        require(g["staging_ids"] and all(s in stages for s in g["staging_ids"]), "Invalid group staging")
+        require(g["staging_ids"] and all(s in stages or legacy_members.get(s)==g["work_id"]
+                for s in g["staging_ids"]), "Invalid group staging")
         add("production", key, g["name"], w["composer"], route("produzioni", key), mapping.get(w["id"], []), production_kind="group")
-    programs = index(read(catalog / "programs.json")["programs"])
     for key, p in programs.items():
         if not p.get("performances"):
             continue
