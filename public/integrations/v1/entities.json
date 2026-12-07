@@ -2,7 +2,7 @@
   "catalog_reviewed_on": "2026-12-07",
   "diagnostics": {
     "composer_media_coverage": {
-      "default_image": 59,
+      "default_image": 66,
       "editorial_image": 10,
       "missing": [
         "oa-c-000008",
@@ -12,41 +12,13 @@
         "oa-c-000061",
         "oa-c-000072"
       ],
-      "total": 73,
-      "with_image": 67
+      "total": 80,
+      "with_image": 74
     },
     "unresolved_composer_works": [
       {
-        "composer": "Nino Rota",
-        "work_id": "oa-w-000139"
-      },
-      {
         "composer": "Matteo D’Amico",
         "work_id": "oa-w-000141"
-      },
-      {
-        "composer": "Maurice Ravel",
-        "work_id": "oa-w-000142"
-      },
-      {
-        "composer": "David Lang",
-        "work_id": "oa-w-000143"
-      },
-      {
-        "composer": "Charles Gounod",
-        "work_id": "oa-w-000146"
-      },
-      {
-        "composer": "Lucia Ronchetti",
-        "work_id": "oa-w-000147"
-      },
-      {
-        "composer": "Hans Werner Henze",
-        "work_id": "oa-w-000151"
-      },
-      {
-        "composer": "Tomaso Albinoni",
-        "work_id": "oa-w-000154"
       }
     ]
   },
@@ -1587,6 +1559,146 @@
       "title": "Cristian Carrara",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/cristian-carrara/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000074",
+      "image": {
+        "alt": "Ritratto di Nino Rota",
+        "author": "Agence de presse Meurisse",
+        "credit": "Agence de presse Meurisse — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota_1923.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nino_Rota_1923.jpg"
+      },
+      "subtitle": null,
+      "title": "Nino Rota",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/nino-rota/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000075",
+      "image": {
+        "alt": "Maurice Ravel e Vaslav Nijinsky al pianoforte, fotografia di Alfredo Casella",
+        "author": "Casella, Alfredo (1883-1947). Photographe",
+        "credit": "Casella, Alfredo (1883-1947). Photographe — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_et_Vaslav_Nijinsky_(au_piano)_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg/960px-Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg"
+      },
+      "subtitle": null,
+      "title": "Maurice Ravel",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/maurice-ravel/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000076",
+      "image": {
+        "alt": "Ritratto di David Lang",
+        "author": "Louisa Dedalus",
+        "credit": "Louisa Dedalus — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:David_Lang_at_le_poisson_rouge_(cropped).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/David_Lang_at_le_poisson_rouge_%28cropped%29.jpg/960px-David_Lang_at_le_poisson_rouge_%28cropped%29.jpg"
+      },
+      "subtitle": null,
+      "title": "David Lang",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/david-lang/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000077",
+      "image": {
+        "alt": "Ritratto di Charles Gounod",
+        "author": "Nadar / Adam Cuerden",
+        "credit": "Nadar / Adam Cuerden — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Gounod_(1890)_by_Nadar.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Charles_Gounod_%281890%29_by_Nadar.jpg/960px-Charles_Gounod_%281890%29_by_Nadar.jpg"
+      },
+      "subtitle": null,
+      "title": "Charles Gounod",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/charles-gounod/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000078",
+      "image": {
+        "alt": "Ritratto di Lucia Ronchetti",
+        "author": "Stefano Corso",
+        "credit": "Stefano Corso — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lucia_Ronchetti_Reading.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Lucia_Ronchetti_Reading.jpg/960px-Lucia_Ronchetti_Reading.jpg"
+      },
+      "subtitle": null,
+      "title": "Lucia Ronchetti",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/lucia-ronchetti/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000079",
+      "image": {
+        "alt": "Ritratto di Hans Werner Henze",
+        "author": "EytanPessen",
+        "credit": "EytanPessen — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Werner_Henze.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Hans_Werner_Henze.jpg/960px-Hans_Werner_Henze.jpg"
+      },
+      "subtitle": null,
+      "title": "Hans Werner Henze",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/hans-werner-henze/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000080",
+      "image": {
+        "alt": "Tomaso Albinoni, Domenico Gizzi e Giuseppe Colla in un’incisione di Pietro Bettelini",
+        "author": "Pietro Bettelini",
+        "credit": "Pietro Bettelini — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png"
+      },
+      "subtitle": null,
+      "title": "Tomaso Albinoni",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/tomaso-albinoni/"
     },
     {
       "aliases": [],
@@ -4623,10 +4735,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000074"
+      ],
       "fallback_image": null,
       "id": "oa-w-000139",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Nino Rota",
+        "author": "Agence de presse Meurisse",
+        "credit": "Agence de presse Meurisse — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota_1923.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nino_Rota_1923.jpg"
+      },
       "subtitle": "Nino Rota",
       "title": "Il cappello di paglia di Firenze",
       "type": "opera",
@@ -4667,10 +4790,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000075"
+      ],
       "fallback_image": null,
       "id": "oa-w-000142",
-      "image": null,
+      "image": {
+        "alt": "Maurice Ravel e Vaslav Nijinsky al pianoforte, fotografia di Alfredo Casella",
+        "author": "Casella, Alfredo (1883-1947). Photographe",
+        "credit": "Casella, Alfredo (1883-1947). Photographe — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_et_Vaslav_Nijinsky_(au_piano)_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg/960px-Maurice_Ravel_et_Vaslav_Nijinsky_%28au_piano%29_-_photo_de_Alfredo_Casella_-_btv1b7002397v.jpg"
+      },
       "subtitle": "Maurice Ravel",
       "title": "L’heure espagnole",
       "type": "opera",
@@ -4678,10 +4812,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000076"
+      ],
       "fallback_image": null,
       "id": "oa-w-000143",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di David Lang",
+        "author": "Louisa Dedalus",
+        "credit": "Louisa Dedalus — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:David_Lang_at_le_poisson_rouge_(cropped).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/David_Lang_at_le_poisson_rouge_%28cropped%29.jpg/960px-David_Lang_at_le_poisson_rouge_%28cropped%29.jpg"
+      },
       "subtitle": "David Lang",
       "title": "Note to a Friend",
       "type": "opera",
@@ -4733,10 +4878,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000077"
+      ],
       "fallback_image": null,
       "id": "oa-w-000146",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Charles Gounod",
+        "author": "Nadar / Adam Cuerden",
+        "credit": "Nadar / Adam Cuerden — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Gounod_(1890)_by_Nadar.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Charles_Gounod_%281890%29_by_Nadar.jpg/960px-Charles_Gounod_%281890%29_by_Nadar.jpg"
+      },
       "subtitle": "Charles Gounod",
       "title": "Roméo et Juliette",
       "type": "opera",
@@ -4744,10 +4900,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000078"
+      ],
       "fallback_image": null,
       "id": "oa-w-000147",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Lucia Ronchetti",
+        "author": "Stefano Corso",
+        "credit": "Stefano Corso — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lucia_Ronchetti_Reading.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Lucia_Ronchetti_Reading.jpg/960px-Lucia_Ronchetti_Reading.jpg"
+      },
       "subtitle": "Lucia Ronchetti",
       "title": "Inferno",
       "type": "opera",
@@ -4812,10 +4979,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000079"
+      ],
       "fallback_image": null,
       "id": "oa-w-000151",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Hans Werner Henze",
+        "author": "EytanPessen",
+        "credit": "EytanPessen — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Werner_Henze.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Hans_Werner_Henze.jpg/960px-Hans_Werner_Henze.jpg"
+      },
       "subtitle": "Hans Werner Henze",
       "title": "La piccola Cubana",
       "type": "opera",
@@ -4867,10 +5045,21 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000080"
+      ],
       "fallback_image": null,
       "id": "oa-w-000154",
-      "image": null,
+      "image": {
+        "alt": "Tomaso Albinoni, Domenico Gizzi e Giuseppe Colla in un’incisione di Pietro Bettelini",
+        "author": "Pietro Bettelini",
+        "credit": "Pietro Bettelini — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Albinoni_-_Egizio_-_Colla_by_Pietro_Bettelini.png"
+      },
       "subtitle": "Tomaso Albinoni",
       "title": "Pimpinone",
       "type": "opera",
@@ -9557,7 +9746,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000074"
+      ],
       "fallback_image": null,
       "id": "oa-s-000336",
       "image": null,
@@ -9791,7 +9982,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000075"
+      ],
       "fallback_image": null,
       "id": "oa-s-000353",
       "image": null,
@@ -9803,7 +9996,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000076"
+      ],
       "fallback_image": null,
       "id": "oa-s-000354",
       "image": null,
@@ -9815,7 +10010,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000076"
+      ],
       "fallback_image": null,
       "id": "oa-s-000355",
       "image": null,
@@ -9981,7 +10178,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000077"
+      ],
       "fallback_image": null,
       "id": "oa-s-000367",
       "image": null,
@@ -9993,7 +10192,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000078"
+      ],
       "fallback_image": null,
       "id": "oa-s-000368",
       "image": null,
@@ -10103,7 +10304,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000079"
+      ],
       "fallback_image": null,
       "id": "oa-s-000376",
       "image": null,
@@ -10185,7 +10388,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000080"
+      ],
       "fallback_image": null,
       "id": "oa-s-000382",
       "image": null,
@@ -11025,5 +11230,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "92c7d774141eb25ee126fcda64e440d602f2dc3c"
+  "source_revision": "7d05cf28b759371a68ad19d7c16d60e4543ec2bc"
 }
