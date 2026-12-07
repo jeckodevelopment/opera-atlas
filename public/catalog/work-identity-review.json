@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T15:06:14+00:00",
+  "checked_at": "2026-12-07T15:17:23+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -34,19 +34,36 @@
         }
       ],
       "title": "Figlie di maggio"
+    },
+    {
+      "candidate_ids": [
+        "oa-index-c03e9ef77c219026cd5c"
+      ],
+      "category": "new_work_candidate",
+      "composer": "Hans Werner Henze",
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 2,
+      "sources": [
+        {
+          "source_key": "opera-roma-season-2026-27",
+          "url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+        }
+      ],
+      "title": "La piccola Cubana"
     }
   ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 2,
+    "candidates_checked": 3,
     "candidates_without_facts": 0,
-    "facts_examined": 12,
+    "facts_examined": 14,
     "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 12,
-    "unmatched_groups": 2
+    "unmatched_facts": 14,
+    "unmatched_groups": 3
   },
   "truncated": false
 }

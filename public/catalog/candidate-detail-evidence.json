@@ -3751,8 +3751,8 @@
       "candidate_id": "oa-index-64c25b29fd6f86e5895d",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
-      "content_sha256": "247d4fefdafc17f84197af35fac42a668c32775e14ff6b1a21ce408fab3bc33a",
-      "checked_at": "2026-12-07T14:48:16+00:00",
+      "content_sha256": "d621242e7b2603edb6d33ec04455d1d4e208ed91cd30bcea31e96fd376588f58",
+      "checked_at": "2026-12-07T15:17:18+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3864,7 +3864,7 @@
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "content_sha256": "019536531702a776615661ba1f03d701a0bbde0ac6279fcaea3cfd836312f766",
-      "checked_at": "2026-12-07T14:47:19+00:00",
+      "checked_at": "2026-12-07T15:17:23+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7666,10 +7666,25 @@
       "candidate_id": "oa-index-c03e9ef77c219026cd5c",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
-      "content_sha256": "ec98db8061718cb127a8fe5d7568ca7476b68b74f61fe6cdc4d8fdae88ff1616",
-      "checked_at": "2026-11-21T22:29:30+00:00",
-      "status": "out_of_monitored_season",
-      "official_season": "2025/2026"
+      "content_sha256": "a6723faef5e928d31846dfb262f8dc510ccdb8eaf483e2d64ab4b666ab4f499c",
+      "checked_at": "2026-12-07T15:17:21+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La piccola Cubana",
+          "composer": "Hans Werner Henze",
+          "venue": "Teatro Nazionale",
+          "date": "2026-05-15",
+          "starts_at": "2026-05-15T20:00:00+02:00"
+        },
+        {
+          "event_title": "La piccola Cubana",
+          "composer": "Hans Werner Henze",
+          "venue": "Teatro Nazionale",
+          "date": "2026-05-21",
+          "starts_at": "2026-05-21T20:00:00+02:00"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-c7a26f1f7611da36ad2a",
