@@ -107,6 +107,18 @@ class FetchTests(unittest.TestCase):
                                 network_enabled=True,opener=opener)
         self.assertEqual(opener.calls,[SOURCE+"robots.txt",URL])
 
+    def test_unexpected_success_response_status_is_preserved(self):
+        class NonOkResponse(FakeOpener):
+            def open(self,request,timeout=None):
+                if request.full_url==URL:
+                    self.calls.append(request.full_url)
+                    return Response(self.html,status=202)
+                return super().open(request,timeout)
+        with self.assertRaises(FetchUnavailable) as caught:
+            fetch_official_html(self.conn,source_id=1,url=URL,
+                                network_enabled=True,opener=NonOkResponse())
+        self.assertEqual(caught.exception.status_code,202)
+
     def test_transient_destination_failure_retries_once(self):
         class TransientPage(FakeOpener):
             def __init__(self, code=None):
