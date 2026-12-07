@@ -4,7 +4,9 @@ Six productions are announced. Il trittico is one composite programme and is
 left to the programme-composition reconciler; its two recite may NOT be
 attributed independently to Il tabarro, Suor Angelica or Gianni Schicchi.
 Four operas with consistent official 2027 dates are eligible for promotion.
-La rondine is quarantined because official pages disagree on its second date.
+The legacy layout retains its La rondine quarantine; the renewed official
+calendar and Italian box office now agree on both dates, with the latter
+collected as a distinct source candidate.
 """
 from __future__ import annotations
 
@@ -47,7 +49,102 @@ def _parse_days(text:str,*,year:int)->list[str]:
             days.append(day)
     return days
 
+TICKET_URL="https://www.puccinifestival.it/biglietteria/"
+# Reviewed independently on the English calendar and Italian box-office page.
+# Each value is one ticketed evening, not one row per component of Il Trittico.
+REVIEWED_2027={
+    "La rondine":("2027-07-09","2027-08-22"),
+    "Turandot":("2027-07-10","2027-07-23","2027-07-31","2027-08-13","2027-08-28"),
+    "Tosca":("2027-07-16","2027-07-24","2027-08-06","2027-08-21"),
+    "Madama Butterfly":("2027-07-30","2027-08-08","2027-08-20"),
+    "La bohème":("2027-08-07","2027-08-14","2027-08-27"),
+    "Il Trittico":("2027-07-25","2027-08-29"),
+}
+CANCELLED_2027=re.compile(r"(?i)\b(?:cancelled|canceled|postponed|annullat[oaie]|rinviat[oaie])\b")
+
+def _modern_cards(body:str)->dict[str,tuple[str,...]]:
+    """New first-party layout: opera cards contain separately linked dates."""
+    if not (re.search(r"(?i)\b73rd edition\b",body)
+            and re.search(r"(?i)\b2027 Programme\b",body)
+            and re.search(r"(?i)\bOperas begin at 9\.15 pm\b",body)):
+        raise ValueError("unverified modern Puccini year or clock")
+    begin=re.search(r"(?i)\bThe six operas\b",body)
+    if not begin:raise ValueError("missing opera cards")
+    end=re.search(r"(?i)\bConcerts and galas\b",body[begin.end():])
+    if not end:raise ValueError("missing opera section end")
+    panel=body[begin.end():begin.end()+end.start()]
+    if CANCELLED_2027.search(panel):raise ValueError("Puccini schedule change")
+    cards=re.split(r"(?i)Explore the opera and cast\s*(?:→)?",panel)
+    if len(cards)!=7 or cards[-1].strip():raise ValueError("incomplete modern opera cards")
+    result={}
+    for card in cards[:-1]:
+        hits=[title for title in REVIEWED_2027
+              if re.search(r"(?i)(?<!\w)"+re.escape(title)+r"(?!\w)",card)]
+        if len(hits)!=1 or hits[0] in result:raise ValueError("ambiguous modern opera identity")
+        title=hits[0]
+        if not re.search(r"(?i)Giacomo Puccini Open-Air Theatre\s*[·•]\s*9\.15 pm",card):
+            raise ValueError("missing opera-card venue or clock")
+        if title=="Il Trittico" and not all(re.search(re.escape(x),card,re.I)
+                for x in ("Il tabarro","Suor Angelica","Gianni Schicchi")):
+            raise ValueError("incomplete composite programme")
+        date_block=card.split("Book tickets by date",1)
+        if len(date_block)!=2:raise ValueError("missing individually booked dates")
+        days=tuple(sorted(date(2027,MONTHS[m.lower()],int(d)).isoformat()
+                    for d,m in re.findall(r"(?i)\b(\d{1,2})\s+(July|August)\b",date_block[1])))
+        if days!=REVIEWED_2027[title]:raise ValueError("changed or incomplete modern dates")
+        result[title]=days
+    if set(result)!=set(REVIEWED_2027):raise ValueError("incomplete modern programme")
+    return result
+
+def _ticket_calendar(body:str)->dict[str,tuple[str,...]]:
+    """Exact 2027 opera section from the independent official ticket office."""
+    if not re.search(r"(?i)\b73° Festival Puccini 2027\b",body):
+        raise ValueError("ticket office edition not confirmed")
+    header=re.search(r"(?i)Dal 9 luglio al 29 agosto 2027\s*[·•]\s*Ore 21\.15\s*[·•]\s*Gran Teatro all[’']Aperto Giacomo Puccini",body)
+    if not header:raise ValueError("ticket office year, time or venue not confirmed")
+    section=body[header.end():]
+    end=re.search(r"(?i)\bPianta del teatro\b",section)
+    if not end:raise ValueError("ticket office opera boundary missing")
+    panel=section[:end.start()]
+    if CANCELLED_2027.search(panel):raise ValueError("ticket office schedule change")
+    heads=[]
+    for title in REVIEWED_2027:
+        hits=list(re.finditer(r"(?i)(?<!\w)"+re.escape(title)+r"(?!\w)",panel))
+        if len(hits)!=1:raise ValueError("ambiguous ticket office opera")
+        heads.append((hits[0].start(),hits[0].end(),title))
+    heads.sort()
+    result={}
+    for i,(_,start,title) in enumerate(heads):
+        card=panel[start:heads[i+1][0] if i+1<len(heads) else len(panel)]
+        if title=="Il Trittico" and not all(re.search(re.escape(x),card,re.I)
+                for x in ("Il tabarro","Suor Angelica","Gianni Schicchi")):
+            raise ValueError("ticket office composite identity changed")
+        days=tuple(sorted(date(2027,{"luglio":7,"agosto":8}[m.lower()],int(d)).isoformat()
+                    for d,m in re.findall(r"(?i)\b(\d{1,2})\s+(luglio|agosto)\b",card)))
+        if days!=REVIEWED_2027[title]:raise ValueError("ticket office dates changed or incomplete")
+        result[title]=days
+    return result
+
+def modern_ticket_candidate(html:str,*,url:str)->bool:
+    """Discover the distinct reviewed box-office source only on the new layout."""
+    if url!=URL:return False
+    body=clean(html)
+    if not re.search(r"(?i)\bThe six operas\b",body):return False
+    _modern_cards(body)
+    return True
+
+
 def parse_program(html:str,*,url:str)->list[tuple[str,str,str,str,str]]:
+    if url==TICKET_URL:
+        # Distinct candidate, so a partially published season URL cannot hide
+        # La rondine. The composite bill stays with the programme reconciler.
+        rows=_ticket_calendar(clean(html))
+        return [("La rondine",COMPOSER,VENUE,day,"21:15") for day in rows["La rondine"]]
+    if url==URL and modern_ticket_candidate(html,url=url):
+        rows=_modern_cards(clean(html))
+        return [(title,COMPOSER,VENUE,day,"21:15")
+                for title,days in rows.items() if title not in ("La rondine","Il Trittico")
+                for day in days]
     target=urlsplit(url)
     match=re.fullmatch(
         r"/en/(\d{2,3})(st|nd|rd|th)-puccini-festival-(20\d{2})/?",target.path)
