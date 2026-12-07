@@ -3,6 +3,14 @@
   "reviewed_on": "2026-11-20",
   "policy": "Exact official theater or municipality page independently verifies the specific performance time. Original circuit page is retained as date/venue evidence. No automation permission is inferred.",
   "times": {
+    "lombardia-ballo-como|2027-01-15": {
+      "time": "20:00",
+      "url": "https://teatrosocialecomo.it/spettacoli/un-ballo-in-maschera/"
+    },
+    "lombardia-ballo-como|2027-01-17": {
+      "time": "15:30",
+      "url": "https://teatrosocialecomo.it/spettacoli/un-ballo-in-maschera/"
+    },
     "lombardia-ballo-cremona|2026-11-27": {
       "time": "20:00",
       "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
@@ -18,6 +26,22 @@
     "lombardia-death-venice-brescia|2026-09-27": {
       "time": "15:30",
       "url": "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914"
+    },
+    "lombardia-death-venice-como|2026-10-09": {
+      "time": "20:00",
+      "url": "https://teatrosocialecomo.it/spettacoli/death-in-venice/"
+    },
+    "lombardia-death-venice-como|2026-10-11": {
+      "time": "15:30",
+      "url": "https://teatrosocialecomo.it/spettacoli/death-in-venice/"
+    },
+    "lombardia-death-venice-cremona|2027-02-05": {
+      "time": "20:00",
+      "url": "https://www.teatroponchielli.it/spettacolo/death-in-venice/"
+    },
+    "lombardia-death-venice-cremona|2027-02-07": {
+      "time": "16:00",
+      "url": "https://www.teatroponchielli.it/spettacolo/death-in-venice/"
     },
     "lombardia-italiana-brescia|2026-11-26": {
       "time": "20:00",
@@ -66,6 +90,14 @@
     "lombardia-turandot-como|2026-09-26": {
       "time": "20:00",
       "url": "https://teatrosocialecomo.it/spettacoli/turandot-2/"
+    },
+    "lombardia-turandot-cremona|2026-10-02": {
+      "time": "20:00",
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-turandot"
+    },
+    "lombardia-turandot-cremona|2026-10-04": {
+      "time": "16:00",
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-turandot"
     }
   }
 }
