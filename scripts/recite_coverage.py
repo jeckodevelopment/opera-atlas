@@ -10,31 +10,35 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
-from pathlib import Path
 from urllib.parse import urlsplit
 
 from scripts.build_verified_catalog import MANIFEST
-from scripts.publish_catalog_v2 import ROOT, payload
+from scripts.publish_catalog_v2 import REGISTRY, ROOT, payload
 
 EVIDENCE = ROOT / "data/candidate-detail-evidence.json"
 OUT = ROOT / "public/catalog/recite-coverage.json"
 CANDIDATES = ROOT / "data/season-index-candidates.json"
 PROGRAMS = ROOT / "public/catalog/programs.json"
 
-# Explicit aliases only: never confuse Teatro Regio Torino with Regio Parma.
+# Aliases are local to the physical city, never global theatre names.
 ALIASES = {
-    "teatro regio": "teatro regio torino",
-    "teatro regio di torino": "teatro regio torino",
-    "teatro comunale": "teatro comunale di bologna",
-    "teatro comunale bologna": "teatro comunale di bologna",
+    ("torino", "teatro regio di torino"): "teatro regio",
+    ("bologna", "teatro comunale"): "teatro comunale di bologna",
+    ("bologna", "teatro comunale bologna"): "teatro comunale di bologna",
+    ("mantova", "teatro sociale"): "teatro sociale di mantova",
+    ("savona", "teatro chiabrera"): "teatro gabriello chiabrera",
 }
 
 
 def canonical(value: str) -> str:
     value = unicodedata.normalize("NFKD", value.casefold())
     value = "".join(c for c in value if not unicodedata.combining(c))
-    value = re.sub(r"[^a-z0-9]+", " ", value).strip()
-    return ALIASES.get(value, value)
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+
+def venue_pair(city: str, venue: str) -> tuple[str, str]:
+    city_key, name_key = canonical(city), canonical(venue)
+    return city_key, ALIASES.get((city_key, name_key), name_key)
 
 
 def normalized_url(value: str) -> str:
@@ -42,17 +46,54 @@ def normalized_url(value: str) -> str:
     return (parsed.hostname or "").lower().removeprefix("www.") + parsed.path.rstrip("/").lower()
 
 
-def detect(published: dict, observations: dict, programs: dict | None = None, candidates: dict | None = None) -> dict:
+def detect(published: dict, observations: dict, programs: dict | None = None, candidates: dict | None = None, registry: dict | None = None) -> dict:
     # Only confirmed official dates with an identified physical venue qualify.
     # Index candidate count is NOT a performance count.
     state = defaultdict(lambda: {"published": set(), "observed": set(),
                                  "name": "", "city": "", "region": "",
                                  "independent_evidence": 0,
                                  "ambiguous": 0})
+    # Reuse the canonical acquisition resolver, including touring and offsite
+    # venues. Do not allocate IDs or change the registry in this report.
+    from scripts.auto_catalogue import VENUE_BY_SOURCE, verified_venue
+
+    registry = registry or {"venues": {}, "stagings": {}}
+    known = defaultdict(set)
+    url_venues = defaultdict(set)
+    records = {}
+
+    def register(city, venue, region="", venue_id=None):
+        pair = venue_pair(city, venue)
+        key = venue_id or "local:" + "|".join(pair)
+        records.setdefault(key, (city, venue, region))
+        known[pair].add(key)
+        return key
+
+    for record in registry["venues"].values():
+        key = register(record["city"], record["name"], record["region"], record["id"])
+        if record.get("display_name"):
+            known[venue_pair(record["city"], record["display_name"])].add(key)
+
+    def locate(city, venue, region=""):
+        matches = known[venue_pair(city, venue)]
+        if len(matches) == 1:
+            return next(iter(matches))
+        return register(city, venue, region)
+
+    def row_for(key):
+        city, name, region = records[key]
+        row = state[key]
+        row["name"], row["city"], row["region"] = name, city, region
+        return row
+
     for p in published["productions"]:
-        venue = canonical(p["venue"])
-        s = state[venue]
-        s["name"], s["city"], s["region"] = p["venue"], p["municipality"], p["region"]
+        stage = registry.get("stagings", {}).get(p.get("key"), {})
+        key = stage.get("venue_id")
+        if key not in records:
+            key = locate(p["municipality"], p["venue"], p["region"])
+        if p.get("source_url"):
+            url_venues[normalized_url(p["source_url"])].add(key)
+        s = row_for(key)
         for day, hour in p["dates"]:
             token = (day, hour or "")
             s["published"].add(token)
@@ -62,11 +103,10 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
         venue = program.get("venue")
         if not venue:
             continue
-        s = state[canonical(venue)]
-        if not s["name"]:
-            s["name"] = venue
-            s["city"] = program.get("municipality", "")
-            s["region"] = program.get("region", "")
+        key = locate(program.get("municipality", ""), venue, program.get("region", ""))
+        if program.get("source_url"):
+            url_venues[normalized_url(program["source_url"])].add(key)
+        s = row_for(key)
         for performance in program.get("performances", []):
             day = performance.get("local_date")
             stamp = performance.get("starts_at")
@@ -96,15 +136,43 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
                 continue
             if timestamp and not timestamp.startswith(day + "T"):
                 continue
-            key = canonical(venue)
-            s = state[key]
-            if not s["name"]:
-                s["name"] = venue
+            source_key = page.get("source_key") or ""
+            city = fact.get("municipality") or fact.get("city") or ""
+            key = None
+            resolved = verified_venue(source_key, [fact], registry)
+            if resolved:
+                resolved_city, resolved_name, record = resolved
+                if not city or canonical(city) == canonical(resolved_city):
+                    key = record["id"] if record else locate(resolved_city, resolved_name)
+            elif source_key not in VENUE_BY_SOURCE:
+                if city:
+                    key = locate(city, venue, fact.get("region") or "")
+                else:
+                    # An exact published production URL and matching venue
+                    # name can identify legacy evidence from another adapter.
+                    matching = {k for k in url_venues.get(normalized_url(page.get("source_url") or ""), set())
+                                if venue_pair(records[k][0], venue) ==
+                                venue_pair(records[k][0], records[k][1])}
+                    if len(matching) == 1:
+                        key = next(iter(matching))
+                    elif not source_key:
+                        # Compatibility for callers supplying anonymous
+                        # observations: only an unambiguous known name.
+                        matching = {k for k, (c, n, _) in records.items()
+                                    if c and venue_pair(c, venue) == venue_pair(c, n)}
+                        if len(matching) == 1:
+                            key = next(iter(matching))
+            if key is None:
+                # Do not silently drop a date or credit a homonym. Keep
+                # unresolved evidence separately for explicit review.
+                key = "unresolved:" + source_key + "|" + canonical(venue)
+                records.setdefault(key, ("", venue, ""))
+            s = row_for(key)
             hour = timestamp[11:16] if timestamp else ""
             token = (day, hour)
-            if token in seen:
+            if (key, token) in seen:
                 continue
-            seen.add(token)
+            seen.add((key, token))
             s["observed"].add(token)
             s["independent_evidence"] += 1
     rows = []
@@ -137,7 +205,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
             "missing": len(remaining),
             "percent": round(100 * posted / found, 1),
             "independent_observations": len(s["observed"]),
-            "scope": "observed_official_dates_not_full_season",
+            "scope": ("unresolved_venue_identity" if key.startswith("unresolved:")
+                      else "observed_official_dates_not_full_season"),
             "source_evidence": "official_candidate_detail_and_published",
         })
     rows.sort(key=lambda row: (row["city"] or "zz", row["venue"]))
@@ -154,7 +223,8 @@ def publish(check: bool = False) -> dict:
     observations = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))
-    report = detect(published, observations, programs, candidates)
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    report = detect(published, observations, programs, candidates, registry)
     expected = payload(report)
     if check:
         if not OUT.exists() or OUT.read_bytes() != expected:
