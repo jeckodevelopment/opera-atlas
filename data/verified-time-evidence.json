@@ -3,29 +3,21 @@
   "reviewed_on": "2026-11-20",
   "policy": "Exact official theater or municipality page independently verifies the specific performance time. Original circuit page is retained as date/venue evidence. No automation permission is inferred.",
   "times": {
-    "lombardia-italiana-como|2026-11-13": {
+    "lombardia-ballo-cremona|2026-11-27": {
       "time": "20:00",
-      "url": "https://teatrosocialecomo.it/spettacoli/l-italiana-in-algeri/"
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
     },
-    "lombardia-italiana-como|2026-11-15": {
-      "time": "15:30",
-      "url": "https://teatrosocialecomo.it/spettacoli/l-italiana-in-algeri/"
-    },
-    "lombardia-italiana-pavia|2026-11-20": {
-      "time": "20:00",
-      "url": "https://www.teatrofraschini.it/programma/litaliana-in-algeri/"
-    },
-    "lombardia-italiana-pavia|2026-11-22": {
-      "time": "15:30",
-      "url": "https://www.teatrofraschini.it/programma/litaliana-in-algeri/"
-    },
-    "lombardia-italiana-cremona|2026-12-10": {
-      "time": "20:00",
-      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-litaliana-algeri"
-    },
-    "lombardia-italiana-cremona|2026-12-12": {
+    "lombardia-ballo-cremona|2026-11-29": {
       "time": "16:00",
-      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-litaliana-algeri-0"
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
+    },
+    "lombardia-death-venice-brescia|2026-09-25": {
+      "time": "20:00",
+      "url": "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914"
+    },
+    "lombardia-death-venice-brescia|2026-09-27": {
+      "time": "15:30",
+      "url": "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914"
     },
     "lombardia-italiana-brescia|2026-11-26": {
       "time": "20:00",
@@ -35,6 +27,38 @@
       "time": "15:30",
       "url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri"
     },
+    "lombardia-italiana-como|2026-11-13": {
+      "time": "20:00",
+      "url": "https://teatrosocialecomo.it/spettacoli/l-italiana-in-algeri/"
+    },
+    "lombardia-italiana-como|2026-11-15": {
+      "time": "15:30",
+      "url": "https://teatrosocialecomo.it/spettacoli/l-italiana-in-algeri/"
+    },
+    "lombardia-italiana-cremona|2026-12-10": {
+      "time": "20:00",
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-litaliana-algeri"
+    },
+    "lombardia-italiana-cremona|2026-12-12": {
+      "time": "16:00",
+      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-litaliana-algeri-0"
+    },
+    "lombardia-italiana-pavia|2026-11-20": {
+      "time": "20:00",
+      "url": "https://www.teatrofraschini.it/programma/litaliana-in-algeri/"
+    },
+    "lombardia-italiana-pavia|2026-11-22": {
+      "time": "15:30",
+      "url": "https://www.teatrofraschini.it/programma/litaliana-in-algeri/"
+    },
+    "lombardia-turandot-brescia|2026-10-16": {
+      "time": "20:00",
+      "url": "https://www.comune.brescia.it/it/eventi/2519557"
+    },
+    "lombardia-turandot-brescia|2026-10-18": {
+      "time": "15:30",
+      "url": "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2519702"
+    },
     "lombardia-turandot-como|2026-09-24": {
       "time": "20:00",
       "url": "https://teatrosocialecomo.it/spettacoli/turandot-2/"
@@ -42,14 +66,6 @@
     "lombardia-turandot-como|2026-09-26": {
       "time": "20:00",
       "url": "https://teatrosocialecomo.it/spettacoli/turandot-2/"
-    },
-    "lombardia-ballo-cremona|2026-11-27": {
-      "time": "20:00",
-      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
-    },
-    "lombardia-ballo-cremona|2026-11-29": {
-      "time": "16:00",
-      "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
     }
   }
 }
