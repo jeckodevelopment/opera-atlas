@@ -617,6 +617,20 @@
       "url": "https://teatroregioparma.it/categoria-spettacoli/edizione-27-festival-verdi/",
       "access_status": "approved",
       "min_links": 3
+    },
+    {
+      "key": "donizetti-poliuto-opera-2027",
+      "official_url": "https://www.donizettiopera.org/",
+      "url": "https://www.donizettiopera.org/it/opere-2027/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "donizetti-fille-opera-2027",
+      "official_url": "https://www.donizettiopera.org/",
+      "url": "https://www.donizettiopera.org/it/opere-2027/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

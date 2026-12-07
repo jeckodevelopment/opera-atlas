@@ -819,6 +819,11 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
     """Carry first-party composer evidence to independent authority research."""
+    from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url,parse_work
+    if source_key in preview_keys and url==preview_url:
+        title,composer,venue,dates=parse_work(html,source_key=source_key,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)} for day,clock in dates]
     if source_key=="lecce-politeama-opera-2026":
         from opera_atlas.lecce_politeama_parser import parse_detail
         title,composer,venue,dates=parse_detail(html,url=url)
@@ -1838,7 +1843,11 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html)))
                 from opera_atlas import trieste_hansel_reduction as family
-                if item["source_key"]==family.SOURCE and item["official_url"]==family.URL:
+                from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url
+                if item["source_key"] in preview_keys and item["official_url"]==preview_url:
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"]==family.SOURCE and item["official_url"]==family.URL:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in (
@@ -1939,6 +1948,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                               and c.get("source_key")==item["source_key"]]
                     path=parse_approved_url(item["official_url"]).path.rstrip("/").lower()
                     dedicated=(len(same_url)==1
+                               and item["official_url"]!=preview_url
                                and bool(path)
                                and not any(token in path.split("/")[-1]
                                            for token in ("stagione-","programma-",

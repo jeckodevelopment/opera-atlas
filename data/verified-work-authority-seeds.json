@@ -1347,6 +1347,42 @@
           "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
         ]
       }
+    },
+    {
+      "source_key": "donizetti-poliuto-opera-2027",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "title": "Poliuto",
+      "composer": "Gaetano Donizetti",
+      "synopsis": "Nell'Armenia romana, Poliuto abbraccia il cristianesimo contro le leggi dell'impero. Sua moglie Paolina, divisa fra lui e l'antico amore Severo, sceglie infine di condividere il destino del marito condannato al martirio.",
+      "history": {
+        "librettist": "Salvadore Cammarano",
+        "premiere_year": 1848,
+        "premiere_date": "1848-11-30",
+        "premiere_venue": "Teatro di San Carlo",
+        "premiere_city": "Napoli",
+        "sources": [
+          "https://archiviostorico.operaroma.it/opera/poliuto/",
+          "https://corago.unibo.it/evento/Z000037539"
+        ]
+      }
+    },
+    {
+      "source_key": "donizetti-fille-opera-2027",
+      "source_url": "https://www.donizettiopera.org/it/opere-2027/",
+      "title": "La fille du régiment",
+      "composer": "Gaetano Donizetti",
+      "synopsis": "Marie, cresciuta fra i soldati di un reggimento francese, ama il giovane Tonio. Una marchesa cerca di imporle un matrimonio aristocratico, ma l'affetto dei suoi compagni e la rivelazione delle sue origini le permettono di scegliere l'amore.",
+      "history": {
+        "librettist": "Jules-Henri Vernoy de Saint-Georges e Jean-François-Alfred Bayard",
+        "premiere_year": 1840,
+        "premiere_date": "1840-02-11",
+        "premiere_venue": "Opéra-Comique",
+        "premiere_city": "Parigi",
+        "sources": [
+          "https://www.teatroregio.torino.it/opera-e-balletto-2023/la-figlia-del-reggimento",
+          "https://corago.unibo.it/opera/Z000002155"
+        ]
+      }
     }
   ]
 }

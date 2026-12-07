@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Donizetti Opera 2027: acquisizione delle tre produzioni e nove recite dall'anteprima ufficiale, anche senza collegamenti a schede individuali; identità, teatri e storia verificati separatamente, senza inventare URL o duplicare opere (#679, #685, #178).
 - Ripristinata la dipendenza Pillow nel refresh delle fonti, necessaria alla validazione canonica durante il salvataggio concorrente dei checkpoint (#679).
 - Festival Puccini: acquisizione del Trittico come programma composito con tre opere e due sole serate, dopo verifica concordante del programma italiano e della biglietteria; nessuna duplicazione dei componenti (#679, #685).
 - Festival Puccini: supportato il nuovo cartellone 2027 e individuata la biglietteria ufficiale come candidato distinto per le due recite della Rondine, concordanti con il nuovo programma. Il Trittico resta da riconciliare come programma unico, non come recite autonome dei componenti (#679, #685).

@@ -77,6 +77,14 @@
     {
       "legacy_source_key": "treviso-del-monaco-opera-2026-27",
       "successor_source_key": "treviso-del-monaco-season-2027-28"
+    },
+    {
+      "legacy_source_key": "donizetti-poliuto-opera-2027",
+      "successor_source_key": "donizetti-opera-2027"
+    },
+    {
+      "legacy_source_key": "donizetti-fille-opera-2027",
+      "successor_source_key": "donizetti-opera-2027"
     }
   ]
 }

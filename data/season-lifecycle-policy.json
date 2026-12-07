@@ -353,6 +353,14 @@
     "festival-verdi-rolling": {
       "strategy": "verified_rollover",
       "verification": "test_verified"
+    },
+    "donizetti-poliuto-opera-2027": {
+      "strategy": "legacy_year_bound",
+      "verification": "test_verified"
+    },
+    "donizetti-fille-opera-2027": {
+      "strategy": "legacy_year_bound",
+      "verification": "test_verified"
     }
   }
 }

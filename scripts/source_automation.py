@@ -115,6 +115,9 @@ INDEX_VENUES = {
     "carlo-felice-season-2026-27": ("Genova|Teatro Carlo Felice",),
     "donizetti-opera-2026": ("Bergamo|Teatro Donizetti",
                              "Bergamo|Teatro Sociale"),
+    "donizetti-opera-2027": ("Bergamo|Teatro Donizetti","Bergamo|Teatro Sociale"),
+    "donizetti-poliuto-opera-2027": ("Bergamo|Teatro Donizetti",),
+    "donizetti-fille-opera-2027": ("Bergamo|Teatro Donizetti",),
     "teatro-grande-opera-2026": ("Brescia|Teatro Grande",),
     "maggio-fiorentino-calendar-2027": ("Firenze|Teatro del Maggio Musicale Fiorentino", "Firenze|Teatro Goldoni"),
     # Official production pages already identify both distinct venues:
