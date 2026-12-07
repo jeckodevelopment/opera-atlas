@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "works": {
+    "oa-w-000041": {
+      "work_id": "oa-w-000041",
+      "kind": "official_production_image",
+      "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Vanessa_2560-x-1440.webp",
+      "source_url": "https://www.tcbo.it/evento/opera/vanessa-2027/",
+      "alt": "Grafica ufficiale del Teatro Comunale di Bologna per Vanessa di Samuel Barber, stagione 2027",
+      "credit": "Teatro Comunale di Bologna, materiale ufficiale di stagione 2027",
+      "license": "© Teatro Comunale di Bologna; diritti riservati, visualizzazione da sito ufficiale"
+    },
+    "oa-w-000044": {
+      "work_id": "oa-w-000044",
+      "kind": "official_production_image",
+      "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Accabadora_2560-x-1440.webp",
+      "source_url": "https://www.tcbo.it/evento/opera/accabadora-2027/",
+      "alt": "Grafica ufficiale del Teatro Comunale di Bologna per Accabadora di Francesco Filidei, stagione 2027",
+      "credit": "Teatro Comunale di Bologna, materiale ufficiale di stagione 2027",
+      "license": "© Teatro Comunale di Bologna; diritti riservati, visualizzazione da sito ufficiale"
+    },
+    "oa-w-000074": {
+      "work_id": "oa-w-000074",
+      "image_url": "https://www.ticketone.it/obj/media/IT-eventim/teaser/evo/artwork/2027/code-unknow-biglietti.jpg",
+      "source_url": "https://www.operaroma.it/spettacoli/code-unknown/",
+      "ticketing_page_url": "https://www.ticketone.it/artist/teatro-opera-roma/code-unknown-teatro-dellopera-di-roma-4258384/",
+      "credit": "Immagine promozionale dell'evento pubblicata da TicketOne",
+      "alt": "Immagine promozionale di Code: Unknown di Nicola Sani, Teatro dell'Opera di Roma",
+      "kind": "ticketing_event_artwork"
+    },
+    "oa-w-000081": {
+      "work_id": "oa-w-000081",
+      "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-ALPHA-1080x1080-VELENO.png",
+      "source_url": "https://www.iteatri.re.it/spettacolo/veleno/",
+      "provenance_url": "https://teatroregioparma.it/spettacolo/veleno/",
+      "credit": "Grafica ufficiale Veleno, Fondazione Teatro Regio di Parma, coproduttore dell’opera",
+      "alt": "Grafica originale dell’opera Veleno di Gaia Aloisi, con una V e una mano che versa veleno",
+      "kind": "official_coproduction_poster"
+    },
+    "oa-w-000082": {
+      "work_id": "oa-w-000082",
+      "image_url": "https://www.teatromassimobellini.it/media/2026/11/PHOTO-2026-Orso.jpg",
+      "source_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
+      "original_source_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
+      "credit": "Manifesto originale ufficiale di Le nozze dell’orso, Teatro Massimo Bellini / Teatro Sangiorgi, novembre 2026",
+      "alt": "Locandina ufficiale Le nozze dell’orso, musica di Joe Schittino, Teatro Sangiorgi",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000103": {
+      "work_id": "oa-w-000103",
+      "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_DOVE_NASCE_IL_MELOGRANO.png",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
+      "credit": "Immagine della produzione dal sito ufficiale del teatro",
+      "alt": "Immagine della produzione di DOVE NASCE IL MELOGRANO",
+      "kind": "official_production_image"
+    },
+    "oa-w-000116": {
+      "work_id": "oa-w-000116",
+      "image_url": "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-19.jpg",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/",
+      "original_source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Fuori Fuoco, 2026",
+      "alt": "Locandina Fuori Fuoco di Diana Buscemi",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000117": {
+      "work_id": "oa-w-000117",
+      "image_url": "https://www.lugliomusicale.it/public/828w/260617-lug-manifesti-generale-17.jpg",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
+      "original_source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Ghost Cafè, 2026",
+      "alt": "Locandina Ghost Cafè di Carlo Galante",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000119": {
+      "work_id": "oa-w-000119",
+      "image_url": "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-16.jpg",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/",
+      "original_source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/",
+      "credit": "Manifesto ufficiale del Luglio Musicale Trapanese per Magic Words Circus, 2026",
+      "alt": "Locandina Magic Words Circus di Orazio Sciortino",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000132": {
+      "work_id": "oa-w-000132",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Photo_Milan._Teatro_alla_Scala%2C_1956-57_season._Final_scene_of_Dialogues_of_the_Carmelites%2C_opera_by_Francis_Poulenc._1957_-_Touring_Club_Italiano_04_1998.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Photo_Milan._Teatro_alla_Scala%2C_1956-57_season._Final_scene_of_Dialogues_of_the_Carmelites%2C_opera_by_Francis_Poulenc._1957_-_Touring_Club_Italiano_04_1998.jpg",
+      "alt": "Scena finale di Dialoghi delle carmelitane di Francis Poulenc alla Scala nel 1957; immagine storica dell'opera, non dell'allestimento torinese del 2026",
+      "credit": "Archivio Storico Touring Club Italiano, scena finale alla Scala, Milano, 1957; Wikimedia Commons (immagine CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "oa-w-000150": {
+      "work_id": "oa-w-000150",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Manifattura_dei_tabacchi_di_Cagliari%2C_bando_di_concorso_per_l'assunzione_di_100_sigaraie%2C_19_agosto_1918_-_san_dl_SAN_IMG-00001416.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Manifattura_dei_tabacchi_di_Cagliari%2C_bando_di_concorso_per_l'assunzione_di_100_sigaraie%2C_19_agosto_1918_-_san_dl_SAN_IMG-00001416.jpg",
+      "alt": "Documento storico di contesto per Figlie di maggio: bando per 100 sigaraie della Manifattura Tabacchi di Cagliari, 19 agosto 1918; non è una locandina né una fotografia della produzione del 2026.",
+      "credit": "Archivio di Stato di Cagliari, Fondo Manifattura Tabacchi, SAN IMG-00001416 / ICAR, Wikimedia Commons; autore della riproduzione non indicato.",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000151": {
+      "work_id": "oa-w-000151",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg",
+      "alt": "Cartolina storica del Centro Gallego e Teatro Nacional dell'Avana, circa 1920: contesto della vita teatrale cubana narrata in La piccola Cubana; non raffigura Rachel né l'allestimento dell'opera.",
+      "credit": "Harris Brothers, Havana (editore), cartolina n. 4019, circa 1920; scansione Wikimedia Commons.",
+      "license": "Public domain (PD-Cuba), https://commons.wikimedia.org/wiki/File:Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg"
+    },
+    "oa-w-000154": {
+      "work_id": "oa-w-000154",
+      "image_url": "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "original_source_url": "https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
+      "credit": "Library of Congress, Music Division, Albert Schatz Collection; Pimpinone, Venezia, Marino Rossetti, 1708. Riproduzione digitale GetArchive, pubblico dominio; https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
+      "alt": "Pagina originale del libretto di Pimpinone di Tomaso Albinoni e Pietro Pariati, Venezia 1708, inizio del primo intermezzo; non un manifesto dell'allestimento attuale.",
+      "kind": "official_original_work_artwork",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  }
+}
