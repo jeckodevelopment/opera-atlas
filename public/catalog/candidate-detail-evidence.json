@@ -676,6 +676,58 @@
       ]
     },
     {
+      "candidate_id": "oa-index-16181b2d47cf17dea1e4",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/lucrezia-borgia/",
+      "content_sha256": "e02b09fc70cc049cf603c423c65a20af9874e150aa06d675311dda92a8a8d6de",
+      "checked_at": "2026-12-07T14:28:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Lucrezia Borgia",
+          "composer": "Gaetano Donizetti",
+          "date": "2026-01-28",
+          "starts_at": "2026-01-28T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Lucrezia Borgia",
+          "composer": "Gaetano Donizetti",
+          "date": "2026-01-29",
+          "starts_at": "2026-01-29T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Lucrezia Borgia",
+          "composer": "Gaetano Donizetti",
+          "date": "2026-01-30",
+          "starts_at": "2026-01-30T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Lucrezia Borgia",
+          "composer": "Gaetano Donizetti",
+          "date": "2026-01-31",
+          "starts_at": "2026-01-31T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Lucrezia Borgia",
+          "composer": "Gaetano Donizetti",
+          "date": "2026-02-01",
+          "starts_at": "2026-02-01T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.liricocagliari.it/wp-content/uploads/2025/11/img-lucrezia-borgia.webp",
+        "source_url": "https://www.liricocagliari.it/evento/lucrezia-borgia/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Lucrezia Borgia",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",
       "source_key": "donizetti-opera-2026",
       "source_url": "https://www.donizettiopera.org/it/evento/l-esule-di-roma/",
@@ -1534,6 +1586,58 @@
       ]
     },
     {
+      "candidate_id": "oa-index-24979e668286aa66e398",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/norma/",
+      "content_sha256": "2345622bf9f5b00849735f48131933d6eff88759751cc42916b4ccf8c0b56412",
+      "checked_at": "2026-12-07T14:28:34+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-03-18",
+          "starts_at": "2026-03-18T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-03-19",
+          "starts_at": "2026-03-19T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-03-20",
+          "starts_at": "2026-03-20T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-03-21",
+          "starts_at": "2026-03-21T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-03-22",
+          "starts_at": "2026-03-22T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.liricocagliari.it/wp-content/uploads/2025/11/img-norma.webp",
+        "source_url": "https://www.liricocagliari.it/evento/norma/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Norma",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-2583140715d654277a2b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello/",
@@ -1728,6 +1832,15 @@
         "alt": "Immagine della produzione di Norma",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-2ee53a13c924e5c8aa9f",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/otello/",
+      "content_sha256": "1a6733e787cf9640b3e5b271a5df289a47e68a2b3cde86d903dbf57e9f26d320",
+      "checked_at": "2026-12-07T14:28:38+00:00",
+      "status": "out_of_monitored_season",
+      "official_season": "2025"
     },
     {
       "candidate_id": "oa-index-2ef6d8cca0288a1af32c",
@@ -2253,6 +2366,51 @@
         "alt": "Immagine della produzione di Otello",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-424f0996b47508273e69",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/il-cappello-di-paglia-di-firenze/",
+      "content_sha256": "641e4963102ef158e7d4e2078ff8640340e765a3d4f992abf9c948cfc232fdca",
+      "checked_at": "2026-12-07T14:28:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il cappello di paglia di Firenze",
+          "composer": "Nino Rota",
+          "date": "2026-09-23",
+          "starts_at": "2026-09-23T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Il cappello di paglia di Firenze",
+          "composer": "Nino Rota",
+          "date": "2026-09-24",
+          "starts_at": "2026-09-24T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Il cappello di paglia di Firenze",
+          "composer": "Nino Rota",
+          "date": "2026-09-25",
+          "starts_at": "2026-09-25T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Il cappello di paglia di Firenze",
+          "composer": "Nino Rota",
+          "date": "2026-09-26",
+          "starts_at": "2026-09-26T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Il cappello di paglia di Firenze",
+          "composer": "Nino Rota",
+          "date": "2026-09-27",
+          "starts_at": "2026-09-27T17:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-4277f285769ff880bef4",
@@ -3682,7 +3840,7 @@
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "content_sha256": "019536531702a776615661ba1f03d701a0bbde0ac6279fcaea3cfd836312f766",
-      "checked_at": "2026-12-07T14:14:44+00:00",
+      "checked_at": "2026-12-07T14:28:18+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7566,6 +7724,58 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/cosi-fan-tutte/",
+      "content_sha256": "e5037fdc2a94d88c2944cb201470f4d565bdd9b32cebf6ee3930bd9d138b5b93",
+      "checked_at": "2026-12-07T14:28:13+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Così fan tutte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2026-04-17",
+          "starts_at": "2026-04-17T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Così fan tutte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2026-04-18",
+          "starts_at": "2026-04-18T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Così fan tutte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2026-04-19",
+          "starts_at": "2026-04-19T17:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Così fan tutte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2026-04-21",
+          "starts_at": "2026-04-21T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Così fan tutte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2026-04-22",
+          "starts_at": "2026-04-22T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.liricocagliari.it/wp-content/uploads/2025/11/img-cosi-fan-tutte.webp",
+        "source_url": "https://www.liricocagliari.it/evento/cosi-fan-tutte/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Così fan tutte",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
@@ -9878,6 +10088,79 @@
       }
     },
     {
+      "candidate_id": "oa-index-f74f890e392b92a8bd3b",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/turandot/",
+      "content_sha256": "1c942f9dd06c7366f7b463d8e460bf880a89fdb90e2fed2a9ea3fe2c59aa6473",
+      "checked_at": "2026-12-07T14:28:22+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-24",
+          "starts_at": "2026-06-24T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-25",
+          "starts_at": "2026-06-25T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-26",
+          "starts_at": "2026-06-26T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-27",
+          "starts_at": "2026-06-27T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-28",
+          "starts_at": "2026-06-28T17:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-06-30",
+          "starts_at": "2026-06-30T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-07-01",
+          "starts_at": "2026-07-01T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Turandot",
+          "composer": "Giacomo Puccini",
+          "date": "2026-07-02",
+          "starts_at": "2026-07-02T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.liricocagliari.it/wp-content/uploads/2025/11/img-turandot.webp",
+        "source_url": "https://www.liricocagliari.it/evento/turandot/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Turandot",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-f7e2bc909527aff17c03",
       "source_key": "bologna-comunale-opera-2027",
       "source_url": "https://www.tcbo.it/evento/opera/accabadora-2027/",
@@ -9907,6 +10190,72 @@
           "starts_at": "2027-11-30T20:00:00+01:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-f7ff40a261425be67b36",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/rigoletto/",
+      "content_sha256": "acaa1f4e2172a627020ba09e7708ddf9b21e16d41e2b326b89db61d406685291",
+      "checked_at": "2026-12-07T14:28:26+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-11",
+          "starts_at": "2026-11-11T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-12",
+          "starts_at": "2026-11-12T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-13",
+          "starts_at": "2026-11-13T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-14",
+          "starts_at": "2026-11-14T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-15",
+          "starts_at": "2026-11-15T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-19",
+          "starts_at": "2026-11-19T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-21",
+          "starts_at": "2026-11-21T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.liricocagliari.it/wp-content/uploads/2025/11/img-rigoletto.webp",
+        "source_url": "https://www.liricocagliari.it/evento/rigoletto/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Rigoletto",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-f8122a2cac3109445aaa",
