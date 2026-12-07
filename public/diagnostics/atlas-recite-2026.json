@@ -12,7 +12,7 @@
       "months": [
         {
           "month": "2026-01",
-          "published_known": 7,
+          "published_known": 8,
           "independently_observed": 7,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -21,7 +21,7 @@
         },
         {
           "month": "2026-02",
-          "published_known": 2,
+          "published_known": 3,
           "independently_observed": 2,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -30,7 +30,7 @@
         },
         {
           "month": "2026-03",
-          "published_known": 5,
+          "published_known": 6,
           "independently_observed": 5,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -39,7 +39,7 @@
         },
         {
           "month": "2026-04",
-          "published_known": 5,
+          "published_known": 6,
           "independently_observed": 5,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -57,8 +57,8 @@
         },
         {
           "month": "2026-06",
-          "published_known": 0,
-          "independently_observed": 0,
+          "published_known": 9,
+          "independently_observed": 8,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -2547,7 +2547,7 @@
         },
         {
           "month": "2026-12",
-          "published_known": 0,
+          "published_known": 1,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -5465,7 +5465,7 @@
         {
           "month": "2026-01",
           "published_known": 4,
-          "independently_observed": 0,
+          "independently_observed": 4,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5474,7 +5474,7 @@
         {
           "month": "2026-02",
           "published_known": 1,
-          "independently_observed": 0,
+          "independently_observed": 1,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5483,7 +5483,7 @@
         {
           "month": "2026-03",
           "published_known": 5,
-          "independently_observed": 0,
+          "independently_observed": 5,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5492,7 +5492,7 @@
         {
           "month": "2026-04",
           "published_known": 5,
-          "independently_observed": 0,
+          "independently_observed": 5,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5510,7 +5510,7 @@
         {
           "month": "2026-06",
           "published_known": 6,
-          "independently_observed": 0,
+          "independently_observed": 6,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5519,7 +5519,7 @@
         {
           "month": "2026-07",
           "published_known": 2,
-          "independently_observed": 0,
+          "independently_observed": 2,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5537,7 +5537,7 @@
         {
           "month": "2026-09",
           "published_known": 5,
-          "independently_observed": 0,
+          "independently_observed": 5,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5555,7 +5555,7 @@
         {
           "month": "2026-11",
           "published_known": 7,
-          "independently_observed": 0,
+          "independently_observed": 7,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -5563,8 +5563,8 @@
         },
         {
           "month": "2026-12",
-          "published_known": 0,
-          "independently_observed": 0,
+          "published_known": 2,
+          "independently_observed": 2,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -6428,8 +6428,8 @@
         },
         {
           "month": "2026-05",
-          "published_known": 0,
-          "independently_observed": 0,
+          "published_known": 2,
+          "independently_observed": 2,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -8622,6 +8622,18 @@
       "date": "2026-06-06"
     },
     {
+      "kind": "published",
+      "venue": "Ridotto del Teatro Sociale",
+      "city": "Rovigo",
+      "date": "2026-11-26"
+    },
+    {
+      "kind": "published",
+      "venue": "Ridotto del Teatro Sociale",
+      "city": "Rovigo",
+      "date": "2026-11-28"
+    },
+    {
       "kind": "official_observation",
       "venue": "Teatro Metropolitan.",
       "city": null,
@@ -8632,6 +8644,24 @@
       "venue": "Teatro Sociale",
       "city": null,
       "date": "2026-11-29"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Ridotto",
+      "city": null,
+      "date": "2026-12-04"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Ridotto del Teatro Sociale",
+      "city": null,
+      "date": "2026-11-26"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Ridotto del Teatro Sociale",
+      "city": null,
+      "date": "2026-11-28"
     },
     {
       "kind": "official_observation",
@@ -8686,6 +8716,18 @@
       "venue": "Teatro Verdi",
       "city": null,
       "date": "2026-10-25"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Teatro Sociale",
+      "city": null,
+      "date": "2026-12-13"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Teatro Sociale",
+      "city": null,
+      "date": "2026-12-13"
     },
     {
       "kind": "official_observation",
