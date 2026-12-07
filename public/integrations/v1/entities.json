@@ -10,17 +10,13 @@
         "oa-c-000040",
         "oa-c-000053",
         "oa-c-000061",
-        "oa-c-000072"
+        "oa-c-000072",
+        "oa-c-000081"
       ],
-      "total": 80,
+      "total": 81,
       "with_image": 74
     },
-    "unresolved_composer_works": [
-      {
-        "composer": "Matteo D’Amico",
-        "work_id": "oa-w-000141"
-      }
-    ]
+    "unresolved_composer_works": []
   },
   "entities": [
     {
@@ -1699,6 +1695,19 @@
       "title": "Tomaso Albinoni",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/tomaso-albinoni/"
+    },
+    {
+      "aliases": [
+        "Matteo D'Amico"
+      ],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000081",
+      "image": null,
+      "subtitle": null,
+      "title": "Matteo D’Amico",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/matteo-d-amico/"
     },
     {
       "aliases": [],
@@ -4779,7 +4788,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000081"
+      ],
       "fallback_image": null,
       "id": "oa-w-000141",
       "image": null,
@@ -9956,7 +9967,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000081"
+      ],
       "fallback_image": null,
       "id": "oa-s-000351",
       "image": null,
@@ -11230,5 +11243,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "9a738ecf9dfeb7e83ce7f0cd1aa79cb09e0cad11"
+  "source_revision": "53b17cb0085fb5fd8c1222010d126affa9ee1cf3"
 }
