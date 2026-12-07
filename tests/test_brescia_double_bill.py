@@ -87,8 +87,7 @@ class DoubleBillTests(unittest.TestCase):
         from scripts.publish_catalog_v2 import ROOT
         read=lambda name:json.loads((ROOT/name).read_text(encoding="utf-8"))
         facts=copy.deepcopy(self.facts)
-        sample=next(p for p in facts["productions"]
-                    if p["title"]=="Pagliacci" and p["municipality"]=="Como")
+        sample={"title":"Pagliacci","composer":"Ruggero Leoncavallo","region":"Lombardia"}
         fake={**sample,"key":"duplicate-brescia-solo-fixture",
               "venue":"Teatro Grande","municipality":"Brescia",
               "dates":[["2026-12-11",None]],
