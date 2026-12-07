@@ -342,6 +342,10 @@ def reviewed_source_urls()->set[str]:
                 or not item["performances"]):
                 raise ValueError("unverified program in published feed")
             reviewed.add(item["source_url"])
+            if item["source_key"].startswith("reviewed-double-bill-"):
+                from scripts.reviewed_double_bills import REGIO, PAVIA
+                reviewed.update(u for u in item.get("source_urls", [])
+                                if u in (REGIO + "pagliacci", REGIO + "cavalleria-rusticana", PAVIA))
     return reviewed
 
 # Individually reviewed first-party event URLs for editions before the
@@ -539,6 +543,9 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading_text=[]
 
 def eligible(key:str,url:str)->bool:
+    if key.startswith("reviewed-double-bill-"):
+        from scripts.reviewed_double_bills import eligible as reviewed_eligible
+        return reviewed_eligible(key,url)
     parsed=urlsplit(url)
     if key=="cosenza-inprimafila-rolling-opera":
         from opera_atlas.cosenza_inprimafila_opera import eligible_detail
