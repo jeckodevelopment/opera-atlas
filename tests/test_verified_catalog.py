@@ -40,6 +40,25 @@ class VerifiedCatalogTests(unittest.TestCase):
             ["2026-09-26","20:30"])
         with self.assertRaises(ValueError):build(changed)
 
+    def test_brescia_reviewed_clocks_keep_existing_recital_ids(self):
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        events = build(manifest)["performances"]
+        expected = {
+            "curated:lombardia-death-venice-brescia:2026-09-25": "20:00",
+            "curated:lombardia-death-venice-brescia:2026-09-27": "15:30",
+            "curated:lombardia-turandot-brescia:2026-10-16": "20:00",
+            "curated:lombardia-turandot-brescia:2026-10-18": "15:30",
+        }
+        rows = [e for e in events if e["id"] in expected]
+        self.assertEqual(len(rows), len(expected))
+        for row in rows:
+            self.assertEqual(row["municipality"], "Brescia")
+            self.assertTrue(row["time_known"])
+            self.assertEqual(row["time_label"], expected[row["id"]])
+            self.assertEqual(row["starts_at"][11:16], expected[row["id"]])
+            self.assertTrue(any("www.comune.brescia.it/it/eventi/" in url
+                                for url in row["sources"]))
+
     def test_published_catalog_is_reproducible(self):
         manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
         generated=build(manifest)
