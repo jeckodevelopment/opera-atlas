@@ -3,14 +3,12 @@
   "checked_at": "2026-12-07T22:26:34+00:00",
   "checked_pages": 0,
   "official_images": 14,
-  "archival_images": 117,
+  "archival_images": 119,
   "editorial_fallbacks": 0,
-  "missing_images": 5,
+  "missing_images": 3,
   "missing_work_ids": [
     "oa-w-000150",
     "oa-w-000151",
-    "oa-w-000152",
-    "oa-w-000153",
     "oa-w-000154"
   ],
   "missing_works": [
@@ -25,20 +23,21 @@
       "composer": "Hans Werner Henze"
     },
     {
-      "work_id": "oa-w-000152",
-      "title": "La fille du régiment",
-      "composer": "Gaetano Donizetti"
-    },
-    {
-      "work_id": "oa-w-000153",
-      "title": "Poliuto",
-      "composer": "Gaetano Donizetti"
-    },
-    {
       "work_id": "oa-w-000154",
       "title": "Pimpinone",
       "composer": "Tomaso Albinoni"
     }
   ],
-  "outcomes": []
+  "outcomes": [],
+  "total_works": 154,
+  "covered_works": 151,
+  "images_by_kind": {
+    "archival_work_image": 119,
+    "official_production_image": 14,
+    "ticketing_event_artwork": 1,
+    "official_coproduction_poster": 3,
+    "official_original_work_artwork": 11,
+    "official_civic_production_image": 2,
+    "verified_historical_theatre_poster": 1
+  }
 }
