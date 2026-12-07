@@ -605,7 +605,7 @@
       "id": "oa-index-20e63ac15284ae8e4ed4",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/langelo-vola-sulle-ali-della-pace/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-04T20:43:30+00:00",
       "last_seen": "2026-12-07T13:22:56+00:00"
     },
@@ -1005,7 +1005,7 @@
       "id": "oa-index-3f806b512b64bcb4c6a0",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/tomorrows-jazz-night/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-04T20:43:30+00:00",
       "last_seen": "2026-12-07T13:22:56+00:00"
     },
@@ -2309,7 +2309,7 @@
       "id": "oa-index-9bdf15ff9795daaac4db",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/guida-allascolto-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-03T17:15:20+00:00",
       "last_seen": "2026-12-07T13:16:24+00:00"
     },
