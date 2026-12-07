@@ -10073,6 +10073,25 @@
           "15:30"
         ]
       ]
+    },
+    {
+      "key": "auto-31338738f49b4239",
+      "title": "Pimpinone",
+      "composer": "Tomaso Albinoni",
+      "venue": "Ridotto del Teatro Sociale",
+      "municipality": "Rovigo",
+      "region": "Veneto",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "dates": [
+        [
+          "2026-11-26",
+          "20:30"
+        ],
+        [
+          "2026-11-28",
+          "18:00"
+        ]
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T16:38:41+00:00",
+  "checked_at": "2026-12-07T17:47:11+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -351,6 +351,13 @@
       "work_id": "oa-w-000039",
       "source_key": "bologna-comunale-opera-2027",
       "official_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/"
+    },
+    {
+      "candidate_id": "oa-index-31338738f49b4239249c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000154",
+      "source_key": "rovigo-sociale-opera-2026-27",
+      "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
     },
     {
       "candidate_id": "oa-index-354c5969c88c2a8c3339",

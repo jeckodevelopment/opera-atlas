@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T17:41:42+00:00",
+  "checked_at": "2026-12-07T17:47:11+00:00",
   "checked_pages": 0,
   "official_images": 14,
   "archival_images": 117,
   "editorial_fallbacks": 0,
-  "missing_images": 4,
+  "missing_images": 5,
   "missing_work_ids": [
     "oa-w-000150",
     "oa-w-000151",
     "oa-w-000152",
-    "oa-w-000153"
+    "oa-w-000153",
+    "oa-w-000154"
   ],
   "missing_works": [
     {
@@ -32,6 +33,11 @@
       "work_id": "oa-w-000153",
       "title": "Poliuto",
       "composer": "Gaetano Donizetti"
+    },
+    {
+      "work_id": "oa-w-000154",
+      "title": "Pimpinone",
+      "composer": "Tomaso Albinoni"
     }
   ],
   "outcomes": []

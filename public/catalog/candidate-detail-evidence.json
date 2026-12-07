@@ -2096,6 +2096,38 @@
       ]
     },
     {
+      "candidate_id": "oa-index-31338738f49b4239249c",
+      "source_key": "rovigo-sociale-opera-2026-27",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "content_sha256": "1b24db90de0474dd206465b34d699fe2a71ab6089d0dcc0d425f3f784a8b81f0",
+      "content_hash_scope": "reviewed_schedule_not_municipal_html",
+      "reviewed_on": "2026-12-07",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Pimpinone",
+          "composer": "Tomaso Albinoni",
+          "venue": "Ridotto del Teatro Sociale",
+          "date": "2026-11-26",
+          "starts_at": "2026-11-26T20:30:00+01:00"
+        },
+        {
+          "event_title": "Pimpinone",
+          "composer": "Tomaso Albinoni",
+          "venue": "Ridotto del Teatro Sociale",
+          "date": "2026-11-28",
+          "starts_at": "2026-11-28T18:00:00+01:00"
+        }
+      ],
+      "corroboration": {
+        "method": "reviewed_issuer_repertoire_and_public_schedule",
+        "official_event_page_retrieved": false,
+        "issuer_url": "https://artbonus.gov.it/1319-comune-di-rovigo.html",
+        "schedule_source_url": "https://www.culturaveneto.it/spettacoli/musica/c5282fa0-ff94-45e4-aeb5-d46e2ab956d6",
+        "reviewed_on": "2026-12-07"
+      }
+    },
+    {
       "candidate_id": "oa-index-354c5969c88c2a8c3339",
       "source_key": "modena-teatro-opera-2026-27",
       "source_url": "https://www.teatrocomunalemodena.it/spettacolo/salvatore-passantino-lesecuzione/",
@@ -4556,6 +4588,60 @@
           "venue": "Teatro Comunale Pavarotti-Freni",
           "date": "2026-11-22",
           "starts_at": "2026-11-22T15:30:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-76cca53f505514d77030",
+      "source_key": "rovigo-sociale-opera-2026-27",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/the-telephone",
+      "content_sha256": "d31f08632325fae0abd904ea65cdcbaa3a0f7ed68d89cb1ce57974ce450d6621",
+      "content_hash_scope": "reviewed_schedule_not_municipal_html",
+      "reviewed_on": "2026-12-07",
+      "status": "needs_program_review",
+      "event_facts": [
+        {
+          "event_title": "The Telephone",
+          "composer": "Gian Carlo Menotti",
+          "venue": "Teatro Sociale",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T16:00:00+01:00"
+        },
+        {
+          "event_title": "Trouble in Tahiti",
+          "composer": "Leonard Bernstein",
+          "venue": "Teatro Sociale",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T16:00:00+01:00"
+        }
+      ],
+      "corroboration": {
+        "method": "reviewed_issuer_repertoire_and_public_schedule",
+        "official_event_page_retrieved": false,
+        "issuer_url": "https://artbonus.gov.it/1319-comune-di-rovigo.html",
+        "schedule_source_url": "https://www.filarmoniaveneta.it/evento/the-telephone-%C2%B7-trouble-in-tahiti/",
+        "reviewed_on": "2026-12-07",
+        "excluded_school_sessions": [
+          {
+            "date": "2026-12-11",
+            "time": "11:00"
+          },
+          {
+            "date": "2026-12-12",
+            "time": "11:00"
+          }
+        ]
+      },
+      "program_heading": "The Telephone di Gian Carlo Menotti / Trouble in Tahiti di Leonard Bernstein",
+      "program_heading_source_url": "https://www.filarmoniaveneta.it/evento/the-telephone-%C2%B7-trouble-in-tahiti/",
+      "program_components": [
+        {
+          "title": "The Telephone",
+          "composer": "Gian Carlo Menotti"
+        },
+        {
+          "title": "Trouble in Tahiti",
+          "composer": "Leonard Bernstein"
         }
       ]
     },

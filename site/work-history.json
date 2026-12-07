@@ -1454,6 +1454,16 @@
         "https://archiviostorico.operaroma.it/opera/poliuto/",
         "https://corago.unibo.it/evento/Z000037539"
       ]
+    },
+    "pimpinone": {
+      "librettist": "Pietro Pariati",
+      "premiere_year": 1708,
+      "premiere_venue": "Teatro San Cassiano",
+      "premiere_city": "Venezia",
+      "sources": [
+        "https://corago.unibo.it/opera/APC0003860",
+        "https://www.teatrolafenice.it/en/event/tomaso-albinoni-pimpinone/"
+      ]
     }
   },
   "works_by_id": {

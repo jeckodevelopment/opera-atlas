@@ -988,6 +988,13 @@
       "title": "Poliuto",
       "composer": "Gaetano Donizetti",
       "authority_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "pimpinone|tomaso albinoni": {
+      "id": "oa-w-000154",
+      "slug": "pimpinone",
+      "title": "Pimpinone",
+      "composer": "Tomaso Albinoni",
+      "authority_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
     }
   },
   "venues": {
@@ -1591,6 +1598,14 @@
       "name": "Sala Victor de Sabata",
       "city": "Trieste",
       "region": "Friuli-Venezia Giulia"
+    },
+    "Rovigo|Ridotto del Teatro Sociale": {
+      "id": "oa-v-000076",
+      "slug": "ridotto-del-teatro-sociale",
+      "city_slug": "rovigo",
+      "name": "Ridotto del Teatro Sociale",
+      "city": "Rovigo",
+      "region": "Veneto"
     }
   },
   "stagings": {
@@ -4625,6 +4640,14 @@
       "slug": "poliuto",
       "source_url": "https://www.donizettiopera.org/it/opere-2027/",
       "season": "2027"
+    },
+    "auto-31338738f49b4239": {
+      "id": "oa-s-000382",
+      "work_id": "oa-w-000154",
+      "venue_id": "oa-v-000076",
+      "slug": "pimpinone",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "season": "2026"
     }
   },
   "performances": {
@@ -13522,6 +13545,18 @@
       "staging_id": "oa-s-000381",
       "original_date": "2027-11-28",
       "source_url": "https://www.donizettiopera.org/it/opere-2027/"
+    },
+    "auto-31338738f49b4239|2026-11-26": {
+      "id": "oa-r-001510",
+      "staging_id": "oa-s-000382",
+      "original_date": "2026-11-26",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
+    },
+    "auto-31338738f49b4239|2026-11-28": {
+      "id": "oa-r-001511",
+      "staging_id": "oa-s-000382",
+      "original_date": "2026-11-28",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
     }
   },
   "reserved_works": {
