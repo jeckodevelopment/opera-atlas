@@ -4793,6 +4793,50 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000152",
+      "image": {
+        "alt": "Ritratto di Gaetano Donizetti",
+        "author": "Rijksmuseum",
+        "credit": "Rijksmuseum — Wikimedia Commons — CC0-1.0",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_Gaetano_Donizetti.png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Fotoreproductie_van_Gaetano_Donizetti.png/960px-Fotoreproductie_van_Gaetano_Donizetti.png"
+      },
+      "subtitle": "Gaetano Donizetti",
+      "title": "La fille du régiment",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-fille-du-regiment/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000153",
+      "image": {
+        "alt": "Ritratto di Gaetano Donizetti",
+        "author": "Rijksmuseum",
+        "credit": "Rijksmuseum — Wikimedia Commons — CC0-1.0",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_Gaetano_Donizetti.png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Fotoreproductie_van_Gaetano_Donizetti.png/960px-Fotoreproductie_van_Gaetano_Donizetti.png"
+      },
+      "subtitle": "Gaetano Donizetti",
+      "title": "Poliuto",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/poliuto/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -10095,6 +10139,48 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000379",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale",
+      "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bergamo/teatro-sociale/otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000380",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Donizetti",
+      "title": "La fille du régiment",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/la-fille-du-regiment/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000381",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Donizetti",
+      "title": "Poliuto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/poliuto/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -10920,5 +11006,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "12b330b9559cd8c47906cb447a9afc3b019926a9"
+  "source_revision": "55f435b8905cd496fd3be11a6e172e412c2f3842"
 }
