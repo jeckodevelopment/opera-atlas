@@ -71,7 +71,7 @@ class RovigoPublicReviewTests(unittest.TestCase):
         self.assertEqual((again, ids2, replay["new_recite"]), (after, ids, 0))
 
         programs = assemble_programs(self.c, self.e, ids, after,
-                                     self.read(CONFIG)["sources"], self.read(REVIEWED_WORKS))
+                                     self.read(CONFIG), self.read(REVIEWED_WORKS))
         program = next(p for p in programs["programs"] if p["source_url"] == PROGRAM_URL)
         self.assertEqual(program["schedule_source_url"], ORCHESTRA_URL)
         self.assertEqual(program["venue"], "Teatro Sociale")
@@ -85,7 +85,7 @@ class RovigoPublicReviewTests(unittest.TestCase):
         row["event_facts"][0]["date"] = "2026-12-11"
         with self.assertRaises(ValueError):
             assemble_programs(self.c, bad, ids, after,
-                              self.read(CONFIG)["sources"], self.read(REVIEWED_WORKS))
+                              self.read(CONFIG), self.read(REVIEWED_WORKS))
 
 
 if __name__ == "__main__":
