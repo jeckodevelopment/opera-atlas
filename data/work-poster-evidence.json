@@ -594,6 +594,30 @@
     "https://www.liricocagliari.it/evento/figlie-di-maggio/": {
       "retry_after": "2026-12-09",
       "policy_version": 3
+    },
+    "oa-w-000154|https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone": {
+      "retry_after": "2026-12-09",
+      "policy_version": 4,
+      "work_id": "oa-w-000154",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "last_attempt": "2026-12-07",
+      "reason": "no_suitable_official_poster"
+    },
+    "oa-w-000151|https://www.operaroma.it/spettacoli/hans-werner-henze-100/": {
+      "retry_after": "2026-12-09",
+      "policy_version": 4,
+      "work_id": "oa-w-000151",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+      "last_attempt": "2026-12-07",
+      "reason": "no_suitable_official_poster"
+    },
+    "oa-w-000150|https://www.liricocagliari.it/evento/figlie-di-maggio/": {
+      "retry_after": "2026-12-09",
+      "policy_version": 4,
+      "work_id": "oa-w-000150",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+      "last_attempt": "2026-12-07",
+      "reason": "no_suitable_official_poster"
     }
   }
 }

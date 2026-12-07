@@ -1,7 +1,74 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T22:32:20+00:00",
-  "checked_pages": 0,
+  "checked_at": "2026-12-07T22:37:53+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-07T22:37:53+00:00",
+  "last_network_checked_pages": 3,
+  "total_works": 154,
+  "covered_works": 151,
+  "images_by_kind": {
+    "archival_work_image": 119,
+    "official_civic_production_image": 2,
+    "official_coproduction_poster": 3,
+    "official_original_work_artwork": 11,
+    "official_production_image": 14,
+    "ticketing_event_artwork": 1,
+    "verified_historical_theatre_poster": 1
+  },
+  "residual": [
+    {
+      "work_id": "oa-w-000150",
+      "candidate_urls": [
+        "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+      ],
+      "attempts": [
+        {
+          "retry_after": "2026-12-09",
+          "policy_version": 4,
+          "work_id": "oa-w-000150",
+          "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+          "last_attempt": "2026-12-07",
+          "reason": "no_suitable_official_poster"
+        }
+      ],
+      "status": "pending_source_review"
+    },
+    {
+      "work_id": "oa-w-000151",
+      "candidate_urls": [
+        "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+      ],
+      "attempts": [
+        {
+          "retry_after": "2026-12-09",
+          "policy_version": 4,
+          "work_id": "oa-w-000151",
+          "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+          "last_attempt": "2026-12-07",
+          "reason": "no_suitable_official_poster"
+        }
+      ],
+      "status": "pending_source_review"
+    },
+    {
+      "work_id": "oa-w-000154",
+      "candidate_urls": [
+        "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
+      ],
+      "attempts": [
+        {
+          "retry_after": "2026-12-09",
+          "policy_version": 4,
+          "work_id": "oa-w-000154",
+          "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+          "last_attempt": "2026-12-07",
+          "reason": "no_suitable_official_poster"
+        }
+      ],
+      "status": "pending_source_review"
+    }
+  ],
+  "checked_pages": 3,
   "official_images": 14,
   "archival_images": 119,
   "editorial_fallbacks": 0,
@@ -28,16 +95,24 @@
       "composer": "Tomaso Albinoni"
     }
   ],
-  "outcomes": [],
-  "total_works": 154,
-  "covered_works": 151,
-  "images_by_kind": {
-    "archival_work_image": 119,
-    "official_production_image": 14,
-    "ticketing_event_artwork": 1,
-    "official_coproduction_poster": 3,
-    "official_original_work_artwork": 11,
-    "official_civic_production_image": 2,
-    "verified_historical_theatre_poster": 1
-  }
+  "outcomes": [
+    {
+      "slug": "pimpinone",
+      "work_id": "oa-w-000154",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "status": "no_suitable_official_poster"
+    },
+    {
+      "slug": "la-piccola-cubana",
+      "work_id": "oa-w-000151",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+      "status": "no_suitable_official_poster"
+    },
+    {
+      "slug": "figlie-di-maggio",
+      "work_id": "oa-w-000150",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+      "status": "no_suitable_official_poster"
+    }
+  ]
 }
