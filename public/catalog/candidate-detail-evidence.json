@@ -3864,76 +3864,97 @@
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "content_sha256": "019536531702a776615661ba1f03d701a0bbde0ac6279fcaea3cfd836312f766",
-      "checked_at": "2026-12-07T15:48:02+00:00",
+      "checked_at": "2026-12-07T16:02:50+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-01-30",
           "starts_at": "2027-01-30T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T18:00:00+01:00"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-01-31",
           "starts_at": "2027-01-31T17:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-02",
           "starts_at": "2027-02-02T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-03",
           "starts_at": "2027-02-03T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-11",
           "starts_at": "2027-02-11T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-12",
           "starts_at": "2027-02-12T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-13",
           "starts_at": "2027-02-13T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-16",
           "starts_at": "2027-02-16T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
+          "date": "2027-02-16",
+          "starts_at": "2027-02-16T18:00:00+01:00"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-19",
           "starts_at": "2027-02-19T11:00:00+01:00"
         },
         {
-          "event_title": "La fiaba di Hänsel e Gretel",
-          "composer": "Engelbert Humperdinck Nuova",
-          "venue": "Teatro Lirico Giuseppe Verdi",
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
+          "date": "2027-02-19",
+          "starts_at": "2027-02-19T17:30:00+01:00"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "venue": "Sala Victor de Sabata",
           "date": "2027-02-20",
           "starts_at": "2027-02-20T11:00:00+01:00"
         }

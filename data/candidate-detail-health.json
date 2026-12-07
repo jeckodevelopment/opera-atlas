@@ -1,23 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T15:17:23+00:00",
+  "checked_at": "2026-12-07T16:02:50+00:00",
   "scope": "national",
-  "attempted": 3,
+  "attempted": 1,
   "outcomes": [
-    {
-      "candidate_id": "oa-index-64c25b29fd6f86e5895d",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-c03e9ef77c219026cd5c",
-      "outcome": "facts_found",
-      "rows": 2
-    },
     {
       "candidate_id": "oa-index-687b2ad1492a3b96c132",
       "outcome": "facts_found",
-      "rows": 10
+      "rows": 13
     }
   ]
 }
