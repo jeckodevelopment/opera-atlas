@@ -389,6 +389,8 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                if source_key=="coccia-novara-rolling-opera" else
                {"Teatro Comunale di Bolzano","Teatro Sociale"}
                if source_key=="haydn-rolling-opera" else {default_venue})
+    if source_key=="verdi-trieste-season-2026-27":
+        permitted={"Teatro Lirico Giuseppe Verdi","Sala Victor de Sabata"}
     if source_key=="vicenza-olimpico-rolling-opera":
         permitted={"Teatro Olimpico","Villa Pisani Bonetti"}
     if source_key=="festival-verdi-rolling":
@@ -664,6 +666,52 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             or (urlsplit(url).hostname!=urlsplit(source["official_url"]).hostname
                 and not municipal_spoleto)):
             issues.append({"candidate_id":cid,"reason":"unsupported_or_untrusted_source"})
+            continue
+        from opera_atlas import trieste_hansel_reduction as family
+        if key==family.SOURCE and url==family.URL:
+            # This exact adaptation belongs to the existing Humperdinck work,
+            # not a new composition. Both calendars have 13 unique slots.
+            if not family.verified_rows(item.get("event_facts")):
+                issues.append({"candidate_id":cid,"reason":"trieste_adaptation_requires_fresh_complete_evidence"})
+                continue
+            existing=[p for p in next_facts["productions"] if p["source_url"]==url]
+            if existing:
+                if (len(existing)!=1 or existing[0]["title"]!=family.TITLE
+                    or existing[0]["composer"]!=family.COMPOSER or existing[0]["venue"]!=family.VENUE
+                    or sorted(map(tuple,existing[0]["dates"]))!=list(family.SLOTS)):
+                    issues.append({"candidate_id":cid,"reason":"trieste_adaptation_existing_conflict"})
+                continue
+            matches=[w for w in next_registry["works"].values()
+                     if (w["title"],w["composer"])==(family.TITLE,family.COMPOSER)]
+            if len(matches)!=1 or any(p["municipality"]=="Trieste" and p["venue"]==family.VENUE
+                    and p["title"]==family.TITLE and p["composer"]==family.COMPOSER
+                    for p in next_facts["productions"]):
+                issues.append({"candidate_id":cid,"reason":"trieste_adaptation_identity_conflict"})
+                continue
+            work=matches[0]
+            stage_key="auto-"+hashlib.sha256((key+"|"+url).encode()).hexdigest()[:16]
+            if stage_key in next_registry["stagings"] or any(k.startswith(stage_key+"|") for k in next_registry["performances"]):
+                issues.append({"candidate_id":cid,"reason":"trieste_adaptation_id_collision"})
+                continue
+            city,venue,known_venue=verified_venue(key,item["event_facts"],next_registry)
+            v=ensure_venue(next_registry,city,venue,known_venue)
+            product={"key":stage_key,"title":family.TITLE,"composer":family.COMPOSER,
+                     "municipality":city,"region":v["region"],"venue":venue,"source_url":url,
+                     "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION,
+                     "dates":[list(slot) for slot in family.SLOTS]}
+            sid=next_id(next_registry["stagings"],"oa-s-")
+            next_registry["stagings"][stage_key]={"id":sid,"work_id":work["id"],"venue_id":v["id"],
+                "slug":work["slug"],"source_url":url,"season":season_from_source(key,url,dict(family.SLOTS)),
+                "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION}
+            from scripts.build_verified_catalog import replica_registry_key
+            for day,hour in family.SLOTS:
+                pk=replica_registry_key(product,day,hour)
+                next_registry["performances"][pk]={"id":f"oa-r-{_next_replica_id(next_registry):06d}",
+                    "staging_id":sid,"original_date":day,"source_url":url}
+            next_facts["productions"].append(product)
+            approved.add(url)
+            created_stagings+=1
+            created_recite+=len(family.SLOTS)
             continue
         # A previously published same-day double slot is already complete.
         # The known-work pass must not misreport it as an ambiguous single
