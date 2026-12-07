@@ -107,16 +107,43 @@ class FetchTests(unittest.TestCase):
                                 network_enabled=True,opener=opener)
         self.assertEqual(opener.calls,[SOURCE+"robots.txt",URL])
 
-    def test_unexpected_success_response_status_is_preserved(self):
+    def test_unexpected_response_status_is_preserved(self):
         class NonOkResponse(FakeOpener):
             def open(self,request,timeout=None):
                 if request.full_url==URL:
                     self.calls.append(request.full_url)
-                    return Response(self.html,status=202)
+                    return Response(self.html,status=203)
                 return super().open(request,timeout)
         with self.assertRaises(FetchUnavailable) as caught:
             fetch_official_html(self.conn,source_id=1,url=URL,
                                 network_enabled=True,opener=NonOkResponse())
+        self.assertEqual(caught.exception.status_code,203)
+
+    def test_http_202_html_is_returned_for_source_parser_validation(self):
+        class AcceptedHtml(FakeOpener):
+            def open(self,request,timeout=None):
+                if request.full_url==URL:
+                    self.calls.append(request.full_url)
+                    return Response(b"<html><a href='/opera'>Opera</a></html>",
+                                    status=202)
+                return super().open(request,timeout)
+        opener=AcceptedHtml()
+        result=fetch_official_html(self.conn,source_id=1,url=URL,
+                                   network_enabled=True,opener=opener)
+        self.assertIn("/opera",result.html)
+        self.assertEqual(opener.calls,[SOURCE+"robots.txt",URL])
+
+    def test_http_202_non_html_is_rejected_with_status(self):
+        class AcceptedJson(FakeOpener):
+            def open(self,request,timeout=None):
+                if request.full_url==URL:
+                    self.calls.append(request.full_url)
+                    return Response(b'{"status":"accepted"}',
+                                    content_type="application/json",status=202)
+                return super().open(request,timeout)
+        with self.assertRaises(FetchUnavailable) as caught:
+            fetch_official_html(self.conn,source_id=1,url=URL,
+                                network_enabled=True,opener=AcceptedJson())
         self.assertEqual(caught.exception.status_code,202)
 
     def test_transient_destination_failure_retries_once(self):
