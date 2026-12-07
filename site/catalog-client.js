@@ -57,7 +57,7 @@ window.OperaAtlasCatalog = (() => {
     return part[key];
   }
 
-  async function productionGroupMap(byStaging,base) {
+  async function productionGroupMap(byStaging,base,programEvents=[]) {
     const doc = await jsonFrom(base+"production-groups.json");
     if(doc.schema_version!==1||!Array.isArray(doc.groups)) throw Error("Invalid production groups");
     const map=new Map(), ids=new Set();
@@ -68,7 +68,9 @@ window.OperaAtlasCatalog = (() => {
       ids.add(group.id);
       for(const id of group.staging_ids){
         const staging=byStaging.get(id);
-        if(!staging || staging.work_id!==group.work_id || map.has(id))
+        const component=programEvents.flatMap(e=>e.program_components||[])
+          .find(c=>c.legacy_staging_id===id);
+        if((!staging && !component) || (staging||component).work_id!==group.work_id || map.has(id))
           throw Error("Conflicting production group");
         map.set(id,group.id);
       }
@@ -150,6 +152,8 @@ window.OperaAtlasCatalog = (() => {
           throw new Error("Invalid or duplicate program performance");
         ids.add(recita.id);byRoute.add(route+"|"+recita.local_date);
         out.push({id:recita.id,program_id:program.id,program_components:components,
+          legacy_performance_ids:recita.legacy_performance_ids||[],legacy_ids:recita.legacy_ids||[],
+          ...(recita.audience_note ? {audience_note:recita.audience_note} : {}),
           program_work_ids:components.filter(c=>c.work_id).map(c=>c.work_id),
           program_artwork:program.artwork?.source_url===program.source_url ? program.artwork : null,
           staging_id:program.id,staging_url:route,venue_id:venue.id,
@@ -157,7 +161,7 @@ window.OperaAtlasCatalog = (() => {
           venue:program.venue,municipality:program.municipality,region:program.region,
           venue_slug:venue.slug,city_slug:venue.city_slug,
           local_date:recita.local_date,starts_at:recita.starts_at,time_known:true,
-          status:"announced",sources:[program.source_url]});
+          status:"announced",sources:Array.isArray(program.source_urls)?program.source_urls:[program.source_url]});
       }
     }
     return out;
@@ -183,7 +187,6 @@ window.OperaAtlasCatalog = (() => {
     if (byWork.size !== works.length || byVenue.size !== venues.length
         || byStaging.size !== stagings.length) throw new Error("Duplicate canonical IDs");
     let groups=new Map(), groupWarning=null;
-    try{groups=await productionGroupMap(byStaging,base);}catch{groupWarning="Alcune produzioni condivise potrebbero apparire separate per teatro.";}
     const ids = new Set();
     const performances = recite.map(item => {
       if (ids.has(item.id)) throw new Error("Duplicate performance ID");
@@ -210,6 +213,12 @@ window.OperaAtlasCatalog = (() => {
       };
     });
     const programs=await programPerformances(base,byWork,byVenue,performances);
+    try{
+      groups=await productionGroupMap(byStaging,base,programs);
+      for(const event of performances)event.production_group_id=groups.get(event.staging_id)||null;
+      for(const event of programs)event.production_group_ids=[...new Set(
+        event.program_components.map(c=>groups.get(c.legacy_staging_id)).filter(Boolean))];
+    }catch{groupWarning="Alcune produzioni condivise potrebbero apparire separate per teatro.";}
     return {schema_version:1,works,performances:[...performances,...programs],
       source:"github",reviewed_on:manifest.reviewed_on,warning:groupWarning};
   }
