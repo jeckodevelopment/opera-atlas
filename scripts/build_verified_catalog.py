@@ -63,6 +63,13 @@ APPROVED_PAGES = {
 # Exact evidence URLs are reviewed manually against the specific showtime.
 # These are facts from the theatre/municipality, NOT crawler permissions.
 TIME_EVIDENCE_URLS = {
+    "lombardia-death-venice-brescia": {
+        "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914",
+    },
+    "lombardia-turandot-brescia": {
+        "https://www.comune.brescia.it/it/eventi/2519557",
+        "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2519702",
+    },
     "lombardia-turandot-como": {"https://teatrosocialecomo.it/spettacoli/turandot-2/"},
     "lombardia-ballo-cremona": {"https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"},
     "lombardia-italiana-como": {

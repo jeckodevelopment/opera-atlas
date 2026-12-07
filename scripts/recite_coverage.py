@@ -139,6 +139,12 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
             source_key = page.get("source_key") or ""
             city = fact.get("municipality") or fact.get("city") or ""
             key = None
+            # Historical TCBO checkpoints used the short venue label.
+            # Apply exactly the same source-bound normalization as acquisition.
+            if source_key in ("bologna-comunale-opera-2026", "bologna-comunale-opera-2027"):
+                from opera_atlas.bologna_detail_parser import normalize_event_fact
+                fact = normalize_event_fact(fact)
+                venue = fact["venue"]
             resolved = verified_venue(source_key, [fact], registry)
             if resolved:
                 resolved_city, resolved_name, record = resolved

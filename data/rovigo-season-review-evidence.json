@@ -4,7 +4,7 @@
   "venue": "Teatro Sociale",
   "season": "2026/27",
   "status": "review_only_not_for_publication",
-  "note": "The official Comune-authored Art Bonus record corroborates repertoire identity and genre, but does not establish ordinary performance date/time evidence. Secondary reporting is review-only until exact first-party booking rows are acquired. The Menotti/Bernstein double bill is one ticketed programme.",
+  "note": "The official Comune-authored Art Bonus record corroborates repertoire identity and genre, but does not establish ordinary performance date/time evidence. Secondary reporting is review-only until exact first-party booking rows are acquired. The Menotti/Bernstein double bill is one ticketed programme. Audit 2026-12-07: the regional cultural portal and performing orchestra corroborate the two remaining public programmes with exact times; this review-only record does not claim acquisition of the municipal booking HTML or authorize automatic crawling. School sessions are excluded explicitly.",
   "programmes": [
     {
       "title": "Pagliacci",
@@ -27,21 +27,40 @@
         "2026-11-26",
         "2026-11-28"
       ],
-      "performance_times": null,
-      "secondary_source_url": "https://www.rovigo.news/teatro-sociale-presentata-la-stagione-2026-27-oltre-60-alzate-di-sipario-a-rovigo/",
-      "verified_official_performance_evidence": false
+      "performance_times": [
+        "20:30",
+        "18:00"
+      ],
+      "secondary_source_url": "https://www.rovigo.news/il-barocco-veneziano-conquista-il-ridotto-del-teatro-sociale-arriva-pimpinone-di-albinoni/",
+      "verified_official_performance_evidence": false,
+      "institutional_schedule_url": "https://www.culturaveneto.it/spettacoli/musica/c5282fa0-ff94-45e4-aeb5-d46e2ab956d6",
+      "actual_venue": "Ridotto del Teatro Sociale",
+      "publication_blocker": "separate_canonical_venue_and_work_identity_required"
     },
     {
       "title": "The Telephone / Trouble in Tahiti",
       "composer": null,
       "performance_dates": [
-        "2026-12-11",
-        "2026-12-12",
         "2026-12-13"
       ],
-      "performance_times": null,
-      "secondary_source_url": "https://www.apemusicale.it/joomla/it/news/85-news2026/17709-rovigo-la-stagione-2026-27-del-teatro-sociale",
-      "verified_official_performance_evidence": false
+      "performance_times": [
+        "16:00"
+      ],
+      "secondary_source_url": "https://www.rovigo.news/il-teatro-sociale-accosta-menotti-e-bernstein-in-scena-the-telephone-e-trouble-in-tahiti/",
+      "verified_official_performance_evidence": false,
+      "performing_partner_schedule_url": "https://www.filarmoniaveneta.it/evento/the-telephone-%C2%B7-trouble-in-tahiti/",
+      "actual_venue": "Teatro Sociale",
+      "excluded_school_sessions": [
+        {
+          "date": "2026-12-11",
+          "time": "11:00"
+        },
+        {
+          "date": "2026-12-12",
+          "time": "11:00"
+        }
+      ],
+      "publication_blocker": "composite_program_promotion_required"
     },
     {
       "title": "La traviata",
@@ -86,5 +105,6 @@
     "La traviata",
     "Aida",
     "La Cenerentola"
-  ]
+  ],
+  "audit_reviewed_on": "2026-12-07"
 }

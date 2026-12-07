@@ -120,5 +120,24 @@ class ReciteCoverageTests(unittest.TestCase):
         self.assertEqual(rows["Rovigo"]["published"], 1)
 
 
+    def test_bologna_legacy_source_label_matches_canonical_venue(self):
+        published = {"reviewed_on": "x", "productions": [
+            {"venue": "Teatro Comunale di Bologna", "municipality": "Bologna",
+             "region": "Emilia-Romagna", "dates": [["2027-01-01", "20:00"]]},
+            {"venue": "Teatro Auditorium Manzoni", "municipality": "Bologna",
+             "region": "Emilia-Romagna", "dates": [["2027-01-02", "20:00"]]}]}
+        evidence = {"evidence": [
+            {"source_key": "bologna-comunale-opera-2027", "event_facts": [
+                {"venue": "Teatro Comunale", "date": "2027-01-01",
+                 "starts_at": "2027-01-01T20:00:00+01:00"},
+                {"venue": "Teatro Auditorium Manzoni", "date": "2027-01-02",
+                 "starts_at": "2027-01-02T20:00:00+01:00"}]}]}
+        rows = detect(published, evidence)["venues"]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual((row["published"], row["found"], row["missing"]), (1, 1, 0))
+            self.assertEqual(row["independent_observations"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -289,3 +289,19 @@ Restano da lavorare distintamente *Pimpinone* al **Ridotto** (sede
 non intercambiabile con la sala principale) e il dittico
 *The Telephone / Trouble in Tahiti*: l'11 e il 12 dicembre
 sono sessioni scolastiche, la sola recita pubblica è il 13 dicembre.
+
+
+## Audit del 7 dicembre 2026
+
+Il portale istituzionale Cultura Veneto conferma *Pimpinone* al Ridotto
+del Teatro Sociale, 26 novembre ore 20:30 e 28 novembre ore 18:00:
+https://www.culturaveneto.it/spettacoli/musica/c5282fa0-ff94-45e4-aeb5-d46e2ab956d6 .
+L'Orchestra Regionale Filarmonia Veneta, interprete del dittico
+*The Telephone / Trouble in Tahiti*, conferma una sola recita pubblica,
+13 dicembre ore 16:00, e due sessioni TeatroRagazzi l'11 e il 12 dicembre:
+https://www.filarmoniaveneta.it/evento/the-telephone-%C2%B7-trouble-in-tahiti/ .
+Il registro di revisione conserva i tre orari pubblici e separa le sessioni
+scolastiche. Non è stato acquisito l'HTML municipale e non si estendono
+le autorizzazioni di crawling. La pubblicazione delle tre recite rimane
+aperta: occorrono la sede canonica del Ridotto, l'identità editoriale di
+Pimpinone e la promozione del dittico come programma composto.
