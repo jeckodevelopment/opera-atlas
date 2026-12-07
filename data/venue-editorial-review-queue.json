@@ -1,1 +1,1 @@
-{"count":0,"purpose":"nonblocking_verified_venue_editorial","schema_version":1,"venues":[]}
+{"count":1,"purpose":"nonblocking_verified_venue_editorial","schema_version":1,"venues":[{"city":"Trieste","missing":["editorial_profile","verified_address","venue_history","licensed_photo"],"name":"Sala Victor de Sabata","route_slug":"trieste/sala-victor-de-sabata","source_urls":["https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"],"status":"editorial_review_pending","venue_id":"oa-v-000075"}]}
