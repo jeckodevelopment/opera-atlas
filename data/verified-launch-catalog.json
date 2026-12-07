@@ -9920,6 +9920,71 @@
           "20:00"
         ]
       ]
+    },
+    {
+      "key": "auto-687b2ad1492a3b96",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "venue": "Sala Victor de Sabata",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
+      "production_title": "La fiaba di Hänsel e Gretel",
+      "version_label": "Riduzione in un atto di Andrea Binetti; nuova orchestrazione di Matteo Boischio",
+      "dates": [
+        [
+          "2027-01-30",
+          "11:00"
+        ],
+        [
+          "2027-01-30",
+          "18:00"
+        ],
+        [
+          "2027-01-31",
+          "17:00"
+        ],
+        [
+          "2027-02-02",
+          "11:00"
+        ],
+        [
+          "2027-02-03",
+          "11:00"
+        ],
+        [
+          "2027-02-11",
+          "11:00"
+        ],
+        [
+          "2027-02-12",
+          "11:00"
+        ],
+        [
+          "2027-02-13",
+          "11:00"
+        ],
+        [
+          "2027-02-16",
+          "11:00"
+        ],
+        [
+          "2027-02-16",
+          "18:00"
+        ],
+        [
+          "2027-02-19",
+          "11:00"
+        ],
+        [
+          "2027-02-19",
+          "17:30"
+        ],
+        [
+          "2027-02-20",
+          "11:00"
+        ]
+      ]
     }
   ]
 }

@@ -1569,6 +1569,14 @@
       "name": "Circo Massimo",
       "city": "Roma",
       "region": "Lazio"
+    },
+    "Trieste|Sala Victor de Sabata": {
+      "id": "oa-v-000075",
+      "slug": "sala-victor-de-sabata",
+      "city_slug": "trieste",
+      "name": "Sala Victor de Sabata",
+      "city": "Trieste",
+      "region": "Friuli-Venezia Giulia"
     }
   },
   "stagings": {
@@ -4537,6 +4545,16 @@
       "slug": "la-piccola-cubana",
       "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
       "season": "2026"
+    },
+    "auto-687b2ad1492a3b96": {
+      "id": "oa-s-000377",
+      "work_id": "oa-w-000057",
+      "venue_id": "oa-v-000075",
+      "slug": "hansel-und-gretel",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
+      "season": "2027",
+      "production_title": "La fiaba di Hänsel e Gretel",
+      "version_label": "Riduzione in un atto di Andrea Binetti; nuova orchestrazione di Matteo Boischio"
     }
   },
   "performances": {
@@ -13290,6 +13308,84 @@
       "staging_id": "oa-s-000376",
       "original_date": "2026-05-21",
       "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+    },
+    "auto-687b2ad1492a3b96|2027-01-30|11:00": {
+      "id": "oa-r-001486",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-01-30",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-01-30|18:00": {
+      "id": "oa-r-001487",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-01-30",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-01-31": {
+      "id": "oa-r-001488",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-01-31",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-02": {
+      "id": "oa-r-001489",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-02",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-03": {
+      "id": "oa-r-001490",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-03",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-11": {
+      "id": "oa-r-001491",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-11",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-12": {
+      "id": "oa-r-001492",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-12",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-13": {
+      "id": "oa-r-001493",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-13",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-16|11:00": {
+      "id": "oa-r-001494",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-16",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-16|18:00": {
+      "id": "oa-r-001495",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-16",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-19|11:00": {
+      "id": "oa-r-001496",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-19",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-19|17:30": {
+      "id": "oa-r-001497",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-19",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-687b2ad1492a3b96|2027-02-20": {
+      "id": "oa-r-001498",
+      "staging_id": "oa-s-000377",
+      "original_date": "2027-02-20",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
     }
   },
   "reserved_works": {

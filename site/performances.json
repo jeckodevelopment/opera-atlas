@@ -13806,6 +13806,24 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-01-30:11:00",
+      "starts_at": "2027-01-30T11:00:00+01:00",
+      "local_date": "2027-01-30",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:regio-edgar-2027:2027-01-30",
       "starts_at": "2027-01-30T15:00:00+01:00",
       "local_date": "2027-01-30",
@@ -13839,6 +13857,24 @@
       "longitude": null,
       "sources": [
         "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-01-30:18:00",
+      "starts_at": "2027-01-30T18:00:00+01:00",
+      "local_date": "2027-01-30",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
@@ -14076,6 +14112,24 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-01-31",
+      "starts_at": "2027-01-31T17:00:00+01:00",
+      "local_date": "2027-01-31",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:auto-073615054167b041:2027-01-31",
       "starts_at": "2027-01-31T18:00:00+01:00",
       "local_date": "2027-01-31",
@@ -14091,6 +14145,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-02",
+      "starts_at": "2027-02-02T11:00:00+01:00",
+      "local_date": "2027-02-02",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
@@ -14181,6 +14253,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazioneteatrococcia.it/stagione-27-rigoletto.html"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-03",
+      "starts_at": "2027-02-03T11:00:00+01:00",
+      "local_date": "2027-02-03",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
@@ -14562,6 +14652,24 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-11",
+      "starts_at": "2027-02-11T11:00:00+01:00",
+      "local_date": "2027-02-11",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:massimo-macbeth-2027:2027-02-11",
       "starts_at": "2027-02-11T19:00:00+01:00",
       "local_date": "2027-02-11",
@@ -14634,6 +14742,24 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-12",
+      "starts_at": "2027-02-12T11:00:00+01:00",
+      "local_date": "2027-02-12",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:auto-38153086f06a94fc:2027-02-12",
       "starts_at": "2027-02-12T18:00:00+01:00",
       "local_date": "2027-02-12",
@@ -14703,6 +14829,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-13",
+      "starts_at": "2027-02-13T11:00:00+01:00",
+      "local_date": "2027-02-13",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
@@ -14886,6 +15030,24 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-16:11:00",
+      "starts_at": "2027-02-16T11:00:00+01:00",
+      "local_date": "2027-02-16",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:auto-6ad3d8aa3ac55b14:2027-02-16",
       "starts_at": "2027-02-16T17:30:00+01:00",
       "local_date": "2027-02-16",
@@ -14901,6 +15063,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatromassimobellini.it/eventi/carmen-2026/"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-16:18:00",
+      "starts_at": "2027-02-16T18:00:00+01:00",
+      "local_date": "2027-02-16",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
@@ -15066,6 +15246,42 @@
       ]
     },
     {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-19:11:00",
+      "starts_at": "2027-02-19T11:00:00+01:00",
+      "local_date": "2027-02-19",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-19:17:30",
+      "starts_at": "2027-02-19T17:30:00+01:00",
+      "local_date": "2027-02-19",
+      "time_known": true,
+      "time_label": "17:30",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+      ]
+    },
+    {
       "id": "curated:auto-6ad3d8aa3ac55b14:2027-02-19",
       "starts_at": "2027-02-19T17:30:00+01:00",
       "local_date": "2027-02-19",
@@ -15171,6 +15387,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2026-2027/opera/la-boheme.html"
+      ]
+    },
+    {
+      "id": "curated:auto-687b2ad1492a3b96:2027-02-20",
+      "starts_at": "2027-02-20T11:00:00+01:00",
+      "local_date": "2027-02-20",
+      "time_known": true,
+      "time_label": "11:00",
+      "status": "announced",
+      "title": "Hänsel und Gretel",
+      "composer": "Engelbert Humperdinck",
+      "venue": "Sala Victor de Sabata",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
       ]
     },
     {
