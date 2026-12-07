@@ -264,6 +264,12 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertIn("modena-teatro-opera-2026-27",modena["other_successful_official_sources"])
         self.assertEqual(by_key["napoli-san-carlo-rolling-opera"]["scan_classification"],
                          "access_blocked")
+        self.assertEqual(classify_index_scan({"status":"unavailable_or_invalid",
+                          "diagnostic":"official_http_access_denied",
+                          "http_status":403}),"access_blocked")
+        self.assertEqual(classify_index_scan({"status":"unavailable_or_invalid",
+                          "diagnostic":"official_http_rate_limited",
+                          "http_status":429}),"rate_limited")
         self.assertEqual(by_key["salerno-verdi-rolling-opera"]["scan_classification"],
                          "parser_or_source_validation_failed")
         self.assertEqual(classify_index_scan({"status":"success",
