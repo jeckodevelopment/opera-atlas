@@ -986,6 +986,22 @@
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/960px-Wolfgang-amadeus-mozart_1.jpg",
       "verified": true,
       "wikidata_id": "Q254"
+    },
+    "oa-c-000073": {
+      "alt": "Ritratto di Cristian Carrara",
+      "author": "Cristian Carrara",
+      "commons_file": "Cristian Carrara.jpeg",
+      "credit": "Cristian Carrara — Wikimedia Commons — CC-BY-SA-4.0",
+      "identity_evidence": "wikidata_p18",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed_on": "2026-12-07",
+      "rights_categories": [],
+      "rights_evidence": "commons_license_metadata",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cristian_Carrara.jpeg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg",
+      "verified": true,
+      "wikidata_id": "Q21207479"
     }
   },
   "schema_version": 1
