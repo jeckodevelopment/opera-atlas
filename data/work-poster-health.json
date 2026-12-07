@@ -5,34 +5,17 @@
   "last_network_run_at": "2026-12-07T22:43:06+00:00",
   "last_network_checked_pages": 0,
   "total_works": 154,
-  "covered_works": 151,
+  "covered_works": 152,
   "images_by_kind": {
-    "archival_work_image": 119,
-    "official_civic_production_image": 2,
-    "official_coproduction_poster": 3,
-    "official_original_work_artwork": 11,
+    "archival_work_image": 120,
     "official_production_image": 14,
     "ticketing_event_artwork": 1,
+    "official_coproduction_poster": 3,
+    "official_original_work_artwork": 11,
+    "official_civic_production_image": 2,
     "verified_historical_theatre_poster": 1
   },
   "residual": [
-    {
-      "work_id": "oa-w-000150",
-      "candidate_urls": [
-        "https://www.liricocagliari.it/evento/figlie-di-maggio/"
-      ],
-      "attempts": [
-        {
-          "retry_after": "2026-12-09",
-          "policy_version": 4,
-          "work_id": "oa-w-000150",
-          "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
-          "last_attempt": "2026-12-07",
-          "reason": "no_suitable_official_poster"
-        }
-      ],
-      "status": "pending_source_review"
-    },
     {
       "work_id": "oa-w-000151",
       "candidate_urls": [
@@ -70,20 +53,14 @@
   ],
   "checked_pages": 0,
   "official_images": 14,
-  "archival_images": 119,
+  "archival_images": 120,
   "editorial_fallbacks": 0,
-  "missing_images": 3,
+  "missing_images": 2,
   "missing_work_ids": [
-    "oa-w-000150",
     "oa-w-000151",
     "oa-w-000154"
   ],
   "missing_works": [
-    {
-      "work_id": "oa-w-000150",
-      "title": "Figlie di maggio",
-      "composer": "Cristian Carrara"
-    },
     {
       "work_id": "oa-w-000151",
       "title": "La piccola Cubana",

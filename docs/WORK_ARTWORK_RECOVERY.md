@@ -20,3 +20,7 @@ Non sono previsti placeholder inventati. La copertura del feed non equivale alla
 python -m unittest tests.test_work_posters tests.test_work_artwork_recovery -v
 python -m scripts.publish_work_posters --check
 ```
+
+## 7 dicembre 2026 — Figlie di maggio
+
+Su indicazione editoriale, in assenza di una locandina o foto di scena con diritti verificati, la scheda usa un documento d'archivio pertinente al soggetto: il bando del 19 agosto 1918 per l'assunzione di 100 sigaraie della Manifattura Tabacchi di Cagliari, Archivio di Stato di Cagliari, Fondo Manifattura Tabacchi (SAN IMG-00001416). Il [teatro conferma](https://www.liricocagliari.it/figlie-di-maggio-unopera-lirica-per-cagliari-e-per-tutta-la-sardegna/) che le sigaraie della Manifattura sono protagoniste dei moti del 1906 rappresentati nell'opera. Il [documento](https://commons.wikimedia.org/wiki/File:Manifattura_dei_tabacchi_di_Cagliari,_bando_di_concorso_per_l%27assunzione_di_100_sigaraie,_19_agosto_1918_-_san_dl_SAN_IMG-00001416.jpg) è contrassegnato Public Domain Mark 1.0; la data del bando è distinta dalla data dei moti. L'attribuzione e il testo alternativo esplicitano che non è la locandina né una fotografia della produzione. Il materiale autentico della produzione, una volta verificato, potrà sostituirlo con una revisione editoriale. La copertura del manifest sale di una unità; disponibilità sul sito da verificare separatamente. La ricerca delle altre copertine continua nella #1039.

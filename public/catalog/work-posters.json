@@ -1332,6 +1332,15 @@
       "credit": "Kuzma Petrov-Vodkin (dipinto, 1922); fotografia di Sailko, Wikimedia Commons",
       "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
     },
+    "oa-w-000150": {
+      "work_id": "oa-w-000150",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Manifattura_dei_tabacchi_di_Cagliari%2C_bando_di_concorso_per_l'assunzione_di_100_sigaraie%2C_19_agosto_1918_-_san_dl_SAN_IMG-00001416.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Manifattura_dei_tabacchi_di_Cagliari%2C_bando_di_concorso_per_l'assunzione_di_100_sigaraie%2C_19_agosto_1918_-_san_dl_SAN_IMG-00001416.jpg",
+      "alt": "Documento storico di contesto per Figlie di maggio: bando per 100 sigaraie della Manifattura Tabacchi di Cagliari, 19 agosto 1918; non è una locandina né una fotografia della produzione del 2026.",
+      "credit": "Archivio di Stato di Cagliari, Fondo Manifattura Tabacchi, SAN IMG-00001416 / ICAR, Wikimedia Commons; autore della riproduzione non indicato.",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
     "oa-w-000152": {
       "work_id": "oa-w-000152",
       "kind": "archival_work_image",
@@ -1352,7 +1361,6 @@
     }
   },
   "missing_work_ids": [
-    "oa-w-000150",
     "oa-w-000151",
     "oa-w-000154"
   ]
