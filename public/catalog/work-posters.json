@@ -1331,13 +1331,29 @@
       "alt": "Ritratto di Anna Achmatova, dipinto di Kuzma Petrov-Vodkin (1922), utilizzato dalla Scala nella presentazione di Anna A.; non fotografia dell’allestimento di Bolzano",
       "credit": "Kuzma Petrov-Vodkin (dipinto, 1922); fotografia di Sailko, Wikimedia Commons",
       "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "oa-w-000152": {
+      "work_id": "oa-w-000152",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/La_Fille_du_r%C3%A9giment.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_Fille_du_r%C3%A9giment.png",
+      "alt": "Litografia storica per La fille du régiment di Gaetano Donizetti, 1840; non allestimento in calendario",
+      "credit": "CV (sig.), Bibliothèque nationale de France, Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000153": {
+      "work_id": "oa-w-000153",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gaetano_Donizetti_-_Poliuto_-_titlepage_of_the_libretto_-_Naples_1848.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_-_Poliuto_-_titlepage_of_the_libretto_-_Naples_1848.png",
+      "alt": "Frontespizio storico del libretto di Poliuto di Gaetano Donizetti, Napoli 1848; non allestimento in calendario",
+      "credit": "Gaetano Donizetti e Salvadore Cammarano, libretto 1848, Internet Archive / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [
     "oa-w-000150",
     "oa-w-000151",
-    "oa-w-000152",
-    "oa-w-000153",
     "oa-w-000154"
   ]
 }

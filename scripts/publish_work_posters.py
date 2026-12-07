@@ -29,7 +29,7 @@ ARCHIVE=ROOT/"data"/"archival-work-images.json"
 MAX_PAGES=18
 RETRY_DAYS=2
 BLOCKED_RETRY_DAYS=7
-POSTER_POLICY_VERSION=3
+POSTER_POLICY_VERSION=4
 # Editorially generated placeholders are not a publishable opera image.
 # An image must represent the exact canonical work, with verified provenance.
 # Common image CDNs accepted only when the image URL is declared explicitly
@@ -239,6 +239,9 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
     if current.get("schema_version") not in (1,2) or not isinstance(current.get("posters"),dict):
         raise ValueError("invalid poster evidence")
     checks=current.get("checks",{}).copy()
+    previous_health=json.loads(HEALTH.read_text(encoding="utf-8")) if HEALTH.exists() else {}
+    def retry_key(wid,url):
+        return wid+"|"+url
     sources=canonical_sources()
     registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
     registry_works=(list(registry["works"].values())+
@@ -316,12 +319,14 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         for row in sources:
             slug,url,wid=row["slug"],row["source_url"],row["work_id"]
             if not network_enabled or wid in archive or wid in posters or checked>=max_pages:continue
-            previous=checks.get(url,{})
+            key=retry_key(wid,url)
+            previous=checks.get(key,{})
             until=previous.get("retry_after")
             if (previous.get("policy_version")==POSTER_POLICY_VERSION and
                     isinstance(until,str) and until>deadline.isoformat()):continue
             checked+=1
             retry_days=RETRY_DAYS
+            reason="no_suitable_official_poster"
             try:
                 if not network_enabled:raise AccessDenied("network disabled")
                 db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",
@@ -335,15 +340,18 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
                            for k,x in posters.items()):
                         raise ValueError("same promotional image already assigned to another opera")
                     posters[wid]={"work_id":wid,**found}
-                    outcomes.append({"slug":slug,"status":"verified_official_metadata"})
+                    reason="verified_official_metadata"
+                    outcomes.append({"slug":slug,"work_id":wid,"source_url":url,"status":reason})
                 else:
-                    outcomes.append({"slug":slug,"status":"no_suitable_official_poster"})
+                    outcomes.append({"slug":slug,"work_id":wid,"source_url":url,"status":reason})
             except (AccessDenied,FetchUnavailable,ValueError) as exc:
                 retry_days=BLOCKED_RETRY_DAYS if isinstance(exc,AccessDenied) else RETRY_DAYS
-                outcomes.append({"slug":slug,"status":"automatic_retry",
-                                 "reason":type(exc).__name__})
-            checks[url]={"retry_after":(deadline+timedelta(days=retry_days)).isoformat(),
-                         "policy_version":POSTER_POLICY_VERSION}
+                reason=type(exc).__name__
+                outcomes.append({"slug":slug,"work_id":wid,"source_url":url,"status":"automatic_retry",
+                                 "reason":reason})
+            checks[key]={"retry_after":(deadline+timedelta(days=retry_days)).isoformat(),
+                         "policy_version":POSTER_POLICY_VERSION,"work_id":wid,
+                         "source_url":url,"last_attempt":deadline.isoformat(),"reason":reason}
     finally:
         db.close()
     # Absence of verified media is not a failure of the canonical catalogue.
@@ -360,8 +368,22 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         "missing_work_ids":missing}
     _write_atomic(EVIDENCE,{"schema_version":2,"posters":posters,"checks":checks})
     _write_atomic(OUTPUT,manifest)
+    now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    kinds={kind:sum(item["kind"]==kind for item in manifest["works"].values())
+           for kind in sorted({item["kind"] for item in manifest["works"].values()})}
+    residual=[]
+    for wid in missing:
+        urls=sorted({row["source_url"] for row in sources if row["work_id"]==wid})
+        attempts=[checks[retry_key(wid,url)] for url in urls if retry_key(wid,url) in checks]
+        residual.append({"work_id":wid,"candidate_urls":urls,"attempts":attempts,
+                         "status":"review_required" if not urls else "pending_source_review"})
     _write_atomic(HEALTH,{"schema_version":1,
-        "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "checked_at":now,
+        "network_enabled":network_enabled,
+        "last_network_run_at":now if network_enabled else previous_health.get("last_network_run_at"),
+        "last_network_checked_pages":checked if network_enabled else previous_health.get("last_network_checked_pages"),
+        "total_works":len(registry_works),"covered_works":len(manifest["works"]),
+        "images_by_kind":kinds,"residual":residual,
         "checked_pages":checked,"official_images":sum(
             row["kind"]=="official_production_image" for row in manifest["works"].values()),
         "archival_images":sum(
@@ -371,7 +393,7 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         "missing_work_ids":missing,
         "missing_works":[{"work_id":wid,"title":by_id[wid]["title"],
                           "composer":by_id[wid]["composer"]} for wid in missing],
-        "outcomes":outcomes})
+        "outcomes":outcomes if network_enabled else previous_health.get("outcomes",[])})
     return manifest
 
 def check()->None:

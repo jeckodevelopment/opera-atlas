@@ -1,7 +1,7 @@
 name: Publish Atlas integration index
 on:
   workflow_run:
-    workflows: ["Refresh public Opera Atlas catalog", "Refresh composer portraits", "Publish cached verified Opera Atlas recite"]
+    workflows: ["Refresh public Opera Atlas catalog", "Refresh composer portraits", "Publish cached verified Opera Atlas recite", "Refresh Atlas work artwork"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
