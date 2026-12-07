@@ -177,6 +177,38 @@
           "https://www.boosey.com/pages/opera/moredetails?musicid=26444"
         ]
       }
+    },
+    {
+      "title": "The Telephone",
+      "composer": "Gian Carlo Menotti",
+      "synopsis": "Ben vorrebbe chiedere a Lucy di sposarlo, ma le continue telefonate della ragazza interrompono ogni tentativo. Prima di partire trova il modo di dichiararsi chiamandola a sua volta al telefono.",
+      "history": {
+        "librettist": "Gian Carlo Menotti",
+        "premiere_year": 1947,
+        "premiere_date": "1947-02-18",
+        "premiere_venue": "Heckscher Theater",
+        "premiere_city": "New York",
+        "sources": [
+          "https://www.ibdb.com/broadway-production/the-telephone-the-medium-1549",
+          "https://www.themorgan.org/music-manuscripts-and-printed-music/222451"
+        ]
+      }
+    },
+    {
+      "title": "Trouble in Tahiti",
+      "composer": "Leonard Bernstein",
+      "synopsis": "Sam e Dinah vivono in una periferia americana apparentemente ideale, ma il loro matrimonio è in crisi. Tra impegni quotidiani, sogni e un film esotico, cercano senza successo un autentico dialogo.",
+      "history": {
+        "librettist": "Leonard Bernstein",
+        "premiere_year": 1952,
+        "premiere_date": "1952-06-12",
+        "premiere_venue": "Brandeis University",
+        "premiere_city": "Waltham",
+        "sources": [
+          "https://www.leonardbernstein.com/works/view/32/trouble-in-tahiti",
+          "https://www.boosey.com/pages/opera/moredetails?musicid=2098"
+        ]
+      }
     }
   ]
 }

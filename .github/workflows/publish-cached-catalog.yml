@@ -82,6 +82,8 @@ jobs:
           python -m scripts.catalog_finalize --profile preflight-check-cached
       - name: Quarantine falsely attributed Petruzzelli stage IDs
         run: python -m scripts.repair_petruzzelli_mixed_program
+      - name: Replay reviewed Rovigo public schedules
+        run: python -m scripts.apply_rovigo_public_reviewed
       - name: Promote stored official evidence for already verified works
         run: python -m scripts.publish_cached_known
       - name: Complete source-verified new works from cached evidence
@@ -98,6 +100,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/verified-launch-catalog.json data/identity-registry.json data/auto-source-urls.json data/verified-time-evidence.json site/work-synopses.json site/work-history.json site/performances.json public/catalog/v2/ public/catalog/work-editorial.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/venue-directory.json
           git add data/work-poster-evidence.json data/work-poster-health.json data/autonomous-catalogue-health.json public/catalog/work-posters.json public/catalog/programs.json
+          git add data/candidate-detail-evidence.json public/catalog/candidate-detail-evidence.json
           git add data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json public/catalog/work-identity-review.json data/auto-work-intelligence-health.json
           if git diff --cached --quiet; then
             echo "deferred=false" >> "$GITHUB_OUTPUT"

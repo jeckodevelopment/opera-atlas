@@ -305,3 +305,30 @@ scolastiche. Non è stato acquisito l'HTML municipale e non si estendono
 le autorizzazioni di crawling. La pubblicazione delle tre recite rimane
 aperta: occorrono la sede canonica del Ridotto, l'identità editoriale di
 Pimpinone e la promozione del dittico come programma composto.
+
+
+## Promozione delle tre recite pubbliche revisionate
+
+La decisione del 7 dicembre è riprodotta da
+`scripts.apply_rovigo_public_reviewed`, invocato sia dal refresh nazionale
+sia dal publisher offline. I due URL comunali esatti, rispettivamente
+`/teatrosociale/dettaglio-teatro/eventi/pimpinone` e
+`/teatrosociale/dettaglio-teatro/eventi/the-telephone`, sono documentati
+dalle fonti che rimandano al Comune; non si dichiara di aver scaricato il
+loro HTML. Il digest riguarda la decisione editoriale. Le fonti effettive
+sono registrate nel campo `corroboration.schedule_source_url` e il dittico
+espone anche la fonte dell'orchestra nel feed dei programmi.
+La verifica mantiene il repertorio istituzionale Art Bonus e rifiuta
+orari o sedi differenti, componenti incoerenti e sessioni TeatroRagazzi.
+
+Il promotore centrale assegna un ID distinto al Ridotto e all'intermezzo
+di Tomaso Albinoni, con libretto di Pietro Pariati e prima veneziana del
+1708 documentata da Corago e Teatro La Fenice. Il giorno esatto della
+prima non viene affermato a causa di fonti discordanti. Il dittico conserva
+due componenti editoriali e una sola recita pubblica; nessuna opera
+composita artificiale e nessun ID di opera inventato per le componenti.
+
+Verifica: `python -m unittest tests.test_rovigo_public_reviewed -v`.
+La pubblicazione effettiva va controllata dopo il merge nel catalogo,
+nel feed dei programmi e nella diagnostica, senza confondere il solo
+superamento dei test con il completamento dell'acquisizione.

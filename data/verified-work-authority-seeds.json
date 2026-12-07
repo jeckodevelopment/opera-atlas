@@ -1383,6 +1383,23 @@
           "https://corago.unibo.it/opera/Z000002155"
         ]
       }
+    },
+    {
+      "source_key": "rovigo-sociale-opera-2026-27",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "title": "Pimpinone",
+      "composer": "Tomaso Albinoni",
+      "synopsis": "Vespetta conquista la fiducia del ricco scapolo Pimpinone, entra al suo servizio e lo persuade a sposarla. Ottenuto il matrimonio, abbandona la docilità ostentata e rivendica la propria libertà, trasformando il rapporto in un continuo duello comico.",
+      "history": {
+        "librettist": "Pietro Pariati",
+        "premiere_year": 1708,
+        "premiere_venue": "Teatro San Cassiano",
+        "premiere_city": "Venezia",
+        "sources": [
+          "https://corago.unibo.it/opera/APC0003860",
+          "https://www.teatrolafenice.it/en/event/tomaso-albinoni-pimpinone/"
+        ]
+      }
     }
   ]
 }

@@ -133,6 +133,8 @@ class MultiWorkProgramTests(unittest.TestCase):
             ("l’azzardo per un figlio","claudio scannavini"),
             ("un mari à la porte","jacques offenbach"),
             ("la chatte métamorphosée en femme","jacques offenbach"),
+            ("the telephone","gian carlo menotti"),
+            ("trouble in tahiti","leonard bernstein"),
         }
         self.assertEqual(set(reviewed),expected)
         for profile in reviewed.values():

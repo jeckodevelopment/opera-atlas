@@ -132,8 +132,27 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
         source=approved.get(key)
         candidate=candidates_by_id.get(item.get("candidate_id"))
         url=item.get("source_url")
+        from scripts.apply_rovigo_public_reviewed import (
+            KEY as ROVIGO_KEY, PROGRAM_URL as ROVIGO_PROGRAM_URL, ORCHESTRA_URL,
+            ISSUER_URL, SCHOOL, HEADING, PARTS)
+        corroboration = item.get("corroboration") or {}
+        # The performing orchestra explicitly links the municipality event
+        # and supplies both credits and the sole general-public showtime.
+        reviewed_rovigo = (
+            key == ROVIGO_KEY and url == ROVIGO_PROGRAM_URL
+            and item.get("program_heading_source_url") == ORCHESTRA_URL
+            and item.get("program_heading") == HEADING
+            and item.get("program_components") == PARTS
+            and corroboration.get("issuer_url") == ISSUER_URL
+            and corroboration.get("schedule_source_url") == ORCHESTRA_URL
+            and corroboration.get("official_event_page_retrieved") is False
+            and corroboration.get("excluded_school_sessions") == SCHOOL
+            and item.get("event_facts") == [
+                {"event_title": part["title"], "composer": part["composer"],
+                 "venue": "Teatro Sociale", "date": "2026-12-13",
+                 "starts_at": "2026-12-13T16:00:00+01:00"} for part in PARTS])
         if (not source or not candidate or key not in VENUE_BY_SOURCE
-            or item.get("program_heading_source_url")!=url
+            or (item.get("program_heading_source_url")!=url and not reviewed_rovigo)
             or not isinstance(url,str) or not eligible(key,url)
             or urlsplit(url).hostname!=urlsplit(source["official_url"]).hostname):
             raise ValueError("unverified source or heading for composite program")
@@ -186,6 +205,8 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
             heading=item["program_heading"],source_key=key,source_url=url,
             candidate=candidate,detail=item,registry=registry,
             venue=venue,city=city,region=place["region"])
+        if reviewed_rovigo:
+            program["schedule_source_url"] = ORCHESTRA_URL
         for part in program["components"]:
             profile=reviewed_by_identity.get((normalized(part["title"]),
                                                normalized(part["composer"])))
