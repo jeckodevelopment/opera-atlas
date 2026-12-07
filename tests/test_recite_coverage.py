@@ -63,5 +63,62 @@ class ReciteCoverageTests(unittest.TestCase):
                          (0, 1, 0.0))
 
 
+    def test_homonyms_use_canonical_ids_and_source_specific_cities(self):
+        cities = ("Como", "Rovigo", "Bergamo", "Trento")
+        registry = {"venues": {}, "stagings": {}}
+        published = {"reviewed_on": "x", "productions": []}
+        for i, city in enumerate(cities):
+            venue_id = f"oa-v-{i:06d}"
+            registry["venues"][city + "|Teatro Sociale"] = {
+                "id": venue_id, "city": city, "name": "Teatro Sociale", "region": "x"}
+            registry["stagings"][city] = {"venue_id": venue_id}
+            published["productions"].append({
+                "key": city, "venue": "Teatro Sociale", "municipality": city,
+                "region": "x", "dates": [["2027-01-01", "20:00"]]})
+        evidence = {"evidence": [
+            {"source_key": source, "event_facts": [
+                {"venue": "Teatro Sociale", "date": "2027-01-01",
+                 "starts_at": "2027-01-01T20:00:00+01:00"},
+                {"venue": "Teatro Sociale", "date": "2027-01-02",
+                 "starts_at": "2027-01-02T20:00:00+01:00"}]}
+            for source in ("rovigo-sociale-opera-2026-27", "donizetti-opera-2026",
+                           "haydn-rolling-opera")]}
+        rows = {r["city"]: r for r in detect(published, evidence, registry=registry)["venues"]}
+        self.assertEqual(len(rows), 4)
+        for i, city in enumerate(cities):
+            self.assertEqual(rows[city]["venue_key"], f"oa-v-{i:06d}")
+            self.assertEqual(rows[city]["published"], 1)
+            self.assertEqual(rows[city]["missing"], 0 if city == "Como" else 1)
+
+    def test_ambiguous_evidence_is_not_assigned_to_homonym(self):
+        published = {"reviewed_on": "x", "productions": [
+            {"venue": "Teatro Verdi", "municipality": city, "region": "x",
+             "dates": [["2027-01-01", "20:00"]]} for city in ("Pisa", "Padova")]}
+        evidence = {"evidence": [{"source_key": "unknown-circuit",
+            "event_facts": [{"venue": "Teatro Verdi", "date": "2027-01-01",
+                             "starts_at": "2027-01-01T20:00:00+01:00"}]}]}
+        rows = detect(published, evidence)["venues"]
+        self.assertEqual(len(rows), 3)
+        unresolved = next(r for r in rows if r["city"] is None)
+        self.assertEqual(unresolved["scope"], "unresolved_venue_identity")
+        self.assertEqual((unresolved["published"], unresolved["missing"]), (0, 1))
+        self.assertTrue(all(r["independent_observations"] == 0 for r in rows if r["city"]))
+
+    def test_composite_and_alias_match_only_same_city(self):
+        published = {"reviewed_on": "x", "productions": [
+            {"venue": "Teatro Sociale", "municipality": "Rovigo", "region": "Veneto",
+             "dates": [["2027-01-01", "20:00"]]},
+            {"venue": "Teatro Sociale di Mantova", "municipality": "Mantova", "region": "Lombardia",
+             "dates": [["2027-01-01", "20:00"]]}]}
+        programs = {"programs": [{"venue": "Teatro Sociale", "municipality": "Mantova",
+            "region": "Lombardia", "performances": [
+                {"local_date": "2027-01-01", "starts_at": "2027-01-01T20:00:00+01:00"},
+                {"local_date": "2027-01-02", "starts_at": "2027-01-02T20:00:00+01:00"}]}]}
+        rows = {r["city"]: r for r in detect(published, {"evidence": []}, programs)["venues"]}
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows["Mantova"]["published"], 2)
+        self.assertEqual(rows["Rovigo"]["published"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
