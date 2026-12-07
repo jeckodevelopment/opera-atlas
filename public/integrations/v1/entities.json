@@ -10053,6 +10053,20 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000021"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000377",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Sala Victor de Sabata",
+      "title": "Hänsel und Gretel",
+      "type": "production",
+      "url": "https://opera.plus/atlas/trieste/sala-victor-de-sabata/hansel-und-gretel/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -10864,8 +10878,19 @@
       "title": "Circo Massimo",
       "type": "theatre",
       "url": "https://opera.plus/atlas/roma/circo-massimo/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000075",
+      "image": null,
+      "subtitle": "Trieste",
+      "title": "Sala Victor de Sabata",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/trieste/sala-victor-de-sabata/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "6eddb69b9eb1b89c3b263a04b14b2a229a4c0a44"
+  "source_revision": "b3724052b6ce956000563a541a577200b817df7e"
 }
