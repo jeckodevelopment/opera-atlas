@@ -641,8 +641,8 @@ def eligible(key:str,url:str)->bool:
                 and path in {"/evento/madama-butterfly", "/evento/la-traviata",
                              "/evento/al-cavallino-bianco"})
     if key=="puccini-torre-del-lago-2027":
-        from opera_atlas.puccini_festival_parser import TICKET_URL
-        if url==TICKET_URL:return True
+        from opera_atlas.puccini_festival_parser import TICKET_URL,TRITTICO_URL
+        if url in (TICKET_URL,TRITTICO_URL):return True
         edition=re.fullmatch(r"/en/(\d{2,3})(?:st|nd|rd|th)-puccini-festival-(20\d{2})/?",parsed.path)
         return bool(parsed.scheme=="https" and
                     parsed.hostname=="www.puccinifestival.it" and edition
@@ -946,10 +946,10 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
     if key=="messina-vittorio-opera-2026-27" and "/opera-26-27/" not in index_url:
         return _messina_future_links(index_url,html,min_links)
     if key=="puccini-torre-del-lago-2027":
-        from opera_atlas.puccini_festival_parser import parse_program,modern_ticket_candidate,TICKET_URL
+        from opera_atlas.puccini_festival_parser import parse_program,modern_ticket_candidate,TICKET_URL,TRITTICO_URL
         if not parse_program(html,url=index_url):
             raise ValueError("Puccini incomplete official opera calendar")
-        return [index_url,TICKET_URL] if modern_ticket_candidate(html,url=index_url) else [index_url]
+        return [index_url,TICKET_URL,TRITTICO_URL] if modern_ticket_candidate(html,url=index_url) else [index_url]
     if key=="spoleto-tls-lirica-2026":
         from opera_atlas.spoleto_municipal_parser import URL as municipal,parse_program as parse_municipal
         if index_url==municipal:

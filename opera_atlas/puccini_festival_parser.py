@@ -50,6 +50,8 @@ def _parse_days(text:str,*,year:int)->list[str]:
     return days
 
 TICKET_URL="https://www.puccinifestival.it/biglietteria/"
+TRITTICO_URL="https://www.puccinifestival.it/73-festival-puccini-2027/"
+TRITTICO_PARTS=("Il tabarro","Suor Angelica","Gianni Schicchi")
 # Reviewed independently on the English calendar and Italian box-office page.
 # Each value is one ticketed evening, not one row per component of Il Trittico.
 REVIEWED_2027={
@@ -124,6 +126,53 @@ def _ticket_calendar(body:str)->dict[str,tuple[str,...]]:
         if days!=REVIEWED_2027[title]:raise ValueError("ticket office dates changed or incomplete")
         result[title]=days
     return result
+
+def parse_trittico(html:str, ticket_html:str, *,url:str, ticket_url:str):
+    """Two independently fetched official schedules; one ticket per evening.
+
+    The Italian programme is a distinct source candidate, not another solo
+    work on the already-published English season URL.  No component starts
+    independently at the advertised programme curtain time.
+    """
+    if url!=TRITTICO_URL or ticket_url!=TICKET_URL:
+        raise ValueError("unapproved Trittico source")
+    body=clean(html)
+    if not (re.search(r"(?i)\bProgramma 2027\b",body)
+            and re.search(r"(?i)73ª edizione",body)
+            and re.search(r"(?i)Sei opere pucciniane",body)
+            and re.search(r"(?i)Inizio opere ore 21\.15",body)):
+        raise ValueError("unverified Italian festival edition or work attribution")
+    begin=re.search(r"(?i)\bLe sei opere\b",body)
+    if not begin:raise ValueError("missing Italian opera cards")
+    end=re.search(r"(?i)\bConcerti e galà\b",body[begin.end():])
+    if not end:raise ValueError("missing Italian opera section boundary")
+    panel=body[begin.end():begin.end()+end.start()]
+    if CANCELLED_2027.search(panel):raise ValueError("Italian programme schedule change")
+    cards=re.split(r"(?i)Scopri l[’']opera e il cast\s*(?:→)?",panel)
+    if len(cards)!=7 or cards[-1].strip():raise ValueError("incomplete Italian opera cards")
+    result={}
+    for card in cards[:-1]:
+        hits=[title for title in REVIEWED_2027
+              if re.search(r"(?i)(?<!\w)"+re.escape(title)+r"(?!\w)",card)]
+        if len(hits)!=1 or hits[0] in result:raise ValueError("ambiguous Italian opera identity")
+        title=hits[0]
+        if not re.search(r"(?i)Gran Teatro all[’']Aperto Giacomo Puccini\s*[·•]\s*ore 21\.15",card):
+            raise ValueError("unverified Italian opera venue or time")
+        if title=="Il Trittico":
+            # Require all three components, in the published order.
+            parts=re.search(r"(?i)Il tabarro\s*,\s*Suor Angelica\s*,\s*Gianni Schicchi",card)
+            if not parts:raise ValueError("unverified Trittico component order")
+        block=card.split("Acquista i biglietti per data",1)
+        if len(block)!=2:raise ValueError("missing Italian dated tickets")
+        days=tuple(sorted(date(2027,{"luglio":7,"agosto":8}[m.lower()],int(d)).isoformat()
+                    for d,m in re.findall(r"(?i)\b(\d{1,2})\s+(luglio|agosto)\b",block[1])))
+        if days!=REVIEWED_2027[title]:raise ValueError("changed or incomplete Italian dates")
+        result[title]=days
+    if result!=_ticket_calendar(clean(ticket_html)):
+        raise ValueError("Italian programme and ticket office disagree")
+    return ([{"title":title,"composer":COMPOSER} for title in TRITTICO_PARTS],
+            VENUE,[(day,"21:15") for day in result["Il Trittico"]])
+
 
 def modern_ticket_candidate(html:str,*,url:str)->bool:
     """Discover the distinct reviewed box-office source only on the new layout."""

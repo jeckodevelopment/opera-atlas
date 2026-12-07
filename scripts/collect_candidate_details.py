@@ -1290,6 +1290,38 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     distinct_fetches+=1
                 else:
                     repeated_pages+=1
+                if item["source_key"]=="puccini-torre-del-lago-2027":
+                    from opera_atlas.puccini_festival_parser import (
+                        TRITTICO_URL,TICKET_URL,parse_trittico)
+                    if item["official_url"]==TRITTICO_URL:
+                        ticket_key=(source_id,TICKET_URL)
+                        ticket=fetched_pages.get(ticket_key)
+                        if ticket is None:
+                            if distinct_fetches:pause(REQUEST_GAP_SECONDS)
+                            ticket=fetcher(db,source_id=source_id,url=TICKET_URL,network_enabled=True)
+                            fetched_pages[ticket_key]=ticket
+                            distinct_fetches+=1
+                        else:
+                            repeated_pages+=1
+                        components,venue,dates=parse_trittico(
+                            page.html,ticket.html,url=TRITTICO_URL,ticket_url=TICKET_URL)
+                        heading=" / ".join(x["title"]+" di "+x["composer"] for x in components)
+                        facts=[{"event_title":x["title"],"composer":x["composer"],
+                                "venue":venue,"date":day,"starts_at":official_local_time(day,hour)}
+                               for day,hour in dates for x in components]
+                        retained[item["id"]]={
+                            "candidate_id":item["id"],"source_key":item["source_key"],
+                            "source_url":TRITTICO_URL,"content_sha256":page.sha256,
+                            "official_schedule_evidence_url":TICKET_URL,
+                            "official_schedule_sha256":ticket.sha256,
+                            "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "status":"needs_program_review","program_heading":heading,
+                            "program_heading_source_url":TRITTICO_URL,
+                            "program_components":components,"event_facts":facts}
+                        health.append({"candidate_id":item["id"],
+                            "outcome":"verified_composite_program","rows":len(facts),
+                            "program_recite":len(dates)})
+                        continue
                 if item["source_key"]=="vicenza-olimpico-rolling-opera":
                     from opera_atlas.vicenza_orfeo_2026 import (
                         URL as ORFEO_URL, PRESS_URL as ORFEO_PRESS,
