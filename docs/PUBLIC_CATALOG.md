@@ -348,3 +348,17 @@ Le somme dei due feed contano record, non necessariamente biglietti
 distinti finché esistono tali rappresentazioni storiche doppie.
 Non vengono ampliate le autorizzazioni di acquisizione automatica.
 Verifica: `python -m unittest tests.test_verified_catalog -v`.
+
+### Sale interne e teatro come sede canonica
+
+Per il catalogo il Ridotto Victor de Sabata appartiene al Teatro Lirico
+Giuseppe Verdi di Trieste e il Ridotto del Teatro Sociale al Teatro Sociale di
+Rovigo. I connettori conservano il nome riportato dalla fonte nelle evidenze,
+ma pubblicano le produzioni sotto il teatro. Le vecchie URL delle sale e delle
+produzioni reindirizzano alle corrispondenti pagine canoniche. L'identità delle
+produzioni e delle recite non cambia; gli ID delle due sale non sono
+riutilizzabili. Non accorpare sedi fisicamente distinte solo perché hanno un
+organizzatore in comune.
+
+Fonti: [Teatro Verdi di Trieste](https://www.teatroverdi-trieste.com/it/teatro/sala-del-ridotto/)
+e [Art Bonus, Teatro Sociale di Rovigo](https://artbonus.gov.it/1319-comune-di-rovigo.html).

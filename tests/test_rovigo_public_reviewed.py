@@ -61,10 +61,11 @@ class RovigoPublicReviewTests(unittest.TestCase):
         self.assertEqual(len(products), 1, report)
         p = products[0]
         self.assertEqual((p["title"], p["composer"], p["municipality"], p["venue"]),
-                         ("Pimpinone", "Tomaso Albinoni", "Rovigo", "Ridotto del Teatro Sociale"))
+                         ("Pimpinone", "Tomaso Albinoni", "Rovigo", "Teatro Sociale"))
         self.assertEqual(p["dates"], [["2026-11-26", "20:30"], ["2026-11-28", "18:00"]])
-        self.assertNotEqual(ids["venues"]["Rovigo|Ridotto del Teatro Sociale"]["id"],
-                            ids["venues"]["Rovigo|Teatro Sociale"]["id"])
+        self.assertNotIn("Rovigo|Ridotto del Teatro Sociale", ids["venues"])
+        self.assertEqual(ids["stagings"][p["key"]]["venue_id"],
+                         ids["venues"]["Rovigo|Teatro Sociale"]["id"])
         again, ids2, _, _, _, replay = promote_new_works(
             after, ids, self.e, self.c, intelligence, summaries, urls,
             today=date(2026, 12, 7), history=histories, require_editorial=True)

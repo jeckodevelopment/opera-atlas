@@ -340,8 +340,16 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
         known.add((key,url))
     return {"schema_version":1,"works":results}
 
+# These two source labels identify internal rooms of the same building.
+# Keep the raw labels in the acquisition evidence, not in the public venue graph.
+INTERNAL_ROOMS = {
+    ("verdi-trieste-season-2026-27", "Sala Victor de Sabata"): "Teatro Lirico Giuseppe Verdi",
+    ("rovigo-sociale-opera-2026-27", "Ridotto del Teatro Sociale"): "Teatro Sociale",
+}
+
+
 def verified_venue(source_key:str,rows:list[dict],registry:dict):
-    """Resolve exact official venue from evidence; never substitute a home theatre."""
+    """Resolve official venue; collapse only explicitly verified internal rooms."""
     if source_key not in VENUE_BY_SOURCE or not rows:
         return None
     city,default_venue=VENUE_BY_SOURCE[source_key]
@@ -419,11 +427,13 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
     canonical_name=("Teatro Gabriello Chiabrera"
                     if source_key=="savona-giocosa-rolling-opera" else
                     "Teatro Sociale di Mantova"
-                    if source_key=="mantova-sociale-rolling-opera" else venue)
+                    if source_key=="mantova-sociale-rolling-opera" else
+                    INTERNAL_ROOMS.get((source_key,venue),venue))
     found=[(key,value) for key,value in registry["venues"].items()
            if value["city"]==city and value["name"]==canonical_name
            and key==city+"|"+(default_venue if source_key=="savona-giocosa-rolling-opera" else canonical_name)]
-    return (city,venue,found[0][1] if found else None) if len(found)<=1 else None
+    catalogue_name=INTERNAL_ROOMS.get((source_key,venue),venue)
+    return (city,catalogue_name,found[0][1] if found else None) if len(found)<=1 else None
 
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
@@ -434,7 +444,9 @@ def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     key=city+"|"+venue
     if key in registry["venues"]:
         raise ValueError("conflicting canonical venue registry")
-    record={"id":next_id(registry["venues"],"oa-v-"),
+    occupied={**registry["venues"],
+              **{"retired:"+vid:{"id":vid} for vid in registry.get("retired_venues",{})}}
+    record={"id":next_id(occupied,"oa-v-"),
             "slug":slugify(venue),"city_slug":slugify(city),
             "name":venue,"city":city,"region":region}
     registry["venues"][key]=record
@@ -685,16 +697,17 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             if not family.verified_rows(item.get("event_facts")):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_requires_fresh_complete_evidence"})
                 continue
+            city,venue,known_venue=verified_venue(key,item["event_facts"],next_registry)
             existing=[p for p in next_facts["productions"] if p["source_url"]==url]
             if existing:
                 if (len(existing)!=1 or existing[0]["title"]!=family.TITLE
-                    or existing[0]["composer"]!=family.COMPOSER or existing[0]["venue"]!=family.VENUE
+                    or existing[0]["composer"]!=family.COMPOSER or existing[0]["venue"]!=venue
                     or sorted(map(tuple,existing[0]["dates"]))!=list(family.SLOTS)):
                     issues.append({"candidate_id":cid,"reason":"trieste_adaptation_existing_conflict"})
                 continue
             matches=[w for w in next_registry["works"].values()
                      if (w["title"],w["composer"])==(family.TITLE,family.COMPOSER)]
-            if len(matches)!=1 or any(p["municipality"]=="Trieste" and p["venue"]==family.VENUE
+            if len(matches)!=1 or any(p["municipality"]==city and p["venue"]==venue
                     and p["title"]==family.TITLE and p["composer"]==family.COMPOSER
                     for p in next_facts["productions"]):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_identity_conflict"})
@@ -704,7 +717,6 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             if stage_key in next_registry["stagings"] or any(k.startswith(stage_key+"|") for k in next_registry["performances"]):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_id_collision"})
                 continue
-            city,venue,known_venue=verified_venue(key,item["event_facts"],next_registry)
             v=ensure_venue(next_registry,city,venue,known_venue)
             product={"key":stage_key,"title":family.TITLE,"composer":family.COMPOSER,
                      "municipality":city,"region":v["region"],"venue":venue,"source_url":url,
@@ -1443,7 +1455,7 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
         for row in rows:
             if (not isinstance(row,dict) or normalized(row.get("event_title",""))!=normalized(title)
                 or normalized(row.get("composer",""))!=normalized(composer)
-                or row.get("venue")!=venue):invalid=True;break
+                or INTERNAL_ROOMS.get((source_key,row.get("venue")),row.get("venue"))!=venue):invalid=True;break
             try:
                 local_day=date.fromisoformat(row["date"]).isoformat()
                 stamp=__import__("datetime").datetime.fromisoformat(row["starts_at"])

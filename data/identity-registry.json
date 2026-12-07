@@ -1590,22 +1590,6 @@
       "name": "Circo Massimo",
       "city": "Roma",
       "region": "Lazio"
-    },
-    "Trieste|Sala Victor de Sabata": {
-      "id": "oa-v-000075",
-      "slug": "sala-victor-de-sabata",
-      "city_slug": "trieste",
-      "name": "Sala Victor de Sabata",
-      "city": "Trieste",
-      "region": "Friuli-Venezia Giulia"
-    },
-    "Rovigo|Ridotto del Teatro Sociale": {
-      "id": "oa-v-000076",
-      "slug": "ridotto-del-teatro-sociale",
-      "city_slug": "rovigo",
-      "name": "Ridotto del Teatro Sociale",
-      "city": "Rovigo",
-      "region": "Veneto"
     }
   },
   "stagings": {
@@ -4538,7 +4522,7 @@
     "auto-687b2ad1492a3b96": {
       "id": "oa-s-000377",
       "work_id": "oa-w-000057",
-      "venue_id": "oa-v-000075",
+      "venue_id": "oa-v-000025",
       "slug": "hansel-und-gretel",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/",
       "season": "2027",
@@ -4580,7 +4564,7 @@
     "auto-31338738f49b4239": {
       "id": "oa-s-000382",
       "work_id": "oa-w-000154",
-      "venue_id": "oa-v-000076",
+      "venue_id": "oa-v-000050",
       "slug": "pimpinone",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
       "season": "2026"
@@ -13754,5 +13738,9 @@
       "original_date": "2027-01-24",
       "source_url": "https://www.operalombardia.it/calendario/"
     }
+  },
+  "retired_venues": {
+    "oa-v-000075": "oa-v-000025",
+    "oa-v-000076": "oa-v-000050"
   }
 }
