@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T14:28:42+00:00",
+  "checked_at": "2026-12-07T14:40:47+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -17,19 +17,36 @@
         }
       ],
       "title": "La fiaba di Hänsel e Gretel"
+    },
+    {
+      "candidate_ids": [
+        "oa-index-64c25b29fd6f86e5895d"
+      ],
+      "category": "new_work_candidate",
+      "composer": "Cristian Carrara",
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 2,
+      "sources": [
+        {
+          "source_key": "lirico-cagliari-opera-2027",
+          "url": "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+        }
+      ],
+      "title": "Figlie di maggio"
     }
   ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 1,
+    "candidates_checked": 11,
     "candidates_without_facts": 0,
-    "facts_examined": 10,
-    "facts_resolved": 0,
+    "facts_examined": 56,
+    "facts_resolved": 44,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 10,
-    "unmatched_groups": 1
+    "unmatched_facts": 12,
+    "unmatched_groups": 2
   },
   "truncated": false
 }
