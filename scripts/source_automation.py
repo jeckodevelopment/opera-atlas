@@ -211,6 +211,10 @@ def classify_index_scan(check: dict) -> str:
         return "future_programme_not_verified"
     if diagnostic in ("official_anti_bot_challenge", "access_denied_or_robots_disallowed"):
         return "access_blocked"
+    if diagnostic == "official_http_access_denied":
+        return "access_blocked"
+    if diagnostic == "official_http_rate_limited":
+        return "rate_limited"
     if diagnostic in ("official_html_unavailable_or_invalid",
                       "official_robots_unavailable_or_invalid"):
         return "fetch_unavailable"
@@ -270,6 +274,7 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
             "scan_classification": category,
             "status": record.get("status", "not_checked"),
             "diagnostic": record.get("diagnostic"),
+            "http_status": record.get("http_status"),
             "reason": record.get("reason"),
             "last_attempt_at": record.get("last_attempt_at"),
             "last_success_at": record.get("last_success_at"),
@@ -331,6 +336,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
                                        and check.get("status") == "success"),
                 "failure_reason": (check.get("diagnostic") or check.get("reason")
                                    if check.get("status") not in (None, "success") else None),
+                "http_status": check.get("http_status"),
                 "last_attempt_at": check.get("last_attempt_at"),
                 **outage(check),
             })

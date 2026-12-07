@@ -51,8 +51,12 @@ Il feed espone `source_attention` per ogni sede: `none` (almeno una fonte
 verificata), `not_checked` (fonti configurate mai controllate), `scan_failed`
 (fonti configurate, ma nessuna verifica recente riuscita) oppure
 `not_configured` (nessuna fonte approvata). Ogni fonte espone inoltre
-`last_attempt_at` e `failure_reason` quando forniti dal job. Il motivo
-`official_robots_unavailable_or_invalid` segnala un blocco **fail closed**:
+`last_attempt_at` e `failure_reason` quando forniti dal job. Per le risposte
+HTTP non riuscite, `http_status` conserva il codice osservato (per esempio
+403 o 429), senza salvare il corpo della pagina. Un 401/403 è classificato
+come accesso negato; un 429 come limitazione di frequenza; il codice non è
+prova di un blocco anti-bot. Il motivo `official_robots_unavailable_or_invalid`
+segnala un blocco **fail closed**:
 non abilita automaticamente un URL alternativo né autorizza bypass di
 robots.txt. Le date di ultima acquisizione e la copertura delle recite
 restano metriche separate.

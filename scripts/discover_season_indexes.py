@@ -1664,6 +1664,10 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     if (item["key"] in future_endpoints
                             and exc.status_code in (404,410)):
                         diagnostic="future_official_programme_unverified"
+                    elif exc.status_code in (401,403):
+                        diagnostic="official_http_access_denied"
+                    elif exc.status_code==429:
+                        diagnostic="official_http_rate_limited"
                     else:
                         # Preserve operational stage without copying the remote
                         # exception body, response or page contents into health.
@@ -1727,6 +1731,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     exc,RovigoFallbackNotVerified) else None)
                 statuses.append({"key":item["key"],"status":"unavailable_or_invalid",
                                  "reason":type(exc).__name__,"diagnostic":diagnostic,
+                                 **({"http_status":exc.status_code}
+                                    if isinstance(exc,FetchUnavailable)
+                                    and exc.status_code is not None else {}),
                                  "required_links":item["min_links"],"links":0,
                                  **({"fallback_checks":fallback_checks}
                                     if fallback_checks is not None else {}),

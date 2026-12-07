@@ -105,7 +105,8 @@ def fetch_official_html(
                 "User-Agent": USER_AGENT, "Accept": "text/html"
             }), timeout=TIMEOUT) as response:
                 if response.status != 200:
-                    raise FetchUnavailable("unexpected HTTP status")
+                    raise FetchUnavailable("unexpected HTTP status",
+                                           status_code=response.status)
                 content_type = response.headers.get("Content-Type", "").lower()
                 if "text/html" not in content_type:
                     raise FetchUnavailable("not an HTML page")
