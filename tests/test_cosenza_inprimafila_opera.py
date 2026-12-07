@@ -92,6 +92,14 @@ class CosenzaTicketFallback(unittest.TestCase):
         self.assertEqual(len(rows),5)
         self.assertTrue(all("10:00" not in str(r) for r in rows))
 
+    def test_linked_under25_general_rehearsal_is_not_a_recita(self):
+        html=mozart().replace("Teatro A.Rendano - Cosenza",
+            '<a href="/index.php/eventi/prova-generale-le-nozze-di-figaro-cosenza">'
+            "prova generale aperta per under 25, Mercoledi 9 dicembre ore 19.00"
+            "</a> Teatro A.Rendano - Cosenza")
+        self.assertEqual(parse_detail(html,url=NOZZE)[3],
+                         [("2026-12-11","20:30"),("2026-12-13","17:00")])
+
     def test_collect_routes_cosenza_through_strict_official_parser(self):
         from datetime import date
         from opera_atlas.controlled_fetch import FetchResult
@@ -169,6 +177,7 @@ class CosenzaTicketFallback(unittest.TestCase):
             "<p>di GIOACHINO ROSSINI</p><p>opera buffa in 2 atti su libretto</p>"
             "<p>Venerdi 11 Dicembre</p><p>Ore 20.30</p>"
             "<p>- Domenica 13 Dicembre 2026</p><p>Ore 17.00</p>"
+            "<a>prova generale aperta per under 25, Mercoledi 9 dicembre ore 19.00</a>"
             "<p>Teatro A.Rendano - Cosenza</p><p>LE NOZZE DI FIGARO</p>"
             "<p>Ossia la folle giornata di WOLFGANG</p><p>AMADEUS MOZART</p>"
             "<p>opera buffa in 4 atti su libretto di Lorenzo Da Ponte</p>"

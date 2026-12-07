@@ -158,6 +158,7 @@ EXCLUDED_PATHS={
         # Explicitly classified non-opera events, never a generic genre guess.
         "concerto-di-capodanno-27",
         "prima-che-si-alzi-il-sipario-2",
+        "guida-allascolto-2",  # official student listening guide
         "orchestra-e-corpo-di-ballo-della-fondazione-arena-di-verona",
         "regio-in-tour-aspettando-mondi-lontani",
         "natale-insieme-2026",
@@ -257,6 +258,8 @@ EXCLUDED_PATHS={
         "concerto-di-natale-duomo-di-mestre",
         "marco-gemmani-e-la-cappella-marciana",
         "saverio-tasca-vibes-trio",
+        "langelo-vola-sulle-ali-della-pace",  # mixed music programme in hospital
+        "tomorrows-jazz-night",  # jazz concert
         "gyorgy-kurtag-compie-100-anni",
         "alevtinaiofferachmaninovtchaikovsky",
         "il-ritorno-degli-aiutanti-di-babbo-natale-per-le-famiglie",
