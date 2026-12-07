@@ -1336,12 +1336,7 @@ def validate_config(config:dict)->list[dict]:
     return config["sources"]
 
 def reconcile_season_absences(seen:dict,source_key:str,verified_urls:list[str])->None:
-    """Audit obsolete Petruzzelli links only after a verified season scan.
-
-    An old production linked in unrelated navigation is not evidence of a
-    performance in 2027. Preserve its record but stop scheduling editorial
-    retries. If it reappears in a later official season scan, restore it.
-    """
+    """Restore rediscovered Petruzzelli links; never retire by index absence."""
     if source_key not in ("petruzzelli-opera-2026","petruzzelli-opera-2027"):
         return
     current=set(verified_urls)
@@ -1352,8 +1347,8 @@ def reconcile_season_absences(seen:dict,source_key:str,verified_urls:list[str])-
         if record.get("official_url") in current:
             if record.get("status")=="not_in_official_season":
                 record["status"]=classify(source_key,record["official_url"],reviewed)
-        elif record.get("status")=="needs_review":
-            record["status"]="not_in_official_season"
+        # Absence from a verified index is not evidence that an individual
+        # publicly announced performance is ineligible. Keep review pending.
 
 
 def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):

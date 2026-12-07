@@ -12,6 +12,9 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Feed statici versionati, integrazione Joomla, media verificati e deployment frontend indipendente dai dati.
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
+### Correzioni
+- Ammissibilità delle recite indipendente dalla presenza nel cartellone: le assenze dagli indici non chiudono la revisione; le date ufficiali prevalgono sulla stagione di scoperta (#685).
+
 ### Decisioni di perimetro
 - Mappa Leaflet/OSM esclusa dalla 1.0.0 (#8); restano ricerca geografica e indicazioni esterne.
 - Riconciliazione dei requisiti originari: #1010, #1011, #1013, #1014; tutte le issue originarie chiuse (9 completed, 1 not planned); evoluzione dell'orchestrazione separata in #738.

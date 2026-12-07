@@ -10,7 +10,7 @@ Catalogo nazionale delle rappresentazioni operistiche in Italia e osservatorio s
 - [Osservatorio](https://opera.plus/osservatorio/) e [Esplora](https://opera.plus/osservatorio/esplora/): statistiche del catalogo osservato, filtri e aggregati esportabili.
 - [Centro di governo](https://jeckodevelopment.com/dev/atlas/): diagnostica separata dal portale pubblico.
 
-La mappa interattiva Leaflet/OSM è fuori perimetro 1.0.0; restano ricerca geografica e indicazioni esterne. Non si inventano eventi, orari o attribuzioni. Una scansione riuscita non garantisce la completezza di una stagione.
+La mappa interattiva Leaflet/OSM è fuori perimetro 1.0.0; restano ricerca geografica e indicazioni esterne. Non si inventano eventi, orari o attribuzioni. Una scansione riuscita non garantisce la completezza di una stagione. Una recita operistica pubblica con identità, sede e data ufficialmente verificate è ammissibile anche fuori stagione o festival; la presenza in cartellone non è un requisito.
 
 ## Architettura e dati
 

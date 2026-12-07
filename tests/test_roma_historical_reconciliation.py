@@ -27,6 +27,9 @@ class HistoricRomeTests(unittest.TestCase):
         html=detail("Lohengrin","Richard Wagner","Teatro Costanzi",[("lunedì 27 Nov","17:00")])
         with self.assertRaises(ValueError):parse_roma_credited_detail(html,url=BASE+"lohengrin/")
         with self.assertRaises(ValueError):parse_roma_credited_detail(html,url=BASE+"unreviewed/")
+        valid=detail("Falstaff","Giuseppe Verdi","Teatro Costanzi",[("domenica 11 Ott","17:00")])
+        self.assertEqual(parse_roma_credited_detail(valid,url=BASE+"unreviewed/")[-1],
+                         [("2026-10-11","17:00")])
     def test_reopen_prior_exclusion_and_idempotency(self):
         url=BASE+"falstaff/"
         cid="oa-index-"+hashlib.sha256((SOURCE+"|"+url).encode()).hexdigest()[:20]

@@ -537,7 +537,8 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
                  "date":day,"starts_at":official_local_time(day,clock),
                  "venue":venue} for day,clock in rows]
     if source_key in ("petruzzelli-opera-2026","petruzzelli-opera-2027"):
-        from opera_atlas.petruzzelli_detail_parser import parse_petruzzelli_detail
+        from opera_atlas.petruzzelli_detail_parser import (parse_petruzzelli_detail,
+            official_petruzzelli_other_year)
         # Match the official production h1, never a different work mentioned
         # in the recurring conversation/notice text of the page.
         from opera_atlas.petruzzelli_detail_parser import verified_work_heading
@@ -545,9 +546,13 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
                if verified_work_heading(html,title=w["title"],composer=w["composer"])]
         if len(known)!=1:return []
         work=known[0]
+        year=int(source_key.rsplit("-",1)[-1])
+        other=official_petruzzelli_other_year(html,url=url,season_year=year)
+        if other is not None and int(other)>=2026:
+            year=int(other)
         venue,raw=parse_petruzzelli_detail(
             html,url=url,title=work["title"],composer=work["composer"],
-            season_year=int(source_key.rsplit("-",1)[-1]))
+            season_year=year)
     elif source_key=="reggio-valli-opera-2026-27":
         from opera_atlas.reggio_opera_parser import parse_detail as reggio_detail
         heading,credit,venue,raw=reggio_detail(html,url=url)
@@ -1059,9 +1064,14 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
                  "date":day,"starts_at":official_local_time(day,hour),
                  "venue":"Teatro alla Scala"} for day,hour in recite]
     if source_key in ("petruzzelli-opera-2026","petruzzelli-opera-2027"):
-        from opera_atlas.petruzzelli_detail_parser import extract_official_petr_opera
+        from opera_atlas.petruzzelli_detail_parser import (extract_official_petr_opera,
+            official_petruzzelli_other_year)
+        year=int(source_key.rsplit("-",1)[-1])
+        other=official_petruzzelli_other_year(html,url=url,season_year=year)
+        if other is not None and int(other)>=2026:
+            year=int(other)
         title,composer,venue,recite=extract_official_petr_opera(
-            html,url=url,season_year=int(source_key.rsplit("-",1)[-1]))
+            html,url=url,season_year=year)
         return [{"event_title":title,"composer":composer,"venue":venue,
                  "date":day,"starts_at":official_local_time(day,hour)}
                 for day,hour in recite]
@@ -1476,7 +1486,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     monitored="/".join(map(str,expected_season(item["official_url"])))
                     other=official_rome_other_season(page.html,url=item["official_url"],
                                                      monitored_season=monitored)
-                    if other is not None:
+                    if other is not None and int(other[-4:])<2026:
                         # An explicit season on the exact official production
                         # page is positive evidence of a historical listing;
                         # do not invent current performances from index links.
@@ -1495,7 +1505,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     other=official_petruzzelli_other_year(
                         page.html,url=item["official_url"],
                         season_year=int(item["source_key"].rsplit("-",1)[-1]))
-                    if other is not None:
+                    if other is not None and int(other)<2026:
                         # A 2022 opera linked from the 2027 index cannot
                         # create invented recite in 2027. Preserve the
                         # original source hash, page and actual year.

@@ -66,7 +66,7 @@ class PetruzzelliOfficialSeasonScopeTests(unittest.TestCase):
             "other":{"id":"other","source_key":"petruzzelli-opera-2026",
                      "official_url":OLD,"status":"needs_review"}}
         reconcile_season_absences(seen,SOURCE,OFFICIAL)
-        self.assertEqual(seen["old"]["status"],"not_in_official_season")
+        self.assertEqual(seen["old"]["status"],"needs_review")
         self.assertEqual(seen["current"]["status"],"needs_review")
         self.assertEqual(seen["other"]["status"],"needs_review")
         reconcile_season_absences(seen,SOURCE,[*OFFICIAL,OLD])

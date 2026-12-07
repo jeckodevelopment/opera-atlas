@@ -29,7 +29,7 @@ class Cagliari2027FiniteSeason(unittest.TestCase):
         archived=[x for x in per_url.values()
                   if x["source_key"]==KEY and
                   x["status"]=="not_in_official_season"]
-        self.assertGreaterEqual(len(archived),7)
+        self.assertEqual(len(archived),0)
         # The same first-party brochure supports the candidate both before
         # and after a concurrent verified publication. A known published URL
         # must become already_catalogued, not stay stuck in the review queue.
@@ -55,13 +55,13 @@ class Cagliari2027FiniteSeason(unittest.TestCase):
              "last_seen":"fixture"}
         queue={"schema_version":1,"candidates":[row]}
         removed,_=reconcile(queue,set(),cagliari_season_urls={BASE+"candide/"})
-        self.assertEqual(removed["candidates"][0]["status"],"not_in_official_season")
+        self.assertEqual(removed["candidates"][0]["status"],"needs_review")
         restored,_=reconcile(removed,set(),cagliari_season_urls={url})
         self.assertEqual(restored["candidates"][0]["status"],"needs_review")
         published,_=reconcile(removed,{url},cagliari_season_urls=set())
         self.assertEqual(published["candidates"][0]["status"],"already_catalogued")
         unknown,_=reconcile(removed,set())
-        self.assertEqual(unknown["candidates"][0]["status"],"not_in_official_season")
+        self.assertEqual(unknown["candidates"][0]["status"],"needs_review")
 
     def test_no_untrusted_host_or_out_of_scope_source_retirement(self):
         row={"id":"other","source_key":"verdi-trieste-season-2026-27",
