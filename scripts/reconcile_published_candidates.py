@@ -555,6 +555,47 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
     return updated,{"total":len(updated["candidates"]),"states":states,
                     "changes":changes}
 
+def verified_cagliari_archive_aliases(manifest:dict, evidence:dict)->set[str]:
+    """Only complete source-bound work, venue and timed showtimes establish an alias."""
+    from datetime import datetime
+    import re
+    from zoneinfo import ZoneInfo
+    from opera_atlas.cagliari_detail_parser import normalize, supplemental_calendar
+    found=set()
+    for row in evidence.get("evidence",[]):
+        url=row.get("source_url","")
+        if (row.get("source_key")!="lirico-cagliari-opera-2027"
+            or row.get("status")!="needs_editorial_review"
+            or not re.fullmatch(r"https://www\.liricocagliari\.it/evento/[a-z0-9-]+/",url)
+            or not re.fullmatch(r"[a-f0-9]{64}",row.get("content_sha256",""))):
+            continue
+        facts=row.get("event_facts") or []
+        if not facts:continue
+        try:
+            title,composer=facts[0]["event_title"],facts[0]["composer"]
+            work=supplemental_calendar(url.rstrip("/").split("/")[-1],title,composer)
+            if not work or work["source_url"]!="https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html":continue
+            observed=[]
+            for fact in facts:
+                if (normalize(fact["event_title"])!=normalize(title)
+                    or normalize(fact["composer"])!=normalize(composer)
+                    or fact["venue"]!="Teatro Lirico di Cagliari"):raise ValueError
+                local=datetime.fromisoformat(fact["starts_at"])
+                if local.tzinfo is None:raise ValueError
+                local=local.astimezone(ZoneInfo("Europe/Rome"))
+                if local.date().isoformat()!=fact["date"]:raise ValueError
+                observed.append([fact["date"],local.strftime("%H:%M")])
+            if sorted(observed)!=sorted(work["dates"]):continue
+            matches=[p for p in manifest["productions"]
+                     if p["source_url"]==work["source_url"]
+                     and p["municipality"]=="Cagliari" and p["venue"]=="Teatro Lirico di Cagliari"
+                     and normalize(p["title"])==normalize(title) and normalize(p["composer"])==normalize(composer)
+                     and sorted(p["dates"])==sorted(observed)]
+            if len(matches)==1:found.add(url)
+        except (KeyError,TypeError,ValueError):continue
+    return found
+
+
 def run(*,check:bool=False):
     original=json.loads(OUTPUT.read_text(encoding="utf-8"))
     from scripts.build_verified_catalog import MANIFEST,TIME_EVIDENCE
@@ -572,6 +613,9 @@ def run(*,check:bool=False):
     published.update(verified_livorno_dido_programme_urls(manifest,detail))
     published.update(verified_haydn_cronaca_urls(manifest,detail))
     published.update(verified_haydn_replica_urls(manifest,detail))
+    published.update(verified_cagliari_archive_aliases(manifest,detail))
+    # The exact archived Otello is dated December 2025, not a missing 2026/27 recital.
+    official_older.add(("lirico-cagliari-opera-2027","https://www.liricocagliari.it/evento/otello/"))
     cagliari_2027=verified_cagliari_2027_brochure_urls()
     programs_path=ROOT/"public"/"catalog"/"programs.json"
     programs=json.loads(programs_path.read_text(encoding="utf-8")) if programs_path.exists() else {"programs":[]}

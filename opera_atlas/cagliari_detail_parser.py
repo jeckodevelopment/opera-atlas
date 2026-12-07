@@ -17,6 +17,22 @@ HOST="www.liricocagliari.it"
 SOURCE_KEY="lirico-cagliari-opera-2027"
 VENUE="Teatro Lirico di Cagliari"
 BROCHURE=Path(__file__).resolve().parents[1]/"data"/"cagliari-season-2027.json"
+SUPPLEMENTAL=BROCHURE.with_name("cagliari-supplemental-calendar.json")
+
+
+def supplemental_calendar(slug: str, title: str, composer: str) -> dict | None:
+    document=json.loads(SUPPLEMENTAL.read_text(encoding="utf-8"))
+    if document.get("schema_version")!=1:
+        raise ValueError("invalid supplemental calendar")
+    rows=[row for row in document["works"] if row["slug"]==slug]
+    if not rows:return None
+    if len(rows)!=1:raise ValueError("ambiguous supplemental calendar")
+    work=rows[0]
+    if (normalize(work["title"])!=normalize(title) or normalize(work["composer"])!=normalize(composer)):
+        raise ValueError("supplemental work identity mismatch")
+    if work["source_url"] not in (f"https://{HOST}/",f"https://{HOST}/archivio/it/spettacoli/2026_lirica.html"):
+        raise ValueError("unapproved supplemental source")
+    return work
 
 
 def normalize(value: str) -> str:
@@ -109,6 +125,14 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
         raise ValueError("missing work-specific composer heading")
     title=reader.headings[pos][1]
     composer=next_heading[0][1]
+    if parsed.path=="/evento/figlie-di-maggio/":
+        # The premiere uses a subtitle rather than a composer H2.
+        intro=" ".join(" ".join(reader.text).split()).split("Date",1)[0]
+        if (normalize(title)!="figlie di maggio" or normalize(composer)!="(fillas de maju)"
+            or not re.search(r"\bopera lirica in due atti\b",intro,re.I)
+            or not re.search(r"\bmusica\s+Cristian Carrara\b",intro,re.I)):
+            raise ValueError("official Figlie di maggio identity not confirmed")
+        composer="Cristian Carrara"
     if composer.casefold().startswith(("incontro", "parliamo", "balletto","concerto")):
         raise ValueError("not an opera composer")
     text=" ".join(" ".join(reader.text).split())
@@ -130,17 +154,17 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
     # brochure identity or malformed correction must still fail closed.
     document=json.loads(BROCHURE.read_text(encoding="utf-8"))
     listed=any(x.get("slug")==slug for x in document.get("works",[]))
-    work=verified_brochure(slug,title,composer) if listed else None
+    work=verified_brochure(slug,title,composer) if listed else supplemental_calendar(slug,title,composer)
     expected={}
     for day,clock in (work["dates"] if work else []):
-        if (not re.fullmatch(r"2027-\d{2}-\d{2}",day) or
+        if (not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",day) or
             not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",clock)):
             raise ValueError("invalid brochure performance")
         date.fromisoformat(day)
         if day in expected:
             raise ValueError("duplicate official brochure performance")
         expected[day]=clock
-    if listed and (not expected or len(expected)>35):
+    if work and (not expected or len(expected)>35):
         raise ValueError("no bounded official season performances")
 
     row=re.compile(
@@ -155,22 +179,33 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
         # The live site currently repeats 24/06 20:00 placeholder rows.
         # They are never evidence of a real performance.
         if day=="24" and month=="06" and clock=="20:00" and not explicit_year:
-            continue
+            # Turandot genuinely had a 24 June 2026 recital: the archive
+            # corroborates this exact date; other repeated placeholders do not.
+            if not (slug=="turandot" and expected.get("2026-06-24")==clock):
+                continue
         until=matches[i+1].start() if i+1<len(matches) else len(section)
         suffix=section[match.end():until]
         if re.search(r"(?i)\b(?:Opera\s+NextGen|scuole|matin[ée]e)\b",suffix):
             continue
-        if not listed and not explicit_year:
+        if not explicit_year and not work:
             raise ValueError("unlisted Cagliari performance requires explicit year")
-        year=int(explicit_year) if explicit_year else 2027
+        if explicit_year:
+            year=int(explicit_year)
+        else:
+            years={int(value[:4]) for value in expected if value[5:]==f"{int(month):02d}-{int(day):02d}" and expected[value]==clock}
+            if len(years)!=1:
+                raise ValueError("Cagliari year not corroborated")
+            year=years.pop()
         iso=date(year,int(month),int(day)).isoformat()
-        if not listed and year<2026:
+        if not work and year<2026:
             raise ValueError("Cagliari performance before monitored years")
-        if listed and (iso not in expected or expected[iso]!=clock):
+        if work and (iso not in expected or expected[iso]!=clock):
             raise ValueError("detail calendar conflicts with official 2027 brochure")
         if iso in found and found[iso]!=clock:
             raise ValueError("conflicting Cagliari showtimes")
         found[iso]=clock
-    if not found or len(found)>35 or (listed and found!=expected):
+    if not found or len(found)>35 or (work and found!=expected):
         raise ValueError("incomplete official 2027 recital evidence")
+    if any(day<"2026-01-01" for day in found):
+        raise ValueError("Cagliari performance before monitored years")
     return title,composer,VENUE,sorted(found.items())
