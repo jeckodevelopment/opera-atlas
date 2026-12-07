@@ -142,6 +142,8 @@ def publish(env=None, connector=make_client):
                     if archive:
                         from scripts.stage_composer_media import restore_published_editorial
                         restore_published_editorial(folder, sftp, destination)
+                    from scripts.stage_site_work_artwork import stage as stage_work_artwork
+                    stage_work_artwork(folder, sftp, destination)
                     from scripts.finalize_atlas_release_media import finalize
                     finalize(folder)
                     from scripts.composer_media_coverage import report as report_composers
