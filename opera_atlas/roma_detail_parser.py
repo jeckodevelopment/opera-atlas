@@ -226,6 +226,51 @@ def official_rome_other_season(html:str,*,url:str, monitored_season:str="2026/20
     return season if season!=monitored_season else None
 
 
+HENZE_CUBA_URL="https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+
+def parse_henze_cuba(html:str,*,url:str):
+    """The two independent programmes share a URL, not a ticket or work.
+    
+    The Henze Foundation identifies La piccola Cubana as a chamber version
+    of the television opera, and El Cimarrón as a recital for four musicians.
+    Count only the former under the current opera-only scope.
+    """
+    if url!=HENZE_CUBA_URL:
+        raise ValueError("unapproved Henze programme URL")
+    head=Heading()
+    head.feed(html)
+    if head.title!="Hans Werner Henze 100":
+        raise ValueError("unverified Henze heading")
+    if official_rome_other_season(html,url=url)!="2025/2026":
+        raise ValueError("Henze programme year not independently verified")
+    visible=clean(html)
+    start=visible.find("Le date")
+    if start<0:
+        raise ValueError("missing Henze dates")
+    intro=visible[:start]
+    if (not re.search(r"LA PICCOLA CUBANA\s+Vaudeville in 5 scene di Hans Magnus Enzensberger",intro,re.I)
+        or not re.search(r"Recital per quattro musicisti",intro,re.I)
+        or not re.search(r"Dove\s+Teatro Nazionale\b",intro)):
+        raise ValueError("Henze identity, genre or actual venue missing")
+    section=visible[start:].split("Ti può interessare anche",1)[0]
+    if CANCELLED.search(section):
+        raise ValueError("unresolved Henze cancellation")
+    cards=re.compile(r"(La piccola cubana|El Cimarrón)\s+"+PERFORMANCE.pattern,re.I)
+    matches=cards.findall(section)
+    if len(matches)!=len(PERFORMANCE.findall(section)) or len(matches)!=4:
+        raise ValueError("incomplete or ambiguous independently titled Henze dates")
+    found={"la piccola cubana":[],"el cimarrón":[]}
+    for title,weekday,day,month,hh,mm in matches:
+        actual=date(2026,MONTHS[month.casefold()],int(day))
+        if actual.weekday()!=DAYS[weekday.casefold()]:
+            raise ValueError("contradictory Henze weekday")
+        found[title.casefold()].append((actual.isoformat(),f"{int(hh):02d}:{mm}"))
+    if (sorted(found["la piccola cubana"])!=[("2026-05-15","20:00"),("2026-05-21","20:00")]
+        or sorted(found["el cimarrón"])!=[("2026-05-17","20:00"),("2026-05-20","20:00")]):
+        raise ValueError("Henze programme conflicts with independently reviewed schedule")
+    return "La piccola Cubana","Hans Werner Henze","Teatro Nazionale",sorted(found["la piccola cubana"])
+
+
 def parse_roma_credited_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     """Require exact season, official h1, adjacent author credit and timed shows.
 
@@ -233,6 +278,8 @@ def parse_roma_credited_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple
     authority/editorial pipeline as all other theatres. This is factual evidence,
     not an autonomous grant of a canonical work ID.
     """
+    if url==HENZE_CUBA_URL:
+        return parse_henze_cuba(html,url=url)
     heading=Heading()
     heading.feed(html)
     title=heading.title

@@ -154,7 +154,7 @@ EXCLUDED_PATHS={
         "viva-vivaldi",
     }),
     "lirico-cagliari-opera-2027": frozenset({
-        "lirico-night", "lo-schiaccianoci", "stefano-bollani-and-friends",
+        "lirico-night", "lo-schiaccianoci", "lo-schiaccianoci-2", "stefano-bollani-and-friends",
     }),
     "parma-opera-2027": frozenset({
         "concerto-di-santa-lucia",
