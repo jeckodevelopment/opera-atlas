@@ -162,6 +162,10 @@ def sitemap(path: Path, catalog: Path) -> None:
             and ".." not in route and "//" not in route):
             urls.add(BASE+route.lstrip("/"))
     valid_stagings={s["id"] for s in stagings}
+    programs_path=catalog.parent/"programs.json"
+    if programs_path.is_file():
+        valid_stagings.update(c["legacy_staging_id"] for p in json.loads(programs_path.read_text(encoding="utf-8")).get("programs", [])
+                              for c in p.get("components", []) if c.get("legacy_staging_id"))
     # Add the shared production and multi-work program routes used by Atlas.
     groups_file=catalog/"production-groups.json"
     if groups_file.is_file():
