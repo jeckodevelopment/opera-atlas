@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -61,7 +62,38 @@ def validate_webp(data):
         image.verify()
 
 
+def document_image(pin, download):
+    import tempfile
+    document = pin["site_document"]
+    if pin["work_id"] != "oa-w-000154" or document["page"] != 73 or document["pages"] != 88:
+        raise ValueError("Unreviewed document page")
+    payload, mime = download(document["url"], {"upload.wikimedia.org"}, 20_000_000, {"application/pdf"})
+    if mime != "application/pdf" or not payload.startswith(b"%PDF-"):
+        raise ValueError("Invalid reviewed PDF")
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "source.pdf"
+        source.write_bytes(payload)
+        info = subprocess.run(["pdfinfo", str(source)], check=True, capture_output=True, text=True, timeout=30)
+        if not re.search(r"^Pages:\s+88\s*$", info.stdout, re.M):
+            raise ValueError("Unexpected document page count")
+        output = Path(tmp) / "cover"
+        subprocess.run(["pdftoppm", "-f", "73", "-l", "73", "-scale-to", "1600",
+                        "-singlefile", "-png", str(source), str(output)],
+                       check=True, capture_output=True, timeout=60)
+        return webp(output.with_suffix(".png").read_bytes(), "image/png")
+
+
+def source_metadata(pin):
+    if pin.get("site_document"):
+        doc = pin["site_document"]
+        return doc["url"], doc["source_url"], doc["credit"], doc["alt"], doc["license"], doc["license_url"]
+    source = pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"]
+    return pin["image_url"], source, pin["credit"], pin["alt"], pin.get("license") or "Diritti dei rispettivi titolari; uso editoriale sul sito Atlas", source
+
+
 def acquire(pin, download):
+    if pin.get("site_document"):
+        return document_image(pin, download)
     url = pin["image_url"]
     parsed = urlsplit(url)
     hosts = {parsed.netloc}
@@ -91,9 +123,10 @@ def restore(folder, sftp, remote, registry, pins, posters):
             continue
         record = old.get(wid, {})
         path = record.get("path", "")
-        if (record.get("work_id") != wid or record.get("original_url") != pin["image_url"]
-                or record.get("source_url") != (pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"])
-                or record.get("credit") != pin["credit"] or record.get("usage_scope") != "site_only"
+        original, source, credit, alt, license_name, license_url = source_metadata(pin)
+        if (record.get("work_id") != wid or record.get("original_url") != original
+                or record.get("source_url") != source
+                or record.get("credit") != credit or record.get("usage_scope") != "site_only"
                 or not MEDIA.fullmatch(path)):
             continue
         relative = path.removeprefix("/atlas/")
@@ -118,12 +151,11 @@ def install(folder, registry, wid, pin, data):
     target = folder / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
-    source = pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"]
+    original, source, credit, alt, license_name, license_url = source_metadata(pin)
     record = {
-        "work_id": wid, "path": "/atlas/" + relative, "original_url": pin["image_url"],
-        "source_url": source, "credit": pin["credit"], "alt": pin["alt"], "kind": pin["kind"],
-        "license": pin.get("license") or "Diritti dei rispettivi titolari; uso editoriale sul sito Atlas",
-        "license_url": source, "usage_scope": "site_only",
+        "work_id": wid, "path": "/atlas/" + relative, "original_url": original,
+        "source_url": source, "credit": credit, "alt": alt, "kind": pin["kind"],
+        "license": license_name, "license_url": license_url, "usage_scope": "site_only",
         "modifications": "Conversione WebP e ridimensionamento proporzionale; nessun ritaglio.",
     }
     registry["works"][wid] = record
@@ -149,7 +181,7 @@ def stage(folder, sftp, remote, *, root=ROOT, download=read_remote):
             return wid, None, None
         try:
             return wid, acquire(pin, download), None
-        except (OSError, ValueError, RuntimeError, Warning) as exc:
+        except (OSError, ValueError, RuntimeError, Warning, subprocess.SubprocessError) as exc:
             return wid, None, f"{type(exc).__name__}: {str(exc)[:160]}"
     errors = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
