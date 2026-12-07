@@ -542,6 +542,21 @@ function resolve(events,venues=[],works=[]) {
 function composerDetailURL(id){
   return root+"compositori/"+encodeURIComponent(id)+"/";
 }
+function publicComposerAliases(composer) {
+  // Keep source spellings in the index, but display only distinct names.
+  const key=value=>normalize(value).replace(/[‘’]/g,"'").replace(/\s+/g," ");
+  const seen=new Set([key(composer.title)]);
+  const aliases=[];
+  for(const name of Array.isArray(composer.aliases)?composer.aliases:[]){
+    if(typeof name!=="string")continue;
+    const label=name.trim();
+    const normalized=key(label);
+    if(!normalized || seen.has(normalized))continue;
+    seen.add(normalized);
+    aliases.push(label);
+  }
+  return aliases;
+}
 async function renderComposerDetail(id,data,events){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)){missing("Compositore non disponibile.");return;}
   let index;
@@ -586,8 +601,9 @@ async function renderComposerDetail(id,data,events){
   const copy=node("div","atlas-composer-profile-copy");
   const intro=document.querySelector(".detail-intro");
   if(intro)copy.append(intro);
-  if(Array.isArray(composer.aliases) && composer.aliases.some(a=>typeof a==="string"&&a.trim())){
-    copy.append(node("p","atlas-composer-aliases","Conosciuto anche come "+composer.aliases.filter(a=>typeof a==="string"&&a.trim()).join(" · ")));
+  const aliases=publicComposerAliases(composer);
+  if(aliases.length){
+    copy.append(node("p","atlas-composer-aliases","Conosciuto anche come "+aliases.join(" · ")));
   }
   if(profile.biography){
     const bio=node("div","atlas-composer-biography");
