@@ -170,8 +170,10 @@ class VenueMonthMatrixTests(unittest.TestCase):
     def test_regio_historical_published_dates_reconcile_after_source_verified_promotion(self):
         r=self.report
         regio=[x for x in r["rows"] if x["venue"]=="Teatro Regio di Torino"]
-        self.assertEqual(25,sum(x["source_observed_opera_showtimes"] for x in regio))
-        self.assertEqual(25,sum(x["observed_already_published"] for x in regio))
+        # Historical matrix retains the general-public-only source denominator;
+        # the separate recite coverage audit includes five age-restricted tickets.
+        self.assertEqual(33,sum(x["source_observed_opera_showtimes"] for x in regio))
+        self.assertEqual(33,sum(x["observed_already_published"] for x in regio))
         self.assertEqual(0,sum(x["observed_not_in_publication"] for x in regio))
 
     def test_family_and_nonopera_candidates_never_inflate_opera_denominator(self):
