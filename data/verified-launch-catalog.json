@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-02",
+  "reviewed_on": "2026-12-07",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -9882,6 +9882,44 @@
         "2027-03-07": "https://www.haydn.it/eventi/anna-a-2",
         "2027-03-06": "https://www.haydn.it/eventi/anna-a"
       }
+    },
+    {
+      "key": "auto-64c25b29fd6f86e5",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "venue": "Teatro Lirico di Cagliari",
+      "municipality": "Cagliari",
+      "region": "Sardegna",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+      "dates": [
+        [
+          "2026-12-11",
+          "20:00"
+        ],
+        [
+          "2026-12-12",
+          "19:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-c03e9ef77c219026",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze",
+      "venue": "Teatro Nazionale",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+      "dates": [
+        [
+          "2026-05-15",
+          "20:00"
+        ],
+        [
+          "2026-05-21",
+          "20:00"
+        ]
+      ]
     }
   ]
 }

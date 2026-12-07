@@ -1,9 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T15:30:10+00:00",
+  "checked_at": "2026-12-07T15:49:55+00:00",
   "checked_pages": 0,
   "official_images": 14,
   "archival_images": 117,
   "editorial_fallbacks": 0,
+  "missing_images": 2,
+  "missing_work_ids": [
+    "oa-w-000150",
+    "oa-w-000151"
+  ],
+  "missing_works": [
+    {
+      "work_id": "oa-w-000150",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara"
+    },
+    {
+      "work_id": "oa-w-000151",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze"
+    }
+  ],
   "outcomes": []
 }

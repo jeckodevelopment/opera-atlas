@@ -3818,6 +3818,24 @@
       ]
     },
     {
+      "id": "curated:auto-c03e9ef77c219026:2026-05-15",
+      "starts_at": "2026-05-15T20:00:00+02:00",
+      "local_date": "2026-05-15",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze",
+      "venue": "Teatro Nazionale",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-milano-teatro-alla-scala-nabucco:2026-05-16",
       "starts_at": "2026-05-16T20:00:00+02:00",
       "local_date": "2026-05-16",
@@ -3887,6 +3905,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2025-2026/opera/nabucodonosor.html"
+      ]
+    },
+    {
+      "id": "curated:auto-c03e9ef77c219026:2026-05-21",
+      "starts_at": "2026-05-21T20:00:00+02:00",
+      "local_date": "2026-05-21",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze",
+      "venue": "Teatro Nazionale",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
       ]
     },
     {
@@ -11465,6 +11501,24 @@
       ]
     },
     {
+      "id": "curated:auto-64c25b29fd6f86e5:2026-12-11",
+      "starts_at": "2026-12-11T20:00:00+01:00",
+      "local_date": "2026-12-11",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "venue": "Teatro Lirico di Cagliari",
+      "municipality": "Cagliari",
+      "region": "Sardegna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+      ]
+    },
+    {
       "id": "curated:auto-47cec5ba524c35eb:2026-12-11",
       "starts_at": "2026-12-11T20:30:00+01:00",
       "local_date": "2026-12-11",
@@ -11589,6 +11643,24 @@
       "sources": [
         "https://www.operalombardia.it/l-italiana-in-algeri/",
         "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-litaliana-algeri-0"
+      ]
+    },
+    {
+      "id": "curated:auto-64c25b29fd6f86e5:2026-12-12",
+      "starts_at": "2026-12-12T19:00:00+01:00",
+      "local_date": "2026-12-12",
+      "time_known": true,
+      "time_label": "19:00",
+      "status": "announced",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "venue": "Teatro Lirico di Cagliari",
+      "municipality": "Cagliari",
+      "region": "Sardegna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.liricocagliari.it/evento/figlie-di-maggio/"
       ]
     },
     {

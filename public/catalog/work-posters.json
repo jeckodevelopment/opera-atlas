@@ -1332,5 +1332,9 @@
       "credit": "Kuzma Petrov-Vodkin (dipinto, 1922); fotografia di Sailko, Wikimedia Commons",
       "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
     }
-  }
+  },
+  "missing_work_ids": [
+    "oa-w-000150",
+    "oa-w-000151"
+  ]
 }

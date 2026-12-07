@@ -960,6 +960,20 @@
       "title": "Anna A.",
       "composer": "Silvia Colasanti",
       "authority_url": "https://www.haydn.it/eventi/anna-a-2"
+    },
+    "figlie di maggio|cristian carrara": {
+      "id": "oa-w-000150",
+      "slug": "figlie-di-maggio",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "authority_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+    },
+    "la piccola cubana|hans werner henze": {
+      "id": "oa-w-000151",
+      "slug": "la-piccola-cubana",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze",
+      "authority_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
     }
   },
   "venues": {
@@ -4507,6 +4521,22 @@
         "https://www.haydn.it/eventi/anna-a",
         "https://www.haydn.it/eventi/anna-a-2"
       ]
+    },
+    "auto-64c25b29fd6f86e5": {
+      "id": "oa-s-000375",
+      "work_id": "oa-w-000150",
+      "venue_id": "oa-v-000023",
+      "slug": "figlie-di-maggio",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+      "season": "2026"
+    },
+    "auto-c03e9ef77c219026": {
+      "id": "oa-s-000376",
+      "work_id": "oa-w-000151",
+      "venue_id": "oa-v-000029",
+      "slug": "la-piccola-cubana",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -13236,6 +13266,30 @@
       "original_date": "2027-03-06",
       "source_url": "https://www.haydn.it/eventi/anna-a-2",
       "original_ticket_source_url": "https://www.haydn.it/eventi/anna-a"
+    },
+    "auto-64c25b29fd6f86e5|2026-12-11": {
+      "id": "oa-r-001482",
+      "staging_id": "oa-s-000375",
+      "original_date": "2026-12-11",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+    },
+    "auto-64c25b29fd6f86e5|2026-12-12": {
+      "id": "oa-r-001483",
+      "staging_id": "oa-s-000375",
+      "original_date": "2026-12-12",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/"
+    },
+    "auto-c03e9ef77c219026|2026-05-15": {
+      "id": "oa-r-001484",
+      "staging_id": "oa-s-000376",
+      "original_date": "2026-05-15",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+    },
+    "auto-c03e9ef77c219026|2026-05-21": {
+      "id": "oa-r-001485",
+      "staging_id": "oa-s-000376",
+      "original_date": "2026-05-21",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
     }
   },
   "reserved_works": {
