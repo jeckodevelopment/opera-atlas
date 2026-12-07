@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T22:37:53+00:00",
-  "network_enabled": true,
+  "checked_at": "2026-12-07T22:39:42+00:00",
+  "network_enabled": false,
   "last_network_run_at": "2026-12-07T22:37:53+00:00",
   "last_network_checked_pages": 3,
   "total_works": 154,
@@ -68,7 +68,7 @@
       "status": "pending_source_review"
     }
   ],
-  "checked_pages": 3,
+  "checked_pages": 0,
   "official_images": 14,
   "archival_images": 119,
   "editorial_fallbacks": 0,
