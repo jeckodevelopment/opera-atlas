@@ -122,9 +122,10 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
                 "venue":"Teatro Nazionale","date":day,
                 "starts_at":official_local_time(day,"20:00")}
                 for day in ("2026-01-22","2026-01-23") for p in rome_parts]})
-    program_ids=set()
-    performances=set()
-    items=[]
+    from scripts.reviewed_double_bills import programs as reviewed_double_bills
+    items=reviewed_double_bills(registry, facts)
+    program_ids={p["id"] for p in items}
+    performances={r["id"] for p in items for r in p["performances"]}
     for item in sorted(rows,key=lambda x:x.get("candidate_id","")):
         if item.get("status")!="needs_program_review" or not item.get("program_heading"):
             continue
