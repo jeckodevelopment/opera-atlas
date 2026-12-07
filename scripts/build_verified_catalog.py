@@ -219,9 +219,24 @@ def approved_historical_h1() -> dict[str, dict]:
                         and x.get("composer") == composer
                         and x.get("audience") == "general_public"
                         and x.get("source_type") == "official_event_detail"]
-            if (len(evidence) != 1 or
-                sorted([[x["date"],x["time"]] for x in evidence[0]["dates"]])
-                    != sorted(dates)):
+            if len(evidence) != 1:
+                raise ValueError("Torino official evidence must be unique")
+            previews = evidence[0].get("public_ticketed_previews", [])
+            approved_previews = {
+                "la-cenerentola": ("2026-01-17", "20:00"),
+                "macbeth": ("2026-02-20", "20:00"),
+                "dialoghi-delle-carmelitane": ("2026-03-27", "20:00"),
+                "i-puritani": ("2026-04-30", "19:30"),
+                "tosca": ("2026-06-11", "20:00"),
+            }
+            slot = approved_previews.get(parsed.path.rsplit("/", 1)[-1])
+            if previews and (slot is None or previews != [{
+                "date": slot[0], "time": slot[1], "audience": "under_30",
+                "label": "Anteprima Giovani"
+            }]):
+                raise ValueError("unapproved Torino public-ticketed preview")
+            verified = [[x["date"], x["time"]] for x in evidence[0]["dates"] + previews]
+            if sorted(verified) != sorted(dates):
                 raise ValueError("Torino date/time differs from reviewed official evidence")
         result[url]=record
     return result
