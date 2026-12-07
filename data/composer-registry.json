@@ -440,6 +440,55 @@
       "name": "Cristian Carrara",
       "aliases": [],
       "url": null
+    },
+    {
+      "id": "oa-c-000074",
+      "name": "Nino Rota",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q214665"
+    },
+    {
+      "id": "oa-c-000075",
+      "name": "Maurice Ravel",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q1178"
+    },
+    {
+      "id": "oa-c-000076",
+      "name": "David Lang",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q3018260"
+    },
+    {
+      "id": "oa-c-000077",
+      "name": "Charles Gounod",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q180278"
+    },
+    {
+      "id": "oa-c-000078",
+      "name": "Lucia Ronchetti",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q3838480"
+    },
+    {
+      "id": "oa-c-000079",
+      "name": "Hans Werner Henze",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q76915"
+    },
+    {
+      "id": "oa-c-000080",
+      "name": "Tomaso Albinoni",
+      "aliases": [],
+      "url": null,
+      "wikidata_id": "Q174606"
     }
   ],
   "work_composers": {
@@ -859,6 +908,27 @@
     ],
     "oa-w-000150": [
       "oa-c-000073"
+    ],
+    "oa-w-000139": [
+      "oa-c-000074"
+    ],
+    "oa-w-000142": [
+      "oa-c-000075"
+    ],
+    "oa-w-000143": [
+      "oa-c-000076"
+    ],
+    "oa-w-000146": [
+      "oa-c-000077"
+    ],
+    "oa-w-000147": [
+      "oa-c-000078"
+    ],
+    "oa-w-000151": [
+      "oa-c-000079"
+    ],
+    "oa-w-000154": [
+      "oa-c-000080"
     ]
   }
 }
