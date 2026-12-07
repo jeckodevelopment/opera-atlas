@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Allineato il test delle immagini per opere omonime al contratto con copertine facoltative: ogni ID canonico deve essere presente nel feed oppure esplicitamente registrato tra quelli senza copertina (#685).
 - Separata la pubblicazione di recite e schede editoriali verificate dalla disponibilità delle copertine; le immagini mancanti restano in diagnostica e non vengono sostituite da arte fittizia. Conservati tutti i controlli di identità, fonte, date e storia (#685, #178).
 - Roma: separazione delle due serate del programma Henze 100; acquisizione delle recite della versione cameristica La piccola Cubana senza attribuire al catalogo operistico il recital El Cimarrón. Cagliari: riconciliazione dell'esatto evento di balletto Lo schiaccianoci (#685).
 - Cagliari: discovery del cartellone straordinario e verifica puntuale delle date di Figlie di maggio; riconciliazione delle schede 2026 tramite archivio ufficiale, senza duplicare le recite (#685, #178).

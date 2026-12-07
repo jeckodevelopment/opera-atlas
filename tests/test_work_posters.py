@@ -261,8 +261,8 @@ class PosterPublicationTests(unittest.TestCase):
         duplicates=[w for w in works if w["slug"]=="la-boheme"]
         self.assertEqual(len(duplicates),2)
         self.assertNotEqual(duplicates[0]["id"],duplicates[1]["id"])
-        # Real feed must contain a distinct entry for *every* canonical work
-        # and must not silently merge the two La bohème composers.
+        # The feed must account for every canonical work, with verified art
+        # or an explicit missing ID, and never merge the two La bohème composers.
         with TemporaryDirectory() as temp:
             root=Path(temp)
             self.seed_official_evidence(root/"empty-evidence.json")
@@ -273,7 +273,11 @@ class PosterPublicationTests(unittest.TestCase):
                  patch.object(posters,"canonical_sources",return_value=[]):
                 result=posters.publish(network_enabled=False,max_pages=0)
         self.assertEqual(result["schema_version"],2)
-        self.assertEqual(len(result["works"]),len(works))
+        expected={w["id"] for w in works}
+        published=set(result["works"])
+        self.assertTrue(published<=expected)
+        self.assertEqual(result["missing_work_ids"],sorted(expected-published))
+        self.assertEqual(len(published)+len(result["missing_work_ids"]),len(works))
         self.assertEqual({d["id"] for d in duplicates} &
                          set(result["works"]),{d["id"] for d in duplicates})
         self.assertTrue(all(item["work_id"]==work_id
