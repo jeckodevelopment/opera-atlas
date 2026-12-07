@@ -187,6 +187,8 @@ jobs:
         run: python -m scripts.apply_reviewed_performance_evidence
       - name: Apply reviewed Aida and Cenerentola to the central candidate registry
         run: python -m scripts.apply_rovigo_additional_reviewed
+      - name: Replay reviewed Rovigo public schedules
+        run: python -m scripts.apply_rovigo_public_reviewed
       - name: Route fully corroborated San Carlo recite into canonical review queue
         if: steps.san_carlo_candidates.outcome == 'success' && steps.san_carlo_comparison.outcome == 'success'
         # External-source review is optional, never block the national feed.
