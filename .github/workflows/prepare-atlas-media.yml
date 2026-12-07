@@ -4,7 +4,7 @@ on:
     # A cached catalog retry can commit new artwork after an earlier index
     # refresh. Listen to the catalog publishers directly, too, instead of
     # relying on a long workflow_run chain or bot-commit push events.
-    workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog"]
+    workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog", "Refresh Atlas work artwork"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
