@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 
-from scripts.stage_atlas_media import MAX_BYTES, read_remote, raster_extension, commons_name
+from scripts.stage_atlas_media import MAX_BYTES, read_remote, raster_extension
 from scripts.refresh_composer_portraits import atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,7 +92,7 @@ def restore(folder, sftp, remote, registry, pins, posters):
         record = old.get(wid, {})
         path = record.get("path", "")
         if (record.get("work_id") != wid or record.get("original_url") != pin["image_url"]
-                or record.get("source_url") != pin.get("original_source_url", pin["source_url"])
+                or record.get("source_url") != (pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"])
                 or record.get("credit") != pin["credit"] or record.get("usage_scope") != "site_only"
                 or not MEDIA.fullmatch(path)):
             continue
