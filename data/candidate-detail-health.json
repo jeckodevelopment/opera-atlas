@@ -1,8 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T21:02:53+00:00",
+  "checked_at": "2026-12-07T22:10:25+00:00",
   "scope": "national",
   "attempted": 0,
-  "outcomes": [],
-  "reused_in_run": 0
+  "outcomes": []
 }
