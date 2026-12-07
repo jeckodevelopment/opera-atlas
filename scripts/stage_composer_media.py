@@ -24,8 +24,61 @@ def stage(destination, archive):
     stage_historical(destination, registry)
     stage_institutional(destination, registry)
     stage_piscitello_cover(destination, registry)
+    stage_damico_portrait(destination, registry)
     (destination / "composer-local-media.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
 
+
+
+DAMICO_PORTRAIT = "http://www.matteodamico.it/Img/matteo04.jpg"
+DAMICO_PORTRAIT_SHA256 = "e13fb02a01ae1352c7f56ee916d9d3e1a89a58aa6086bcbd6881a1f180a1f83a"
+DAMICO_PORTRAIT_PROVENANCE = (
+    "https://github.com/jeckodevelopment/opera-atlas/blob/main/docs/MATTEO_DAMICO_PORTRAIT.md"
+)
+
+
+def download_damico_portrait():
+    """Fetch only the pinned public file; never follow redirects from the HTTP host."""
+    from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    request = Request(DAMICO_PORTRAIT, headers={"User-Agent": "OperaAtlas/1.0"})
+    with build_opener(NoRedirect()).open(request, timeout=15) as response:
+        if response.headers.get_content_type() != "image/jpeg":
+            raise ValueError("Unexpected Matteo D’Amico portrait MIME")
+        return response.read(500_001)
+
+
+def stage_damico_portrait(destination, registry, *, download=None):
+    """Stage an exact, editor-selected photo on Atlas only."""
+    from scripts.prepare_atlas_media import optimize
+
+    cid = "oa-c-000081"
+    if cid in registry["portraits"]:
+        return
+    original = (download or download_damico_portrait)()
+    if len(original) > 500_000 or hashlib.sha256(original).hexdigest() != DAMICO_PORTRAIT_SHA256:
+        raise ValueError("Matteo D’Amico portrait checksum mismatch")
+    payload, width, height = optimize(original, "jpg")
+    checksum = hashlib.sha256(payload).hexdigest()
+    relative = f"assets/images/media/{checksum}.webp"
+    target = destination / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    path = "/atlas/" + relative
+    registry["portraits"][cid] = {
+        "url": path, "path": path, "sha256": checksum, "bytes": len(payload),
+        "width": width, "height": height, "extension": "webp", "media_kind": "portrait",
+        "usage_scope": "site_only", "original_url": DAMICO_PORTRAIT,
+        "original_sha256": DAMICO_PORTRAIT_SHA256, "source_url": DAMICO_PORTRAIT_PROVENANCE,
+        "author": "Fotografo non indicato dalla fonte",
+        "credit": "Sito ufficiale di Matteo D’Amico — fotografo non indicato.",
+        "license": "Uso editoriale su Opera+ Atlas; nessuna licenza aperta dichiarata",
+        "license_url": DAMICO_PORTRAIT_PROVENANCE, "alt": "Ritratto di Matteo D’Amico",
+        "modifications": "Ridimensionamento senza ritaglio e conversione WebP.",
+    }
 
 
 # The exact editorial cover approved on 29 November 2026. It is not a portrait.

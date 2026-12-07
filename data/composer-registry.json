@@ -489,6 +489,14 @@
       "aliases": [],
       "url": null,
       "wikidata_id": "Q174606"
+    },
+    {
+      "id": "oa-c-000081",
+      "name": "Matteo D’Amico",
+      "aliases": [
+        "Matteo D'Amico"
+      ],
+      "url": null
     }
   ],
   "work_composers": {
@@ -929,6 +937,9 @@
     ],
     "oa-w-000154": [
       "oa-c-000080"
+    ],
+    "oa-w-000141": [
+      "oa-c-000081"
     ]
   }
 }

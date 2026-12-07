@@ -80,7 +80,8 @@
     "oa-c-000077": "charles-gounod",
     "oa-c-000078": "lucia-ronchetti",
     "oa-c-000079": "hans-werner-henze",
-    "oa-c-000080": "tomaso-albinoni"
+    "oa-c-000080": "tomaso-albinoni",
+    "oa-c-000081": "matteo-d-amico"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1335,6 +1336,26 @@
         {
           "label": "Fondazione Venezia e le Arti",
           "url": "https://www.artivenezia.com/node/2181"
+        }
+      ],
+      "editorial_status": "source_review_pending"
+    },
+    "oa-c-000081": {
+      "years": "1955",
+      "birth": "Roma",
+      "biography": "Matteo D’Amico è nato a Roma nel 1955 e si è diplomato in composizione e musica corale a Santa Cecilia. Ha intrecciato musica, poesia e teatro in lavori su testi di Tasso, Auden e Pasolini; la sua produzione comprende opere, balletti e musica sacra. È stato direttore artistico dell’Accademia Filarmonica Romana e del Teatro Comunale di Bologna. Per il Teatro dell’Opera di Roma ha composto La vita nuda, su libretto di Sandro Cappelletto da Pirandello.",
+      "sources": [
+        {
+          "label": "Casa Ricordi",
+          "url": "https://www.ricordi.com/it-IT/Composers/D/D-Amico-Matteo.aspx"
+        },
+        {
+          "label": "Società Aquilana dei Concerti Barattelli",
+          "url": "https://barattelli.it/artisti/matteo-damico/"
+        },
+        {
+          "label": "Teatro dell’Opera di Roma – La vita nuda",
+          "url": "https://www.operaroma.it/news/pirandello-in-musica-allopera-di-roma-la-vita-nuda-di-matteo-damico/"
         }
       ],
       "editorial_status": "source_review_pending"
