@@ -1341,6 +1341,15 @@
       "credit": "Archivio di Stato di Cagliari, Fondo Manifattura Tabacchi, SAN IMG-00001416 / ICAR, Wikimedia Commons; autore della riproduzione non indicato.",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     },
+    "oa-w-000151": {
+      "work_id": "oa-w-000151",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg",
+      "alt": "Cartolina storica del Centro Gallego e Teatro Nacional dell'Avana, circa 1920: contesto della vita teatrale cubana narrata in La piccola Cubana; non raffigura Rachel né l'allestimento dell'opera.",
+      "credit": "Harris Brothers, Havana (editore), cartolina n. 4019, circa 1920; scansione Wikimedia Commons.",
+      "license": "Public domain (PD-Cuba), https://commons.wikimedia.org/wiki/File:Habana_-_Centro_Gallego_y_Teatro_Nacional.jpg"
+    },
     "oa-w-000152": {
       "work_id": "oa-w-000152",
       "kind": "archival_work_image",
@@ -1358,10 +1367,17 @@
       "alt": "Frontespizio storico del libretto di Poliuto di Gaetano Donizetti, Napoli 1848; non allestimento in calendario",
       "credit": "Gaetano Donizetti e Salvadore Cammarano, libretto 1848, Internet Archive / Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000154": {
+      "work_id": "oa-w-000154",
+      "image_url": "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg",
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "original_source_url": "https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
+      "credit": "Library of Congress, Music Division, Albert Schatz Collection; Pimpinone, Venezia, Marino Rossetti, 1708. Riproduzione digitale GetArchive, pubblico dominio; https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
+      "alt": "Pagina originale del libretto di Pimpinone di Tomaso Albinoni e Pietro Pariati, Venezia 1708, inizio del primo intermezzo; non un manifesto dell'allestimento attuale.",
+      "kind": "official_original_work_artwork",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
-  "missing_work_ids": [
-    "oa-w-000151",
-    "oa-w-000154"
-  ]
+  "missing_work_ids": []
 }
