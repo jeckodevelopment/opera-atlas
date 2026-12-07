@@ -1805,7 +1805,11 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers.append(("official_composer_credit",
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html)))
-                if item["source_key"] in (
+                from opera_atlas import trieste_hansel_reduction as family
+                if item["source_key"]==family.SOURCE and item["official_url"]==family.URL:
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"] in (
                     "mantova-sociale-rolling-opera",
                     "vicenza-olimpico-rolling-opera",
                     "taormina-arte-rolling-opera",
@@ -1982,6 +1986,9 @@ def reusable_detail(record,item,source,evidence):
         return False
     outcome=record.get("outcome")
     facts=evidence.get("event_facts")
+    from opera_atlas import trieste_hansel_reduction as family
+    if item.get("official_url")==family.URL and not family.verified_rows(facts):
+        return False
     return (
         source.get("access_status")=="approved"
         and record.get("source")==source

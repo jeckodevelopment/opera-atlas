@@ -45,6 +45,9 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     if len(heads.h1) != 1:
         raise ValueError("Trieste production must have exactly one heading")
     title = heads.h1[0]
+    from opera_atlas.trieste_hansel_reduction import URL, parse
+    if url==URL:
+        return parse(html,url=url,heading=title)
     body = clean(html)
     # First-party work identity: never guess composer from the slug/title.
     credits = re.search(r"\bMusica(?:\s+e\s+libretto)?\s+di\s+"
