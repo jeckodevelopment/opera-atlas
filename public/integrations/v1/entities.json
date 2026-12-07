@@ -4895,6 +4895,20 @@
         "oa-c-000035"
       ],
       "fallback_image": null,
+      "id": "oa-p-2a87ddfcc1b024dd",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Gran Teatro Giacomo Puccini",
+      "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-2a87ddfcc1b024dd/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
       "id": "oa-p-4277f285769ff880",
       "image": null,
       "production_kind": "program",
@@ -10067,6 +10081,20 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000378",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Gran Teatro Giacomo Puccini",
+      "title": "La rondine",
+      "type": "production",
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-rondine/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -10892,5 +10920,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "6c5d6d742e814f9348762b73ed63f6cbd6db079f"
+  "source_revision": "12b330b9559cd8c47906cb447a9afc3b019926a9"
 }
