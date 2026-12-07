@@ -14,7 +14,15 @@ Lo stesso evento scoperto più volte conta una volta sola. Un dittico con
 due opere allo stesso orario in un teatro conta una sola rappresentazione.
 Un orario sconosciuto viene accoppiato a un'osservazione dello stesso giorno
 solo quando non ci sono ambiguità. I luoghi omonimi non devono essere fusi:
-le equivalenze di sede sono deliberate ed esplicite.
+le equivalenze di sede sono deliberate, esplicite e circoscritte alla città.
+Il campo `venue_key` contiene l'ID del registro canonico quando disponibile;
+per sedi non ancora registrate usa una chiave locale città/nome. Le evidenze
+sono risolte tramite il risolutore delle fonti già usato dall'acquisizione o
+tramite l'URL esatto di una produzione con sede concordante. Le evidenze
+non attribuibili con certezza restano separate con città nulla, chiave
+`unresolved:` e scope `unresolved_venue_identity`: non sono assegnate
+arbitrariamente a una sede omonima e richiedono revisione. Non rappresentano
+una misura definitiva di recite distinte a livello nazionale.
 
 **Importante:** un rapporto come `73/73` significa che tutte le date *finora
 rilevate nel nostro sistema* sono pubblicate, non che il teatro non abbia
