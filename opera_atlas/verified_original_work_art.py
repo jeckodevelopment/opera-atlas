@@ -57,6 +57,10 @@ APPROVED={
   "Il trionfo del Tempo e del Disinganno","Georg Friedrich Händel"):(
   "https://searcharchives.bl.uk/catalog/040-001948559",
   "https://www.jarousskywiki.com/images/thumb/c/cc/First_page_il_trionfo.jpg/300px-First_page_il_trionfo.jpg"),
+ # Original public-domain libretto of Albinoni, not the homonymous Telemann.
+ ("https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone", "Pimpinone", "Tomaso Albinoni"):(
+  "https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
+  "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg"),
 }
 FIELDS=("image_url","source_url","original_source_url","credit","alt","kind")
 
@@ -90,7 +94,12 @@ def verified_original_art(*,source_url:str,title:str,composer:str)->dict|None:
         or not all(isinstance(row.get(k),str) and row[k].strip()
                    for k in ("credit","alt"))):
         return None
-    return {k:row[k] for k in FIELDS}
+    result={k:row[k] for k in FIELDS}
+    if (source_url,title,composer)==("https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone", "Pimpinone", "Tomaso Albinoni"):
+        if row.get("license")!="Public domain · https://creativecommons.org/publicdomain/mark/1.0/":
+            return None
+        result["license"]=row["license"]
+    return result
 
 def is_verified_original_art(record:dict,*,title:str,composer:str)->bool:
     if not isinstance(record,dict) or record.get("kind")!="official_original_work_artwork":
