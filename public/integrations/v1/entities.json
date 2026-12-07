@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-02",
+  "catalog_reviewed_on": "2026-12-07",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 58,
@@ -39,6 +39,14 @@
       {
         "composer": "Lucia Ronchetti",
         "work_id": "oa-w-000147"
+      },
+      {
+        "composer": "Cristian Carrara",
+        "work_id": "oa-w-000150"
+      },
+      {
+        "composer": "Hans Werner Henze",
+        "work_id": "oa-w-000151"
       }
     ]
   },
@@ -4759,6 +4767,28 @@
       "title": "Anna A.",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/anna-a/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000150",
+      "image": null,
+      "subtitle": "Cristian Carrara",
+      "title": "Figlie di maggio",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/figlie-di-maggio/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000151",
+      "image": null,
+      "subtitle": "Hans Werner Henze",
+      "title": "La piccola Cubana",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-piccola-cubana/"
     },
     {
       "aliases": [],
@@ -10001,6 +10031,30 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-s-000375",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Lirico di Cagliari",
+      "title": "Figlie di maggio",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/figlie-di-maggio/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-s-000376",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Nazionale",
+      "title": "La piccola Cubana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/roma/teatro-nazionale/la-piccola-cubana/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-v-000001",
       "image": null,
       "subtitle": "Torino",
@@ -10813,5 +10867,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "1229a62fd1e1ac9b80ef293d746aea0352e99195"
+  "source_revision": "6eddb69b9eb1b89c3b263a04b14b2a229a4c0a44"
 }
