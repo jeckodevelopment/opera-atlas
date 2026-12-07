@@ -9985,6 +9985,25 @@
           "11:00"
         ]
       ]
+    },
+    {
+      "key": "auto-9c7f05f787f55255",
+      "title": "La rondine",
+      "composer": "Giacomo Puccini",
+      "venue": "Gran Teatro Giacomo Puccini",
+      "municipality": "Torre del Lago Puccini",
+      "region": "Toscana",
+      "source_url": "https://www.puccinifestival.it/biglietteria/",
+      "dates": [
+        [
+          "2027-07-09",
+          "21:15"
+        ],
+        [
+          "2027-08-22",
+          "21:15"
+        ]
+      ]
     }
   ]
 }

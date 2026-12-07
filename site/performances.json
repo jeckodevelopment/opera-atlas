@@ -22411,6 +22411,24 @@
       ]
     },
     {
+      "id": "curated:auto-9c7f05f787f55255:2027-07-09",
+      "starts_at": "2027-07-09T21:15:00+02:00",
+      "local_date": "2027-07-09",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "La rondine",
+      "composer": "Giacomo Puccini",
+      "venue": "Gran Teatro Giacomo Puccini",
+      "municipality": "Torre del Lago Puccini",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.puccinifestival.it/biglietteria/"
+      ]
+    },
+    {
       "id": "curated:auto-6306e619f37ab4c7:2027-07-10",
       "starts_at": "2027-07-10T21:15:00+02:00",
       "local_date": "2027-07-10",
@@ -23254,6 +23272,24 @@
       "longitude": null,
       "sources": [
         "https://www.arena.it/arena-opera-festival/aida-ed-stefano-poda/"
+      ]
+    },
+    {
+      "id": "curated:auto-9c7f05f787f55255:2027-08-22",
+      "starts_at": "2027-08-22T21:15:00+02:00",
+      "local_date": "2027-08-22",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "La rondine",
+      "composer": "Giacomo Puccini",
+      "venue": "Gran Teatro Giacomo Puccini",
+      "municipality": "Torre del Lago Puccini",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.puccinifestival.it/biglietteria/"
       ]
     },
     {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T16:04:46+00:00",
+  "checked_at": "2026-12-07T16:38:41+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -337,6 +337,13 @@
       "work_id": "oa-w-000038",
       "source_key": "napoli-san-carlo-rolling-opera",
       "official_url": "https://www.teatrosancarlo.it/spettacoli/barbiere-di-siviglia/"
+    },
+    {
+      "candidate_id": "oa-index-2f5b212017a18e35ee42",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000064",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/biglietteria/"
     },
     {
       "candidate_id": "oa-index-2ffd782e0a99b2433e13",

@@ -4080,7 +4080,11 @@
       "venue_id": "oa-v-000023",
       "slug": "norma",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2025-2026"
+      "season": "2025-2026",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/norma/"
+      ]
     },
     "historical-2026-cagliari-turandot": {
       "id": "oa-s-000321",
@@ -4088,7 +4092,11 @@
       "venue_id": "oa-v-000023",
       "slug": "turandot",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2025-2026"
+      "season": "2025-2026",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/turandot/"
+      ]
     },
     "historical-2026-cagliari-rigoletto": {
       "id": "oa-s-000322",
@@ -4096,7 +4104,11 @@
       "venue_id": "oa-v-000023",
       "slug": "rigoletto",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/rigoletto/"
+      ]
     },
     "historical-2026-como-teatro-sociale-don-quichotte": {
       "id": "oa-s-000323",
@@ -4195,7 +4207,11 @@
       "venue_id": "oa-v-000023",
       "slug": "lucrezia-borgia",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2025-2026"
+      "season": "2025-2026",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/lucrezia-borgia/"
+      ]
     },
     "historical-2026-cagliari-cosi-fan-tutte": {
       "id": "oa-s-000335",
@@ -4203,7 +4219,11 @@
       "venue_id": "oa-v-000023",
       "slug": "cosi-fan-tutte",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2025-2026"
+      "season": "2025-2026",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/cosi-fan-tutte/"
+      ]
     },
     "historical-2026-cagliari-il-cappello-di-paglia-di-firenze": {
       "id": "oa-s-000336",
@@ -4211,7 +4231,11 @@
       "venue_id": "oa-v-000023",
       "slug": "il-cappello-di-paglia-di-firenze",
       "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "supporting_source_urls": [
+        "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+        "https://www.liricocagliari.it/evento/il-cappello-di-paglia-di-firenze/"
+      ]
     },
     "historical-2026-macerata-nabucco": {
       "id": "oa-s-000337",
@@ -4555,6 +4579,14 @@
       "season": "2027",
       "production_title": "La fiaba di Hänsel e Gretel",
       "version_label": "Riduzione in un atto di Andrea Binetti; nuova orchestrazione di Matteo Boischio"
+    },
+    "auto-9c7f05f787f55255": {
+      "id": "oa-s-000378",
+      "work_id": "oa-w-000064",
+      "venue_id": "oa-v-000049",
+      "slug": "la-rondine",
+      "source_url": "https://www.puccinifestival.it/biglietteria/",
+      "season": "2027"
     }
   },
   "performances": {
@@ -13386,6 +13418,18 @@
       "staging_id": "oa-s-000377",
       "original_date": "2027-02-20",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-fiaba-di-hansel-e-gretel/"
+    },
+    "auto-9c7f05f787f55255|2027-07-09": {
+      "id": "oa-r-001499",
+      "staging_id": "oa-s-000378",
+      "original_date": "2027-07-09",
+      "source_url": "https://www.puccinifestival.it/biglietteria/"
+    },
+    "auto-9c7f05f787f55255|2027-08-22": {
+      "id": "oa-r-001500",
+      "staging_id": "oa-s-000378",
+      "original_date": "2027-08-22",
+      "source_url": "https://www.puccinifestival.it/biglietteria/"
     }
   },
   "reserved_works": {

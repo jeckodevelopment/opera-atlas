@@ -38,6 +38,86 @@
       ]
     },
     {
+      "id": "oa-p-2a87ddfcc1b024dd",
+      "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
+      "components": [
+        {
+          "title": "Il tabarro",
+          "composer": "Giacomo Puccini",
+          "work_id": "oa-w-000091",
+          "editorial": {
+            "synopsis": "Sulla Senna, il barcaiolo Michele sospetta che la moglie Giorgetta ami il giovane Luigi. Gelosia e desiderio di fuga conducono a un finale tragico.",
+            "history": {
+              "librettist": "Giuseppe Adami",
+              "premiere_year": 1918,
+              "premiere_venue": "Metropolitan Opera House",
+              "premiere_city": "New York",
+              "sources": [
+                "https://archiviostorico.operaroma.it/opera/tabarro/",
+                "https://www.puccinimuseum.org/giacomo-puccini/le-opere/il-tabarro/"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Suor Angelica",
+          "composer": "Giacomo Puccini",
+          "work_id": "oa-w-000092",
+          "editorial": {
+            "synopsis": "Rinchiusa in convento, suor Angelica attende notizie del figlio da cui è stata separata. La visita di una zia riapre una ferita impossibile da dimenticare.",
+            "history": {
+              "librettist": "Giovacchino Forzano",
+              "premiere_year": 1918,
+              "premiere_venue": "Metropolitan Opera House",
+              "premiere_city": "New York",
+              "sources": [
+                "https://www.metopera.org/discover/archives/puccini-at-the-met-a-centenary-celebration/il-trittico/",
+                "https://www.themorgan.org/music-manuscripts-and-printed-music/113944"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Gianni Schicchi",
+          "composer": "Giacomo Puccini",
+          "work_id": "oa-w-000093",
+          "editorial": {
+            "synopsis": "A Firenze, una famiglia cerca di impadronirsi dell'eredità di Buoso Donati. Il furbo Gianni Schicchi viene chiamato a riscrivere il testamento, con risultati inattesi.",
+            "history": {
+              "librettist": "Giovacchino Forzano",
+              "premiere_year": 1918,
+              "premiere_venue": "Metropolitan Opera House",
+              "premiere_city": "New York",
+              "sources": [
+                "https://www.metopera.org/discover/archives/puccini-at-the-met-a-centenary-celebration/il-trittico/",
+                "https://www.themorgan.org/music-manuscripts-and-printed-music/113944"
+              ]
+            }
+          }
+        }
+      ],
+      "source_key": "puccini-torre-del-lago-2027",
+      "source_url": "https://www.puccinifestival.it/73-festival-puccini-2027/",
+      "venue": "Gran Teatro Giacomo Puccini",
+      "municipality": "Torre del Lago Puccini",
+      "region": "Toscana",
+      "route_slug": "il-tabarro-suor-angelica-gianni-schicchi",
+      "performances": [
+        {
+          "id": "oa-pr-1b0e79cb24a62ca9",
+          "program_id": "oa-p-2a87ddfcc1b024dd",
+          "local_date": "2027-07-25",
+          "starts_at": "2027-07-25T21:15:00+02:00"
+        },
+        {
+          "id": "oa-pr-c3ef409df27dea0b",
+          "program_id": "oa-p-2a87ddfcc1b024dd",
+          "local_date": "2027-08-29",
+          "starts_at": "2027-08-29T21:15:00+02:00"
+        }
+      ]
+    },
+    {
       "id": "oa-p-4277f285769ff880",
       "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
       "components": [
