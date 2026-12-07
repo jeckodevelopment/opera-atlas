@@ -116,7 +116,17 @@
       "credit": "Library of Congress, Music Division, Albert Schatz Collection; Pimpinone, Venezia, Marino Rossetti, 1708. Riproduzione digitale GetArchive, pubblico dominio; https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
       "alt": "Pagina originale del libretto di Pimpinone di Tomaso Albinoni e Pietro Pariati, Venezia 1708, inizio del primo intermezzo; non un manifesto dell'allestimento attuale.",
       "kind": "official_original_work_artwork",
-      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/",
+      "site_document": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Il_Venceslao%3B_dramma_eroico_per_musica%2C_da_rappresentarsi_in_Parma_nel_Teatro_di_Corte%2C_nella_primavera_dell%27anno_MDCCXXIV_%28IA_ilvenceslaodramm00cape%29.pdf",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Il_Venceslao%3B_dramma_eroico_per_musica%2C_da_rappresentarsi_in_Parma_nel_Teatro_di_Corte%2C_nella_primavera_dell%27anno_MDCCXXIV_%28IA_ilvenceslaodramm00cape%29.pdf",
+        "page": 73,
+        "pages": 88,
+        "credit": "Thomas Fisher Rare Book Library, University of Toronto / Internet Archive, ilvenceslaodramm00cape, p. 73 del PDF. Giuseppe Rosati, Parma, 1724.",
+        "alt": "Frontespizio degli Intermezzi di Vespetta e Pimpinone di Tomaso Albinoni e Pietro Pariati, rappresentati nell'opera Il Venceslao, Parma, primavera 1724.",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
     }
   }
 }
