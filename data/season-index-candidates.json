@@ -2925,7 +2925,7 @@
       "id": "oa-index-c01fab51ad45c545aa29",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/lo-schiaccianoci-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-07T14:33:40+00:00",
       "last_seen": "2026-12-07T14:48:34+00:00"
     },
