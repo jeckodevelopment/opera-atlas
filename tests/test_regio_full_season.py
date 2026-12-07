@@ -1,8 +1,7 @@
 """The complete verified main-stage Regio opera set for season 2026/27.
 
 The official season includes ballets and an oratorio; they are not added as
-operas. Paired Cavalleria/Pagliacci use different canonical work IDs while
-retaining the same official performance dates.
+operas. Paired Cavalleria/Pagliacci retain different work IDs and one ticket per date.
 """
 import json
 import unittest
@@ -10,8 +9,6 @@ from scripts.build_verified_catalog import MANIFEST, build
 from scripts.publish_catalog_v2 import REGISTRY, assemble
 
 EXPECT = {
-    "regio-cavalleria-rusticana-2026":9,
-    "regio-pagliacci-2026":9,
     "regio-boheme-leoncavallo-2026":6,
     "regio-iris-2026":7,
     "regio-edgar-2027":7,
@@ -31,7 +28,11 @@ class RegioSeasonCompletenessTests(unittest.TestCase):
     def test_mainstage_opera_productions_have_explicit_dates(self):
         found={p["key"]:p for p in self.facts["productions"]
                if p["key"].startswith("regio-")}
-        self.assertEqual({k:len(p["dates"]) for k,p in found.items()},EXPECT)
+        expected = dict(EXPECT)
+        from scripts.reviewed_double_bills import CASES, is_migrated
+        if not is_migrated(self.ids, CASES[0]):
+            expected.update({"regio-cavalleria-rusticana-2026": 9, "regio-pagliacci-2026": 9})
+        self.assertEqual({k:len(p["dates"]) for k,p in found.items()},expected)
         self.assertTrue(all(p["composer"] and p["dates"] and
                          all(hour is not None for _,hour in p["dates"])
                          for p in found.values()))
@@ -39,14 +40,13 @@ class RegioSeasonCompletenessTests(unittest.TestCase):
                              "juditha" in k for k in found))
 
     def test_double_bill_replica_dates_belong_to_distinct_works(self):
-        main={p["key"]:p for p in self.facts["productions"]}
-        left=main["regio-cavalleria-rusticana-2026"]
-        right=main["regio-pagliacci-2026"]
-        self.assertEqual(left["dates"],right["dates"])
-        self.assertNotEqual(
-            self.ids["stagings"][left["key"]]["work_id"],
-            self.ids["stagings"][right["key"]]["work_id"]
-        )
+        from scripts.reviewed_double_bills import migrate, programs
+        facts, ids, _ = migrate(self.facts, self.ids)
+        bill = next(p for p in programs(ids, facts) if p["municipality"] == "Torino")
+        self.assertEqual(len(bill["performances"]), 9)
+        self.assertEqual({c["work_id"] for c in bill["components"]}, {"oa-w-000005", "oa-w-000006"})
+        self.assertEqual(bill["performances"][0]["audience_note"], "Anteprima Giovani")
+        self.assertTrue(all(len(r["legacy_performance_ids"]) == 2 for r in bill["performances"]))
 
     def test_real_local_offsets_across_dst_october_2026(self):
         events={e["id"]:e for e in build(self.facts)["performances"]}
