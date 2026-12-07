@@ -392,6 +392,8 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                if source_key=="coccia-novara-rolling-opera" else
                {"Teatro Comunale di Bolzano","Teatro Sociale"}
                if source_key=="haydn-rolling-opera" else {default_venue})
+    if source_key=="rovigo-sociale-opera-2026-27":
+        permitted={"Teatro Sociale","Ridotto del Teatro Sociale"}
     if source_key=="verdi-trieste-season-2026-27":
         permitted={"Teatro Lirico Giuseppe Verdi","Sala Victor de Sabata"}
     if source_key=="vicenza-olimpico-rolling-opera":
