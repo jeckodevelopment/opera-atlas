@@ -10,9 +10,10 @@
         "oa-c-000040",
         "oa-c-000053",
         "oa-c-000061",
-        "oa-c-000072"
+        "oa-c-000072",
+        "oa-c-000073"
       ],
-      "total": 72,
+      "total": 73,
       "with_image": 66
     },
     "unresolved_composer_works": [
@@ -39,10 +40,6 @@
       {
         "composer": "Lucia Ronchetti",
         "work_id": "oa-w-000147"
-      },
-      {
-        "composer": "Cristian Carrara",
-        "work_id": "oa-w-000150"
       },
       {
         "composer": "Hans Werner Henze",
@@ -1571,6 +1568,17 @@
       "title": "Silvia Colasanti",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/silvia-colasanti/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000073",
+      "image": null,
+      "subtitle": null,
+      "title": "Cristian Carrara",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/cristian-carrara/"
     },
     {
       "aliases": [],
@@ -4774,7 +4782,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000073"
+      ],
       "fallback_image": null,
       "id": "oa-w-000150",
       "image": null,
@@ -10062,7 +10072,9 @@
     },
     {
       "aliases": [],
-      "composer_ids": [],
+      "composer_ids": [
+        "oa-c-000073"
+      ],
       "fallback_image": null,
       "id": "oa-s-000375",
       "image": null,
@@ -10996,5 +11008,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "3e5bf40b4919ebfdd17fd7717393efc2b11e25f4"
+  "source_revision": "2de41557270d0f4c4f23aac241950fd30dca7b5d"
 }
