@@ -14,6 +14,8 @@ class CoreSnapshotTests(unittest.TestCase):
     def setUpClass(cls):
         cls.facts=json.loads(legacy.MANIFEST.read_text(encoding="utf-8"))
         cls.registry=json.loads(v2.REGISTRY.read_text(encoding="utf-8"))
+        from scripts.reviewed_double_bills import migrate
+        cls.facts,cls.registry,_=migrate(cls.facts,cls.registry)
         cls.legacy=legacy.build(cls.facts)
         cls.blobs,cls.manifest=v2.release_parts(cls.facts,cls.registry)
         cls.editorial=editorial.build_editorial(
@@ -21,7 +23,8 @@ class CoreSnapshotTests(unittest.TestCase):
             history=json.loads(editorial.HISTORY.read_text(encoding="utf-8")))
 
     def test_grouped_publication_matches_separate_generators_and_builds_once(self):
-        with patch.object(legacy,"build",wraps=legacy.build) as build, \
+        with patch("scripts.daily_ingest._write_atomic"), \
+             patch.object(legacy,"build",wraps=legacy.build) as build, \
              patch.object(v2,"legacy_build",side_effect=AssertionError("redundant legacy build")), \
              patch.object(editorial,"assemble",side_effect=AssertionError("redundant graph build")), \
              patch.object(legacy,"write_catalog") as write_legacy, \
@@ -34,7 +37,8 @@ class CoreSnapshotTests(unittest.TestCase):
         write_editorial.assert_called_once_with(self.editorial)
 
     def test_without_editorial_does_not_run_its_publication(self):
-        with patch.object(legacy,"write_catalog"), patch.object(v2,"_publish_release"), \
+        with patch("scripts.daily_ingest._write_atomic"), \
+             patch.object(legacy,"write_catalog"), patch.object(v2,"_publish_release"), \
              patch.object(editorial,"_publish_result") as write_editorial:
             publish_core(include_editorial=False)
         write_editorial.assert_not_called()

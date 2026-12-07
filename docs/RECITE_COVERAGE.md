@@ -42,3 +42,19 @@ Il feed contiene per sede `published`, `found`, `missing`, `percent`,
 `independent_observations` e `scope`. Le nuove date mancanti vanno
 sottoposte alle normali regole di identificazione e promozione del catalogo,
 mai pubblicate automaticamente soltanto perché compaiono in questo rapporto.
+
+
+## Teatro Regio Torino — revisione indipendente del 7 dicembre 2026
+
+Il documento `data/regio-torino-reviewed-schedule.json` registra
+64 appuntamenti della stagione principale 2026/27 verificati sulle
+schede ufficiali, non un'acquisizione automatica simulata. Il dittico
+è un singolo appuntamento per data. La diagnostica incorpora inoltre
+le 38 recite del primo semestre 2026 validate mediante il registro
+storico, incluse cinque anteprime con biglietteria Under 30.
+L'origine della prova è esplicita nel campo `source_evidence`.
+La recita di Carmen del 25 maggio 2027 alle ore 15:00 è stata
+corretta dal refresh giornaliero; l'ID oa-r-000071 è invariato.
+La Tragédie de Carmen e La bohème, il primo amore appartengono
+al cartellone In famiglia, escluso dall'audit; Juditha triumphans
+è un oratorio. Non si presume copertura di eventi futuri non annunciati.

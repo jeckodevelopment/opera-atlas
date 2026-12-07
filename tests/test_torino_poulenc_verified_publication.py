@@ -1,4 +1,4 @@
-"""Publication guard for six independently verified Torino 2026 Poulenc recite."""
+"""Publication guard for six ordinary dates plus the public-ticketed Torino 2026 Poulenc preview."""
 import json
 import unittest
 from pathlib import Path
@@ -12,7 +12,7 @@ KEY = "historical-2026h1-torino-dialoghi-delle-carmelitane"
 
 
 class TorinoPoulencPublicationTests(unittest.TestCase):
-    def test_all_six_general_public_dates_are_present_exactly_once(self):
+    def test_six_ordinary_dates_and_ticketed_preview_are_present_exactly_once(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         historical = json.loads(HISTORICAL.read_text(encoding="utf-8"))
         reviewed = [r for r in historical["records"] if r["source_url"] == SOURCE]
@@ -27,10 +27,13 @@ class TorinoPoulencPublicationTests(unittest.TestCase):
         self.assertEqual(entry["source_url"], SOURCE)
         self.assertEqual(entry["municipality"], "Torino")
         self.assertEqual(entry["venue"], "Teatro Regio")
-        expected = [(d["date"], d["time"]) for d in reviewed["dates"]]
+        self.assertEqual(len(reviewed["dates"]), 6)
+        self.assertEqual(reviewed["public_ticketed_previews"], [{"date": "2026-03-27", "time": "20:00",
+            "audience": "under_30", "label": "Anteprima Giovani"}])
+        expected = [(d["date"], d["time"]) for d in reviewed["dates"] + reviewed["public_ticketed_previews"]]
         self.assertEqual(sorted(map(tuple, entry["dates"])), sorted(expected))
-        self.assertEqual(len(set(map(tuple,entry["dates"]))), 6)
-        self.assertNotIn(("2026-03-27", "20:00"), list(map(tuple,entry["dates"])))
+        self.assertEqual(len(set(map(tuple,entry["dates"]))), 7)
+        self.assertIn(("2026-03-27", "20:00"), list(map(tuple,entry["dates"])))
 
     def test_full_manifest_build_accepts_official_source(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -38,7 +41,7 @@ class TorinoPoulencPublicationTests(unittest.TestCase):
         events = [p for p in generated["performances"]
                   if p["title"] == "Dialoghi delle carmelitane"
                   and p["municipality"] == "Torino"]
-        self.assertEqual(len(events), 6)
+        self.assertEqual(len(events), 7)
         self.assertTrue(all(p["sources"] == [SOURCE] for p in events))
 
 

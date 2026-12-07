@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "season": "2026-2027",
+  "city": "Torino",
+  "venue": "Teatro Regio",
+  "venue_id": "oa-v-000001",
+  "evidence_kind": "manual_review_of_official_detail_calendars",
+  "season_source_url": "https://www.teatroregio.torino.it/calendario/opera",
+  "excluded": [
+    {
+      "title": "La Tragédie de Carmen",
+      "reason": "In famiglia",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-tragedie-de-carmen"
+    },
+    {
+      "title": "La bohème, il primo amore",
+      "reason": "In famiglia",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme-il-primo-amore"
+    },
+    {
+      "title": "Juditha triumphans",
+      "reason": "oratorio",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/juditha-triumphans"
+    }
+  ],
+  "records": [
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "composer": "Pietro Mascagni / Ruggero Leoncavallo",
+      "dates": [
+        [
+          "2026-10-13",
+          "20:00"
+        ],
+        [
+          "2026-10-15",
+          "19:00"
+        ],
+        [
+          "2026-10-18",
+          "15:00"
+        ],
+        [
+          "2026-10-22",
+          "20:00"
+        ],
+        [
+          "2026-10-24",
+          "15:00"
+        ],
+        [
+          "2026-10-30",
+          "20:00"
+        ],
+        [
+          "2026-11-07",
+          "20:00"
+        ],
+        [
+          "2026-11-14",
+          "20:00"
+        ],
+        [
+          "2026-11-21",
+          "20:00"
+        ]
+      ],
+      "supporting_source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme",
+      "title": "La bohème",
+      "composer": "Ruggero Leoncavallo",
+      "dates": [
+        [
+          "2026-10-23",
+          "20:00"
+        ],
+        [
+          "2026-10-27",
+          "20:00"
+        ],
+        [
+          "2026-10-31",
+          "15:00"
+        ],
+        [
+          "2026-11-06",
+          "20:00"
+        ],
+        [
+          "2026-11-13",
+          "20:00"
+        ],
+        [
+          "2026-11-22",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris",
+      "title": "Iris",
+      "composer": "Pietro Mascagni",
+      "dates": [
+        [
+          "2026-10-29",
+          "20:00"
+        ],
+        [
+          "2026-11-05",
+          "20:00"
+        ],
+        [
+          "2026-11-08",
+          "15:00"
+        ],
+        [
+          "2026-11-10",
+          "20:00"
+        ],
+        [
+          "2026-11-15",
+          "15:00"
+        ],
+        [
+          "2026-11-17",
+          "20:00"
+        ],
+        [
+          "2026-11-18",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/edgar",
+      "title": "Edgar",
+      "composer": "Giacomo Puccini",
+      "dates": [
+        [
+          "2027-01-22",
+          "20:00"
+        ],
+        [
+          "2027-01-26",
+          "20:00"
+        ],
+        [
+          "2027-01-28",
+          "20:00"
+        ],
+        [
+          "2027-01-30",
+          "15:00"
+        ],
+        [
+          "2027-02-02",
+          "15:00"
+        ],
+        [
+          "2027-02-04",
+          "20:00"
+        ],
+        [
+          "2027-02-06",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "dates": [
+        [
+          "2027-02-26",
+          "20:00"
+        ],
+        [
+          "2027-02-27",
+          "20:00"
+        ],
+        [
+          "2027-02-28",
+          "15:00"
+        ],
+        [
+          "2027-03-02",
+          "20:00"
+        ],
+        [
+          "2027-03-03",
+          "20:00"
+        ],
+        [
+          "2027-03-04",
+          "20:00"
+        ],
+        [
+          "2027-03-05",
+          "20:00"
+        ],
+        [
+          "2027-03-06",
+          "20:00"
+        ],
+        [
+          "2027-03-07",
+          "15:00"
+        ],
+        [
+          "2027-03-09",
+          "20:00"
+        ],
+        [
+          "2027-03-10",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome",
+      "title": "Salome",
+      "composer": "Richard Strauss",
+      "dates": [
+        [
+          "2027-04-02",
+          "20:00"
+        ],
+        [
+          "2027-04-06",
+          "20:00"
+        ],
+        [
+          "2027-04-09",
+          "20:00"
+        ],
+        [
+          "2027-04-11",
+          "15:00"
+        ],
+        [
+          "2027-04-14",
+          "20:00"
+        ],
+        [
+          "2027-04-17",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/carmen",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "dates": [
+        [
+          "2027-05-14",
+          "19:30"
+        ],
+        [
+          "2027-05-15",
+          "19:30"
+        ],
+        [
+          "2027-05-16",
+          "15:00"
+        ],
+        [
+          "2027-05-19",
+          "19:30"
+        ],
+        [
+          "2027-05-21",
+          "19:30"
+        ],
+        [
+          "2027-05-22",
+          "19:30"
+        ],
+        [
+          "2027-05-23",
+          "15:00"
+        ],
+        [
+          "2027-05-25",
+          "15:00"
+        ],
+        [
+          "2027-05-26",
+          "19:30"
+        ],
+        [
+          "2027-05-28",
+          "19:30"
+        ],
+        [
+          "2027-05-29",
+          "15:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/evgenij-onegin",
+      "title": "Evgenij Onegin",
+      "composer": "Pëtr Il'ič Čajkovskij",
+      "dates": [
+        [
+          "2027-06-13",
+          "15:00"
+        ],
+        [
+          "2027-06-15",
+          "20:00"
+        ],
+        [
+          "2027-06-18",
+          "20:00"
+        ],
+        [
+          "2027-06-20",
+          "15:00"
+        ],
+        [
+          "2027-06-22",
+          "20:00"
+        ],
+        [
+          "2027-06-27",
+          "15:00"
+        ],
+        [
+          "2027-06-29",
+          "20:00"
+        ]
+      ]
+    }
+  ]
+}

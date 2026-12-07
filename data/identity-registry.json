@@ -4584,6 +4584,14 @@
       "slug": "pimpinone",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
       "season": "2026"
+    },
+    "historical-2026h1-torino-tosca": {
+      "id": "oa-s-000383",
+      "work_id": "oa-w-000022",
+      "venue_id": "oa-v-000001",
+      "slug": "tosca",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca",
+      "season": "2025-2026"
     }
   },
   "performances": {
@@ -13313,6 +13321,84 @@
       "staging_id": "oa-s-000382",
       "original_date": "2026-11-28",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
+    },
+    "historical-2026h1-torino-tosca|2026-06-12": {
+      "id": "oa-r-001512",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-12",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-13": {
+      "id": "oa-r-001513",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-13",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-14": {
+      "id": "oa-r-001514",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-14",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-16": {
+      "id": "oa-r-001515",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-16",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-17": {
+      "id": "oa-r-001516",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-17",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-19": {
+      "id": "oa-r-001517",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-19",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-20": {
+      "id": "oa-r-001518",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-20",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-tosca|2026-06-21": {
+      "id": "oa-r-001519",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-21",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "historical-2026h1-torino-la-cenerentola|2026-01-17": {
+      "id": "oa-r-001520",
+      "staging_id": "oa-s-000297",
+      "original_date": "2026-01-17",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/la-cenerentola"
+    },
+    "historical-2026h1-torino-macbeth|2026-02-20": {
+      "id": "oa-r-001521",
+      "staging_id": "oa-s-000298",
+      "original_date": "2026-02-20",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/macbeth"
+    },
+    "historical-2026h1-torino-dialoghi-delle-carmelitane|2026-03-27": {
+      "id": "oa-r-001522",
+      "staging_id": "oa-s-000308",
+      "original_date": "2026-03-27",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/dialoghi-delle-carmelitane"
+    },
+    "historical-2026h1-torino-i-puritani|2026-04-30": {
+      "id": "oa-r-001523",
+      "staging_id": "oa-s-000299",
+      "original_date": "2026-04-30",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/i-puritani"
+    },
+    "historical-2026h1-torino-tosca|2026-06-11": {
+      "id": "oa-r-001524",
+      "staging_id": "oa-s-000383",
+      "original_date": "2026-06-11",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
     }
   },
   "reserved_works": {
