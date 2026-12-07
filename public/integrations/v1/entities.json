@@ -4940,6 +4940,21 @@
         "oa-c-000064"
       ],
       "fallback_image": null,
+      "id": "oa-p-10f629c1119ce920",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Regio",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-10f629c1119ce920/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059",
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
       "id": "oa-p-212db41a4c6f7afc",
       "image": null,
       "production_kind": "program",
@@ -4961,6 +4976,36 @@
       "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
       "type": "production",
       "url": "https://opera.plus/atlas/programmi/oa-p-2a87ddfcc1b024dd/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059",
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-30472214b06c5889",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Fraschini",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-30472214b06c5889/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059",
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-3c5706640d9da2ac",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-3c5706640d9da2ac/"
     },
     {
       "aliases": [],
@@ -5027,6 +5072,21 @@
       "title": "L’Arlésienne / Pagliacci",
       "type": "production",
       "url": "https://opera.plus/atlas/programmi/oa-p-a12dbb283b490075/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059",
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-a7b8f2a4d2c6ad8b",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Sociale",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-a7b8f2a4d2c6ad8b/"
     },
     {
       "aliases": [],
@@ -5184,34 +5244,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000059"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000008",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Regio di Torino",
-      "title": "Cavalleria rusticana",
-      "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/cavalleria-rusticana/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000064"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000009",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Regio di Torino",
-      "title": "Pagliacci",
-      "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/pagliacci/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000064"
       ],
       "fallback_image": null,
@@ -5278,34 +5310,6 @@
       "title": "Turandot",
       "type": "production",
       "url": "https://opera.plus/atlas/pavia/teatro-fraschini/turandot/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000059"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000015",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Fraschini",
-      "title": "Cavalleria rusticana",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/cavalleria-rusticana/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000064"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000016",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Fraschini",
-      "title": "Pagliacci",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/pagliacci/"
     },
     {
       "aliases": [],
@@ -5614,62 +5618,6 @@
       "title": "Death in Venice",
       "type": "production",
       "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/death-in-venice/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000059"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000040",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale",
-      "title": "Cavalleria rusticana",
-      "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/cavalleria-rusticana/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000059"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000042",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Ponchielli",
-      "title": "Cavalleria rusticana",
-      "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/cavalleria-rusticana/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000064"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000043",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale",
-      "title": "Pagliacci",
-      "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/pagliacci/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000064"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000045",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Ponchielli",
-      "title": "Pagliacci",
-      "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/pagliacci/"
     },
     {
       "aliases": [],
@@ -11056,5 +11004,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "75be0d156d37456d0912eee1467821cb8fa07fe4"
+  "source_revision": "21acd39edb49bcd6ae2501d6c02f9ea06bb329bd"
 }
