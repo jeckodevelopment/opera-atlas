@@ -289,6 +289,9 @@ class AtlasInterfaceTests(unittest.TestCase):
         path = ROOT / "public/catalog/v2" / manifest["files"]["stagings"]["path"]
         by_id = {x["id"]: x for x in json.loads(path.read_text(encoding="utf-8"))["stagings"]}
         groups = json.loads((ROOT / "public/catalog/v2/production-groups.json").read_text(encoding="utf-8"))
+        programs = json.loads((ROOT / "public/catalog/programs.json").read_text(encoding="utf-8"))["programs"]
+        legacy = {c["legacy_staging_id"]: c for p in programs for c in p["components"]
+                  if c.get("legacy_staging_id")}
         claimed = set()
         for group in groups["groups"]:
             self.assertGreater(len(group["staging_ids"]), 1)
@@ -296,7 +299,8 @@ class AtlasInterfaceTests(unittest.TestCase):
             for staging_id in group["staging_ids"]:
                 self.assertNotIn(staging_id, claimed)
                 claimed.add(staging_id)
-                self.assertEqual(by_id[staging_id]["work_id"], group["work_id"])
+                self.assertIn(staging_id, set(by_id) | set(legacy))
+                self.assertEqual((by_id.get(staging_id) or legacy[staging_id])["work_id"], group["work_id"])
         code = (SITE / "catalog-client.js").read_text(encoding="utf-8")
         self.assertIn("production_group_id", code)
         self.assertIn('"/produzioni/"', code)
