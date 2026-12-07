@@ -578,6 +578,22 @@
     "https://www.carlofelice.it/spettacolo/turandot/": {
       "retry_after": "2026-11-23",
       "policy_version": 2
+    },
+    "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone": {
+      "retry_after": "2026-12-09",
+      "policy_version": 3
+    },
+    "https://www.donizettiopera.org/it/opere-2027/": {
+      "retry_after": "2026-12-09",
+      "policy_version": 3
+    },
+    "https://www.operaroma.it/spettacoli/hans-werner-henze-100/": {
+      "retry_after": "2026-12-09",
+      "policy_version": 3
+    },
+    "https://www.liricocagliari.it/evento/figlie-di-maggio/": {
+      "retry_after": "2026-12-09",
+      "policy_version": 3
     }
   }
 }
