@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "generated_at": "2026-12-07T17:46:30+00:00",
+  "generated_at": "2026-12-07T17:58:44+00:00",
   "read_only": true,
   "catalog_updated": false,
   "venue_count": 74,
@@ -10,8 +10,8 @@
   "complete_venue_months": 0,
   "complete_annual_venues": 0,
   "status_counts": {
-    "coverage_not_established": 719,
-    "published_dates_not_exhaustively_verified": 169
+    "coverage_not_established": 716,
+    "published_dates_not_exhaustively_verified": 172
   },
   "zero_published_venue_count": 4,
   "zero_published_by_calendar_status": {
@@ -216,8 +216,8 @@
       "region": "Lombardia",
       "calendar_status": "acquired",
       "monitoring_status": "programma_censito",
-      "published_2026_showtimes": 6,
-      "published_months": 3,
+      "published_2026_showtimes": 8,
+      "published_months": 4,
       "official_verified_opera_lead_count": 4,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -233,8 +233,8 @@
       "region": "Lombardia",
       "calendar_status": "acquired",
       "monitoring_status": "programma_censito",
-      "published_2026_showtimes": 4,
-      "published_months": 2,
+      "published_2026_showtimes": 6,
+      "published_months": 3,
       "official_verified_opera_lead_count": 2,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -1042,8 +1042,8 @@
       "region": "Veneto",
       "calendar_status": "not_acquired",
       "monitoring_status": "anagrafica_censita",
-      "published_2026_showtimes": 2,
-      "published_months": 1,
+      "published_2026_showtimes": 3,
+      "published_months": 2,
       "official_verified_opera_lead_count": 2,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -2610,7 +2610,7 @@
     }
   ],
   "official_lead_venues_with_zero_published": 0,
-  "published_2026_showtimes": 661,
+  "published_2026_showtimes": 666,
   "observed_2026_opera_showtimes": 134,
   "unmatched_source_showtimes": 0,
   "h1_scope_review": [
@@ -2645,6 +2645,11 @@
       "venue_id": "oa-v-000075",
       "name": "Sala Victor de Sabata",
       "city": "Trieste"
+    },
+    {
+      "venue_id": "oa-v-000076",
+      "name": "Ridotto del Teatro Sociale",
+      "city": "Rovigo"
     }
   ],
   "unlinked_published_productions": [
@@ -2653,6 +2658,12 @@
       "title": "Hänsel und Gretel",
       "venue": "Sala Victor de Sabata",
       "city": "Trieste"
+    },
+    {
+      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
+      "title": "Pimpinone",
+      "venue": "Ridotto del Teatro Sociale",
+      "city": "Rovigo"
     }
   ],
   "unlinked_programs": [],
@@ -3107,7 +3118,7 @@
       "city": "Como",
       "region": "Lombardia",
       "month": "2026-10",
-      "published_showtimes": 0,
+      "published_showtimes": 2,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -3117,7 +3128,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-v-000002",
@@ -3755,7 +3766,7 @@
       "city": "Cremona",
       "region": "Lombardia",
       "month": "2026-10",
-      "published_showtimes": 0,
+      "published_showtimes": 2,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -3765,7 +3776,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-v-000005",
@@ -7727,7 +7738,7 @@
       "city": "Rovigo",
       "region": "Veneto",
       "month": "2026-12",
-      "published_showtimes": 0,
+      "published_showtimes": 1,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -7737,7 +7748,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000023",
