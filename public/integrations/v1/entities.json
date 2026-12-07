@@ -10168,6 +10168,20 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000383",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Regio di Torino",
+      "title": "Tosca",
+      "type": "production",
+      "url": "https://opera.plus/atlas/torino/teatro-regio/tosca/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -11004,5 +11018,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "de1fd978cc6d3d8114ea5d025455a2ad21ac6bee"
+  "source_revision": "5ac5a1e952df8732a666159c7292d0db587409c7"
 }
