@@ -127,6 +127,17 @@ class TriggerScopeTests(unittest.TestCase):
                 self.assertIn(suite, job)
                 self.assertLess(job.index(install), job.index(suite))
 
+        # Targeted recovery workflows also import PIL through the full suite.
+        for workflow in ("reconcile-petruzzelli-backlog.yml",
+                         "reconcile-roma-backlog.yml",
+                         "reconcile-reggio-backlog.yml"):
+            with self.subTest(workflow=workflow):
+                job = (ROOT / workflow).read_text(encoding="utf-8")
+                preflight = "python -m unittest discover -s tests -q"
+                self.assertIn(install, job)
+                self.assertIn(preflight, job)
+                self.assertLess(job.index(install), job.index(preflight))
+
     def test_source_health_still_runs_when_scanner_changes(self):
         patterns = push_paths("refresh-source-health.yml")
         for path in ("scripts/discover_season_indexes.py",
