@@ -314,3 +314,37 @@ Il workflow `refresh-catalog`, run `44915278668`, è fallito nello step di valid
 ### Correzione definitiva dei controlli sulle immagini durante refresh (21/11/2026)
 
 Nel run GitHub Actions `44915777750`, il passo `Regenerate and verify editorial snapshot and canonical feed` falliva ancora: il test richiedeva rigidamente **2 immagini ufficiali**, mentre il publisher ne aveva verificate **7**, sostituendo correttamente alcune immagini d'archivio. Eliminata anche quest'ultima asserzione su un numero variabile. Il test controlla ora copertura completa degli ID canonici, partizione esaustiva tra immagini ufficiali/d'archivio/copertine editoriali, e richiama il validatore effettivo `publish_work_posters.check()` per le regole di provenienza, titolo, URL e immagini autorizzate. Sono mantenute le verifiche puntuali sui manifesti d'archivio, sulle opere omonime e sui soli fallback editoriali approvati. Le tipologie di immagine possono variare da refresh a refresh senza bloccare pubblicazioni corrette.
+
+
+## Audit OperaLombardia — 7 dicembre 2026
+
+Il programma pubblico 2026/27 di Como, Cremona e Pavia contiene cinque
+appuntamenti in abbonamento con due recite ciascuno, incluso il dittico
+Cavalleria rusticana / Pagliacci. Le date dei cinque appuntamenti per
+ciascun teatro sono presenti nel catalogo. Il registro degli orari
+verificati integra otto orari mancanti, da schede istituzionali precise:
+
+- Como, Death in Venice, 9 ottobre 2026 ore 20:00 e 11 ottobre ore 15:30:
+  https://teatrosocialecomo.it/spettacoli/death-in-venice/
+- Como, Un ballo in maschera, 15 gennaio 2027 ore 20:00 e 17 gennaio ore 15:30:
+  https://teatrosocialecomo.it/spettacoli/un-ballo-in-maschera/
+- Cremona, Turandot, 2 ottobre 2026 ore 20:00 e 4 ottobre ore 16:00:
+  https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-turandot
+- Cremona, Death in Venice, 5 febbraio 2027 ore 20:00 e 7 febbraio ore 16:00:
+  https://www.teatroponchielli.it/spettacolo/death-in-venice/
+
+Resta aperta la migrazione dei sei biglietti del dittico ancora
+rappresentati da dodici righe di opere separate, senza cancellare o
+riassegnare alla cieca gli ID storici:
+
+- Como: 4 dicembre 2026 ore 20:00 e 6 dicembre ore 15:30,
+  https://teatrosocialecomo.it/spettacoli/abbonamento-opera-2026-27/
+- Cremona: 22 gennaio 2027 ore 20:00 e 24 gennaio ore 16:00,
+  https://www.teatroponchielli.it/en/calendario-eventi/?month=&tap-rassegna=opera-en
+- Pavia: 30 e 31 ottobre 2026 ore 20:00,
+  https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/
+
+Le somme dei due feed contano record, non necessariamente biglietti
+distinti finché esistono tali rappresentazioni storiche doppie.
+Non vengono ampliate le autorizzazioni di acquisizione automatica.
+Verifica: `python -m unittest tests.test_verified_catalog -v`.

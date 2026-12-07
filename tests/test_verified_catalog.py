@@ -59,6 +59,31 @@ class VerifiedCatalogTests(unittest.TestCase):
             self.assertTrue(any("www.comune.brescia.it/it/eventi/" in url
                                 for url in row["sources"]))
 
+    def test_como_cremona_reviewed_clocks_keep_existing_recital_ids(self):
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        events = build(manifest)["performances"]
+        expected = {
+            "curated:lombardia-death-venice-como:2026-10-09": "20:00",
+            "curated:lombardia-death-venice-como:2026-10-11": "15:30",
+            "curated:lombardia-ballo-como:2027-01-15": "20:00",
+            "curated:lombardia-ballo-como:2027-01-17": "15:30",
+            "curated:lombardia-turandot-cremona:2026-10-02": "20:00",
+            "curated:lombardia-turandot-cremona:2026-10-04": "16:00",
+            "curated:lombardia-death-venice-cremona:2027-02-05": "20:00",
+            "curated:lombardia-death-venice-cremona:2027-02-07": "16:00",
+        }
+        rows = [e for e in events if e["id"] in expected]
+        self.assertEqual(len(rows), len(expected))
+        for row in rows:
+            self.assertTrue(row["time_known"])
+            self.assertEqual(row["time_label"], expected[row["id"]])
+            self.assertEqual(row["starts_at"][11:16], expected[row["id"]])
+            self.assertEqual(len(row["sources"]), 2)
+            self.assertEqual(row["sources"][0], "https://www.operalombardia.it/calendario/")
+            self.assertTrue(row["sources"][1].startswith((
+                "https://teatrosocialecomo.it/", "https://www.teatroponchielli.it/",
+                "https://www.comune.cremona.it/")))
+
     def test_published_catalog_is_reproducible(self):
         manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
         generated=build(manifest)

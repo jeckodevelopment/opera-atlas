@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Audit OperaLombardia: recuperati otto orari ufficiali per Como e Cremona senza modificare gli ID; documentata la riconciliazione ancora necessaria dei dittici storici di Como, Cremona e Pavia (#679, #685).
 - Recupero delle due recite di Pimpinone al Ridotto di Rovigo e della recita pubblica del dittico The Telephone / Trouble in Tahiti tramite decisione editoriale circoscritta, con fonti regionali e dell'orchestra, senza duplicare biglietti o includere sessioni scolastiche (#679, #685, #178).
 - Audit Rovigo, Brescia, Taormina: registrate le tre recite pubbliche ancora da acquisire a Rovigo con fonti regionali e dell'orchestra; verificati quattro orari mancanti di Brescia senza duplicare le recite; normalizzata la sede abbreviata del Teatro Comunale di Bologna nelle evidenze storiche (#679, #685).
 - Corretta la diagnostica recite per sedi omonime: ID canonici, alias circoscritti alla città, risoluzione delle evidenze tramite connettore e separazione delle identità non risolte (#679, #685).
