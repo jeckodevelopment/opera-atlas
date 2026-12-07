@@ -78,3 +78,25 @@ Fonti ufficiali:
 - https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/i-puritani
 
 **Totale archivio iniziale: quattro produzioni e 25 recite ordinarie con data/ora ufficiali.** Non equivale alla certificazione della stagione 2025/26, né all'esaurimento delle recite del teatro nel 2026.
+
+
+## Integrazione Torino — 7 dicembre 2026
+
+L'archivio ufficiale del Regio
+(https://www.teatroregio.torino.it/stagione25-26) conferma la produzione
+di Tosca di giugno 2026, finora assente: otto recite ordinarie il
+12, 13, 14, 16, 17, 19, 20 e 21 giugno, più l'anteprima dell'11 giugno
+alle 20:00. Fonte:
+https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca .
+
+Per coerenza con il catalogo 2026/27, ammettiamo le anteprime
+effettivamente aperte alla vendita di biglietti Under 30, non le
+sessioni scolastiche né gli spettacoli della rassegna In famiglia.
+Sono documentate in `public_ticketed_previews`, separate dalle
+date ordinarie. Cinque date specifiche sono autorizzate: 17 gennaio
+La Cenerentola ore 20, 20 febbraio Macbeth ore 20, 27 marzo Dialoghi
+delle carmelitane ore 20, 30 aprile I puritani ore 19:30 e 11 giugno
+Tosca ore 20. Le fonti sono le cinque schede ufficiali 2025/26
+nel registro storico. Nessun permesso di scansione viene ampliato.
+
+Test: `python -m unittest tests.test_regio_reviewed_audit tests.test_torino_poulenc_verified_publication -v`.
