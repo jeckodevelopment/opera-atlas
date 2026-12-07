@@ -1415,6 +1415,8 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
                 "title": production["title"],
                 "composer": production["composer"],
                 "venue": production["venue"],
+                **({"venue_space":production["venue_space"]}
+                   if production.get("venue_space") else {}),
                 "municipality": production["municipality"],
                 "region": production["region"],
                 "latitude": None,

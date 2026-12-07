@@ -9792,7 +9792,8 @@
           "2027-02-20",
           "11:00"
         ]
-      ]
+      ],
+      "venue_space": "Sala Victor de Sabata"
     },
     {
       "key": "auto-9c7f05f787f55255",
@@ -9886,7 +9887,7 @@
       "key": "auto-31338738f49b4239",
       "title": "Pimpinone",
       "composer": "Tomaso Albinoni",
-      "venue": "Teatro Sociale",
+      "venue": "Ridotto del Teatro Sociale",
       "municipality": "Rovigo",
       "region": "Veneto",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",

@@ -80,7 +80,7 @@ function distanceFor(event) {
 }
 function matches(event) {
   const phrase=normalized(controls.query.value);
-  if (phrase && !normalized([event.title,event.composer,event.venue,event.municipality,event.region,event.project_name,event.actual_location?.venue,event.actual_location?.municipality,event.actual_location?.region].join(" ")).includes(phrase)) return false;
+  if (phrase && !normalized([event.title,event.composer,event.venue,event.venue_space,event.municipality,event.region,event.project_name,event.actual_location?.venue,event.actual_location?.municipality,event.actual_location?.region].join(" ")).includes(phrase)) return false;
   if (controls.city.value && (event.actual_location?.municipality||event.municipality) !== controls.city.value) return false;
   if (controls.region.value && (event.actual_location?.region||event.region||"") !== controls.region.value) return false;
   if (controls.from.value && event.local_date < controls.from.value) return false;
@@ -135,6 +135,7 @@ function createCard(event) {
   venueLink.href = window.OperaAtlasCatalog.urls(event).venue;
   venue.append(venueLink);
   details.append(venue);
+  if(event.venue_space)details.append(node("div","venue",event.venue_space));
   if(event.actual_location)details.append(node("div","venue",event.actual_location.venue));
   details.append(node("div","city",[event.actual_location?.municipality||event.municipality,event.actual_location?.region||event.region].filter(Boolean).join(" · ")));
   details.append(node("div","time"+(event.time_known?"":" unknown"),

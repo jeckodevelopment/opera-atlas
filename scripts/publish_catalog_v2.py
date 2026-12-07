@@ -56,13 +56,6 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
     all_ids += [item["id"] for item in reserved.values()]
     all_ids += list(registry.get("retired_performances", {}))
     all_ids += list(registry.get("retired_stagings", {}))
-    retired_venues = registry.get("retired_venues", {})
-    active_venues = {v["id"] for v in registry["venues"].values()}
-    if not isinstance(retired_venues, dict) or any(
-            not re.fullmatch(r"oa-v-\d{6}", key) or not isinstance(target, str) or target not in active_venues
-            for key, target in retired_venues.items()):
-        raise ValueError("invalid retired venue identity mapping")
-    all_ids += list(retired_venues)
     if len(all_ids) != len(set(all_ids)):
         raise ValueError("catalog IDs must be unique across entities")
 
@@ -133,6 +126,8 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
         if product.get("project_name"):
             staging_record["project_name"]=product["project_name"]
             staging_record["performance_format"]=product["performance_format"]
+        if product.get("venue_space"):
+            staging_record["venue_space"]=product["venue_space"]
         stagings[staging["id"]] = staging_record
         for day, time in product["dates"]:
             from scripts.build_verified_catalog import replica_registry_key
@@ -154,6 +149,8 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
             })
             if "actual_location" in legacy_event:
                 item["actual_location"]=legacy_event["actual_location"]
+            if product.get("venue_space"):
+                item["venue_space"]=product["venue_space"]
             performances.append(item)
     # Publish historically verified work identities without manufacturing a
     # staging or a separate ticket for each component of a multi-work program.

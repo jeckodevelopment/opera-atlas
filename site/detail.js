@@ -170,7 +170,7 @@ function setDetailSEO(selected,first) {
       e.status!=="cancelled" && e.status!=="canceled").slice(0,60);
     structured={"@context":"https://schema.org","@graph":recite.map(e=>({
       "@type":"Event","name":e.title,"startDate":e.starts_at,
-      "location":{"@type":"Place","name":e.actual_location?.venue||e.venue,
+      "location":{"@type":"Place","name":[e.venue_space,e.actual_location?.venue||e.venue].filter(Boolean).join(" · "),
         "address":{"@type":"PostalAddress","addressLocality":e.actual_location?.municipality||e.municipality,"addressCountry":"IT"}},
       "url":canonical
     }))};
@@ -452,14 +452,14 @@ function dateSelector(events) {
     panel.append(node("strong","selected-replica-date",dateLabel(event.local_date)));
     panel.append(node("span","selected-replica-time",
       event.time_known?"Inizio alle ore "+event.starts_at.slice(11,16):"Orario da confermare"));
-    panel.append(node("span","selected-replica-venue",(event.actual_location?.venue||event.venue)+" · "+(event.actual_location?.municipality||event.municipality)));
+    panel.append(node("span","selected-replica-venue",[event.venue_space,event.actual_location?.venue||event.venue,event.actual_location?.municipality||event.municipality].filter(Boolean).join(" · ")));
     if(event.project_name)panel.append(node("span","selected-replica-venue",event.project_name+" · "+event.venue));
   }
   sorted.forEach((event,i)=>{
     const p=miniDateParts(event.local_date);
     const button=node("button","mini-calendar");
     button.type="button";
-    button.setAttribute("aria-label",p.long+", "+(event.actual_location?.venue||event.venue)+" a "+(event.actual_location?.municipality||event.municipality));
+    button.setAttribute("aria-label",p.long+", "+[event.venue_space,event.actual_location?.venue||event.venue,"a "+(event.actual_location?.municipality||event.municipality)].filter(Boolean).join(" · "));
     button.setAttribute("aria-pressed","false");
     button.append(node("span","mini-calendar-month",p.month));
     const middle=node("span","mini-calendar-day",p.day);

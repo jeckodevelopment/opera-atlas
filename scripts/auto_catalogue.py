@@ -340,16 +340,8 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
         known.add((key,url))
     return {"schema_version":1,"works":results}
 
-# These two source labels identify internal rooms of the same building.
-# Keep the raw labels in the acquisition evidence, not in the public venue graph.
-INTERNAL_ROOMS = {
-    ("verdi-trieste-season-2026-27", "Sala Victor de Sabata"): "Teatro Lirico Giuseppe Verdi",
-    ("rovigo-sociale-opera-2026-27", "Ridotto del Teatro Sociale"): "Teatro Sociale",
-}
-
-
 def verified_venue(source_key:str,rows:list[dict],registry:dict):
-    """Resolve official venue; collapse only explicitly verified internal rooms."""
+    """Resolve exact official venue from evidence; never substitute a home theatre."""
     if source_key not in VENUE_BY_SOURCE or not rows:
         return None
     city,default_venue=VENUE_BY_SOURCE[source_key]
@@ -424,16 +416,20 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         # Preserve raw evidence while resolving one canonical physical venue.
         permitted={"Teatro Chiabrera","Teatro Gabriello Chiabrera"}
     if venue not in permitted:return None
-    canonical_name=("Teatro Gabriello Chiabrera"
+    canonical_name=("Teatro Lirico Giuseppe Verdi"
+                    if source_key=="verdi-trieste-season-2026-27"
+                    and venue=="Sala Victor de Sabata" else
+                    "Teatro Gabriello Chiabrera"
                     if source_key=="savona-giocosa-rolling-opera" else
                     "Teatro Sociale di Mantova"
-                    if source_key=="mantova-sociale-rolling-opera" else
-                    INTERNAL_ROOMS.get((source_key,venue),venue))
+                    if source_key=="mantova-sociale-rolling-opera" else venue)
     found=[(key,value) for key,value in registry["venues"].items()
            if value["city"]==city and value["name"]==canonical_name
            and key==city+"|"+(default_venue if source_key=="savona-giocosa-rolling-opera" else canonical_name)]
-    catalogue_name=INTERNAL_ROOMS.get((source_key,venue),venue)
-    return (city,catalogue_name,found[0][1] if found else None) if len(found)<=1 else None
+    public_name=(canonical_name
+                 if source_key=="verdi-trieste-season-2026-27"
+                 and venue=="Sala Victor de Sabata" else venue)
+    return (city,public_name,found[0][1] if found else None) if len(found)<=1 else None
 
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
@@ -444,9 +440,7 @@ def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     key=city+"|"+venue
     if key in registry["venues"]:
         raise ValueError("conflicting canonical venue registry")
-    occupied={**registry["venues"],
-              **{"retired:"+vid:{"id":vid} for vid in registry.get("retired_venues",{})}}
-    record={"id":next_id(occupied,"oa-v-"),
+    record={"id":next_id(registry["venues"],"oa-v-"),
             "slug":slugify(venue),"city_slug":slugify(city),
             "name":venue,"city":city,"region":region}
     registry["venues"][key]=record
@@ -697,17 +691,18 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             if not family.verified_rows(item.get("event_facts")):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_requires_fresh_complete_evidence"})
                 continue
-            city,venue,known_venue=verified_venue(key,item["event_facts"],next_registry)
             existing=[p for p in next_facts["productions"] if p["source_url"]==url]
             if existing:
                 if (len(existing)!=1 or existing[0]["title"]!=family.TITLE
-                    or existing[0]["composer"]!=family.COMPOSER or existing[0]["venue"]!=venue
+                    or existing[0]["composer"]!=family.COMPOSER
+                    or existing[0]["venue"]!="Teatro Lirico Giuseppe Verdi"
+                    or existing[0].get("venue_space")!=family.VENUE
                     or sorted(map(tuple,existing[0]["dates"]))!=list(family.SLOTS)):
                     issues.append({"candidate_id":cid,"reason":"trieste_adaptation_existing_conflict"})
                 continue
             matches=[w for w in next_registry["works"].values()
                      if (w["title"],w["composer"])==(family.TITLE,family.COMPOSER)]
-            if len(matches)!=1 or any(p["municipality"]==city and p["venue"]==venue
+            if len(matches)!=1 or any(p["municipality"]=="Trieste" and p["venue"]=="Teatro Lirico Giuseppe Verdi"
                     and p["title"]==family.TITLE and p["composer"]==family.COMPOSER
                     for p in next_facts["productions"]):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_identity_conflict"})
@@ -717,15 +712,21 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             if stage_key in next_registry["stagings"] or any(k.startswith(stage_key+"|") for k in next_registry["performances"]):
                 issues.append({"candidate_id":cid,"reason":"trieste_adaptation_id_collision"})
                 continue
+            city,venue,known_venue=verified_venue(key,item["event_facts"],next_registry)
             v=ensure_venue(next_registry,city,venue,known_venue)
+            venue_space=family.VENUE if venue!=family.VENUE else None
             product={"key":stage_key,"title":family.TITLE,"composer":family.COMPOSER,
                      "municipality":city,"region":v["region"],"venue":venue,"source_url":url,
                      "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION,
                      "dates":[list(slot) for slot in family.SLOTS]}
+            if venue_space:
+                product["venue_space"]=venue_space
             sid=next_staging_id(next_registry)
             next_registry["stagings"][stage_key]={"id":sid,"work_id":work["id"],"venue_id":v["id"],
                 "slug":work["slug"],"source_url":url,"season":season_from_source(key,url,dict(family.SLOTS)),
                 "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION}
+            if venue_space:
+                next_registry["stagings"][stage_key]["venue_space"]=venue_space
             from scripts.build_verified_catalog import replica_registry_key
             for day,hour in family.SLOTS:
                 pk=replica_registry_key(product,day,hour)
@@ -1455,7 +1456,7 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
         for row in rows:
             if (not isinstance(row,dict) or normalized(row.get("event_title",""))!=normalized(title)
                 or normalized(row.get("composer",""))!=normalized(composer)
-                or INTERNAL_ROOMS.get((source_key,row.get("venue")),row.get("venue"))!=venue):invalid=True;break
+                or row.get("venue")!=venue):invalid=True;break
             try:
                 local_day=date.fromisoformat(row["date"]).isoformat()
                 stamp=__import__("datetime").datetime.fromisoformat(row["starts_at"])

@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from datetime import date
-from scripts.auto_catalogue import promote, SOURCE_ALLOWLIST
+from scripts.auto_catalogue import promote, SOURCE_ALLOWLIST, verified_venue
 from scripts.build_verified_catalog import MANIFEST, replica_registry_key
 from scripts.publish_catalog_v2 import REGISTRY, assemble
 from scripts.collect_candidate_details import parse_source_credited_opera_detail
@@ -63,11 +63,31 @@ class TriesteReduction(unittest.TestCase):
         products=[p for p in after["productions"] if p["source_url"]==family.URL]
         self.assertEqual(len(products),1)
         p=products[0]
+        stage_key=p["key"]
         self.assertEqual(p["venue"],"Teatro Lirico Giuseppe Verdi")
-        self.assertNotIn("Trieste|"+family.VENUE,ids["venues"])
+        self.assertEqual(p["venue_space"],family.VENUE)
         self.assertEqual(p["production_title"],family.PRODUCTION_TITLE)
         self.assertEqual(sorted(map(tuple,p["dates"])),list(family.SLOTS))
         self.assertEqual(len({ids["performances"][replica_registry_key(p,d,h)]["id"] for d,h in family.SLOTS}),13)
-        assemble(after,ids,approved_extra=set(urls))
+        public=assemble(after,ids,approved_extra=set(urls))
+        self.assertNotIn("Trieste|Sala Victor de Sabata",ids["venues"])
+        self.assertEqual(ids["stagings"][stage_key]["venue_id"],
+                         ids["venues"]["Trieste|Teatro Lirico Giuseppe Verdi"]["id"])
+        self.assertEqual(ids["stagings"][stage_key]["venue_space"],family.VENUE)
+        canonical_venue=ids["venues"]["Trieste|Teatro Lirico Giuseppe Verdi"]["id"]
+        public_venue_ids={x["id"] for x in public["venues"]}
+        self.assertIn(canonical_venue,public_venue_ids)
+        self.assertNotIn("oa-v-000075",public_venue_ids)
+        public_staging=next(x for x in public["stagings"]
+                            if x["id"]==ids["stagings"][stage_key]["id"])
+        self.assertEqual(public_staging["venue_space"],family.VENUE)
+        self.assertIn("/trieste/teatro-lirico-giuseppe-verdi/",public_staging["url"])
+        result=verified_venue(family.SOURCE,rows,ids)
+        self.assertEqual(result[:2],("Trieste","Teatro Lirico Giuseppe Verdi"))
+        public_events=[x for x in public["performances"]
+                       if x["staging_id"]==ids["stagings"][stage_key]["id"]]
+        self.assertEqual(len(public_events),13)
+        self.assertTrue(all(x.get("venue_space")==family.VENUE
+                            for x in public_events))
         replay=promote(after,ids,{"evidence":[detail]},candidates,urls,today=date(2026,12,7))
         self.assertEqual(replay[-1]["new_recite"],0)
