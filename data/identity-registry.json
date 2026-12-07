@@ -1665,22 +1665,6 @@
       "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome",
       "season": "2026-2027"
     },
-    "regio-cavalleria-rusticana-2026": {
-      "id": "oa-s-000008",
-      "work_id": "oa-w-000005",
-      "venue_id": "oa-v-000001",
-      "slug": "cavalleria-rusticana",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana",
-      "season": "2026-2027"
-    },
-    "regio-pagliacci-2026": {
-      "id": "oa-s-000009",
-      "work_id": "oa-w-000006",
-      "venue_id": "oa-v-000001",
-      "slug": "pagliacci",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci",
-      "season": "2026-2027"
-    },
     "regio-boheme-leoncavallo-2026": {
       "id": "oa-s-000010",
       "work_id": "oa-w-000007",
@@ -1719,22 +1703,6 @@
       "venue_id": "oa-v-000003",
       "slug": "turandot",
       "source_url": "https://www.teatrofraschini.it/programma/turandot/",
-      "season": "2026-2027"
-    },
-    "lombardia-cavalleria-pavia": {
-      "id": "oa-s-000015",
-      "work_id": "oa-w-000005",
-      "venue_id": "oa-v-000003",
-      "slug": "cavalleria-rusticana",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/",
-      "season": "2026-2027"
-    },
-    "lombardia-pagliacci-pavia": {
-      "id": "oa-s-000016",
-      "work_id": "oa-w-000006",
-      "venue_id": "oa-v-000003",
-      "slug": "pagliacci",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/",
       "season": "2026-2027"
     },
     "lombardia-ballo-pavia": {
@@ -1913,38 +1881,6 @@
       "work_id": "oa-w-000013",
       "venue_id": "oa-v-000014",
       "slug": "death-in-venice",
-      "source_url": "https://www.operalombardia.it/calendario/",
-      "season": "2026-2027"
-    },
-    "lombardia-cavalleria-como": {
-      "id": "oa-s-000040",
-      "work_id": "oa-w-000005",
-      "venue_id": "oa-v-000002",
-      "slug": "cavalleria-rusticana",
-      "source_url": "https://www.operalombardia.it/calendario/",
-      "season": "2026-2027"
-    },
-    "lombardia-cavalleria-cremona": {
-      "id": "oa-s-000042",
-      "work_id": "oa-w-000005",
-      "venue_id": "oa-v-000005",
-      "slug": "cavalleria-rusticana",
-      "source_url": "https://www.operalombardia.it/calendario/",
-      "season": "2026-2027"
-    },
-    "lombardia-pagliacci-como": {
-      "id": "oa-s-000043",
-      "work_id": "oa-w-000006",
-      "venue_id": "oa-v-000002",
-      "slug": "pagliacci",
-      "source_url": "https://www.operalombardia.it/calendario/",
-      "season": "2026-2027"
-    },
-    "lombardia-pagliacci-cremona": {
-      "id": "oa-s-000045",
-      "work_id": "oa-w-000006",
-      "venue_id": "oa-v-000005",
-      "slug": "pagliacci",
       "source_url": "https://www.operalombardia.it/calendario/",
       "season": "2026-2027"
     },
@@ -4843,114 +4779,6 @@
       "original_date": "2027-04-17",
       "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome"
     },
-    "regio-cavalleria-rusticana-2026|2026-10-13": {
-      "id": "oa-r-000033",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-13",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-10-15": {
-      "id": "oa-r-000034",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-15",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-10-18": {
-      "id": "oa-r-000035",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-18",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-10-22": {
-      "id": "oa-r-000036",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-22",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-10-24": {
-      "id": "oa-r-000037",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-24",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-10-30": {
-      "id": "oa-r-000038",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-10-30",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-11-07": {
-      "id": "oa-r-000039",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-11-07",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-11-14": {
-      "id": "oa-r-000040",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-11-14",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-cavalleria-rusticana-2026|2026-11-21": {
-      "id": "oa-r-000041",
-      "staging_id": "oa-s-000008",
-      "original_date": "2026-11-21",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-    },
-    "regio-pagliacci-2026|2026-10-13": {
-      "id": "oa-r-000042",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-13",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-10-15": {
-      "id": "oa-r-000043",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-15",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-10-18": {
-      "id": "oa-r-000044",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-18",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-10-22": {
-      "id": "oa-r-000045",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-22",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-10-24": {
-      "id": "oa-r-000046",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-24",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-10-30": {
-      "id": "oa-r-000047",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-10-30",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-11-07": {
-      "id": "oa-r-000048",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-11-07",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-11-14": {
-      "id": "oa-r-000049",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-11-14",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
-    "regio-pagliacci-2026|2026-11-21": {
-      "id": "oa-r-000050",
-      "staging_id": "oa-s-000009",
-      "original_date": "2026-11-21",
-      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-    },
     "regio-boheme-leoncavallo-2026|2026-10-23": {
       "id": "oa-r-000051",
       "staging_id": "oa-s-000010",
@@ -5148,30 +4976,6 @@
       "staging_id": "oa-s-000014",
       "original_date": "2026-10-11",
       "source_url": "https://www.teatrofraschini.it/programma/turandot/"
-    },
-    "lombardia-cavalleria-pavia|2026-10-30": {
-      "id": "oa-r-000084",
-      "staging_id": "oa-s-000015",
-      "original_date": "2026-10-30",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-    },
-    "lombardia-cavalleria-pavia|2026-10-31": {
-      "id": "oa-r-000085",
-      "staging_id": "oa-s-000015",
-      "original_date": "2026-10-31",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-    },
-    "lombardia-pagliacci-pavia|2026-10-30": {
-      "id": "oa-r-000086",
-      "staging_id": "oa-s-000016",
-      "original_date": "2026-10-30",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-    },
-    "lombardia-pagliacci-pavia|2026-10-31": {
-      "id": "oa-r-000087",
-      "staging_id": "oa-s-000016",
-      "original_date": "2026-10-31",
-      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
     },
     "lombardia-ballo-pavia|2026-12-03": {
       "id": "oa-r-000088",
@@ -5777,54 +5581,6 @@
       "id": "oa-r-000190",
       "staging_id": "oa-s-000039",
       "original_date": "2027-02-14",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-cavalleria-como|2026-12-04": {
-      "id": "oa-r-000191",
-      "staging_id": "oa-s-000040",
-      "original_date": "2026-12-04",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-cavalleria-como|2026-12-06": {
-      "id": "oa-r-000192",
-      "staging_id": "oa-s-000040",
-      "original_date": "2026-12-06",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-cavalleria-cremona|2027-01-22": {
-      "id": "oa-r-000195",
-      "staging_id": "oa-s-000042",
-      "original_date": "2027-01-22",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-cavalleria-cremona|2027-01-24": {
-      "id": "oa-r-000196",
-      "staging_id": "oa-s-000042",
-      "original_date": "2027-01-24",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-pagliacci-como|2026-12-04": {
-      "id": "oa-r-000197",
-      "staging_id": "oa-s-000043",
-      "original_date": "2026-12-04",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-pagliacci-como|2026-12-06": {
-      "id": "oa-r-000198",
-      "staging_id": "oa-s-000043",
-      "original_date": "2026-12-06",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-pagliacci-cremona|2027-01-22": {
-      "id": "oa-r-000201",
-      "staging_id": "oa-s-000045",
-      "original_date": "2027-01-22",
-      "source_url": "https://www.operalombardia.it/calendario/"
-    },
-    "lombardia-pagliacci-cremona|2027-01-24": {
-      "id": "oa-r-000202",
-      "staging_id": "oa-s-000045",
-      "original_date": "2027-01-24",
       "source_url": "https://www.operalombardia.it/calendario/"
     },
     "lombardia-ballo-cremona|2026-11-27": {
@@ -13605,6 +13361,312 @@
     "oa-s-000246": {
       "canonical_id": "oa-s-000245",
       "reason": "verified_haydn_replicas"
+    },
+    "oa-s-000008": {
+      "canonical_id": "oa-p-10f629c1119ce920",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "regio-cavalleria-rusticana-2026",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000001",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-s-000009": {
+      "canonical_id": "oa-p-10f629c1119ce920",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "regio-pagliacci-2026",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000001",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-s-000015": {
+      "canonical_id": "oa-p-30472214b06c5889",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-cavalleria-pavia",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000003",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-s-000016": {
+      "canonical_id": "oa-p-30472214b06c5889",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-pagliacci-pavia",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000003",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-s-000040": {
+      "canonical_id": "oa-p-a7b8f2a4d2c6ad8b",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-cavalleria-como",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000002",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-s-000043": {
+      "canonical_id": "oa-p-a7b8f2a4d2c6ad8b",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-pagliacci-como",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000002",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-s-000042": {
+      "canonical_id": "oa-p-3c5706640d9da2ac",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-cavalleria-cremona",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000005",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-s-000045": {
+      "canonical_id": "oa-p-3c5706640d9da2ac",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "lombardia-pagliacci-cremona",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000005",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    }
+  },
+  "retired_performances": {
+    "oa-r-000033": {
+      "canonical_id": "oa-pr-9fe33dab169bcb14",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-13",
+      "original_date": "2026-10-13",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000034": {
+      "canonical_id": "oa-pr-6a9ae768d3d3d947",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-15",
+      "original_date": "2026-10-15",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000035": {
+      "canonical_id": "oa-pr-c7df3747375c14ba",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-18",
+      "original_date": "2026-10-18",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000036": {
+      "canonical_id": "oa-pr-7be52053d49b031c",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-22",
+      "original_date": "2026-10-22",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000037": {
+      "canonical_id": "oa-pr-68371089c6850c54",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-24",
+      "original_date": "2026-10-24",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000038": {
+      "canonical_id": "oa-pr-aef1168f3a17b502",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-10-30",
+      "original_date": "2026-10-30",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000039": {
+      "canonical_id": "oa-pr-d74fb615b27fe21d",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-11-07",
+      "original_date": "2026-11-07",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000040": {
+      "canonical_id": "oa-pr-8dd4d52a9bd14308",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-11-14",
+      "original_date": "2026-11-14",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000041": {
+      "canonical_id": "oa-pr-5fd3ef629803f02d",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000008",
+      "legacy_id": "curated:regio-cavalleria-rusticana-2026:2026-11-21",
+      "original_date": "2026-11-21",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
+    },
+    "oa-r-000042": {
+      "canonical_id": "oa-pr-9fe33dab169bcb14",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-13",
+      "original_date": "2026-10-13",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000043": {
+      "canonical_id": "oa-pr-6a9ae768d3d3d947",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-15",
+      "original_date": "2026-10-15",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000044": {
+      "canonical_id": "oa-pr-c7df3747375c14ba",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-18",
+      "original_date": "2026-10-18",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000045": {
+      "canonical_id": "oa-pr-7be52053d49b031c",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-22",
+      "original_date": "2026-10-22",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000046": {
+      "canonical_id": "oa-pr-68371089c6850c54",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-24",
+      "original_date": "2026-10-24",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000047": {
+      "canonical_id": "oa-pr-aef1168f3a17b502",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-10-30",
+      "original_date": "2026-10-30",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000048": {
+      "canonical_id": "oa-pr-d74fb615b27fe21d",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-11-07",
+      "original_date": "2026-11-07",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000049": {
+      "canonical_id": "oa-pr-8dd4d52a9bd14308",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-11-14",
+      "original_date": "2026-11-14",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000050": {
+      "canonical_id": "oa-pr-5fd3ef629803f02d",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000009",
+      "legacy_id": "curated:regio-pagliacci-2026:2026-11-21",
+      "original_date": "2026-11-21",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+    },
+    "oa-r-000084": {
+      "canonical_id": "oa-pr-1394422d9f26d15e",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000015",
+      "legacy_id": "curated:lombardia-cavalleria-pavia:2026-10-30",
+      "original_date": "2026-10-30",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-r-000085": {
+      "canonical_id": "oa-pr-d773d3bc4ecae766",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000015",
+      "legacy_id": "curated:lombardia-cavalleria-pavia:2026-10-31",
+      "original_date": "2026-10-31",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-r-000086": {
+      "canonical_id": "oa-pr-1394422d9f26d15e",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000016",
+      "legacy_id": "curated:lombardia-pagliacci-pavia:2026-10-30",
+      "original_date": "2026-10-30",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-r-000087": {
+      "canonical_id": "oa-pr-d773d3bc4ecae766",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000016",
+      "legacy_id": "curated:lombardia-pagliacci-pavia:2026-10-31",
+      "original_date": "2026-10-31",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+    },
+    "oa-r-000191": {
+      "canonical_id": "oa-pr-d3912694af03317f",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000040",
+      "legacy_id": "curated:lombardia-cavalleria-como:2026-12-04",
+      "original_date": "2026-12-04",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000192": {
+      "canonical_id": "oa-pr-3cca0b01b6cea9d9",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000040",
+      "legacy_id": "curated:lombardia-cavalleria-como:2026-12-06",
+      "original_date": "2026-12-06",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000197": {
+      "canonical_id": "oa-pr-d3912694af03317f",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000043",
+      "legacy_id": "curated:lombardia-pagliacci-como:2026-12-04",
+      "original_date": "2026-12-04",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000198": {
+      "canonical_id": "oa-pr-3cca0b01b6cea9d9",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000043",
+      "legacy_id": "curated:lombardia-pagliacci-como:2026-12-06",
+      "original_date": "2026-12-06",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000195": {
+      "canonical_id": "oa-pr-50475da2a7416ced",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000042",
+      "legacy_id": "curated:lombardia-cavalleria-cremona:2027-01-22",
+      "original_date": "2027-01-22",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000196": {
+      "canonical_id": "oa-pr-bad113b5822505dd",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000042",
+      "legacy_id": "curated:lombardia-cavalleria-cremona:2027-01-24",
+      "original_date": "2027-01-24",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000201": {
+      "canonical_id": "oa-pr-50475da2a7416ced",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000045",
+      "legacy_id": "curated:lombardia-pagliacci-cremona:2027-01-22",
+      "original_date": "2027-01-22",
+      "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-000202": {
+      "canonical_id": "oa-pr-bad113b5822505dd",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000045",
+      "legacy_id": "curated:lombardia-pagliacci-cremona:2027-01-24",
+      "original_date": "2027-01-24",
+      "source_url": "https://www.operalombardia.it/calendario/"
     }
   }
 }

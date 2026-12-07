@@ -2,6 +2,346 @@
   "schema_version": 1,
   "programs": [
     {
+      "id": "oa-p-10f629c1119ce920",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "components": [
+        {
+          "title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "work_id": "oa-w-000005",
+          "legacy_staging_id": "oa-s-000008",
+          "legacy_staging_url": "/torino/teatro-regio/cavalleria-rusticana/"
+        },
+        {
+          "title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "work_id": "oa-w-000006",
+          "legacy_staging_id": "oa-s-000009",
+          "legacy_staging_url": "/torino/teatro-regio/pagliacci/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-torino",
+      "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana",
+      "venue": "Teatro Regio",
+      "municipality": "Torino",
+      "region": "Piemonte",
+      "route_slug": "cavalleria-rusticana-pagliacci",
+      "performances": [
+        {
+          "id": "oa-pr-9fe33dab169bcb14",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-13",
+          "starts_at": "2026-10-13T20:00:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-000033",
+            "oa-r-000042"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-13",
+            "curated:regio-pagliacci-2026:2026-10-13"
+          ],
+          "audience_note": "Anteprima Giovani"
+        },
+        {
+          "id": "oa-pr-6a9ae768d3d3d947",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-15",
+          "starts_at": "2026-10-15T19:00:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-000034",
+            "oa-r-000043"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-15",
+            "curated:regio-pagliacci-2026:2026-10-15"
+          ]
+        },
+        {
+          "id": "oa-pr-c7df3747375c14ba",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-18",
+          "starts_at": "2026-10-18T15:00:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-000035",
+            "oa-r-000044"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-18",
+            "curated:regio-pagliacci-2026:2026-10-18"
+          ]
+        },
+        {
+          "id": "oa-pr-7be52053d49b031c",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-22",
+          "starts_at": "2026-10-22T20:00:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-000036",
+            "oa-r-000045"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-22",
+            "curated:regio-pagliacci-2026:2026-10-22"
+          ]
+        },
+        {
+          "id": "oa-pr-68371089c6850c54",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-24",
+          "starts_at": "2026-10-24T15:00:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-000037",
+            "oa-r-000046"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-24",
+            "curated:regio-pagliacci-2026:2026-10-24"
+          ]
+        },
+        {
+          "id": "oa-pr-aef1168f3a17b502",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-10-30",
+          "starts_at": "2026-10-30T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000038",
+            "oa-r-000047"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-10-30",
+            "curated:regio-pagliacci-2026:2026-10-30"
+          ]
+        },
+        {
+          "id": "oa-pr-d74fb615b27fe21d",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-11-07",
+          "starts_at": "2026-11-07T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000039",
+            "oa-r-000048"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-11-07",
+            "curated:regio-pagliacci-2026:2026-11-07"
+          ]
+        },
+        {
+          "id": "oa-pr-8dd4d52a9bd14308",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-11-14",
+          "starts_at": "2026-11-14T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000040",
+            "oa-r-000049"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-11-14",
+            "curated:regio-pagliacci-2026:2026-11-14"
+          ]
+        },
+        {
+          "id": "oa-pr-5fd3ef629803f02d",
+          "program_id": "oa-p-10f629c1119ce920",
+          "local_date": "2026-11-21",
+          "starts_at": "2026-11-21T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000041",
+            "oa-r-000050"
+          ],
+          "legacy_ids": [
+            "curated:regio-cavalleria-rusticana-2026:2026-11-21",
+            "curated:regio-pagliacci-2026:2026-11-21"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana",
+        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+      ]
+    },
+    {
+      "id": "oa-p-30472214b06c5889",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "components": [
+        {
+          "title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "work_id": "oa-w-000005",
+          "legacy_staging_id": "oa-s-000015",
+          "legacy_staging_url": "/pavia/teatro-fraschini/cavalleria-rusticana/"
+        },
+        {
+          "title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "work_id": "oa-w-000006",
+          "legacy_staging_id": "oa-s-000016",
+          "legacy_staging_url": "/pavia/teatro-fraschini/pagliacci/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-pavia",
+      "source_url": "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/",
+      "venue": "Teatro Fraschini",
+      "municipality": "Pavia",
+      "region": "Lombardia",
+      "route_slug": "cavalleria-rusticana-pagliacci",
+      "performances": [
+        {
+          "id": "oa-pr-1394422d9f26d15e",
+          "program_id": "oa-p-30472214b06c5889",
+          "local_date": "2026-10-30",
+          "starts_at": "2026-10-30T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000084",
+            "oa-r-000086"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-pavia:2026-10-30",
+            "curated:lombardia-pagliacci-pavia:2026-10-30"
+          ]
+        },
+        {
+          "id": "oa-pr-d773d3bc4ecae766",
+          "program_id": "oa-p-30472214b06c5889",
+          "local_date": "2026-10-31",
+          "starts_at": "2026-10-31T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000085",
+            "oa-r-000087"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-pavia:2026-10-31",
+            "curated:lombardia-pagliacci-pavia:2026-10-31"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
+      ]
+    },
+    {
+      "id": "oa-p-a7b8f2a4d2c6ad8b",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "components": [
+        {
+          "title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "work_id": "oa-w-000005",
+          "legacy_staging_id": "oa-s-000040",
+          "legacy_staging_url": "/como/teatro-sociale/cavalleria-rusticana/"
+        },
+        {
+          "title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "work_id": "oa-w-000006",
+          "legacy_staging_id": "oa-s-000043",
+          "legacy_staging_url": "/como/teatro-sociale/pagliacci/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-como",
+      "source_url": "https://teatrosocialecomo.it/spettacoli/abbonamento-opera-2026-27/",
+      "venue": "Teatro Sociale",
+      "municipality": "Como",
+      "region": "Lombardia",
+      "route_slug": "cavalleria-rusticana-pagliacci",
+      "performances": [
+        {
+          "id": "oa-pr-d3912694af03317f",
+          "program_id": "oa-p-a7b8f2a4d2c6ad8b",
+          "local_date": "2026-12-04",
+          "starts_at": "2026-12-04T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000191",
+            "oa-r-000197"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-como:2026-12-04",
+            "curated:lombardia-pagliacci-como:2026-12-04"
+          ]
+        },
+        {
+          "id": "oa-pr-3cca0b01b6cea9d9",
+          "program_id": "oa-p-a7b8f2a4d2c6ad8b",
+          "local_date": "2026-12-06",
+          "starts_at": "2026-12-06T15:30:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000192",
+            "oa-r-000198"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-como:2026-12-06",
+            "curated:lombardia-pagliacci-como:2026-12-06"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://teatrosocialecomo.it/spettacoli/abbonamento-opera-2026-27/",
+        "https://www.operalombardia.it/calendario/",
+        "https://teatrosocialecomo.it/evento/cavalleria-rusticana-e-pagliacci/2026-12-04/",
+        "https://teatrosocialecomo.it/under30/"
+      ]
+    },
+    {
+      "id": "oa-p-3c5706640d9da2ac",
+      "title": "Cavalleria rusticana / Pagliacci",
+      "components": [
+        {
+          "title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "work_id": "oa-w-000005",
+          "legacy_staging_id": "oa-s-000042",
+          "legacy_staging_url": "/cremona/teatro-ponchielli/cavalleria-rusticana/"
+        },
+        {
+          "title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "work_id": "oa-w-000006",
+          "legacy_staging_id": "oa-s-000045",
+          "legacy_staging_url": "/cremona/teatro-ponchielli/pagliacci/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-cremona",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/cavalleria-rusticana-pagliacci/",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "route_slug": "cavalleria-rusticana-pagliacci",
+      "performances": [
+        {
+          "id": "oa-pr-50475da2a7416ced",
+          "program_id": "oa-p-3c5706640d9da2ac",
+          "local_date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000195",
+            "oa-r-000201"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-cremona:2027-01-22",
+            "curated:lombardia-pagliacci-cremona:2027-01-22"
+          ]
+        },
+        {
+          "id": "oa-pr-bad113b5822505dd",
+          "program_id": "oa-p-3c5706640d9da2ac",
+          "local_date": "2027-01-24",
+          "starts_at": "2027-01-24T16:00:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-000196",
+            "oa-r-000202"
+          ],
+          "legacy_ids": [
+            "curated:lombardia-cavalleria-cremona:2027-01-24",
+            "curated:lombardia-pagliacci-cremona:2027-01-24"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://www.teatroponchielli.it/spettacolo/cavalleria-rusticana-pagliacci/",
+        "https://www.operalombardia.it/calendario/"
+      ]
+    },
+    {
       "id": "oa-p-212db41a4c6f7afc",
       "title": "Cavalleria rusticana / Pagliacci",
       "components": [

@@ -7861,42 +7861,6 @@
       ]
     },
     {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-13",
-      "starts_at": "2026-10-13T20:00:00+02:00",
-      "local_date": "2026-10-13",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-13",
-      "starts_at": "2026-10-13T20:00:00+02:00",
-      "local_date": "2026-10-13",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-      ]
-    },
-    {
       "id": "curated:auto-03fa95f1d0382ffe:2026-10-15",
       "starts_at": "2026-10-15T18:00:00+02:00",
       "local_date": "2026-10-15",
@@ -7912,42 +7876,6 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/falstaff/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-15",
-      "starts_at": "2026-10-15T19:00:00+02:00",
-      "local_date": "2026-10-15",
-      "time_known": true,
-      "time_label": "19:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-15",
-      "starts_at": "2026-10-15T19:00:00+02:00",
-      "local_date": "2026-10-15",
-      "time_known": true,
-      "time_label": "19:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -8075,42 +8003,6 @@
       "longitude": null,
       "sources": [
         "https://www.carlofelice.it/spettacolo/le-nozze-di-figaro/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-18",
-      "starts_at": "2026-10-18T15:00:00+02:00",
-      "local_date": "2026-10-18",
-      "time_known": true,
-      "time_label": "15:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-18",
-      "starts_at": "2026-10-18T15:00:00+02:00",
-      "local_date": "2026-10-18",
-      "time_known": true,
-      "time_label": "15:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -8313,42 +8205,6 @@
       ]
     },
     {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-22",
-      "starts_at": "2026-10-22T20:00:00+02:00",
-      "local_date": "2026-10-22",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-22",
-      "starts_at": "2026-10-22T20:00:00+02:00",
-      "local_date": "2026-10-22",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-      ]
-    },
-    {
       "id": "curated:lombardia-turandot-novara:2026-10-23",
       "starts_at": null,
       "local_date": "2026-10-23",
@@ -8508,42 +8364,6 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/il-trovatore-verdi-18-27-ottobre/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-24",
-      "starts_at": "2026-10-24T15:00:00+02:00",
-      "local_date": "2026-10-24",
-      "time_known": true,
-      "time_label": "15:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-24",
-      "starts_at": "2026-10-24T15:00:00+02:00",
-      "local_date": "2026-10-24",
-      "time_known": true,
-      "time_label": "15:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -8853,78 +8673,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-cavalleria-pavia:2026-10-30",
-      "starts_at": "2026-10-30T20:00:00+01:00",
-      "local_date": "2026-10-30",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Fraschini",
-      "municipality": "Pavia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-pavia:2026-10-30",
-      "starts_at": "2026-10-30T20:00:00+01:00",
-      "local_date": "2026-10-30",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Fraschini",
-      "municipality": "Pavia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-10-30",
-      "starts_at": "2026-10-30T20:00:00+01:00",
-      "local_date": "2026-10-30",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-10-30",
-      "starts_at": "2026-10-30T20:00:00+01:00",
-      "local_date": "2026-10-30",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
-      ]
-    },
-    {
       "id": "curated:auto-725b23f651111cce:2026-10-30",
       "starts_at": "2026-10-30T20:30:00+01:00",
       "local_date": "2026-10-30",
@@ -8976,42 +8724,6 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme"
-      ]
-    },
-    {
-      "id": "curated:lombardia-cavalleria-pavia:2026-10-31",
-      "starts_at": "2026-10-31T20:00:00+01:00",
-      "local_date": "2026-10-31",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Fraschini",
-      "municipality": "Pavia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-pavia:2026-10-31",
-      "starts_at": "2026-10-31T20:00:00+01:00",
-      "local_date": "2026-10-31",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Fraschini",
-      "municipality": "Pavia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatrofraschini.it/programma/cavalleria-rusticana-pagliacci/"
       ]
     },
     {
@@ -9174,42 +8886,6 @@
       "longitude": null,
       "sources": [
         "https://operagiocosa.it/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-11-07",
-      "starts_at": "2026-11-07T20:00:00+01:00",
-      "local_date": "2026-11-07",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-11-07",
-      "starts_at": "2026-11-07T20:00:00+01:00",
-      "local_date": "2026-11-07",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -9589,42 +9265,6 @@
       "longitude": null,
       "sources": [
         "https://www.donizettiopera.org/it/evento/alahor-in-granata/2026-11-14/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-11-14",
-      "starts_at": "2026-11-14T20:00:00+01:00",
-      "local_date": "2026-11-14",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-11-14",
-      "starts_at": "2026-11-14T20:00:00+01:00",
-      "local_date": "2026-11-14",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -10221,42 +9861,6 @@
       "longitude": null,
       "sources": [
         "https://www.donizettiopera.org/it/evento/l-esule-di-roma/"
-      ]
-    },
-    {
-      "id": "curated:regio-cavalleria-rusticana-2026:2026-11-21",
-      "starts_at": "2026-11-21T20:00:00+01:00",
-      "local_date": "2026-11-21",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana"
-      ]
-    },
-    {
-      "id": "curated:regio-pagliacci-2026:2026-11-21",
-      "starts_at": "2026-11-21T20:00:00+01:00",
-      "local_date": "2026-11-21",
-      "time_known": true,
-      "time_label": "20:00",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Regio",
-      "municipality": "Torino",
-      "region": "Piemonte",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
       ]
     },
     {
@@ -11148,42 +10752,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-cavalleria-como:2026-12-04",
-      "starts_at": null,
-      "local_date": "2026-12-04",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Sociale",
-      "municipality": "Como",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-como:2026-12-04",
-      "starts_at": null,
-      "local_date": "2026-12-04",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Sociale",
-      "municipality": "Como",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
       "id": "curated:auto-645435245131b4d3:2026-12-04",
       "starts_at": "2026-12-04T20:00:00+01:00",
       "local_date": "2026-12-04",
@@ -11325,42 +10893,6 @@
       "longitude": null,
       "sources": [
         "https://www.teatrofraschini.it/programma/un-ballo-in-maschera/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-cavalleria-como:2026-12-06",
-      "starts_at": null,
-      "local_date": "2026-12-06",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Sociale",
-      "municipality": "Como",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-como:2026-12-06",
-      "starts_at": null,
-      "local_date": "2026-12-06",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Sociale",
-      "municipality": "Como",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
       ]
     },
     {
@@ -13024,42 +12556,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-cavalleria-cremona:2027-01-22",
-      "starts_at": null,
-      "local_date": "2027-01-22",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Ponchielli",
-      "municipality": "Cremona",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-cremona:2027-01-22",
-      "starts_at": null,
-      "local_date": "2027-01-22",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Ponchielli",
-      "municipality": "Cremona",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
       "id": "curated:auto-8bc8b40e1da92efa:2027-01-22",
       "starts_at": "2027-01-22T11:00:00+01:00",
       "local_date": "2027-01-22",
@@ -13345,42 +12841,6 @@
       "longitude": null,
       "sources": [
         "https://www.teatrosancarlo.it/spettacoli/madama-butterfly-27/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-cavalleria-cremona:2027-01-24",
-      "starts_at": null,
-      "local_date": "2027-01-24",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Ponchielli",
-      "municipality": "Cremona",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
-      "id": "curated:lombardia-pagliacci-cremona:2027-01-24",
-      "starts_at": null,
-      "local_date": "2027-01-24",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Pagliacci",
-      "composer": "Ruggero Leoncavallo",
-      "venue": "Teatro Ponchielli",
-      "municipality": "Cremona",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
       ]
     },
     {
