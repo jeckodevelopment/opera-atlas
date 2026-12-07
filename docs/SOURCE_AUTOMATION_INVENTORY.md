@@ -55,7 +55,9 @@ verificata), `not_checked` (fonti configurate mai controllate), `scan_failed`
 HTTP non riuscite, `http_status` conserva il codice osservato (per esempio
 403 o 429), senza salvare il corpo della pagina. Un 401/403 è classificato
 come accesso negato; un 429 come limitazione di frequenza; il codice non è
-prova di un blocco anti-bot. Il motivo `official_robots_unavailable_or_invalid`
+prova di un blocco anti-bot. Le risposte 202 sono accettate solo se dichiarano
+HTML e l'estrattore specifico conferma la struttura e i link minimi attesi.
+Il motivo `official_robots_unavailable_or_invalid`
 segnala un blocco **fail closed**:
 non abilita automaticamente un URL alternativo né autorizza bypass di
 robots.txt. Le date di ultima acquisizione e la copertura delle recite
