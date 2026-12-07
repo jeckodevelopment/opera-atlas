@@ -1,26 +1,4 @@
 {
   "schema_version": 1,
-  "works": [
-    {
-      "candidates": [],
-      "checked_at": "2026-12-07T22:53:36+00:00",
-      "composer": "Hans Werner Henze",
-      "status": "no_commons_match",
-      "title": "La piccola Cubana",
-      "work_id": "oa-w-000151"
-    },
-    {
-      "candidates": [
-        {
-          "file": "File:Il Venceslao; dramma eroico per musica, da rappresentarsi in Parma nel Teatro di Corte, nella primavera dell'anno MDCCXXIV (IA ilvenceslaodramm00cape).pdf",
-          "page_id": 202968105
-        }
-      ],
-      "checked_at": "2026-12-07T22:53:37+00:00",
-      "composer": "Tomaso Albinoni",
-      "status": "review_required",
-      "title": "Pimpinone",
-      "work_id": "oa-w-000154"
-    }
-  ]
+  "works": []
 }
