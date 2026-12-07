@@ -7368,24 +7368,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-death-venice-brescia:2026-09-25",
-      "starts_at": null,
-      "local_date": "2026-09-25",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Death in Venice",
-      "composer": "Benjamin Britten",
-      "venue": "Teatro Grande",
-      "municipality": "Brescia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
       "id": "curated:historical-2026-cagliari-il-cappello-di-paglia-di-firenze:2026-09-25",
       "starts_at": "2026-09-25T20:00:00+02:00",
       "local_date": "2026-09-25",
@@ -7401,6 +7383,25 @@
       "longitude": null,
       "sources": [
         "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html"
+      ]
+    },
+    {
+      "id": "curated:lombardia-death-venice-brescia:2026-09-25",
+      "starts_at": "2026-09-25T20:00:00+02:00",
+      "local_date": "2026-09-25",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Death in Venice",
+      "composer": "Benjamin Britten",
+      "venue": "Teatro Grande",
+      "municipality": "Brescia",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operalombardia.it/calendario/",
+        "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914"
       ]
     },
     {
@@ -7514,10 +7515,10 @@
     },
     {
       "id": "curated:lombardia-death-venice-brescia:2026-09-27",
-      "starts_at": null,
+      "starts_at": "2026-09-27T15:30:00+02:00",
       "local_date": "2026-09-27",
-      "time_known": false,
-      "time_label": "Orario da confermare",
+      "time_known": true,
+      "time_label": "15:30",
       "status": "announced",
       "title": "Death in Venice",
       "composer": "Benjamin Britten",
@@ -7527,7 +7528,8 @@
       "latitude": null,
       "longitude": null,
       "sources": [
-        "https://www.operalombardia.it/calendario/"
+        "https://www.operalombardia.it/calendario/",
+        "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2518914"
       ]
     },
     {
@@ -7945,24 +7947,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-turandot-brescia:2026-10-16",
-      "starts_at": null,
-      "local_date": "2026-10-16",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Turandot",
-      "composer": "Giacomo Puccini",
-      "venue": "Teatro Grande",
-      "municipality": "Brescia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
       "id": "curated:auto-76fee4db156090b6:2026-10-16",
       "starts_at": "2026-10-16T19:30:00+02:00",
       "local_date": "2026-10-16",
@@ -7996,6 +7980,25 @@
       "longitude": null,
       "sources": [
         "https://teatroregioparma.it/spettacolo/aida/"
+      ]
+    },
+    {
+      "id": "curated:lombardia-turandot-brescia:2026-10-16",
+      "starts_at": "2026-10-16T20:00:00+02:00",
+      "local_date": "2026-10-16",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Turandot",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Grande",
+      "municipality": "Brescia",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operalombardia.it/calendario/",
+        "https://www.comune.brescia.it/it/eventi/2519557"
       ]
     },
     {
@@ -8053,24 +8056,6 @@
       ]
     },
     {
-      "id": "curated:lombardia-turandot-brescia:2026-10-18",
-      "starts_at": null,
-      "local_date": "2026-10-18",
-      "time_known": false,
-      "time_label": "Orario da confermare",
-      "status": "announced",
-      "title": "Turandot",
-      "composer": "Giacomo Puccini",
-      "venue": "Teatro Grande",
-      "municipality": "Brescia",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.operalombardia.it/calendario/"
-      ]
-    },
-    {
       "id": "curated:auto-76fee4db156090b6:2026-10-18",
       "starts_at": "2026-10-18T15:00:00+02:00",
       "local_date": "2026-10-18",
@@ -8122,6 +8107,25 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci"
+      ]
+    },
+    {
+      "id": "curated:lombardia-turandot-brescia:2026-10-18",
+      "starts_at": "2026-10-18T15:30:00+02:00",
+      "local_date": "2026-10-18",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Turandot",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Grande",
+      "municipality": "Brescia",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operalombardia.it/calendario/",
+        "https://www.comune.brescia.it/it/eventi/stagione-teatro-grande-2026-2519702"
       ]
     },
     {
