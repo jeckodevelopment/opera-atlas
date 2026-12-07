@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T22:39:42+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-07T22:37:53+00:00",
-  "last_network_checked_pages": 3,
+  "checked_at": "2026-12-07T22:40:37+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-07T22:40:37+00:00",
+  "last_network_checked_pages": 0,
   "total_works": 154,
   "covered_works": 151,
   "images_by_kind": {
@@ -95,24 +95,5 @@
       "composer": "Tomaso Albinoni"
     }
   ],
-  "outcomes": [
-    {
-      "slug": "pimpinone",
-      "work_id": "oa-w-000154",
-      "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
-      "status": "no_suitable_official_poster"
-    },
-    {
-      "slug": "la-piccola-cubana",
-      "work_id": "oa-w-000151",
-      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
-      "status": "no_suitable_official_poster"
-    },
-    {
-      "slug": "figlie-di-maggio",
-      "work_id": "oa-w-000150",
-      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
-      "status": "no_suitable_official_poster"
-    }
-  ]
+  "outcomes": []
 }
