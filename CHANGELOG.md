@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Festival Puccini: supportato il nuovo cartellone 2027 e individuata la biglietteria ufficiale come candidato distinto per le due recite della Rondine, concordanti con il nuovo programma. Il Trittico resta da riconciliare come programma unico, non come recite autonome dei componenti (#679, #685).
 - Trieste: riconosciuta la riduzione in un atto di Hänsel und Gretel, con sede Sala Victor de Sabata e 13 orari corroborati in due calendari ufficiali; mantenuti identità canonica, titolo di produzione e versione, senza duplicare le recite nella stessa giornata (#685, #178).
 - Allineato il test delle immagini per opere omonime al contratto con copertine facoltative: ogni ID canonico deve essere presente nel feed oppure esplicitamente registrato tra quelli senza copertina (#685).
 - Separata la pubblicazione di recite e schede editoriali verificate dalla disponibilità delle copertine; le immagini mancanti restano in diagnostica e non vengono sostituite da arte fittizia. Conservati tutti i controlli di identità, fonte, date e storia (#685, #178).
