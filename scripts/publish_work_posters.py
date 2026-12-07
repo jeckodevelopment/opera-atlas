@@ -315,7 +315,7 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         migrate(db)
         for row in sources:
             slug,url,wid=row["slug"],row["source_url"],row["work_id"]
-            if wid in archive or wid in posters or checked>=max_pages:continue
+            if not network_enabled or wid in archive or wid in posters or checked>=max_pages:continue
             previous=checks.get(url,{})
             until=previous.get("retry_after")
             if (previous.get("policy_version")==POSTER_POLICY_VERSION and
@@ -346,18 +346,18 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
                          "policy_version":POSTER_POLICY_VERSION}
     finally:
         db.close()
-    # Fail closed: neither a generated title card nor a missing source can
-    # be published as an opera cover. Keep the last valid public feed unchanged.
-    missing=[w["id"] for w in registry_works
-             if w["id"] not in posters and w["id"] not in archive]
-    if missing:
-        raise ValueError("verified opera images missing for: "+", ".join(sorted(missing)))
+    # Absence of verified media is not a failure of the canonical catalogue.
+    # Never substitute a fabricated cover; explicitly enumerate uncovered IDs.
+    missing=sorted(w["id"] for w in registry_works
+                   if w["id"] not in posters and w["id"] not in archive)
     # Archival-first policy: original posters, historic libretti and scores
     # from stable rights-documented collections outrank temporary theatre
     # production images. The latter remain only as a fallback.
     manifest={"schema_version":2,"works":{
         w["id"]:{"work_id":w["id"],**(archive.get(w["id"]) or posters.get(w["id"]))}
-        for w in sorted(registry_works,key=lambda entry:entry["id"])}}
+        for w in sorted(registry_works,key=lambda entry:entry["id"])
+        if w["id"] in archive or w["id"] in posters},
+        "missing_work_ids":missing}
     _write_atomic(EVIDENCE,{"schema_version":2,"posters":posters,"checks":checks})
     _write_atomic(OUTPUT,manifest)
     _write_atomic(HEALTH,{"schema_version":1,
@@ -367,17 +367,26 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         "archival_images":sum(
             row["kind"]=="archival_work_image" for row in manifest["works"].values()),
         "editorial_fallbacks":0,
+        "missing_images":len(missing),
+        "missing_work_ids":missing,
+        "missing_works":[{"work_id":wid,"title":by_id[wid]["title"],
+                          "composer":by_id[wid]["composer"]} for wid in missing],
         "outcomes":outcomes})
     return manifest
 
 def check()->None:
-    from scripts.publish_catalog_v2 import REGISTRY
     current=json.loads(OUTPUT.read_text(encoding="utf-8"))
     registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
     works={**registry["works"],
            **{"reserved:"+key:value for key,value in registry.get("reserved_works",{}).items()}}
-    if current.get("schema_version")!=2 or set(current.get("works",{}))!={
-        w["id"] for w in works.values()}:
+    expected={w["id"] for w in works.values()}
+    published=current.get("works")
+    if current.get("schema_version")!=2 or not isinstance(published,dict):
+        raise ValueError("invalid poster feed")
+    # Legacy complete v2 feeds may omit the new field. Partial feeds must
+    # explicitly account for every absent canonical ID, without overlap.
+    if (not set(published)<=expected or
+        current.get("missing_work_ids",[])!=sorted(expected-set(published))):
         raise ValueError("poster feed does not match each canonical work ID")
     titles={w["id"]:w["title"] for w in works.values()}
     for slug,item in current["works"].items():

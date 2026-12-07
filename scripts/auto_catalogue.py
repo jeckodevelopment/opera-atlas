@@ -1253,7 +1253,8 @@ def complete_cached_verified_work_cards(intelligence:dict,evidence:dict)->dict:
 
 def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
                       intelligence:dict,editorial:dict,approved_urls:list[str],*,
-                      today:date, history:dict|None=None, require_image:bool=False):
+                      today:date, history:dict|None=None, require_image:bool=False,
+                      require_editorial:bool=False):
     """One unattended all-or-nothing work+history+staging+recita transaction."""
     next_facts=copy.deepcopy(facts)
     next_registry=copy.deepcopy(registry)
@@ -1294,7 +1295,7 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
         # Keep the candidate in the acquisition queue until both a short
         # real plot and source-backed premiere facts have been acquired.
         from scripts.publish_work_editorial import validate_history
-        if require_image and (
+        if (require_editorial or require_image) and (
                 summary.endswith(
                     "Consulta le rappresentazioni verificate in programma nei teatri italiani.")
                 or not validate_history(historical)):
@@ -1654,7 +1655,7 @@ def main():
     prior_to_new_work_publication=next_facts
     next_facts,next_registry,urls,next_editorial,next_history,newworks=promote_new_works(
         next_facts,next_registry,evidence,candidates,intelligence,editorial,urls,
-        today=date.today(),history=historical,require_image=True)
+        today=date.today(),history=historical,require_editorial=True)
     report=remove_retries_for_published_works(
         report,candidates,prior_to_new_work_publication,next_facts)
     report["auto_skipped"]=refine_new_work_skips(
@@ -1697,11 +1698,12 @@ def main():
     assemble(next_facts,next_registry,approved_extra=set(urls))
     build_editorial(next_facts,next_registry,next_editorial,approved_extra=set(urls),
                    history=next_history)
-    # Every new opera must already have a real, correctly attributed image.
+    # A new opera may publish without a cover. Any attached image must still
+    # be real and correctly attributed; unresolved media has its own queue.
     # The public poster publisher independently loads archival artwork by
     # unique canonical slug, preferring Commons over temporary venue imagery.
     from scripts.publish_work_posters import load_archival_art
-    # Reserved works already passed the same editorial/image identity gate
+    # Reserved works already passed their own editorial and image identity gate
     # and have public, composer-bound archival artwork. Moving their ID to
     # the staging-backed channel is not a brand-new work/image identity.
     old_ids={w["id"] for collection in ("works","reserved_works")
@@ -1725,7 +1727,7 @@ def main():
                 if e.get("source_url")==p["source_url"]]
         proofs=[proof for proof in proofs if proof is not None]
         if not proofs:
-            raise ValueError("missing verified image for new canonical opera "+work["id"])
+            continue  # The independent poster publisher records missing IDs.
         image_additions[work["id"]]={"work_id":work["id"],**proofs[0]}
     # A verified archival Commons image can already be available for a new
     # work through the persistent archival bank. In that case there is no
