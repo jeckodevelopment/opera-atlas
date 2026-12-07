@@ -360,6 +360,27 @@ class NationalIndexTests(unittest.TestCase):
                 self.assertEqual(roma["links"],0)
                 self.assertNotIn(cause,repr(roma))
 
+    def test_http_status_is_preserved_and_classified_without_page_content(self):
+        source=copy.deepcopy(self.config)
+        for row in source["sources"]:
+            if row["key"]!="opera-roma-season-2026-27":
+                row["access_status"]="blocked"
+        cases=((403,"official_http_access_denied"),
+               (429,"official_http_rate_limited"),
+               (503,"official_html_unavailable_or_invalid"))
+        for status_code,diagnostic in cases:
+            with self.subTest(status_code=status_code):
+                def fail(*args,**kwargs):
+                    raise FetchUnavailable("unexpected HTTP status",
+                                            status_code=status_code)
+                _,health=scan(source,{"schema_version":1,"candidates":[]},
+                              fetcher=fail,network_enabled=True)
+                result=next(x for x in health
+                            if x["key"]=="opera-roma-season-2026-27")
+                self.assertEqual(result["diagnostic"],diagnostic)
+                self.assertEqual(result["http_status"],status_code)
+                self.assertNotIn("<",repr(result))
+
     def test_last_good_scan_survives_failure_without_false_success(self):
         from scripts.discover_season_indexes import source_health_history
         past={"schema_version":1,"checked_at":"2026-11-21T08:00:00+00:00",
