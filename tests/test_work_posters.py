@@ -370,17 +370,21 @@ class PosterPublicationTests(unittest.TestCase):
         registry_graph=assemble(json.loads(MANIFEST.read_text(encoding="utf-8")),
                                 json.loads(REGISTRY.read_text(encoding="utf-8")))
         published=json.loads(posters.OUTPUT.read_text(encoding="utf-8"))["works"]
-        self.assertEqual({w["id"] for w in works},set(published))
+        feed=json.loads(posters.OUTPUT.read_text(encoding="utf-8"))
+        expected={w["id"] for w in works}
+        self.assertEqual(feed.get("missing_work_ids",[]),sorted(expected-set(published)))
+        self.assertTrue(set(published)<=expected)
         self.assertTrue(all(published[w["id"]]["kind"] in
                             ("archival_work_image","official_production_image","ticketing_event_artwork","official_coproduction_poster",
                              "official_original_work_artwork","official_civic_production_image",
                              "verified_historical_theatre_poster")
-                            for w in works))
-        self.assertEqual(len(published),len(works))
+                            for w in works if w["id"] in published))
+        self.assertEqual(len(published)+len(feed.get("missing_work_ids",[])),len(works))
         self.assertEqual(sum(v["kind"]=="original_editorial_cover"
                              for v in published.values()),0)
         posters.check()
         for work in works:
+            if work["id"] not in published:continue
             image=published[work["id"]]
             self.assertEqual(image["work_id"],work["id"])
             if image["kind"]=="archival_work_image":
@@ -402,7 +406,7 @@ class PosterPublicationTests(unittest.TestCase):
                 "https://commons.wikimedia.org/wiki/File:"))
         self.assertIn("Vocal_score_frontispiece",published["oa-w-000012"]["image_url"])
 
-    def test_publisher_fails_closed_without_authenticated_work_image(self):
+    def test_publisher_records_missing_image_without_fabrication(self):
         from scripts.publish_catalog_v2 import REGISTRY
         with TemporaryDirectory() as temp:
             root=Path(temp)
@@ -421,9 +425,15 @@ class PosterPublicationTests(unittest.TestCase):
                  patch.object(posters,"HEALTH",root/"health.json"),\
                  patch.object(posters,"canonical_sources",return_value=[]),\
                  patch.object(posters,"connect"),patch.object(posters,"migrate"):
-                with self.assertRaisesRegex(ValueError,"verified opera images missing"):
-                    posters.publish(network_enabled=False,max_pages=0)
-            self.assertFalse((root/"out.json").exists())
+                result=posters.publish(network_enabled=False,max_pages=0)
+                self.assertEqual(result["works"],{})
+                self.assertEqual(result["missing_work_ids"],[work["id"]])
+                self.assertEqual(json.loads((root/"health.json").read_text())["missing_images"],1)
+                posters.check()
+                for invalid in ([],["oa-w-000001"],[work["id"],work["id"]]):
+                    (root/"out.json").write_text(json.dumps({**result,"missing_work_ids":invalid}))
+                    with self.assertRaises(ValueError):posters.check()
+            self.assertTrue((root/"out.json").exists())
 
     def test_frontend_loads_posters_without_redeploying_on_each_new_work(self):
         root=Path(__file__).resolve().parents[1]
