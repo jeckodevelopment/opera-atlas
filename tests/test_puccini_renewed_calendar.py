@@ -1,6 +1,6 @@
 import unittest
 from opera_atlas.puccini_festival_parser import (
-    KEY, URL, TICKET_URL, parse_program, REVIEWED_2027,
+    KEY, URL, TICKET_URL, TRITTICO_URL, parse_program, REVIEWED_2027,
 )
 from scripts.discover_season_indexes import extract, eligible
 from scripts.collect_candidate_details import parse_known_opera_detail
@@ -31,7 +31,7 @@ def ticket():
 class RenewedPucciniCalendar(unittest.TestCase):
     def test_modern_calendar_and_distinct_ticket_candidate(self):
         self.assertEqual(len(parse_program(modern(),url=URL)),15)
-        self.assertEqual(set(extract(KEY,URL,modern(),1)),{URL,TICKET_URL})
+        self.assertEqual(set(extract(KEY,URL,modern(),1)),{URL,TICKET_URL,TRITTICO_URL})
         self.assertTrue(eligible(KEY,TICKET_URL))
         self.assertFalse(eligible(KEY,TICKET_URL+"?tracking=1"))
         rows=parse_program(ticket(),url=TICKET_URL)
