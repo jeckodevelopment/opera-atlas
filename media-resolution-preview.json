@@ -5457,6 +5457,17 @@
   },
   "pending_rights": {
     "commons": {
+      "Habana - Centro Gallego y Teatro Nacional.jpg": {
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000151:oa-w-000151",
+          "public/catalog/work-posters.json.works.oa-w-000151:oa-w-000151.image_url"
+        ],
+        "reason": "review_before_copy",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "Manifattura dei tabacchi di Cagliari, bando di concorso per l'assunzione di 100 sigaraie, 19 agosto 1918 - san dl SAN IMG-00001416.jpg": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000150:oa-w-000150",
@@ -5496,6 +5507,16 @@
       }
     },
     "external": {
+      "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg": {
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000154:oa-w-000154.image_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://finnegans.it/wp-content/uploads/2021/06/thumbnail-1.jpg": {
         "origins": [
           "data/composer-editorial-images.json.images.oa-c-000057.url"
@@ -6771,7 +6792,7 @@
           "sha256": "686efc944c8965559188649027e3dce461e3bdb67b8d77d67350448632d68c73",
           "source_url": "https://commons.wikimedia.org/wiki/File:Cristian_Carrara.jpeg",
           "usage_scope": "general",
-          "verified_at": 1796684282,
+          "verified_at": 1796684680,
           "width": 960
         },
         "origins": [
@@ -8342,6 +8363,14 @@
           "public/catalog/work-posters.json.works.oa-w-000147:oa-w-000147.image_url"
         ],
         "status": "original_ready"
+      },
+      "Habana - Centro Gallego y Teatro Nacional.jpg": {
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000151:oa-w-000151",
+          "public/catalog/work-posters.json.works.oa-w-000151:oa-w-000151.image_url"
+        ],
+        "reason": "review_before_copy",
+        "status": "unresolved"
       },
       "Hansel and Gretel by Engelbert Humperdinck (theatre adaptation).jpg": {
         "alt": "Illustrazione di Otto Böhler per Hänsel und Gretel",
@@ -10116,7 +10145,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1796684298,
+          "verified_at": 1796684690,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12386,7 +12415,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1796684298,
+          "verified_at": 1796684690,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -12560,6 +12589,13 @@
       }
     },
     "external": {
+      "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg": {
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000154:oa-w-000154.image_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "status": "unresolved"
+      },
       "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg": {
         "asset": {
           "archive_key": "external:oa-vd-000070",
@@ -12580,7 +12616,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 1024
         },
         "origins": [
@@ -12644,7 +12680,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 1170
         },
         "origins": [
@@ -12792,7 +12828,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 1170
         },
         "origins": [
@@ -12820,7 +12856,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 900
         },
         "origins": [
@@ -12849,7 +12885,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 1200
         },
         "origins": [
@@ -13002,7 +13038,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1796684298,
+          "verified_at": 1796684690,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -13067,7 +13103,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1796684291,
+          "verified_at": 1796684686,
           "width": 380
         },
         "origins": [
@@ -13662,12 +13698,12 @@
     "commons": {
       "alternative_ready": 22,
       "original_ready": 225,
-      "unresolved": 3
+      "unresolved": 4
     },
     "external": {
       "alternative_ready": 27,
       "original_ready": 6,
-      "unresolved": 22
+      "unresolved": 23
     }
   }
 }
