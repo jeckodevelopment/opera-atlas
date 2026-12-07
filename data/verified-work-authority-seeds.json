@@ -1329,6 +1329,24 @@
           "https://www.liricocagliari.it/categoria-evento/dicembre-al-lirico/"
         ]
       }
+    },
+    {
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
+      "title": "La piccola Cubana",
+      "composer": "Hans Werner Henze",
+      "synopsis": "All'Avana, la cantante Rachel rievoca la propria vita di artista attraverso episodi del passato. Il teatro, gli incontri amorosi e le trasformazioni della società cubana emergono dai suoi ricordi, poco dopo la rivoluzione.",
+      "history": {
+        "librettist": "Hans Magnus Enzensberger, da Miguel Barnet; versione per ensemble da camera di Jobst Liebrecht",
+        "premiere_year": 2022,
+        "premiere_date": "2022-10-27",
+        "premiere_venue": "Staatsoper Unter den Linden, Alter Orchesterprobensaal",
+        "premiere_city": "Berlino",
+        "sources": [
+          "https://www.hans-werner-henze-stiftung.de/en/hans-werner-henze/detail/la-piccola-cubana",
+          "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+        ]
+      }
     }
   ]
 }

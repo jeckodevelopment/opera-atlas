@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Roma: separazione delle due serate del programma Henze 100; acquisizione delle recite della versione cameristica La piccola Cubana senza attribuire al catalogo operistico il recital El Cimarrón. Cagliari: riconciliazione dell'esatto evento di balletto Lo schiaccianoci (#685).
 - Cagliari: discovery del cartellone straordinario e verifica puntuale delle date di Figlie di maggio; riconciliazione delle schede 2026 tramite archivio ufficiale, senza duplicare le recite (#685, #178).
 - Ripristinate le dipendenze dei workflow mirati di Roma e Reggio; esclusa dal conteggio la prova generale Under 25 del Figaro a Cosenza e riconciliati tre eventi non operistici di Parma e Venezia (#685, #679).
 - Ammissibilità delle recite indipendente dalla presenza nel cartellone: le assenze dagli indici non chiudono la revisione; le date ufficiali prevalgono sulla stagione di scoperta (#685).
