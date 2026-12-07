@@ -89,6 +89,9 @@ VENUE_BY_SOURCE={
     "massimo-season-2026-27":("Palermo","Teatro Massimo"),
     "carlo-felice-season-2026-27":("Genova","Teatro Carlo Felice"),
     "donizetti-opera-2026":("Bergamo","Teatro Donizetti"),
+    "donizetti-opera-2027":("Bergamo","Teatro Donizetti"),
+    "donizetti-poliuto-opera-2027":("Bergamo","Teatro Donizetti"),
+    "donizetti-fille-opera-2027":("Bergamo","Teatro Donizetti"),
     "teatro-grande-opera-2026":("Brescia","Teatro Grande"),
     "maggio-fiorentino-calendar-2027":("Firenze","Teatro del Maggio Musicale Fiorentino"),
     "opera-roma-season-2026-27":("Roma","Teatro dell\u0027Opera di Roma"),
@@ -374,7 +377,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                {"Teatro Valli","Teatro Ariosto"}
                if source_key=="reggio-valli-opera-2026-27" else
                {"Teatro Donizetti","Teatro Sociale"}
-               if source_key=="donizetti-opera-2026" else
+               if source_key in ("donizetti-opera-2026","donizetti-opera-2027") else
                {"Teatro Comunale di Bologna","Teatro Auditorium Manzoni"}
                if source_key in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027") else
                {"Teatro La Fenice","Teatro Malibran"}

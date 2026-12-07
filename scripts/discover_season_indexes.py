@@ -400,6 +400,18 @@ def classify(key:str,url:str,reviewed:set[str])->str:
                  and canon(x.get("title",""))==canon(selected[2])
                  and canon(x.get("composer",""))==canon(selected[3])]
         return "already_catalogued" if len(matches)==1 else "needs_review"
+    from opera_atlas.donizetti_preview_2027 import URL as preview_url,KEYS as preview_keys,WORKS as preview_works,COMPOSER
+    if key in preview_keys and url==preview_url:
+        from scripts.build_verified_catalog import MANIFEST
+        from scripts.publish_catalog_v2 import normalized
+        title,_,venue,expected=preview_works[key]
+        slots=[[f"2027-11-{day:02d}",clock] for day,clock in expected]
+        catalog=json.loads(MANIFEST.read_text(encoding="utf-8"))
+        matches=[p for p in catalog["productions"] if p["source_url"]==url
+                 and p["municipality"]=="Bergamo" and p["venue"]==venue
+                 and normalized(p["title"])==normalized(title) and p["composer"]==COMPOSER
+                 and sorted(p["dates"])==slots]
+        return "already_catalogued" if len(matches)==1 else "needs_review"
     if key.startswith("goldoni-livorno-") and key.endswith("-2026-27"):
         from opera_atlas.livorno_opera_parser import SOURCES
         from scripts.build_verified_catalog import MANIFEST
@@ -732,6 +744,9 @@ def eligible(key:str,url:str)->bool:
                 if date.fromisoformat(match[2]).year!=2026:return False
             except ValueError:return False
         return True
+    from opera_atlas.donizetti_preview_2027 import URL as preview_url,KEYS as preview_keys
+    if key in preview_keys and url==preview_url:return True
+    if key in preview_keys-{"donizetti-opera-2027"}:return False
     if key=="donizetti-opera-2027":
         # Candidate links are accepted only after extraction from the
         # exact future-year official OPERE section, never generic site crawl.
@@ -855,6 +870,10 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
         if eligible("donizetti-opera-2027",target):
             results.add(target)
     if len(results)<min_links:
+        from opera_atlas.donizetti_preview_2027 import URL,parse_preview
+        if index_url==URL:
+            parse_preview(html,url=index_url)
+            if min_links<=1:return [index_url]
         raise ValueError("season index incomplete or structure changed")
     return sorted(results)
 
@@ -941,6 +960,11 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
         from opera_atlas.marche_future_parser import verify_index
         verify_index(html,url=index_url,source_key=key)
         return [index_url]
+    from opera_atlas.donizetti_preview_2027 import URL as preview_url,KEYS as preview_keys,parse_preview
+    if key in preview_keys-{"donizetti-opera-2027"}:
+        parse_preview(html,url=index_url)
+        if min_links>1:raise ValueError("incomplete preview candidate")
+        return [preview_url]
     if key=="donizetti-opera-2027":
         return _donizetti_future_links(index_url,html,min_links)
     if key=="messina-vittorio-opera-2026-27" and "/opera-26-27/" not in index_url:
@@ -1099,6 +1123,8 @@ def validate_config(config:dict)->list[dict]:
         "carlo-felice-season-2026-27":("www.carlofelice.it","/rassegna-stagione-opera-danza-musical-2026-27/"),
         "donizetti-opera-2026":("www.donizettiopera.org","/it/opere-2026/"),
         "donizetti-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
+        "donizetti-poliuto-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
+        "donizetti-fille-opera-2027":("www.donizettiopera.org","/it/opere-2027/"),
         "teatro-grande-opera-2026":("teatrogrande.it","/it"),
         "maggio-fiorentino-calendar-2027":("www.maggiofiorentino.com","/calendario/2027/01/opera"),
         "opera-roma-season-2026-27":("www.operaroma.it","/genre/opera/"),

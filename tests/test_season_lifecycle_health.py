@@ -64,8 +64,8 @@ class SeasonLifecycleHealthTests(unittest.TestCase):
     def test_legacy_successors_are_explicit_and_do_not_fake_live_coverage(self):
         result=build(self.config,self.policy,{"sources":[]},{"outcomes":[]})
         rows={x["source_key"]:x for x in result["sources"]}
-        self.assertEqual(result["legacy_year_bound"],19)
-        self.assertEqual(result["legacy_covered_by_successor"],19)
+        self.assertEqual(result["legacy_year_bound"],21)
+        self.assertEqual(result["legacy_covered_by_successor"],21)
         self.assertEqual(result["legacy_still_uncovered"],0)
         for key in ("ferrara-macbeth-opera-2026-27",
                     "ferrara-boccanegra-opera-2026-27",

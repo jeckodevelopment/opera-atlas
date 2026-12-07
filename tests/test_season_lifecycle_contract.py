@@ -18,6 +18,11 @@ class SeasonLifecycleContractTests(unittest.TestCase):
         sources = {item["key"]: item for item in config["sources"]}
         self.assertEqual(set(policy["sources"]), set(sources),
                          "Every new theatre source must have a season lifecycle contract")
+        from opera_atlas.donizetti_preview_2027 import DELEGATED_SCOPES, URL as preview_url
+        from scripts.season_lifecycle_health import SUCCESSORS,build
+        successors=json.loads(SUCCESSORS.read_text(encoding="utf-8"))
+        links={x["legacy_source_key"]:x["successor_source_key"] for x in successors["mappings"]}
+        build(config,policy,{"sources":[]},{"outcomes":[]},successors)
         for key, record in policy["sources"].items():
             with self.subTest(source=key):
                 self.assertEqual(set(record), {"strategy", "verification"})
@@ -25,8 +30,17 @@ class SeasonLifecycleContractTests(unittest.TestCase):
                 self.assertTrue(isinstance(record["verification"], str)
                                 and record["verification"].strip())
                 if record["verification"] != BASELINE:
-                    self.assertNotEqual(record["strategy"], "legacy_year_bound",
-                                        "New sources must discover future seasons")
+                    if key in DELEGATED_SCOPES:
+                        parent=DELEGATED_SCOPES[key]
+                        self.assertEqual(record["strategy"],"legacy_year_bound")
+                        self.assertEqual(links[key],parent)
+                        self.assertEqual(sources[key]["url"],preview_url)
+                        self.assertEqual(sources[key]["official_url"],sources[parent]["official_url"])
+                        self.assertIn(parent,ROLLOVER_KEYS)
+                        self.assertEqual(policy["sources"][parent]["strategy"],"verified_rollover")
+                    else:
+                        self.assertNotEqual(record["strategy"], "legacy_year_bound",
+                                            "New independent sources must discover future seasons")
                     self.assertIn(record["verification"], {
                         "test_verified", "live_verified"
                     }, "New source requires verified lifecycle evidence")
