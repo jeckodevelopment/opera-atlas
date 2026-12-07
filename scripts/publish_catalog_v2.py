@@ -54,6 +54,8 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
     if not isinstance(reserved, dict):
         raise ValueError("invalid reserved work identity registry")
     all_ids += [item["id"] for item in reserved.values()]
+    all_ids += list(registry.get("retired_performances", {}))
+    all_ids += list(registry.get("retired_stagings", {}))
     if len(all_ids) != len(set(all_ids)):
         raise ValueError("catalog IDs must be unique across entities")
 

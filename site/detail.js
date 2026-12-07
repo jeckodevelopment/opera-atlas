@@ -497,7 +497,7 @@ function resolve(events,venues=[],works=[]) {
   const pieces=path.split("/").filter(Boolean);
   if(pieces.length && pieces.every(part=>/^[a-z0-9-]+$/.test(part))) {
     if(pieces.length===2 && pieces[0]==="produzioni")
-      return {kind:"group",events:events.filter(e=>e.production_group_id===pieces[1])};
+      return {kind:"group",events:events.filter(e=>e.production_group_id===pieces[1]||(e.production_group_ids||[]).includes(pieces[1]))};
     if(pieces.length===2 && pieces[0]==="programmi")
       return {kind:"program",events:events.filter(e=>e.program_id===pieces[1])};
     if(pieces.length===2 && pieces[0]==="opere") {
@@ -513,9 +513,13 @@ function resolve(events,venues=[],works=[]) {
       return {kind:"venue",venue,events:events.filter(e=>
         window.OperaAtlasCatalog.urls(e).venue===url)};
     }
-    if(pieces.length===3)
-      return {kind:"staging",events:events.filter(e=>
-        window.OperaAtlasCatalog.urls(e).staging===root+pieces.join("/")+"/")};
+    if(pieces.length===3){
+      const oldRoute="/"+pieces.join("/")+"/";
+      const ordinary=events.filter(e=>window.OperaAtlasCatalog.urls(e).staging===root+pieces.join("/")+"/");
+      if(ordinary.length)return {kind:"staging",events:ordinary};
+      const migrated=events.filter(e=>(e.program_components||[]).some(c=>c.legacy_staging_url===oldRoute));
+      return {kind:migrated.length?"program":"staging",events:migrated};
+    }
   }
   // Backward-compatible query-string URLs from older catalog editions.
   const args=new URLSearchParams(window.location.search);
@@ -528,8 +532,8 @@ function resolve(events,venues=[],works=[]) {
   if(type==="venue")return {kind:"venue",events:events.filter(e=>
     normalize(e.venue)+"|"+normalize(e.municipality)===key)};
   if(type==="performance") {
-    const hit=events.find(e=>String(e.id)===key || e.legacy_id===key);
-    return hit ? {kind:"staging",events:events.filter(e=>
+    const hit=events.find(e=>String(e.id)===key || e.legacy_id===key || (e.legacy_performance_ids||[]).includes(key) || (e.legacy_ids||[]).includes(key));
+    return hit ? {kind:hit.program_id?"program":"staging",events:events.filter(e=>
       window.OperaAtlasCatalog.urls(e).staging===window.OperaAtlasCatalog.urls(hit).staging)}
       : {kind:null,events:[]};
   }

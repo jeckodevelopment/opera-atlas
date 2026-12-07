@@ -23,7 +23,7 @@ MONTHS=["","GENNAIO","FEBBRAIO","MARZO","APRILE","MAGGIO","GIUGNO",
         "LUGLIO","AGOSTO","SETTEMBRE","OTTOBRE","NOVEMBRE","DICEMBRE"]
 
 
-def fixture(facts):
+def fixture(facts, registry=None):
     """Synthesize the exact known official row facts without copying HTML."""
     rows=set()
     for p in facts["productions"]:
@@ -34,6 +34,13 @@ def fixture(facts):
                 continue
             for day,_ in p["dates"]:
                 rows.add((day,TITLES[p["title"]],p["municipality"]+", "+p["venue"]))
+    if registry is not None:
+        from scripts.reviewed_double_bills import programs
+        for program in programs(registry,facts):
+            if program["municipality"] in ("Como","Cremona","Pavia"):
+                for r in program["performances"]:
+                    rows.add((r["local_date"],"CAVALLERIA RUSTICANA / PAGLIACCI",
+                              program["municipality"]+", "+program["venue"]))
     current=None
     parts=["<html><table>"]
     for day,title,venue in sorted(rows):
@@ -55,7 +62,7 @@ class IndexDailyTests(unittest.TestCase):
         cls.index=next(x for x in cls.scheduled if x["adapter"]=="operalombardia_calendar")
 
     def test_multiple_opera_and_cities_from_one_calendar(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         result=parse_calendar(html)
         # The Brescia combined ticket is not represented twice as solo works.
         self.assertGreaterEqual(len(result),48)
@@ -65,12 +72,13 @@ class IndexDailyTests(unittest.TestCase):
         self.assertIn(("Pagliacci","Teatro Sociale","Como","2026-12-04",None),result)
 
     def test_daily_index_reconciles_without_downgrading_known_pavia_hours(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         def fetch(*args,**kwargs):
             return FetchResult(SOURCE,html,"d"*64,len(html))
         facts,registry,health,added=scan_approved(
             self.facts,self.registry,[self.index],network_enabled=True,
-            fetcher=fetch,today=date(2026,11,20))
+            fetcher=fetch,today=date(2026,11,20),
+            programs={"programs":__import__("scripts.reviewed_double_bills",fromlist=["programs"]).programs(self.registry,self.facts)})
         self.assertEqual(added,0)
         self.assertEqual(registry,self.registry)
         self.assertEqual(facts,self.facts)
@@ -83,7 +91,7 @@ class IndexDailyTests(unittest.TestCase):
             self.assertEqual(health[0]["added"],0)
 
     def test_unknown_production_and_incomplete_index_fail_closed(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         modified=html.replace("TURANDOT","NEW UNRECOGNIZED OPERA",1)
         with self.assertRaisesRegex(ValueError,"unrecognized production"):
             parse_calendar(modified)
@@ -91,7 +99,7 @@ class IndexDailyTests(unittest.TestCase):
             parse_calendar("<table><tr><td>OTTOBRE 2026</td></tr><tr><td>9</td><td>TURANDOT</td><td>Pavia, Teatro Fraschini</td></tr></table>")
 
     def test_unknown_opera_is_reviewed_not_published(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         modified=html.replace("TURANDOT","NEW UNRECOGNIZED OPERA",1)
         rows=parse_calendar(modified,allow_unknown_for_review=True)
         self.assertTrue(any(r[0]=="NEW UNRECOGNIZED OPERA" for r in rows))
@@ -108,7 +116,7 @@ class IndexDailyTests(unittest.TestCase):
                             for c in health[0]["candidates"]))
 
     def test_review_mode_still_rejects_incomplete_and_cancelled_rows(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         with self.assertRaises(ValueError):
             parse_calendar("<table><tr><td>OTTOBRE 2026</td></tr>"
                            "<tr><td>9</td><td>UNKNOWN OPERA</td>"
@@ -119,7 +127,7 @@ class IndexDailyTests(unittest.TestCase):
             parse_calendar(altered,allow_unknown_for_review=True)
 
     def test_duplicate_and_prohibited_calendar_rows_fail(self):
-        html=fixture(self.facts)
+        html=fixture(self.facts,self.registry)
         piece="<tr><td>8</td><td><a>TURANDOT</a></td><td>Bergamo, Teatro Donizetti</td></tr>"
         self.assertIn(piece,html)
         bad=html.replace(piece,piece+piece)

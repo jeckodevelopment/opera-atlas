@@ -202,13 +202,18 @@ def generate(destination: Path, catalog: Path) -> list[str]:
         if not isinstance(group_id,str) or not GROUP.fullmatch(group_id):continue
         stages=[stage_by_id[x] for x in group.get("staging_ids",[]) if x in stage_by_id]
         w=work_by_id.get(group.get("work_id"))
-        if not w or not stages:continue
+        related_programs=[p for p in programs if any(
+            c.get("legacy_staging_id") in group.get("staging_ids", []) and c.get("work_id")==group.get("work_id")
+            for c in p.get("components", []))]
+        if not w or not (stages or related_programs):continue
         images=art(w["id"])
         events=[]
         for stage in stages:
             venue=venue_by_id.get(stage["venue_id"])
             for e in events_by_stage.get(stage["id"],[]):
                 events.append(dict(e,venue=(venue or {}).get("display_name") or (venue or {}).get("name","")))
+        for p in related_programs:
+            events.extend(dict(e,venue=p["venue"]) for e in p["performances"])
         title=group.get("name") or w["title"]
         add("/produzioni/"+group_id+"/",title=title,heading=title,
             description=title+" — teatri e date delle rappresentazioni su Opera+ Atlas.",
@@ -233,6 +238,10 @@ def generate(destination: Path, catalog: Path) -> list[str]:
                 if candidate!=DEFAULT_IMAGE:
                     image,alt=candidate,"Immagine di una delle opere del programma: "+caption
                     break
+        for component in program["components"]:
+            old = component.get("legacy_staging_url", "")
+            if re.fullmatch(r"/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+/", old):
+                redirects.append(f"RewriteRule ^{old.strip('/')}/?$ /atlas/programmi/{pid}/ [R=301,L,NE]")
         add("/programmi/"+pid+"/",title=title+" — "+venue,heading=title,
             description=title+" al "+venue+" di "+city+": date e programma su Opera+ Atlas.",
             subtitle=venue+" · "+city,summary=title+" è un programma di più opere presso "+venue+" a "+city+".",

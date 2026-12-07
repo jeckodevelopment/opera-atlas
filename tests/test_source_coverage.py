@@ -27,6 +27,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(sum(s["verified_recite"] for s in rows),expected)
         self.assertTrue(all(s["calendar_url"].startswith("https://") for s in rows))
 
+    def test_composite_is_counted_once_for_circuit_not_per_work(self):
+        programs={"programs":[{"source_url":"https://www.teatroponchielli.it/test/",
+            "source_urls":["https://www.teatroponchielli.it/test/", "https://www.operalombardia.it/calendario/"],
+            "performances":[{"local_date":"2027-01-22"},{"local_date":"2027-01-24"}],
+            "components":[{"title":"Cavalleria rusticana"},{"title":"Pagliacci"}]}]}
+        before=build_coverage(self.sources,self.facts,self.config,self.health)
+        after=build_coverage(self.sources,self.facts,self.config,self.health,programs)
+        self.assertEqual(sum(r["verified_recite"] for r in after["sources"]),
+                         sum(r["verified_recite"] for r in before["sources"])+2)
+
     def test_seeded_sources_not_falsely_claimed_as_automated(self):
         report=build_coverage(self.sources,self.facts,self.config,self.health)
         by={s["source_key"]:s for s in report["sources"]}

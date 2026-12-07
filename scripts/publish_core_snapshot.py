@@ -13,12 +13,19 @@ from scripts import publish_work_editorial as editorial
 
 def publish_core(*, include_editorial: bool) -> None:
     facts = json.loads(legacy.MANIFEST.read_text(encoding="utf-8"))
+    registry = json.loads(v2.REGISTRY.read_text(encoding="utf-8"))
+    from scripts.reviewed_double_bills import migrate
+    facts, registry, retired = migrate(facts, registry)
     catalog = legacy.build(facts)
+    graph = v2._assemble_from_legacy(facts, registry, catalog)
+    if retired:
+        from scripts.daily_ingest import _write_atomic
+        _write_atomic(legacy.MANIFEST, facts)
+        _write_atomic(v2.REGISTRY, registry)
+        print(f"Retired {retired} duplicate component records", flush=True)
     legacy.write_catalog(catalog)
     print(f"Wrote {len(catalog['performances'])} reviewed recite", flush=True)
 
-    registry = json.loads(v2.REGISTRY.read_text(encoding="utf-8"))
-    graph = v2._assemble_from_legacy(facts, registry, catalog)
     blobs, manifest = v2._release_parts_from_graph(facts, graph)
     v2._publish_release(registry, blobs, manifest)
     print(json.dumps({"catalog_schema": 2, "reviewed_on": manifest["reviewed_on"],

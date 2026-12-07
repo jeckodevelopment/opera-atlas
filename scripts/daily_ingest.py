@@ -135,6 +135,8 @@ def _next_replica_id(registry: dict) -> int:
         int(obj["id"][5:]) for obj in registry["performances"].values()
         if obj["id"].startswith("oa-r-") and obj["id"][5:].isdigit()
     ]
+    ids.extend(int(k[5:]) for k in registry.get("retired_performances", {})
+               if k.startswith("oa-r-") and k[5:].isdigit())
     return max(ids, default=0) + 1
 
 
@@ -232,6 +234,16 @@ def scan_approved(
                     product = matches[0]
                 else:
                     venue, city, day, hour = record
+                    from scripts.reviewed_double_bills import reviewed_slot
+                    reviewed_hour = reviewed_slot(updated_registry, city, venue,
+                                                  item["title"], item["composer"], day)
+                    if reviewed_hour is not None:
+                        token = (city, venue, day, item["title"])
+                        if token in program_observed or (hour is not None and hour != reviewed_hour):
+                            anomalies.append({"kind":"program_time_changed_or_duplicate", "date":day,
+                                              "venue":venue, "title":item["title"]})
+                        program_observed.add(token)
+                        continue
                     try:
                         product = _find_production(updated_facts, item, venue, city)
                     except ValueError:
