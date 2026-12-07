@@ -31,3 +31,13 @@ class SupplementalCalendar(unittest.TestCase):
              "status":"needs_editorial_review","content_sha256":"a"*64,"event_facts":facts}
         self.assertEqual(verified_cagliari_archive_aliases({"productions":[p]},{"evidence":[row]}),{url})
         self.assertEqual(verified_cagliari_archive_aliases({"productions":[p]},{"evidence":[{**row,"event_facts":facts[:-1]}]}),set())
+
+    def test_otello_requires_current_hashed_archive_corroboration(self):
+        from scripts.reconcile_published_candidates import verified_other_season_evidence
+        key="lirico-cagliari-opera-2027"
+        url="https://www.liricocagliari.it/evento/otello/"
+        row={"source_key":key,"source_url":url,"status":"out_of_monitored_season",
+             "official_season":"2025","content_sha256":"a"*64}
+        self.assertEqual(verified_other_season_evidence({"evidence":[row]}),{(key,url)})
+        self.assertEqual(verified_other_season_evidence({"evidence":[{**row,"content_sha256":""}]}),set())
+        self.assertEqual(verified_other_season_evidence({"evidence":[{**row,"official_season":"2026"}]}),set())

@@ -106,7 +106,7 @@ class PageHeadings(HTMLParser):
                 self.parts.append(data)
 
 
-def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,str,str,list[tuple[str,str]]]:
+def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historical: bool = False) -> tuple[str,str,str,list[tuple[str,str]]]:
     parsed=urlsplit(url)
     if (parsed.scheme!="https" or parsed.hostname!=HOST or parsed.query or
         parsed.fragment or parsed.username or parsed.password or parsed.port or
@@ -206,6 +206,6 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
         found[iso]=clock
     if not found or len(found)>35 or (work and found!=expected):
         raise ValueError("incomplete official 2027 recital evidence")
-    if any(day<"2026-01-01" for day in found):
+    if any(day<"2026-01-01" for day in found) and not allow_historical:
         raise ValueError("Cagliari performance before monitored years")
     return title,composer,VENUE,sorted(found.items())

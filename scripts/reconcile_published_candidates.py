@@ -347,7 +347,9 @@ def verified_other_season_evidence(evidence:dict)->set[tuple[str,str]]:
                      and re.fullmatch(r"https://www\.fondazionepetruzzelli\.it/eventi/[a-z0-9-]+/",url)
                      and re.fullmatch(r"20[0-9]{2}",season or "")
                      and int(season)<2026)
-        if (not (rome or petruzzelli)
+        cagliari=(key=="lirico-cagliari-opera-2027"
+                  and url=="https://www.liricocagliari.it/evento/otello/" and season=="2025")
+        if (not (rome or petruzzelli or cagliari)
                 or not re.fullmatch(r"[a-f0-9]{64}",
                                     row.get("content_sha256",""))):
             continue
@@ -614,8 +616,6 @@ def run(*,check:bool=False):
     published.update(verified_haydn_cronaca_urls(manifest,detail))
     published.update(verified_haydn_replica_urls(manifest,detail))
     published.update(verified_cagliari_archive_aliases(manifest,detail))
-    # The exact archived Otello is dated December 2025, not a missing 2026/27 recital.
-    official_older.add(("lirico-cagliari-opera-2027","https://www.liricocagliari.it/evento/otello/"))
     cagliari_2027=verified_cagliari_2027_brochure_urls()
     programs_path=ROOT/"public"/"catalog"/"programs.json"
     programs=json.loads(programs_path.read_text(encoding="utf-8")) if programs_path.exists() else {"programs":[]}
