@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-07",
+  "notes": "Official archive 2025/26 and current official homepage calendar. Public recitals only; excludes Opera NextGen. A detail page must corroborate its exact work and schedule, not merely be absent from the 2027 brochure.",
+  "works": [
+    {
+      "slug": "lucrezia-borgia",
+      "title": "Lucrezia Borgia",
+      "composer": "Gaetano Donizetti",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-01-28",
+          "20:00"
+        ],
+        [
+          "2026-01-29",
+          "19:00"
+        ],
+        [
+          "2026-01-30",
+          "20:00"
+        ],
+        [
+          "2026-01-31",
+          "19:00"
+        ],
+        [
+          "2026-02-01",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "slug": "norma",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-03-18",
+          "20:00"
+        ],
+        [
+          "2026-03-19",
+          "19:00"
+        ],
+        [
+          "2026-03-20",
+          "20:00"
+        ],
+        [
+          "2026-03-21",
+          "19:00"
+        ],
+        [
+          "2026-03-22",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "slug": "il-cappello-di-paglia-di-firenze",
+      "title": "Il cappello di paglia di Firenze",
+      "composer": "Nino Rota",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-09-23",
+          "20:00"
+        ],
+        [
+          "2026-09-24",
+          "19:00"
+        ],
+        [
+          "2026-09-25",
+          "20:00"
+        ],
+        [
+          "2026-09-26",
+          "19:00"
+        ],
+        [
+          "2026-09-27",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "slug": "cosi-fan-tutte",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-04-17",
+          "20:00"
+        ],
+        [
+          "2026-04-18",
+          "19:00"
+        ],
+        [
+          "2026-04-19",
+          "17:00"
+        ],
+        [
+          "2026-04-21",
+          "20:00"
+        ],
+        [
+          "2026-04-22",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "slug": "turandot",
+      "title": "Turandot",
+      "composer": "Giacomo Puccini",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-06-24",
+          "20:00"
+        ],
+        [
+          "2026-06-25",
+          "19:00"
+        ],
+        [
+          "2026-06-26",
+          "20:00"
+        ],
+        [
+          "2026-06-27",
+          "19:00"
+        ],
+        [
+          "2026-06-28",
+          "17:00"
+        ],
+        [
+          "2026-06-30",
+          "20:00"
+        ],
+        [
+          "2026-07-01",
+          "20:00"
+        ],
+        [
+          "2026-07-02",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "slug": "rigoletto",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2026-11-11",
+          "20:00"
+        ],
+        [
+          "2026-11-12",
+          "19:00"
+        ],
+        [
+          "2026-11-13",
+          "20:00"
+        ],
+        [
+          "2026-11-14",
+          "19:00"
+        ],
+        [
+          "2026-11-15",
+          "17:00"
+        ],
+        [
+          "2026-11-19",
+          "20:00"
+        ],
+        [
+          "2026-11-21",
+          "19:00"
+        ]
+      ]
+    },
+    {
+      "slug": "otello",
+      "title": "Otello",
+      "composer": "Giuseppe Verdi",
+      "source_url": "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html",
+      "dates": [
+        [
+          "2025-12-10",
+          "20:00"
+        ],
+        [
+          "2025-12-11",
+          "19:00"
+        ],
+        [
+          "2025-12-12",
+          "20:00"
+        ],
+        [
+          "2025-12-13",
+          "19:00"
+        ],
+        [
+          "2025-12-14",
+          "17:00"
+        ],
+        [
+          "2025-12-16",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "slug": "figlie-di-maggio",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "source_url": "https://www.liricocagliari.it/",
+      "dates": [
+        [
+          "2026-12-11",
+          "20:00"
+        ],
+        [
+          "2026-12-12",
+          "19:00"
+        ]
+      ]
+    }
+  ]
+}

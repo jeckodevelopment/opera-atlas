@@ -153,6 +153,9 @@ EXCLUDED_PATHS={
         "paganini-paradise", "domande-frequenti", "artisti",
         "viva-vivaldi",
     }),
+    "lirico-cagliari-opera-2027": frozenset({
+        "lirico-night", "lo-schiaccianoci", "stefano-bollani-and-friends",
+    }),
     "parma-opera-2027": frozenset({
         "concerto-di-santa-lucia",
         # Explicitly classified non-opera events, never a generic genre guess.
@@ -1663,6 +1666,18 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 except (AccessDenied,FetchUnavailable,ValueError):
                     page_health={"pages_checked":1,"pagination_complete":False,
                                  "diagnostic":"secondary_page_unavailable_or_invalid"}
+            if item["key"]=="lirico-cagliari-opera-2027":
+                # The mixed December programme is a separate first-party
+                # index. Its links are discovery only; strict detail parsing
+                # must establish opera identity before publication.
+                special="https://www.liricocagliari.it/categoria-evento/dicembre-al-lirico/"
+                try:
+                    other=fetcher(db,source_id=row["id"],url=special,network_enabled=True)
+                    extra=extract(item["key"],special,other.html,1)
+                    urls=sorted(set(urls).union(extra))
+                    page_health["supplemental_index_status"]="success"
+                except (AccessDenied,FetchUnavailable,ValueError):
+                    page_health["supplemental_index_status"]="unavailable_or_invalid"
             # Merge only links that passed the independent future probe.
             urls=sorted(set(urls).union(future_urls))
             next_season_health=future_health
@@ -1676,8 +1691,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 elif seen[uid]["status"]=="needs_review":
                     seen[uid]["last_seen"]=timestamp
             statuses.append({"key":item["key"],
-                             "status":("partial_pagination" if page_health and
-                                       not page_health["pagination_complete"] else "success"),
+                             "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
                              **page_health,
                              **next_season_health,
                              "links":len(urls),

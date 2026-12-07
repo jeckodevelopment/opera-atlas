@@ -1467,6 +1467,21 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                                        "outcome":"verified_first_party_press_calendar",
                                        "rows":len(facts)})
                         continue
+                if (item["source_key"]=="lirico-cagliari-opera-2027" and
+                    item["official_url"]=="https://www.liricocagliari.it/evento/otello/"):
+                    from opera_atlas.cagliari_detail_parser import parse_detail
+                    try:
+                        _,_,_,dates=parse_detail(page.html,url=item["official_url"],allow_historical=True)
+                    except ValueError:
+                        dates=[]
+                    if dates and all(day<"2026-01-01" for day,_ in dates):
+                        retained[item["id"]]={
+                            "candidate_id":item["id"],"source_key":item["source_key"],
+                            "source_url":item["official_url"],"content_sha256":page.sha256,
+                            "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "status":"out_of_monitored_season","official_season":"2025"}
+                        health.append({"candidate_id":item["id"],"outcome":"verified_other_season","rows":0})
+                        continue
                 if item["source_key"]=="opera-roma-season-2026-27":
                     from opera_atlas.roma_operacamion import eligible as tour_url, parse as parse_tour
                     if tour_url(item["official_url"]):

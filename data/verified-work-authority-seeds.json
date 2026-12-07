@@ -1311,6 +1311,24 @@
           "https://www.haydn.it/eventi/anna-a-2"
         ]
       }
+    },
+    {
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+      "title": "Figlie di maggio",
+      "composer": "Cristian Carrara",
+      "synopsis": "Durante le proteste del maggio 1906 a Cagliari, le lavoratrici della manifattura di tabacchi rivendicano condizioni di vita e di lavoro dignitose. Le vicende delle protagoniste intrecciano memoria familiare e conflitto sociale.",
+      "history": {
+        "librettist": "Guido Barbieri, da un soggetto di Francesco Abate e Guido Barbieri",
+        "premiere_year": 2026,
+        "premiere_date": "2026-12-11",
+        "premiere_venue": "Teatro Lirico di Cagliari",
+        "premiere_city": "Cagliari",
+        "sources": [
+          "https://www.liricocagliari.it/evento/figlie-di-maggio/",
+          "https://www.liricocagliari.it/categoria-evento/dicembre-al-lirico/"
+        ]
+      }
     }
   ]
 }
