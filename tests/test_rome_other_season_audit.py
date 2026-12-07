@@ -61,11 +61,11 @@ class SourceScopedSeasons(unittest.TestCase):
             "source_url":URL,"status":"out_of_monitored_season",
             "official_season":"2025/2026","content_sha256":"a"*64}]}
         older=verified_other_season_evidence(evidence)
-        self.assertEqual(older,{(SOURCE,URL)})
+        self.assertEqual(older,set())
         result,health=reconcile(cand,{"https://www.operaroma.it/spettacoli/la-rondine/"},
                                 other_season_urls=older)
         self.assertEqual({r["id"]:r["status"] for r in result["candidates"]},
-                         {"old":"not_in_official_season","active":"already_catalogued",
+                         {"old":"needs_review","active":"already_catalogued",
                           "unknown":"needs_review"})
         again,_=reconcile(result,{"https://www.operaroma.it/spettacoli/la-rondine/"},
                           other_season_urls=older)

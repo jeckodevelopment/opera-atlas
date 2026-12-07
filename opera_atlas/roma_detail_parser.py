@@ -75,8 +75,16 @@ def parse_roma_detail(html:str,*,url:str,title:str,composer:str)->tuple[str,list
     if pos<0:
         raise ValueError("official Rome performance schedule missing")
     context=visible[:pos]
-    if not re.search(season_pattern(url),context,re.I):
-        raise ValueError("Rome event not in verified source season")
+    declared=official_rome_other_season(html,url=url,
+        monitored_season="/".join(map(str,expected_season(url))))
+    if declared is not None:
+        first_year,last_year=map(int,declared.split("/"))
+        if last_year<2026:
+            raise ValueError("Rome event before monitored years")
+    elif re.search(season_pattern(url),context,re.I):
+        first_year,last_year=expected_season(url)
+    else:
+        raise ValueError("Rome calendar year not verified")
     credit=r"\bMusica\s+(?:di\s+)?" if url.endswith("/aida-6/") else r"\bMusica\s+di\s+"
     reviewed=CONCERT_WORKS.get(url)
     if reviewed:
@@ -114,7 +122,6 @@ def parse_roma_detail(html:str,*,url:str,title:str,composer:str)->tuple[str,list
         # 2027. Choose the uniquely matching calendar year from the theatre's
         # explicit weekday; never assume autumn performances are always 2026.
         possible=[]
-        first_year,last_year=expected_season(url)
         for year in ((first_year,last_year) if month_number>=9 else (last_year,)):
             try:
                 candidate=date(year,month_number,int(day))
@@ -241,9 +248,6 @@ def parse_roma_credited_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple
     lines=reader.lines
     first_date=next((i for i,x in enumerate(lines) if x=="Le date"),len(lines))
     intro=lines[:first_date]
-    if not any(re.search(season_pattern(url),line,re.I)
-               for line in intro):
-        raise ValueError("Rome event not in verified source season")
     title_ix=next((i for i,x in enumerate(intro)
                    if normalized(x)==normalized(title)),None)
     if title_ix is None:

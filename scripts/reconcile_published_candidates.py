@@ -328,7 +328,10 @@ def verified_secondary_source_urls(manifest:dict, evidence:dict)->set[str]:
     return matches
 
 def verified_other_season_evidence(evidence:dict)->set[tuple[str,str]]:
-    """Only exact source-bound dated official season proof can retire a URL."""
+    """Only source-bound evidence entirely before 2026 can retire a URL.
+
+    A different season overlapping the monitored years is not exclusion proof.
+    """
     import re
     result=set()
     for row in evidence.get("evidence",[]):
@@ -338,12 +341,12 @@ def verified_other_season_evidence(evidence:dict)->set[tuple[str,str]]:
         rome=(key=="opera-roma-season-2026-27"
               and isinstance(url,str) and url.startswith("https://www.operaroma.it/spettacoli/")
               and re.fullmatch(r"20[0-9]{2}/20[0-9]{2}",season or "")
-              and season!="2026/2027")
+              and int(season[-4:])<2026)
         petruzzelli=(key in ("petruzzelli-opera-2026","petruzzelli-opera-2027")
                      and isinstance(url,str)
                      and re.fullmatch(r"https://www\.fondazionepetruzzelli\.it/eventi/[a-z0-9-]+/",url)
                      and re.fullmatch(r"20[0-9]{2}",season or "")
-                     and season!=key.rsplit("-",1)[-1])
+                     and int(season)<2026)
         if (not (rome or petruzzelli)
                 or not re.fullmatch(r"[a-f0-9]{64}",
                                     row.get("content_sha256",""))):
@@ -539,17 +542,6 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
                      else "needs_review")
             elif entry["official_url"] in verified_urls:
                 now="already_catalogued"
-            elif (entry["source_key"]=="lirico-cagliari-opera-2027"
-                  and cagliari_season_urls is not None):
-                # A candidate not in the verified 2027 programme is an
-                # auditable historical/global-index listing, not 2027 opera.
-                # When the programme adds it, restore review automatically.
-                now=("needs_review" if entry["official_url"] in cagliari_season_urls
-                     else "not_in_official_season")
-            elif key in (other_season_urls or set()):
-                now="not_in_official_season"
-            elif entry["status"]=="not_in_official_season":
-                now=entry["status"]  # Historical proof remains in the audit.
             else:
                 now=classify(entry["source_key"],entry["official_url"],verified_urls)
             if now!=entry["status"]:

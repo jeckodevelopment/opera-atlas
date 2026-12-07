@@ -125,9 +125,14 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
     # Yearless dd/mm rows are acceptable only with first-party documentary
     # evidence for this exact opera (not the site's global season menu).
     slug=parsed.path.strip("/").split("/")[-1]
-    work=verified_brochure(slug,title,composer)
+    # An unlisted production may have its own explicit official dates.
+    # Only the absence of a slug permits this fallback; a conflicting
+    # brochure identity or malformed correction must still fail closed.
+    document=json.loads(BROCHURE.read_text(encoding="utf-8"))
+    listed=any(x.get("slug")==slug for x in document.get("works",[]))
+    work=verified_brochure(slug,title,composer) if listed else None
     expected={}
-    for day,clock in work["dates"]:
+    for day,clock in (work["dates"] if work else []):
         if (not re.fullmatch(r"2027-\d{2}-\d{2}",day) or
             not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",clock)):
             raise ValueError("invalid brochure performance")
@@ -135,7 +140,7 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
         if day in expected:
             raise ValueError("duplicate official brochure performance")
         expected[day]=clock
-    if not expected or len(expected)>35:
+    if listed and (not expected or len(expected)>35):
         raise ValueError("no bounded official season performances")
 
     row=re.compile(
@@ -155,11 +160,17 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027) -> tuple[str,s
         suffix=section[match.end():until]
         if re.search(r"(?i)\b(?:Opera\s+NextGen|scuole|matin[ée]e)\b",suffix):
             continue
+        if not listed and not explicit_year:
+            raise ValueError("unlisted Cagliari performance requires explicit year")
         year=int(explicit_year) if explicit_year else 2027
         iso=date(year,int(month),int(day)).isoformat()
-        if iso not in expected or expected[iso]!=clock:
+        if not listed and year<2026:
+            raise ValueError("Cagliari performance before monitored years")
+        if listed and (iso not in expected or expected[iso]!=clock):
             raise ValueError("detail calendar conflicts with official 2027 brochure")
+        if iso in found and found[iso]!=clock:
+            raise ValueError("conflicting Cagliari showtimes")
         found[iso]=clock
-    if found!=expected:
+    if not found or len(found)>35 or (listed and found!=expected):
         raise ValueError("incomplete official 2027 recital evidence")
     return title,composer,VENUE,sorted(found.items())
