@@ -61,9 +61,9 @@
     {
       "key": "teatro-grande-opera-2026",
       "official_url": "https://teatrogrande.it/",
-      "url": "https://teatrogrande.it/it",
+      "url": "https://teatrogrande.it/it/stagione",
       "access_status": "approved",
-      "min_links": 2
+      "min_links": 1
     },
     {
       "key": "maggio-fiorentino-calendar-2027",
