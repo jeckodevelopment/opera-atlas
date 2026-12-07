@@ -37,8 +37,20 @@ class RovigoModenaCoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(sources),2)
         paired=next(x for x in doc["programmes"]
                     if "Trouble in Tahiti" in x["title"])
-        self.assertEqual(len(paired["performance_dates"]),3)
+        self.assertEqual(paired["performance_dates"], ["2026-12-13"])
+        self.assertEqual(paired["performance_times"], ["16:00"])
+        self.assertEqual(paired["excluded_school_sessions"], [
+            {"date": "2026-12-11", "time": "11:00"},
+            {"date": "2026-12-12", "time": "11:00"}])
+        self.assertEqual(urlsplit(paired["performing_partner_schedule_url"]).hostname,
+                         "www.filarmoniaveneta.it")
         self.assertIsNone(paired["composer"])
+        pimpinone = next(x for x in doc["programmes"] if x["title"] == "Pimpinone")
+        self.assertEqual(pimpinone["actual_venue"], "Ridotto del Teatro Sociale")
+        self.assertEqual(pimpinone["performance_dates"], ["2026-11-26", "2026-11-28"])
+        self.assertEqual(pimpinone["performance_times"], ["20:30", "18:00"])
+        self.assertEqual(urlsplit(pimpinone["institutional_schedule_url"]).hostname,
+                         "www.culturaveneto.it")
         # The review fixture is deliberately not a production source.
         # Future primary-source publication at Rovigo remains permitted.
         self.assertFalse(any("source_url" in x for x in doc["programmes"]))
