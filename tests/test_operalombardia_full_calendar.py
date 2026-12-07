@@ -24,10 +24,21 @@ class OperaLombardiaFullCalendarTests(unittest.TestCase):
         cls.registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
     def test_official_calendar_new_stagings_are_date_only(self):
         products={p["key"]:p for p in self.facts["productions"]}
+        from scripts.reviewed_double_bills import CASES, is_migrated, programs
+        bills={p["municipality"].lower():p for p in programs(self.registry,self.facts)}
         count=0
         for title,cities in EXPECTED.items():
             for city in cities:
-                p=products["lombardia-"+title+"-"+city]
+                key="lombardia-"+title+"-"+city
+                if title in ("cavalleria","pagliacci") and city in bills:
+                    bill=bills[city]
+                    self.assertIn(SOURCE,bill["source_urls"])
+                    self.assertEqual(len(bill["performances"]),2)
+                    self.assertIn("oa-w-000005" if title=="cavalleria" else "oa-w-000006",
+                                  {c["work_id"] for c in bill["components"]})
+                    count+=2
+                    continue
+                p=products[key]
                 self.assertEqual(p["source_url"],SOURCE)
                 self.assertEqual(len(p["dates"]),2)
                 self.assertTrue(all(clock is None for _,clock in p["dates"]))
