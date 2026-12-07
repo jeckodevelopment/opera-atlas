@@ -19,6 +19,7 @@ EVIDENCE = ROOT / "data/candidate-detail-evidence.json"
 OUT = ROOT / "public/catalog/recite-coverage.json"
 CANDIDATES = ROOT / "data/season-index-candidates.json"
 PROGRAMS = ROOT / "public/catalog/programs.json"
+REGIO_REVIEW = ROOT / "data/regio-torino-reviewed-schedule.json"
 
 # Aliases are local to the physical city, never global theatre names.
 ALIASES = {
@@ -52,6 +53,7 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
     state = defaultdict(lambda: {"published": set(), "observed": set(),
                                  "name": "", "city": "", "region": "",
                                  "independent_evidence": 0,
+                                 "reviewed_schedule": set(),
                                  "ambiguous": 0})
     # Reuse the canonical acquisition resolver, including touring and offsite
     # venues. Do not allocate IDs or change the registry in this report.
@@ -180,6 +182,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
                 continue
             seen.add((key, token))
             s["observed"].add(token)
+            if page.get("status") == "reviewed_official_schedule":
+                s["reviewed_schedule"].add(token)
             s["independent_evidence"] += 1
     rows = []
     for key, s in state.items():
@@ -213,7 +217,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
             "independent_observations": len(s["observed"]),
             "scope": ("unresolved_venue_identity" if key.startswith("unresolved:")
                       else "observed_official_dates_not_full_season"),
-            "source_evidence": "official_candidate_detail_and_published",
+            "source_evidence": ("official_candidate_detail_reviewed_schedule_and_published"
+                                if s["reviewed_schedule"] else "official_candidate_detail_and_published"),
         })
     rows.sort(key=lambda row: (row["city"] or "zz", row["venue"]))
     return {
@@ -224,9 +229,57 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
     }
 
 
+def regio_review_observations(review: dict, historical: dict) -> list[dict]:
+    """Independently reviewed official calendars, not simulated crawler output."""
+    from scripts.build_verified_catalog import approved_historical_h1, official_local_time
+    base = "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/"
+    slugs = {"cavalleria-rusticana", "la-boheme", "iris", "edgar",
+             "la-traviata", "salome", "carmen", "evgenij-onegin"}
+    if (review.get("schema_version") != 1 or review.get("city") != "Torino"
+            or review.get("venue") != "Teatro Regio" or review.get("venue_id") != "oa-v-000001"
+            or review.get("season") != "2026-2027"
+            or review.get("evidence_kind") != "manual_review_of_official_detail_calendars"
+            or review.get("season_source_url") != "https://www.teatroregio.torino.it/calendario/opera"):
+        raise ValueError("invalid Regio independent review")
+    records = review["records"]
+    if {r["source_url"] for r in records} != {base + slug for slug in slugs} or len(records) != len(slugs):
+        raise ValueError("unexpected Regio reviewed programme")
+    rows = []
+    def add(url, title, composer, dates):
+        if not title or not composer or len(set(map(tuple, dates))) != len(dates):
+            raise ValueError("ambiguous reviewed dates")
+        rows.append({"source_key": "reviewed-regio-torino-audit",
+                     "source_url": url, "status": "reviewed_official_schedule",
+                     "event_facts": [{"city": "Torino", "region": "Piemonte", "venue": "Teatro Regio",
+                                      "event_title": title, "composer": composer,
+                                      "date": day, "starts_at": official_local_time(day, hour)}
+                                     for day, hour in dates]})
+    for r in records:
+        if not all("2026-10-01" <= day <= "2027-06-30" for day, _ in r["dates"]):
+            raise ValueError("outside reviewed Regio season")
+        add(r["source_url"], r["title"], r["composer"], r["dates"])
+    if sum(len(r["event_facts"]) for r in rows) != 64:
+        raise ValueError("unexpected number of reviewed main-stage slots")
+    # The historical registry is separately validated by the canonical
+    # publisher. Ordinary dates and age-restricted public tickets remain
+    # distinct in its provenance; school/family performances are not added.
+    approved = approved_historical_h1()
+    for r in historical["records"]:
+        if r.get("city") != "Torino" or r.get("venue_id") != "oa-v-000001":
+            continue
+        entry = approved.get(r["source_url"])
+        if not entry or entry["canonical_title"] != r["title"] or entry["composer"] != r["composer"]:
+            raise ValueError("unapproved historical Regio observation")
+        add(r["source_url"], r["title"], r["composer"], entry["dates"])
+    return rows
+
+
 def publish(check: bool = False) -> dict:
     published = json.loads(MANIFEST.read_text(encoding="utf-8"))
     observations = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    review = json.loads(REGIO_REVIEW.read_text(encoding="utf-8"))
+    historical = json.loads((ROOT / "data/historical-2026-official-evidence.json").read_text(encoding="utf-8"))
+    observations["evidence"].extend(regio_review_observations(review, historical))
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
