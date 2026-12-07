@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Correzioni
+- Ripristinata la dipendenza Pillow nel workflow di riconciliazione Petruzzelli prima della suite; estesa la protezione di regressione ai workflow mirati di Bari, Roma e Reggio (#679, #685).
 - Formalizzati i due ambiti di acquisizione della stessa anteprima Donizetti: il connettore padre mantiene il rollover verificato, mentre le identità figlie non possono esistere senza collegamento esplicito alla fonte padre approvata. Nessuna nuova eccezione generica per fonti annuali.
 - Donizetti Opera 2027: acquisizione delle tre produzioni e nove recite dall'anteprima ufficiale, anche senza collegamenti a schede individuali; identità, teatri e storia verificati separatamente, senza inventare URL o duplicare opere (#679, #685, #178).
 - Ripristinata la dipendenza Pillow nel refresh delle fonti, necessaria alla validazione canonica durante il salvataggio concorrente dei checkpoint (#679).
