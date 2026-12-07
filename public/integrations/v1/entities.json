@@ -2,7 +2,7 @@
   "catalog_reviewed_on": "2026-12-07",
   "diagnostics": {
     "composer_media_coverage": {
-      "default_image": 58,
+      "default_image": 59,
       "editorial_image": 10,
       "missing": [
         "oa-c-000008",
@@ -10,11 +10,10 @@
         "oa-c-000040",
         "oa-c-000053",
         "oa-c-000061",
-        "oa-c-000072",
-        "oa-c-000073"
+        "oa-c-000072"
       ],
       "total": 73,
-      "with_image": 66
+      "with_image": 67
     },
     "unresolved_composer_works": [
       {
@@ -1574,7 +1573,16 @@
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-c-000073",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Cristian Carrara",
+        "author": "Cristian Carrara",
+        "credit": "Cristian Carrara — Wikimedia Commons — CC-BY-SA-4.0",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cristian_Carrara.jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg"
+      },
       "subtitle": null,
       "title": "Cristian Carrara",
       "type": "composer",
@@ -4787,7 +4795,16 @@
       ],
       "fallback_image": null,
       "id": "oa-w-000150",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Cristian Carrara",
+        "author": "Cristian Carrara",
+        "credit": "Cristian Carrara — Wikimedia Commons — CC-BY-SA-4.0",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cristian_Carrara.jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg"
+      },
       "subtitle": "Cristian Carrara",
       "title": "Figlie di maggio",
       "type": "opera",
@@ -11008,5 +11025,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "2de41557270d0f4c4f23aac241950fd30dca7b5d"
+  "source_revision": "02b30067c040ac905cc933772e98f205b328b2ff"
 }
