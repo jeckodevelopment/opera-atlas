@@ -104,12 +104,19 @@ def fetch_official_html(
             with client.open(Request(url, headers={
                 "User-Agent": USER_AGENT, "Accept": "text/html"
             }), timeout=TIMEOUT) as response:
-                if response.status != 200:
+                # Some approved official pages answer 202 while still
+                # returning their complete HTML representation. Let the
+                # source-specific parser validate that representation before
+                # marking the source scan successful.
+                if response.status not in (200, 202):
                     raise FetchUnavailable("unexpected HTTP status",
                                            status_code=response.status)
                 content_type = response.headers.get("Content-Type", "").lower()
                 if "text/html" not in content_type:
-                    raise FetchUnavailable("not an HTML page")
+                    raise FetchUnavailable("not an HTML page",
+                                           status_code=(response.status
+                                                        if response.status != 200
+                                                        else None))
                 body = response.read(MAX_BYTES + 1)
                 if len(body) > MAX_BYTES:
                     raise FetchUnavailable("HTML response too large")
