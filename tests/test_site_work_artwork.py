@@ -76,3 +76,16 @@ class LocalWorkArtworkTests(unittest.TestCase):
     def test_invalid_raster_is_not_converted(self):
         with self.assertRaises((ValueError, OSError)):
             webp(b"<html>not an image</html>", "image/png")
+
+    def test_pimpinone_document_source_and_page(self):
+        from scripts.stage_site_work_artwork import acquire, source_metadata
+        pin = approved_pins()["oa-w-000154"]
+        doc = pin["site_document"]
+        self.assertEqual((doc["page"], doc["pages"]), (73, 88))
+        self.assertIn("1724", source_metadata(pin)[3])
+        self.assertEqual(source_metadata(pin)[0], doc["url"])
+        with patch("scripts.stage_site_work_artwork.document_image", return_value=b"fixture") as renderer:
+            self.assertEqual(acquire(pin, None), b"fixture")
+            renderer.assert_called_once_with(pin, None)
+        with self.assertRaises(ValueError):
+            acquire(dict(pin, site_document=dict(doc, page=1)), None)

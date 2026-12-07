@@ -112,8 +112,11 @@ jobs:
           ref: atlas-media-library
           path: .atlas-media-archive
           persist-credentials: false
-      - name: Install SFTP transport
-        run: python -m pip install 'paramiko>=3.4,<5'
+      - name: Install SFTP transport and reviewed PDF renderer
+        run: |
+          python -m pip install 'paramiko>=3.4,<5'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Upload Atlas static files via SFTP port 22 (OVH)
         env:
           ATLAS_COMPOSER_MEDIA_ARCHIVE: .composer-media-archive
