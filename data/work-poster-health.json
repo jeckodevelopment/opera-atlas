@@ -5,72 +5,23 @@
   "last_network_run_at": "2026-12-07T22:53:36+00:00",
   "last_network_checked_pages": 0,
   "total_works": 154,
-  "covered_works": 152,
+  "covered_works": 154,
   "images_by_kind": {
-    "archival_work_image": 120,
+    "archival_work_image": 121,
     "official_civic_production_image": 2,
     "official_coproduction_poster": 3,
-    "official_original_work_artwork": 11,
+    "official_original_work_artwork": 12,
     "official_production_image": 14,
     "ticketing_event_artwork": 1,
     "verified_historical_theatre_poster": 1
   },
-  "residual": [
-    {
-      "work_id": "oa-w-000151",
-      "candidate_urls": [
-        "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
-      ],
-      "attempts": [
-        {
-          "retry_after": "2026-12-09",
-          "policy_version": 4,
-          "work_id": "oa-w-000151",
-          "source_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/",
-          "last_attempt": "2026-12-07",
-          "reason": "no_suitable_official_poster"
-        }
-      ],
-      "status": "pending_source_review"
-    },
-    {
-      "work_id": "oa-w-000154",
-      "candidate_urls": [
-        "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
-      ],
-      "attempts": [
-        {
-          "retry_after": "2026-12-09",
-          "policy_version": 4,
-          "work_id": "oa-w-000154",
-          "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
-          "last_attempt": "2026-12-07",
-          "reason": "no_suitable_official_poster"
-        }
-      ],
-      "status": "pending_source_review"
-    }
-  ],
+  "residual": [],
   "checked_pages": 0,
   "official_images": 14,
-  "archival_images": 120,
+  "archival_images": 121,
   "editorial_fallbacks": 0,
-  "missing_images": 2,
-  "missing_work_ids": [
-    "oa-w-000151",
-    "oa-w-000154"
-  ],
-  "missing_works": [
-    {
-      "work_id": "oa-w-000151",
-      "title": "La piccola Cubana",
-      "composer": "Hans Werner Henze"
-    },
-    {
-      "work_id": "oa-w-000154",
-      "title": "Pimpinone",
-      "composer": "Tomaso Albinoni"
-    }
-  ],
+  "missing_images": 0,
+  "missing_work_ids": [],
+  "missing_works": [],
   "outcomes": []
 }
