@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -12,6 +14,23 @@ class ComposerBiographyLayoutTests(unittest.TestCase):
         self.assertIn("panel.append(copy,metrics)", section)
         self.assertNotIn("profile.sources", section)
         self.assertNotIn("content.append(bio)", section)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js not available")
+    def test_public_aliases_hide_typographic_variants_but_keep_distinct_names(self):
+        script = r"""
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const code = fs.readFileSync(process.argv[1], "utf8").replace(/\ninitialize\(\);\s*$/, "");
+const ctx = { URL, document: { baseURI: "https://opera.plus/atlas/", getElementById() {} } };
+vm.runInNewContext(code, ctx);
+const names = (title, aliases) => Array.from(ctx.publicComposerAliases({title, aliases}));
+assert.deepEqual(names("Matteo D’Amico", ["Matteo D'Amico"]), []);
+assert.deepEqual(names("Matteo D’Amico", [" matteo   d'amico ", null, " "]), []);
+assert.deepEqual(names("Vincenzo Bellini", ["Vincenzo Salvatore Carmelo Francesco Bellini",
+  "VINCENZO SALVATORE CARMELO FRANCESCO BELLINI"]), ["Vincenzo Salvatore Carmelo Francesco Bellini"]);
+"""
+        subprocess.run(["node", "-e", script, str(SITE / "detail.js")], check=True)
 
     def test_central_bibliography(self):
         html = (SITE / "credits.html").read_text()
