@@ -34,7 +34,15 @@ class FraschiniTests(unittest.TestCase):
         self.assertEqual(len(graph["performances"]),sum(len(p["dates"]) for p in facts["productions"]))
         self.assertGreaterEqual(sum(not x["time_known"] for x in graph["performances"]),2)
         self.assertEqual(len({x["id"] for x in graph["performances"]}),len(graph["performances"]))
-        self.assertEqual(sum("oa-r-000082" <= x["id"] <= "oa-r-000091" for x in graph["performances"]),10)
+        from scripts.reviewed_double_bills import programs
+        active={x["id"] for x in graph["performances"]}
+        aliases={rid for p in programs(ids,facts) if p["municipality"]=="Pavia"
+                 for r in p["performances"] for rid in r["legacy_performance_ids"]}
+        expected={f"oa-r-{n:06d}" for n in range(82,92)}
+        self.assertEqual((active|aliases)&expected,expected)
+        self.assertFalse(active&aliases)
+        if aliases:
+            self.assertEqual(len(aliases),4)
     def test_daily_source_is_approved_only_under_robots_gate(self):
         cfg=validate_source_config(json.loads(CONFIG.read_text(encoding="utf-8")))
         sources=[x for x in cfg if x["adapter"]=="fraschini"]
