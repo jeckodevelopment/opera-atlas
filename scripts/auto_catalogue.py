@@ -473,6 +473,12 @@ def next_id(entries:dict,prefix:str)->str:
     return prefix+f"{max(numeric,default=0)+1:06d}"
 
 
+def next_staging_id(registry:dict)->str:
+    return next_id({**registry["stagings"],
+                    **{"retired:"+sid:{"id":sid} for sid in registry.get("retired_stagings", {})}},
+                   "oa-s-")
+
+
 def canonicalize_san_carlo_rossini_credit(rows:list[dict],registry:dict)->list[dict]:
     """Bridge one source-attested Rossini spelling to a unique canonical work.
 
@@ -704,7 +710,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                      "municipality":city,"region":v["region"],"venue":venue,"source_url":url,
                      "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION,
                      "dates":[list(slot) for slot in family.SLOTS]}
-            sid=next_id(next_registry["stagings"],"oa-s-")
+            sid=next_staging_id(next_registry)
             next_registry["stagings"][stage_key]={"id":sid,"work_id":work["id"],"venue_id":v["id"],
                 "slug":work["slug"],"source_url":url,"season":season_from_source(key,url,dict(family.SLOTS)),
                 "production_title":family.PRODUCTION_TITLE,"version_label":family.VERSION}
@@ -1053,7 +1059,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                         "municipality":city,"region":canonical_venue["region"],
                         "source_url":url,"dates":[]}
             next_registry["stagings"][staging_key]={
-                "id":next_id(next_registry["stagings"],"oa-s-"),
+                "id":next_staging_id(next_registry),
                 "work_id":work["id"],"venue_id":canonical_venue["id"],
                 "slug":work["slug"],"source_url":url,
                 "season":season_from_source(key,url,dates),
@@ -1157,7 +1163,7 @@ def promote_calendar(facts:dict,registry:dict,health:dict,*,today:date):
                             "municipality":city,"region":canonical_venue["region"],
                             "source_url":source["url"],"dates":[]}
                 next_registry["stagings"][key]={
-                    "id":next_id(next_registry["stagings"],"oa-s-"),
+                    "id":next_staging_id(next_registry),
                     "work_id":work["id"],"venue_id":canonical_venue["id"],
                     "slug":work["slug"],"source_url":source["url"],
                     "season":season_from_source(source["key"],source["url"],[day])}
@@ -1476,7 +1482,7 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
                          or reserved.get("composer")!=composer):
             raise ValueError("reserved canonical work identity mismatch")
         work_id=reserved["id"] if reserved else next_id(occupied,"oa-w-")
-        stage_id=next_id(next_registry["stagings"],"oa-s-")
+        stage_id=next_staging_id(next_registry)
         next_registry["works"][work_key]={
             "id":work_id,"slug":slug,"title":title,"composer":composer,
             **({"wikidata_id":qid} if verified_wikidata else
