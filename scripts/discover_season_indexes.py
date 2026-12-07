@@ -1691,8 +1691,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 elif seen[uid]["status"]=="needs_review":
                     seen[uid]["last_seen"]=timestamp
             statuses.append({"key":item["key"],
-                             "status":("partial_pagination" if page_health and
-                                       not page_health["pagination_complete"] else "success"),
+                             "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
                              **page_health,
                              **next_season_health,
                              "links":len(urls),
