@@ -61,6 +61,11 @@ APPROVED={
  ("https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone", "Pimpinone", "Tomaso Albinoni"):(
   "https://loc.getarchive.net/media/pimpinone-libretto-libretto-italian-dfbcb4",
   "https://cache.getarchive.net/Prod/thumb/cdn18/L3Bob3RvLzE3MDgvMDEvMDEvcGltcGlub25lLWxpYnJldHRvLWxpYnJldHRvLWl0YWxpYW4tZGZiY2I0LTEwMjQuanBn/320/292/jpg"),
+    ('https://www.maggiofiorentino.com/events/a-midsummer-nights-dream', 'A Midsummer Night’s Dream', 'Benjamin Britten'): ('https://www.maggiofiorentino.com/events/a-midsummer-nights-dream', 'https://www.maggiofiorentino.com/uploads/SOGNO_B_per_sito_5828026efc.jpg'),
+    ('https://www.maggiofiorentino.com/events/elektra', 'Elektra', 'Richard Strauss'): ('https://www.maggiofiorentino.com/events/elektra', 'https://www.maggiofiorentino.com/uploads/ELEKTRA_per_sito_67496263c9.jpg'),
+    ('https://www.monteverdifestivalcremona.it/', 'Il Giasone', 'Francesco Cavalli'): ('https://commons.wikimedia.org/wiki/File:Francsco_Cavalli_-_Giasone_-_picture_from_the_libretto_-_Venice_1649.png', 'https://upload.wikimedia.org/wikipedia/commons/7/79/Francsco_Cavalli_-_Giasone_-_picture_from_the_libretto_-_Venice_1649.png'),
+    ('https://www.monteverdifestivalcremona.it/', 'Minotauro', 'Silvia Colasanti'): ('https://www.raicultura.it/musica/articoli/2019/02/Silvia-Colasanti--Il-Minotauro-4d90fff4-d8de-4d50-a529-ca5201d0fd58.html', 'https://www.raicultura.it/dl/img/2019/02/28/1551349560173_4.jpg'),
+    ('https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/', 'Procedura penale', 'Luciano Chailly'): ('https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/', 'https://www.teatrocomunaleferrara.it/wp-content/uploads/2026/07/procedura-penale.jpg'),
 }
 FIELDS=("image_url","source_url","original_source_url","credit","alt","kind")
 
@@ -95,7 +100,10 @@ def verified_original_art(*,source_url:str,title:str,composer:str)->dict|None:
                    for k in ("credit","alt"))):
         return None
     result={k:row[k] for k in FIELDS}
-    if (source_url,title,composer)==("https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone", "Pimpinone", "Tomaso Albinoni"):
+    if (source_url,title,composer) in {
+        ("https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone", "Pimpinone", "Tomaso Albinoni"),
+        ("https://www.monteverdifestivalcremona.it/", "Il Giasone", "Francesco Cavalli"),
+    }:
         if row.get("license")!="Public domain · https://creativecommons.org/publicdomain/mark/1.0/":
             return None
         result["license"]=row["license"]

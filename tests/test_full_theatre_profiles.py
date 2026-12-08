@@ -56,9 +56,10 @@ class FullTheatreProfileTests(unittest.TestCase):
         # Newly verified Tonino Pardo has no independently licensed photo yet.
         # Never substitute an image from a different physical theatre.
         self.assertEqual(pending,[])
-        self.assertEqual(len(photos),len(self.directory)-3)
+        self.assertEqual(len(photos),len(self.directory)-5)
         external=[v for v in self.directory if v.get("photo_url")]
-        self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis"})
+        self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
         municipal=next(v for v in photos if v["name"]=="Teatro Nazionale")
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
@@ -69,7 +70,8 @@ class FullTheatreProfileTests(unittest.TestCase):
             self.assertTrue(venue.get("photo_credit"),venue["id"])
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"]
         self.assertEqual({v["name"] for v in without},
-                         {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis"})
+                         {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine"})
         self.assertEqual(next(v for v in without if v["name"]=="Teatro Politeama Greco")["photo_status"],"verified")
         self.assertEqual(next(v for v in without if v["name"]=="Teatro M° Tonino Pardo")["photo_status"],"verified")
         self.assertFalse(any(v["slug"]=="teatro-comunale-nouveau" for v in self.directory))

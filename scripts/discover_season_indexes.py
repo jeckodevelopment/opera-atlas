@@ -172,7 +172,7 @@ EXCLUDED_PATHS={
         "otello-gamification",
 
         "prima-che-si-alzi-il-sipario", "prove-under30", "prove-aperte",
-        "lanno-che-verra", "veleno", "regio198", "la-principessa-sissi",
+        "lanno-che-verra", "regio198", "la-principessa-sissi",
     }),
     "massimo-season-2026-27": frozenset({
         # Explicitly classified non-opera events, never a generic genre guess.

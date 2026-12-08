@@ -353,6 +353,22 @@ def official_local_time(day: str, clock: str) -> str:
     return local.isoformat(timespec="seconds")
 
 
+def reviewed_2027_reconciliation():
+    from urllib.parse import urlsplit
+    path = ROOT / "data" / "reviewed-2027-calendar-reconciliation.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    rows = document["productions"]
+    if document.get("schema_version") != 1 or len({row["key"] for row in rows}) != len(rows):
+        raise ValueError("invalid reviewed 2027 calendar")
+    for row in rows:
+        for url in [row["source_url"], *row["additional_source_urls"]]:
+            parsed = urlsplit(url)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.query
+                    or parsed.fragment or parsed.username or parsed.password or parsed.port):
+                raise ValueError("invalid 2027 first-party evidence URL")
+    return {row["key"]: row for row in rows}
+
+
 def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[str] | None = None) -> dict:
     if manifest.get("schema_version") != 1 or not isinstance(manifest.get("productions"), list):
         raise ValueError("invalid editorial manifest")
@@ -1187,11 +1203,26 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     })
     reconciled_urls = {row["source_url"] for row in reconciled_2026.values()}
     permitted.update(reconciled_urls)
+    reviewed_2027 = reviewed_2027_reconciliation()
+    # Admit only the reviewed production attached to an otherwise unapproved URL.
+    batch_urls = {row["source_url"] for row in reviewed_2027.values()}
+    ticket_urls = {url for row in reviewed_2027.values()
+                   for url in row["additional_source_urls"]
+                   if url.startswith("https://www.haydn.it/eventi/")}
+    previously_permitted = permitted.copy()
+    permitted.update(batch_urls | ticket_urls)
     events = []
     keys = set()
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        checked_2027 = reviewed_2027.get(production["key"])
+        if checked_2027:
+            if any(production.get(field) != checked_2027[field] for field in
+                   ("title", "composer", "venue", "municipality", "region", "source_url")):
+                raise ValueError("reviewed 2027 production identity changed")
+        elif url in batch_urls - previously_permitted:
+            raise ValueError("unapproved use of a reviewed 2027 source")
         reviewed_2026 = reconciled_2026.get(production.get("key"))
         if reviewed_2026 is not None:
             if any(production.get(field) != reviewed_2026[field] for field in

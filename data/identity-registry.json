@@ -995,6 +995,36 @@
       "title": "Pimpinone",
       "composer": "Tomaso Albinoni",
       "authority_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
+    },
+    "a midsummer night’s dream|benjamin britten": {
+      "id": "oa-w-000155",
+      "slug": "a-midsummer-night-s-dream",
+      "title": "A Midsummer Night’s Dream",
+      "composer": "Benjamin Britten"
+    },
+    "elektra|richard strauss": {
+      "id": "oa-w-000156",
+      "slug": "elektra",
+      "title": "Elektra",
+      "composer": "Richard Strauss"
+    },
+    "il giasone|francesco cavalli": {
+      "id": "oa-w-000157",
+      "slug": "il-giasone",
+      "title": "Il Giasone",
+      "composer": "Francesco Cavalli"
+    },
+    "minotauro|silvia colasanti": {
+      "id": "oa-w-000158",
+      "slug": "minotauro",
+      "title": "Minotauro",
+      "composer": "Silvia Colasanti"
+    },
+    "procedura penale|luciano chailly": {
+      "id": "oa-w-000159",
+      "slug": "procedura-penale",
+      "title": "Procedura penale",
+      "composer": "Luciano Chailly"
     }
   },
   "venues": {
@@ -1590,6 +1620,22 @@
       "name": "Circo Massimo",
       "city": "Roma",
       "region": "Lazio"
+    },
+    "Roma|Auditorium Parco della Musica Ennio Morricone": {
+      "id": "oa-v-000077",
+      "slug": "auditorium-parco-della-musica-ennio-morricone",
+      "city_slug": "roma",
+      "name": "Auditorium Parco della Musica Ennio Morricone",
+      "city": "Roma",
+      "region": "Lazio"
+    },
+    "Udine|Teatro Nuovo Giovanni da Udine": {
+      "id": "oa-v-000078",
+      "slug": "teatro-nuovo-giovanni-da-udine",
+      "city_slug": "udine",
+      "name": "Teatro Nuovo Giovanni da Udine",
+      "city": "Udine",
+      "region": "Friuli-Venezia Giulia"
     }
   },
   "stagings": {
@@ -4576,6 +4622,132 @@
       "slug": "tosca",
       "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca",
       "season": "2025-2026"
+    },
+    "reviewed-gap-2027-mag-midsummer": {
+      "id": "oa-s-000384",
+      "work_id": "oa-w-000155",
+      "venue_id": "oa-v-000016",
+      "slug": "a-midsummer-night-s-dream",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-mag-elektra": {
+      "id": "oa-s-000385",
+      "work_id": "oa-w-000156",
+      "venue_id": "oa-v-000016",
+      "slug": "elektra",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-mag-tosca-cavea": {
+      "id": "oa-s-000386",
+      "work_id": "oa-w-000022",
+      "venue_id": "oa-v-000016",
+      "slug": "tosca",
+      "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-mag-don-giovanni": {
+      "id": "oa-s-000387",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000016",
+      "slug": "don-giovanni",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-monteverdi-giasone": {
+      "id": "oa-s-000388",
+      "work_id": "oa-w-000157",
+      "venue_id": "oa-v-000005",
+      "slug": "il-giasone",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.monteverdifestivalcremona.it/wp-content/uploads/MVF27_Programma-Conferenza-Stampa.pdf"
+      ]
+    },
+    "reviewed-gap-2027-monteverdi-ulisse": {
+      "id": "oa-s-000389",
+      "work_id": "oa-w-000043",
+      "venue_id": "oa-v-000005",
+      "slug": "il-ritorno-di-ulisse-in-patria",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-monteverdi-minotauro": {
+      "id": "oa-s-000390",
+      "work_id": "oa-w-000158",
+      "venue_id": "oa-v-000005",
+      "slug": "minotauro",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-ferrara-procedura-penale": {
+      "id": "oa-s-000391",
+      "work_id": "oa-w-000159",
+      "venue_id": "oa-v-000027",
+      "slug": "procedura-penale",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-santa-cecilia-pagliacci": {
+      "id": "oa-s-000392",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000077",
+      "slug": "pagliacci",
+      "source_url": "https://santacecilia.it/en/concerto/daniel-harding-leoncavallo-pagliacci/",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-udine-don-giovanni": {
+      "id": "oa-s-000393",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000078",
+      "slug": "don-giovanni",
+      "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-27/",
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.teatroudine.it/biglietteria/abbonamenti/",
+        "https://www.teatroudine.it/education/biglietti-di-classe-2026-27/"
+      ]
+    },
+    "reviewed-gap-2027-udine-aida": {
+      "id": "oa-s-000394",
+      "work_id": "oa-w-000015",
+      "venue_id": "oa-v-000078",
+      "slug": "aida",
+      "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-22/",
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.teatroudine.it/biglietteria/abbonamenti/",
+        "https://www.teatroudine.it/education/biglietti-di-classe-2026-27/"
+      ]
+    },
+    "reviewed-gap-2027-haydn-boheme": {
+      "id": "oa-s-000395",
+      "work_id": "oa-w-000024",
+      "venue_id": "oa-v-000071",
+      "slug": "la-boheme",
+      "source_url": "https://www.haydn.it/eventi/la-boheme-5",
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.haydn.it/eventi/la-boheme-6"
+      ]
+    },
+    "reviewed-gap-2027-parma-veleno": {
+      "id": "oa-s-000396",
+      "work_id": "oa-w-000081",
+      "venue_id": "oa-v-000010",
+      "slug": "veleno",
+      "source_url": "https://teatroregioparma.it/spettacolo/veleno/",
+      "season": "2027"
+    },
+    "reviewed-gap-2027-treviso-cappello": {
+      "id": "oa-s-000397",
+      "work_id": "oa-w-000139",
+      "venue_id": "oa-v-000043",
+      "slug": "il-cappello-di-paglia-di-firenze",
+      "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27",
+      "season": "2027"
     }
   },
   "performances": {
@@ -13383,6 +13555,222 @@
       "staging_id": "oa-s-000383",
       "original_date": "2026-06-11",
       "source_url": "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+    },
+    "reviewed-gap-2027-mag-midsummer|2027-04-18": {
+      "id": "oa-r-001525",
+      "staging_id": "oa-s-000384",
+      "original_date": "2027-04-18",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+    },
+    "reviewed-gap-2027-mag-midsummer|2027-04-24": {
+      "id": "oa-r-001526",
+      "staging_id": "oa-s-000384",
+      "original_date": "2027-04-24",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+    },
+    "reviewed-gap-2027-mag-midsummer|2027-04-28": {
+      "id": "oa-r-001527",
+      "staging_id": "oa-s-000384",
+      "original_date": "2027-04-28",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+    },
+    "reviewed-gap-2027-mag-elektra|2027-06-20": {
+      "id": "oa-r-001528",
+      "staging_id": "oa-s-000385",
+      "original_date": "2027-06-20",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    "reviewed-gap-2027-mag-elektra|2027-06-23": {
+      "id": "oa-r-001529",
+      "staging_id": "oa-s-000385",
+      "original_date": "2027-06-23",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    "reviewed-gap-2027-mag-elektra|2027-06-26": {
+      "id": "oa-r-001530",
+      "staging_id": "oa-s-000385",
+      "original_date": "2027-06-26",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    "reviewed-gap-2027-mag-elektra|2027-06-28": {
+      "id": "oa-r-001531",
+      "staging_id": "oa-s-000385",
+      "original_date": "2027-06-28",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    "reviewed-gap-2027-mag-tosca-cavea|2027-07-22": {
+      "id": "oa-r-001532",
+      "staging_id": "oa-s-000386",
+      "original_date": "2027-07-22",
+      "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea"
+    },
+    "reviewed-gap-2027-mag-don-giovanni|2027-12-03": {
+      "id": "oa-r-001533",
+      "staging_id": "oa-s-000387",
+      "original_date": "2027-12-03",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    "reviewed-gap-2027-mag-don-giovanni|2027-12-05": {
+      "id": "oa-r-001534",
+      "staging_id": "oa-s-000387",
+      "original_date": "2027-12-05",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    "reviewed-gap-2027-mag-don-giovanni|2027-12-07": {
+      "id": "oa-r-001535",
+      "staging_id": "oa-s-000387",
+      "original_date": "2027-12-07",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    "reviewed-gap-2027-mag-don-giovanni|2027-12-09": {
+      "id": "oa-r-001536",
+      "staging_id": "oa-s-000387",
+      "original_date": "2027-12-09",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    "reviewed-gap-2027-mag-don-giovanni|2027-12-11": {
+      "id": "oa-r-001537",
+      "staging_id": "oa-s-000387",
+      "original_date": "2027-12-11",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    "reviewed-gap-2027-monteverdi-giasone|2027-06-11": {
+      "id": "oa-r-001538",
+      "staging_id": "oa-s-000388",
+      "original_date": "2027-06-11",
+      "source_url": "https://www.monteverdifestivalcremona.it/"
+    },
+    "reviewed-gap-2027-monteverdi-giasone|2027-06-20": {
+      "id": "oa-r-001539",
+      "staging_id": "oa-s-000388",
+      "original_date": "2027-06-20",
+      "source_url": "https://www.monteverdifestivalcremona.it/"
+    },
+    "reviewed-gap-2027-monteverdi-ulisse|2027-06-13": {
+      "id": "oa-r-001540",
+      "staging_id": "oa-s-000389",
+      "original_date": "2027-06-13",
+      "source_url": "https://www.monteverdifestivalcremona.it/"
+    },
+    "reviewed-gap-2027-monteverdi-minotauro|2027-06-19": {
+      "id": "oa-r-001541",
+      "staging_id": "oa-s-000390",
+      "original_date": "2027-06-19",
+      "source_url": "https://www.monteverdifestivalcremona.it/"
+    },
+    "reviewed-gap-2027-ferrara-procedura-penale|2027-05-29|16:00": {
+      "id": "oa-r-001542",
+      "staging_id": "oa-s-000391",
+      "original_date": "2027-05-29",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/"
+    },
+    "reviewed-gap-2027-ferrara-procedura-penale|2027-05-29|21:00": {
+      "id": "oa-r-001543",
+      "staging_id": "oa-s-000391",
+      "original_date": "2027-05-29",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/"
+    },
+    "reviewed-gap-2027-ferrara-procedura-penale|2027-05-30|16:00": {
+      "id": "oa-r-001544",
+      "staging_id": "oa-s-000391",
+      "original_date": "2027-05-30",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/"
+    },
+    "reviewed-gap-2027-ferrara-procedura-penale|2027-05-30|21:00": {
+      "id": "oa-r-001545",
+      "staging_id": "oa-s-000391",
+      "original_date": "2027-05-30",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/"
+    },
+    "reviewed-gap-2027-santa-cecilia-pagliacci|2027-05-13": {
+      "id": "oa-r-001546",
+      "staging_id": "oa-s-000392",
+      "original_date": "2027-05-13",
+      "source_url": "https://santacecilia.it/en/concerto/daniel-harding-leoncavallo-pagliacci/"
+    },
+    "reviewed-gap-2027-santa-cecilia-pagliacci|2027-05-15": {
+      "id": "oa-r-001547",
+      "staging_id": "oa-s-000392",
+      "original_date": "2027-05-15",
+      "source_url": "https://santacecilia.it/en/concerto/daniel-harding-leoncavallo-pagliacci/"
+    },
+    "reviewed-gap-2027-santa-cecilia-pagliacci|2027-05-17": {
+      "id": "oa-r-001548",
+      "staging_id": "oa-s-000392",
+      "original_date": "2027-05-17",
+      "source_url": "https://santacecilia.it/en/concerto/daniel-harding-leoncavallo-pagliacci/"
+    },
+    "reviewed-gap-2027-udine-don-giovanni|2027-02-27": {
+      "id": "oa-r-001549",
+      "staging_id": "oa-s-000393",
+      "original_date": "2027-02-27",
+      "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-27/"
+    },
+    "reviewed-gap-2027-udine-aida|2027-05-22": {
+      "id": "oa-r-001550",
+      "staging_id": "oa-s-000394",
+      "original_date": "2027-05-22",
+      "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-22/"
+    },
+    "reviewed-gap-2027-haydn-boheme|2027-04-16": {
+      "id": "oa-r-001551",
+      "staging_id": "oa-s-000395",
+      "original_date": "2027-04-16",
+      "source_url": "https://www.haydn.it/eventi/la-boheme-5"
+    },
+    "reviewed-gap-2027-haydn-boheme|2027-04-18": {
+      "id": "oa-r-001552",
+      "staging_id": "oa-s-000395",
+      "original_date": "2027-04-18",
+      "source_url": "https://www.haydn.it/eventi/la-boheme-5"
+    },
+    "reviewed-gap-2027-parma-veleno|2027-05-14": {
+      "id": "oa-r-001553",
+      "staging_id": "oa-s-000396",
+      "original_date": "2027-05-14",
+      "source_url": "https://teatroregioparma.it/spettacolo/veleno/"
+    },
+    "reviewed-gap-2027-parma-veleno|2027-05-15": {
+      "id": "oa-r-001554",
+      "staging_id": "oa-s-000396",
+      "original_date": "2027-05-15",
+      "source_url": "https://teatroregioparma.it/spettacolo/veleno/"
+    },
+    "auto-808c1bd6d5fa592d|2027-01-30": {
+      "id": "oa-r-001555",
+      "staging_id": "oa-s-000119",
+      "original_date": "2027-01-30",
+      "source_url": "https://teatroregioparma.it/spettacolo/boris-godunov/"
+    },
+    "auto-129b5be3f35d5762|2027-05-09": {
+      "id": "oa-r-001556",
+      "staging_id": "oa-s-000132",
+      "original_date": "2027-05-09",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/"
+    },
+    "auto-129b5be3f35d5762|2027-05-15": {
+      "id": "oa-r-001557",
+      "staging_id": "oa-s-000132",
+      "original_date": "2027-05-15",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/"
+    },
+    "auto-2ab0ba26f1806086|2027-06-19": {
+      "id": "oa-r-001558",
+      "staging_id": "oa-s-000134",
+      "original_date": "2027-06-19",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/"
+    },
+    "reviewed-gap-2027-treviso-cappello|2027-03-05": {
+      "id": "oa-r-001559",
+      "staging_id": "oa-s-000397",
+      "original_date": "2027-03-05",
+      "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27"
+    },
+    "reviewed-gap-2027-treviso-cappello|2027-03-07": {
+      "id": "oa-r-001560",
+      "staging_id": "oa-s-000397",
+      "original_date": "2027-03-07",
+      "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27"
     }
   },
   "reserved_works": {

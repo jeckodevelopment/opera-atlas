@@ -112,9 +112,9 @@ class AutoCatalogueTests(unittest.TestCase):
                   if p["source_url"]==evidence["source_url"]
                   and p["municipality"]=="Treviso"]
         self.assertEqual({p["title"] for p in observed},
-                         {"La traviata","Pagliacci"},report)
-        self.assertEqual(sum(len(p["dates"]) for p in observed),4)
-        self.assertEqual(len({p["key"] for p in observed}),2)
+                         {"La traviata","Pagliacci","Il cappello di paglia di Firenze"},report)
+        self.assertEqual(sum(len(p["dates"]) for p in observed),6)
+        self.assertEqual(len({p["key"] for p in observed}),3)
         for p in observed:
             self.assertEqual(p["venue"],"Teatro Comunale Mario del Monaco")
             self.assertEqual(p["region"],"Veneto")

@@ -497,6 +497,18 @@
         "Matteo D'Amico"
       ],
       "url": null
+    },
+    {
+      "id": "oa-c-000082",
+      "name": "Francesco Cavalli",
+      "aliases": [],
+      "url": null
+    },
+    {
+      "id": "oa-c-000083",
+      "name": "Luciano Chailly",
+      "aliases": [],
+      "url": null
     }
   ],
   "work_composers": {
@@ -940,6 +952,12 @@
     ],
     "oa-w-000141": [
       "oa-c-000081"
+    ],
+    "oa-w-000157": [
+      "oa-c-000082"
+    ],
+    "oa-w-000159": [
+      "oa-c-000083"
     ]
   }
 }
