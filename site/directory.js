@@ -164,7 +164,6 @@ async function initialize(){
             photo_credit:x.photo_credit,photo_alt:x.photo_alt});
           photo.className="detail-image";
           cover.append(photo);
-          if(x.photo_url && x.photo_alt) cover.append(node("figcaption","",x.photo_alt));
           const intro=document.querySelector("#directory-content .intro");
           if(intro)intro.before(cover);else grid.before(cover);
         }
