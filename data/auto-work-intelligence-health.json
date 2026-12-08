@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T21:03:16+00:00",
+  "checked_at": "2026-12-08T01:08:15+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -918,6 +918,13 @@
       "work_id": "oa-w-000066",
       "source_key": "reggio-valli-opera-2026-27",
       "official_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/"
+    },
+    {
+      "candidate_id": "oa-index-8b23ca5cd6f4a64458fe",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000081",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/veleno/"
     },
     {
       "candidate_id": "oa-index-8b8963495db255b726e5",
