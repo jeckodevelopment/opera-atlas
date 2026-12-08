@@ -1836,6 +1836,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "taranto-opera-festival",
+      "image": null,
+      "subtitle": "Taranto",
+      "title": "Taranto Opera Festival",
+      "type": "festival",
+      "url": "https://opera.plus/atlas/directory.html?section=festival&id=taranto-opera-festival-2026-27"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "vicenza-in-lirica",
       "image": null,
       "subtitle": "Vicenza e territorio vicentino",
@@ -5182,6 +5193,28 @@
       "title": "Procedura penale",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/procedura-penale/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000037"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000160",
+      "image": {
+        "alt": "Ritratto di Giovanni Paisiello",
+        "author": "Élisabeth Louise Vigée Le Brun",
+        "credit": "Élisabeth Louise Vigée Le Brun — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:PaiselloVigeeLeBrun.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/PaiselloVigeeLeBrun.jpg/960px-PaiselloVigeeLeBrun.jpg"
+      },
+      "subtitle": "Giovanni Paisiello",
+      "title": "La Molinara",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-molinara/"
     },
     {
       "aliases": [],
@@ -10732,6 +10765,48 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000398",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Orfeo",
+      "title": "La bohème",
+      "type": "production",
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-boheme/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000037"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000399",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Orfeo",
+      "title": "La Molinara",
+      "type": "production",
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-molinara/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000400",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Orfeo",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/rigoletto/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -11565,8 +11640,19 @@
       "title": "Teatro Nuovo Giovanni da Udine",
       "type": "theatre",
       "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000079",
+      "image": null,
+      "subtitle": "Taranto",
+      "title": "Teatro Orfeo",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "ca32a96cadd2bb6066da3f2d227bf8f15b4a2a49"
+  "source_revision": "64be6aced2a9e16fc38afcac1b9512421ee5a4f2"
 }
