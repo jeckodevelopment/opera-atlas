@@ -66,8 +66,8 @@ class AtlasHomeRefinementTests(unittest.TestCase):
         css=(SITE/"styles.css").read_text()
         self.assertIn("function compactDate(event)",js)
         self.assertIn('node("div","home-calendar-list")',js)
-        self.assertIn('const productionCount=groupByStaging(filtered).length;',js)
-        self.assertIn('" in scena vicino a te"',js)
+        self.assertIn('count.textContent=filteredResultsLabel(filtered,window.OperaAtlasCatalog.urls);',js)
+        self.assertIn('<h2 id="results-title">In scena vicino a te</h2>',(SITE/"index.html").read_text())
         self.assertIn(".home-calendar{width:53px",css)
         self.assertIn(".home-calendar-more",css)
     def test_festival_band_and_theatre_titles(self):

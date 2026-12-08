@@ -227,3 +227,7 @@ Collaudo visivo da effettuare sul sito pubblicato: desktop (in particolare MacBo
 ## Firma editoriale nell’intestazione — 8 dicembre 2026
 
 La proposta 1 approvata sostituisce la ricostruzione del logo nell’intestazione: il PNG trasparente ufficiale fornito da Opera+ è servito senza modifiche, affiancato dalla dicitura Atlas in avorio e da un separatore oro vettoriali. Homepage, In scena, directory, schede, crediti e privacy condividono la stessa firma. Il nome accessibile e il collegamento alla homepage restano invariati. Il marchio precedente resta disponibile al suo URL storico. Nessuna modifica all’Osservatorio.
+
+## Tipografia della homepage — 8 dicembre 2026
+
+Titoli di sezione in P052 Roman regolare, il carattere della firma Atlas; file originale servito localmente con licenza e fonte. Il titolo dei risultati resta stabile; il riepilogo annuncia opere distinte e rappresentazioni filtrate in sans regolare, senza ripetere la posizione. Titoli delle schede, menu, hero, logo e altre pagine non cambiano.

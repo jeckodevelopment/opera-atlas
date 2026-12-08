@@ -1,5 +1,7 @@
-import json
 """Atlas redesign 2.0: public navigation, upcoming national inventory and responsive hero."""
+
+import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -39,6 +41,45 @@ class AtlasRedesignTests(unittest.TestCase):
         self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))",css)
         self.assertIn(".brand-lockup{display:inline-flex;align-items:center",css)
         self.assertIn(".brand-opera-logo,.brand-atlas-label{display:block;width:auto",css)
+
+    def test_home_editorial_type_and_stable_results_heading(self):
+        from scripts.deploy_atlas import FILES
+
+        css=(SITE/"styles.css").read_text()
+        html=(SITE/"index.html").read_text()
+        js=(SITE/"app.js").read_text()
+        self.assertIn('font-family:"Atlas P052";src:url("./p052-roman-20200910.otf")',css)
+        self.assertIn('.atlas-search-copy h2{font:400',css)
+        self.assertIn('.atlas-home #results-title,.atlas-home .section-heading h2{font:400',css)
+        self.assertIn('.atlas-home .atlas-discovery-note h2{font:400',css)
+        self.assertIn('.atlas-home #count{font-family:Inter,system-ui',css)
+        self.assertIn('id="results-title">In scena vicino a te</h2>',html)
+        self.assertIn('id="count" role="status" aria-live="polite"',html)
+        self.assertNotIn('resultTitle.textContent',js)
+        self.assertTrue({"p052-roman-20200910.otf","p052-license.txt"} <= FILES)
+        self.assertEqual(hashlib.sha256((SITE/"p052-roman-20200910.otf").read_bytes()).hexdigest(),
+                         "f054a7389d8d0e9f4c5f7b4c21feb7e2b14bec8004a1e92778a78d149524eea9")
+        self.assertIn("AFFERO GENERAL PUBLIC LICENSE",(SITE/"p052-license.txt").read_text())
+
+    @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
+    def test_home_results_distinguish_works_from_performances(self):
+        js=(SITE/"app.js").read_text()
+        start=js.index("function addCatalogWorkKeys(")
+        end=js.index("function renderFutureCatalogCounts(",start)
+        program=js[start:end]+"""
+const assert=require("node:assert/strict");
+const urls=e=>({work:e.route});
+const a={work_id:"a",staging_id:"first"};
+const b={...a,staging_id:"second"};
+const program={program_id:"pair",program_components:[{work_id:"a"},{work_id:"b"}]};
+assert.equal(filteredResultsLabel([],urls),"0 opere in scena · 0 rappresentazioni");
+assert.equal(filteredResultsLabel([a],urls),"1 opera in scena · 1 rappresentazione");
+assert.equal(filteredResultsLabel([a,b],urls),"1 opera in scena · 2 rappresentazioni");
+assert.equal(filteredResultsLabel([a,b,program,program],urls),"2 opere in scena · 4 rappresentazioni");
+assert.equal(filteredResultsLabel([{route:"/opere/c"},{route:"/opere/c"}],urls),"1 opera in scena · 2 rappresentazioni");
+"""
+        result=subprocess.run(["node","-e",program],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
 
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
     def test_future_inventory_counts_dates_statuses_coproductions_and_programs(self):

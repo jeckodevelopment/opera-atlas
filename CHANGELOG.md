@@ -13,6 +13,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
 ### Interfaccia
+- Uniformati i titoli di sezione della homepage al serif regolare del marchio; il riepilogo distingue opere e rappresentazioni senza ripetere «vicino a te» (#1059).
 - Le intestazioni di Atlas adottano la firma editoriale approvata: marchio Opera+ ufficiale, sottile separatore oro e scritta Atlas in avorio (#1057).
 
 ### Correzioni
