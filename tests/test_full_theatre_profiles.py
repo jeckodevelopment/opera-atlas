@@ -50,14 +50,12 @@ class FullTheatreProfileTests(unittest.TestCase):
 
     def test_all_active_venues_have_individual_illustrations_and_credits(self):
         photos=[v for v in self.directory if v.get("photo_file")]
-        # The Orfeo has an independently sourced history; no venue photo is
-        # published until a photograph of the physical theatre is cleared.
         pending=[v for v in self.directory if v.get("photo_status")=="review_pending"]
-        self.assertEqual({v["name"] for v in pending},{"Teatro Orfeo"})
-        self.assertEqual(len(photos),len(self.directory)-len(pending)-5)
+        self.assertEqual(pending,[])
+        self.assertEqual(len(photos),len(self.directory)-6)
         external=[v for v in self.directory if v.get("photo_url")]
         self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
-                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine"})
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
         municipal=next(v for v in photos if v["name"]=="Teatro Nazionale")
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
@@ -69,7 +67,7 @@ class FullTheatreProfileTests(unittest.TestCase):
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"]
         self.assertEqual({v["name"] for v in without},
                          {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
-                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine"})
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo"})
         self.assertEqual(next(v for v in without if v["name"]=="Teatro Politeama Greco")["photo_status"],"verified")
         self.assertEqual(next(v for v in without if v["name"]=="Teatro M° Tonino Pardo")["photo_status"],"verified")
         self.assertFalse(any(v["slug"]=="teatro-comunale-nouveau" for v in self.directory))

@@ -83,7 +83,7 @@ function imageFor(item){
          photo_file:item.photo_file,photo_url:item.photo_url,photo_credit:item.photo_credit,photo_license:item.photo_license,photo_source_url:item.photo_source_url,
          no_city_fallback:item.independentVenue===true}
       : {city:item.city,name:item.title,
-         photo_file:item.photo_file,photo_source_url:item.photo_source_url,
+         photo_file:item.photo_file,photo_source_url:item.photo_source_url,photo_url:item.photo_url,
          photo_credit:item.photo_credit,photo_alt:item.photo_alt};
   try{return images.element(images[type](identity),"directory-image");}
   catch(error){console.warn("Atlas image fallback",error);return fallback;}
@@ -157,13 +157,14 @@ async function initialize(){
         document.getElementById("directory-view").hidden=true;
         search.hidden=true;
         const searchLabel=search.closest("label");if(searchLabel)searchLabel.hidden=true;
-        if(x.photo_file && x.photo_source_url){
+        if((x.photo_file || x.photo_url) && x.photo_source_url){
           const cover=node("figure","festival-cover-figure theatre-cover-figure");
           const photo=imageFor({title:x.name,city:x.city,imageKind:"festival",
-            photo_file:x.photo_file,photo_source_url:x.photo_source_url,
+            photo_file:x.photo_file,photo_source_url:x.photo_source_url,photo_url:x.photo_url,
             photo_credit:x.photo_credit,photo_alt:x.photo_alt});
           photo.className="detail-image";
           cover.append(photo);
+          if(x.photo_url && x.photo_alt) cover.append(node("figcaption","",x.photo_alt));
           const intro=document.querySelector("#directory-content .intro");
           if(intro)intro.before(cover);else grid.before(cover);
         }
@@ -193,7 +194,7 @@ async function initialize(){
           const x=found.item;
           entries.push({url:"./directory.html?section=festival&id="+encodeURIComponent(x.id),
             title:x.name,city:x.city,facet:x.region,description:x.description||"",
-            photo_file:x.photo_file,photo_source_url:x.photo_source_url,
+            photo_file:x.photo_file,photo_source_url:x.photo_source_url,photo_url:x.photo_url,
             photo_credit:x.photo_credit,photo_alt:x.photo_alt,
             subtitle:x.city+" · "+x.region+" · "+(found.future.length?found.future.length+" recite future":"Scopri il festival")});
         }

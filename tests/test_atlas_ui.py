@@ -114,8 +114,14 @@ class AtlasInterfaceTests(unittest.TestCase):
         festivals = json.loads((ROOT / "public/catalog/v2/festival-index.json").read_text(encoding="utf-8"))["festivals"]
         for festival in festivals:
             if festival["festival_id"] == "taranto-opera-festival":
-                self.assertEqual(festival["photo_status"], "review_pending")
-                self.assertNotIn("photo_file", festival)
+                self.assertEqual(festival["photo_status"], "verified")
+                venue = next(v for v in json.loads((ROOT / "data/venue-directory.json").read_text())["venues"]
+                             if v["id"] == "oa-v-000079")
+                for field in ("photo_url", "photo_source_url", "photo_alt", "photo_credit"):
+                    self.assertEqual(festival[field], venue[field])
+                from PIL import Image
+                with Image.open(SITE / "assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp") as photo:
+                    self.assertEqual((photo.format, photo.size), ("WEBP", (460, 348)))
                 continue
             self.assertTrue(festival["photo_file"], festival["id"])
             self.assertTrue(festival["photo_alt"], festival["id"])

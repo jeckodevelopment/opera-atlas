@@ -815,6 +815,8 @@ async function initialize() {
       const figure=node("figure","theatre-cover-figure");
       const venuePicture=editorialImage("venue",venueImageEvent);
       figure.append(venuePicture);
+      const venueCaption=selected.venue?.photo_alt || theatreProfile?.photo_alt;
+      if(venueCaption) figure.append(node("figcaption","",venueCaption));
       content.prepend(figure);
       const intro=document.querySelector(".detail-intro");
       if(intro)figure.after(intro);

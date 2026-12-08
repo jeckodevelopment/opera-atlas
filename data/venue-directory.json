@@ -1492,7 +1492,11 @@
       "history": "Attivo dal 1915, l’Orfeo unisce cinema e spettacolo dal vivo. Oggi la sala di via Pitagora alterna film, prosa e concerti; il Taranto Opera Festival vi presenta anche le produzioni liriche della stagione invernale.",
       "monitoring_status": "programma_censito",
       "calendar_status": "acquired",
-      "photo_status": "review_pending"
+      "photo_status": "verified",
+      "photo_url": "https://opera.plus/atlas/assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp",
+      "photo_alt": "Fotografia storica della facciata del Teatro Orfeo di Taranto",
+      "photo_credit": "Fotografia d’epoca riprodotta da La Voce di Maruggio; didascalia originale conservata",
+      "photo_source_url": "https://www.lavocedimaruggio.it/wp/taranto-1920-cinema-music-hall-rivista-mensile-del-varieta-e-della-cinematografia.html"
     }
   ],
   "related_organizations": [

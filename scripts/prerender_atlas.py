@@ -174,7 +174,7 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             image = "https://commons.wikimedia.org/wiki/Special:Redirect/file/" + quote(v["photo_file"].replace(" ","_")) + "?width=1200"
             alt = "Fotografia del teatro " + title + " a " + v["city"]
         elif safe_image(v.get("photo_url")) and safe_image(v.get("photo_source_url")) and v.get("photo_credit"):
-            image,alt=v["photo_url"],"Fotografia del teatro "+title
+            image,alt=v["photo_url"],v.get("photo_alt") or "Fotografia del teatro "+title
         if v.get("id") == "oa-v-000072":
             image,alt=ROOT_URL+"assets/images/venues/sanbapolis-platea.jpg","Platea del Teatro Sanbàpolis a Trento"
         add("/"+city+"/"+slug+"/", title=title+" — "+v["city"], heading=title,

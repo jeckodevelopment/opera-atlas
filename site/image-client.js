@@ -145,9 +145,11 @@ window.OperaAtlasImages=Object.freeze((()=>{
       '</svg>';
     return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   }
+  const ORFEO_ART=Object.freeze({src:"/atlas/assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp",alt:"Fotografia storica della facciata del Teatro Orfeo di Taranto",
+    sourceUrl:"https://www.lavocedimaruggio.it/wp/taranto-1920-cinema-music-hall-rivista-mensile-del-varieta-e-della-cinematografia.html",credit:"Fotografia d’epoca riprodotta da La Voce di Maruggio; didascalia originale conservata",kind:"verified_festival_venue"});
   function localize(item,title){
     const src=item.src||"";
-    if(/^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
       try{
@@ -258,6 +260,8 @@ window.OperaAtlasImages=Object.freeze((()=>{
       ? "Genova - Teatro Carlo Felice.jpg" : null;
     // An explicitly sourced and credited venue photograph may be hosted outside Commons.
     const external=event?.photo_url;
+    if(city==="taranto" && title==="Teatro Orfeo" && external==="https://opera.plus/atlas/assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp"
+       && event?.photo_source_url===ORFEO_ART.sourceUrl && event?.photo_credit===ORFEO_ART.credit) return ORFEO_ART;
     // Explicitly pin the municipal photograph to this Rome venue: no city-wide
     // fallback or attribution to the separate Teatro Costanzi.
     if(title==="Teatro Nazionale" && city==="roma" &&
@@ -312,6 +316,9 @@ window.OperaAtlasImages=Object.freeze((()=>{
     return result;
   }
   function festival(event){
+    if(event?.name==="Taranto Opera Festival" && commune(event.city)==="taranto"
+       && event.photo_url==="https://opera.plus/atlas/assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp" && event.photo_source_url===ORFEO_ART.sourceUrl
+       && event.photo_credit===ORFEO_ART.credit) return ORFEO_ART;
     // Festival photos are identity-specific, not chosen by city: a single
     // municipality may host several unrelated venues or festivals.
     if(typeof event?.photo_file==="string" && event.photo_file &&

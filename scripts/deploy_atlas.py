@@ -66,6 +66,9 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+ORFEO_ASSET = "assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp"
+
+
 def build(destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     generated = {"og-atlas.png", "sitemap.xml", "seo-routes.json", "composer-local-media.json", "media-local-resolutions.json", "entities-local.json"}
@@ -81,6 +84,12 @@ def build(destination: Path) -> None:
     (destination / "media-local-resolutions.json").write_text('{"schema_version":1,"commons":{},"external":{}}', encoding="utf-8")
     from scripts.local_joomla_index import build as build_integration
     build_integration(destination)
+    orfeo = (SOURCE / ORFEO_ASSET).read_bytes()
+    if orfeo[:4] != b"RIFF" or orfeo[8:12] != b"WEBP" or sha(orfeo) != Path(ORFEO_ASSET).stem:
+        raise ValueError("Invalid reviewed Teatro Orfeo WebP")
+    photo_path = destination / ORFEO_ASSET
+    photo_path.parent.mkdir(parents=True, exist_ok=True)
+    photo_path.write_bytes(orfeo)
     from scripts.atlas_seo import build as build_seo
     build_seo(destination, ROOT / "public" / "catalog" / "v2")
     snapshot = json.loads((destination / "performances.json").read_text(encoding="utf-8"))
