@@ -1,3 +1,4 @@
+@font-face{font-family:"Atlas P052";src:url("./p052-roman-20200910.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
 :root{color-scheme:light;--bg:#f7f6f3;--paper:#fff;--ink:#24292b;--muted:#697277;--line:#e5e2dc;--gold:#b98936;--gold-soft:#f9f2e6;--accent:#435b66;--focus:#b88935;--shadow:0 4px 22px rgba(25,27,30,.035);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg)}a{color:#385c78;text-underline-offset:3px}a:hover{color:#142d45}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input,select{font:inherit}button{cursor:pointer}[hidden]{display:none!important}.skip{position:absolute;left:-9999px;top:10px;padding:12px;background:white;z-index:20}.skip:focus{left:10px}.container{width:min(calc(100% - 46px),1170px);margin:0 auto}
 .site-header{background:var(--bg)}.header-inner{height:86px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:15px;color:var(--ink);text-decoration:none}.brand-symbol{display:none}.brand-name{display:flex;flex-direction:column;padding-left:16px;border-left:2px solid #c69c55}.brand-name strong{font:500 27px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.035em}.brand-name small{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.03em}.header-subtitle{display:inline-flex;font-size:11px;font-weight:650;border:1px solid var(--line);background:#fff;border-radius:28px;padding:8px 13px;color:#697275}.header-subtitle::before{content:"";display:block;width:7px;height:7px;margin:5px 9px 0 0;background:#b98936;border-radius:50%}
@@ -416,13 +417,14 @@
 .atlas-home #spettacoli{position:relative;z-index:2;margin:-46px 0 28px;border:1px solid #e7dac9;border-radius:16px;background:#fffaf3;padding:20px 24px 15px;box-shadow:0 8px 24px #4a241414}
 .atlas-home .filter-heading{align-items:center;margin:0 0 12px}
 .atlas-search-copy{display:flex;align-items:flex-start;gap:13px}.atlas-search-copy>svg{color:#b77c21;width:37px;height:37px;margin-top:4px}
-.atlas-search-copy h2{font:italic 600 clamp(25px,3vw,34px)/1.1 Georgia,serif;color:var(--atlas-bordeaux);letter-spacing:-.035em;margin:0 0 5px}
+.atlas-search-copy h2{font:400 clamp(25px,3vw,34px)/1.1 "Atlas P052",Georgia,serif;color:var(--atlas-bordeaux);letter-spacing:normal;margin:0 0 5px}
 .atlas-search-copy p{font-size:13px;color:var(--ink);margin:0;line-height:1.5}
 .atlas-home .form-grid.search-main{background:transparent;gap:12px}
 .atlas-home .form-grid input,.atlas-home .form-grid select{background:#fffaf3;border-color:#ddcdb9}
 .atlas-home .reset,.atlas-home .advanced-filters summary{color:var(--atlas-ruby)}
 .atlas-home .program-section{padding:4px 0 35px}
-.atlas-home #results-title,.atlas-home .section-heading h2{font:600 clamp(27px,3vw,36px)/1.18 Georgia,serif;color:var(--atlas-bordeaux);letter-spacing:-.035em}
+.atlas-home #results-title,.atlas-home .section-heading h2{font:400 clamp(27px,3vw,36px)/1.18 "Atlas P052",Georgia,serif;color:var(--atlas-bordeaux);letter-spacing:normal}
+.atlas-home #count{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;color:#61575a}
 .atlas-home .section-heading a{color:var(--atlas-ruby)}
 .atlas-home .events{gap:14px}
 .atlas-home .event,.atlas-home .discovery-card{background:#fffaf3;border:1px solid #e4d6c5;box-shadow:none}
@@ -787,6 +789,7 @@ body[data-atlas-directory="compositori"] #directory-content .atlas-directory-lis
 body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-image)){padding-top:12px}
 
 /* Keep the editorial note compact beside the theatre tile; allow natural height on narrow screens. */
+.atlas-home .atlas-discovery-note h2{font:400 clamp(20px,2vw,26px)/1.15 "Atlas P052",Georgia,serif;letter-spacing:normal}
 @media(min-width:901px){.atlas-home .atlas-discovery-note{gap:14px;padding-inline:18px}.atlas-home .atlas-discovery-note h2{font-size:clamp(20px,1.8vw,24px)}}
 @media(max-width:700px){.atlas-home .atlas-discovery-note{min-height:0;padding:14px 15px}}
 

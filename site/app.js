@@ -389,14 +389,7 @@ function futureCatalogCounts(events, today, urls) {
     if(performances.has(performance))continue;
     performances.add(performance);
     productions.add(e.production_group_id||e.staging_id||routes.staging);
-    if(e.program_id){
-      for(const c of e.program_components||[]){
-        const key=c.work_id||((c.title&&c.composer)?canonical(c.title)+"|"+canonical(c.composer):"");
-        if(key)works.add(key);
-      }
-    }else{
-      works.add(e.work_id||routes.work);
-    }
+    addCatalogWorkKeys(works,e,routes.work);
     const location=e.actual_location;
     if(location?.venue && location?.municipality){
       venues.add("location:"+canonical(location.municipality)+"|"+canonical(location.venue));
@@ -406,6 +399,30 @@ function futureCatalogCounts(events, today, urls) {
     cities.add(canonical(location?.municipality||e.municipality));
   }
   return {productions:productions.size,performances:performances.size,works:works.size,venues:venues.size,cities:cities.size};
+}
+
+function addCatalogWorkKeys(works,event,workRoute){
+  if(event.program_id){
+    const canonical=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("it").trim();
+    for(const component of event.program_components||[]){
+      const key=component.work_id||((component.title&&component.composer)
+        ? canonical(component.title)+"|"+canonical(component.composer) : "");
+      if(key)works.add(key);
+    }
+  }else if(event.work_id||workRoute){
+    works.add(event.work_id||workRoute);
+  }
+}
+
+function filteredResultsLabel(events,urls){
+  const works=new Set();
+  for(const event of events){
+    const fallbackRoute=event.work_id||event.program_id ? null : urls(event).work;
+    addCatalogWorkKeys(works,event,fallbackRoute);
+  }
+  const number=new Intl.NumberFormat("it-IT");
+  return number.format(works.size)+(works.size===1?" opera":" opere")+" in scena · "
+    +number.format(events.length)+(events.length===1?" rappresentazione":" rappresentazioni");
 }
 
 function renderFutureCatalogCounts(){
@@ -515,10 +532,7 @@ function render() {
       list.append(empty);
     }
   }
-  const productionCount=groupByStaging(filtered).length;
-  const resultTitle=document.getElementById("results-title");
-  resultTitle.textContent=productionCount+" "+(productionCount===1?"opera":"opere")+" in scena vicino a te";
-  count.textContent=(viewMode==="staging"?productionCount+" produzioni · ":"")+filtered.length+" rappresentazioni";
+  count.textContent=filteredResultsLabel(filtered,window.OperaAtlasCatalog.urls);
   prev.disabled=page===0;next.disabled=page>=pages-1;
   pageLabel.textContent=pages?"Pagina "+(page+1)+" di "+pages:"";
 }

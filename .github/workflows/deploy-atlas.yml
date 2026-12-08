@@ -30,6 +30,8 @@ on:
       - 'scripts/publish_integration_index.py'
       - 'scripts/merge_verified_composer_media.py'
       - 'site/*.css'
+      - 'site/p052-roman-20200910.otf'
+      - 'site/p052-license.txt'
       - 'site/*.svg'
       - 'site/operaplus-official-wordmark.png'
       - 'site/atlas-hero-mockup.webp'
