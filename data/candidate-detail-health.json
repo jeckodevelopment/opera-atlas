@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08T01:07:14+00:00",
+  "checked_at": "2026-12-08T04:26:03+00:00",
   "scope": "national",
   "attempted": 29,
   "outcomes": [
@@ -47,8 +47,9 @@
     },
     {
       "candidate_id": "oa-index-a4402559616047a0367b",
-      "outcome": "facts_found",
-      "rows": 5
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-795566dacc905fc5e7f2",
