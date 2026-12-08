@@ -85,7 +85,10 @@ def finalize(folder):
     start = html.index('<h2>Fotografie dei teatri</h2>')
     end = html.index('<h2 id="composer-credits">', start)
     sanbapolis = '<h2>Fotografie dei teatri</h2><p>Sanbàpolis, Trento: <a href="https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis">Archivio Comune di Trento</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>'
-    html = html[:start] + sanbapolis + credit_list(registry, composers) + html[end:]
+    orfeo = re.search(r'<li id="orfeo-photo-credit">[^<]*<a href="https://www\.tarantoperafestival\.it/">[^<]*</a>\.</li>', html[start:end])
+    if not orfeo:
+        raise ValueError("Missing or invalid credit for the local Teatro Orfeo photograph")
+    html = html[:start] + sanbapolis + "<ul>" + orfeo.group() + "</ul>" + credit_list(registry, composers) + html[end:]
     profiles = json.loads((folder / "composer-profiles.json").read_text()).get("profiles", {})
     index = json.loads((Path(__file__).resolve().parents[1] / "public/integrations/v1/entities.json").read_text())
     names = {e["id"]: e["title"] for e in index["entities"] if e["type"] == "composer"}
