@@ -120,8 +120,8 @@ class AtlasInterfaceTests(unittest.TestCase):
                 for field in ("photo_url", "photo_source_url", "photo_alt", "photo_credit"):
                     self.assertEqual(festival[field], venue[field])
                 from PIL import Image
-                with Image.open(SITE / "assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp") as photo:
-                    self.assertEqual((photo.format, photo.size), ("WEBP", (460, 348)))
+                with Image.open(SITE / "assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp") as photo:
+                    self.assertEqual((photo.format, photo.size), ("WEBP", (801, 901)))
                 continue
             self.assertTrue(festival["photo_file"], festival["id"])
             self.assertTrue(festival["photo_alt"], festival["id"])
