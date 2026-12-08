@@ -1,7 +1,9 @@
+import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.finalize_atlas_release_media import rewrite_metadata, credit_list, DEFAULT
+from scripts.finalize_atlas_release_media import rewrite_metadata, credit_list, finalize, DEFAULT
 
 
 class FinalizeMediaTests(unittest.TestCase):
@@ -33,3 +35,19 @@ class FinalizeMediaTests(unittest.TestCase):
             self.assertNotIn("Immagine adattata", credit_list(registry, {}))
             file.unlink()
             self.assertEqual(rewrite_metadata(html, registry, folder).count(DEFAULT), 2)
+
+    def test_release_preserves_theatre_orfeo_credit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name, value in {
+                "media-local-resolutions.json": {"commons": {}, "external": {}},
+                "composer-local-media.json": {"portraits": {}},
+                "seo-routes.json": {"files": []},
+                "composer-profiles.json": {"profiles": {}},
+            }.items():
+                (folder / name).write_text(json.dumps(value), encoding="utf-8")
+            shutil.copyfile(Path(__file__).resolve().parents[1] / "site" / "credits.html", folder / "credits.html")
+            finalize(folder)
+            html = (folder / "credits.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('id="orfeo-photo-credit"'), 1)
+            self.assertIn('href="https://www.tarantoperafestival.it/">fotografia dell’interno pubblicata dal Taranto Opera Festival', html)
