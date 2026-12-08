@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-07",
+  "catalog_reviewed_on": "2026-12-08",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 66,
@@ -11,9 +11,11 @@
         "oa-c-000053",
         "oa-c-000061",
         "oa-c-000072",
-        "oa-c-000081"
+        "oa-c-000081",
+        "oa-c-000082",
+        "oa-c-000083"
       ],
-      "total": 81,
+      "total": 83,
       "with_image": 74
     },
     "unresolved_composer_works": []
@@ -1708,6 +1710,28 @@
       "title": "Matteo D’Amico",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/matteo-d-amico/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000082",
+      "image": null,
+      "subtitle": null,
+      "title": "Francesco Cavalli",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/francesco-cavalli/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000083",
+      "image": null,
+      "subtitle": null,
+      "title": "Luciano Chailly",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/luciano-chailly/"
     },
     {
       "aliases": [],
@@ -5075,6 +5099,89 @@
       "title": "Pimpinone",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/pimpinone/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000010"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000155",
+      "image": {
+        "alt": "Ritratto di Benjamin Britten",
+        "author": "Szalay Zoltán",
+        "credit": "Szalay Zoltán — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fortepan_137711_(cropped).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Fortepan_137711_%28cropped%29.jpg/960px-Fortepan_137711_%28cropped%29.jpg"
+      },
+      "subtitle": "Benjamin Britten",
+      "title": "A Midsummer Night’s Dream",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/a-midsummer-night-s-dream/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000062"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000156",
+      "image": {
+        "alt": "Ritratto di Richard Strauss",
+        "author": "unidentified photograph",
+        "credit": "unidentified photograph — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Postcard-1910_Strauss_Richard.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Postcard-1910_Strauss_Richard.jpg/960px-Postcard-1910_Strauss_Richard.jpg"
+      },
+      "subtitle": "Richard Strauss",
+      "title": "Elektra",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/elektra/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000082"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000157",
+      "image": null,
+      "subtitle": "Francesco Cavalli",
+      "title": "Il Giasone",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/il-giasone/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000072"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000158",
+      "image": null,
+      "subtitle": "Silvia Colasanti",
+      "title": "Minotauro",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/minotauro/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000083"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000159",
+      "image": null,
+      "subtitle": "Luciano Chailly",
+      "title": "Procedura penale",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/procedura-penale/"
     },
     {
       "aliases": [],
@@ -10429,6 +10536,202 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000010"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000384",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro del Maggio Musicale Fiorentino",
+      "title": "A Midsummer Night’s Dream",
+      "type": "production",
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/a-midsummer-night-s-dream/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000062"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000385",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro del Maggio Musicale Fiorentino",
+      "title": "Elektra",
+      "type": "production",
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/elektra/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000386",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro del Maggio Musicale Fiorentino",
+      "title": "Tosca",
+      "type": "production",
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/tosca/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000387",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro del Maggio Musicale Fiorentino",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/don-giovanni/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000082"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000388",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Il Giasone",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-giasone/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000015"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000389",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Il ritorno di Ulisse in patria",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-ritorno-di-ulisse-in-patria/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000072"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000390",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Minotauro",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/minotauro/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000083"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000391",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Claudio Abbado",
+      "title": "Procedura penale",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/procedura-penale/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000392",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Auditorium Parco della Musica Ennio Morricone",
+      "title": "Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/roma/auditorium-parco-della-musica-ennio-morricone/pagliacci/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000393",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Nuovo Giovanni da Udine",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/don-giovanni/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000394",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Nuovo Giovanni da Udine",
+      "title": "Aida",
+      "type": "production",
+      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/aida/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000395",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bolzano",
+      "title": "La bohème",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/la-boheme/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000032"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000396",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Regio di Parma",
+      "title": "Veleno",
+      "type": "production",
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/veleno/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000074"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000397",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Mario del Monaco",
+      "title": "Il cappello di paglia di Firenze",
+      "type": "production",
+      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/il-cappello-di-paglia-di-firenze/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -11240,8 +11543,30 @@
       "title": "Circo Massimo",
       "type": "theatre",
       "url": "https://opera.plus/atlas/roma/circo-massimo/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000077",
+      "image": null,
+      "subtitle": "Roma",
+      "title": "Auditorium Parco della Musica Ennio Morricone",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/roma/auditorium-parco-della-musica-ennio-morricone/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000078",
+      "image": null,
+      "subtitle": "Udine",
+      "title": "Teatro Nuovo Giovanni da Udine",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "63260b576efc3e92fafd304f5eef4d0e7b844188"
+  "source_revision": "64311dba9ddcd369f45d6900c983f4ff7ad05681"
 }
