@@ -12,6 +12,9 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Feed statici versionati, integrazione Joomla, media verificati e deployment frontend indipendente dai dati.
 - Diagnostica delle fonti e degli esiti di pubblicazione.
 
+### Interfaccia
+- Le intestazioni di Atlas adottano la firma editoriale approvata: marchio Opera+ ufficiale, sottile separatore oro e scritta Atlas in avorio (#1057).
+
 ### Correzioni
 - La scansione può validare l'HTML restituito con HTTP 202; l'esito resta subordinato alla verifica strutturale dell'estrattore ufficiale (#679).
 - La diagnostica degli indici conserva il codice HTTP osservato e distingue accesso negato e limitazione di frequenza, senza registrare contenuti remoti (#679).

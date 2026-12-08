@@ -31,6 +31,7 @@ on:
       - 'scripts/merge_verified_composer_media.py'
       - 'site/*.css'
       - 'site/*.svg'
+      - 'site/operaplus-official-wordmark.png'
       - 'site/atlas-hero-mockup.webp'
       - 'site/banner-opera.webp'
       - 'site/banner-magazine.webp'
