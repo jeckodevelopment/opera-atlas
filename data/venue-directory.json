@@ -1475,6 +1475,24 @@
       "photo_source_url": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
       "photo_credit": "teatroudine.it, via Comune di Udine",
       "photo_license": "CC BY 4.0"
+    },
+    {
+      "name": "Teatro Orfeo",
+      "city": "Taranto",
+      "region": "Puglia",
+      "slug": "teatro-orfeo",
+      "city_slug": "taranto",
+      "id": "oa-v-000079",
+      "canonical_venue_id": "oa-v-000079",
+      "profile_key": "Taranto|Teatro Orfeo",
+      "source_url": "https://www.teatrorfeo.it/",
+      "website": "https://www.teatrorfeo.it/",
+      "address": "Via Pitagora, Taranto",
+      "description": "Cinema e teatro nel centro di Taranto, sede della stagione lirica invernale del Taranto Opera Festival.",
+      "history": "Attivo dal 1915, l’Orfeo unisce cinema e spettacolo dal vivo. Oggi la sala di via Pitagora alterna film, prosa e concerti; il Taranto Opera Festival vi presenta anche le produzioni liriche della stagione invernale.",
+      "monitoring_status": "programma_censito",
+      "calendar_status": "acquired",
+      "photo_status": "review_pending"
     }
   ],
   "related_organizations": [
@@ -1590,6 +1608,12 @@
       "name": "Festival Lirico dei Teatri di Pietra",
       "kind": "festival",
       "website": "https://www.coroliricosiciliano.it/",
+      "publication_status": "non_sede"
+    },
+    {
+      "name": "Taranto Opera Festival",
+      "kind": "festival",
+      "website": "https://www.tarantoperafestival.it/",
       "publication_status": "non_sede"
     }
   ]

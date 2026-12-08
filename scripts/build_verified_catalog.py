@@ -1211,11 +1211,22 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
                    if url.startswith("https://www.haydn.it/eventi/")}
     previously_permitted = permitted.copy()
     permitted.update(batch_urls | ticket_urls)
+    taranto_document = json.loads((ROOT / "data/reviewed-taranto-winter-2026-27.json").read_text(encoding="utf-8"))
+    taranto_rows = taranto_document["productions"]
+    taranto_review = {row["key"]: row for row in taranto_rows}
+    taranto_urls = {row["source_url"] for row in taranto_rows}
+    if taranto_document.get("schema_version") != 1 or len(taranto_review) != len(taranto_rows):
+        raise ValueError("invalid reviewed Taranto winter programme")
+    permitted.update(taranto_urls)
     events = []
     keys = set()
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        taranto = taranto_review.get(production["key"])
+        if taranto is not None or url in taranto_urls:
+            if taranto is None or any(production.get(k) != v for k, v in taranto.items()):
+                raise ValueError("unreviewed Taranto production or showtimes")
         checked_2027 = reviewed_2027.get(production["key"])
         if checked_2027:
             if any(production.get(field) != checked_2027[field] for field in

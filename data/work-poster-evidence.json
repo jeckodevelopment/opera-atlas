@@ -414,6 +414,15 @@
       "credit": "Teatro Comunale Claudio Abbado di Ferrara, grafica ufficiale del programma 2027",
       "alt": "Grafica ufficiale del dittico Folk Songs e Procedura penale al Teatro Comunale di Ferrara",
       "kind": "official_original_work_artwork"
+    },
+    "oa-w-000160": {
+      "work_id": "oa-w-000160",
+      "kind": "official_production_image",
+      "image_url": "https://www.tarantoperafestival.it/wp/wp-content/uploads/2026/10/la-molinara.jpg",
+      "source_url": "https://www.tarantoperafestival.it/la-molinara/",
+      "alt": "Grafica ufficiale di La Molinara di Giovanni Paisiello al Teatro Orfeo",
+      "credit": "Taranto Opera Festival, grafica ufficiale della stagione invernale 2026/27",
+      "license": "© rispettivi titolari; immagine ufficiale del Taranto Opera Festival"
     }
   },
   "checks": {

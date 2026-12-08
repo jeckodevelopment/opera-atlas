@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "program_url": "https://www.tarantoperafestival.it/nuova-stagione/",
+  "ticket_sources": [
+    "https://www.diyticket.it/festivals/825/taranto-opera-festival-202627-stagione-invernale"
+  ],
+  "productions": [
+    {
+      "key": "taranto-winter-2026-27-boheme",
+      "title": "La bohème",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Orfeo",
+      "municipality": "Taranto",
+      "region": "Puglia",
+      "source_url": "https://www.tarantoperafestival.it/la-boheme/",
+      "dates": [
+        [
+          "2026-12-14",
+          "21:00"
+        ],
+        [
+          "2026-12-15",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "taranto-winter-2026-27-molinara",
+      "title": "La Molinara",
+      "composer": "Giovanni Paisiello",
+      "venue": "Teatro Orfeo",
+      "municipality": "Taranto",
+      "region": "Puglia",
+      "source_url": "https://www.tarantoperafestival.it/la-molinara/",
+      "dates": [
+        [
+          "2027-01-21",
+          "21:00"
+        ],
+        [
+          "2027-01-22",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "taranto-winter-2026-27-rigoletto",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Orfeo",
+      "municipality": "Taranto",
+      "region": "Puglia",
+      "source_url": "https://www.tarantoperafestival.it/rigoletto/",
+      "dates": [
+        [
+          "2027-03-15",
+          "21:00"
+        ],
+        [
+          "2027-03-16",
+          "16:00"
+        ]
+      ]
+    }
+  ]
+}

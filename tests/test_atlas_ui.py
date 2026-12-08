@@ -84,7 +84,10 @@ class AtlasInterfaceTests(unittest.TestCase):
         festivals = json.loads((ROOT / "public/catalog/v2/festival-index.json").read_text(encoding="utf-8"))["festivals"]
         identities = set()
         for festival in festivals:
-            self.assertRegex(festival["edition"], r"^20[0-9]{2}$")
+            if festival["festival_id"] == "taranto-opera-festival":
+                self.assertEqual(festival["edition"], "2026/27")
+            else:
+                self.assertRegex(festival["edition"], r"^20[0-9]{2}$")
             self.assertTrue(festival["staging_ids"], festival["id"])
             identity = (festival["festival_id"], festival["edition"])
             self.assertNotIn(identity, identities)
@@ -110,6 +113,10 @@ class AtlasInterfaceTests(unittest.TestCase):
     def test_festival_photos_are_venue_specific_and_attributed(self):
         festivals = json.loads((ROOT / "public/catalog/v2/festival-index.json").read_text(encoding="utf-8"))["festivals"]
         for festival in festivals:
+            if festival["festival_id"] == "taranto-opera-festival":
+                self.assertEqual(festival["photo_status"], "review_pending")
+                self.assertNotIn("photo_file", festival)
+                continue
             self.assertTrue(festival["photo_file"], festival["id"])
             self.assertTrue(festival["photo_alt"], festival["id"])
             self.assertTrue(festival["photo_credit"], festival["id"])
