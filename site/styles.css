@@ -271,7 +271,10 @@
 }
 
 /* Official Opera+ Atlas mark and legal reading experience */
-.brand-logo{display:block;width:auto;height:52px;max-width:100%;object-fit:contain;background:transparent;flex-shrink:0}
+.brand-lockup{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.brand-opera-logo,.brand-atlas-label{display:block;width:auto;flex-shrink:0}
+.brand-opera-logo{height:62px}
+.brand-atlas-label{height:38px}
 .site-header .brand{padding:0;min-width:0;flex-shrink:0}
 .footer-inner{display:flex;gap:8px 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
 .footer-inner strong{font-weight:700;color:inherit}
@@ -285,7 +288,8 @@
 .detail-related .staging-group:not(.theatre-production) h3 a{font:inherit!important;color:#171717!important;font-weight:500!important;text-decoration:none}
 .detail-related .staging-group:not(.theatre-production) h3 a:hover{text-decoration:underline}
 @media(max-width:700px){
-  .brand-logo{width:auto;height:42px}
+  .brand-opera-logo{height:51px}
+  .brand-atlas-label{height:32px}
   .site-header .brand{min-width:0}
   .header-inner{height:76px}
   .detail-related .staging-group:not(.theatre-production) h3{font-size:23px!important}

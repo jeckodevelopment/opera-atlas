@@ -24,7 +24,9 @@ FILES = frozenset((
     ".htaccess", "index.html", "detail.html", "directory.html", "in-scena.html",
     "privacy.html", "credits.html", "app.js", "detail.js",
     "directory.js", "in-scena.js", "in-scena.css", "festival-client.js", "image-client.js",
-    "catalog-client.js", "composer-client.js", "composer-profiles.json", "composer-local-media.json", "media-local-resolutions.json", "entities-local.json", "styles.css", "atlas-logo.svg", "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
+    "catalog-client.js", "composer-client.js", "composer-profiles.json", "composer-local-media.json", "media-local-resolutions.json", "entities-local.json", "styles.css",
+    "atlas-logo.svg", "operaplus-official-wordmark.png", "atlas-editorial-wordmark.svg",
+    "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
     "opera-stage.svg", "cover-jenufa.svg", "cover-nixon-in-china.svg", "performances.json", "work-synopses.json",
     "work-history.json", "theatre-profiles.json", "og-atlas.png", "sitemap.xml", "seo-routes.json"
 ))

@@ -1,4 +1,5 @@
 """Privacy-by-default, association identity, logo and editorial ordering."""
+import hashlib
 import json
 import re
 import unittest
@@ -20,33 +21,48 @@ class Parser(HTMLParser):
 
 class AtlasLegalBrandTests(unittest.TestCase):
     def test_logo_in_every_public_page(self):
-        logo=(SITE/"atlas-logo.svg").read_text()
-        self.assertNotIn('data:image/png;base64,',logo)
-        self.assertIn('viewBox="0 0 324 82"',logo)
-        css=(SITE/"styles.css").read_text()
-        self.assertIn('.brand-logo{display:block;width:auto;height:52px;max-width:100%;object-fit:contain;background:transparent;',css)
-        self.assertIn('.brand-logo{width:auto;height:42px}',css)
         from xml.etree import ElementTree
-        root=ElementTree.fromstring(logo)
+        from PIL import Image
+        from scripts.deploy_atlas import FILES
+
+        official=SITE/"operaplus-official-wordmark.png"
+        self.assertEqual(hashlib.sha256(official.read_bytes()).hexdigest(),
+                         "45977404177f681db0f42f9d86a56c31b9a23713982bc28be96c246205e5c334")
+        with Image.open(official) as image:
+            self.assertEqual((image.format,image.mode,image.size),("PNG","RGBA",(788,410)))
+
+        wordmark="atlas-editorial-wordmark.svg"
+        root=ElementTree.parse(SITE/wordmark).getroot()
         self.assertEqual(root.tag,"{http://www.w3.org/2000/svg}svg")
-        paths=root.findall(".//{http://www.w3.org/2000/svg}path")
-        self.assertGreaterEqual(len(paths),3)
-        self.assertEqual({p.get("fill") for p in paths},{"#fff8e8","#e4b452"})
+        self.assertEqual(root.get("viewBox"),"0 0 105 44")
         self.assertFalse(root.findall(".//{http://www.w3.org/2000/svg}image"))
+        paths=root.findall("{http://www.w3.org/2000/svg}path")
+        self.assertEqual(len(paths),2)
+        self.assertEqual(paths[0].get("stroke"),"#a87d55")
+        self.assertEqual(paths[1].get("fill"),"#fff8ea")
+        self.assertTrue({official.name,wordmark,"atlas-logo.svg"}.issubset(FILES))
+
+        css=(SITE/"styles.css").read_text()
+        for rule in (".brand-opera-logo{height:62px}",".brand-atlas-label{height:38px}",
+                     ".brand-opera-logo{height:51px}",".brand-atlas-label{height:32px}"):
+            self.assertIn(rule,css)
+
         for file in ("index.html","detail.html","directory.html","in-scena.html","credits.html","privacy.html"):
-            parsed=Parser()
-            parsed.feed((SITE/file).read_text())
-            brands=[x for x in parsed.images if x.get("src")=="./atlas-logo.svg"]
-            self.assertEqual(len(brands),1,file)
-            self.assertEqual((brands[0].get("width"),brands[0].get("height"),brands[0].get("alt")),("324","82","Opera+ Atlas"),file)
-        for file in ("index.html","detail.html","directory.html","credits.html","privacy.html"):
             html=(SITE/file).read_text()
             parsed=Parser()
             parsed.feed(html)
-            self.assertTrue(any(x.get("src")=="./atlas-logo.svg" for x in parsed.images),file)
-            self.assertIn("Associazione Opera+",html)
-            self.assertIn("97925160018",html)
-            self.assertIn("./privacy.html",parsed.links)
+            self.assertIn('<a href="./" class="brand" aria-label="Opera+ Atlas — homepage">',html,file)
+            self.assertIn('<span class="brand-lockup" aria-hidden="true">',html,file)
+            for asset,width,height in ((official.name,"788","410"),(wordmark,"105","44")):
+                images=[x for x in parsed.images if x.get("src")==f"./{asset}"]
+                self.assertEqual(len(images),1,file)
+                self.assertEqual((images[0].get("width"),images[0].get("height"),images[0].get("alt")),
+                                 (width,height,""),file)
+            if file!="in-scena.html":
+                self.assertIn("Associazione Opera+",html)
+                self.assertIn("97925160018",html)
+                self.assertIn("./privacy.html",parsed.links)
+
     def test_home_theatre_order_and_single_opera_theatre_heading(self):
         app=(SITE/"app.js").read_text()
         css=(SITE/"styles.css").read_text()

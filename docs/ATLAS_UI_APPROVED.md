@@ -223,3 +223,7 @@ Quando l'utente interviene manualmente su qualunque filtro, testo, date o ricerc
 Il concept essenziale approvato per Opera+ Atlas usa il lettering del marchio e la sola dicitura Atlas, senza elementi cartografici o cornici. La variante per lo sfondo chiaro del sito conserva il disegno e i dettagli dorati, con lettering Opera più scuro per leggibilità. Il PNG trasparente ritagliato è incorporato nel medesimo SVG locale già distribuito dal publisher (324 × 82 pixel). L'header mantiene l'altezza e la navigazione esistenti; il marchio è alto 52 CSS px su desktop e 42 su mobile, con larghezza intrinseca di circa 205 e 166 px rispettivamente. Dimensioni HTML allineate all'aspect ratio su homepage, directory, dettaglio, In scena, crediti e privacy. Nessuna richiesta esterna aggiuntiva.
 
 Collaudo visivo da effettuare sul sito pubblicato: desktop (in particolare MacBook Air), mobile, link alla homepage, contrasto e assenza di overflow del menu. L'Osservatorio non è modificato da questo intervento.
+
+## Firma editoriale nell’intestazione — 8 dicembre 2026
+
+La proposta 1 approvata sostituisce la ricostruzione del logo nell’intestazione: il PNG trasparente ufficiale fornito da Opera+ è servito senza modifiche, affiancato dalla dicitura Atlas in avorio e da un separatore oro vettoriali. Homepage, In scena, directory, schede, crediti e privacy condividono la stessa firma. Il nome accessibile e il collegamento alla homepage restano invariati. Il marchio precedente resta disponibile al suo URL storico. Nessuna modifica all’Osservatorio.
