@@ -62,12 +62,12 @@ def build(source:dict, registry:dict)->dict:
                 raise ValueError("unverified venue photo for 2027 calendar reconciliation")
         elif venue.get("photo_url") and venue["id"] == "oa-v-000079":
             if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_alt")) != (
-                "https://opera.plus/atlas/assets/images/media/d0214416ae8637593da0f105845341fe2f98d6faae66f27500fd3e84ac329d5f.webp",
-                "https://www.lavocedimaruggio.it/wp/taranto-1920-cinema-music-hall-rivista-mensile-del-varieta-e-della-cinematografia.html",
-                "Fotografia d’epoca riprodotta da La Voce di Maruggio; didascalia originale conservata",
-                "Fotografia storica della facciata del Teatro Orfeo di Taranto",
+                "https://opera.plus/atlas/assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp",
+                "https://www.tarantoperafestival.it/",
+                "Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",
+                "Interno del Teatro Orfeo di Taranto: palcoscenico, orchestra, platea e palchi",
             ):
-                raise ValueError("unverified historical Teatro Orfeo photograph")
+                raise ValueError("unverified Teatro Orfeo interior photograph")
         elif venue.get("photo_url"):
             # External images require reviewable HTTPS provenance, attribution
             # and a declared reuse license, never a bare hotlinked image.

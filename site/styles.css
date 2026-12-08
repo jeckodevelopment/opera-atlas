@@ -787,3 +787,14 @@ body[data-atlas-directory="compositori"] .directory-card:not(:has(.directory-ima
 @media(max-width:700px){.atlas-home .atlas-discovery-note{min-height:0;padding:14px 15px}}
 
 .atlas-composer-document-caption{font-size:.8rem;line-height:1.4;margin:.35rem 0;color:inherit}
+
+
+/* Keep the portrait-oriented Orfeo photo complete; other venue covers stay wide. */
+body[data-atlas-detail="venue"] #dettaglio .theatre-cover-figure .detail-image[data-orfeo-cover],
+body[data-atlas-directory="festival-detail"] .festival-cover-figure .detail-image[data-orfeo-cover]{
+  width:min(100%,520px);
+  height:auto;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:contain;
+}
