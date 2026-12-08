@@ -286,6 +286,21 @@ window.OperaAtlasImages=Object.freeze((()=>{
         fallbackSrc:null,sourceUrl:"https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
         credit:"Archivio Comune di Trento",license:"CC BY 4.0",kind:"verified_local_venue"};
     }
+    const reviewed2027 = {
+        "roma|Auditorium Parco della Musica Ennio Morricone": [
+            "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg",
+            "https://www.auditorium.com/it/storia-auditorium/"
+        ],
+        "udine|Teatro Nuovo Giovanni da Udine": [
+            "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg",
+            "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine"
+        ]
+    }[city+"|"+title];
+    if(reviewed2027 && external===reviewed2027[0] &&
+       event?.photo_source_url===reviewed2027[1] && event?.photo_credit){
+      return {src:external,alt:"Fotografia di "+title,sourceUrl:event.photo_source_url,
+        fallbackSrc:null,credit:event.photo_credit,license:event.photo_license||""};
+    }
     const verified=event?.photo_file || knownVenueFile;
     // Never infer a photographed building from its city. A city can host
     // multiple theatres, including distinct historic and temporary venues.

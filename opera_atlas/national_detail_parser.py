@@ -162,7 +162,10 @@ def parse_national_showtimes(html: str, *, source_key:str,url:str,
         for i,m in enumerate(matches):
             following=segment[m.end():matches[i+1].start() if i+1<len(matches) else len(segment)]
             if CANCELLED.search(following):raise ValueError("changed Parma schedule")
-            if REHEARSAL.search(following[:100]):continue
+            # "Biglietti per la prova aperta" is a generic notice after
+            # the last card, not part of that card's audience.
+            card_context=re.split(r"(?i)\bBiglietti\s+per\b",following,maxsplit=1)[0]
+            if REHEARSAL.search(card_context[:100]):continue
             _insert(dates,_date(m[1],m[2],year),f"{int(m[3]):02d}:{m[4]}")
     else:
         # Ticket cards omit the year. The official description supplies

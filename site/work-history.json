@@ -1464,6 +1464,51 @@
         "https://corago.unibo.it/opera/APC0003860",
         "https://www.teatrolafenice.it/en/event/tomaso-albinoni-pimpinone/"
       ]
+    },
+    "a-midsummer-night-s-dream": {
+      "librettist": "Benjamin Britten e Peter Pears, da William Shakespeare",
+      "premiere_year": 1960,
+      "premiere_venue": "Jubilee Hall",
+      "premiere_city": "Aldeburgh",
+      "sources": [
+        "https://www.brittenpearsarts.org/music/a-midsummer-nights-dream"
+      ]
+    },
+    "elektra": {
+      "librettist": "Hugo von Hofmannsthal",
+      "premiere_year": 1909,
+      "premiere_venue": "Hofoper",
+      "premiere_city": "Dresda",
+      "sources": [
+        "https://www.boosey.com/cr/music/Richard-Strauss-Elektra/7568"
+      ]
+    },
+    "il-giasone": {
+      "librettist": "Giacinto Andrea Cicognini",
+      "premiere_year": 1649,
+      "premiere_venue": "Teatro San Cassiano",
+      "premiere_city": "Venezia",
+      "sources": [
+        "https://corago.unibo.it/libretto/DRT0021349"
+      ]
+    },
+    "minotauro": {
+      "librettist": "René de Ceccatty e Giorgio Ferrara, da Friedrich Dürrenmatt",
+      "premiere_year": 2018,
+      "premiere_venue": "Teatro Nuovo Gian Carlo Menotti",
+      "premiere_city": "Spoleto",
+      "sources": [
+        "https://www.festivaldispoleto.com/eventi/minotauro"
+      ]
+    },
+    "procedura-penale": {
+      "librettist": "Dino Buzzati",
+      "premiere_year": 1959,
+      "premiere_venue": "Teatro di Villa Olmo",
+      "premiere_city": "Como",
+      "sources": [
+        "https://www.dinobuzzati.it/pag_la-musica/"
+      ]
     }
   },
   "works_by_id": {

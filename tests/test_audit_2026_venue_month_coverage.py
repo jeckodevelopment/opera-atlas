@@ -80,7 +80,10 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual(21,r["official_2026_opera_lead_venue_count"])
         self.assertEqual(0,r["official_unpublished_opera_lead_count"])
         self.assertEqual(0,r["official_lead_venues_with_zero_published"])
-        self.assertEqual(4,r["zero_published_venue_count"])
+        self.assertEqual(6,r["zero_published_venue_count"])
+        rows={v["venue"]:v for v in r["venue_audit_priorities"]}
+        for venue in ("Auditorium Parco della Musica Ennio Morricone", "Teatro Nuovo Giovanni da Udine"):
+            self.assertEqual(0,rows[venue]["official_verified_opera_lead_count"])
         sources={x["venue"]:x for x in r["venue_audit_priorities"]
                  if x["official_verified_opera_lead_count"]}
         self.assertEqual({"Teatro Sociale","Arena di Verona","Arena Sferisterio","Teatro Filarmonico","Gran Teatro Giacomo Puccini","Teatro Vittorio Emanuele","Teatro Lirico di Cagliari","Teatro Ponchielli","Teatro Coccia","Teatro del Giglio Giacomo Puccini","Teatro Sociale di Mantova","Teatro Dante Alighieri","Teatro Alfieri","Teatro all'Antica","Teatro Nazionale","Teatro Auditorium Manzoni","Teatro Ariosto","Teatro Comunale di Bolzano","Sanbàpolis","Teatro Antico di Taormina"},

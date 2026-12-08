@@ -368,6 +368,52 @@
       "alt": "Pagina originale del libretto di Pimpinone di Tomaso Albinoni e Pietro Pariati, Venezia 1708, inizio del primo intermezzo; non un manifesto dell'allestimento attuale.",
       "kind": "official_original_work_artwork",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000155": {
+      "work_id": "oa-w-000155",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "original_source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "image_url": "https://www.maggiofiorentino.com/uploads/SOGNO_B_per_sito_5828026efc.jpg",
+      "credit": "Maggio Musicale Fiorentino, grafica della produzione 2027",
+      "alt": "Grafica ufficiale del Maggio Musicale Fiorentino per A Midsummer Night’s Dream, 2027",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000156": {
+      "work_id": "oa-w-000156",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra",
+      "original_source_url": "https://www.maggiofiorentino.com/events/elektra",
+      "image_url": "https://www.maggiofiorentino.com/uploads/ELEKTRA_per_sito_67496263c9.jpg",
+      "credit": "Maggio Musicale Fiorentino, grafica della produzione 2027",
+      "alt": "Grafica ufficiale del Maggio Musicale Fiorentino per Elektra, 2027",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000157": {
+      "work_id": "oa-w-000157",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "original_source_url": "https://commons.wikimedia.org/wiki/File:Francsco_Cavalli_-_Giasone_-_picture_from_the_libretto_-_Venice_1649.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Francsco_Cavalli_-_Giasone_-_picture_from_the_libretto_-_Venice_1649.png",
+      "credit": "Incisione anonima del libretto veneziano, 1649; Wikimedia Commons",
+      "alt": "Incisione dal libretto veneziano del Giasone di Francesco Cavalli, 1649",
+      "kind": "official_original_work_artwork",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000158": {
+      "work_id": "oa-w-000158",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "original_source_url": "https://www.raicultura.it/musica/articoli/2019/02/Silvia-Colasanti--Il-Minotauro-4d90fff4-d8de-4d50-a529-ca5201d0fd58.html",
+      "image_url": "https://www.raicultura.it/dl/img/2019/02/28/1551349560173_4.jpg",
+      "credit": "Maria Laura Antonelli, foto di scena del Festival dei Due Mondi 2018, pubblicata da Rai Cultura",
+      "alt": "Il Minotauro tra i riflessi del labirinto, scena della produzione di Spoleto del 2018",
+      "kind": "official_original_work_artwork"
+    },
+    "oa-w-000159": {
+      "work_id": "oa-w-000159",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/",
+      "original_source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/",
+      "image_url": "https://www.teatrocomunaleferrara.it/wp-content/uploads/2026/07/procedura-penale.jpg",
+      "credit": "Teatro Comunale Claudio Abbado di Ferrara, grafica ufficiale del programma 2027",
+      "alt": "Grafica ufficiale del dittico Folk Songs e Procedura penale al Teatro Comunale di Ferrara",
+      "kind": "official_original_work_artwork"
     }
   },
   "checks": {

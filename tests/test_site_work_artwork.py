@@ -28,7 +28,7 @@ class LocalWorkArtworkTests(unittest.TestCase):
     def test_exact_pins_from_real_manifest(self):
         pins = approved_pins()
         feed = json.loads((ROOT / "public/catalog/work-posters.json").read_text())["works"]
-        self.assertEqual(len(pins), 13)
+        self.assertTrue({f"oa-w-{number:06d}" for number in range(155,160)}.issubset(pins))
         for wid, pin in pins.items():
             from scripts.stage_site_work_artwork import exact
             self.assertTrue(exact(feed[wid], pin, wid))

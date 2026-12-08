@@ -75,7 +75,7 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     if cutoff:
         text = text[:cutoff.start()]
     rx = re.compile(r"(?i)\b" + WEEKDAY + r"\s+(\d{1,2})\s+(" +
-                    MONTH_RE + r")\s+(20\d{2})\s+ore\s+([01]?\d|2[0-3])[.:]([0-5]\d)\b")
+                    MONTH_RE + r")\s+(20\d{2})\s+ore\s*([01]?\d|2[0-3])[.:]([0-5]\d)\b")
     dates = {}
     for match in rx.finditer(text):
         day, month, year, hour, minute = match.groups()

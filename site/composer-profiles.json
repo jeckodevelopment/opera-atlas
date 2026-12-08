@@ -81,7 +81,9 @@
     "oa-c-000078": "lucia-ronchetti",
     "oa-c-000079": "hans-werner-henze",
     "oa-c-000080": "tomaso-albinoni",
-    "oa-c-000081": "matteo-d-amico"
+    "oa-c-000081": "matteo-d-amico",
+    "oa-c-000082": "francesco-cavalli",
+    "oa-c-000083": "luciano-chailly"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1359,6 +1361,30 @@
         }
       ],
       "editorial_status": "source_review_pending"
+    },
+    "oa-c-000082": {
+      "years": "1602–1676",
+      "birth": "Crema",
+      "death": "Venezia",
+      "biography": "Nato Pietro Francesco Caletti, entrò giovanissimo nella cappella di San Marco a Venezia, dove conobbe il lavoro di Claudio Monteverdi. Fu organista e poi maestro della cappella. Per i teatri pubblici veneziani scrisse numerose opere, tra cui Il Giasone, uno dei titoli più rappresentati del Seicento italiano.",
+      "sources": [
+        {
+          "label": "Treccani",
+          "url": "https://www.treccani.it/enciclopedia/caletti-pietro-francesco-detto-cavalli/"
+        }
+      ]
+    },
+    "oa-c-000083": {
+      "years": "1920–2002",
+      "birth": "Ferrara",
+      "death": "Milano",
+      "biography": "Compositore, insegnante e direttore artistico, Chailly lavorò in teatro, alla radio e in televisione. Con Dino Buzzati sviluppò un sodalizio che portò a lavori come Ferrovia sopraelevata e Procedura penale. Scrisse anche balletti, musica da camera e opere sinfoniche; il suo archivio è custodito a Trento.",
+      "sources": [
+        {
+          "label": "Trentino Cultura, Archivio provinciale",
+          "url": "https://www.cultura.trentino.it/Luciano-Chailly/Biografia"
+        }
+      ]
     }
   }
 }

@@ -26,7 +26,7 @@ SOURCE="maggio-fiorentino-calendar-2027"
 ORIGIN="https://www.maggiofiorentino.com/"
 VENUE_LABEL="Teatro del Maggio - Sala Grande"
 VENUE="Teatro del Maggio Musicale Fiorentino"
-VENUES={VENUE_LABEL:VENUE,"Teatro Goldoni":"Teatro Goldoni"}
+VENUES={VENUE_LABEL:VENUE,"Cavea del Teatro del Maggio":VENUE,"Teatro Goldoni":"Teatro Goldoni"}
 HEALTH=ROOT/"data"/"maggio-calendar-health.json"
 MONTHS={"january":1,"february":2,"march":3,"april":4,"may":5,"june":6,
         "july":7,"august":8,"september":9,"october":10,"november":11,"december":12,
@@ -37,7 +37,7 @@ DAYWORDS={"monday","tuesday","wednesday","thursday","friday","saturday","sunday"
 CARD=re.compile(
     r"^Opera\s+([0-3]?\d)\s+([A-Za-zÀ-ÿ]+)\s+([A-Za-zÀ-ÿ]+)\s+"
     r"([01]?\d|2[0-3]):([0-5]\d)\s+"
-    r"(Teatro del Maggio\s*-\s*Sala Grande|Teatro Goldoni)\s+(.+)$",re.I)
+    r"(Teatro del Maggio\s*-\s*Sala Grande|Cavea del Teatro del Maggio|Teatro Goldoni)\s+(.+)$",re.I)
 
 class Anchors(HTMLParser):
     def __init__(self):
@@ -63,7 +63,7 @@ def month_url(year:int,month:int)->str:
     return f"{ORIGIN}calendario/{year}/{month:02d}/opera"
 
 def months_from(today:date,*,count:int=8)->list[str]:
-    if not 1<=count<=12:raise ValueError("invalid bounded month count")
+    if not 1<=count<=13:raise ValueError("invalid bounded month count")
     return [month_url((today.year*12+today.month-1+i)//12,
                       (today.year*12+today.month-1+i)%12+1)
             for i in range(count)]
@@ -240,7 +240,7 @@ def combine_independent_productions(candidates:dict,evidence:dict,observations:l
 
 
 def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
-         horizon:int=12):
+         horizon:int=13):
     config=json.loads(CONFIG.read_text(encoding="utf-8"))
     source=next(x for x in validate_config(config) if x["key"]==SOURCE)
     if source["access_status"]!="approved":

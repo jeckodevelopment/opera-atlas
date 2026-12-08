@@ -877,6 +877,36 @@
       "photo_source_url": "https://commons.wikimedia.org/wiki/File:Circus_Maximus_-_panorama_view.jpg",
       "photo_credit": "Peter Clarke, Wikimedia Commons — CC BY-SA 3.0",
       "photo_license": "CC BY-SA 3.0"
+    },
+    "Roma|Auditorium Parco della Musica Ennio Morricone": {
+      "city": "Roma",
+      "name": "Auditorium Parco della Musica Ennio Morricone",
+      "address": "Viale Pietro de Coubertin, 30",
+      "description": "Il complesso musicale del Flaminio è sede dell’Accademia Nazionale di Santa Cecilia.",
+      "website": "https://www.auditorium.com/",
+      "history": "Progettato da Renzo Piano, il complesso aprì nel 2002. Le sale Petrassi e Sinopoli furono inaugurate in aprile; la Sala Santa Cecilia seguì in dicembre. Le tre sale e la cavea fanno parte di un unico auditorium, oggi intitolato a Ennio Morricone.",
+      "photo_status": "verified",
+      "photo_url": "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg",
+      "photo_source_url": "https://www.auditorium.com/it/storia-auditorium/",
+      "photo_credit": "Fondazione Musica per Roma, immagine del sito ufficiale",
+      "photo_license": "Diritti non specificati; immagine servita dal sito ufficiale",
+      "source": "https://www.auditorium.com/it/storia-auditorium/",
+      "opening_year": 2002
+    },
+    "Udine|Teatro Nuovo Giovanni da Udine": {
+      "city": "Udine",
+      "name": "Teatro Nuovo Giovanni da Udine",
+      "address": "Via Trento, 4",
+      "description": "La sala cittadina ospita la stagione di prosa, musica, lirica e danza.",
+      "website": "https://www.teatroudine.it/",
+      "history": "Inaugurato nel 1997, il teatro è di proprietà del Comune di Udine ed è intitolato all’artista rinascimentale Giovanni da Udine. L’edificio ospita la stagione della fondazione teatrale e, dal 1999, il Far East Film Festival.",
+      "photo_status": "verified",
+      "photo_url": "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg",
+      "photo_source_url": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
+      "photo_credit": "teatroudine.it, via Comune di Udine",
+      "photo_license": "CC BY 4.0",
+      "source": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
+      "opening_year": 1997
     }
   }
 }

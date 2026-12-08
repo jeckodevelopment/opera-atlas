@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "productions": [
+    {
+      "key": "reviewed-gap-2027-mag-midsummer",
+      "title": "A Midsummer Night’s Dream",
+      "composer": "Benjamin Britten",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "dates": [
+        [
+          "2027-04-18",
+          "17:00"
+        ],
+        [
+          "2027-04-24",
+          "15:30"
+        ],
+        [
+          "2027-04-28",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-mag-elektra",
+      "title": "Elektra",
+      "composer": "Richard Strauss",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra",
+      "dates": [
+        [
+          "2027-06-20",
+          "17:00"
+        ],
+        [
+          "2027-06-23",
+          "20:00"
+        ],
+        [
+          "2027-06-26",
+          "15:30"
+        ],
+        [
+          "2027-06-28",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-mag-tosca-cavea",
+      "title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "dates": [
+        [
+          "2027-07-22",
+          "21:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-mag-don-giovanni",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro del Maggio Musicale Fiorentino",
+      "municipality": "Firenze",
+      "region": "Toscana",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "dates": [
+        [
+          "2027-12-03",
+          "20:00"
+        ],
+        [
+          "2027-12-05",
+          "15:30"
+        ],
+        [
+          "2027-12-07",
+          "20:00"
+        ],
+        [
+          "2027-12-09",
+          "20:00"
+        ],
+        [
+          "2027-12-11",
+          "18:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-monteverdi-giasone",
+      "title": "Il Giasone",
+      "composer": "Francesco Cavalli",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "dates": [
+        [
+          "2027-06-11",
+          "20:00"
+        ],
+        [
+          "2027-06-20",
+          "17:00"
+        ]
+      ],
+      "additional_source_urls": [
+        "https://www.monteverdifestivalcremona.it/wp-content/uploads/MVF27_Programma-Conferenza-Stampa.pdf"
+      ]
+    },
+    {
+      "key": "reviewed-gap-2027-monteverdi-ulisse",
+      "title": "Il ritorno di Ulisse in patria",
+      "composer": "Claudio Monteverdi",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "dates": [
+        [
+          "2027-06-13",
+          "17:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-monteverdi-minotauro",
+      "title": "Minotauro",
+      "composer": "Silvia Colasanti",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "dates": [
+        [
+          "2027-06-19",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-ferrara-procedura-penale",
+      "title": "Procedura penale",
+      "composer": "Luciano Chailly",
+      "venue": "Teatro Comunale Claudio Abbado",
+      "municipality": "Ferrara",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/folk-songs-e-procedura-penale/",
+      "dates": [
+        [
+          "2027-05-29",
+          "16:00"
+        ],
+        [
+          "2027-05-29",
+          "21:00"
+        ],
+        [
+          "2027-05-30",
+          "16:00"
+        ],
+        [
+          "2027-05-30",
+          "21:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-santa-cecilia-pagliacci",
+      "title": "Pagliacci",
+      "composer": "Ruggero Leoncavallo",
+      "venue": "Auditorium Parco della Musica Ennio Morricone",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "source_url": "https://santacecilia.it/en/concerto/daniel-harding-leoncavallo-pagliacci/",
+      "dates": [
+        [
+          "2027-05-13",
+          "19:30"
+        ],
+        [
+          "2027-05-15",
+          "18:00"
+        ],
+        [
+          "2027-05-17",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-udine-don-giovanni",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Nuovo Giovanni da Udine",
+      "municipality": "Udine",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-27/",
+      "dates": [
+        [
+          "2027-02-27",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": [
+        "https://www.teatroudine.it/biglietteria/abbonamenti/",
+        "https://www.teatroudine.it/education/biglietti-di-classe-2026-27/"
+      ]
+    },
+    {
+      "key": "reviewed-gap-2027-udine-aida",
+      "title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Nuovo Giovanni da Udine",
+      "municipality": "Udine",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-22/",
+      "dates": [
+        [
+          "2027-05-22",
+          "20:00"
+        ]
+      ],
+      "additional_source_urls": [
+        "https://www.teatroudine.it/biglietteria/abbonamenti/",
+        "https://www.teatroudine.it/education/biglietti-di-classe-2026-27/"
+      ]
+    },
+    {
+      "key": "reviewed-gap-2027-haydn-boheme",
+      "title": "La bohème",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Comunale di Bolzano",
+      "municipality": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "source_url": "https://www.haydn.it/eventi/la-boheme-5",
+      "dates": [
+        [
+          "2027-04-16",
+          "20:00"
+        ],
+        [
+          "2027-04-18",
+          "16:00"
+        ]
+      ],
+      "additional_source_urls": [
+        "https://www.haydn.it/eventi/la-boheme-6"
+      ]
+    },
+    {
+      "key": "reviewed-gap-2027-parma-veleno",
+      "title": "Veleno",
+      "composer": "Gaia Aloisi",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "source_url": "https://teatroregioparma.it/spettacolo/veleno/",
+      "dates": [
+        [
+          "2027-05-14",
+          "20:00"
+        ],
+        [
+          "2027-05-15",
+          "15:30"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "auto-808c1bd6d5fa592d",
+      "title": "Boris Godunov",
+      "composer": "Modest Petrovič Musorgskij",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "source_url": "https://teatroregioparma.it/spettacolo/boris-godunov/",
+      "dates": [
+        [
+          "2027-01-30",
+          "17:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "auto-129b5be3f35d5762",
+      "title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Lirico Giuseppe Verdi",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/",
+      "dates": [
+        [
+          "2027-05-09",
+          "16:00"
+        ],
+        [
+          "2027-05-15",
+          "16:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "auto-2ab0ba26f1806086",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Lirico Giuseppe Verdi",
+      "municipality": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/",
+      "dates": [
+        [
+          "2027-06-19",
+          "16:00"
+        ]
+      ],
+      "additional_source_urls": []
+    },
+    {
+      "key": "reviewed-gap-2027-treviso-cappello",
+      "title": "Il cappello di paglia di Firenze",
+      "composer": "Nino Rota",
+      "venue": "Teatro Comunale Mario del Monaco",
+      "municipality": "Treviso",
+      "region": "Veneto",
+      "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27",
+      "dates": [
+        [
+          "2027-03-05",
+          "20:00"
+        ],
+        [
+          "2027-03-07",
+          "16:00"
+        ]
+      ],
+      "additional_source_urls": []
+    }
+  ],
+  "excluded": [
+    {
+      "venue": "Teatro Nuovo Giovanni da Udine",
+      "reason": "matinées riservate alle scuole",
+      "source_url": "https://www.teatroudine.it/education/biglietti-di-classe-2026-27/",
+      "dates": [
+        [
+          "2027-02-26",
+          "10:00"
+        ],
+        [
+          "2027-05-21",
+          "10:00"
+        ]
+      ]
+    }
+  ]
+}
