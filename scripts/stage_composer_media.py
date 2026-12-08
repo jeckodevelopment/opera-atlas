@@ -25,6 +25,8 @@ def stage(destination, archive):
     stage_institutional(destination, registry)
     stage_piscitello_cover(destination, registry)
     stage_damico_portrait(destination, registry)
+    for cid, record in REVIEWED_PROFILE_MEDIA.items():
+        stage_reviewed_profile_media(destination, registry, cid, record)
     (destination / "composer-local-media.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
 
 
@@ -77,6 +79,80 @@ def stage_damico_portrait(destination, registry, *, download=None):
         "credit": "Sito ufficiale di Matteo D’Amico — fotografo non indicato.",
         "license": "Uso editoriale su Opera+ Atlas; nessuna licenza aperta dichiarata",
         "license_url": DAMICO_PORTRAIT_PROVENANCE, "alt": "Ritratto di Matteo D’Amico",
+        "modifications": "Ridimensionamento senza ritaglio e conversione WebP.",
+    }
+
+
+
+# Only individually reviewed and checksum-pinned assets reach these profiles.
+# They are staged on Atlas, not exported as generally reusable portraits.
+REVIEWED_PROFILE_MEDIA = {
+    # No reliable likeness of Cavalli is known; this is a document, not a portrait.
+    "oa-c-000082": {
+        "original_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/8/8a/"
+            "Cavalli_-_Egisto_-_title_page_of_the_libretto%2C_Venice_1643.jpg"
+        ),
+        "original_sha256": "92deab6156399452c89dceb730a6474a2899f1ac711393267bbc9e9955a7f6de",
+        "source_url": (
+            "https://commons.wikimedia.org/wiki/"
+            "File:Cavalli_-_Egisto_-_title_page_of_the_libretto,_Venice_1643.jpg"
+        ),
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "license": "Pubblico dominio",
+        "author": "Giovanni Faustini, librettista",
+        "credit": "Library of Congress, Music Division, Albert Schatz Collection (musschatz.19860)",
+        "alt": "Frontespizio del libretto dell’Egisto, opera di Francesco Cavalli, Venezia 1643",
+        "media_kind": "archival_document",
+    },
+    "oa-c-000083": {
+        "original_url": (
+            "https://www.ufficiostampa.provincia.tn.it/var/002/storage/images/media/"
+            "immagini-comunicati-stampa/luciano-chailly-archivio-provinciale-di-trento-image/"
+            "3717313-1-ita-IT/Luciano-Chailly-Archivio-provinciale-di-Trento_imagefullwide.jpg"
+        ),
+        "original_sha256": "fe4c6918d652a39b26c02b9cac7e785c6dbf518cc17f98230f710c07d1c294f3",
+        "source_url": (
+            "https://www.ufficiostampa.provincia.tn.it/Comunicati/"
+            "Il-respiro-della-musica-l-opera-di-Luciano-Chailly-attraverso-il-suo-archivio"
+        ),
+        "license_url": "https://www.provincia.tn.it/Informative/Note-legali-e-crediti",
+        "license": "Uso editoriale su Opera+ Atlas; nessuna licenza dichiarata per la singola foto",
+        "author": "Fotografo non indicato dalla fonte",
+        "credit": "Foto Archivio provinciale di Trento, Ufficio Stampa della Provincia autonoma di Trento",
+        "alt": "Luciano Chailly in una foto dell’Archivio provinciale di Trento",
+        "media_kind": "portrait",
+    },
+}
+
+
+def stage_reviewed_profile_media(destination, registry, cid, record, *, download=None):
+    """Build local WebP from an exact reviewed public HTTPS source."""
+    from urllib.parse import urlsplit
+    from scripts.stage_atlas_media import MAX_BYTES, raster_extension, read_remote
+    from scripts.prepare_atlas_media import optimize
+
+    if cid in registry["portraits"]:
+        return
+    url = record["original_url"]
+    target_url = urlsplit(url)
+    if (target_url.scheme != "https" or not target_url.hostname
+            or target_url.port or target_url.username or target_url.password):
+        raise ValueError("Invalid reviewed profile media URL")
+    data, mime = (download or read_remote)(url, {target_url.hostname}, MAX_BYTES,
+                                          {"image/jpeg", "image/png", "image/webp"})
+    if hashlib.sha256(data).hexdigest() != record["original_sha256"]:
+        raise ValueError("Reviewed profile media checksum mismatch")
+    payload, width, height = optimize(data, raster_extension(data, mime))
+    checksum = hashlib.sha256(payload).hexdigest()
+    relative = f"assets/images/media/{checksum}.webp"
+    target = destination / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    path = "/atlas/" + relative
+    registry["portraits"][cid] = {
+        **record, "url": path, "path": path, "sha256": checksum, "bytes": len(payload),
+        "width": width, "height": height, "extension": "webp", "usage_scope": "site_only",
         "modifications": "Ridimensionamento senza ritaglio e conversione WebP.",
     }
 
