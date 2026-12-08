@@ -50,13 +50,11 @@ class FullTheatreProfileTests(unittest.TestCase):
 
     def test_all_active_venues_have_individual_illustrations_and_credits(self):
         photos=[v for v in self.directory if v.get("photo_file")]
-        # New venue identity and schedule are verified; its photo remains
-        # explicitly pending rather than using a misattributed picture.
+        # The Orfeo has an independently sourced history; no venue photo is
+        # published until a photograph of the physical theatre is cleared.
         pending=[v for v in self.directory if v.get("photo_status")=="review_pending"]
-        # Newly verified Tonino Pardo has no independently licensed photo yet.
-        # Never substitute an image from a different physical theatre.
-        self.assertEqual(pending,[])
-        self.assertEqual(len(photos),len(self.directory)-5)
+        self.assertEqual({v["name"] for v in pending},{"Teatro Orfeo"})
+        self.assertEqual(len(photos),len(self.directory)-len(pending)-5)
         external=[v for v in self.directory if v.get("photo_url")]
         self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine"})

@@ -1509,6 +1509,15 @@
       "sources": [
         "https://www.dinobuzzati.it/pag_la-musica/"
       ]
+    },
+    "la-molinara": {
+      "librettist": "Giuseppe Palomba",
+      "premiere_year": 1788,
+      "premiere_venue": "Teatro dei Fiorentini",
+      "premiere_city": "Napoli",
+      "sources": [
+        "https://corago.unibo.it/opera/7A00317742"
+      ]
     }
   },
   "works_by_id": {

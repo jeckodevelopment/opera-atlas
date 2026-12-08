@@ -907,6 +907,16 @@
       "photo_license": "CC BY 4.0",
       "source": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
       "opening_year": 1997
+    },
+    "Taranto|Teatro Orfeo": {
+      "city": "Taranto",
+      "name": "Teatro Orfeo",
+      "address": "Via Pitagora, Taranto",
+      "description": "Cinema e teatro nel centro di Taranto, sede della stagione lirica invernale del Taranto Opera Festival.",
+      "history": "Attivo dal 1915, l’Orfeo unisce cinema e spettacolo dal vivo. Oggi la sala di via Pitagora alterna film, prosa e concerti; il Taranto Opera Festival vi presenta anche le produzioni liriche della stagione invernale.",
+      "website": "https://www.teatrorfeo.it/",
+      "source": "https://www.teatrorfeo.it/",
+      "opening_year": 1915
     }
   }
 }

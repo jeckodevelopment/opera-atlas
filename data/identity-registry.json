@@ -1025,6 +1025,12 @@
       "slug": "procedura-penale",
       "title": "Procedura penale",
       "composer": "Luciano Chailly"
+    },
+    "la molinara|giovanni paisiello": {
+      "id": "oa-w-000160",
+      "title": "La Molinara",
+      "composer": "Giovanni Paisiello",
+      "slug": "la-molinara"
     }
   },
   "venues": {
@@ -1636,6 +1642,14 @@
       "name": "Teatro Nuovo Giovanni da Udine",
       "city": "Udine",
       "region": "Friuli-Venezia Giulia"
+    },
+    "Taranto|Teatro Orfeo": {
+      "id": "oa-v-000079",
+      "name": "Teatro Orfeo",
+      "city": "Taranto",
+      "region": "Puglia",
+      "slug": "teatro-orfeo",
+      "city_slug": "taranto"
     }
   },
   "stagings": {
@@ -4748,6 +4762,30 @@
       "slug": "il-cappello-di-paglia-di-firenze",
       "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27",
       "season": "2027"
+    },
+    "taranto-winter-2026-27-boheme": {
+      "id": "oa-s-000398",
+      "work_id": "oa-w-000024",
+      "venue_id": "oa-v-000079",
+      "slug": "la-boheme",
+      "source_url": "https://www.tarantoperafestival.it/la-boheme/",
+      "season": "2026/27"
+    },
+    "taranto-winter-2026-27-molinara": {
+      "id": "oa-s-000399",
+      "work_id": "oa-w-000160",
+      "venue_id": "oa-v-000079",
+      "slug": "la-molinara",
+      "source_url": "https://www.tarantoperafestival.it/la-molinara/",
+      "season": "2026/27"
+    },
+    "taranto-winter-2026-27-rigoletto": {
+      "id": "oa-s-000400",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000079",
+      "slug": "rigoletto",
+      "source_url": "https://www.tarantoperafestival.it/rigoletto/",
+      "season": "2026/27"
     }
   },
   "performances": {
@@ -13771,6 +13809,42 @@
       "staging_id": "oa-s-000397",
       "original_date": "2027-03-07",
       "source_url": "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27"
+    },
+    "taranto-winter-2026-27-boheme|2026-12-14": {
+      "id": "oa-r-001561",
+      "staging_id": "oa-s-000398",
+      "original_date": "2026-12-14",
+      "source_url": "https://www.tarantoperafestival.it/la-boheme/"
+    },
+    "taranto-winter-2026-27-boheme|2026-12-15": {
+      "id": "oa-r-001562",
+      "staging_id": "oa-s-000398",
+      "original_date": "2026-12-15",
+      "source_url": "https://www.tarantoperafestival.it/la-boheme/"
+    },
+    "taranto-winter-2026-27-molinara|2027-01-21": {
+      "id": "oa-r-001563",
+      "staging_id": "oa-s-000399",
+      "original_date": "2027-01-21",
+      "source_url": "https://www.tarantoperafestival.it/la-molinara/"
+    },
+    "taranto-winter-2026-27-molinara|2027-01-22": {
+      "id": "oa-r-001564",
+      "staging_id": "oa-s-000399",
+      "original_date": "2027-01-22",
+      "source_url": "https://www.tarantoperafestival.it/la-molinara/"
+    },
+    "taranto-winter-2026-27-rigoletto|2027-03-15": {
+      "id": "oa-r-001565",
+      "staging_id": "oa-s-000400",
+      "original_date": "2027-03-15",
+      "source_url": "https://www.tarantoperafestival.it/rigoletto/"
+    },
+    "taranto-winter-2026-27-rigoletto|2027-03-16": {
+      "id": "oa-r-001566",
+      "staging_id": "oa-s-000400",
+      "original_date": "2027-03-16",
+      "source_url": "https://www.tarantoperafestival.it/rigoletto/"
     }
   },
   "reserved_works": {

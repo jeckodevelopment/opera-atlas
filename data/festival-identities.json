@@ -120,6 +120,15 @@
       "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Antico_di_Taormina.jpg",
       "photo_credit": "Maria Iaria — Wikimedia Commons, CC BY-SA 4.0",
       "photo_alt": "Teatro Antico di Taormina, una delle sedi del festival"
+    },
+    {
+      "id": "taranto-opera-festival",
+      "name": "Taranto Opera Festival",
+      "city": "Taranto",
+      "region": "Puglia",
+      "description": "Il festival porta l’opera in scena a Taranto, con titoli di repertorio e riscoperte legate alla tradizione musicale della città.",
+      "official_url": "https://www.tarantoperafestival.it/",
+      "photo_status": "review_pending"
     }
   ]
 }

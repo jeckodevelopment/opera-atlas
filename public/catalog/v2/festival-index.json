@@ -222,6 +222,22 @@
       "photo_alt": "Teatro Gioachino Rossini, sede del Rossini Opera Festival"
     },
     {
+      "id": "taranto-opera-festival-2026-27",
+      "name": "Taranto Opera Festival",
+      "city": "Taranto",
+      "region": "Puglia",
+      "description": "Il festival porta l’opera in scena a Taranto, con titoli di repertorio e riscoperte legate alla tradizione musicale della città.",
+      "official_url": "https://www.tarantoperafestival.it/nuova-stagione/",
+      "festival_id": "taranto-opera-festival",
+      "edition": "2026/27",
+      "staging_ids": [
+        "oa-s-000398",
+        "oa-s-000399",
+        "oa-s-000400"
+      ],
+      "photo_status": "review_pending"
+    },
+    {
       "id": "vicenza-in-lirica-2026",
       "name": "Vicenza in Lirica",
       "edition": "2026",
