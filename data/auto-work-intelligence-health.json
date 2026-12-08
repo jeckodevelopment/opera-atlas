@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08T01:08:15+00:00",
+  "checked_at": "2026-12-08T01:10:33+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -253,6 +253,13 @@
       "work_id": "oa-w-000086",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-signor-bruschino/"
+    },
+    {
+      "candidate_id": "oa-index-1f3de3e83ac863028cfc",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000155",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
     },
     {
       "candidate_id": "oa-index-1faca6ee4cc8b6487c57",
@@ -787,6 +794,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/simon-boccanegra"
     },
     {
+      "candidate_id": "oa-index-7de0cd81bf37585b0f38",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000022",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea"
+    },
+    {
       "candidate_id": "oa-index-7ec9d774a82a64ecaa73",
       "status": "already_catalogued",
       "work_id": "oa-w-000018",
@@ -960,6 +974,13 @@
       "work_id": "oa-w-000071",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/don-carlos/"
+    },
+    {
+      "candidate_id": "oa-index-8d838795bda310294dff",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000156",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/elektra"
     },
     {
       "candidate_id": "oa-index-8e417ad6e506eaf0929d",
@@ -1331,6 +1352,13 @@
       "work_id": "oa-w-000086",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-signor-bruschino/"
+    },
+    {
+      "candidate_id": "oa-index-c81795993ba210d01bae",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000023",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
     },
     {
       "candidate_id": "oa-index-cc0051e23e563b2a9b20",
