@@ -37,8 +37,8 @@ class AtlasRedesignTests(unittest.TestCase):
         self.assertIn("--atlas-bordeaux:#400e19",css)
         self.assertIn(".atlas-home .atlas-home-hero",css)
         self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))",css)
-        self.assertIn("width:auto;height:52px",css)
-        self.assertIn("width:auto;height:42px",css)
+        self.assertIn(".brand-lockup{display:inline-flex;align-items:center",css)
+        self.assertIn(".brand-opera-logo,.brand-atlas-label{display:block;width:auto",css)
 
     @unittest.skipUnless(shutil.which("node"),"Node.js unavailable")
     def test_future_inventory_counts_dates_statuses_coproductions_and_programs(self):
