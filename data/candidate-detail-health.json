@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T20:54:35+00:00",
+  "checked_at": "2026-12-09T22:27:29+00:00",
   "scope": "national",
-  "attempted": 31,
+  "attempted": 29,
   "outcomes": [
     {
-      "candidate_id": "oa-index-e306b0bead90595f9dad",
+      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -19,7 +19,7 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
+      "candidate_id": "oa-index-e831cbf742e2f848f44b",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -34,17 +34,7 @@
       "rows": 8
     },
     {
-      "candidate_id": "oa-index-e5301e900e7fefdfd2a5",
-      "outcome": "verified_other_season",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-9c8f948971aebfd24d5e",
-      "outcome": "verified_other_season",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-d1c1b3127d4e683424be",
+      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -65,36 +55,9 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:official Pisa event title missing",
-        "authority_work:no_evidence",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e831cbf742e2f848f44b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
       "candidate_id": "oa-index-f4226333be6c3f44d995",
       "outcome": "facts_found",
       "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:official Pisa event title missing",
-        "authority_work:no_evidence",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
     },
     {
       "candidate_id": "oa-index-535b054411d3b3c9ea01",
@@ -129,15 +92,6 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -165,9 +119,18 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
+      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
       "outcome": "facts_found",
       "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-e306b0bead90595f9dad",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Cosenza event is not a verified opera"
+      ],
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-f7ff40a261425be67b36",
@@ -214,6 +177,34 @@
       "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
       "outcome": "facts_found",
       "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-d1c1b3127d4e683424be",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:official Pisa event title missing",
+        "authority_work:no_evidence",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:official Pisa event title missing",
+        "authority_work:no_evidence",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
+      "outcome": "facts_found",
+      "rows": 1
     }
-  ]
+  ],
+  "reused_in_run": 0
 }
