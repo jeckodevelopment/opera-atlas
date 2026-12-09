@@ -1,6 +1,6 @@
 {
-  "api_errors": 0,
-  "attempted": 18,
+  "api_errors": 5,
+  "attempted": 11,
   "identities": {
     "oa-c-000001": {
       "name": "Alberto Franchetti",
@@ -277,24 +277,24 @@
   },
   "last_attempted": {
     "oa-c-000001": "2026-11-24T22:54:19.734589+00:00",
-    "oa-c-000002": "2026-12-08T18:41:18.969576+00:00",
+    "oa-c-000002": "2026-12-09T21:16:48.157535+00:00",
     "oa-c-000003": "2026-11-25T07:05:49.536331+00:00",
     "oa-c-000004": "2026-11-25T07:42:19.315992+00:00",
     "oa-c-000005": "2026-11-24T23:10:17.893512+00:00",
     "oa-c-000006": "2026-11-25T07:05:04.132535+00:00",
     "oa-c-000007": "2026-11-24T23:16:57.618551+00:00",
-    "oa-c-000008": "2026-12-08T18:41:19.747868+00:00",
+    "oa-c-000008": "2026-12-09T21:16:55.976909+00:00",
     "oa-c-000009": "2026-11-24T23:17:14.234058+00:00",
     "oa-c-000010": "2026-11-24T23:17:22.289168+00:00",
     "oa-c-000011": "2026-11-25T07:05:07.624177+00:00",
-    "oa-c-000012": "2026-12-08T18:41:21.256660+00:00",
+    "oa-c-000012": "2026-12-09T21:17:03.694829+00:00",
     "oa-c-000013": "2026-11-24T23:17:45.564893+00:00",
     "oa-c-000014": "2026-11-24T23:17:53.488883+00:00",
     "oa-c-000015": "2026-11-24T23:18:01.559880+00:00",
-    "oa-c-000016": "2026-12-08T18:41:22.015073+00:00",
+    "oa-c-000016": "2026-12-09T21:17:11.440188+00:00",
     "oa-c-000017": "2026-11-25T07:05:12.025427+00:00",
-    "oa-c-000018": "2026-12-08T18:41:23.575470+00:00",
-    "oa-c-000019": "2026-12-08T18:41:25.172025+00:00",
+    "oa-c-000018": "2026-12-09T21:17:19.185425+00:00",
+    "oa-c-000019": "2026-12-09T21:17:26.916591+00:00",
     "oa-c-000020": "2026-11-24T23:18:40.827376+00:00",
     "oa-c-000021": "2026-11-24T23:18:48.758150+00:00",
     "oa-c-000022": "2026-11-24T23:18:56.725818+00:00",
@@ -332,7 +332,7 @@
     "oa-c-000054": "2026-11-24T22:53:52.220005+00:00",
     "oa-c-000055": "2026-11-24T23:22:12.435293+00:00",
     "oa-c-000056": "2026-11-24T23:22:13.565813+00:00",
-    "oa-c-000057": "2026-12-08T18:41:15.810917+00:00",
+    "oa-c-000057": "2026-12-09T21:16:24.811858+00:00",
     "oa-c-000058": "2026-11-25T07:42:41.903804+00:00",
     "oa-c-000059": "2026-11-25T07:05:38.774595+00:00",
     "oa-c-000060": "2026-11-24T23:22:19.447451+00:00",
@@ -340,21 +340,21 @@
     "oa-c-000062": "2026-11-24T23:22:22.018344+00:00",
     "oa-c-000063": "2026-11-24T23:22:23.209545+00:00",
     "oa-c-000064": "2026-11-24T23:22:24.484829+00:00",
-    "oa-c-000065": "2026-12-08T18:41:16.585536+00:00",
+    "oa-c-000065": "2026-12-09T21:16:32.578755+00:00",
     "oa-c-000066": "2026-11-24T23:11:22.611233+00:00",
     "oa-c-000067": "2026-11-25T07:42:47.198071+00:00",
     "oa-c-000068": "2026-11-24T23:11:24.450481+00:00",
     "oa-c-000069": "2026-11-24T23:11:25.373260+00:00",
     "oa-c-000070": "2026-11-24T23:22:28.898736+00:00",
-    "oa-c-000071": "2026-12-08T18:41:18.164413+00:00",
-    "oa-c-000072": "2026-12-08T18:41:15.019510+00:00",
+    "oa-c-000071": "2026-12-09T21:16:40.325324+00:00",
+    "oa-c-000072": "2026-12-09T21:16:17.043364+00:00",
     "oa-c-000073": "2026-12-07T22:56:18.261919+00:00",
-    "oa-c-000081": "2026-12-08T18:41:13.998758+00:00",
+    "oa-c-000081": "2026-12-09T21:16:09.222320+00:00",
     "oa-c-000082": "2026-12-08T18:41:26.711920+00:00",
     "oa-c-000083": "2026-12-08T18:41:29.013865+00:00"
   },
   "schema_version": 1,
-  "status": "completed",
+  "status": "partial",
   "total": 83,
   "unresolved": {
     "oa-c-000002": {
@@ -364,8 +364,9 @@
     },
     "oa-c-000008": {
       "candidates": [],
+      "detail": "identity_search_unavailable",
       "name": "Arturo Dal Bianco",
-      "reason": "not_found"
+      "reason": "api_error"
     },
     "oa-c-000012": {
       "candidates": [],
@@ -374,38 +375,37 @@
     },
     "oa-c-000016": {
       "candidates": [],
+      "detail": "identity_search_unavailable",
       "name": "Daniele Furlati",
-      "reason": "not_found"
+      "reason": "api_error"
     },
     "oa-c-000018": {
       "candidates": [],
+      "detail": "identity_search_unavailable",
       "name": "Davide Tramontano",
-      "reason": "not_found"
+      "reason": "api_error"
     },
     "oa-c-000019": {
       "candidates": [],
+      "detail": "identity_search_unavailable",
       "name": "Diana Buscemi",
-      "reason": "not_found"
+      "reason": "api_error"
     },
     "oa-c-000026": {
-      "candidates": [],
       "name": "Francesco Filidei",
-      "reason": "no_image"
+      "reason": "not_attempted"
     },
     "oa-c-000032": {
-      "candidates": [],
       "name": "Gaia Aloisi",
-      "reason": "not_found"
+      "reason": "not_attempted"
     },
     "oa-c-000040": {
-      "candidates": [],
       "name": "Giuseppe Guerrera",
-      "reason": "identity_unconfirmed"
+      "reason": "not_attempted"
     },
     "oa-c-000053": {
-      "candidates": [],
       "name": "Massimiliano Piscitello",
-      "reason": "not_found"
+      "reason": "not_attempted"
     },
     "oa-c-000057": {
       "candidates": [],
@@ -413,30 +413,14 @@
       "reason": "no_image"
     },
     "oa-c-000061": {
-      "candidates": [
-        {
-          "author": "Anonymous Unknown author",
-          "commons_file": "Ralph Benatzky (1884-1957).jpg",
-          "copyrighted": "False",
-          "identity_evidence": "wikidata_p18",
-          "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg",
-          "license_code": "pd",
-          "license_short_name": "Public domain",
-          "license_url_reported": "",
-          "reason": "license_review",
-          "restrictions": "",
-          "rights_categories": [],
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg",
-          "thumbnail_host": "upload.wikimedia.org"
-        }
-      ],
       "name": "Ralph Benatzky",
-      "reason": "license_review"
+      "reason": "not_attempted"
     },
     "oa-c-000065": {
       "candidates": [],
+      "detail": "identity_search_unavailable",
       "name": "Salvatore Passantino",
-      "reason": "not_found"
+      "reason": "api_error"
     },
     "oa-c-000071": {
       "candidates": [],
@@ -454,36 +438,14 @@
       "reason": "no_image"
     },
     "oa-c-000082": {
-      "candidates": [
-        {
-          "author": "Unknown author Unknown author",
-          "commons_file": "Francesco Cavalli.png",
-          "copyrighted": "False",
-          "identity_evidence": "wikidata_p18",
-          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francesco_Cavalli.png",
-          "license_code": "pd",
-          "license_short_name": "Public domain",
-          "license_url_reported": "",
-          "reason": "rights_review",
-          "restrictions": "",
-          "rights_categories": [
-            "Category:CC-PD-Mark",
-            "Category:PD-old-100-expired",
-            "Category:Template Unknown (author)"
-          ],
-          "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Cavalli.png",
-          "thumbnail_host": "upload.wikimedia.org"
-        }
-      ],
       "name": "Francesco Cavalli",
-      "reason": "rights_review"
+      "reason": "not_attempted"
     },
     "oa-c-000083": {
-      "candidates": [],
       "name": "Luciano Chailly",
-      "reason": "no_image"
+      "reason": "not_attempted"
     }
   },
-  "updated_at": "2026-12-08T18:41:38.334534+00:00",
+  "updated_at": "2026-12-09T21:17:34.628410+00:00",
   "verified": 65
 }
