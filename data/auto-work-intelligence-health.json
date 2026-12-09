@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08T19:45:59+00:00",
+  "checked_at": "2026-12-09T22:38:14+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-e306b0bead90595f9dad",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/sasa-calabrese-in-una-goccia-di-splendore-cosenza",
+      "title_hint": "sasa calabrese in una goccia di splendore cosenza"
+    },
+    {
+      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/il-regalo-perfetto-cosenza",
+      "title_hint": "il regalo perfetto cosenza"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
