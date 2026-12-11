@@ -2117,7 +2117,7 @@
       "id": "oa-index-8cb9ef2ae271600cafef",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/il-regalo-perfetto-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-09T20:43:59+00:00",
       "last_seen": "2026-12-11T05:56:51+00:00"
     },
@@ -3565,7 +3565,7 @@
       "id": "oa-index-e306b0bead90595f9dad",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/sasa-calabrese-in-una-goccia-di-splendore-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-09T20:43:59+00:00",
       "last_seen": "2026-12-11T05:56:51+00:00"
     },

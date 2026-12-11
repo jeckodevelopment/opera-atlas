@@ -106,6 +106,9 @@ EXCLUDED_PATHS={
         "neri-per-caso-cosenza",
         "prova-generale-le-nozze-di-figaro-cosenza",
         "stagione-completa-teatro-rendano-cosenza",
+        # Individually reviewed non-opera events at Cosenza.
+        "il-regalo-perfetto-cosenza",
+        "sasa-calabrese-in-una-goccia-di-splendore-cosenza",
     }),
     # Exact published 2026 ROF concert, outreach and recital pages.
     # Keep productions such as Il viaggio a Reims, La scala di seta,
