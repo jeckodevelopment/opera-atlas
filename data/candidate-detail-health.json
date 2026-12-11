@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-11T00:11:30+00:00",
+  "checked_at": "2026-12-11T05:56:19+00:00",
   "scope": "national",
-  "attempted": 29,
+  "attempted": 31,
   "outcomes": [
     {
-      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
+      "candidate_id": "oa-index-e306b0bead90595f9dad",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -19,12 +19,12 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-f4226333be6c3f44d995",
+      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
       "outcome": "facts_found",
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "candidate_id": "oa-index-f3d0b1311d04c3e46c05",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -32,6 +32,16 @@
       "candidate_id": "oa-index-f74f890e392b92a8bd3b",
       "outcome": "facts_found",
       "rows": 8
+    },
+    {
+      "candidate_id": "oa-index-e5301e900e7fefdfd2a5",
+      "outcome": "verified_other_season",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-9c8f948971aebfd24d5e",
+      "outcome": "verified_other_season",
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
@@ -49,9 +59,19 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-f7ff40a261425be67b36",
+      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
       "outcome": "facts_found",
-      "rows": 7
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-e831cbf742e2f848f44b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-f4226333be6c3f44d995",
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-535b054411d3b3c9ea01",
@@ -74,6 +94,15 @@
       "rows": 1
     },
     {
+      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Cosenza event is not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "outcome": "facts_found",
       "rows": 1
@@ -89,23 +118,9 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
+      "candidate_id": "oa-index-f7ff40a261425be67b36",
       "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e306b0bead90595f9dad",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e831cbf742e2f848f44b",
-      "outcome": "facts_found",
-      "rows": 1
+      "rows": 7
     },
     {
       "candidate_id": "oa-index-16181b2d47cf17dea1e4",
@@ -128,6 +143,11 @@
       "rows": 5
     },
     {
+      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
       "candidate_id": "oa-index-b4aaa5341d6c996550c0",
       "outcome": "facts_found",
       "rows": 1
@@ -146,17 +166,6 @@
       "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
       "outcome": "facts_found",
       "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-f3d0b1311d04c3e46c05",
-      "outcome": "facts_found",
-      "rows": 1
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
