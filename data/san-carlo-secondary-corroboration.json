@@ -143,44 +143,6 @@
       "status": "all_clocks_match_second_source"
     },
     {
-      "title": "Luisa Miller",
-      "composer": "Giuseppe Verdi",
-      "candidate_count": 7,
-      "confirmed_matching_clocks": [
-        {
-          "date": "2026-12-02",
-          "time": "20:00"
-        },
-        {
-          "date": "2026-12-03",
-          "time": "20:00"
-        },
-        {
-          "date": "2026-12-04",
-          "time": "20:00"
-        },
-        {
-          "date": "2026-12-05",
-          "time": "20:00"
-        },
-        {
-          "date": "2026-12-06",
-          "time": "17:00"
-        },
-        {
-          "date": "2026-12-09",
-          "time": "19:00"
-        },
-        {
-          "date": "2026-12-10",
-          "time": "18:00"
-        }
-      ],
-      "conflicting_clocks": [],
-      "unmatched_clocks": [],
-      "status": "all_clocks_match_second_source"
-    },
-    {
       "title": "Madama Butterfly",
       "composer": "Giacomo Puccini",
       "candidate_count": 7,
@@ -342,8 +304,8 @@
       "status": "all_clocks_match_second_source"
     }
   ],
-  "production_count": 10,
-  "matching_recite_count": 56,
+  "production_count": 9,
+  "matching_recite_count": 49,
   "conflicting_recite_count": 2,
   "unmatched_recite_count": 0
 }
