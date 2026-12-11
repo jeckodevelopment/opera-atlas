@@ -1,26 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-11T11:08:06+00:00",
+  "checked_at": "2026-12-11T23:02:57+00:00",
   "scope": "national",
-  "attempted": 2,
-  "outcomes": [
-    {
-      "candidate_id": "oa-index-e306b0bead90595f9dad",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cosenza event is not a verified opera"
-      ],
-      "rows": 0
-    }
-  ]
+  "attempted": 0,
+  "outcomes": []
 }
