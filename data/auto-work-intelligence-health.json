@@ -1,21 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T22:38:14+00:00",
+  "checked_at": "2026-12-11T23:06:00+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-e306b0bead90595f9dad",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/sasa-calabrese-in-una-goccia-di-splendore-cosenza",
-      "title_hint": "sasa calabrese in una goccia di splendore cosenza"
-    },
-    {
-      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/il-regalo-perfetto-cosenza",
-      "title_hint": "il regalo perfetto cosenza"
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -969,6 +955,12 @@
       "official_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/"
     },
     {
+      "candidate_id": "oa-index-8cb9ef2ae271600cafef",
+      "status": "excluded_nonopera",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/il-regalo-perfetto-cosenza"
+    },
+    {
       "candidate_id": "oa-index-8cc98b8fce566b8b3f4f",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -1611,6 +1603,12 @@
       "work_id": "oa-w-000035",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    {
+      "candidate_id": "oa-index-e306b0bead90595f9dad",
+      "status": "excluded_nonopera",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/sasa-calabrese-in-una-goccia-di-splendore-cosenza"
     },
     {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
