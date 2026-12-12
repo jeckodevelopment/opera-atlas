@@ -138,20 +138,51 @@ class SourceAutomationTests(unittest.TestCase):
         for venue in expected.values():
             self.assertNotEqual(rows[venue]["status"],"operational")
 
+    @staticmethod
+    def san_carlo_fixture():
+        """Stable reviewed evidence, independent of the live rolling scan."""
+        source = "napoli-san-carlo-rolling-opera"
+        venue = "Teatro di San Carlo"
+        secondary = {"schema_version": 1, "source_key": source,
+                     "checked_at": "2026-12-11T00:00:00+00:00",
+                     "outcome": "acquired_pending_primary_corroboration",
+                     "production_count": 2, "performance_count": 3}
+        canonical = {"schema_version": 1, "checked_at": "2026-12-11T00:01:00+00:00",
+                     "productions": []}
+        candidates, public = {"candidates": []}, {"performances": []}
+        evidence = {"schema_version": 1, "evidence": []}
+        for title, composer, slug, dates in (
+            ("Luisa Miller", "Giuseppe Verdi", "luisa-miller", ["2026-12-02"]),
+            ("Peter Grimes", "Benjamin Britten", "peter-grimes",
+             ["2027-05-19", "2027-05-20"]),
+        ):
+            url = "https://www.teatrosancarlo.it/spettacoli/" + slug + "/"
+            canonical["productions"].append({"title": title, "status": "already_processed"})
+            candidates["candidates"].append({"id": slug, "source_key": source,
+                                             "official_url": url, "status": "already_catalogued"})
+            facts = []
+            for day in dates:
+                starts = day + ("T20:00:00+01:00" if day.startswith("2026") else "T20:00:00+02:00")
+                facts.append({"event_title": title, "composer": composer,
+                              "venue": venue, "date": day, "starts_at": starts})
+                public["performances"].append({"title": title, "composer": composer,
+                    "venue": venue, "municipality": "Napoli", "local_date": day,
+                    "starts_at": starts, "time_known": True, "sources": [url]})
+            evidence["evidence"].append({"candidate_id": slug, "source_key": source,
+                "source_url": url, "status": "needs_editorial_review", "event_facts": facts,
+                "corroboration": {"method": "issuer_press_repertoire_plus_two_secondary_clocks",
+                                  "showtimes_confirmed": len(facts)}})
+        return secondary, canonical, candidates, public, evidence
+
     def test_san_carlo_secondary_publication_counts_as_operational(self):
-        from scripts.source_automation import (
-            DIRECTORY, DAILY, INDEX, SAN_CARLO_SECONDARY,
-            SAN_CARLO_CANONICAL, SAN_CARLO_CANDIDATES, SAN_CARLO_PUBLIC,
-            san_carlo_verified_fallback
-        )
+        from scripts.source_automation import DIRECTORY, DAILY, INDEX, san_carlo_verified_fallback
         import json
         def read(path):
             return json.loads(path.read_text(encoding="utf-8"))
-        secondary, canonical = read(SAN_CARLO_SECONDARY), read(SAN_CARLO_CANONICAL)
-        candidates, public = read(SAN_CARLO_CANDIDATES), read(SAN_CARLO_PUBLIC)
-        fallback = san_carlo_verified_fallback(secondary, canonical, candidates, public)
+        fallback = san_carlo_verified_fallback(*self.san_carlo_fixture())
         self.assertIsNotNone(fallback)
-        self.assertEqual(fallback["published_performances"], 58)
+        self.assertEqual(fallback["published_performances"], 3)
+        self.assertFalse(fallback["latest_scan_partial"])
         report = build(read(DIRECTORY), read(DAILY), {"sources":[]},
                        read(INDEX), {"sources":[{"key":"napoli-san-carlo-rolling-opera",
                        "status":"unavailable_or_invalid",
@@ -170,32 +201,44 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertFalse(fallback["direct_official_scan_verified"])
 
     def test_san_carlo_secondary_requires_real_canonical_publication(self):
-        from scripts.source_automation import (
-            SAN_CARLO_SECONDARY, SAN_CARLO_CANONICAL,
-            SAN_CARLO_CANDIDATES, SAN_CARLO_PUBLIC,
-            san_carlo_verified_fallback
-        )
-        import json
-        def read(path):
-            return json.loads(path.read_text(encoding="utf-8"))
-        secondary, canonical = read(SAN_CARLO_SECONDARY), read(SAN_CARLO_CANONICAL)
-        candidates, public = read(SAN_CARLO_CANDIDATES), read(SAN_CARLO_PUBLIC)
+        from scripts.source_automation import san_carlo_verified_fallback
+        secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
         self.assertIsNotNone(san_carlo_verified_fallback(
-            secondary,canonical,candidates,public))
-        corrupted = {**public, "performances": [
-            p for p in public["performances"]
-            if not (p.get("venue")=="Teatro di San Carlo" and
-                    p.get("title")=="Peter Grimes")]}
+            secondary, canonical, candidates, public, evidence))
+        corrupted = {**public, "performances": public["performances"][:-1]}
         self.assertIsNone(san_carlo_verified_fallback(
-            secondary,canonical,candidates,corrupted))
-        bad = {**secondary,"performance_count":57}
+            secondary, canonical, candidates, corrupted, evidence))
+        wrong_clock = {**public, "performances": [
+            {**p, "starts_at": p["starts_at"].replace("T20:", "T21:")}
+            if i == 0 else p for i, p in enumerate(public["performances"])]}
         self.assertIsNone(san_carlo_verified_fallback(
-            bad,canonical,candidates,public))
-        bad = {**canonical,"productions":[
-            {**x, "status":"canonical_candidate_evidence_ready"}
-            if x["title"]=="Luisa Miller" else x for x in canonical["productions"]]}
+            secondary, canonical, candidates, wrong_clock, evidence))
+        bad = {**secondary, "performance_count": 2}
         self.assertIsNone(san_carlo_verified_fallback(
-            secondary,bad,candidates,public))
+            bad, canonical, candidates, public, evidence))
+        bad = {**canonical, "productions": [
+            {**x, "status": "canonical_candidate_evidence_ready"}
+            if x["title"] == "Luisa Miller" else x for x in canonical["productions"]]}
+        self.assertIsNone(san_carlo_verified_fallback(
+            secondary, bad, candidates, public, evidence))
+
+    def test_san_carlo_partial_secondary_preserves_verified_recite(self):
+        from scripts.source_automation import san_carlo_verified_fallback
+        secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
+        partial = {**secondary, "production_count": 1, "performance_count": 2,
+                   "incomplete_sections": [{"heading": "Luisa Miller", "missing": ["official_ticket"]}]}
+        processed = {**canonical, "productions": [canonical["productions"][1]]}
+        fallback = san_carlo_verified_fallback(partial, processed, candidates, public, evidence)
+        self.assertIsNotNone(fallback)
+        self.assertEqual(fallback["published_performances"], 3)
+        self.assertEqual(fallback["latest_scan_performances"], 2)
+        self.assertTrue(fallback["latest_scan_partial"])
+        self.assertFalse(fallback["direct_official_scan_verified"])
+        self.assertIsNone(san_carlo_verified_fallback(
+            partial, processed, candidates, {"performances": public["performances"][1:]}, evidence))
+        self.assertIsNone(san_carlo_verified_fallback(
+            partial, processed, candidates, public,
+            {**evidence, "evidence": evidence["evidence"][1:]}))
 
     def test_secondary_venues_have_exact_first_party_published_productions(self):
         from scripts.source_automation import DIRECTORY, DAILY, INDEX, ROOT

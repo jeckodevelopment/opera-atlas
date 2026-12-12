@@ -23,6 +23,7 @@ SAN_CARLO_SECONDARY = ROOT / "data/san-carlo-secondary-health.json"
 SAN_CARLO_CANONICAL = ROOT / "data/san-carlo-canonical-review-health.json"
 SAN_CARLO_CANDIDATES = ROOT / "data/season-index-candidates.json"
 SAN_CARLO_PUBLIC = ROOT / "site/performances.json"
+SAN_CARLO_EVIDENCE = ROOT / "data/candidate-detail-evidence.json"
 CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 
 # Explicit links between sources and venues; never match unrelated theatres
@@ -144,22 +145,23 @@ DAILY_VENUES = {
 
 
 def san_carlo_verified_fallback(secondary: dict, canonical: dict,
-                                candidates: dict, public: dict) -> dict | None:
-    """Credit the already-published two-source pipeline, never a blocked official fetch.
+                                candidates: dict, public: dict, evidence: dict) -> dict | None:
+    """Credit exact published evidence even if the latest secondary scan is partial.
 
-    Require consistent checkpoint evidence AND actual canonical publication.
-    An unverified secondary page, or a successful isolated probe without
-    published recite, is insufficient to mark a venue operational.
+    Scan totals describe the latest observation, not the historical catalogue.
+    Every credited production and recital still needs source-bound evidence.
     """
+    source_key = "napoli-san-carlo-rolling-opera"
+    venue = "Teatro di San Carlo"
     if (secondary.get("schema_version") != 1
-        or secondary.get("source_key") != "napoli-san-carlo-rolling-opera"
+        or secondary.get("source_key") != source_key
         or secondary.get("outcome") != "acquired_pending_primary_corroboration"
-        or secondary.get("production_count") != 10
-        or secondary.get("performance_count") != 58
         or canonical.get("schema_version") != 1
+        or evidence.get("schema_version") != 1
         or not isinstance(canonical.get("productions"), list)
         or not isinstance(candidates.get("candidates"), list)
-        or not isinstance(public.get("performances"), list)):
+        or not isinstance(public.get("performances"), list)
+        or not isinstance(evidence.get("evidence"), list)):
         return None
     checked_at = secondary.get("checked_at")
     completed_at = canonical.get("checked_at")
@@ -171,33 +173,77 @@ def san_carlo_verified_fallback(secondary: dict, canonical: dict,
             return None
     except (AttributeError, ValueError, TypeError):
         return None
-    processed = canonical["productions"]
-    if (len(processed) != 10
-        or len({p.get("title") for p in processed}) != 10
-        or not all(p.get("status") == "already_processed" for p in processed)):
+    local = [c for c in candidates["candidates"] if c.get("source_key") == source_key]
+    if (not local or not all(c.get("status") == "already_catalogued" for c in local)
+        or len({c.get("id") for c in local}) != len(local)
+        or len({c.get("official_url") for c in local}) != len(local)):
         return None
-    local = [c for c in candidates["candidates"]
-             if c.get("source_key") == "napoli-san-carlo-rolling-opera"]
-    if (len(local) != 10
-        or not all(c.get("status") == "already_catalogued" for c in local)
-        or len({c.get("official_url") for c in local}) != 10):
+    by_id = {c["id"]: c["official_url"] for c in local}
+    proven = {}
+    counts = Counter()
+    seen_ids = set()
+    for row in evidence["evidence"]:
+        if row.get("source_key") != source_key or row.get("candidate_id") not in by_id:
+            continue
+        cid = row["candidate_id"]
+        url = by_id[cid]
+        facts = row.get("event_facts")
+        proof = row.get("corroboration") or {}
+        if (cid in seen_ids or row.get("source_url") != url
+            or row.get("status") != "needs_editorial_review"
+            or proof.get("method") not in (
+                "issuer_press_repertoire_plus_two_secondary_clocks",
+                "primary_official_event_schedule_precedence")
+            or not isinstance(facts, list) or not facts
+            or proof.get("showtimes_confirmed") != len(facts)):
+            return None
+        seen_ids.add(cid)
+        titles = {fact.get("event_title") for fact in facts}
+        if len(titles) != 1 or None in titles:
+            return None
+        for fact in facts:
+            title = fact.get("event_title")
+            composer = fact.get("composer")
+            day = fact.get("date")
+            starts = fact.get("starts_at")
+            key = (title, composer, day, starts)
+            if (not all(isinstance(v, str) and v for v in key)
+                or fact.get("venue") != venue or not starts.startswith(day + "T")
+                or key in proven):
+                return None
+            proven[key] = url
+            counts[title] += 1
+    if seen_ids != set(by_id) or len(counts) != len(local):
         return None
     recite = [p for p in public["performances"]
-              if p.get("venue") == "Teatro di San Carlo"
-              and p.get("municipality") == "Napoli"]
-    if (len(recite) != 58
-        or len({(p.get("title"), p.get("local_date")) for p in recite}) != 58
-        or len({p.get("title") for p in recite}) != 10
-        or not all(p.get("time_known") is True for p in recite)):
+              if p.get("venue") == venue and p.get("municipality") == "Napoli"]
+    observed = set()
+    for p in recite:
+        key = (p.get("title"), p.get("composer"), p.get("local_date"), p.get("starts_at"))
+        if (p.get("time_known") is not True or key not in proven
+            or proven[key] not in p.get("sources", []) or key in observed):
+            return None
+        observed.add(key)
+    if observed != set(proven):
+        return None
+    processed = canonical["productions"]
+    titles = {p.get("title") for p in processed}
+    if (not processed or len(titles) != len(processed)
+        or not titles.issubset(counts)
+        or not all(p.get("status") == "already_processed" for p in processed)
+        or secondary.get("production_count") != len(processed)
+        or secondary.get("performance_count") != sum(counts[title] for title in titles)):
         return None
     return {"source_key": "napoli-san-carlo-secondary-corroborated",
             "type": "secondary_cross_source_canonical",
             "configured": True, "last_status": "published_verified",
             "recent_success": True, "failure_reason": None,
             "last_attempt_at": completed_at,
-            "published_productions": 10, "published_performances": 58,
+            "published_productions": len(counts), "published_performances": len(observed),
+            "latest_scan_productions": len(processed),
+            "latest_scan_performances": secondary["performance_count"],
+            "latest_scan_partial": titles != set(counts),
             "direct_official_scan_verified": False}
-
 
 
 def classify_index_scan(check: dict) -> str:
@@ -414,10 +460,12 @@ def publish(check: bool = False) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
     fallback = None
     if all(p.exists() for p in (SAN_CARLO_SECONDARY, SAN_CARLO_CANONICAL,
-                                SAN_CARLO_CANDIDATES, SAN_CARLO_PUBLIC)):
+                                SAN_CARLO_CANDIDATES, SAN_CARLO_PUBLIC,
+                                SAN_CARLO_EVIDENCE)):
         fallback = san_carlo_verified_fallback(
             read(SAN_CARLO_SECONDARY), read(SAN_CARLO_CANONICAL),
-            read(SAN_CARLO_CANDIDATES), read(SAN_CARLO_PUBLIC))
+            read(SAN_CARLO_CANDIDATES), read(SAN_CARLO_PUBLIC),
+            read(SAN_CARLO_EVIDENCE))
     report = build(read(DIRECTORY), read(DAILY), read(DAILY_HEALTH),
                    read(INDEX), read(INDEX_HEALTH),
                    san_carlo_fallback=fallback,
