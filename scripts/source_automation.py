@@ -153,6 +153,11 @@ def san_carlo_verified_fallback(secondary: dict, canonical: dict,
     """
     source_key = "napoli-san-carlo-rolling-opera"
     venue = "Teatro di San Carlo"
+    # The source credits Gioacchino, while the canonical catalogue uses Gioachino.
+    # This is a documented spelling variant of the same composer.
+    def composer_key(value):
+        return "Gioachino Rossini" if value == "Gioacchino Rossini" else value
+
     if (secondary.get("schema_version") != 1
         or secondary.get("source_key") != source_key
         or secondary.get("outcome") != "acquired_pending_primary_corroboration"
@@ -203,7 +208,7 @@ def san_carlo_verified_fallback(secondary: dict, canonical: dict,
             return None
         for fact in facts:
             title = fact.get("event_title")
-            composer = fact.get("composer")
+            composer = composer_key(fact.get("composer"))
             day = fact.get("date")
             starts = fact.get("starts_at")
             key = (title, composer, day, starts)
@@ -219,7 +224,7 @@ def san_carlo_verified_fallback(secondary: dict, canonical: dict,
               if p.get("venue") == venue and p.get("municipality") == "Napoli"]
     observed = set()
     for p in recite:
-        key = (p.get("title"), p.get("composer"), p.get("local_date"), p.get("starts_at"))
+        key = (p.get("title"), composer_key(p.get("composer")), p.get("local_date"), p.get("starts_at"))
         if (p.get("time_known") is not True or key not in proven
             or proven[key] not in p.get("sources", []) or key in observed):
             return None

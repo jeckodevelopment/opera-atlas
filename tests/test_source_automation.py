@@ -222,6 +222,20 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertIsNone(san_carlo_verified_fallback(
             secondary, bad, candidates, public, evidence))
 
+    def test_san_carlo_reviewed_rossini_spelling_variant(self):
+        from scripts.source_automation import san_carlo_verified_fallback
+        secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
+        canonical["productions"][0]["title"] = "Il barbiere di Siviglia"
+        evidence["evidence"][0]["event_facts"][0].update(
+            event_title="Il barbiere di Siviglia", composer="Gioacchino Rossini")
+        public["performances"][0].update(
+            title="Il barbiere di Siviglia", composer="Gioachino Rossini")
+        self.assertIsNotNone(san_carlo_verified_fallback(
+            secondary, canonical, candidates, public, evidence))
+        public["performances"][0]["composer"] = "Another composer"
+        self.assertIsNone(san_carlo_verified_fallback(
+            secondary, canonical, candidates, public, evidence))
+
     def test_san_carlo_partial_secondary_preserves_verified_recite(self):
         from scripts.source_automation import san_carlo_verified_fallback
         secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
