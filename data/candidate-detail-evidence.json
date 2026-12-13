@@ -3146,8 +3146,8 @@
       "candidate_id": "oa-index-59236900f9e59f793c64",
       "source_key": "sabbioneta-antica-rolling-opera",
       "source_url": "https://sabbionetaoperafestival.it/evento/edipo/",
-      "content_sha256": "1ef62b2553f919bf5900b788abc2969f4b3b351bd076820623eeea1fdea8a173",
-      "checked_at": "2026-12-13T06:03:55+00:00",
+      "content_sha256": "efef1866a66b377498021d0dd5465057be61627ac7283b82a1524f403393f9ca",
+      "checked_at": "2026-12-13T13:50:40+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3162,8 +3162,8 @@
       "candidate_id": "oa-index-594cceef904b2270fe20",
       "source_key": "sabbioneta-antica-rolling-opera",
       "source_url": "https://sabbionetaoperafestival.it/evento/sipario-allorgano-per-santa-cecilia/",
-      "content_sha256": "be55db8408cd799d419936f3ad677ce827c9a5dcc5af8f132639207a220e732a",
-      "checked_at": "2026-12-13T06:04:10+00:00",
+      "content_sha256": "3b75fa90a8983da8dd28c510d5c3e54318900610031ee4078aa3693c08902eea",
+      "checked_at": "2026-12-13T13:50:34+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8542,8 +8542,8 @@
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
       "source_key": "sabbioneta-antica-rolling-opera",
       "source_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-      "content_sha256": "d7cee713b714ee5da528fce87a3f85f4205615690d22aec42fcd7dda54847c6b",
-      "checked_at": "2026-12-13T06:04:25+00:00",
+      "content_sha256": "b2ec4faf3a7e2744cb93f707032d72e0f2ee9269d6e68b93f3513f5d9652533d",
+      "checked_at": "2026-12-13T13:50:38+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
