@@ -17,6 +17,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Le intestazioni di Atlas adottano la firma editoriale approvata: marchio Opera+ ufficiale, sottile separatore oro e scritta Atlas in avorio (#1057).
 
 ### Correzioni
+- Sabbioneta: il collector usa esclusivamente il parser ufficiale per titolo, compositore, sede e orario locale; escluse le due schede non operistiche Edipo e Sipario all’Organo per Santa Cecilia dopo verifica del programma (#685).
 - La scansione può validare l'HTML restituito con HTTP 202; l'esito resta subordinato alla verifica strutturale dell'estrattore ufficiale (#679).
 - La diagnostica degli indici conserva il codice HTTP osservato e distingue accesso negato e limitazione di frequenza, senza registrare contenuti remoti (#679).
 - Ripristinata la discovery ufficiale del Teatro Grande di Brescia sul calendario stagione; estrazione limitata alle schede `opera`, con deduplicazione delle date ed esclusione di concerti ed eventi didattici (#679).
