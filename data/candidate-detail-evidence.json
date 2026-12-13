@@ -1672,7 +1672,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello/",
       "content_sha256": "d0aa803851ab478f94c1f6e3fa7c2ebe79f0d79c126f959827707e29b7c77608",
-      "checked_at": "2026-12-12T23:06:50+00:00",
+      "checked_at": "2026-12-13T06:05:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2542,8 +2542,8 @@
       "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello-3/",
-      "content_sha256": "60c6d684763dba83537918dd32cd7ae88b07e9a19787cd1d60894a2ba4e6ae32",
-      "checked_at": "2026-12-12T23:06:16+00:00",
+      "content_sha256": "759f8f14d98f7288e368427360c3452e29998c7d6f6fd98e7061f8609028fd51",
+      "checked_at": "2026-12-13T06:05:11+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2960,8 +2960,8 @@
       "candidate_id": "oa-index-535b054411d3b3c9ea01",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia-2/",
-      "content_sha256": "85231e06a5c17e12d5f90c120ca466a335571edc3165bd861b6decc7dc7671de",
-      "checked_at": "2026-12-12T23:06:28+00:00",
+      "content_sha256": "fc34cee49e356d85c0aac9e98d8cd6a2eb33cbb2b1d1f17c423d63fcdd860e6a",
+      "checked_at": "2026-12-13T06:05:13+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4429,8 +4429,8 @@
       "candidate_id": "oa-index-70313ef8895b42a91a5b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
-      "content_sha256": "cce808d42e2d38ad052498abb174be5fab2a9465e5e96ffb4e1a95f8cb30797d",
-      "checked_at": "2026-12-12T23:06:29+00:00",
+      "content_sha256": "16a4e6066903f8a3bcaf0e12a654734fda84c939b19ea36a7016c3db7e0ae0c6",
+      "checked_at": "2026-12-13T06:05:23+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6383,8 +6383,8 @@
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia/",
-      "content_sha256": "30d08ef77a14eb0f24cd19516bab009c200106afb9b958ae346f2e6e92e5583c",
-      "checked_at": "2026-12-12T23:06:36+00:00",
+      "content_sha256": "82e6073208893ac796a8296495dea66faf907ceb38c67b12fa6ca3661d5868d9",
+      "checked_at": "2026-12-13T06:04:48+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8288,8 +8288,8 @@
       "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello-2/",
-      "content_sha256": "25cb816f7554c460987887096ac366041fdc65afcf343f2d6e9f446aee1def10",
-      "checked_at": "2026-12-12T23:06:40+00:00",
+      "content_sha256": "87b7fbde264c7fcdfb3df418d1be757d9039dd704e4658ade18f0a1abd4e3383",
+      "checked_at": "2026-12-13T06:05:01+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8631,7 +8631,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/aida/",
       "content_sha256": "0d87657d91e5d834ef4521b8c49bf2408547c701f668c94f8c7ecd6e7c52fcc3",
-      "checked_at": "2026-12-12T23:07:04+00:00",
+      "checked_at": "2026-12-13T06:05:27+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9441,8 +9441,8 @@
       "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
-      "content_sha256": "76e0a97cb4d413b71cf9db9fd530ae875c3b89de85b0a62551a50e3e7b0a215e",
-      "checked_at": "2026-12-12T23:07:05+00:00",
+      "content_sha256": "24ffc6133d972a8707df536b4d6755e8d4cf64e027a41e2c2dbf04f0c489efba",
+      "checked_at": "2026-12-13T06:05:30+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
