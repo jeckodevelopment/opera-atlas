@@ -80,6 +80,8 @@ class SourceGenreFilteringTests(unittest.TestCase):
             ("vicenza-olimpico-rolling-opera","https://www.vicenzainlirica.it/vetrine-vestono-lirica/"),
             ("vicenza-olimpico-rolling-opera","https://www.vicenzainlirica.it/olimpichetto-il-ritorno-di-un-ambasciatore/"),
             ("sabbioneta-antica-rolling-opera","https://sabbionetaoperafestival.it/evento/gran-concerto-di-natale/"),
+            ("sabbioneta-antica-rolling-opera","https://sabbionetaoperafestival.it/evento/edipo/"),
+            ("sabbioneta-antica-rolling-opera","https://sabbionetaoperafestival.it/evento/sipario-allorgano-per-santa-cecilia/"),
         ]
         for key,url in excluded:
             with self.subTest(url=url):
