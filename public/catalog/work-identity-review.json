@@ -1,52 +1,17 @@
 {
   "checked_at": "2026-12-13T15:58:05+00:00",
-  "groups": [
-    {
-      "candidate_ids": [
-        "oa-index-59236900f9e59f793c64"
-      ],
-      "category": "missing_composer",
-      "composer": null,
-      "exact_title_matches": [],
-      "possible_canonical_match": null,
-      "recite_observed": 1,
-      "sources": [
-        {
-          "source_key": "sabbioneta-antica-rolling-opera",
-          "url": "https://sabbionetaoperafestival.it/evento/edipo/"
-        }
-      ],
-      "title": "Edipo"
-    },
-    {
-      "candidate_ids": [
-        "oa-index-594cceef904b2270fe20"
-      ],
-      "category": "missing_composer",
-      "composer": null,
-      "exact_title_matches": [],
-      "possible_canonical_match": null,
-      "recite_observed": 1,
-      "sources": [
-        {
-          "source_key": "sabbioneta-antica-rolling-opera",
-          "url": "https://sabbionetaoperafestival.it/evento/sipario-allorgano-per-santa-cecilia/"
-        }
-      ],
-      "title": "Sipario all&#8217;Organo per Santa Cecilia"
-    }
-  ],
+  "groups": [],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 3,
+    "candidates_checked": 1,
     "candidates_without_facts": 0,
-    "facts_examined": 3,
+    "facts_examined": 1,
     "facts_resolved": 1,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 2,
-    "unmatched_groups": 2
+    "unmatched_facts": 0,
+    "unmatched_groups": 0
   },
   "truncated": false
 }

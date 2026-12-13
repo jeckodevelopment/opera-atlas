@@ -14,7 +14,7 @@
     },
     {
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
-      "reason": "incomplete_work_or_clock"
+      "reason": "incomplete_work_editorial"
     },
     {
       "candidate_id": "oa-index-59236900f9e59f793c64",
@@ -22,10 +22,6 @@
     },
     {
       "candidate_id": "oa-index-594cceef904b2270fe20",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-d0724b9f69ef63abf375",
       "reason": "incomplete_work_or_clock"
     }
   ],

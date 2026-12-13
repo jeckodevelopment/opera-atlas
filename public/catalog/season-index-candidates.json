@@ -1333,7 +1333,7 @@
       "id": "oa-index-59236900f9e59f793c64",
       "source_key": "sabbioneta-antica-rolling-opera",
       "official_url": "https://sabbionetaoperafestival.it/evento/edipo/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-12T23:07:29+00:00",
       "last_seen": "2026-12-13T05:56:13+00:00"
     },
@@ -1341,7 +1341,7 @@
       "id": "oa-index-594cceef904b2270fe20",
       "source_key": "sabbioneta-antica-rolling-opera",
       "official_url": "https://sabbionetaoperafestival.it/evento/sipario-allorgano-per-santa-cecilia/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-12T23:07:29+00:00",
       "last_seen": "2026-12-13T05:56:13+00:00"
     },
