@@ -1851,6 +1851,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in (
+                    "sabbioneta-antica-rolling-opera",
                     "mantova-sociale-rolling-opera",
                     "vicenza-olimpico-rolling-opera",
                     "taormina-arte-rolling-opera",

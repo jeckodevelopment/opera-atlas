@@ -55,6 +55,27 @@ class SabbionetaOfficialTests(unittest.TestCase):
         facts=parse_source_credited_opera_detail(KEY,BARBIERE,event())
         self.assertEqual(facts[0]["starts_at"],"2026-11-14T20:30:00+01:00")
 
+    def test_collect_routes_sabbioneta_through_strict_official_parser(self):
+        from datetime import date
+        from opera_atlas.controlled_fetch import FetchResult
+        from scripts.collect_candidate_details import collect
+        candidates={"schema_version":1,"candidates":[{
+            "id":"test-sabbioneta-barbiere","source_key":KEY,
+            "official_url":BARBIERE,"status":"needs_review"}]}
+        def source_fetch(db,*,source_id,url,network_enabled):
+            self.assertEqual(url,BARBIERE)
+            return FetchResult(url,event(),"a"*64,100)
+        evidence,health=collect(candidates,{"schema_version":1,"evidence":[]},
+                                network_enabled=True,fetcher=source_fetch,
+                                today=date(2026,12,12))
+        self.assertEqual(health[0]["outcome"],"facts_found",health)
+        fact=evidence["evidence"][0]["event_facts"][0]
+        self.assertEqual(fact["event_title"],"Il barbiere di Siviglia")
+        self.assertEqual(fact["composer"],"Gioachino Rossini")
+        self.assertEqual(fact["venue"],"Teatro all'Antica")
+        self.assertEqual(fact["date"],"2026-11-14")
+        self.assertEqual(fact["starts_at"],"2026-11-14T20:30:00+01:00")
+
     def test_orfeo_2026_and_rolling_2027(self):
         self.assertEqual(parse_detail(orfeo(),url=ORFEO),
                          ("L’Orfeo","Claudio Monteverdi","Teatro all'Antica",

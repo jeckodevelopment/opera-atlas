@@ -86,6 +86,8 @@ EXCLUDED_PATHS={
     # not an opera even though the festival is called chamber OPERA.
     "sabbioneta-antica-rolling-opera": frozenset({
         "gran-concerto-di-natale",
+        "sipario-allorgano-per-santa-cecilia",
+        "edipo",
     }),
     "cosenza-inprimafila-rolling-opera": frozenset({
         "stagione-l-altro-teatro-cosenza",
