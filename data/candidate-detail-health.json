@@ -1,13 +1,17 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T13:50:40+00:00",
+  "checked_at": "2026-12-13T15:58:07+00:00",
   "scope": "national",
   "attempted": 3,
   "outcomes": [
     {
       "candidate_id": "oa-index-594cceef904b2270fe20",
-      "outcome": "facts_found",
-      "rows": 1
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Sabbioneta event is not opera"
+      ],
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
@@ -16,8 +20,12 @@
     },
     {
       "candidate_id": "oa-index-59236900f9e59f793c64",
-      "outcome": "facts_found",
-      "rows": 1
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Sabbioneta genre unverified as opera"
+      ],
+      "rows": 0
     }
   ]
 }

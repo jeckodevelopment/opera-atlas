@@ -1,23 +1,6 @@
 {
-  "checked_at": "2026-12-13T13:50:40+00:00",
+  "checked_at": "2026-12-13T15:58:05+00:00",
   "groups": [
-    {
-      "candidate_ids": [
-        "oa-index-d0724b9f69ef63abf375"
-      ],
-      "category": "missing_composer",
-      "composer": null,
-      "exact_title_matches": [],
-      "possible_canonical_match": null,
-      "recite_observed": 1,
-      "sources": [
-        {
-          "source_key": "sabbioneta-antica-rolling-opera",
-          "url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/"
-        }
-      ],
-      "title": "&#8220;Il barbiere di Siviglia&#8221; di G. Rossini"
-    },
     {
       "candidate_ids": [
         "oa-index-59236900f9e59f793c64"
@@ -60,10 +43,10 @@
     "candidates_checked": 3,
     "candidates_without_facts": 0,
     "facts_examined": 3,
-    "facts_resolved": 0,
+    "facts_resolved": 1,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 3,
-    "unmatched_groups": 3
+    "unmatched_facts": 2,
+    "unmatched_groups": 2
   },
   "truncated": false
 }
