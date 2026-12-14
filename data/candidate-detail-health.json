@@ -1,16 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T23:03:36+00:00",
+  "checked_at": "2026-12-14T05:53:22+00:00",
   "scope": "national",
-  "attempted": 0,
+  "attempted": 1,
   "outcomes": [
     {
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
       "outcome": "facts_found",
-      "rows": 1,
-      "reused_in_run": true,
-      "observed_at": "2026-12-13T22:51:47+00:00"
+      "rows": 1
     }
-  ],
-  "reused_in_run": 1
+  ]
 }
