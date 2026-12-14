@@ -63,6 +63,9 @@ APPROVED_PAGES = {
 # Exact evidence URLs are reviewed manually against the specific showtime.
 # These are facts from the theatre/municipality, NOT crawler permissions.
 TIME_EVIDENCE_URLS = {
+    "historical-2026-sabbioneta-il-barbiere-di-siviglia": {
+        "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
+    },
     "lombardia-death-venice-como": {"https://teatrosocialecomo.it/spettacoli/death-in-venice/"},
     "lombardia-ballo-como": {"https://teatrosocialecomo.it/spettacoli/un-ballo-in-maschera/"},
     "lombardia-death-venice-cremona": {"https://www.teatroponchielli.it/spettacolo/death-in-venice/"},

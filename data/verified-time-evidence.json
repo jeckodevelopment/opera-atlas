@@ -1,8 +1,12 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-20",
+  "reviewed_on": "2026-12-14",
   "policy": "Exact official theater or municipality page independently verifies the specific performance time. Original circuit page is retained as date/venue evidence. No automation permission is inferred.",
   "times": {
+    "historical-2026-sabbioneta-il-barbiere-di-siviglia|2026-11-14": {
+      "time": "20:30",
+      "url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/"
+    },
     "lombardia-ballo-como|2027-01-15": {
       "time": "20:00",
       "url": "https://teatrosocialecomo.it/spettacoli/un-ballo-in-maschera/"
