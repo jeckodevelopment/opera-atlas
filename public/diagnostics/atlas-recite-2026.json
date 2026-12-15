@@ -2538,7 +2538,7 @@
         },
         {
           "month": "2026-11",
-          "published_known": 2,
+          "published_known": 4,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -7295,7 +7295,7 @@
         {
           "month": "2026-11",
           "published_known": 1,
-          "independently_observed": 0,
+          "independently_observed": 1,
           "observed_not_published": 0,
           "historical_official_candidates": [],
           "status": "not_verified_complete",
@@ -8588,6 +8588,354 @@
         }
       ],
       "year_status": "not_verified_complete"
+    },
+    {
+      "venue_id": "oa-v-000077",
+      "venue": "Auditorium Parco della Musica Ennio Morricone",
+      "city": "Roma",
+      "months": [
+        {
+          "month": "2026-01",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-02",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-03",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-04",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-05",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-06",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-07",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-08",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-09",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-10",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-11",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-12",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        }
+      ],
+      "year_status": "not_verified_complete"
+    },
+    {
+      "venue_id": "oa-v-000078",
+      "venue": "Teatro Nuovo Giovanni da Udine",
+      "city": "Udine",
+      "months": [
+        {
+          "month": "2026-01",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-02",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-03",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-04",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-05",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-06",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-07",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-08",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-09",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-10",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-11",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-12",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        }
+      ],
+      "year_status": "not_verified_complete"
+    },
+    {
+      "venue_id": "oa-v-000079",
+      "venue": "Teatro Orfeo",
+      "city": "Taranto",
+      "months": [
+        {
+          "month": "2026-01",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-02",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-03",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-04",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-05",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-06",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-07",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-08",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-09",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-10",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-11",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-12",
+          "published_known": 2,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        }
+      ],
+      "year_status": "not_verified_complete"
     }
   ],
   "unassigned_evidence": [
@@ -8620,18 +8968,6 @@
       "venue": "Teatro Chiabrera",
       "city": "Savona",
       "date": "2026-06-06"
-    },
-    {
-      "kind": "published",
-      "venue": "Ridotto del Teatro Sociale",
-      "city": "Rovigo",
-      "date": "2026-11-26"
-    },
-    {
-      "kind": "published",
-      "venue": "Ridotto del Teatro Sociale",
-      "city": "Rovigo",
-      "date": "2026-11-28"
     },
     {
       "kind": "official_observation",
@@ -8680,6 +9016,18 @@
       "venue": null,
       "city": null,
       "date": "2026-12-06"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Chiesa della Beata Vergine Incoronata",
+      "city": null,
+      "date": "2026-11-21"
+    },
+    {
+      "kind": "official_observation",
+      "venue": "Chiesa di S. Maria Assunta",
+      "city": null,
+      "date": "2026-11-22"
     },
     {
       "kind": "official_observation",
