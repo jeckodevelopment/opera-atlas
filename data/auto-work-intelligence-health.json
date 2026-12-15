@@ -1,15 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T23:03:46+00:00",
+  "checked_at": "2026-12-15T03:50:08+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-d0724b9f69ef63abf375",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000038",
-      "source_key": "sabbioneta-antica-rolling-opera",
-      "official_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-      "title_hint": "Il barbiere di Siviglia"
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
