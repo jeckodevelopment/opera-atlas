@@ -3210,7 +3210,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
       "content_sha256": "5014483a7f486002919d2d9e016557af7c380ceca98b03daea4543f4a6771cf0",
-      "checked_at": "2026-12-16T17:13:35+00:00",
+      "checked_at": "2026-12-16T18:00:49+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3233,8 +3233,8 @@
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "source_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "content_sha256": "c094de1e6a5ecc060a69d79e99a174f4ac75656a2aa9cb312f91101313b1c6b3",
-      "checked_at": "2026-12-16T17:12:40+00:00",
+      "content_sha256": "d437e3be3f07866e897529e0be50a3f01a08cf350b3ead92380ea3461675a024",
+      "checked_at": "2026-12-16T17:57:58+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4857,7 +4857,7 @@
       "source_key": "teatro-grande-opera-2026",
       "source_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
       "content_sha256": "08730edcdfa38fb0b595c2b71997fa0bb1e130dbaa4596e1d142f3e94464a212",
-      "checked_at": "2026-12-16T17:13:14+00:00",
+      "checked_at": "2026-12-16T17:59:57+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4943,7 +4943,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
       "content_sha256": "6ba2469561d95f9532bed54ec58780bbe15eafb90fa6cb7d277adb2cba589130",
-      "checked_at": "2026-12-16T17:13:41+00:00",
+      "checked_at": "2026-12-16T17:58:01+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8217,7 +8217,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
       "content_sha256": "200d11ce48474fc0d4d361911a37227bc5c3b3554c8f9d91a281dd6432247f7d",
-      "checked_at": "2026-12-16T17:12:43+00:00",
+      "checked_at": "2026-12-16T18:00:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9649,7 +9649,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
       "content_sha256": "523cda716e525dc481bcd9645fb5b99ca66105293c5f0f0e3f9af42406fa7f7c",
-      "checked_at": "2026-12-16T17:13:21+00:00",
+      "checked_at": "2026-12-16T18:00:40+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9762,7 +9762,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
       "content_sha256": "c2acaee8dd1a9a8b14222a308dcbcbbabb430d6a7b0b12e8aa4d8023af731c55",
-      "checked_at": "2026-12-16T17:13:49+00:00",
+      "checked_at": "2026-12-16T18:00:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9870,7 +9870,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
       "content_sha256": "2f597a7c7063c9559a47f8f7eecfeed68f1b296fe6c8ea4b35bcd3db08d87bf0",
-      "checked_at": "2026-12-16T17:13:25+00:00",
+      "checked_at": "2026-12-16T18:00:43+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10515,7 +10515,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
       "content_sha256": "36ec0186ed2df6a7d572c7fed5e615171f872b6e7102423ed0cdd177920cf9c5",
-      "checked_at": "2026-12-16T17:13:27+00:00",
+      "checked_at": "2026-12-16T18:00:45+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
