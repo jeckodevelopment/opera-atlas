@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T03:06:13+00:00",
+  "checked_at": "2026-12-16T18:20:30+00:00",
   "sources": [
     {
       "key": "regio-traviata-2027",
@@ -9,20 +9,19 @@
       "observed": 11,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
     {
       "key": "lombardia-italiana-2026",
-      "outcome": "success",
+      "outcome": "unavailable_or_invalid",
       "added": 0,
-      "observed": 8,
-      "anomalies": [],
-      "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
-      "first_failure_at": null,
-      "consecutive_failures": 0
+      "observed": 0,
+      "reason": "FetchUnavailable",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
+      "first_failure_at": "2026-12-16T18:20:30+00:00",
+      "consecutive_failures": 1
     },
     {
       "key": "regio-edgar-2027",
@@ -31,7 +30,7 @@
       "observed": 7,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -42,7 +41,7 @@
       "observed": 6,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -53,7 +52,7 @@
       "observed": 9,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -64,7 +63,7 @@
       "observed": 9,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -75,7 +74,7 @@
       "observed": 6,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -86,7 +85,7 @@
       "observed": 7,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -97,7 +96,7 @@
       "observed": 11,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -108,7 +107,7 @@
       "observed": 7,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -119,7 +118,7 @@
       "observed": 2,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -130,7 +129,7 @@
       "observed": 2,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -141,7 +140,7 @@
       "observed": 2,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -152,7 +151,7 @@
       "observed": 2,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -163,20 +162,19 @@
       "observed": 2,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
     {
       "key": "opera-lombardia-calendar-2026-27",
-      "outcome": "success",
+      "outcome": "unavailable_or_invalid",
       "added": 0,
-      "observed": 54,
-      "anomalies": [],
-      "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
-      "first_failure_at": null,
-      "consecutive_failures": 0
+      "observed": 0,
+      "reason": "FetchUnavailable",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
+      "first_failure_at": "2026-12-16T18:20:30+00:00",
+      "consecutive_failures": 1
     },
     {
       "key": "scala-don-giovanni-2027",
@@ -185,7 +183,7 @@
       "observed": 10,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -196,7 +194,7 @@
       "observed": 8,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     },
@@ -207,7 +205,7 @@
       "observed": 6,
       "anomalies": [],
       "candidates": [],
-      "last_attempt_at": "2026-12-16T03:06:13+00:00",
+      "last_attempt_at": "2026-12-16T18:20:30+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0
     }
