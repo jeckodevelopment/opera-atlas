@@ -62,6 +62,24 @@ class IntegrationIndexTests(unittest.TestCase):
         self.assertIsNone(next(e for e in entities if e["type"]=="composer")["url"])
         self.assertEqual(next(e for e in entities if e["type"]=="opera")["composer_ids"], ["c1"])
 
+    def test_production_work_references(self):
+        self.channel("works", [
+            {"id":"w1","title":"Opera","composer":"Composer","slug":"opera"},
+            {"id":"w2","title":"Other","composer":"Composer","slug":"other"}])
+        self.manifest()
+        self.write("public/catalog/v2/production-groups.json", {"groups":[
+            {"id":"g1","work_id":"w1","name":"Production","staging_ids":["s1"]}]})
+        self.write("public/catalog/programs.json", {"programs":[
+            {"id":"single","title":"Single","venue":"Teatro","performances":[{}],"components":[{"work_id":"w1"}]},
+            {"id":"double","title":"Double","venue":"Teatro","performances":[{}],"components":[{"work_id":"w1"},{"work_id":"w2"}]},
+            {"id":"partial","title":"Partial","venue":"Teatro","performances":[{}],"components":[{"work_id":"w1"},{"work_id":None}]}]})
+        productions = {e["id"]: e for e in build(self.root, REV)["entities"] if e["type"] == "production"}
+        self.assertEqual(productions["s1"]["work_ids"], ["w1"])
+        self.assertEqual(productions["g1"]["work_ids"], ["w1"])
+        self.assertEqual(productions["single"]["work_ids"], ["w1"])
+        self.assertEqual(productions["double"]["work_ids"], ["w1", "w2"])
+        self.assertEqual(productions["partial"]["work_ids"], [])
+
     def test_canonical_composer_routes(self):
         self.write("data/composer-registry.json", {"schema_version": 1,
                    "composers": [{"id": "oa-c-000041", "name": "Giuseppe Verdi"},
