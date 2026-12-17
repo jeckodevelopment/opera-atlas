@@ -510,6 +510,12 @@
       "description": "Ritratto di Anna Achmatova, dipinto di Kuzma Petrov-Vodkin (1922), utilizzato dalla Scala nella presentazione di Anna A.; non fotografia dell’allestimento di Bolzano",
       "credit": "Kuzma Petrov-Vodkin (dipinto, 1922); fotografia di Sailko, Wikimedia Commons",
       "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "la-serva-padrona": {
+      "file": "1930-Serva-padrona.jpg",
+      "description": "Copertina storica di La serva padrona di Pergolesi, edizione A. Barion del 1930; non rappresenta una produzione attuale",
+      "credit": "A. Barion editore · Wikimedia Commons",
+      "license": "Public domain"
     }
   },
   "works_by_id": {

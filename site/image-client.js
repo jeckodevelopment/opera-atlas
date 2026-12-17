@@ -149,6 +149,11 @@ window.OperaAtlasImages=Object.freeze((()=>{
     sourceUrl:"https://www.tarantoperafestival.it/",credit:"Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",kind:"verified_festival_venue"});
   function localize(item,title){
     const src=item.src||"";
+    if(src==="https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp" &&
+       item.kind==="verified_official_venue" && item.sourceUrl==="https://www.arteinvitapinerolo.it/")return item;
+    const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
+      "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
+    if(reviewedFiles.some(file=>src===commons(file)))return item;
     if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
@@ -290,6 +295,12 @@ window.OperaAtlasImages=Object.freeze((()=>{
         fallbackSrc:null,sourceUrl:"https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
         credit:"Archivio Comune di Trento",license:"CC BY 4.0",kind:"verified_local_venue"};
     }
+    if(city==="pinerolo" && title==="Teatro Incontro" &&
+       external==="https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp" &&
+       event?.photo_source_url==="https://www.arteinvitapinerolo.it/" && event?.photo_credit){
+      return {src:external,alt:"Palcoscenico del Teatro Incontro di Pinerolo",
+        fallbackSrc:null,sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"",kind:"verified_official_venue"};
+    }
     const reviewed2027 = {
         "roma|Auditorium Parco della Musica Ennio Morricone": [
             "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg",
@@ -308,11 +319,23 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const verified=event?.photo_file || knownVenueFile;
     // Never infer a photographed building from its city. A city can host
     // multiple theatres, including distinct historic and temporary venues.
+    // These individually reviewed Commons files are available directly until
+    // the media archive contains a local copy. Keep the source attribution.
+    const reviewedCommons={
+      "ascoli piceno|Teatro Ventidio Basso":"473AscoliPTeatroVentidioBasso.JPG",
+      "fermo|Teatro dell’Aquila":"Fermo - Teatro dell'Aquila.JPG",
+      "fano|Teatro della Fortuna":"Teatro della Fortuna (78581).jpg"
+    }[city+"|"+title];
     const file=typeof verified==="string" && /^[^/\\]+\.(jpe?g|png|webp)$/i.test(verified)
       ? verified : (VENUE_NAMES[city]?.includes(title) ? FILES[city] : null);
     if(!file)return {src:poster(title,"venue"),alt:"Illustrazione editoriale del "+title};
     const result=photo(file,"Fotografia del "+title+" a "+(event?.municipality||event?.city),title);
     if(verified && event.photo_source_url)result.sourceUrl=event.photo_source_url;
+    if(file===reviewedCommons){
+      result.reviewedRemote=true;
+      result.credit=event.photo_credit;
+      result.license=event.photo_license;
+    }
     return result;
   }
   function festival(event){

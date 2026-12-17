@@ -1432,9 +1432,16 @@
       "alt": "Grafica ufficiale di La Molinara di Giovanni Paisiello al Teatro Orfeo",
       "credit": "Taranto Opera Festival, grafica ufficiale della stagione invernale 2026/27",
       "license": "© rispettivi titolari; immagine ufficiale del Taranto Opera Festival"
+    },
+    "oa-w-000161": {
+      "work_id": "oa-w-000161",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/1930-Serva-padrona.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1930-Serva-padrona.jpg",
+      "alt": "Copertina storica di La serva padrona di Pergolesi, edizione A. Barion del 1930; non rappresenta una produzione attuale",
+      "credit": "A. Barion editore · Wikimedia Commons",
+      "license": "Public domain"
     }
   },
-  "missing_work_ids": [
-    "oa-w-000161"
-  ]
+  "missing_work_ids": []
 }

@@ -22,7 +22,8 @@ const programArt=programFeed.find(p=>p.id==="oa-p-f017f07675f24fa5").artwork;
 const manifest={schema_version:1,commons:{},external:{[programArt.image_url]:asset(programArt.image_url)}};
 const anna=asset("Anna Akhmatova local fixture");
 manifest.works={"oa-w-000149":{...anna,work_id:"oa-w-000149",kind:"archival_work_image",alt:"Anna Achmatova"}};
-const context={window:{},document:doc,console,URL,fetch:async url=>({ok:true,json:async()=>url.includes("media-local-resolutions")?manifest:{schema_version:2,works:{"oa-w-000149":{work_id:"oa-w-000149",kind:"official_production_image",image_url:"https://example.org/stale-haydn.jpg"}}}})};
+const posterFeed=JSON.parse(fs.readFileSync(path.join(root,"public/catalog/work-posters.json"),"utf8"));
+const context={window:{},document:doc,console,URL,fetch:async url=>({ok:true,json:async()=>url.includes("media-local-resolutions")?manifest:{schema_version:2,works:{...posterFeed.works,"oa-w-000149":{work_id:"oa-w-000149",kind:"official_production_image",image_url:"https://example.org/stale-haydn.jpg"}}}})};
 vm.runInNewContext(source,context);
 const lib=context.window.OperaAtlasImages;
 assert.ok(lib,"image library must initialize");
@@ -121,6 +122,17 @@ assert.equal(lib.venue({venue:"Sanbàpolis",municipality:"Trento"}).src,sanbapol
 assert.equal(lib.venue({venue:"Teatro Sanbàpolis",municipality:"Trento"}).src,sanbapolisPhoto.src);
 assert.equal(sanbapolisPhoto.kind,"verified_local_venue");
 assert.equal(lib.venue({...sanbapolis,venue:"Teatro Sociale",municipality:"Trento"}).src===sanbapolisPhoto.src,false);
+
+const serva=lib.work({title:"La serva padrona",composer:"Giovanni Battista Pergolesi",work_id:"oa-w-000161"});
+assert.ok(serva.src.includes("1930-Serva-padrona.jpg"));
+assert.equal(serva.kind,"archival_work_image");
+for(const id of ["oa-v-000080","oa-v-000081","oa-v-000082","oa-v-000083"]){
+  const venue=theatreFeed.venues.find(v=>v.id===id);
+  const image=lib.venue({...venue,venue:venue.name,municipality:venue.city});
+  assert.ok(image.src.startsWith("https://"),id+" must have a real image");
+  assert.equal(image.sourceUrl,venue.photo_source_url,id);
+  assert.ok(image.credit,id+" must have attribution");
+}
 
 assert.equal(lib.work({title:"Unknown work"}).kind,"unavailable");
 assert.ok(lib.work({title:"Unknown work"}).src.startsWith("data:image/svg+xml"));
