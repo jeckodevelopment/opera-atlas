@@ -3210,7 +3210,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
       "content_sha256": "a10420056bdc827b215e16ccec43c4a0ffc0e776e4ce3b70a616ed19df441b66",
-      "checked_at": "2026-12-17T13:06:48+00:00",
+      "checked_at": "2026-12-17T13:33:07+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3233,8 +3233,8 @@
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "source_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "content_sha256": "ada7356e24d89a2880fb103494fcf86628d5d5fe7c1320a9f15e6405aeae22c1",
-      "checked_at": "2026-12-17T13:06:04+00:00",
+      "content_sha256": "14387cfb3872c243e39856ae64c8fcacfa7df6a676f7fd84447b3d03c2dd80cd",
+      "checked_at": "2026-12-17T13:30:52+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4857,7 +4857,7 @@
       "source_key": "teatro-grande-opera-2026",
       "source_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
       "content_sha256": "08730edcdfa38fb0b595c2b71997fa0bb1e130dbaa4596e1d142f3e94464a212",
-      "checked_at": "2026-12-17T13:06:28+00:00",
+      "checked_at": "2026-12-17T13:32:18+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4943,7 +4943,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
       "content_sha256": "b84bf7a57183eaff42be65fe04074d8449fbd1eb6cf000dcf2e9cb1eb6c0abfe",
-      "checked_at": "2026-12-17T13:06:53+00:00",
+      "checked_at": "2026-12-17T13:33:11+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6913,7 +6913,7 @@
       "source_key": "savona-giocosa-rolling-opera",
       "source_url": "https://operagiocosa.it/",
       "content_sha256": "5ebd0e480c68521ed4c3f81176e97887afc4b2b29a090144843e862c0c704074",
-      "checked_at": "2026-12-17T13:06:26+00:00",
+      "checked_at": "2026-12-17T13:32:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8217,7 +8217,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
       "content_sha256": "3fbc2d2ef82f84e160045a8a95c3caddbe4c8a4ef603224e85037615f22cfc33",
-      "checked_at": "2026-12-17T13:06:07+00:00",
+      "checked_at": "2026-12-17T13:30:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9649,7 +9649,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
       "content_sha256": "4f3c0b99ecd5832d0dc879ef9c10983be82602f63c3dd1aaef851e7121848652",
-      "checked_at": "2026-12-17T13:06:35+00:00",
+      "checked_at": "2026-12-17T13:32:58+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9762,7 +9762,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
       "content_sha256": "4a7b47f6ae279eaf3633ebe2bb2ec6547dabd46009f88ed0813341316749e025",
-      "checked_at": "2026-12-17T13:06:59+00:00",
+      "checked_at": "2026-12-17T13:33:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9870,7 +9870,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
       "content_sha256": "bf7a40f476b711336e31421791e2842ab1f72c90579eda04b9c298f33f1e41f9",
-      "checked_at": "2026-12-17T13:06:38+00:00",
+      "checked_at": "2026-12-17T13:33:01+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10515,7 +10515,7 @@
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
       "content_sha256": "c125499e2073e630ef0064a3cb7147ee2f3832f3c706db6bf8574a3da785b2e8",
-      "checked_at": "2026-12-17T13:06:41+00:00",
+      "checked_at": "2026-12-17T13:33:03+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
