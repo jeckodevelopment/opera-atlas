@@ -168,7 +168,7 @@ def install(folder, registry, wid, pin, data):
         "modifications": "Conversione WebP e ridimensionamento proporzionale; nessun ritaglio.",
     }
     registry["works"][wid] = record
-    # Metadata and credits only; the Joomla integration rejects site_only.
+    # Exact staged work identity is available to the opera.plus editorial module.
     registry["external"][pin["image_url"]] = record
 
 
