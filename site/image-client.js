@@ -149,8 +149,8 @@ window.OperaAtlasImages=Object.freeze((()=>{
     sourceUrl:"https://www.tarantoperafestival.it/",credit:"Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",kind:"verified_festival_venue"});
   function localize(item,title){
     const src=item.src||"";
-    if(src==="https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg" &&
-       item.kind==="verified_official_venue" && item.sourceUrl==="https://teatro.arteinvitapinerolo.it/")return item;
+    if(src==="https://www.arteinvitapinerolo.it/images/home-gruppo.webp" &&
+       item.kind==="verified_official_venue" && item.sourceUrl==="https://www.arteinvitapinerolo.it/")return item;
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
@@ -296,9 +296,9 @@ window.OperaAtlasImages=Object.freeze((()=>{
         credit:"Archivio Comune di Trento",license:"CC BY 4.0",kind:"verified_local_venue"};
     }
     if(city==="pinerolo" && title==="Teatro Incontro" &&
-       external==="https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg" &&
-       event?.photo_source_url==="https://teatro.arteinvitapinerolo.it/" && event?.photo_credit){
-      return {src:external,alt:"Spettacolo sul palcoscenico del Teatro Incontro di Pinerolo",
+       external==="https://www.arteinvitapinerolo.it/images/home-gruppo.webp" &&
+       event?.photo_source_url==="https://www.arteinvitapinerolo.it/" && event?.photo_credit){
+      return {src:external,alt:"Platea e sala del Teatro Incontro di Pinerolo con pubblico",
         fallbackSrc:null,sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"",kind:"verified_official_venue"};
     }
     if(city==="udine" && title==="Teatro Nuovo Giovanni da Udine" &&
