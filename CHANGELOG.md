@@ -16,6 +16,9 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Uniformati i titoli di sezione della homepage al serif regolare del marchio; il riepilogo distingue opere e rappresentazioni senza ripetere «vicino a te» (#1059).
 - Le intestazioni di Atlas adottano la firma editoriale approvata: marchio Opera+ ufficiale, sottile separatore oro e scritta Atlas in avorio (#1057).
 
+### Privacy e trasparenza
+- Aggiornata l'informativa e il verbale privacy/cookie dopo la localizzazione dei media: immagini locali e richieste residue, feed pubblici e Google Maps, dati biografici, hosting e criteri di conservazione; verifiche contrattuali e di rete esplicitamente ancora aperte (#1079).
+
 ### Correzioni
 - Sabbioneta: il collector usa esclusivamente il parser ufficiale per titolo, compositore, sede e orario locale; escluse le due schede non operistiche Edipo e Sipario all’Organo per Santa Cecilia dopo verifica del programma (#685).
 - La scansione può validare l'HTML restituito con HTTP 202; l'esito resta subordinato alla verifica strutturale dell'estrattore ufficiale (#679).
