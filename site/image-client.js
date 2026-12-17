@@ -319,23 +319,23 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const verified=event?.photo_file || knownVenueFile;
     // Never infer a photographed building from its city. A city can host
     // multiple theatres, including distinct historic and temporary venues.
-    // These individually reviewed Commons files are available directly until
-    // the media archive contains a local copy. Keep the source attribution.
     const reviewedCommons={
-      "ascoli piceno|Teatro Ventidio Basso":"473AscoliPTeatroVentidioBasso.JPG",
-      "fermo|Teatro dell’Aquila":"Fermo - Teatro dell'Aquila.JPG",
-      "fano|Teatro della Fortuna":"Teatro della Fortuna (78581).jpg"
+      "ascoli piceno|Teatro Ventidio Basso": ["473AscoliPTeatroVentidioBasso.JPG", "eb9d5614d257f7d1c50464a5e3fca0ccd533656b4d1d10ca110d7720f6556302"],
+      "fermo|Teatro dell’Aquila": ["Fermo - Teatro dell'Aquila.JPG", "acdf14c4cdbed6f039ca7bd0dd2edd8527179f6ebe13e986cfd10013f82be8cc"],
+      "fano|Teatro della Fortuna": ["Teatro della Fortuna (78581).jpg", "db2497dbafbcd957c0f338fa294d23be763c53d110006a8ecaff5d88b29490eb"],
     }[city+"|"+title];
+    if(reviewedCommons && verified===reviewedCommons[0] &&
+       event?.photo_source_url && event?.photo_credit){
+      return {src:"/atlas/assets/images/media/"+reviewedCommons[1]+".jpg",
+        alt:"Fotografia del "+title+" a "+(event?.municipality||event?.city),
+        sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"",
+        kind:"verified_local_venue"};
+    }
     const file=typeof verified==="string" && /^[^/\\]+\.(jpe?g|png|webp)$/i.test(verified)
       ? verified : (VENUE_NAMES[city]?.includes(title) ? FILES[city] : null);
     if(!file)return {src:poster(title,"venue"),alt:"Illustrazione editoriale del "+title};
     const result=photo(file,"Fotografia del "+title+" a "+(event?.municipality||event?.city),title);
     if(verified && event.photo_source_url)result.sourceUrl=event.photo_source_url;
-    if(file===reviewedCommons){
-      result.reviewedRemote=true;
-      result.credit=event.photo_credit;
-      result.license=event.photo_license;
-    }
     return result;
   }
   function festival(event){

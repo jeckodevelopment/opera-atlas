@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "venues": {
+    "oa-v-000081": {
+      "file": "data/editorial-media/reviewed/oa-v-000081.jpg",
+      "sha256": "eb9d5614d257f7d1c50464a5e3fca0ccd533656b4d1d10ca110d7720f6556302",
+      "photo_file": "473AscoliPTeatroVentidioBasso.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:473AscoliPTeatroVentidioBasso.JPG",
+      "credit": "MarkusMark · Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "oa-v-000082": {
+      "file": "data/editorial-media/reviewed/oa-v-000082.jpg",
+      "sha256": "acdf14c4cdbed6f039ca7bd0dd2edd8527179f6ebe13e986cfd10013f82be8cc",
+      "photo_file": "Fermo - Teatro dell'Aquila.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fermo_-_Teatro_dell'Aquila.JPG",
+      "credit": "Alberto Luccaroni · Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "oa-v-000083": {
+      "file": "data/editorial-media/reviewed/oa-v-000083.jpg",
+      "sha256": "db2497dbafbcd957c0f338fa294d23be763c53d110006a8ecaff5d88b29490eb",
+      "photo_file": "Teatro della Fortuna (78581).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_della_Fortuna_(78581).jpg",
+      "credit": "Accurimbono · Wikimedia Commons",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}

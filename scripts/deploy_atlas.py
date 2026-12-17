@@ -72,7 +72,25 @@ def sha(data: bytes) -> str:
 ORFEO_ASSET = "assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp"
 
 
+def stage_reviewed_venue_photos(destination: Path) -> None:
+    manifest = json.loads((ROOT / "data/reviewed-venue-media.json").read_text())
+    if manifest.get("schema_version") != 1:
+        raise ValueError("Invalid reviewed venue media")
+    for record in manifest["venues"].values():
+        path = Path(record["file"])
+        if path.parent != Path("data/editorial-media/reviewed") or path.is_symlink():
+            raise ValueError("Invalid reviewed venue photo path")
+        data = (ROOT / path).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != record["sha256"] or not data.startswith(b"\xff\xd8\xff"):
+            raise ValueError("Invalid reviewed venue photo")
+        target = destination / ("assets/images/media/" + digest + ".jpg")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 def build(destination: Path) -> None:
+    stage_reviewed_venue_photos(destination)
     destination.mkdir(parents=True, exist_ok=True)
     generated = {"og-atlas.png", "sitemap.xml", "seo-routes.json", "composer-local-media.json", "media-local-resolutions.json", "entities-local.json"}
     for filename in sorted(FILES - generated):

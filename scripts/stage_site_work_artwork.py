@@ -92,6 +92,15 @@ def source_metadata(pin):
 
 
 def acquire(pin, download):
+    if pin.get("local_asset"):
+        path = Path(pin["local_asset"])
+        if (path.parent != Path("data/editorial-media/reviewed") or path.is_symlink()
+                or not re.fullmatch(r"[a-z0-9-]+\.jpg", path.name)):
+            raise ValueError("Invalid reviewed local artwork path")
+        payload = (ROOT / path).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != pin["local_sha256"]:
+            raise ValueError("Reviewed local artwork checksum mismatch")
+        return webp(payload, "image/jpeg")
     if pin.get("site_document"):
         return document_image(pin, download)
     url = pin["image_url"]
