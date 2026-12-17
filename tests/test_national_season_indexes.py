@@ -166,8 +166,10 @@ class NationalIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"invalid official"):
             extract("teatro-grande-opera-2026","https://teatrogrande.it/it",fixture.read_text(),1)
 
-    def test_all_forty_eight_indexes_are_explicitly_configured(self):
+    def test_all_indexes_are_explicitly_configured(self):
         self.assertEqual({x["key"] for x in self.config["sources"]},{
+            "rete-marche-rolling-fano", "rete-marche-rolling-fermo",
+            "rete-marche-rolling-ascoli",
             "mantova-sociale-rolling-opera",
             "cosenza-rendano-rolling-opera",
             "vicenza-olimpico-rolling-opera",

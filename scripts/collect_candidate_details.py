@@ -169,6 +169,11 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
 
     Never infer metadata for a newly discovered work from a URL slug alone.
     """
+    from opera_atlas.rete_lirica_marche import ROLLING_KEYS, parse_rolling_detail
+    if source_key in ROLLING_KEYS:
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for title,composer,venue,day,clock in parse_rolling_detail(html,url,source_key)]
     if source_key in {
             "chieti-marrucino-season-2027","modena-municipal-opera-2027-28",
             "rovigo-sociale-season-2027-28","treviso-del-monaco-season-2027-28",
@@ -1896,6 +1901,12 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers=[("official_composer_credit",
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"] in ("rete-marche-rolling-fano",
+                                                "rete-marche-rolling-fermo",
+                                                "rete-marche-rolling-ascoli"):
+                    parsers=[("official_composer_credit",
+                        lambda:parse_known_opera_detail(item["source_key"],item["official_url"],
+                                                        page.html,registry))]
                 elif item["source_key"]=="haydn-rolling-opera":
                     # Genre-filtered but event-specific evidence is mandatory.
                     # Generic Event/authority fallback could misattribute

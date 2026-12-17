@@ -304,6 +304,11 @@ def scan_approved(
                         anomalies.append({"kind":"time_changed",
                                           "production":prod_key,"date":day})
                 for day in sorted(added):
+                    # Reviewed Marche productions are extended by the rolling
+                    # detail pipeline, which checkpoints the new evidence.
+                    if item["adapter"] == "rete_lirica_marche":
+                        anomalies.append({"kind":"additional_date_requires_rolling_evidence",
+                                          "production":prod_key,"date":day})
                     if (item["adapter"] == "operalombardia_calendar"
                         and product["source_url"] != item["url"]):
                         anomalies.append({"kind":"additional_secondary_source_date",
