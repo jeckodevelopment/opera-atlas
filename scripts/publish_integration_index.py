@@ -344,7 +344,7 @@ def build(root, revision):
         w, v = works[s["work_id"]], venues[s["venue_id"]]
         path = s["url"]
         require(isinstance(path, str) and re.fullmatch(r"/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+/", path), "Invalid staging route")
-        add("production", key, w["title"], v.get("display_name") or v["name"], ROOT + path[1:], mapping.get(w["id"], []), production_kind="staging")
+        add("production", key, w["title"], v.get("display_name") or v["name"], ROOT + path[1:], mapping.get(w["id"], []), production_kind="staging", work_ids=[w["id"]])
     programs = index(read(catalog / "programs.json")["programs"])
     legacy_members = {c["legacy_staging_id"]: c["work_id"] for p in programs.values()
                       for c in p["components"] if c.get("legacy_staging_id")}
@@ -353,12 +353,16 @@ def build(root, revision):
         w = works[g["work_id"]]
         require(g["staging_ids"] and all(s in stages or legacy_members.get(s)==g["work_id"]
                 for s in g["staging_ids"]), "Invalid group staging")
-        add("production", key, g["name"], w["composer"], route("produzioni", key), mapping.get(w["id"], []), production_kind="group")
+        add("production", key, g["name"], w["composer"], route("produzioni", key), mapping.get(w["id"], []), production_kind="group", work_ids=[w["id"]])
     for key, p in programs.items():
         if not p.get("performances"):
             continue
         refs = list(dict.fromkeys(c for w in p["components"] for c in mapping.get(w.get("work_id"), [])))
-        add("production", key, p["title"], p["venue"], route("programmi", key), refs, production_kind="program")
+        # A partial or unresolved programme must not masquerade as a single work.
+        components = [c.get("work_id") for c in p["components"]]
+        work_ids = list(dict.fromkeys(components)) if components and all(w in works for w in components) else []
+        add("production", key, p["title"], p["venue"], route("programmi", key), refs,
+            production_kind="program", work_ids=work_ids)
     festivals = index(read(base / "festival-index.json")["festivals"])
     by_festival = {}
     for f in festivals.values():
