@@ -52,10 +52,10 @@ class FullTheatreProfileTests(unittest.TestCase):
         photos=[v for v in self.directory if v.get("photo_file")]
         pending=[v for v in self.directory if v.get("photo_status")=="review_pending"]
         self.assertEqual(pending,[])
-        self.assertEqual(len(photos),len(self.directory)-6)
+        self.assertEqual(len(photos),len(self.directory)-7)
         external=[v for v in self.directory if v.get("photo_url")]
         self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
-                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo"})
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
         municipal=next(v for v in photos if v["name"]=="Teatro Nazionale")
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
@@ -67,7 +67,7 @@ class FullTheatreProfileTests(unittest.TestCase):
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"]
         self.assertEqual({v["name"] for v in without},
                          {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
-                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo"})
+                          "Auditorium Parco della Musica Ennio Morricone","Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro"})
         self.assertEqual(next(v for v in without if v["name"]=="Teatro Politeama Greco")["photo_status"],"verified")
         self.assertEqual(next(v for v in without if v["name"]=="Teatro M° Tonino Pardo")["photo_status"],"verified")
         self.assertFalse(any(v["slug"]=="teatro-comunale-nouveau" for v in self.directory))

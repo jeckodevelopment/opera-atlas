@@ -60,6 +60,14 @@ def build(source:dict, registry:dict)->dict:
             reviewed = {'oa-v-000077': ('https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg', 'https://www.auditorium.com/it/storia-auditorium/', 'Fondazione Musica per Roma, immagine del sito ufficiale', 'Diritti non specificati; immagine servita dal sito ufficiale'), 'oa-v-000078': ('https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg', 'https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine', 'teatroudine.it, via Comune di Udine', 'CC BY 4.0')}
             if tuple(venue.get(k) for k in ("photo_url", "photo_source_url", "photo_credit", "photo_license")) != reviewed[venue["id"]]:
                 raise ValueError("unverified venue photo for 2027 calendar reconciliation")
+        elif venue.get("photo_url") and venue["id"] == "oa-v-000080":
+            if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_license")) != (
+                "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp",
+                "https://www.arteinvitapinerolo.it/",
+                "ArteInVita, fotografia pubblicata sul sito ufficiale",
+                "Diritti non specificati; immagine servita dal sito ufficiale",
+            ):
+                raise ValueError("unverified Teatro Incontro photograph")
         elif venue.get("photo_url") and venue["id"] == "oa-v-000079":
             if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_alt")) != (
                 "https://opera.plus/atlas/assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp",
