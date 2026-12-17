@@ -1907,6 +1907,25 @@
         }
       ]
     },
+    "Giovanni Battista Pergolesi.jpg": {
+      "author": "Domenico Antonio Vaccaro",
+      "credit": "Domenico Antonio Vaccaro — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/9a1f1fdc963ea39eec681653b2c71257e918930a90b7790fdc03c8f2a712fd15.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Pergolesi.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/composer-portraits.json.portraits.oa-c-000084",
+            "data/composer-portraits.json.portraits.oa-c-000084.commons_file"
+          ],
+          "source": "Giovanni Battista Pergolesi.jpg"
+        }
+      ]
+    },
     "Giovanni Paisiello - Nina - title page of the libretto - Naples 1789.png": {
       "author": "Giovanni Paisiello, Giuseppe Carpani, Giambattista Lorenzi",
       "credit": "Giovanni Paisiello, Giuseppe Carpani, Giambattista Lorenzi — Wikimedia Commons — Public Domain",
@@ -3618,6 +3637,27 @@
             "public/catalog/venue-directory.json.venues[61]:oa-vd-000044.photo_file"
           ],
           "source": "Palazzo Ducale di Martina Franca.jpg"
+        }
+      ]
+    },
+    "Parco della Musica di Roma 4.jpg": {
+      "author": "Mac9",
+      "credit": "Mac9 — Wikimedia Commons — CC-BY-SA-3.0",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/0e8f80f221de5038bef715653784c3a4e107719e213a6f076a923a1e7dc8aee5.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Parco_della_Musica_di_Roma_4.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[74]:oa-v-000077",
+            "data/venue-directory.json.venues[74]:oa-v-000077.photo_file",
+            "public/catalog/venue-directory.json.venues[26]:oa-v-000077",
+            "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_file"
+          ],
+          "source": "Parco della Musica di Roma 4.jpg"
         }
       ]
     },
@@ -5833,6 +5873,17 @@
         },
         "status": "unresolved"
       },
+      "https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg": {
+        "origins": [
+          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-ALPHA-1080x1080-VELENO.png": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000081:oa-w-000081.image_url"
@@ -5863,28 +5914,6 @@
           "data/composer-editorial-images.json.images.oa-c-000039.url"
         ],
         "reason": "restricted_editorial_review_no_conversion",
-        "review": {
-          "decision": "review_required"
-        },
-        "status": "unresolved"
-      },
-      "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp": {
-        "origins": [
-          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
-          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "review": {
-          "decision": "review_required"
-        },
-        "status": "unresolved"
-      },
-      "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg": {
-        "origins": [
-          "data/venue-directory.json.venues[74]:oa-v-000077.photo_url",
-          "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
         "review": {
           "decision": "review_required"
         },
@@ -8514,6 +8543,32 @@
         ],
         "status": "original_ready"
       },
+      "Giovanni Battista Pergolesi.jpg": {
+        "asset": {
+          "archive_key": "Giovanni Battista Pergolesi.jpg",
+          "author": "Domenico Antonio Vaccaro",
+          "bytes": 147140,
+          "credit": "Domenico Antonio Vaccaro — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1200,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "c188749975a1bbfaa148e92bd00f0f7622503e161839ab3e863047c930be9acc",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Giovanni_Battista_Pergolesi.jpg/960px-Giovanni_Battista_Pergolesi.jpg",
+          "path": "/atlas/assets/images/media/9a1f1fdc963ea39eec681653b2c71257e918930a90b7790fdc03c8f2a712fd15.webp",
+          "sha256": "9a1f1fdc963ea39eec681653b2c71257e918930a90b7790fdc03c8f2a712fd15",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Pergolesi.jpg",
+          "usage_scope": "general",
+          "verified_at": 1797514011,
+          "width": 934
+        },
+        "origins": [
+          "data/composer-portraits.json.portraits.oa-c-000084",
+          "data/composer-portraits.json.portraits.oa-c-000084.commons_file"
+        ],
+        "status": "original_ready"
+      },
       "Giovanni Paisiello - Nina - title page of the libretto - Naples 1789.png": {
         "asset": {
           "archive_key": "Giovanni Paisiello - Nina - title page of the libretto - Naples 1789.png",
@@ -10631,6 +10686,34 @@
         ],
         "status": "original_ready"
       },
+      "Parco della Musica di Roma 4.jpg": {
+        "asset": {
+          "archive_key": "Parco della Musica di Roma 4.jpg",
+          "author": "Mac9",
+          "bytes": 55604,
+          "credit": "Mac9 — Wikimedia Commons — CC-BY-SA-3.0",
+          "extension": "webp",
+          "height": 600,
+          "license": "CC-BY-SA-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "6357dfd9431bb77a5d09446669a5565bc848d023158bb6b335950fdee892a001",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Parco_della_Musica_di_Roma_4.jpg",
+          "path": "/atlas/assets/images/media/0e8f80f221de5038bef715653784c3a4e107719e213a6f076a923a1e7dc8aee5.webp",
+          "sha256": "0e8f80f221de5038bef715653784c3a4e107719e213a6f076a923a1e7dc8aee5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Parco_della_Musica_di_Roma_4.jpg",
+          "usage_scope": "general",
+          "verified_at": 1797514011,
+          "width": 800
+        },
+        "origins": [
+          "data/venue-directory.json.venues[74]:oa-v-000077",
+          "data/venue-directory.json.venues[74]:oa-v-000077.photo_file",
+          "public/catalog/venue-directory.json.venues[26]:oa-v-000077",
+          "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "Pears death in venice.jpg": {
         "alt": "Legatura originale della prima edizione di Der Tod in Venedig di Thomas Mann, 1912 — fotografia di H.-P. Haack; non immagine di scena",
         "asset": {
@@ -10717,7 +10800,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1797513723,
+          "verified_at": 1797514029,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -13015,7 +13098,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1797513723,
+          "verified_at": 1797514029,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -13216,7 +13299,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 1024
         },
         "origins": [
@@ -13280,7 +13363,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 1170
         },
         "origins": [
@@ -13428,7 +13511,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 1170
         },
         "origins": [
@@ -13464,7 +13547,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 900
         },
         "origins": [
@@ -13493,7 +13576,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 1200
         },
         "origins": [
@@ -13531,6 +13614,14 @@
         ],
         "status": "alternative_ready",
         "work_id": "oa-w-000104"
+      },
+      "https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg": {
+        "origins": [
+          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "status": "unresolved"
       },
       "https://teatrodipisa.it/wp-content/uploads/2026/07/l_occasione-fa-il-ladro-post.png": {
         "alt": "Frontespizio storico del libretto — L'occasione fa il ladro",
@@ -13646,7 +13737,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1797513723,
+          "verified_at": 1797514029,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -13668,22 +13759,6 @@
           "data/composer-editorial-images.json.images.oa-c-000039.url"
         ],
         "reason": "restricted_editorial_review_no_conversion",
-        "status": "unresolved"
-      },
-      "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp": {
-        "origins": [
-          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
-          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
-        "status": "unresolved"
-      },
-      "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg": {
-        "origins": [
-          "data/venue-directory.json.venues[74]:oa-v-000077.photo_url",
-          "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_url"
-        ],
-        "reason": "permission_or_open_alternative_required",
         "status": "unresolved"
       },
       "https://www.comune.modena.it/vivere-modena/eventi/2026/stagione-opera-2026-2027/i-salvatori-della-mezzanotte/@@images/image-890-b23142f8fa819a2626774dd548fd87e1.jpeg": {
@@ -13734,7 +13809,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1797513718,
+          "verified_at": 1797514021,
           "width": 380
         },
         "origins": [
@@ -14363,13 +14438,13 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 236,
+      "original_ready": 238,
       "unresolved": 4
     },
     "external": {
       "alternative_ready": 27,
       "original_ready": 6,
-      "unresolved": 32
+      "unresolved": 31
     }
   }
 }
