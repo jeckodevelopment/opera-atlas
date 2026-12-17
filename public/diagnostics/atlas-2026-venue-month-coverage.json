@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "generated_at": "2026-12-14T19:57:55+00:00",
+  "generated_at": "2026-12-17T09:09:18+00:00",
   "read_only": true,
   "catalog_updated": false,
   "venue_count": 77,
@@ -2691,8 +2691,78 @@
     "already_published_exact_source_day_work": 5,
     "official_opera_candidate_needs_publication_review_time_conflict": 1
   },
-  "unlinked_registry_venues": [],
-  "unlinked_published_productions": [],
+  "unlinked_registry_venues": [
+    {
+      "venue_id": "oa-v-000080",
+      "name": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "venue_id": "oa-v-000081",
+      "name": "Teatro Ventidio Basso",
+      "city": "Ascoli Piceno"
+    },
+    {
+      "venue_id": "oa-v-000082",
+      "name": "Teatro dell’Aquila",
+      "city": "Fermo"
+    },
+    {
+      "venue_id": "oa-v-000083",
+      "name": "Teatro della Fortuna",
+      "city": "Fano"
+    }
+  ],
+  "unlinked_published_productions": [
+    {
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore",
+      "title": "L’elisir d’amore",
+      "venue": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "title": "Suor Angelica",
+      "venue": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "title": "Cavalleria rusticana",
+      "venue": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "title": "La serva padrona",
+      "venue": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "title": "Gianni Schicchi",
+      "venue": "Teatro Incontro",
+      "city": "Pinerolo"
+    },
+    {
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "title": "Lucia di Lammermoor",
+      "venue": "Teatro Ventidio Basso",
+      "city": "Ascoli Piceno"
+    },
+    {
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "title": "Lucia di Lammermoor",
+      "venue": "Teatro dell’Aquila",
+      "city": "Fermo"
+    },
+    {
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "title": "Lucia di Lammermoor",
+      "venue": "Teatro della Fortuna",
+      "city": "Fano"
+    }
+  ],
   "unlinked_programs": [
     {
       "venue": "Teatro Regio",
