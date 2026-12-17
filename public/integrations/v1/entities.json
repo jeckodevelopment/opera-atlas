@@ -5362,6 +5362,21 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000084",
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-1fd96732a48232f1",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Incontro",
+      "title": "La serva padrona / Gianni Schicchi",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-1fd96732a48232f1/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000059",
         "oa-c-000064"
       ],
@@ -5455,6 +5470,21 @@
       "title": "The Telephone / Trouble in Tahiti",
       "type": "production",
       "url": "https://opera.plus/atlas/programmi/oa-p-76cca53f505514d7/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035",
+        "oa-c-000059"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-80e3445d39b56684",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Incontro",
+      "title": "Suor Angelica / Cavalleria rusticana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-80e3445d39b56684/"
     },
     {
       "aliases": [],
@@ -10866,62 +10896,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000035"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000402",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Incontro",
-      "title": "Suor Angelica",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/suor-angelica/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000059"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000403",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Incontro",
-      "title": "Cavalleria rusticana",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/cavalleria-rusticana/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000084"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000404",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Incontro",
-      "title": "La serva padrona",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/la-serva-padrona/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000035"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000405",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Incontro",
-      "title": "Gianni Schicchi",
-      "type": "production",
-      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/gianni-schicchi/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000031"
       ],
       "fallback_image": null,
@@ -10960,6 +10934,48 @@
       "title": "Lucia di Lammermoor",
       "type": "production",
       "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/lucia-di-lammermoor/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000409",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro della Fortuna",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/don-giovanni/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000410",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro dell’Aquila",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/don-giovanni/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000411",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ventidio Basso",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/don-giovanni/"
     },
     {
       "aliases": [],
@@ -11854,5 +11870,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "c6049a14581da56921d8d4024e033bde2afb99a5"
+  "source_revision": "26273e57e240e6cd3870b5d72b6a966bcfc51eee"
 }
