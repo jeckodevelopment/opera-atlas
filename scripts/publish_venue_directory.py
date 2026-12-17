@@ -62,9 +62,9 @@ def build(source:dict, registry:dict)->dict:
                 raise ValueError("unverified venue photo for 2027 calendar reconciliation")
         elif venue.get("photo_url") and venue["id"] == "oa-v-000080":
             if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_license")) != (
-                "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp",
-                "https://www.arteinvitapinerolo.it/",
-                "ArteInVita, fotografia pubblicata sul sito ufficiale",
+                "https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg",
+                "https://teatro.arteinvitapinerolo.it/",
+                "ArteInVita, fotografia pubblicata sul sito del Teatro Incontro",
                 "Diritti non specificati; immagine servita dal sito ufficiale",
             ):
                 raise ValueError("unverified Teatro Incontro photograph")

@@ -509,6 +509,15 @@
       "name": "Luciano Chailly",
       "aliases": [],
       "url": null
+    },
+    {
+      "id": "oa-c-000084",
+      "name": "Giovanni Battista Pergolesi",
+      "aliases": [
+        "Giovan Battista Pergolesi"
+      ],
+      "url": null,
+      "wikidata_id": "Q185312"
     }
   ],
   "work_composers": {
@@ -958,6 +967,9 @@
     ],
     "oa-w-000159": [
       "oa-c-000083"
+    ],
+    "oa-w-000161": [
+      "oa-c-000084"
     ]
   }
 }

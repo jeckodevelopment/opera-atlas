@@ -83,7 +83,8 @@
     "oa-c-000080": "tomaso-albinoni",
     "oa-c-000081": "matteo-d-amico",
     "oa-c-000082": "francesco-cavalli",
-    "oa-c-000083": "luciano-chailly"
+    "oa-c-000083": "luciano-chailly",
+    "oa-c-000084": "giovanni-battista-pergolesi"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1383,6 +1384,22 @@
         {
           "label": "Trentino Cultura, Archivio provinciale",
           "url": "https://www.cultura.trentino.it/Luciano-Chailly/Biografia"
+        }
+      ]
+    },
+    "oa-c-000084": {
+      "years": "1710–1736",
+      "birth": "Jesi, 4 gennaio 1710",
+      "death": "Pozzuoli, 17 marzo 1736",
+      "biography": "Giovanni Battista Pergolesi si formò a Napoli, al conservatorio dei Poveri di Gesù Cristo, studiando con Francesco Durante e Francesco Feo. Esordì come compositore nel 1731 e lavorò per il teatro napoletano, componendo fra l’altro Salustia e Lo frate ’nnamorato. Nel 1733 La serva padrona fu rappresentata come intermezzo fra gli atti de Il prigionier superbo. La sua fortuna europea contribuì alla diffusione dell’opera buffa italiana e alimentò a Parigi la disputa nota come querelle des bouffons. Negli ultimi mesi di vita compose lo Stabat Mater, una delle sue pagine sacre più celebri.",
+      "sources": [
+        {
+          "label": "Treccani, Dizionario biografico degli italiani",
+          "url": "https://www.treccani.it/enciclopedia/giovanni-battista-pergolesi_(Dizionario-Biografico)/"
+        },
+        {
+          "label": "Treccani, Enciclopedia",
+          "url": "https://www.treccani.it/enciclopedia/giovan-battista-pergolesi/"
         }
       ]
     }

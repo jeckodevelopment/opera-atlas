@@ -24,6 +24,21 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_della_Fortuna_(78581).jpg",
       "credit": "Accurimbono · Wikimedia Commons",
       "license": "CC BY-SA 4.0"
+    },
+    "oa-v-000077": {
+      "file": "data/editorial-media/reviewed/auditorium-parco-musica.jpg",
+      "sha256": "6b37dacdecfbbd59231c3d41e54e0e59d3f0656c5f0a3aff2135eb4a82ea65e9",
+      "photo_file": "Parco della Musica di Roma 4.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Parco_della_Musica_di_Roma_4.jpg",
+      "credit": "Mac9 · Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "oa-v-000078": {
+      "file": "data/editorial-media/reviewed/teatro-nuovo-udine.jpg",
+      "sha256": "eb6b1e38c664d0daba9d0eeabd2bc571acac0df8f29d0700e5c048b9f8a20084",
+      "source_url": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
+      "credit": "teatroudine.it, via Comune di Udine",
+      "license": "CC BY 4.0"
     }
   }
 }

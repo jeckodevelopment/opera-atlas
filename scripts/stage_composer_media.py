@@ -21,6 +21,7 @@ def stage(destination, archive):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    stage_local_pergolesi(destination, registry)
     stage_historical(destination, registry)
     stage_institutional(destination, registry)
     stage_piscitello_cover(destination, registry)
@@ -202,6 +203,23 @@ HISTORICAL = {
     "oa-c-000061": ("Ralph Benatzky (1884-1957).jpg", "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ralph_Benatzky_%281884-1957%29.jpg", "Autore anonimo", "https://commons.wikimedia.org/wiki/File:Ralph_Benatzky_(1884-1957).jpg", "Public Domain (UE)", "Ralph Benatzky"),
     "oa-c-000067": ("Portrait of Samuel Barber LCCN2004662567.jpg", "https://upload.wikimedia.org/wikipedia/commons/6/61/Portrait_of_Samuel_Barber_LCCN2004662567.jpg", "Carl Van Vechten", "https://wwws.loc.gov/rr/print/res/079_vanv.html", "Public Domain (Library of Congress)", "Samuel Barber"),
 }
+
+def stage_local_pergolesi(destination, registry):
+    cid = "oa-c-000084"
+    record = json.loads((ROOT / "data/composer-portraits.json").read_text())["portraits"][cid]
+    data = (ROOT / "data/editorial-media/reviewed/giovanni-battista-pergolesi.jpg").read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != "c188749975a1bbfaa148e92bd00f0f7622503e161839ab3e863047c930be9acc" or not data.startswith(b"\xff\xd8\xff"):
+        raise ValueError("Invalid reviewed Pergolesi portrait")
+    relative = "assets/images/media/" + digest + ".jpg"
+    target = destination / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    registry["portraits"][cid] = {**record, "path": "/atlas/" + relative,
+        "url": "/atlas/" + relative, "sha256": digest, "bytes": len(data),
+        "extension": "jpg", "width": 960, "height": 1233,
+        "usage_scope": "site_only", "modifications": "Risoluzione ridotta dalla fonte."}
+
 
 def stage_historical(destination, registry, *, download=None):
     from scripts.stage_atlas_media import read_remote, raster_extension, MAX_BYTES
