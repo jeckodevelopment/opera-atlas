@@ -84,6 +84,11 @@ def image_matches_work(image_url:str,work_title:str)->bool:
     The official La Scala OpenGraph data sometimes names a conductor from an
     unrelated concert. A generic OpenGraph image is NOT an opera poster.
     """
+    # This filename is misleading: the Coccia image depicts Il tabarro.
+    # It must never be assigned to Carrara's L’amor mio.
+    if (work_title.casefold().replace("’","'")=="l'amor mio" and
+        image_url=="https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png"):
+        return False
     # Reviewed first-party production thumbnail, published on the official opera page.
     if work_title.casefold()=="la vita nuda" and image_url=="https://operaroma.b-cdn.net/wp-content/uploads/2025/08/PIRANDELLO-5-Foto-pulita-130x95.jpg":
         return True

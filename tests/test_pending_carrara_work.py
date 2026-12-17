@@ -26,3 +26,12 @@ class PendingCarraraWork(unittest.TestCase):
         self.assertEqual([r["local_date"] for r in program["performances"]],
                          ["2027-11-26", "2027-11-28"])
         publish_work_posters.check()
+
+    def test_tabbarro_art_is_not_assigned_to_carrara(self):
+        from scripts.publish_work_posters import image_matches_work
+        url = "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png"
+        self.assertFalse(image_matches_work(url, "L’amor mio"))
+        from scripts.publish_programs import PROGRAM_ARTWORK
+        self.assertNotIn("oa-p-9837cf3a1cb8aa93", PROGRAM_ARTWORK)
+        posters = json.loads((catalog.ROOT / "public/catalog/work-posters.json").read_text())
+        self.assertNotIn("oa-w-000162", posters["works"])

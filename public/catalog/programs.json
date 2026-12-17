@@ -797,15 +797,7 @@
           "local_date": "2027-11-28",
           "starts_at": "2027-11-28T16:00:00+01:00"
         }
-      ],
-      "artwork": {
-        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png",
-        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
-        "credit": "Fondazione Teatro Carlo Coccia di Novara",
-        "alt": "Grafica ufficiale di L’amor mio / Il tabarro",
-        "kind": "official_program_image",
-        "license": "Diritti non specificati — immagine dal sito ufficiale"
-      }
+      ]
     },
     {
       "id": "oa-p-a12dbb283b490075",
