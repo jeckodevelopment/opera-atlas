@@ -5263,6 +5263,28 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000073"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000162",
+      "image": {
+        "alt": "Ritratto di Cristian Carrara",
+        "author": "Cristian Carrara",
+        "credit": "Cristian Carrara — Wikimedia Commons — CC-BY-SA-4.0",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cristian_Carrara.jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cristian_Carrara.jpeg/960px-Cristian_Carrara.jpeg"
+      },
+      "subtitle": "Cristian Carrara",
+      "title": "L'amor mio",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/amor-mio/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -5543,6 +5565,7 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000073",
         "oa-c-000035"
       ],
       "fallback_image": null,
@@ -5553,7 +5576,10 @@
       "title": "L'amor mio / Il tabarro",
       "type": "production",
       "url": "https://opera.plus/atlas/programmi/oa-p-9837cf3a1cb8aa93/",
-      "work_ids": []
+      "work_ids": [
+        "oa-w-000162",
+        "oa-w-000091"
+      ]
     },
     {
       "aliases": [],
@@ -13092,5 +13118,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "d6bf587b14ab7dd553a3c78c24943aa7a6a0ecc8"
+  "source_revision": "36bc67a1fa98e707d8b975923499f783a1b870e5"
 }
