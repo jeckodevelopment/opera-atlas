@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReviewedNewTheatreMediaTests(unittest.TestCase):
     def test_venue_photos_are_staged_with_verified_bytes(self):
         manifest = json.loads((ROOT / "data/reviewed-venue-media.json").read_text())
-        self.assertEqual(set(manifest["venues"]), {"oa-v-000081", "oa-v-000082", "oa-v-000083"})
+        self.assertEqual(set(manifest["venues"]), {"oa-v-000077", "oa-v-000078", "oa-v-000081", "oa-v-000082", "oa-v-000083"})
         with tempfile.TemporaryDirectory() as folder:
             stage_reviewed_venue_photos(Path(folder))
             for record in manifest["venues"].values():
                 path = Path(folder) / "assets/images/media" / (record["sha256"] + ".jpg")
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record["sha256"])
-                self.assertTrue(record["source_url"].startswith("https://commons.wikimedia.org/wiki/File:"))
-                self.assertTrue(record["license"].startswith("CC BY-SA"))
+                self.assertTrue(record["source_url"].startswith("https://"))
+                self.assertTrue(record["license"].startswith("CC BY"))
 
     def test_pergolesi_cover_is_pinned_and_staged_offline(self):
         pin = approved_pins()["oa-w-000161"]

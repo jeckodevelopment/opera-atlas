@@ -126,7 +126,7 @@ assert.equal(lib.venue({...sanbapolis,venue:"Teatro Sociale",municipality:"Trent
 const serva=lib.work({title:"La serva padrona",composer:"Giovanni Battista Pergolesi",work_id:"oa-w-000161"});
 assert.ok(serva.src.includes("1930-Serva-padrona.jpg"));
 assert.equal(serva.kind,"archival_work_image");
-for(const id of ["oa-v-000080","oa-v-000081","oa-v-000082","oa-v-000083"]){
+for(const id of ["oa-v-000077","oa-v-000078","oa-v-000080","oa-v-000081","oa-v-000082","oa-v-000083"]){
   const venue=theatreFeed.venues.find(v=>v.id===id);
   const image=lib.venue({...venue,venue:venue.name,municipality:venue.city});
   assert.ok(image.src.startsWith("https://") || /^\/atlas\/assets\/images\/media\/[0-9a-f]{64}\.jpg$/.test(image.src),id+" must have a real image");

@@ -149,8 +149,8 @@ window.OperaAtlasImages=Object.freeze((()=>{
     sourceUrl:"https://www.tarantoperafestival.it/",credit:"Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",kind:"verified_festival_venue"});
   function localize(item,title){
     const src=item.src||"";
-    if(src==="https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp" &&
-       item.kind==="verified_official_venue" && item.sourceUrl==="https://www.arteinvitapinerolo.it/")return item;
+    if(src==="https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg" &&
+       item.kind==="verified_official_venue" && item.sourceUrl==="https://teatro.arteinvitapinerolo.it/")return item;
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
@@ -296,30 +296,23 @@ window.OperaAtlasImages=Object.freeze((()=>{
         credit:"Archivio Comune di Trento",license:"CC BY 4.0",kind:"verified_local_venue"};
     }
     if(city==="pinerolo" && title==="Teatro Incontro" &&
-       external==="https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp" &&
-       event?.photo_source_url==="https://www.arteinvitapinerolo.it/" && event?.photo_credit){
-      return {src:external,alt:"Palcoscenico del Teatro Incontro di Pinerolo",
+       external==="https://teatro.arteinvitapinerolo.it/photos/8E8C4B4F-CDAF-43A4-BCEF-70A5EFD2184C.jpeg" &&
+       event?.photo_source_url==="https://teatro.arteinvitapinerolo.it/" && event?.photo_credit){
+      return {src:external,alt:"Spettacolo sul palcoscenico del Teatro Incontro di Pinerolo",
         fallbackSrc:null,sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"",kind:"verified_official_venue"};
     }
-    const reviewed2027 = {
-        "roma|Auditorium Parco della Musica Ennio Morricone": [
-            "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg",
-            "https://www.auditorium.com/it/storia-auditorium/"
-        ],
-        "udine|Teatro Nuovo Giovanni da Udine": [
-            "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg",
-            "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine"
-        ]
-    }[city+"|"+title];
-    if(reviewed2027 && external===reviewed2027[0] &&
-       event?.photo_source_url===reviewed2027[1] && event?.photo_credit){
-      return {src:external,alt:"Fotografia di "+title,sourceUrl:event.photo_source_url,
-        fallbackSrc:null,credit:event.photo_credit,license:event.photo_license||""};
+    if(city==="udine" && title==="Teatro Nuovo Giovanni da Udine" &&
+       external==="https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg" &&
+       event?.photo_source_url==="https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine"){
+      return {src:"/atlas/assets/images/media/eb6b1e38c664d0daba9d0eeabd2bc571acac0df8f29d0700e5c048b9f8a20084.jpg",
+        alt:"Teatro Nuovo Giovanni da Udine", sourceUrl:event.photo_source_url,
+        credit:event.photo_credit,license:"CC BY 4.0",kind:"verified_local_venue"};
     }
     const verified=event?.photo_file || knownVenueFile;
     // Never infer a photographed building from its city. A city can host
     // multiple theatres, including distinct historic and temporary venues.
     const reviewedCommons={
+      "roma|Auditorium Parco della Musica Ennio Morricone": ["Parco della Musica di Roma 4.jpg", "6b37dacdecfbbd59231c3d41e54e0e59d3f0656c5f0a3aff2135eb4a82ea65e9"],
       "ascoli piceno|Teatro Ventidio Basso": ["473AscoliPTeatroVentidioBasso.JPG", "eb9d5614d257f7d1c50464a5e3fca0ccd533656b4d1d10ca110d7720f6556302"],
       "fermo|Teatro dell’Aquila": ["Fermo - Teatro dell'Aquila.JPG", "acdf14c4cdbed6f039ca7bd0dd2edd8527179f6ebe13e986cfd10013f82be8cc"],
       "fano|Teatro della Fortuna": ["Teatro della Fortuna (78581).jpg", "db2497dbafbcd957c0f338fa294d23be763c53d110006a8ecaff5d88b29490eb"],
