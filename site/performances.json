@@ -14755,6 +14755,24 @@
       ]
     },
     {
+      "id": "curated:pinerolo-2027-elisir:2027-02-13",
+      "starts_at": "2027-02-13T20:45:00+01:00",
+      "local_date": "2027-02-13",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore"
+      ]
+    },
+    {
       "id": "curated:lombardia-death-venice-ravenna:2027-02-14",
       "starts_at": null,
       "local_date": "2027-02-14",
@@ -16340,6 +16358,24 @@
       ]
     },
     {
+      "id": "curated:rete-marche-2027-lucia-ascoli:2027-03-06",
+      "starts_at": "2027-03-06T20:30:00+01:00",
+      "local_date": "2027-03-06",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Ventidio Basso",
+      "municipality": "Ascoli Piceno",
+      "region": "Marche",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
+      ]
+    },
+    {
       "id": "curated:scala-boheme-puccini-2027:2027-03-07",
       "starts_at": "2027-03-07T14:30:00+01:00",
       "local_date": "2027-03-07",
@@ -16988,6 +17024,60 @@
       ]
     },
     {
+      "id": "curated:rete-marche-2027-lucia-fermo:2027-03-13",
+      "starts_at": "2027-03-13T20:30:00+01:00",
+      "local_date": "2027-03-13",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro dell’Aquila",
+      "municipality": "Fermo",
+      "region": "Marche",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
+      ]
+    },
+    {
+      "id": "curated:pinerolo-2027-cavalleria:2027-03-13",
+      "starts_at": "2027-03-13T20:45:00+01:00",
+      "local_date": "2027-03-13",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+      ]
+    },
+    {
+      "id": "curated:pinerolo-2027-suor-angelica:2027-03-13",
+      "starts_at": "2027-03-13T20:45:00+01:00",
+      "local_date": "2027-03-13",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "Suor Angelica",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+      ]
+    },
+    {
       "id": "curated:auto-97659efd986a9744:2027-03-14",
       "starts_at": "2027-03-14T15:30:00+01:00",
       "local_date": "2027-03-14",
@@ -17615,6 +17705,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/i-due-foscari/"
+      ]
+    },
+    {
+      "id": "curated:rete-marche-2027-lucia-fano:2027-03-20",
+      "starts_at": "2027-03-20T20:30:00+01:00",
+      "local_date": "2027-03-20",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro della Fortuna",
+      "municipality": "Fano",
+      "region": "Marche",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
       ]
     },
     {
@@ -18263,6 +18371,42 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2026-2027/opera/anna-bolena.html"
+      ]
+    },
+    {
+      "id": "curated:pinerolo-2027-gianni-schicchi:2027-04-10",
+      "starts_at": "2027-04-10T20:45:00+02:00",
+      "local_date": "2027-04-10",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "Gianni Schicchi",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+      ]
+    },
+    {
+      "id": "curated:pinerolo-2027-serva-padrona:2027-04-10",
+      "starts_at": "2027-04-10T20:45:00+02:00",
+      "local_date": "2027-04-10",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
       ]
     },
     {

@@ -1031,6 +1031,26 @@
       "title": "La Molinara",
       "composer": "Giovanni Paisiello",
       "slug": "la-molinara"
+    },
+    "suor angelica|giacomo puccini": {
+      "id": "oa-w-000092",
+      "title": "Suor Angelica",
+      "composer": "Giacomo Puccini",
+      "slug": "suor-angelica",
+      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
+    },
+    "la serva padrona|giovanni battista pergolesi": {
+      "id": "oa-w-000161",
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi",
+      "slug": "la-serva-padrona"
+    },
+    "gianni schicchi|giacomo puccini": {
+      "id": "oa-w-000093",
+      "title": "Gianni Schicchi",
+      "composer": "Giacomo Puccini",
+      "slug": "gianni-schicchi",
+      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
     }
   },
   "venues": {
@@ -1650,6 +1670,38 @@
       "region": "Puglia",
       "slug": "teatro-orfeo",
       "city_slug": "taranto"
+    },
+    "Pinerolo|Teatro Incontro": {
+      "id": "oa-v-000080",
+      "name": "Teatro Incontro",
+      "city": "Pinerolo",
+      "region": "Piemonte",
+      "slug": "teatro-incontro",
+      "city_slug": "pinerolo"
+    },
+    "Ascoli Piceno|Teatro Ventidio Basso": {
+      "id": "oa-v-000081",
+      "name": "Teatro Ventidio Basso",
+      "city": "Ascoli Piceno",
+      "region": "Marche",
+      "slug": "teatro-ventidio-basso",
+      "city_slug": "ascoli-piceno"
+    },
+    "Fermo|Teatro dell’Aquila": {
+      "id": "oa-v-000082",
+      "name": "Teatro dell’Aquila",
+      "city": "Fermo",
+      "region": "Marche",
+      "slug": "teatro-dell-aquila",
+      "city_slug": "fermo"
+    },
+    "Fano|Teatro della Fortuna": {
+      "id": "oa-v-000083",
+      "name": "Teatro della Fortuna",
+      "city": "Fano",
+      "region": "Marche",
+      "slug": "teatro-della-fortuna",
+      "city_slug": "fano"
     }
   },
   "stagings": {
@@ -4785,6 +4837,70 @@
       "venue_id": "oa-v-000079",
       "slug": "rigoletto",
       "source_url": "https://www.tarantoperafestival.it/rigoletto/",
+      "season": "2026/27"
+    },
+    "pinerolo-2027-elisir": {
+      "id": "oa-s-000401",
+      "work_id": "oa-w-000073",
+      "venue_id": "oa-v-000080",
+      "slug": "elisir-d-amore",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore",
+      "season": "2026/27"
+    },
+    "pinerolo-2027-suor-angelica": {
+      "id": "oa-s-000402",
+      "work_id": "oa-w-000092",
+      "venue_id": "oa-v-000080",
+      "slug": "suor-angelica",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "season": "2026/27"
+    },
+    "pinerolo-2027-cavalleria": {
+      "id": "oa-s-000403",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000080",
+      "slug": "cavalleria-rusticana",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "season": "2026/27"
+    },
+    "pinerolo-2027-serva-padrona": {
+      "id": "oa-s-000404",
+      "work_id": "oa-w-000161",
+      "venue_id": "oa-v-000080",
+      "slug": "la-serva-padrona",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "season": "2026/27"
+    },
+    "pinerolo-2027-gianni-schicchi": {
+      "id": "oa-s-000405",
+      "work_id": "oa-w-000093",
+      "venue_id": "oa-v-000080",
+      "slug": "gianni-schicchi",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "season": "2026/27"
+    },
+    "rete-marche-2027-lucia-ascoli": {
+      "id": "oa-s-000406",
+      "work_id": "oa-w-000021",
+      "venue_id": "oa-v-000081",
+      "slug": "lucia-di-lammermoor",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "season": "2026/27"
+    },
+    "rete-marche-2027-lucia-fermo": {
+      "id": "oa-s-000407",
+      "work_id": "oa-w-000021",
+      "venue_id": "oa-v-000082",
+      "slug": "lucia-di-lammermoor",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "season": "2026/27"
+    },
+    "rete-marche-2027-lucia-fano": {
+      "id": "oa-s-000408",
+      "work_id": "oa-w-000021",
+      "venue_id": "oa-v-000083",
+      "slug": "lucia-di-lammermoor",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "season": "2026/27"
     }
   },
@@ -13845,6 +13961,54 @@
       "staging_id": "oa-s-000400",
       "original_date": "2027-03-16",
       "source_url": "https://www.tarantoperafestival.it/rigoletto/"
+    },
+    "pinerolo-2027-elisir|2027-02-13": {
+      "id": "oa-r-001567",
+      "staging_id": "oa-s-000401",
+      "original_date": "2027-02-13",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore"
+    },
+    "pinerolo-2027-suor-angelica|2027-03-13": {
+      "id": "oa-r-001568",
+      "staging_id": "oa-s-000402",
+      "original_date": "2027-03-13",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "pinerolo-2027-cavalleria|2027-03-13": {
+      "id": "oa-r-001569",
+      "staging_id": "oa-s-000403",
+      "original_date": "2027-03-13",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "pinerolo-2027-serva-padrona|2027-04-10": {
+      "id": "oa-r-001570",
+      "staging_id": "oa-s-000404",
+      "original_date": "2027-04-10",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "pinerolo-2027-gianni-schicchi|2027-04-10": {
+      "id": "oa-r-001571",
+      "staging_id": "oa-s-000405",
+      "original_date": "2027-04-10",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "rete-marche-2027-lucia-ascoli|2027-03-06": {
+      "id": "oa-r-001572",
+      "staging_id": "oa-s-000406",
+      "original_date": "2027-03-06",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
+    },
+    "rete-marche-2027-lucia-fermo|2027-03-13": {
+      "id": "oa-r-001573",
+      "staging_id": "oa-s-000407",
+      "original_date": "2027-03-13",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
+    },
+    "rete-marche-2027-lucia-fano|2027-03-20": {
+      "id": "oa-r-001574",
+      "staging_id": "oa-s-000408",
+      "original_date": "2027-03-20",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
     }
   },
   "reserved_works": {
@@ -13853,22 +14017,6 @@
       "title": "Il tabarro",
       "composer": "Giacomo Puccini",
       "slug": "il-tabarro",
-      "status": "editorial_verified_pending_staging",
-      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
-    },
-    "suor angelica|giacomo puccini": {
-      "id": "oa-w-000092",
-      "title": "Suor Angelica",
-      "composer": "Giacomo Puccini",
-      "slug": "suor-angelica",
-      "status": "editorial_verified_pending_staging",
-      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
-    },
-    "gianni schicchi|giacomo puccini": {
-      "id": "oa-w-000093",
-      "title": "Gianni Schicchi",
-      "composer": "Giacomo Puccini",
-      "slug": "gianni-schicchi",
       "status": "editorial_verified_pending_staging",
       "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
     },
