@@ -71,9 +71,15 @@ def _assemble_from_legacy(facts: dict, registry: dict, legacy: dict) -> dict:
     reviewed = json.loads(reviewed_path.read_text(encoding="utf-8"))
     source_profiles = {(normalized(x["title"]), normalized(x["composer"])): x
                        for x in reviewed["works"]}
+    from scripts.pending_work_profiles import profiles as pending_profiles
+    pending = pending_profiles()
     for key, record in reserved.items():
         identity = (normalized(record["title"]), normalized(record["composer"]))
         profile = source_profiles.get(identity)
+        if record.get("status") == "source_verified_pending_synopsis":
+            if key != "|".join(identity) or key not in pending or record["slug"] != slugify(record["title"]):
+                raise ValueError("invalid pending work identity")
+            continue
         if (key != "|".join(identity) or not profile
             or record.get("status") != "editorial_verified_pending_staging"
             or not validate_history(profile.get("history"))

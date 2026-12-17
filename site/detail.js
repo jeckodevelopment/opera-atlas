@@ -253,7 +253,7 @@ async function appendHistory(event) {
         (history.premiere_date && /^\d{4}-\d{2}-\d{2}$/.test(history.premiere_date) &&
          history.premiere_date>todayISO) ||
         (!history.premiere_date && premiered>Number(part("year"))));
-      const beginning=futurePremiere?"La prima assoluta è prevista ":"La prima rappresentazione ebbe luogo ";
+      const beginning=(history.premiere_planned || futurePremiere)?"La prima assoluta è prevista ":"La prima rappresentazione ebbe luogo ";
       if(when && place){
         historyParts.push(beginning+when+" al "+place+
           (librettists?" su libretto di "+librettists:"")+".");

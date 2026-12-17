@@ -13,9 +13,12 @@ class AtlasDescriptionsTests(unittest.TestCase):
         editorial=json.loads((ROOT/"public/catalog/work-editorial.json").read_text())
         by_id={w["work_id"]:w["synopsis"] for w in editorial["works"]}
         self.assertTrue(works)
+        pending={w["work_id"] for w in editorial["works"] if w.get("editorial_status")=="pending_synopsis" and w.get("history",{}).get("premiere_planned") and w["history"].get("sources")}
+        self.assertEqual(pending, {"oa-w-000162"})
         for work in works:
             self.assertIn(work["id"],by_id,work["title"])
-            self.assertTrue(35<=len(by_id[work["id"]])<=300)
+            if work["id"] not in pending:
+                self.assertTrue(35<=len(by_id[work["id"]])<=300)
     def test_festivals_have_editorial_description_not_internal_audit(self):
         festivals=json.loads((ROOT/"public/catalog/v2/festival-index.json").read_text())["festivals"]
         self.assertTrue(festivals)
