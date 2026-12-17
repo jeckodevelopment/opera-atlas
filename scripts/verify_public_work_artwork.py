@@ -11,7 +11,9 @@ HOST = "opera.plus"
 
 def verify(root=ROOT, download=read_remote):
     feed = json.loads((root / "public/catalog/work-posters.json").read_text())
-    expected = set(feed["works"]) | set(feed.get("missing_work_ids", []))
+    from scripts.pending_work_profiles import artwork_pending_ids
+    pending = artwork_pending_ids(root, feed)
+    expected = set(feed["works"]) | (set(feed.get("missing_work_ids", [])) - pending)
     payload, _ = download("https://opera.plus/atlas/media-local-resolutions.json", {HOST},
                           8_000_000, {"application/json"})
     registry = json.loads(payload)
