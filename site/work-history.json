@@ -1518,6 +1518,35 @@
       "sources": [
         "https://corago.unibo.it/opera/7A00317742"
       ]
+    },
+    "suor-angelica": {
+      "librettist": "Giovacchino Forzano",
+      "premiere_year": 1918,
+      "premiere_venue": "Metropolitan Opera House",
+      "premiere_city": "New York",
+      "sources": [
+        "https://www.metopera.org/discover/archives/puccini-at-the-met-a-centenary-celebration/il-trittico/",
+        "https://www.themorgan.org/music-manuscripts-and-printed-music/113944"
+      ]
+    },
+    "gianni-schicchi": {
+      "librettist": "Giovacchino Forzano",
+      "premiere_year": 1918,
+      "premiere_venue": "Metropolitan Opera House",
+      "premiere_city": "New York",
+      "sources": [
+        "https://www.metopera.org/discover/archives/puccini-at-the-met-a-centenary-celebration/il-trittico/",
+        "https://www.themorgan.org/music-manuscripts-and-printed-music/113944"
+      ]
+    },
+    "la-serva-padrona": {
+      "librettist": "Gennaro Antonio Federico",
+      "premiere_year": 1733,
+      "premiere_venue": "Teatro San Bartolomeo",
+      "premiere_city": "Napoli",
+      "sources": [
+        "https://corago.unibo.it/opera/Z000005324"
+      ]
     }
   },
   "works_by_id": {

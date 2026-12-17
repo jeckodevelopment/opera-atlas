@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-17",
+  "productions": [
+    {
+      "key": "pinerolo-2027-elisir",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore",
+      "dates": [
+        [
+          "2027-02-13",
+          "20:45"
+        ]
+      ]
+    },
+    {
+      "key": "pinerolo-2027-suor-angelica",
+      "title": "Suor Angelica",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "dates": [
+        [
+          "2027-03-13",
+          "20:45"
+        ]
+      ]
+    },
+    {
+      "key": "pinerolo-2027-cavalleria",
+      "title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "dates": [
+        [
+          "2027-03-13",
+          "20:45"
+        ]
+      ]
+    },
+    {
+      "key": "pinerolo-2027-serva-padrona",
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "dates": [
+        [
+          "2027-04-10",
+          "20:45"
+        ]
+      ]
+    },
+    {
+      "key": "pinerolo-2027-gianni-schicchi",
+      "title": "Gianni Schicchi",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "dates": [
+        [
+          "2027-04-10",
+          "20:45"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2027-lucia-ascoli",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Ventidio Basso",
+      "municipality": "Ascoli Piceno",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "dates": [
+        [
+          "2027-03-06",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2027-lucia-fermo",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro dell’Aquila",
+      "municipality": "Fermo",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "dates": [
+        [
+          "2027-03-13",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2027-lucia-fano",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro della Fortuna",
+      "municipality": "Fano",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "dates": [
+        [
+          "2027-03-20",
+          "20:30"
+        ]
+      ]
+    }
+  ]
+}

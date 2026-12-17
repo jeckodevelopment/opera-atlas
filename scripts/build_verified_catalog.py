@@ -1221,11 +1221,22 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     if taranto_document.get("schema_version") != 1 or len(taranto_review) != len(taranto_rows):
         raise ValueError("invalid reviewed Taranto winter programme")
     permitted.update(taranto_urls)
+    local_document = json.loads((ROOT / "data/reviewed-pinerolo-marche-2026-27.json").read_text(encoding="utf-8"))
+    local_rows = local_document["productions"]
+    local_review = {row["key"]: row for row in local_rows}
+    if local_document.get("schema_version") != 1 or len(local_review) != len(local_rows):
+        raise ValueError("invalid reviewed Pinerolo and Marche programme")
+    local_urls = {row["source_url"] for row in local_rows}
+    permitted.update(local_urls)
     events = []
     keys = set()
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        local = local_review.get(production["key"])
+        if local is not None or url in local_urls:
+            if local is None or production != local:
+                raise ValueError("unreviewed Pinerolo or Marche production or showtimes")
         taranto = taranto_review.get(production["key"])
         if taranto is not None or url in taranto_urls:
             if taranto is None or any(production.get(k) != v for k, v in taranto.items()):
