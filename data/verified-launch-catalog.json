@@ -10322,66 +10322,6 @@
       ]
     },
     {
-      "key": "pinerolo-2027-suor-angelica",
-      "title": "Suor Angelica",
-      "composer": "Giacomo Puccini",
-      "venue": "Teatro Incontro",
-      "municipality": "Pinerolo",
-      "region": "Piemonte",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
-      "dates": [
-        [
-          "2027-03-13",
-          "20:45"
-        ]
-      ]
-    },
-    {
-      "key": "pinerolo-2027-cavalleria",
-      "title": "Cavalleria rusticana",
-      "composer": "Pietro Mascagni",
-      "venue": "Teatro Incontro",
-      "municipality": "Pinerolo",
-      "region": "Piemonte",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
-      "dates": [
-        [
-          "2027-03-13",
-          "20:45"
-        ]
-      ]
-    },
-    {
-      "key": "pinerolo-2027-serva-padrona",
-      "title": "La serva padrona",
-      "composer": "Giovanni Battista Pergolesi",
-      "venue": "Teatro Incontro",
-      "municipality": "Pinerolo",
-      "region": "Piemonte",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
-      "dates": [
-        [
-          "2027-04-10",
-          "20:45"
-        ]
-      ]
-    },
-    {
-      "key": "pinerolo-2027-gianni-schicchi",
-      "title": "Gianni Schicchi",
-      "composer": "Giacomo Puccini",
-      "venue": "Teatro Incontro",
-      "municipality": "Pinerolo",
-      "region": "Piemonte",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
-      "dates": [
-        [
-          "2027-04-10",
-          "20:45"
-        ]
-      ]
-    },
-    {
       "key": "rete-marche-2027-lucia-ascoli",
       "title": "Lucia di Lammermoor",
       "composer": "Gaetano Donizetti",
@@ -10422,6 +10362,51 @@
       "dates": [
         [
           "2027-03-20",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fano",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro della Fortuna",
+      "municipality": "Fano",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-14",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fermo",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro dell’Aquila",
+      "municipality": "Fermo",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-21",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-ascoli",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Ventidio Basso",
+      "municipality": "Ascoli Piceno",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-28",
           "20:30"
         ]
       ]

@@ -121,6 +121,51 @@
           "20:30"
         ]
       ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fano",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro della Fortuna",
+      "municipality": "Fano",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-14",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fermo",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro dell’Aquila",
+      "municipality": "Fermo",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-21",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-ascoli",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Ventidio Basso",
+      "municipality": "Ascoli Piceno",
+      "region": "Marche",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "dates": [
+        [
+          "2026-11-28",
+          "20:30"
+        ]
+      ]
     }
   ]
 }

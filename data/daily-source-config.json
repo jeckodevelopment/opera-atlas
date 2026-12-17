@@ -191,6 +191,66 @@
       "composer": "Giuseppe Verdi",
       "access_status": "approved",
       "approval_evidence": "Operator-authorized conditional robots-gated scan. Live GitHub Actions source-probe run 44809106408 on 2026-11-20 confirmed robots allowed retrieval and exact match of 6 Nabucco showtimes. Each daily fetch must recheck robots; substitution of 27 August with Carmen must remain excluded."
+    },
+    {
+      "key": "rete-marche-2027-lucia-ascoli",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
+    },
+    {
+      "key": "rete-marche-2027-lucia-fermo",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
+    },
+    {
+      "key": "rete-marche-2027-lucia-fano",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Lucia di Lammermoor",
+      "composer": "Gaetano Donizetti",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fano",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-fermo",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
+    },
+    {
+      "key": "rete-marche-2026-don-giovanni-ascoli",
+      "adapter": "rete_lirica_marche",
+      "url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "access_status": "approved",
+      "approval_evidence": "Operator requested monitoring of official Rete Lirica Marche factual schedules, conditional on fresh robots.txt permission."
     }
   ]
 }

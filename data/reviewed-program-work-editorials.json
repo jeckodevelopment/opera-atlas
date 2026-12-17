@@ -209,6 +209,21 @@
           "https://www.boosey.com/pages/opera/moredetails?musicid=2098"
         ]
       }
+    },
+    {
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi",
+      "synopsis": "Serpina, domestica di Uberto, escogita uno stratagemma per farsi sposare dal padrone. Il servo Vespone partecipa alla messinscena che conduce alle nozze.",
+      "history": {
+        "librettist": "Gennaro Antonio Federico",
+        "premiere_year": 1733,
+        "premiere_venue": "Teatro San Bartolomeo",
+        "premiere_city": "Napoli",
+        "sources": [
+          "https://www.teatrotrianon.org/programmazione/festa-della-musica-con-la-serva-padrona/",
+          "https://corago.unibo.it/opera/Z000005324"
+        ]
+      }
     }
   ]
 }
