@@ -77,8 +77,9 @@ class AtlasLegalBrandTests(unittest.TestCase):
         self.assertIn("Arena_di_Verona_esterno.jpg",(SITE/"credits.html").read_text())
     def test_no_first_party_tracking_scripts(self):
         code="\n".join((SITE/f).read_text() for f in
-           ("app.js","detail.js","directory.js","image-client.js","catalog-client.js","festival-client.js"))
-        for pattern in ("document.cookie","localStorage.","sessionStorage.","gtag(","googletagmanager","facebook.net","fbq("):
+           ("app.js","detail.js","directory.js","image-client.js","catalog-client.js",
+            "festival-client.js","composer-client.js","composer-credits.js","in-scena.js"))
+        for pattern in ("document.cookie","localStorage","sessionStorage","indexedDB","sendBeacon(","gtag(","googletagmanager","facebook.net","fbq("):
             self.assertNotIn(pattern,code)
         self.assertIn("navigator.geolocation.getCurrentPosition",code)
         policy=(SITE/"privacy.html").read_text()
@@ -88,6 +89,30 @@ class AtlasLegalBrandTests(unittest.TestCase):
         htaccess=(SITE/".htaccess").read_text()
         self.assertIn('Referrer-Policy "no-referrer"',htaccess)
         self.assertIn('Permissions-Policy "geolocation=(self)"',htaccess)
+
+    def test_privacy_discloses_media_and_public_data_processing(self):
+        policy=(SITE/"privacy.html").read_text()
+        for mandatory in ("Immagini, risorse esterne e collegamenti","opera.plus",
+                          "Wikimedia Commons","upload.wikimedia.org","www.arteinvitapinerolo.it",
+                          "raw.githubusercontent.com","cdn.jsdelivr.net","Google Maps",
+                          "Dati personali presenti nel catalogo","persone viventi",
+                          "fonti pubblicamente accessibili","legittimo interesse",
+                          "OVHcloud","Conservazione, destinatari e trasferimenti","capo V"):
+            self.assertIn(mandatory,policy)
+        self.assertIn('href="./credits.html"',policy)
+        self.assertIn("coordinate rilevate dal dispositivo",policy)
+        self.assertIn("oggetto di verifica",policy)
+        self.assertNotIn("OpenStreetMap",policy)
+        detail=(SITE/"detail.js").read_text()
+        self.assertIn("https://www.google.com/maps/search/",detail)
+        audit=(ROOT/"docs/PRIVACY_COOKIE_AUDIT.md").read_text()
+        for mandatory in ("media-local-resolutions.json","composer-local-media.json",
+                          "www.arteinvitapinerolo.it","upload.wikimedia.org","In scena",
+                          "art. 14","DPA"):
+            self.assertIn(mandatory,audit)
+        # Publication and contractual verification are not implied by a static test.
+        self.assertIn("- [ ] **Browser e rete pubblicata**",audit)
+        self.assertIn("- [ ] **Hosting e responsabili del trattamento:**",audit)
 
 if __name__=="__main__":
     unittest.main()
