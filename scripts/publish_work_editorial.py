@@ -118,6 +118,21 @@ def _build_editorial_from_graph(graph: dict, registry: dict, editorial: dict, *,
     for work in works:
         if work["id"] not in reserved_ids:
             continue
+        from scripts.pending_work_profiles import profiles as pending_profiles
+        from scripts.publish_catalog_v2 import normalized
+        key=normalized(work["title"])+"|"+normalized(work["composer"])
+        if key in pending_profiles() and registry["reserved_works"].get(key, {}).get("status") == "source_verified_pending_synopsis":
+            pending=pending_profiles().get(key)
+            if not pending: raise ValueError("missing pending work profile")
+            planned=pending["planned_premiere_date"]
+            entries.append({"work_id":work["id"],"slug":work["slug"],
+                "route_slug":work.get("route_slug",work["slug"]),"title":work["title"],
+                "composer":work["composer"],"synopsis":"","editorial_status":"pending_synopsis",
+                "history":{"librettist":pending["librettist"],"premiere_year":int(planned[:4]),
+                "premiere_date":planned,"premiere_venue":pending["planned_premiere_venue"],
+                "premiere_city":pending["planned_premiere_city"],"premiere_planned":True,
+                "sources":[pending["source_url"]]}})
+            continue
         profile=profiles.get((work["title"].casefold(),work["composer"].casefold()))
         if not profile or not validate_history(profile.get("history")):
             raise ValueError("missing complete sourced work history: "+work["slug"])

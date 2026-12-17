@@ -14024,6 +14024,13 @@
       "slug": "gianni-schicchi",
       "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
       "status": "editorial_verified_pending_staging"
+    },
+    "l'amor mio|cristian carrara": {
+      "id": "oa-w-000162",
+      "slug": "amor-mio",
+      "title": "L'amor mio",
+      "composer": "Cristian Carrara",
+      "status": "source_verified_pending_synopsis"
     }
   },
   "retired_stagings": {
