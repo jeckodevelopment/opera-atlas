@@ -156,6 +156,25 @@
         }
       ]
     },
+    "1930-Serva-padrona.jpg": {
+      "author": "A. Barion editore",
+      "credit": "A. Barion editore — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/6d5df230c28caf36d4e7e43b89787622505659bcc832013712b63ef3f3960566.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1930-Serva-padrona.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000161:oa-w-000161",
+            "public/catalog/work-posters.json.works.oa-w-000161:oa-w-000161.image_url"
+          ],
+          "source": "1930-Serva-padrona.jpg"
+        }
+      ]
+    },
     "1940-Fidelio.jpg": {
       "author": "A. Barion editore",
       "credit": "A. Barion editore — Wikimedia Commons — Public Domain",
@@ -172,6 +191,27 @@
             "public/catalog/work-posters.json.works.oa-w-000048:oa-w-000048.image_url"
           ],
           "source": "Fidelio.jpg"
+        }
+      ]
+    },
+    "473AscoliPTeatroVentidioBasso.JPG": {
+      "author": "MarkusMark",
+      "credit": "MarkusMark — Wikimedia Commons — CC-BY-SA-3.0",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/b293ee3721eac3a2d74ef160a131b72bc39d882b134981cdea60b46be799afb3.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:473AscoliPTeatroVentidioBasso.JPG",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[78]:oa-v-000081",
+            "data/venue-directory.json.venues[78]:oa-v-000081.photo_file",
+            "public/catalog/venue-directory.json.venues[30]:oa-v-000081",
+            "public/catalog/venue-directory.json.venues[30]:oa-v-000081.photo_file"
+          ],
+          "source": "473AscoliPTeatroVentidioBasso.JPG"
         }
       ]
     },
@@ -465,8 +505,8 @@
           "origins": [
             "data/venue-directory.json.venues[51]:oa-vd-000053",
             "data/venue-directory.json.venues[51]:oa-vd-000053.photo_file",
-            "public/catalog/venue-directory.json.venues[66]:oa-vd-000053",
-            "public/catalog/venue-directory.json.venues[66]:oa-vd-000053.photo_file"
+            "public/catalog/venue-directory.json.venues[70]:oa-vd-000053",
+            "public/catalog/venue-directory.json.venues[70]:oa-vd-000053.photo_file"
           ],
           "source": "Auditorium Manzoni Bologna.jpg"
         }
@@ -676,8 +716,8 @@
           "origins": [
             "data/venue-directory.json.venues[68]:oa-vd-000069",
             "data/venue-directory.json.venues[68]:oa-vd-000069.photo_file",
-            "public/catalog/venue-directory.json.venues[75]:oa-vd-000069",
-            "public/catalog/venue-directory.json.venues[75]:oa-vd-000069.photo_file"
+            "public/catalog/venue-directory.json.venues[79]:oa-vd-000069",
+            "public/catalog/venue-directory.json.venues[79]:oa-vd-000069.photo_file"
           ],
           "source": "Church of the Carmine - Martina Franca.jpg"
         }
@@ -794,8 +834,8 @@
           "origins": [
             "data/venue-directory.json.venues[60]:oa-vd-000058",
             "data/venue-directory.json.venues[60]:oa-vd-000058.photo_file",
-            "public/catalog/venue-directory.json.venues[71]:oa-vd-000058",
-            "public/catalog/venue-directory.json.venues[71]:oa-vd-000058.photo_file"
+            "public/catalog/venue-directory.json.venues[75]:oa-vd-000058",
+            "public/catalog/venue-directory.json.venues[75]:oa-vd-000058.photo_file"
           ],
           "source": "Cosenza, teatro alfonso rendano.jpg"
         }
@@ -1126,8 +1166,8 @@
           "origins": [
             "data/venue-directory.json.venues[19]:oa-vd-000020",
             "data/venue-directory.json.venues[19]:oa-vd-000020.photo_file",
-            "public/catalog/venue-directory.json.venues[34]:oa-vd-000020",
-            "public/catalog/venue-directory.json.venues[34]:oa-vd-000020.photo_file"
+            "public/catalog/venue-directory.json.venues[38]:oa-vd-000020",
+            "public/catalog/venue-directory.json.venues[38]:oa-vd-000020.photo_file"
           ],
           "source": "Facciata Teatro Comunale.jpg"
         }
@@ -1147,8 +1187,8 @@
           "origins": [
             "data/venue-directory.json.venues[59]:oa-vd-000057",
             "data/venue-directory.json.venues[59]:oa-vd-000057.photo_file",
-            "public/catalog/venue-directory.json.venues[70]:oa-vd-000057",
-            "public/catalog/venue-directory.json.venues[70]:oa-vd-000057.photo_file"
+            "public/catalog/venue-directory.json.venues[74]:oa-vd-000057",
+            "public/catalog/venue-directory.json.venues[74]:oa-vd-000057.photo_file"
           ],
           "source": "Facciata restaurata del Teatro Sociale di Mantova.jpg"
         }
@@ -1194,6 +1234,27 @@
         }
       ]
     },
+    "Fermo - Teatro dell'Aquila.JPG": {
+      "author": "Alberto Luccaroni ( personal page )",
+      "credit": "Alberto Luccaroni ( personal page ) — Wikimedia Commons — CC-BY-SA-3.0",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/c47070d73a5cb06e805d9d12ab80ff9c2849291ba303e4393b37070e18a088be.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fermo_-_Teatro_dell%27Aquila.JPG",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[79]:oa-v-000082",
+            "data/venue-directory.json.venues[79]:oa-v-000082.photo_file",
+            "public/catalog/venue-directory.json.venues[31]:oa-v-000082",
+            "public/catalog/venue-directory.json.venues[31]:oa-v-000082.photo_file"
+          ],
+          "source": "Fermo - Teatro dell'Aquila.JPG"
+        }
+      ]
+    },
     "FerruccioBusoni1913.jpg": {
       "author": "Varischi & Artico",
       "credit": "Varischi & Artico — Wikimedia Commons — Public Domain",
@@ -1227,8 +1288,8 @@
           "origins": [
             "data/venue-directory.json.venues[28]:oa-vd-000030",
             "data/venue-directory.json.venues[28]:oa-vd-000030.photo_file",
-            "public/catalog/venue-directory.json.venues[43]:oa-vd-000030",
-            "public/catalog/venue-directory.json.venues[43]:oa-vd-000030.photo_file"
+            "public/catalog/venue-directory.json.venues[47]:oa-vd-000030",
+            "public/catalog/venue-directory.json.venues[47]:oa-vd-000030.photo_file"
           ],
           "source": "Fondazione Teatro del maggio musicale fiorentino, Firenze (FI).jpg"
         }
@@ -1551,8 +1612,8 @@
           "origins": [
             "data/venue-directory.json.venues[15]:oa-vd-000016",
             "data/venue-directory.json.venues[15]:oa-vd-000016.photo_file",
-            "public/catalog/venue-directory.json.venues[30]:oa-vd-000016",
-            "public/catalog/venue-directory.json.venues[30]:oa-vd-000016.photo_file"
+            "public/catalog/venue-directory.json.venues[34]:oa-vd-000016",
+            "public/catalog/venue-directory.json.venues[34]:oa-vd-000016.photo_file"
           ],
           "source": "Genova - Teatro Carlo Felice.jpg"
         }
@@ -2327,8 +2388,8 @@
           "origins": [
             "data/venue-directory.json.venues[26]:oa-vd-000028",
             "data/venue-directory.json.venues[26]:oa-vd-000028.photo_file",
-            "public/catalog/venue-directory.json.venues[41]:oa-vd-000028",
-            "public/catalog/venue-directory.json.venues[41]:oa-vd-000028.photo_file"
+            "public/catalog/venue-directory.json.venues[45]:oa-vd-000028",
+            "public/catalog/venue-directory.json.venues[45]:oa-vd-000028.photo_file"
           ],
           "source": "Image Teatro comunale Modena.png"
         }
@@ -2348,8 +2409,8 @@
           "origins": [
             "data/venue-directory.json.venues[14]:oa-vd-000015",
             "data/venue-directory.json.venues[14]:oa-vd-000015.photo_file",
-            "public/catalog/venue-directory.json.venues[29]:oa-vd-000015",
-            "public/catalog/venue-directory.json.venues[29]:oa-vd-000015.photo_file"
+            "public/catalog/venue-directory.json.venues[33]:oa-vd-000015",
+            "public/catalog/venue-directory.json.venues[33]:oa-vd-000015.photo_file"
           ],
           "source": "Ingresso Teatro Alfieri.jpg"
         }
@@ -2573,8 +2634,8 @@
           "origins": [
             "data/venue-directory.json.venues[35]:oa-vd-000037",
             "data/venue-directory.json.venues[35]:oa-vd-000037.photo_file",
-            "public/catalog/venue-directory.json.venues[50]:oa-vd-000037",
-            "public/catalog/venue-directory.json.venues[50]:oa-vd-000037.photo_file"
+            "public/catalog/venue-directory.json.venues[54]:oa-vd-000037",
+            "public/catalog/venue-directory.json.venues[54]:oa-vd-000037.photo_file"
           ],
           "source": "Jesi - Teatro Pergolesi.JPG"
         }
@@ -3058,8 +3119,8 @@
           "origins": [
             "data/venue-directory.json.venues[47]:oa-vd-000049",
             "data/venue-directory.json.venues[47]:oa-vd-000049.photo_file",
-            "public/catalog/venue-directory.json.venues[62]:oa-vd-000049",
-            "public/catalog/venue-directory.json.venues[62]:oa-vd-000049.photo_file"
+            "public/catalog/venue-directory.json.venues[66]:oa-vd-000049",
+            "public/catalog/venue-directory.json.venues[66]:oa-vd-000049.photo_file"
           ],
           "source": "Lirico Cagliari.jpg"
         }
@@ -3175,8 +3236,8 @@
             "data/venue-directory.json.venues[34]:oa-vd-000036.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival",
             "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival.photo_file",
-            "public/catalog/venue-directory.json.venues[49]:oa-vd-000036",
-            "public/catalog/venue-directory.json.venues[49]:oa-vd-000036.photo_file"
+            "public/catalog/venue-directory.json.venues[53]:oa-vd-000036",
+            "public/catalog/venue-directory.json.venues[53]:oa-vd-000036.photo_file"
           ],
           "source": "Macerata - Sferisterio.jpg"
         }
@@ -3409,8 +3470,8 @@
           "origins": [
             "data/venue-directory.json.venues[22]:oa-vd-000023",
             "data/venue-directory.json.venues[22]:oa-vd-000023.photo_file",
-            "public/catalog/venue-directory.json.venues[37]:oa-vd-000023",
-            "public/catalog/venue-directory.json.venues[37]:oa-vd-000023.photo_file"
+            "public/catalog/venue-directory.json.venues[41]:oa-vd-000023",
+            "public/catalog/venue-directory.json.venues[41]:oa-vd-000023.photo_file"
           ],
           "source": "Teatro Comunale Bolzano.jpg"
         }
@@ -3432,8 +3493,8 @@
             "data/venue-directory.json.venues[32]:oa-vd-000034.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini",
             "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini.photo_file",
-            "public/catalog/venue-directory.json.venues[47]:oa-vd-000034",
-            "public/catalog/venue-directory.json.venues[47]:oa-vd-000034.photo_file"
+            "public/catalog/venue-directory.json.venues[51]:oa-vd-000034",
+            "public/catalog/venue-directory.json.venues[51]:oa-vd-000034.photo_file"
           ],
           "source": "Open-air Grand Theatre Puccini, Torre del Lago, Tuscany, Italy.jpg"
         }
@@ -3472,8 +3533,8 @@
           "origins": [
             "data/venue-directory.json.venues[20]:oa-vd-000021",
             "data/venue-directory.json.venues[20]:oa-vd-000021.photo_file",
-            "public/catalog/venue-directory.json.venues[35]:oa-vd-000021",
-            "public/catalog/venue-directory.json.venues[35]:oa-vd-000021.photo_file"
+            "public/catalog/venue-directory.json.venues[39]:oa-vd-000021",
+            "public/catalog/venue-directory.json.venues[39]:oa-vd-000021.photo_file"
           ],
           "source": "Padova, Teatro Verdi.jpg"
         }
@@ -3553,8 +3614,8 @@
             "data/venue-directory.json.venues[42]:oa-vd-000044.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria",
             "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria.photo_file",
-            "public/catalog/venue-directory.json.venues[57]:oa-vd-000044",
-            "public/catalog/venue-directory.json.venues[57]:oa-vd-000044.photo_file"
+            "public/catalog/venue-directory.json.venues[61]:oa-vd-000044",
+            "public/catalog/venue-directory.json.venues[61]:oa-vd-000044.photo_file"
           ],
           "source": "Palazzo Ducale di Martina Franca.jpg"
         }
@@ -3937,8 +3998,8 @@
           "origins": [
             "data/venue-directory.json.venues[54]:oa-vd-000055",
             "data/venue-directory.json.venues[54]:oa-vd-000055.photo_file",
-            "public/catalog/venue-directory.json.venues[68]:oa-vd-000055",
-            "public/catalog/venue-directory.json.venues[68]:oa-vd-000055.photo_file"
+            "public/catalog/venue-directory.json.venues[72]:oa-vd-000055",
+            "public/catalog/venue-directory.json.venues[72]:oa-vd-000055.photo_file"
           ],
           "source": "Roma Teatro Valle.jpg"
         }
@@ -4073,8 +4134,8 @@
           "origins": [
             "data/venue-directory.json.venues[55]:oa-vd-000056",
             "data/venue-directory.json.venues[55]:oa-vd-000056.photo_file",
-            "public/catalog/venue-directory.json.venues[69]:oa-vd-000056",
-            "public/catalog/venue-directory.json.venues[69]:oa-vd-000056.photo_file"
+            "public/catalog/venue-directory.json.venues[73]:oa-vd-000056",
+            "public/catalog/venue-directory.json.venues[73]:oa-vd-000056.photo_file"
           ],
           "source": "SUPERCINEMA117082021.jpg"
         }
@@ -4094,8 +4155,8 @@
           "origins": [
             "data/venue-directory.json.venues[62]:oa-vd-000060",
             "data/venue-directory.json.venues[62]:oa-vd-000060.photo_file",
-            "public/catalog/venue-directory.json.venues[73]:oa-vd-000060",
-            "public/catalog/venue-directory.json.venues[73]:oa-vd-000060.photo_file"
+            "public/catalog/venue-directory.json.venues[77]:oa-vd-000060",
+            "public/catalog/venue-directory.json.venues[77]:oa-vd-000060.photo_file"
           ],
           "source": "Sabbioneta - Teatro all'Antica (Interno - Platea).jpg"
         }
@@ -4152,8 +4213,8 @@
           "origins": [
             "data/venue-directory.json.venues[16]:oa-vd-000017",
             "data/venue-directory.json.venues[16]:oa-vd-000017.photo_file",
-            "public/catalog/venue-directory.json.venues[31]:oa-vd-000017",
-            "public/catalog/venue-directory.json.venues[31]:oa-vd-000017.photo_file"
+            "public/catalog/venue-directory.json.venues[35]:oa-vd-000017",
+            "public/catalog/venue-directory.json.venues[35]:oa-vd-000017.photo_file"
           ],
           "source": "Savona - Teatro Gabriello Chiabrera.jpg"
         }
@@ -4231,8 +4292,8 @@
             "data/venue-directory.json.venues[63]:oa-vd-000061.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra",
             "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra.photo_file",
-            "public/catalog/venue-directory.json.venues[74]:oa-vd-000061",
-            "public/catalog/venue-directory.json.venues[74]:oa-vd-000061.photo_file"
+            "public/catalog/venue-directory.json.venues[78]:oa-vd-000061",
+            "public/catalog/venue-directory.json.venues[78]:oa-vd-000061.photo_file"
           ],
           "source": "Teatro Antico di Taormina.jpg"
         }
@@ -4252,8 +4313,8 @@
           "origins": [
             "data/venue-directory.json.venues[50]:oa-vd-000052",
             "data/venue-directory.json.venues[50]:oa-vd-000052.photo_file",
-            "public/catalog/venue-directory.json.venues[65]:oa-vd-000052",
-            "public/catalog/venue-directory.json.venues[65]:oa-vd-000052.photo_file"
+            "public/catalog/venue-directory.json.venues[69]:oa-vd-000052",
+            "public/catalog/venue-directory.json.venues[69]:oa-vd-000052.photo_file"
           ],
           "source": "Teatro Apollo, Lecce.jpg"
         }
@@ -4295,8 +4356,8 @@
           "origins": [
             "data/venue-directory.json.venues[24]:oa-vd-000025",
             "data/venue-directory.json.venues[24]:oa-vd-000025.photo_file",
-            "public/catalog/venue-directory.json.venues[39]:oa-vd-000025",
-            "public/catalog/venue-directory.json.venues[39]:oa-vd-000025.photo_file"
+            "public/catalog/venue-directory.json.venues[43]:oa-vd-000025",
+            "public/catalog/venue-directory.json.venues[43]:oa-vd-000025.photo_file"
           ],
           "source": "Teatro Comunale di Bologna.jpg"
         }
@@ -4362,8 +4423,8 @@
           "origins": [
             "data/venue-directory.json.venues[18]:oa-vd-000019",
             "data/venue-directory.json.venues[18]:oa-vd-000019.photo_file",
-            "public/catalog/venue-directory.json.venues[33]:oa-vd-000019",
-            "public/catalog/venue-directory.json.venues[33]:oa-vd-000019.photo_file"
+            "public/catalog/venue-directory.json.venues[37]:oa-vd-000019",
+            "public/catalog/venue-directory.json.venues[37]:oa-vd-000019.photo_file"
           ],
           "source": "Teatro Filarmonico Verona - 1.jpg"
         }
@@ -4426,8 +4487,8 @@
           "origins": [
             "data/venue-directory.json.venues[31]:oa-vd-000033",
             "data/venue-directory.json.venues[31]:oa-vd-000033.photo_file",
-            "public/catalog/venue-directory.json.venues[46]:oa-vd-000033",
-            "public/catalog/venue-directory.json.venues[46]:oa-vd-000033.photo_file"
+            "public/catalog/venue-directory.json.venues[50]:oa-vd-000033",
+            "public/catalog/venue-directory.json.venues[50]:oa-vd-000033.photo_file"
           ],
           "source": "Teatro Goldoni, Livorno.jpg"
         }
@@ -4469,8 +4530,8 @@
           "origins": [
             "data/venue-directory.json.venues[43]:oa-vd-000045",
             "data/venue-directory.json.venues[43]:oa-vd-000045.photo_file",
-            "public/catalog/venue-directory.json.venues[58]:oa-vd-000045",
-            "public/catalog/venue-directory.json.venues[58]:oa-vd-000045.photo_file"
+            "public/catalog/venue-directory.json.venues[62]:oa-vd-000045",
+            "public/catalog/venue-directory.json.venues[62]:oa-vd-000045.photo_file"
           ],
           "source": "Teatro Marrucino Chieti.jpg"
         }
@@ -4490,8 +4551,8 @@
           "origins": [
             "data/venue-directory.json.venues[44]:oa-vd-000046",
             "data/venue-directory.json.venues[44]:oa-vd-000046.photo_file",
-            "public/catalog/venue-directory.json.venues[59]:oa-vd-000046",
-            "public/catalog/venue-directory.json.venues[59]:oa-vd-000046.photo_file"
+            "public/catalog/venue-directory.json.venues[63]:oa-vd-000046",
+            "public/catalog/venue-directory.json.venues[63]:oa-vd-000046.photo_file"
           ],
           "source": "Teatro Massimo Bellini, Catania.jpg"
         }
@@ -4511,8 +4572,8 @@
           "origins": [
             "data/venue-directory.json.venues[25]:oa-vd-000027",
             "data/venue-directory.json.venues[25]:oa-vd-000027.photo_file",
-            "public/catalog/venue-directory.json.venues[40]:oa-vd-000027",
-            "public/catalog/venue-directory.json.venues[40]:oa-vd-000027.photo_file"
+            "public/catalog/venue-directory.json.venues[44]:oa-vd-000027",
+            "public/catalog/venue-directory.json.venues[44]:oa-vd-000027.photo_file"
           ],
           "source": "Teatro Municipale - Piacenza.jpg"
         }
@@ -4532,8 +4593,8 @@
           "origins": [
             "data/venue-directory.json.venues[37]:oa-vd-000039",
             "data/venue-directory.json.venues[37]:oa-vd-000039.photo_file",
-            "public/catalog/venue-directory.json.venues[52]:oa-vd-000039",
-            "public/catalog/venue-directory.json.venues[52]:oa-vd-000039.photo_file"
+            "public/catalog/venue-directory.json.venues[56]:oa-vd-000039",
+            "public/catalog/venue-directory.json.venues[56]:oa-vd-000039.photo_file"
           ],
           "source": "Teatro Nuovo - Spoleto.jpg"
         }
@@ -4553,8 +4614,8 @@
           "origins": [
             "data/venue-directory.json.venues[41]:oa-vd-000043",
             "data/venue-directory.json.venues[41]:oa-vd-000043.photo_file",
-            "public/catalog/venue-directory.json.venues[56]:oa-vd-000043",
-            "public/catalog/venue-directory.json.venues[56]:oa-vd-000043.photo_file"
+            "public/catalog/venue-directory.json.venues[60]:oa-vd-000043",
+            "public/catalog/venue-directory.json.venues[60]:oa-vd-000043.photo_file"
           ],
           "source": "Teatro Petruzzelli Bari.jpg"
         }
@@ -4620,8 +4681,8 @@
             "data/venue-directory.json.venues[36]:oa-vd-000038.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival",
             "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival.photo_file",
-            "public/catalog/venue-directory.json.venues[51]:oa-vd-000038",
-            "public/catalog/venue-directory.json.venues[51]:oa-vd-000038.photo_file"
+            "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
+            "public/catalog/venue-directory.json.venues[55]:oa-vd-000038.photo_file"
           ],
           "source": "Teatro Rossini, Pesaro.jpg"
         }
@@ -4641,8 +4702,8 @@
           "origins": [
             "data/venue-directory.json.venues[39]:oa-vd-000041",
             "data/venue-directory.json.venues[39]:oa-vd-000041.photo_file",
-            "public/catalog/venue-directory.json.venues[54]:oa-vd-000041",
-            "public/catalog/venue-directory.json.venues[54]:oa-vd-000041.photo_file"
+            "public/catalog/venue-directory.json.venues[58]:oa-vd-000041",
+            "public/catalog/venue-directory.json.venues[58]:oa-vd-000041.photo_file"
           ],
           "source": "Teatro San Carlo Napoli.JPG"
         }
@@ -4684,8 +4745,8 @@
           "origins": [
             "data/venue-directory.json.venues[23]:oa-vd-000024",
             "data/venue-directory.json.venues[23]:oa-vd-000024.photo_file",
-            "public/catalog/venue-directory.json.venues[38]:oa-vd-000024",
-            "public/catalog/venue-directory.json.venues[38]:oa-vd-000024.photo_file"
+            "public/catalog/venue-directory.json.venues[42]:oa-vd-000024",
+            "public/catalog/venue-directory.json.venues[42]:oa-vd-000024.photo_file"
           ],
           "source": "Teatro Sociale di Trento (2016).jpg"
         }
@@ -4705,8 +4766,8 @@
           "origins": [
             "data/venue-directory.json.venues[21]:oa-vd-000022",
             "data/venue-directory.json.venues[21]:oa-vd-000022.photo_file",
-            "public/catalog/venue-directory.json.venues[36]:oa-vd-000022",
-            "public/catalog/venue-directory.json.venues[36]:oa-vd-000022.photo_file"
+            "public/catalog/venue-directory.json.venues[40]:oa-vd-000022",
+            "public/catalog/venue-directory.json.venues[40]:oa-vd-000022.photo_file"
           ],
           "source": "Teatro Sociale, Rovigo.jpg"
         }
@@ -4787,8 +4848,8 @@
           "origins": [
             "data/venue-directory.json.venues[40]:oa-vd-000042",
             "data/venue-directory.json.venues[40]:oa-vd-000042.photo_file",
-            "public/catalog/venue-directory.json.venues[55]:oa-vd-000042",
-            "public/catalog/venue-directory.json.venues[55]:oa-vd-000042.photo_file"
+            "public/catalog/venue-directory.json.venues[59]:oa-vd-000042",
+            "public/catalog/venue-directory.json.venues[59]:oa-vd-000042.photo_file"
           ],
           "source": "Teatro Verdi Salerno.jpg"
         }
@@ -4808,8 +4869,8 @@
           "origins": [
             "data/venue-directory.json.venues[45]:oa-vd-000047",
             "data/venue-directory.json.venues[45]:oa-vd-000047.photo_file",
-            "public/catalog/venue-directory.json.venues[60]:oa-vd-000047",
-            "public/catalog/venue-directory.json.venues[60]:oa-vd-000047.photo_file"
+            "public/catalog/venue-directory.json.venues[64]:oa-vd-000047",
+            "public/catalog/venue-directory.json.venues[64]:oa-vd-000047.photo_file"
           ],
           "source": "Teatro Vittorio Emanuele.jpg"
         }
@@ -4851,8 +4912,8 @@
           "origins": [
             "data/venue-directory.json.venues[27]:oa-vd-000029",
             "data/venue-directory.json.venues[27]:oa-vd-000029.photo_file",
-            "public/catalog/venue-directory.json.venues[42]:oa-vd-000029",
-            "public/catalog/venue-directory.json.venues[42]:oa-vd-000029.photo_file"
+            "public/catalog/venue-directory.json.venues[46]:oa-vd-000029",
+            "public/catalog/venue-directory.json.venues[46]:oa-vd-000029.photo_file"
           ],
           "source": "Teatro comunale di Ferrara.jpg"
         }
@@ -4872,8 +4933,8 @@
           "origins": [
             "data/venue-directory.json.venues[48]:oa-vd-000050",
             "data/venue-directory.json.venues[48]:oa-vd-000050.photo_file",
-            "public/catalog/venue-directory.json.venues[63]:oa-vd-000050",
-            "public/catalog/venue-directory.json.venues[63]:oa-vd-000050.photo_file"
+            "public/catalog/venue-directory.json.venues[67]:oa-vd-000050",
+            "public/catalog/venue-directory.json.venues[67]:oa-vd-000050.photo_file"
           ],
           "source": "Teatro comunale di Sassari.jpg"
         }
@@ -4893,8 +4954,8 @@
           "origins": [
             "data/venue-directory.json.venues[29]:oa-vd-000031",
             "data/venue-directory.json.venues[29]:oa-vd-000031.photo_file",
-            "public/catalog/venue-directory.json.venues[44]:oa-vd-000031",
-            "public/catalog/venue-directory.json.venues[44]:oa-vd-000031.photo_file"
+            "public/catalog/venue-directory.json.venues[48]:oa-vd-000031",
+            "public/catalog/venue-directory.json.venues[48]:oa-vd-000031.photo_file"
           ],
           "source": "Teatro del Giglio Lucca.jpg"
         }
@@ -4914,10 +4975,31 @@
           "origins": [
             "data/venue-directory.json.venues[38]:oa-vd-000040",
             "data/venue-directory.json.venues[38]:oa-vd-000040.photo_file",
-            "public/catalog/venue-directory.json.venues[53]:oa-vd-000040",
-            "public/catalog/venue-directory.json.venues[53]:oa-vd-000040.photo_file"
+            "public/catalog/venue-directory.json.venues[57]:oa-vd-000040",
+            "public/catalog/venue-directory.json.venues[57]:oa-vd-000040.photo_file"
           ],
           "source": "Teatro dell'Opera, Roma.jpg"
+        }
+      ]
+    },
+    "Teatro della Fortuna (78581).jpg": {
+      "author": "Accurimbono",
+      "credit": "Accurimbono — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/b70bdace6d2b7b4b3f6c0186e163e3e86704b2ee50f212810aa5b618b16c6395.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_della_Fortuna_(78581).jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[80]:oa-v-000083",
+            "data/venue-directory.json.venues[80]:oa-v-000083.photo_file",
+            "public/catalog/venue-directory.json.venues[32]:oa-v-000083",
+            "public/catalog/venue-directory.json.venues[32]:oa-v-000083.photo_file"
+          ],
+          "source": "Teatro della Fortuna (78581).jpg"
         }
       ]
     },
@@ -4935,8 +5017,8 @@
           "origins": [
             "data/venue-directory.json.venues[33]:oa-vd-000035",
             "data/venue-directory.json.venues[33]:oa-vd-000035.photo_file",
-            "public/catalog/venue-directory.json.venues[48]:oa-vd-000035",
-            "public/catalog/venue-directory.json.venues[48]:oa-vd-000035.photo_file"
+            "public/catalog/venue-directory.json.venues[52]:oa-vd-000035",
+            "public/catalog/venue-directory.json.venues[52]:oa-vd-000035.photo_file"
           ],
           "source": "Teatro delle Muse - Ancona.jpg"
         }
@@ -4956,8 +5038,8 @@
           "origins": [
             "data/venue-directory.json.venues[53]:oa-vd-000054",
             "data/venue-directory.json.venues[53]:oa-vd-000054.photo_file",
-            "public/catalog/venue-directory.json.venues[67]:oa-vd-000054",
-            "public/catalog/venue-directory.json.venues[67]:oa-vd-000054.photo_file"
+            "public/catalog/venue-directory.json.venues[71]:oa-vd-000054",
+            "public/catalog/venue-directory.json.venues[71]:oa-vd-000054.photo_file"
           ],
           "source": "Teatro goldoni firenze.JPG"
         }
@@ -4979,8 +5061,8 @@
             "data/venue-directory.json.venues[61]:oa-vd-000059.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica",
             "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica.photo_file",
-            "public/catalog/venue-directory.json.venues[72]:oa-vd-000059",
-            "public/catalog/venue-directory.json.venues[72]:oa-vd-000059.photo_file"
+            "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
+            "public/catalog/venue-directory.json.venues[76]:oa-vd-000059.photo_file"
           ],
           "source": "Teatro olimpico vicenza.jpg"
         }
@@ -5000,8 +5082,8 @@
           "origins": [
             "data/venue-directory.json.venues[30]:oa-vd-000032",
             "data/venue-directory.json.venues[30]:oa-vd-000032.photo_file",
-            "public/catalog/venue-directory.json.venues[45]:oa-vd-000032",
-            "public/catalog/venue-directory.json.venues[45]:oa-vd-000032.photo_file"
+            "public/catalog/venue-directory.json.venues[49]:oa-vd-000032",
+            "public/catalog/venue-directory.json.venues[49]:oa-vd-000032.photo_file"
           ],
           "source": "Teatro-verdi.jpg"
         }
@@ -5039,8 +5121,8 @@
           "origins": [
             "data/venue-directory.json.venues[17]:oa-vd-000018",
             "data/venue-directory.json.venues[17]:oa-vd-000018.photo_file",
-            "public/catalog/venue-directory.json.venues[32]:oa-vd-000018",
-            "public/catalog/venue-directory.json.venues[32]:oa-vd-000018.photo_file"
+            "public/catalog/venue-directory.json.venues[36]:oa-vd-000018",
+            "public/catalog/venue-directory.json.venues[36]:oa-vd-000018.photo_file"
           ],
           "source": "TeatroVerdi.jpg"
         }
@@ -5120,8 +5202,8 @@
             "data/venue-directory.json.venues[46]:oa-vd-000048.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese",
             "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese.photo_file",
-            "public/catalog/venue-directory.json.venues[61]:oa-vd-000048",
-            "public/catalog/venue-directory.json.venues[61]:oa-vd-000048.photo_file"
+            "public/catalog/venue-directory.json.venues[65]:oa-vd-000048",
+            "public/catalog/venue-directory.json.venues[65]:oa-vd-000048.photo_file"
           ],
           "source": "Trapani - Villa margherita - Luglio Musicale Trapanese - Botteghino - panoramio.jpg"
         }
@@ -5523,7 +5605,7 @@
           "group": "external",
           "origins": [
             "data/venue-directory.json.venues[49]:oa-vd-000051.photo_url",
-            "public/catalog/venue-directory.json.venues[64]:oa-vd-000051.photo_url"
+            "public/catalog/venue-directory.json.venues[68]:oa-vd-000051.photo_url"
           ],
           "source": "https://salentosagreeventi.it/media/places/30410/PE97OpX-1200.webp"
         }
@@ -5543,7 +5625,7 @@
           "group": "external",
           "origins": [
             "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
-            "public/catalog/venue-directory.json.venues[76]:oa-vd-000070.photo_url"
+            "public/catalog/venue-directory.json.venues[80]:oa-vd-000070.photo_url"
           ],
           "source": "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg"
         }
@@ -5781,6 +5863,17 @@
           "data/composer-editorial-images.json.images.oa-c-000039.url"
         ],
         "reason": "restricted_editorial_review_no_conversion",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
+      "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp": {
+        "origins": [
+          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
         "review": {
           "decision": "review_required"
         },
@@ -6208,6 +6301,60 @@
         ],
         "status": "original_ready"
       },
+      "1930-Serva-padrona.jpg": {
+        "asset": {
+          "archive_key": "1930-Serva-padrona.jpg",
+          "author": "A. Barion editore",
+          "bytes": 51832,
+          "credit": "A. Barion editore — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1003,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "35804a637a93d8a81f789c16df6e1545682a1de647fa8b7bb179e3ca36d19830",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/1930-Serva-padrona.jpg",
+          "path": "/atlas/assets/images/media/6d5df230c28caf36d4e7e43b89787622505659bcc832013712b63ef3f3960566.webp",
+          "sha256": "6d5df230c28caf36d4e7e43b89787622505659bcc832013712b63ef3f3960566",
+          "source_url": "https://commons.wikimedia.org/wiki/File:1930-Serva-padrona.jpg",
+          "usage_scope": "general",
+          "verified_at": 1797505568,
+          "width": 646
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000161:oa-w-000161",
+          "public/catalog/work-posters.json.works.oa-w-000161:oa-w-000161.image_url"
+        ],
+        "status": "original_ready"
+      },
+      "473AscoliPTeatroVentidioBasso.JPG": {
+        "asset": {
+          "archive_key": "473AscoliPTeatroVentidioBasso.JPG",
+          "author": "MarkusMark",
+          "bytes": 115390,
+          "credit": "MarkusMark — Wikimedia Commons — CC-BY-SA-3.0",
+          "extension": "webp",
+          "height": 600,
+          "license": "CC-BY-SA-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "f9aad3beb6fda0dd029343597abb55bd0bfe12ab15c3d5ce82ee8a5e6dd49c7f",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/473AscoliPTeatroVentidioBasso.JPG",
+          "path": "/atlas/assets/images/media/b293ee3721eac3a2d74ef160a131b72bc39d882b134981cdea60b46be799afb3.webp",
+          "sha256": "b293ee3721eac3a2d74ef160a131b72bc39d882b134981cdea60b46be799afb3",
+          "source_url": "https://commons.wikimedia.org/wiki/File:473AscoliPTeatroVentidioBasso.JPG",
+          "usage_scope": "general",
+          "verified_at": 1797505568,
+          "width": 800
+        },
+        "origins": [
+          "data/venue-directory.json.venues[78]:oa-v-000081",
+          "data/venue-directory.json.venues[78]:oa-v-000081.photo_file",
+          "public/catalog/venue-directory.json.venues[30]:oa-v-000081",
+          "public/catalog/venue-directory.json.venues[30]:oa-v-000081.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "5Interior of Teatro Sociale (Bergamo).jpg": {
         "asset": {
           "archive_key": "5Interior of Teatro Sociale (Bergamo).jpg",
@@ -6614,8 +6761,8 @@
         "origins": [
           "data/venue-directory.json.venues[51]:oa-vd-000053",
           "data/venue-directory.json.venues[51]:oa-vd-000053.photo_file",
-          "public/catalog/venue-directory.json.venues[66]:oa-vd-000053",
-          "public/catalog/venue-directory.json.venues[66]:oa-vd-000053.photo_file"
+          "public/catalog/venue-directory.json.venues[70]:oa-vd-000053",
+          "public/catalog/venue-directory.json.venues[70]:oa-vd-000053.photo_file"
         ],
         "status": "original_ready"
       },
@@ -6877,8 +7024,8 @@
         "origins": [
           "data/venue-directory.json.venues[68]:oa-vd-000069",
           "data/venue-directory.json.venues[68]:oa-vd-000069.photo_file",
-          "public/catalog/venue-directory.json.venues[75]:oa-vd-000069",
-          "public/catalog/venue-directory.json.venues[75]:oa-vd-000069.photo_file"
+          "public/catalog/venue-directory.json.venues[79]:oa-vd-000069",
+          "public/catalog/venue-directory.json.venues[79]:oa-vd-000069.photo_file"
         ],
         "status": "original_ready"
       },
@@ -7037,8 +7184,8 @@
         "origins": [
           "data/venue-directory.json.venues[60]:oa-vd-000058",
           "data/venue-directory.json.venues[60]:oa-vd-000058.photo_file",
-          "public/catalog/venue-directory.json.venues[71]:oa-vd-000058",
-          "public/catalog/venue-directory.json.venues[71]:oa-vd-000058.photo_file"
+          "public/catalog/venue-directory.json.venues[75]:oa-vd-000058",
+          "public/catalog/venue-directory.json.venues[75]:oa-vd-000058.photo_file"
         ],
         "status": "original_ready"
       },
@@ -7461,8 +7608,8 @@
         "origins": [
           "data/venue-directory.json.venues[19]:oa-vd-000020",
           "data/venue-directory.json.venues[19]:oa-vd-000020.photo_file",
-          "public/catalog/venue-directory.json.venues[34]:oa-vd-000020",
-          "public/catalog/venue-directory.json.venues[34]:oa-vd-000020.photo_file"
+          "public/catalog/venue-directory.json.venues[38]:oa-vd-000020",
+          "public/catalog/venue-directory.json.venues[38]:oa-vd-000020.photo_file"
         ],
         "status": "original_ready"
       },
@@ -7489,8 +7636,8 @@
         "origins": [
           "data/venue-directory.json.venues[59]:oa-vd-000057",
           "data/venue-directory.json.venues[59]:oa-vd-000057.photo_file",
-          "public/catalog/venue-directory.json.venues[70]:oa-vd-000057",
-          "public/catalog/venue-directory.json.venues[70]:oa-vd-000057.photo_file"
+          "public/catalog/venue-directory.json.venues[74]:oa-vd-000057",
+          "public/catalog/venue-directory.json.venues[74]:oa-vd-000057.photo_file"
         ],
         "status": "original_ready"
       },
@@ -7576,6 +7723,34 @@
         ],
         "status": "original_ready"
       },
+      "Fermo - Teatro dell'Aquila.JPG": {
+        "asset": {
+          "archive_key": "Fermo - Teatro dell'Aquila.JPG",
+          "author": "Alberto Luccaroni ( personal page )",
+          "bytes": 166018,
+          "credit": "Alberto Luccaroni ( personal page ) — Wikimedia Commons — CC-BY-SA-3.0",
+          "extension": "webp",
+          "height": 670,
+          "license": "CC-BY-SA-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "daedcb498a282732104f25edc198eddb2fc6214413e266249d81454ff64bbaf7",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fermo_-_Teatro_dell%27Aquila.JPG/960px-Fermo_-_Teatro_dell%27Aquila.JPG",
+          "path": "/atlas/assets/images/media/c47070d73a5cb06e805d9d12ab80ff9c2849291ba303e4393b37070e18a088be.webp",
+          "sha256": "c47070d73a5cb06e805d9d12ab80ff9c2849291ba303e4393b37070e18a088be",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Fermo_-_Teatro_dell%27Aquila.JPG",
+          "usage_scope": "general",
+          "verified_at": 1797505568,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[79]:oa-v-000082",
+          "data/venue-directory.json.venues[79]:oa-v-000082.photo_file",
+          "public/catalog/venue-directory.json.venues[31]:oa-v-000082",
+          "public/catalog/venue-directory.json.venues[31]:oa-v-000082.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "FerruccioBusoni1913.jpg": {
         "asset": {
           "archive_key": "FerruccioBusoni1913.jpg",
@@ -7653,8 +7828,8 @@
         "origins": [
           "data/venue-directory.json.venues[28]:oa-vd-000030",
           "data/venue-directory.json.venues[28]:oa-vd-000030.photo_file",
-          "public/catalog/venue-directory.json.venues[43]:oa-vd-000030",
-          "public/catalog/venue-directory.json.venues[43]:oa-vd-000030.photo_file"
+          "public/catalog/venue-directory.json.venues[47]:oa-vd-000030",
+          "public/catalog/venue-directory.json.venues[47]:oa-vd-000030.photo_file"
         ],
         "status": "original_ready"
       },
@@ -8073,8 +8248,8 @@
         "origins": [
           "data/venue-directory.json.venues[15]:oa-vd-000016",
           "data/venue-directory.json.venues[15]:oa-vd-000016.photo_file",
-          "public/catalog/venue-directory.json.venues[30]:oa-vd-000016",
-          "public/catalog/venue-directory.json.venues[30]:oa-vd-000016.photo_file"
+          "public/catalog/venue-directory.json.venues[34]:oa-vd-000016",
+          "public/catalog/venue-directory.json.venues[34]:oa-vd-000016.photo_file"
         ],
         "status": "original_ready"
       },
@@ -9005,8 +9180,8 @@
         "origins": [
           "data/venue-directory.json.venues[26]:oa-vd-000028",
           "data/venue-directory.json.venues[26]:oa-vd-000028.photo_file",
-          "public/catalog/venue-directory.json.venues[41]:oa-vd-000028",
-          "public/catalog/venue-directory.json.venues[41]:oa-vd-000028.photo_file"
+          "public/catalog/venue-directory.json.venues[45]:oa-vd-000028",
+          "public/catalog/venue-directory.json.venues[45]:oa-vd-000028.photo_file"
         ],
         "status": "original_ready"
       },
@@ -9033,8 +9208,8 @@
         "origins": [
           "data/venue-directory.json.venues[14]:oa-vd-000015",
           "data/venue-directory.json.venues[14]:oa-vd-000015.photo_file",
-          "public/catalog/venue-directory.json.venues[29]:oa-vd-000015",
-          "public/catalog/venue-directory.json.venues[29]:oa-vd-000015.photo_file"
+          "public/catalog/venue-directory.json.venues[33]:oa-vd-000015",
+          "public/catalog/venue-directory.json.venues[33]:oa-vd-000015.photo_file"
         ],
         "status": "original_ready"
       },
@@ -9256,8 +9431,8 @@
         "origins": [
           "data/venue-directory.json.venues[35]:oa-vd-000037",
           "data/venue-directory.json.venues[35]:oa-vd-000037.photo_file",
-          "public/catalog/venue-directory.json.venues[50]:oa-vd-000037",
-          "public/catalog/venue-directory.json.venues[50]:oa-vd-000037.photo_file"
+          "public/catalog/venue-directory.json.venues[54]:oa-vd-000037",
+          "public/catalog/venue-directory.json.venues[54]:oa-vd-000037.photo_file"
         ],
         "status": "original_ready"
       },
@@ -9839,8 +10014,8 @@
         "origins": [
           "data/venue-directory.json.venues[47]:oa-vd-000049",
           "data/venue-directory.json.venues[47]:oa-vd-000049.photo_file",
-          "public/catalog/venue-directory.json.venues[62]:oa-vd-000049",
-          "public/catalog/venue-directory.json.venues[62]:oa-vd-000049.photo_file"
+          "public/catalog/venue-directory.json.venues[66]:oa-vd-000049",
+          "public/catalog/venue-directory.json.venues[66]:oa-vd-000049.photo_file"
         ],
         "status": "original_ready"
       },
@@ -9979,8 +10154,8 @@
           "data/venue-directory.json.venues[34]:oa-vd-000036.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival",
           "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival.photo_file",
-          "public/catalog/venue-directory.json.venues[49]:oa-vd-000036",
-          "public/catalog/venue-directory.json.venues[49]:oa-vd-000036.photo_file"
+          "public/catalog/venue-directory.json.venues[53]:oa-vd-000036",
+          "public/catalog/venue-directory.json.venues[53]:oa-vd-000036.photo_file"
         ],
         "status": "original_ready"
       },
@@ -10285,8 +10460,8 @@
           "data/venue-directory.json.venues[32]:oa-vd-000034.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini",
           "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini.photo_file",
-          "public/catalog/venue-directory.json.venues[47]:oa-vd-000034",
-          "public/catalog/venue-directory.json.venues[47]:oa-vd-000034.photo_file"
+          "public/catalog/venue-directory.json.venues[51]:oa-vd-000034",
+          "public/catalog/venue-directory.json.venues[51]:oa-vd-000034.photo_file"
         ],
         "status": "original_ready"
       },
@@ -10339,8 +10514,8 @@
         "origins": [
           "data/venue-directory.json.venues[20]:oa-vd-000021",
           "data/venue-directory.json.venues[20]:oa-vd-000021.photo_file",
-          "public/catalog/venue-directory.json.venues[35]:oa-vd-000021",
-          "public/catalog/venue-directory.json.venues[35]:oa-vd-000021.photo_file"
+          "public/catalog/venue-directory.json.venues[39]:oa-vd-000021",
+          "public/catalog/venue-directory.json.venues[39]:oa-vd-000021.photo_file"
         ],
         "status": "original_ready"
       },
@@ -10451,8 +10626,8 @@
           "data/venue-directory.json.venues[42]:oa-vd-000044.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria",
           "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria.photo_file",
-          "public/catalog/venue-directory.json.venues[57]:oa-vd-000044",
-          "public/catalog/venue-directory.json.venues[57]:oa-vd-000044.photo_file"
+          "public/catalog/venue-directory.json.venues[61]:oa-vd-000044",
+          "public/catalog/venue-directory.json.venues[61]:oa-vd-000044.photo_file"
         ],
         "status": "original_ready"
       },
@@ -10542,7 +10717,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1797499583,
+          "verified_at": 1797505582,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -10906,8 +11081,8 @@
         "origins": [
           "data/venue-directory.json.venues[54]:oa-vd-000055",
           "data/venue-directory.json.venues[54]:oa-vd-000055.photo_file",
-          "public/catalog/venue-directory.json.venues[68]:oa-vd-000055",
-          "public/catalog/venue-directory.json.venues[68]:oa-vd-000055.photo_file"
+          "public/catalog/venue-directory.json.venues[72]:oa-vd-000055",
+          "public/catalog/venue-directory.json.venues[72]:oa-vd-000055.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11041,8 +11216,8 @@
         "origins": [
           "data/venue-directory.json.venues[55]:oa-vd-000056",
           "data/venue-directory.json.venues[55]:oa-vd-000056.photo_file",
-          "public/catalog/venue-directory.json.venues[69]:oa-vd-000056",
-          "public/catalog/venue-directory.json.venues[69]:oa-vd-000056.photo_file"
+          "public/catalog/venue-directory.json.venues[73]:oa-vd-000056",
+          "public/catalog/venue-directory.json.venues[73]:oa-vd-000056.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11069,8 +11244,8 @@
         "origins": [
           "data/venue-directory.json.venues[62]:oa-vd-000060",
           "data/venue-directory.json.venues[62]:oa-vd-000060.photo_file",
-          "public/catalog/venue-directory.json.venues[73]:oa-vd-000060",
-          "public/catalog/venue-directory.json.venues[73]:oa-vd-000060.photo_file"
+          "public/catalog/venue-directory.json.venues[77]:oa-vd-000060",
+          "public/catalog/venue-directory.json.venues[77]:oa-vd-000060.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11152,8 +11327,8 @@
         "origins": [
           "data/venue-directory.json.venues[16]:oa-vd-000017",
           "data/venue-directory.json.venues[16]:oa-vd-000017.photo_file",
-          "public/catalog/venue-directory.json.venues[31]:oa-vd-000017",
-          "public/catalog/venue-directory.json.venues[31]:oa-vd-000017.photo_file"
+          "public/catalog/venue-directory.json.venues[35]:oa-vd-000017",
+          "public/catalog/venue-directory.json.venues[35]:oa-vd-000017.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11265,8 +11440,8 @@
           "data/venue-directory.json.venues[63]:oa-vd-000061.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra",
           "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra.photo_file",
-          "public/catalog/venue-directory.json.venues[74]:oa-vd-000061",
-          "public/catalog/venue-directory.json.venues[74]:oa-vd-000061.photo_file"
+          "public/catalog/venue-directory.json.venues[78]:oa-vd-000061",
+          "public/catalog/venue-directory.json.venues[78]:oa-vd-000061.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11293,8 +11468,8 @@
         "origins": [
           "data/venue-directory.json.venues[50]:oa-vd-000052",
           "data/venue-directory.json.venues[50]:oa-vd-000052.photo_file",
-          "public/catalog/venue-directory.json.venues[65]:oa-vd-000052",
-          "public/catalog/venue-directory.json.venues[65]:oa-vd-000052.photo_file"
+          "public/catalog/venue-directory.json.venues[69]:oa-vd-000052",
+          "public/catalog/venue-directory.json.venues[69]:oa-vd-000052.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11352,8 +11527,8 @@
         "origins": [
           "data/venue-directory.json.venues[22]:oa-vd-000023",
           "data/venue-directory.json.venues[22]:oa-vd-000023.photo_file",
-          "public/catalog/venue-directory.json.venues[37]:oa-vd-000023",
-          "public/catalog/venue-directory.json.venues[37]:oa-vd-000023.photo_file"
+          "public/catalog/venue-directory.json.venues[41]:oa-vd-000023",
+          "public/catalog/venue-directory.json.venues[41]:oa-vd-000023.photo_file"
         ],
         "status": "alternative_ready"
       },
@@ -11380,8 +11555,8 @@
         "origins": [
           "data/venue-directory.json.venues[24]:oa-vd-000025",
           "data/venue-directory.json.venues[24]:oa-vd-000025.photo_file",
-          "public/catalog/venue-directory.json.venues[39]:oa-vd-000025",
-          "public/catalog/venue-directory.json.venues[39]:oa-vd-000025.photo_file"
+          "public/catalog/venue-directory.json.venues[43]:oa-vd-000025",
+          "public/catalog/venue-directory.json.venues[43]:oa-vd-000025.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11468,8 +11643,8 @@
         "origins": [
           "data/venue-directory.json.venues[18]:oa-vd-000019",
           "data/venue-directory.json.venues[18]:oa-vd-000019.photo_file",
-          "public/catalog/venue-directory.json.venues[33]:oa-vd-000019",
-          "public/catalog/venue-directory.json.venues[33]:oa-vd-000019.photo_file"
+          "public/catalog/venue-directory.json.venues[37]:oa-vd-000019",
+          "public/catalog/venue-directory.json.venues[37]:oa-vd-000019.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11553,8 +11728,8 @@
         "origins": [
           "data/venue-directory.json.venues[31]:oa-vd-000033",
           "data/venue-directory.json.venues[31]:oa-vd-000033.photo_file",
-          "public/catalog/venue-directory.json.venues[46]:oa-vd-000033",
-          "public/catalog/venue-directory.json.venues[46]:oa-vd-000033.photo_file"
+          "public/catalog/venue-directory.json.venues[50]:oa-vd-000033",
+          "public/catalog/venue-directory.json.venues[50]:oa-vd-000033.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11610,8 +11785,8 @@
         "origins": [
           "data/venue-directory.json.venues[43]:oa-vd-000045",
           "data/venue-directory.json.venues[43]:oa-vd-000045.photo_file",
-          "public/catalog/venue-directory.json.venues[58]:oa-vd-000045",
-          "public/catalog/venue-directory.json.venues[58]:oa-vd-000045.photo_file"
+          "public/catalog/venue-directory.json.venues[62]:oa-vd-000045",
+          "public/catalog/venue-directory.json.venues[62]:oa-vd-000045.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11640,8 +11815,8 @@
         "origins": [
           "data/venue-directory.json.venues[44]:oa-vd-000046",
           "data/venue-directory.json.venues[44]:oa-vd-000046.photo_file",
-          "public/catalog/venue-directory.json.venues[59]:oa-vd-000046",
-          "public/catalog/venue-directory.json.venues[59]:oa-vd-000046.photo_file"
+          "public/catalog/venue-directory.json.venues[63]:oa-vd-000046",
+          "public/catalog/venue-directory.json.venues[63]:oa-vd-000046.photo_file"
         ],
         "status": "alternative_ready"
       },
@@ -11668,8 +11843,8 @@
         "origins": [
           "data/venue-directory.json.venues[25]:oa-vd-000027",
           "data/venue-directory.json.venues[25]:oa-vd-000027.photo_file",
-          "public/catalog/venue-directory.json.venues[40]:oa-vd-000027",
-          "public/catalog/venue-directory.json.venues[40]:oa-vd-000027.photo_file"
+          "public/catalog/venue-directory.json.venues[44]:oa-vd-000027",
+          "public/catalog/venue-directory.json.venues[44]:oa-vd-000027.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11696,8 +11871,8 @@
         "origins": [
           "data/venue-directory.json.venues[37]:oa-vd-000039",
           "data/venue-directory.json.venues[37]:oa-vd-000039.photo_file",
-          "public/catalog/venue-directory.json.venues[52]:oa-vd-000039",
-          "public/catalog/venue-directory.json.venues[52]:oa-vd-000039.photo_file"
+          "public/catalog/venue-directory.json.venues[56]:oa-vd-000039",
+          "public/catalog/venue-directory.json.venues[56]:oa-vd-000039.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11724,8 +11899,8 @@
         "origins": [
           "data/venue-directory.json.venues[41]:oa-vd-000043",
           "data/venue-directory.json.venues[41]:oa-vd-000043.photo_file",
-          "public/catalog/venue-directory.json.venues[56]:oa-vd-000043",
-          "public/catalog/venue-directory.json.venues[56]:oa-vd-000043.photo_file"
+          "public/catalog/venue-directory.json.venues[60]:oa-vd-000043",
+          "public/catalog/venue-directory.json.venues[60]:oa-vd-000043.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11812,8 +11987,8 @@
           "data/venue-directory.json.venues[36]:oa-vd-000038.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival",
           "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival.photo_file",
-          "public/catalog/venue-directory.json.venues[51]:oa-vd-000038",
-          "public/catalog/venue-directory.json.venues[51]:oa-vd-000038.photo_file"
+          "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
+          "public/catalog/venue-directory.json.venues[55]:oa-vd-000038.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11840,8 +12015,8 @@
         "origins": [
           "data/venue-directory.json.venues[39]:oa-vd-000041",
           "data/venue-directory.json.venues[39]:oa-vd-000041.photo_file",
-          "public/catalog/venue-directory.json.venues[54]:oa-vd-000041",
-          "public/catalog/venue-directory.json.venues[54]:oa-vd-000041.photo_file"
+          "public/catalog/venue-directory.json.venues[58]:oa-vd-000041",
+          "public/catalog/venue-directory.json.venues[58]:oa-vd-000041.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11897,8 +12072,8 @@
         "origins": [
           "data/venue-directory.json.venues[23]:oa-vd-000024",
           "data/venue-directory.json.venues[23]:oa-vd-000024.photo_file",
-          "public/catalog/venue-directory.json.venues[38]:oa-vd-000024",
-          "public/catalog/venue-directory.json.venues[38]:oa-vd-000024.photo_file"
+          "public/catalog/venue-directory.json.venues[42]:oa-vd-000024",
+          "public/catalog/venue-directory.json.venues[42]:oa-vd-000024.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11925,8 +12100,8 @@
         "origins": [
           "data/venue-directory.json.venues[21]:oa-vd-000022",
           "data/venue-directory.json.venues[21]:oa-vd-000022.photo_file",
-          "public/catalog/venue-directory.json.venues[36]:oa-vd-000022",
-          "public/catalog/venue-directory.json.venues[36]:oa-vd-000022.photo_file"
+          "public/catalog/venue-directory.json.venues[40]:oa-vd-000022",
+          "public/catalog/venue-directory.json.venues[40]:oa-vd-000022.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12010,8 +12185,8 @@
         "origins": [
           "data/venue-directory.json.venues[40]:oa-vd-000042",
           "data/venue-directory.json.venues[40]:oa-vd-000042.photo_file",
-          "public/catalog/venue-directory.json.venues[55]:oa-vd-000042",
-          "public/catalog/venue-directory.json.venues[55]:oa-vd-000042.photo_file"
+          "public/catalog/venue-directory.json.venues[59]:oa-vd-000042",
+          "public/catalog/venue-directory.json.venues[59]:oa-vd-000042.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12038,8 +12213,8 @@
         "origins": [
           "data/venue-directory.json.venues[45]:oa-vd-000047",
           "data/venue-directory.json.venues[45]:oa-vd-000047.photo_file",
-          "public/catalog/venue-directory.json.venues[60]:oa-vd-000047",
-          "public/catalog/venue-directory.json.venues[60]:oa-vd-000047.photo_file"
+          "public/catalog/venue-directory.json.venues[64]:oa-vd-000047",
+          "public/catalog/venue-directory.json.venues[64]:oa-vd-000047.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12095,8 +12270,8 @@
         "origins": [
           "data/venue-directory.json.venues[27]:oa-vd-000029",
           "data/venue-directory.json.venues[27]:oa-vd-000029.photo_file",
-          "public/catalog/venue-directory.json.venues[42]:oa-vd-000029",
-          "public/catalog/venue-directory.json.venues[42]:oa-vd-000029.photo_file"
+          "public/catalog/venue-directory.json.venues[46]:oa-vd-000029",
+          "public/catalog/venue-directory.json.venues[46]:oa-vd-000029.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12123,8 +12298,8 @@
         "origins": [
           "data/venue-directory.json.venues[48]:oa-vd-000050",
           "data/venue-directory.json.venues[48]:oa-vd-000050.photo_file",
-          "public/catalog/venue-directory.json.venues[63]:oa-vd-000050",
-          "public/catalog/venue-directory.json.venues[63]:oa-vd-000050.photo_file"
+          "public/catalog/venue-directory.json.venues[67]:oa-vd-000050",
+          "public/catalog/venue-directory.json.venues[67]:oa-vd-000050.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12151,8 +12326,8 @@
         "origins": [
           "data/venue-directory.json.venues[29]:oa-vd-000031",
           "data/venue-directory.json.venues[29]:oa-vd-000031.photo_file",
-          "public/catalog/venue-directory.json.venues[44]:oa-vd-000031",
-          "public/catalog/venue-directory.json.venues[44]:oa-vd-000031.photo_file"
+          "public/catalog/venue-directory.json.venues[48]:oa-vd-000031",
+          "public/catalog/venue-directory.json.venues[48]:oa-vd-000031.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12179,8 +12354,36 @@
         "origins": [
           "data/venue-directory.json.venues[38]:oa-vd-000040",
           "data/venue-directory.json.venues[38]:oa-vd-000040.photo_file",
-          "public/catalog/venue-directory.json.venues[53]:oa-vd-000040",
-          "public/catalog/venue-directory.json.venues[53]:oa-vd-000040.photo_file"
+          "public/catalog/venue-directory.json.venues[57]:oa-vd-000040",
+          "public/catalog/venue-directory.json.venues[57]:oa-vd-000040.photo_file"
+        ],
+        "status": "original_ready"
+      },
+      "Teatro della Fortuna (78581).jpg": {
+        "asset": {
+          "archive_key": "Teatro della Fortuna (78581).jpg",
+          "author": "Accurimbono",
+          "bytes": 216946,
+          "credit": "Accurimbono — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 721,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "c3a72f84c8f499867f658529a2866cd3ac7751b8b9274a0ce6251bdd2752375d",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Teatro_della_Fortuna_%2878581%29.jpg/960px-Teatro_della_Fortuna_%2878581%29.jpg",
+          "path": "/atlas/assets/images/media/b70bdace6d2b7b4b3f6c0186e163e3e86704b2ee50f212810aa5b618b16c6395.webp",
+          "sha256": "b70bdace6d2b7b4b3f6c0186e163e3e86704b2ee50f212810aa5b618b16c6395",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_della_Fortuna_(78581).jpg",
+          "usage_scope": "general",
+          "verified_at": 1797505568,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[80]:oa-v-000083",
+          "data/venue-directory.json.venues[80]:oa-v-000083.photo_file",
+          "public/catalog/venue-directory.json.venues[32]:oa-v-000083",
+          "public/catalog/venue-directory.json.venues[32]:oa-v-000083.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12207,8 +12410,8 @@
         "origins": [
           "data/venue-directory.json.venues[33]:oa-vd-000035",
           "data/venue-directory.json.venues[33]:oa-vd-000035.photo_file",
-          "public/catalog/venue-directory.json.venues[48]:oa-vd-000035",
-          "public/catalog/venue-directory.json.venues[48]:oa-vd-000035.photo_file"
+          "public/catalog/venue-directory.json.venues[52]:oa-vd-000035",
+          "public/catalog/venue-directory.json.venues[52]:oa-vd-000035.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12235,8 +12438,8 @@
         "origins": [
           "data/venue-directory.json.venues[53]:oa-vd-000054",
           "data/venue-directory.json.venues[53]:oa-vd-000054.photo_file",
-          "public/catalog/venue-directory.json.venues[67]:oa-vd-000054",
-          "public/catalog/venue-directory.json.venues[67]:oa-vd-000054.photo_file"
+          "public/catalog/venue-directory.json.venues[71]:oa-vd-000054",
+          "public/catalog/venue-directory.json.venues[71]:oa-vd-000054.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12265,8 +12468,8 @@
           "data/venue-directory.json.venues[61]:oa-vd-000059.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica",
           "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica.photo_file",
-          "public/catalog/venue-directory.json.venues[72]:oa-vd-000059",
-          "public/catalog/venue-directory.json.venues[72]:oa-vd-000059.photo_file"
+          "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
+          "public/catalog/venue-directory.json.venues[76]:oa-vd-000059.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12325,8 +12528,8 @@
         "origins": [
           "data/venue-directory.json.venues[30]:oa-vd-000032",
           "data/venue-directory.json.venues[30]:oa-vd-000032.photo_file",
-          "public/catalog/venue-directory.json.venues[45]:oa-vd-000032",
-          "public/catalog/venue-directory.json.venues[45]:oa-vd-000032.photo_file"
+          "public/catalog/venue-directory.json.venues[49]:oa-vd-000032",
+          "public/catalog/venue-directory.json.venues[49]:oa-vd-000032.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12378,8 +12581,8 @@
         "origins": [
           "data/venue-directory.json.venues[17]:oa-vd-000018",
           "data/venue-directory.json.venues[17]:oa-vd-000018.photo_file",
-          "public/catalog/venue-directory.json.venues[32]:oa-vd-000018",
-          "public/catalog/venue-directory.json.venues[32]:oa-vd-000018.photo_file"
+          "public/catalog/venue-directory.json.venues[36]:oa-vd-000018",
+          "public/catalog/venue-directory.json.venues[36]:oa-vd-000018.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12487,8 +12690,8 @@
           "data/venue-directory.json.venues[46]:oa-vd-000048.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese",
           "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese.photo_file",
-          "public/catalog/venue-directory.json.venues[61]:oa-vd-000048",
-          "public/catalog/venue-directory.json.venues[61]:oa-vd-000048.photo_file"
+          "public/catalog/venue-directory.json.venues[65]:oa-vd-000048",
+          "public/catalog/venue-directory.json.venues[65]:oa-vd-000048.photo_file"
         ],
         "status": "original_ready"
       },
@@ -12812,7 +13015,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1797499583,
+          "verified_at": 1797505582,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -13013,12 +13216,12 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1797499536,
+          "verified_at": 1797505577,
           "width": 1024
         },
         "origins": [
           "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
-          "public/catalog/venue-directory.json.venues[76]:oa-vd-000070.photo_url"
+          "public/catalog/venue-directory.json.venues[80]:oa-vd-000070.photo_url"
         ],
         "status": "original_ready"
       },
@@ -13077,7 +13280,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1797499536,
+          "verified_at": 1797505577,
           "width": 1170
         },
         "origins": [
@@ -13225,7 +13428,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1797499536,
+          "verified_at": 1797505577,
           "width": 1170
         },
         "origins": [
@@ -13261,12 +13464,12 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1797499536,
+          "verified_at": 1797505577,
           "width": 900
         },
         "origins": [
           "data/venue-directory.json.venues[49]:oa-vd-000051.photo_url",
-          "public/catalog/venue-directory.json.venues[64]:oa-vd-000051.photo_url"
+          "public/catalog/venue-directory.json.venues[68]:oa-vd-000051.photo_url"
         ],
         "status": "original_ready"
       },
@@ -13290,7 +13493,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1797499536,
+          "verified_at": 1797505577,
           "width": 1200
         },
         "origins": [
@@ -13443,7 +13646,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1797499583,
+          "verified_at": 1797505582,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -13465,6 +13668,14 @@
           "data/composer-editorial-images.json.images.oa-c-000039.url"
         ],
         "reason": "restricted_editorial_review_no_conversion",
+        "status": "unresolved"
+      },
+      "https://www.arteinvitapinerolo.it/images/home-teatro-oltre-la-scena.webp": {
+        "origins": [
+          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
         "status": "unresolved"
       },
       "https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg": {
@@ -13523,7 +13734,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1797499437,
+          "verified_at": 1797505577,
           "width": 380
         },
         "origins": [
@@ -14152,13 +14363,13 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 232,
+      "original_ready": 236,
       "unresolved": 4
     },
     "external": {
       "alternative_ready": 27,
       "original_ready": 6,
-      "unresolved": 31
+      "unresolved": 32
     }
   }
 }
