@@ -27,14 +27,6 @@ PROGRAM_ARTWORK = {
         "kind": "official_program_image",
         "license": "Diritti non specificati — immagine dal sito ufficiale"
     },
-    "oa-p-9837cf3a1cb8aa93": {
-        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_L_AMOR_MIO.png",
-        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
-        "credit": "Fondazione Teatro Carlo Coccia di Novara",
-        "alt": "Grafica ufficiale di L’amor mio / Il tabarro",
-        "kind": "official_program_image",
-        "license": "Diritti non specificati — immagine dal sito ufficiale"
-    },
     "oa-p-dd7baa45131b35e4": {
         "image_url": "https://www.lugliomusicale.it/public/360w/260617-lug-manifesti-generale-18.jpg",
         "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-opera-forse-di-francesco-filidei-infinito-nero-di-salvatore-sciarrino/",
