@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T06:04:57+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-16T23:33:02+00:00",
+  "checked_at": "2026-12-17T09:07:56+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-17T09:07:56+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 160,
+  "total_works": 161,
   "covered_works": 160,
   "images_by_kind": {
     "archival_work_image": 121,
@@ -15,13 +15,28 @@
     "ticketing_event_artwork": 1,
     "verified_historical_theatre_poster": 1
   },
-  "residual": [],
+  "residual": [
+    {
+      "work_id": "oa-w-000161",
+      "candidate_urls": [],
+      "attempts": [],
+      "status": "review_required"
+    }
+  ],
   "checked_pages": 0,
   "official_images": 15,
   "archival_images": 121,
   "editorial_fallbacks": 0,
-  "missing_images": 0,
-  "missing_work_ids": [],
-  "missing_works": [],
+  "missing_images": 1,
+  "missing_work_ids": [
+    "oa-w-000161"
+  ],
+  "missing_works": [
+    {
+      "work_id": "oa-w-000161",
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi"
+    }
+  ],
   "outcomes": []
 }
