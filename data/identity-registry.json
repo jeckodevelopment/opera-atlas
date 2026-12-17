@@ -1031,26 +1031,6 @@
       "title": "La Molinara",
       "composer": "Giovanni Paisiello",
       "slug": "la-molinara"
-    },
-    "suor angelica|giacomo puccini": {
-      "id": "oa-w-000092",
-      "title": "Suor Angelica",
-      "composer": "Giacomo Puccini",
-      "slug": "suor-angelica",
-      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
-    },
-    "la serva padrona|giovanni battista pergolesi": {
-      "id": "oa-w-000161",
-      "title": "La serva padrona",
-      "composer": "Giovanni Battista Pergolesi",
-      "slug": "la-serva-padrona"
-    },
-    "gianni schicchi|giacomo puccini": {
-      "id": "oa-w-000093",
-      "title": "Gianni Schicchi",
-      "composer": "Giacomo Puccini",
-      "slug": "gianni-schicchi",
-      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/"
     }
   },
   "venues": {
@@ -4847,38 +4827,6 @@
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore",
       "season": "2026/27"
     },
-    "pinerolo-2027-suor-angelica": {
-      "id": "oa-s-000402",
-      "work_id": "oa-w-000092",
-      "venue_id": "oa-v-000080",
-      "slug": "suor-angelica",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
-      "season": "2026/27"
-    },
-    "pinerolo-2027-cavalleria": {
-      "id": "oa-s-000403",
-      "work_id": "oa-w-000005",
-      "venue_id": "oa-v-000080",
-      "slug": "cavalleria-rusticana",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
-      "season": "2026/27"
-    },
-    "pinerolo-2027-serva-padrona": {
-      "id": "oa-s-000404",
-      "work_id": "oa-w-000161",
-      "venue_id": "oa-v-000080",
-      "slug": "la-serva-padrona",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
-      "season": "2026/27"
-    },
-    "pinerolo-2027-gianni-schicchi": {
-      "id": "oa-s-000405",
-      "work_id": "oa-w-000093",
-      "venue_id": "oa-v-000080",
-      "slug": "gianni-schicchi",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
-      "season": "2026/27"
-    },
     "rete-marche-2027-lucia-ascoli": {
       "id": "oa-s-000406",
       "work_id": "oa-w-000021",
@@ -4901,6 +4849,30 @@
       "venue_id": "oa-v-000083",
       "slug": "lucia-di-lammermoor",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
+      "season": "2026/27"
+    },
+    "rete-marche-2026-don-giovanni-fano": {
+      "id": "oa-s-000409",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000083",
+      "slug": "don-giovanni",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "season": "2026/27"
+    },
+    "rete-marche-2026-don-giovanni-fermo": {
+      "id": "oa-s-000410",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000082",
+      "slug": "don-giovanni",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
+      "season": "2026/27"
+    },
+    "rete-marche-2026-don-giovanni-ascoli": {
+      "id": "oa-s-000411",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000081",
+      "slug": "don-giovanni",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "season": "2026/27"
     }
   },
@@ -13968,30 +13940,6 @@
       "original_date": "2027-02-13",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore"
     },
-    "pinerolo-2027-suor-angelica|2027-03-13": {
-      "id": "oa-r-001568",
-      "staging_id": "oa-s-000402",
-      "original_date": "2027-03-13",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
-    },
-    "pinerolo-2027-cavalleria|2027-03-13": {
-      "id": "oa-r-001569",
-      "staging_id": "oa-s-000403",
-      "original_date": "2027-03-13",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
-    },
-    "pinerolo-2027-serva-padrona|2027-04-10": {
-      "id": "oa-r-001570",
-      "staging_id": "oa-s-000404",
-      "original_date": "2027-04-10",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
-    },
-    "pinerolo-2027-gianni-schicchi|2027-04-10": {
-      "id": "oa-r-001571",
-      "staging_id": "oa-s-000405",
-      "original_date": "2027-04-10",
-      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
-    },
     "rete-marche-2027-lucia-ascoli|2027-03-06": {
       "id": "oa-r-001572",
       "staging_id": "oa-s-000406",
@@ -14009,6 +13957,24 @@
       "staging_id": "oa-s-000408",
       "original_date": "2027-03-20",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/"
+    },
+    "rete-marche-2026-don-giovanni-fano|2026-11-14": {
+      "id": "oa-r-001575",
+      "staging_id": "oa-s-000409",
+      "original_date": "2026-11-14",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/"
+    },
+    "rete-marche-2026-don-giovanni-fermo|2026-11-21": {
+      "id": "oa-r-001576",
+      "staging_id": "oa-s-000410",
+      "original_date": "2026-11-21",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/"
+    },
+    "rete-marche-2026-don-giovanni-ascoli|2026-11-28": {
+      "id": "oa-r-001577",
+      "staging_id": "oa-s-000411",
+      "original_date": "2026-11-28",
+      "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/"
     }
   },
   "reserved_works": {
@@ -14035,6 +14001,29 @@
       "slug": "jeanne-dark",
       "status": "editorial_verified_pending_staging",
       "authority_url": "https://www.teatroverdi-trieste.com/it/spettacoli/jeanne-darc-au-bucher-jeanne-dark/"
+    },
+    "suor angelica|giacomo puccini": {
+      "id": "oa-w-000092",
+      "title": "Suor Angelica",
+      "composer": "Giacomo Puccini",
+      "slug": "suor-angelica",
+      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+      "status": "editorial_verified_pending_staging"
+    },
+    "la serva padrona|giovanni battista pergolesi": {
+      "id": "oa-w-000161",
+      "title": "La serva padrona",
+      "composer": "Giovanni Battista Pergolesi",
+      "slug": "la-serva-padrona",
+      "status": "editorial_verified_pending_staging"
+    },
+    "gianni schicchi|giacomo puccini": {
+      "id": "oa-w-000093",
+      "title": "Gianni Schicchi",
+      "composer": "Giacomo Puccini",
+      "slug": "gianni-schicchi",
+      "authority_url": "https://www.fondazionepergolesispontini.com/lirica/programma-stagione-lirica-2026/",
+      "status": "editorial_verified_pending_staging"
     }
   },
   "retired_stagings": {
@@ -14105,6 +14094,38 @@
       "work_id": "oa-w-000006",
       "venue_id": "oa-v-000005",
       "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-s-000402": {
+      "canonical_id": "oa-p-80e3445d39b56684",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "pinerolo-2027-suor-angelica",
+      "work_id": "oa-w-000092",
+      "venue_id": "oa-v-000080",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "oa-s-000403": {
+      "canonical_id": "oa-p-80e3445d39b56684",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "pinerolo-2027-cavalleria",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000080",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "oa-s-000404": {
+      "canonical_id": "oa-p-1fd96732a48232f1",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "pinerolo-2027-serva-padrona",
+      "work_id": "oa-w-000161",
+      "venue_id": "oa-v-000080",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "oa-s-000405": {
+      "canonical_id": "oa-p-1fd96732a48232f1",
+      "reason": "verified_composite_ticket",
+      "legacy_key": "pinerolo-2027-gianni-schicchi",
+      "work_id": "oa-w-000093",
+      "venue_id": "oa-v-000080",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
     }
   },
   "retired_performances": {
@@ -14347,6 +14368,38 @@
       "legacy_id": "curated:lombardia-pagliacci-cremona:2027-01-24",
       "original_date": "2027-01-24",
       "source_url": "https://www.operalombardia.it/calendario/"
+    },
+    "oa-r-001568": {
+      "canonical_id": "oa-pr-ef062b44918c4ef6",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000402",
+      "legacy_id": "curated:pinerolo-2027-suor-angelica:2027-03-13",
+      "original_date": "2027-03-13",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "oa-r-001569": {
+      "canonical_id": "oa-pr-ef062b44918c4ef6",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000403",
+      "legacy_id": "curated:pinerolo-2027-cavalleria:2027-03-13",
+      "original_date": "2027-03-13",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+    },
+    "oa-r-001570": {
+      "canonical_id": "oa-pr-fe6beb322d19bc93",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000404",
+      "legacy_id": "curated:pinerolo-2027-serva-padrona:2027-04-10",
+      "original_date": "2027-04-10",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "oa-r-001571": {
+      "canonical_id": "oa-pr-fe6beb322d19bc93",
+      "reason": "verified_composite_ticket",
+      "staging_id": "oa-s-000405",
+      "legacy_id": "curated:pinerolo-2027-gianni-schicchi:2027-04-10",
+      "original_date": "2027-04-10",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
     }
   },
   "retired_venues": {

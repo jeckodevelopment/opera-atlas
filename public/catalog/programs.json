@@ -342,6 +342,96 @@
       ]
     },
     {
+      "id": "oa-p-80e3445d39b56684",
+      "title": "Suor Angelica / Cavalleria rusticana",
+      "components": [
+        {
+          "title": "Suor Angelica",
+          "composer": "Giacomo Puccini",
+          "work_id": "oa-w-000092",
+          "legacy_staging_id": "oa-s-000402",
+          "legacy_staging_url": "/pinerolo/teatro-incontro/suor-angelica/"
+        },
+        {
+          "title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "work_id": "oa-w-000005",
+          "legacy_staging_id": "oa-s-000403",
+          "legacy_staging_url": "/pinerolo/teatro-incontro/cavalleria-rusticana/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-pinerolo-march",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "route_slug": "suor-angelica-cavalleria-rusticana",
+      "performances": [
+        {
+          "id": "oa-pr-ef062b44918c4ef6",
+          "program_id": "oa-p-80e3445d39b56684",
+          "local_date": "2027-03-13",
+          "starts_at": "2027-03-13T20:45:00+01:00",
+          "legacy_performance_ids": [
+            "oa-r-001568",
+            "oa-r-001569"
+          ],
+          "legacy_ids": [
+            "curated:pinerolo-2027-suor-angelica:2027-03-13",
+            "curated:pinerolo-2027-cavalleria:2027-03-13"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+      ]
+    },
+    {
+      "id": "oa-p-1fd96732a48232f1",
+      "title": "La serva padrona / Gianni Schicchi",
+      "components": [
+        {
+          "title": "La serva padrona",
+          "composer": "Giovanni Battista Pergolesi",
+          "work_id": "oa-w-000161",
+          "legacy_staging_id": "oa-s-000404",
+          "legacy_staging_url": "/pinerolo/teatro-incontro/la-serva-padrona/"
+        },
+        {
+          "title": "Gianni Schicchi",
+          "composer": "Giacomo Puccini",
+          "work_id": "oa-w-000093",
+          "legacy_staging_id": "oa-s-000405",
+          "legacy_staging_url": "/pinerolo/teatro-incontro/gianni-schicchi/"
+        }
+      ],
+      "source_key": "reviewed-double-bill-pinerolo-april",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "route_slug": "la-serva-padrona-gianni-schicchi",
+      "performances": [
+        {
+          "id": "oa-pr-fe6beb322d19bc93",
+          "program_id": "oa-p-1fd96732a48232f1",
+          "local_date": "2027-04-10",
+          "starts_at": "2027-04-10T20:45:00+02:00",
+          "legacy_performance_ids": [
+            "oa-r-001570",
+            "oa-r-001571"
+          ],
+          "legacy_ids": [
+            "curated:pinerolo-2027-serva-padrona:2027-04-10",
+            "curated:pinerolo-2027-gianni-schicchi:2027-04-10"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+      ]
+    },
+    {
       "id": "oa-p-212db41a4c6f7afc",
       "title": "Cavalleria rusticana / Pagliacci",
       "components": [

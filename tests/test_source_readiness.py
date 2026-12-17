@@ -19,7 +19,8 @@ class SourceReadinessTests(unittest.TestCase):
     def test_production_sources_are_conditionally_authorized_and_runtime_robots_gated(self):
         config=json.loads(CONFIG.read_text(encoding="utf-8"))
         items=validate_source_config(config)
-        self.assertEqual(len(items),19)
+        self.assertEqual(len(items),len(config["sources"]))
+        self.assertIn("rete_lirica_marche",{i["adapter"] for i in items})
         self.assertEqual({i["access_status"] for i in items},{"approved"})
         self.assertTrue(all("robots" in i["approval_evidence"].lower() for i in items if i["access_status"]=="approved"))
         self.assertTrue(all(isinstance(i["approval_evidence"], str) and len(i["approval_evidence"]) > 20 for i in items if i["access_status"]=="approved"))
@@ -29,7 +30,7 @@ class SourceReadinessTests(unittest.TestCase):
         original=config["sources"]
         # Repeat one official entry with unique keys: this checks capacity,
         # not source discovery or permission expansion.
-        for i in range(19,48):
+        for i in range(len(original),48):
             extra=dict(original[0])
             extra["key"]="budget-check-"+str(i)
             config["sources"].append(extra)

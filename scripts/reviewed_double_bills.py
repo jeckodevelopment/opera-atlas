@@ -43,6 +43,31 @@ COMO_SCHEDULE = (
 )
 
 
+# Teatro Incontro sells each pair as one evening. Both works retain their
+# independent composition identities, with the old recital IDs redirected.
+PINEROLO_PARTS = {
+    "pinerolo-march": (("Suor Angelica", "Giacomo Puccini", "oa-w-000092"),
+                       ("Cavalleria rusticana", "Pietro Mascagni", "oa-w-000005")),
+    "pinerolo-april": (("La serva padrona", "Giovanni Battista Pergolesi", "oa-w-000161"),
+                       ("Gianni Schicchi", "Giacomo Puccini", "oa-w-000093")),
+}
+_MARCH_URL = "https://teatro.arteinvitapinerolo.it/eventi/2027-03-13-suor-angelica-e-cavalleria-rusticana"
+_APRIL_URL = "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+CASES += (
+    ("pinerolo-march", "Pinerolo", "Teatro Incontro", "Piemonte", "oa-v-000080",
+     _MARCH_URL, (_MARCH_URL, _MARCH_URL),
+     ("pinerolo-2027-suor-angelica", "pinerolo-2027-cavalleria"),
+     (402, 403), (1568, 1569), (("2027-03-13", "20:45"),)),
+    ("pinerolo-april", "Pinerolo", "Teatro Incontro", "Piemonte", "oa-v-000080",
+     _APRIL_URL, (_APRIL_URL, _APRIL_URL),
+     ("pinerolo-2027-serva-padrona", "pinerolo-2027-gianni-schicchi"),
+     (404, 405), (1570, 1571), (("2027-04-10", "20:45"),)),
+)
+
+def parts_for(case):
+    return PINEROLO_PARTS.get(case[0], PARTS)
+
+
 def source_key(slug):
     return "reviewed-double-bill-" + slug
 
@@ -70,7 +95,7 @@ def old_recital_id(number):
 def retired_entries(case):
     slug, city, venue, region, vid, url, originals, keys, stages, starts, dates = case
     stagings, recite = {}, {}
-    for i, (title, composer, wid) in enumerate(PARTS):
+    for i, (title, composer, wid) in enumerate(parts_for(case)):
         sid = stage_id(stages[i])
         stagings[sid] = {"canonical_id": program_id(case), "reason": "verified_composite_ticket",
                          "legacy_key": keys[i], "work_id": wid, "venue_id": vid,
@@ -108,7 +133,7 @@ def migrate(facts, registry):
         if (set(archived_stages) & set(ids.get("retired_stagings", {})) or
                 set(archived_recite) & set(ids.get("retired_performances", {}))):
             raise ValueError("partial double bill migration")
-        for i, (title, composer, wid) in enumerate(PARTS):
+        for i, (title, composer, wid) in enumerate(parts_for(case)):
             key, sid, source = keys[i], stage_id(stages[i]), originals[i]
             p, stage = by_key.get(key), ids["stagings"].get(key)
             expected = [[day, None if slug in ("como", "cremona") else hour] for day, hour in dates]
@@ -135,6 +160,15 @@ def migrate(facts, registry):
         out["productions"] = [p for p in out["productions"] if p["key"] not in keys]
         ids.setdefault("retired_stagings", {}).update(archived_stages)
         ids.setdefault("retired_performances", {}).update(archived_recite)
+    # A component with no remaining standalone staging stays a canonical
+    # work, with its existing ID and separately reviewed editorial profile.
+    for title, composer, wid in (part for parts in PINEROLO_PARTS.values() for part in parts):
+        key = title.casefold() + "|" + composer.casefold()
+        if key in ids["works"] and not any(
+                stage["work_id"] == wid for stage in ids["stagings"].values()):
+            record = ids["works"].pop(key)
+            record["status"] = "editorial_verified_pending_staging"
+            ids.setdefault("reserved_works", {})[key] = record
     return out, ids, removed
 
 
@@ -142,6 +176,7 @@ def programs(registry, facts):
     """Emit the normal composite contract, with permanent legacy ID aliases."""
     from scripts.build_verified_catalog import official_local_time
     from opera_atlas.programs import program_from_evidence
+    from scripts.publish_catalog_v2 import slugify
     result = []
     for case in CASES:
         if not is_migrated(registry, case):
@@ -150,18 +185,18 @@ def programs(registry, facts):
         if registry["venues"].get(city + "|" + venue, {}).get("id") != vid:
             raise ValueError("reviewed double bill venue identity mismatch")
         if any(p["municipality"] == city and p["venue"] == venue
-               and (p["title"], p["composer"]) in {(t, c) for t, c, _ in PARTS}
+               and (p["title"], p["composer"]) in {(t, c) for t, c, _ in parts_for(case)}
                and set(d for d, _ in p["dates"]) & set(d for d, _ in dates)
                for p in facts["productions"]):
             raise ValueError("reviewed double bill also published as solo work")
         key = source_key(slug)
-        parts = [{"title": t, "composer": c} for t, c, _ in PARTS]
-        heading = "Cavalleria rusticana di Pietro Mascagni / Pagliacci di Ruggero Leoncavallo"
+        parts = [{"title": t, "composer": c} for t, c, _ in parts_for(case)]
+        heading = "/".join(p["title"] for p in parts) + " di " + "/".join(p["composer"] for p in parts)
         detail = {"source_key": key, "source_url": url, "status": "needs_program_review",
                   "program_heading": heading, "program_components": parts,
                   "event_facts": [{"event_title": t, "composer": c, "venue": venue,
                                    "date": day, "starts_at": official_local_time(day, hour)}
-                                  for day, hour in dates for t, c, _ in PARTS]}
+                                  for day, hour in dates for t, c, _ in parts_for(case)]}
         candidate = {"source_key": key, "official_url": url}
         program = program_from_evidence(heading=heading, source_key=key, source_url=url,
                                         candidate=candidate, detail=detail, registry=registry,
@@ -169,10 +204,10 @@ def programs(registry, facts):
         program["source_urls"] = list(dict.fromkeys((url, *originals,
                                   *(COMO_SCHEDULE if slug == "como" else ()))))
         for i, part in enumerate(program["components"]):
-            if part["work_id"] != PARTS[i][2]:
+            if part["work_id"] != parts_for(case)[i][2]:
                 raise ValueError("reviewed double bill work identity mismatch")
             part["legacy_staging_id"] = stage_id(stages[i])
-            part["legacy_staging_url"] = "/" + registry["venues"][city + "|" + venue]["city_slug"] + "/" + registry["venues"][city + "|" + venue]["slug"] + "/" + ("cavalleria-rusticana" if i == 0 else "pagliacci") + "/"
+            part["legacy_staging_url"] = "/" + registry["venues"][city + "|" + venue]["city_slug"] + "/" + registry["venues"][city + "|" + venue]["slug"] + "/" + slugify(parts_for(case)[i][0]) + "/"
         for n, row in enumerate(program["performances"]):
             row["legacy_performance_ids"] = [old_recital_id(start + n) for start in starts]
             row["legacy_ids"] = ["curated:" + k + ":" + row["local_date"] for k in keys]
@@ -189,7 +224,7 @@ def reviewed_slot(registry, city, venue, title, composer, day):
             continue
         if (city, venue) != case[1:3] or not any(
                 title.casefold() == t.casefold() and composer.casefold() == c.casefold()
-                for t, c, _ in PARTS):
+                for t, c, _ in parts_for(case)):
             continue
         if day in dict(case[-1]):
             return dict(case[-1])[day]

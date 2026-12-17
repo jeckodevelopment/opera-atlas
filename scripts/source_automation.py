@@ -133,6 +133,8 @@ INDEX_VENUES = {
     "bologna-comunale-opera-2027": ("Bologna|Teatro Comunale di Bologna", "Bologna|Teatro Auditorium Manzoni"),
 }
 DAILY_VENUES = {
+    "rete_lirica_marche": ("Ascoli Piceno|Teatro Ventidio Basso",
+                           "Fermo|Teatro dell’Aquila", "Fano|Teatro della Fortuna"),
     "regio": ("Torino|Teatro Regio di Torino",),
     "operalombardia": ("Como|Teatro Sociale", "Pavia|Teatro Fraschini",
                        "Brescia|Teatro Grande", "Cremona|Teatro Ponchielli"),

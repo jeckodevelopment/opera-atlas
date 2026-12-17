@@ -35,7 +35,7 @@ from scripts.publish_catalog_v2 import REGISTRY, assemble
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "data" / "daily-source-config.json"
 HEALTH = ROOT / "data" / "catalog-source-health.json"
-VALID_ADAPTERS = {"regio", "operalombardia", "fraschini", "operalombardia_calendar", "scala", "arena"}
+VALID_ADAPTERS = {"regio", "operalombardia", "fraschini", "operalombardia_calendar", "scala", "arena", "rete_lirica_marche"}
 
 
 def validate_source_config(document: dict) -> list[dict]:
@@ -66,6 +66,11 @@ def validate_source_config(document: dict) -> list[dict]:
             or url.username or url.password or url.port is not None
             or url.query or url.fragment):
             raise ValueError("URL not exact official HTTPS host")
+        if item["adapter"] == "rete_lirica_marche":
+            from opera_atlas.rete_lirica_marche import HOST, PRODUCTIONS
+            if (url.hostname != HOST or url.path not in PRODUCTIONS
+                    or (item["title"], item["composer"]) != PRODUCTIONS[url.path]):
+                raise ValueError("Rete Lirica Marche adapter identity mismatch")
         if item["adapter"] == "regio" and url.hostname not in (
             "www.teatroregio.torino.it", "teatroregio.torino.it"
         ):
@@ -108,6 +113,17 @@ def _find_production(facts: dict, item: dict, venue: str, city: str) -> dict | N
 
 
 def _parse(item: dict, html: str) -> list[tuple[str, str, str, str | None]]:
+    if item["adapter"] == "rete_lirica_marche":
+        from opera_atlas.rete_lirica_marche import parse_production
+        # The reviewed key identifies the physical theatre in the circuit.
+        from scripts.build_verified_catalog import MANIFEST
+        facts = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        matches = [p for p in facts["productions"] if p["key"] == item["key"]]
+        if len(matches) != 1:
+            raise ValueError("unregistered Marche staging")
+        production = matches[0]
+        return [r for r in parse_production(html, item["url"])
+                if (r[0], r[1]) == (production["venue"], production["municipality"])]
     if item["adapter"] == "operalombardia_calendar":
         return parse_calendar(html, allow_unknown_for_review=True)
     if item["adapter"] == "regio":
