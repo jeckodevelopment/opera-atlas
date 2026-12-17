@@ -1,34 +1,4 @@
 {
   "schema_version": 1,
-  "works": [
-    {
-      "candidates": [
-        {
-          "file": "File:La Serva Padrona.jpg",
-          "page_id": 633186
-        },
-        {
-          "file": "File:Silvano De Forheger - bozzetto per La serva padrona di Giovanni Battista Pergolesi (1976) - Archivio Storico Teatro Regio Torino WIKITRT0194.jpg",
-          "page_id": 176812439
-        },
-        {
-          "file": "File:1930-Serva-padrona.jpg",
-          "page_id": 12186079
-        },
-        {
-          "file": "File:Bild 171. Karin Ingebäck. La serva padrona Drottningholm -96.jpg",
-          "page_id": 86830266
-        },
-        {
-          "file": "File:Giovanni Battista Pergolesi - La serva padrona - intermezzi due - libretto (IA laservapadronain00fede).pdf",
-          "page_id": 95543441
-        }
-      ],
-      "checked_at": "2026-12-17T09:23:26+00:00",
-      "composer": "Giovanni Battista Pergolesi",
-      "status": "review_required",
-      "title": "La serva padrona",
-      "work_id": "oa-w-000161"
-    }
-  ]
+  "works": []
 }
