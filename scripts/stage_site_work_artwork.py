@@ -200,7 +200,12 @@ def stage(folder, sftp, remote, *, root=ROOT, download=read_remote):
             elif data is not None:
                 install(folder, registry, wid, pins[wid], data)
                 print("Local WebP artwork staged:", wid, flush=True)
-    expected = set(posters) | set(feed.get("missing_work_ids", []))
+    from scripts.pending_work_profiles import artwork_pending_ids
+    pending = artwork_pending_ids(root, feed)
+    # A deliberately unillustrated work must never retain an old local binding.
+    for wid in pending:
+        registry["works"].pop(wid, None)
+    expected = set(posters) | (set(feed.get("missing_work_ids", [])) - pending)
     ready = set()
     for wid, record in registry["works"].items():
         local = record.get("path", "")
@@ -211,7 +216,7 @@ def stage(folder, sftp, remote, *, root=ROOT, download=read_remote):
             validate_webp(data)
             ready.add(wid)
     missing = sorted(expected - ready)
-    registry["work_coverage"] = {"total": len(expected), "local_webp": len(expected & ready),
+    registry["work_coverage"] = {"pending_artwork_ids": sorted(pending), "total": len(expected), "local_webp": len(expected & ready),
                                  "missing_work_ids": missing, "errors": errors}
     atomic_json(path, registry)
     print("Local work WebP coverage:", json.dumps(registry["work_coverage"], ensure_ascii=False), flush=True)

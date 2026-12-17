@@ -26,3 +26,27 @@ def profiles():
             raise ValueError("duplicate pending work")
         result[key] = p
     return result
+
+
+def artwork_pending_ids(root: Path, poster_feed: dict) -> set[str]:
+    """Only explicitly sourced works awaiting editorial material may lack artwork."""
+    registry_path = root / "data/identity-registry.json"
+    profiles_path = root / "data/pending-work-profiles.json"
+    if not registry_path.exists() or not profiles_path.exists():
+        return set()
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    profiles_doc = json.loads(profiles_path.read_text(encoding="utf-8"))
+    if profiles_doc.get("schema_version") != 1:
+        raise ValueError("invalid pending work profiles")
+    from scripts.publish_catalog_v2 import normalized
+    identities = {
+        normalized(p["title"]) + "|" + normalized(p["composer"])
+        for p in profiles_doc["works"] if p.get("source_url", "").startswith("https://")
+    }
+    missing = set(poster_feed.get("missing_work_ids", []))
+    posters = set(poster_feed["works"])
+    return {
+        record["id"] for key, record in registry.get("reserved_works", {}).items()
+        if key in identities and record.get("status") == "source_verified_pending_synopsis"
+        and record["id"] in missing and record["id"] not in posters
+    }
