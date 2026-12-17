@@ -18,7 +18,12 @@
       "total": 83,
       "with_image": 74
     },
-    "unresolved_composer_works": []
+    "unresolved_composer_works": [
+      {
+        "composer": "Giovanni Battista Pergolesi",
+        "work_id": "oa-w-000161"
+      }
+    ]
   },
   "entities": [
     {
@@ -5215,6 +5220,17 @@
       "title": "La Molinara",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/la-molinara/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000161",
+      "image": null,
+      "subtitle": "Giovanni Battista Pergolesi",
+      "title": "La serva padrona",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-serva-padrona/"
     },
     {
       "aliases": [],
@@ -10807,6 +10823,116 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000401",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "L’elisir d’amore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/elisir-d-amore/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000402",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "Suor Angelica",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/suor-angelica/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000403",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "Cavalleria rusticana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/cavalleria-rusticana/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-s-000404",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "La serva padrona",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/la-serva-padrona/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000405",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "Gianni Schicchi",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/gianni-schicchi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000406",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ventidio Basso",
+      "title": "Lucia di Lammermoor",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/lucia-di-lammermoor/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000407",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro dell’Aquila",
+      "title": "Lucia di Lammermoor",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/lucia-di-lammermoor/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000408",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro della Fortuna",
+      "title": "Lucia di Lammermoor",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/lucia-di-lammermoor/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -11651,8 +11777,52 @@
       "title": "Teatro Orfeo",
       "type": "theatre",
       "url": "https://opera.plus/atlas/taranto/teatro-orfeo/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000080",
+      "image": null,
+      "subtitle": "Pinerolo",
+      "title": "Teatro Incontro",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000081",
+      "image": null,
+      "subtitle": "Ascoli Piceno",
+      "title": "Teatro Ventidio Basso",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000082",
+      "image": null,
+      "subtitle": "Fermo",
+      "title": "Teatro dell’Aquila",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000083",
+      "image": null,
+      "subtitle": "Fano",
+      "title": "Teatro della Fortuna",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "78f434057f53d03f1fabf68349cb8c097c9327c6"
+  "source_revision": "c93689a67983f02f8c43bc53597e09db8bf4733c"
 }
