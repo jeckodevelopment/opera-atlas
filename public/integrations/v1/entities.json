@@ -5272,7 +5272,10 @@
       "subtitle": "Giuseppe Verdi",
       "title": "Un ballo in maschera — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-ballo-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-ballo-2026/",
+      "work_ids": [
+        "oa-w-000012"
+      ]
     },
     {
       "aliases": [],
@@ -5286,7 +5289,10 @@
       "subtitle": "Pietro Mascagni",
       "title": "Cavalleria rusticana — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-cavalleria-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-cavalleria-2026/",
+      "work_ids": [
+        "oa-w-000005"
+      ]
     },
     {
       "aliases": [],
@@ -5300,7 +5306,10 @@
       "subtitle": "Benjamin Britten",
       "title": "Death in Venice — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-death-in-venice-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-death-in-venice-2026/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -5314,7 +5323,10 @@
       "subtitle": "Gioachino Rossini",
       "title": "L’italiana in Algeri — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-italiana-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-italiana-2026/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -5328,7 +5340,10 @@
       "subtitle": "Ruggero Leoncavallo",
       "title": "Pagliacci — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-pagliacci-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-pagliacci-2026/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5342,7 +5357,10 @@
       "subtitle": "Giacomo Puccini",
       "title": "Turandot — OperaLombardia",
       "type": "production",
-      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-turandot-2026/"
+      "url": "https://opera.plus/atlas/produzioni/oa-g-lombardia-turandot-2026/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -5357,7 +5375,11 @@
       "subtitle": "Teatro Regio",
       "title": "Cavalleria rusticana / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-10f629c1119ce920/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-10f629c1119ce920/",
+      "work_ids": [
+        "oa-w-000005",
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5372,7 +5394,11 @@
       "subtitle": "Teatro Incontro",
       "title": "La serva padrona / Gianni Schicchi",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-1fd96732a48232f1/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-1fd96732a48232f1/",
+      "work_ids": [
+        "oa-w-000161",
+        "oa-w-000093"
+      ]
     },
     {
       "aliases": [],
@@ -5387,7 +5413,11 @@
       "subtitle": "Teatro Grande",
       "title": "Cavalleria rusticana / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-212db41a4c6f7afc/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-212db41a4c6f7afc/",
+      "work_ids": [
+        "oa-w-000005",
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5401,7 +5431,12 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-2a87ddfcc1b024dd/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-2a87ddfcc1b024dd/",
+      "work_ids": [
+        "oa-w-000091",
+        "oa-w-000092",
+        "oa-w-000093"
+      ]
     },
     {
       "aliases": [],
@@ -5416,7 +5451,11 @@
       "subtitle": "Teatro Fraschini",
       "title": "Cavalleria rusticana / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-30472214b06c5889/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-30472214b06c5889/",
+      "work_ids": [
+        "oa-w-000005",
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5431,7 +5470,11 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Cavalleria rusticana / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-3c5706640d9da2ac/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-3c5706640d9da2ac/",
+      "work_ids": [
+        "oa-w-000005",
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5445,7 +5488,12 @@
       "subtitle": "Teatro Giovan Battista Pergolesi",
       "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-4277f285769ff880/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-4277f285769ff880/",
+      "work_ids": [
+        "oa-w-000091",
+        "oa-w-000092",
+        "oa-w-000093"
+      ]
     },
     {
       "aliases": [],
@@ -5457,7 +5505,8 @@
       "subtitle": "Teatro Nazionale",
       "title": "La chatte métamorphosée en femme / Un mari à la porte",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-67ef6842ba33e2d6/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-67ef6842ba33e2d6/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5469,7 +5518,8 @@
       "subtitle": "Teatro Sociale",
       "title": "The Telephone / Trouble in Tahiti",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-76cca53f505514d7/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-76cca53f505514d7/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5484,7 +5534,11 @@
       "subtitle": "Teatro Incontro",
       "title": "Suor Angelica / Cavalleria rusticana",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-80e3445d39b56684/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-80e3445d39b56684/",
+      "work_ids": [
+        "oa-w-000092",
+        "oa-w-000005"
+      ]
     },
     {
       "aliases": [],
@@ -5498,7 +5552,8 @@
       "subtitle": "Teatro Coccia",
       "title": "L'amor mio / Il tabarro",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-9837cf3a1cb8aa93/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-9837cf3a1cb8aa93/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5512,7 +5567,8 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "L’Arlésienne / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-a12dbb283b490075/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-a12dbb283b490075/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5527,7 +5583,11 @@
       "subtitle": "Teatro Sociale",
       "title": "Cavalleria rusticana / Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-a7b8f2a4d2c6ad8b/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-a7b8f2a4d2c6ad8b/",
+      "work_ids": [
+        "oa-w-000005",
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -5541,7 +5601,8 @@
       "subtitle": "Teatro delle Muse",
       "title": "A Giacomo Leopardi / Cavalleria rusticana",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-dd282b89dc6ab9f2/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-dd282b89dc6ab9f2/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5553,7 +5614,8 @@
       "subtitle": "Teatro M° Tonino Pardo",
       "title": "L'opera (forse) / Infinito nero",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-dd7baa45131b35e4/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-dd7baa45131b35e4/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5568,7 +5630,11 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Jeanne d’Arc au bûcher / Jeanne Dark",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-ecf1fda1dc67738c/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-ecf1fda1dc67738c/",
+      "work_ids": [
+        "oa-w-000099",
+        "oa-w-000100"
+      ]
     },
     {
       "aliases": [],
@@ -5582,7 +5648,8 @@
       "subtitle": "Teatro Coccia",
       "title": "L’azzardo per un figlio / Il signor Bruschino",
       "type": "production",
-      "url": "https://opera.plus/atlas/programmi/oa-p-f017f07675f24fa5/"
+      "url": "https://opera.plus/atlas/programmi/oa-p-f017f07675f24fa5/",
+      "work_ids": []
     },
     {
       "aliases": [],
@@ -5596,7 +5663,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/la-traviata/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -5610,7 +5680,10 @@
       "subtitle": "Teatro Sociale",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/como/teatro-sociale/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -5624,7 +5697,10 @@
       "subtitle": "Teatro Fraschini",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -5638,7 +5714,10 @@
       "subtitle": "Teatro Grande",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/brescia/teatro-grande/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/brescia/teatro-grande/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -5652,7 +5731,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -5666,7 +5748,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Edgar",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/edgar/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/edgar/",
+      "work_ids": [
+        "oa-w-000003"
+      ]
     },
     {
       "aliases": [],
@@ -5680,7 +5765,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Salome",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/salome/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/salome/",
+      "work_ids": [
+        "oa-w-000004"
+      ]
     },
     {
       "aliases": [],
@@ -5694,7 +5782,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/la-boheme/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/la-boheme/",
+      "work_ids": [
+        "oa-w-000007"
+      ]
     },
     {
       "aliases": [],
@@ -5708,7 +5799,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Iris",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/iris/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/iris/",
+      "work_ids": [
+        "oa-w-000008"
+      ]
     },
     {
       "aliases": [],
@@ -5722,7 +5816,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/carmen/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -5736,7 +5833,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Evgenij Onegin",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/evgenij-onegin/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/evgenij-onegin/",
+      "work_ids": [
+        "oa-w-000010"
+      ]
     },
     {
       "aliases": [],
@@ -5750,7 +5850,10 @@
       "subtitle": "Teatro Fraschini",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/turandot/"
+      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -5764,7 +5867,10 @@
       "subtitle": "Teatro Fraschini",
       "title": "Un ballo in maschera",
       "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/un-ballo-in-maschera/"
+      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/un-ballo-in-maschera/",
+      "work_ids": [
+        "oa-w-000012"
+      ]
     },
     {
       "aliases": [],
@@ -5778,7 +5884,10 @@
       "subtitle": "Teatro Fraschini",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/death-in-venice/"
+      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -5792,7 +5901,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Otello",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/otello/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/otello/",
+      "work_ids": [
+        "oa-w-000014"
+      ]
     },
     {
       "aliases": [],
@@ -5806,7 +5918,10 @@
       "subtitle": "Arena di Verona",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -5820,7 +5935,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Fedora",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/fedora/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/fedora/",
+      "work_ids": [
+        "oa-w-000016"
+      ]
     },
     {
       "aliases": [],
@@ -5834,7 +5952,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Samson et Dalila",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/samson-et-dalila/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/samson-et-dalila/",
+      "work_ids": [
+        "oa-w-000017"
+      ]
     },
     {
       "aliases": [],
@@ -5848,7 +5969,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/macbeth/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -5862,7 +5986,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/madama-butterfly/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -5876,7 +6003,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Jenůfa",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/jenufa/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/jenufa/",
+      "work_ids": [
+        "oa-w-000020"
+      ]
     },
     {
       "aliases": [],
@@ -5890,7 +6020,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/madama-butterfly/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -5904,7 +6037,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/carmen/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -5918,7 +6054,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -5932,7 +6071,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/tosca/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -5946,7 +6088,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/turandot/"
+      "url": "https://opera.plus/atlas/como/teatro-sociale/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -5960,7 +6105,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/turandot/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -5974,7 +6122,10 @@
       "subtitle": "Teatro Grande",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/brescia/teatro-grande/turandot/"
+      "url": "https://opera.plus/atlas/brescia/teatro-grande/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -5988,7 +6139,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/turandot/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -6002,7 +6156,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/turandot/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -6016,7 +6173,10 @@
       "subtitle": "Teatro Grande",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/brescia/teatro-grande/death-in-venice/"
+      "url": "https://opera.plus/atlas/brescia/teatro-grande/death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -6030,7 +6190,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/death-in-venice/"
+      "url": "https://opera.plus/atlas/como/teatro-sociale/death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -6044,7 +6207,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/death-in-venice/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -6058,7 +6224,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/death-in-venice/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -6072,7 +6241,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Un ballo in maschera",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/un-ballo-in-maschera/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/un-ballo-in-maschera/",
+      "work_ids": [
+        "oa-w-000012"
+      ]
     },
     {
       "aliases": [],
@@ -6086,7 +6258,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Un ballo in maschera",
       "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/un-ballo-in-maschera/"
+      "url": "https://opera.plus/atlas/como/teatro-sociale/un-ballo-in-maschera/",
+      "work_ids": [
+        "oa-w-000012"
+      ]
     },
     {
       "aliases": [],
@@ -6100,7 +6275,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "Un ballo in maschera",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/un-ballo-in-maschera/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/un-ballo-in-maschera/",
+      "work_ids": [
+        "oa-w-000012"
+      ]
     },
     {
       "aliases": [],
@@ -6114,7 +6292,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/don-giovanni/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -6128,7 +6309,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/la-boheme/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -6142,7 +6326,10 @@
       "subtitle": "Arena di Verona",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/nabucco/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -6156,7 +6343,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/macbeth/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -6170,7 +6360,10 @@
       "subtitle": "Arena di Verona",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/carmen/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -6184,7 +6377,10 @@
       "subtitle": "Arena di Verona",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/la-traviata/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -6198,7 +6394,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Rigoletto",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/rigoletto/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
     },
     {
       "aliases": [],
@@ -6212,7 +6411,10 @@
       "subtitle": "Arena di Verona",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida-ed-stefano-poda/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida-ed-stefano-poda/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -6226,7 +6428,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/carmen/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -6240,7 +6445,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Al cavallino bianco",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/al-cavallino-bianco/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/al-cavallino-bianco/",
+      "work_ids": [
+        "oa-w-000027"
+      ]
     },
     {
       "aliases": [],
@@ -6254,7 +6462,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Il pipistrello",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/il-pipistrello/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/il-pipistrello/",
+      "work_ids": [
+        "oa-w-000028"
+      ]
     },
     {
       "aliases": [],
@@ -6268,7 +6479,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Partenope",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/partenope/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/partenope/",
+      "work_ids": [
+        "oa-w-000029"
+      ]
     },
     {
       "aliases": [],
@@ -6282,7 +6496,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Don Quichotte",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/don-quichotte/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/don-quichotte/",
+      "work_ids": [
+        "oa-w-000030"
+      ]
     },
     {
       "aliases": [],
@@ -6296,7 +6513,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Norma",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/norma/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
     },
     {
       "aliases": [],
@@ -6310,7 +6530,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Nozze istriane",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/nozze-istriane/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/nozze-istriane/",
+      "work_ids": [
+        "oa-w-000032"
+      ]
     },
     {
       "aliases": [],
@@ -6324,7 +6547,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Adriana Lecouvreur",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/adriana-lecouvreur/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/adriana-lecouvreur/",
+      "work_ids": [
+        "oa-w-000033"
+      ]
     },
     {
       "aliases": [],
@@ -6338,7 +6564,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Nixon in China",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/nixon-in-china/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/nixon-in-china/",
+      "work_ids": [
+        "oa-w-000034"
+      ]
     },
     {
       "aliases": [],
@@ -6352,7 +6581,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Anna Bolena",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/anna-bolena/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/anna-bolena/",
+      "work_ids": [
+        "oa-w-000035"
+      ]
     },
     {
       "aliases": [],
@@ -6366,7 +6598,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "I puritani",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/i-puritani/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/i-puritani/",
+      "work_ids": [
+        "oa-w-000036"
+      ]
     },
     {
       "aliases": [],
@@ -6380,7 +6615,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/turandot/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -6394,7 +6632,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/pagliacci/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -6408,7 +6649,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/nabucco/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -6422,7 +6666,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -6436,7 +6683,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "Evgenij Onegin",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/evgenij-onegin/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/evgenij-onegin/",
+      "work_ids": [
+        "oa-w-000010"
+      ]
     },
     {
       "aliases": [],
@@ -6450,7 +6700,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/la-traviata/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -6464,7 +6717,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Les contes d'Hoffmann",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/les-contes-d-hoffmann/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/les-contes-d-hoffmann/",
+      "work_ids": [
+        "oa-w-000037"
+      ]
     },
     {
       "aliases": [],
@@ -6478,7 +6734,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -6492,7 +6751,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/nabucco/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -6506,7 +6768,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/nabucco/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -6520,7 +6785,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/carmen/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -6534,7 +6802,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/madama-butterfly/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -6548,7 +6819,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-traviata-verdi-18-26-aprile/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-traviata-verdi-18-26-aprile/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -6562,7 +6836,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Norma",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/norma/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
     },
     {
       "aliases": [],
@@ -6576,7 +6853,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/macbeth/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -6590,7 +6870,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Adriana Lecouvreur",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/adriana-lecouvreur/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/adriana-lecouvreur/",
+      "work_ids": [
+        "oa-w-000033"
+      ]
     },
     {
       "aliases": [],
@@ -6604,7 +6887,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -6618,7 +6904,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -6632,7 +6921,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -6646,7 +6938,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Tristan und Isolde",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/tristan-und-isolde/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/tristan-und-isolde/",
+      "work_ids": [
+        "oa-w-000039"
+      ]
     },
     {
       "aliases": [],
@@ -6660,7 +6955,10 @@
       "subtitle": "Teatro Auditorium Manzoni",
       "title": "La straniera",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/la-straniera/"
+      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/la-straniera/",
+      "work_ids": [
+        "oa-w-000040"
+      ]
     },
     {
       "aliases": [],
@@ -6674,7 +6972,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Vanessa",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/vanessa/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/vanessa/",
+      "work_ids": [
+        "oa-w-000041"
+      ]
     },
     {
       "aliases": [],
@@ -6688,7 +6989,10 @@
       "subtitle": "Teatro Auditorium Manzoni",
       "title": "I due Foscari",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/i-due-foscari/"
+      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/i-due-foscari/",
+      "work_ids": [
+        "oa-w-000042"
+      ]
     },
     {
       "aliases": [],
@@ -6702,7 +7006,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Il ritorno di Ulisse in patria",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/il-ritorno-di-ulisse-in-patria/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/il-ritorno-di-ulisse-in-patria/",
+      "work_ids": [
+        "oa-w-000043"
+      ]
     },
     {
       "aliases": [],
@@ -6716,7 +7023,10 @@
       "subtitle": "Teatro Comunale di Bologna",
       "title": "Accabadora",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/accabadora/"
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/accabadora/",
+      "work_ids": [
+        "oa-w-000044"
+      ]
     },
     {
       "aliases": [],
@@ -6730,7 +7040,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Tristan und Isolde",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/tristan-und-isolde/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/tristan-und-isolde/",
+      "work_ids": [
+        "oa-w-000039"
+      ]
     },
     {
       "aliases": [],
@@ -6744,7 +7057,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-boheme/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -6758,7 +7074,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -6772,7 +7091,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Zenobia",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/zenobia/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/zenobia/",
+      "work_ids": [
+        "oa-w-000046"
+      ]
     },
     {
       "aliases": [],
@@ -6786,7 +7108,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Arlecchino",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/arlecchino/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/arlecchino/",
+      "work_ids": [
+        "oa-w-000047"
+      ]
     },
     {
       "aliases": [],
@@ -6800,7 +7125,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Fidelio",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/fidelio/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/fidelio/",
+      "work_ids": [
+        "oa-w-000048"
+      ]
     },
     {
       "aliases": [],
@@ -6814,7 +7142,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Leonora",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/leonora/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/leonora/",
+      "work_ids": [
+        "oa-w-000049"
+      ]
     },
     {
       "aliases": [],
@@ -6828,7 +7159,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Les Pêcheurs de perles",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/les-pecheurs-de-perles/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/les-pecheurs-de-perles/",
+      "work_ids": [
+        "oa-w-000050"
+      ]
     },
     {
       "aliases": [],
@@ -6842,7 +7176,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "L'esule di Roma",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/esule-di-roma/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/esule-di-roma/",
+      "work_ids": [
+        "oa-w-000051"
+      ]
     },
     {
       "aliases": [],
@@ -6856,7 +7193,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Dido and Æneas",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/dido-and-aeneas/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
     },
     {
       "aliases": [],
@@ -6870,7 +7210,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "The Rake's Progress",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/the-rake-s-progress/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/the-rake-s-progress/",
+      "work_ids": [
+        "oa-w-000053"
+      ]
     },
     {
       "aliases": [],
@@ -6884,7 +7227,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Falstaff",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/falstaff/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/falstaff/",
+      "work_ids": [
+        "oa-w-000054"
+      ]
     },
     {
       "aliases": [],
@@ -6898,7 +7244,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "I Capuleti e i Montecchi",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/i-capuleti-e-i-montecchi/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/i-capuleti-e-i-montecchi/",
+      "work_ids": [
+        "oa-w-000055"
+      ]
     },
     {
       "aliases": [],
@@ -6912,7 +7261,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Die Zauberflöte",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/die-zauberflote/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/die-zauberflote/",
+      "work_ids": [
+        "oa-w-000056"
+      ]
     },
     {
       "aliases": [],
@@ -6926,7 +7278,10 @@
       "subtitle": "Teatro Malibran",
       "title": "Hänsel und Gretel",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-malibran/hansel-und-gretel/"
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/hansel-und-gretel/",
+      "work_ids": [
+        "oa-w-000057"
+      ]
     },
     {
       "aliases": [],
@@ -6940,7 +7295,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Ernani",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/ernani/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/ernani/",
+      "work_ids": [
+        "oa-w-000058"
+      ]
     },
     {
       "aliases": [],
@@ -6954,7 +7312,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "The Rake's Progress",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/the-rake-s-progress/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/the-rake-s-progress/",
+      "work_ids": [
+        "oa-w-000053"
+      ]
     },
     {
       "aliases": [],
@@ -6968,7 +7329,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "I due Foscari",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/i-due-foscari/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/i-due-foscari/",
+      "work_ids": [
+        "oa-w-000042"
+      ]
     },
     {
       "aliases": [],
@@ -6982,7 +7346,10 @@
       "subtitle": "Teatro Goldoni",
       "title": "Il mondo alla roversa o sia le donne che comandano",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-goldoni/il-mondo-alla-roversa-o-sia-le-donne-che-comandano/"
+      "url": "https://opera.plus/atlas/firenze/teatro-goldoni/il-mondo-alla-roversa-o-sia-le-donne-che-comandano/",
+      "work_ids": [
+        "oa-w-000059"
+      ]
     },
     {
       "aliases": [],
@@ -6996,7 +7363,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Andrea Chénier",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/andrea-chenier/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/andrea-chenier/",
+      "work_ids": [
+        "oa-w-000060"
+      ]
     },
     {
       "aliases": [],
@@ -7010,7 +7380,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Iphigénie en Tauride",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/iphigenie-en-tauride/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/iphigenie-en-tauride/",
+      "work_ids": [
+        "oa-w-000061"
+      ]
     },
     {
       "aliases": [],
@@ -7024,7 +7397,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Il trovatore",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-trovatore/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
     },
     {
       "aliases": [],
@@ -7038,7 +7414,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Il trovatore",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/il-trovatore/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
     },
     {
       "aliases": [],
@@ -7052,7 +7431,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Boris Godunov",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/boris-godunov/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/boris-godunov/",
+      "work_ids": [
+        "oa-w-000063"
+      ]
     },
     {
       "aliases": [],
@@ -7066,7 +7448,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "La rondine",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-rondine/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-rondine/",
+      "work_ids": [
+        "oa-w-000064"
+      ]
     },
     {
       "aliases": [],
@@ -7080,7 +7465,10 @@
       "subtitle": "Teatro Malibran",
       "title": "L'arca di Noè",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-malibran/arca-di-noe/"
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/arca-di-noe/",
+      "work_ids": [
+        "oa-w-000065"
+      ]
     },
     {
       "aliases": [],
@@ -7094,7 +7482,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -7108,7 +7499,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Falstaff",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/falstaff/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/falstaff/",
+      "work_ids": [
+        "oa-w-000054"
+      ]
     },
     {
       "aliases": [],
@@ -7122,7 +7516,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/la-boheme/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -7136,7 +7533,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Die Zauberflöte",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/die-zauberflote/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/die-zauberflote/",
+      "work_ids": [
+        "oa-w-000056"
+      ]
     },
     {
       "aliases": [],
@@ -7150,7 +7550,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Una Lady Macbeth del distretto di Mzensk",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/una-lady-macbeth-del-distretto-di-mzensk/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/una-lady-macbeth-del-distretto-di-mzensk/",
+      "work_ids": [
+        "oa-w-000067"
+      ]
     },
     {
       "aliases": [],
@@ -7164,7 +7567,10 @@
       "subtitle": "Teatro Valle Franca Valeri",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-valle-franca-valeri/la-cenerentola/"
+      "url": "https://opera.plus/atlas/roma/teatro-valle-franca-valeri/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -7178,7 +7584,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Lohengrin",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/lohengrin/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/lohengrin/",
+      "work_ids": [
+        "oa-w-000069"
+      ]
     },
     {
       "aliases": [],
@@ -7192,7 +7601,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Maria Stuarda",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/maria-stuarda/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/maria-stuarda/",
+      "work_ids": [
+        "oa-w-000070"
+      ]
     },
     {
       "aliases": [],
@@ -7206,7 +7618,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Don Carlos",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/don-carlos/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/don-carlos/",
+      "work_ids": [
+        "oa-w-000071"
+      ]
     },
     {
       "aliases": [],
@@ -7220,7 +7635,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Alcina",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/alcina/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/alcina/",
+      "work_ids": [
+        "oa-w-000072"
+      ]
     },
     {
       "aliases": [],
@@ -7234,7 +7652,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/aida/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -7248,7 +7669,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/la-boheme/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -7262,7 +7686,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Norma",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/norma/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
     },
     {
       "aliases": [],
@@ -7276,7 +7703,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -7290,7 +7720,10 @@
       "subtitle": "Teatro Municipale",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -7304,7 +7737,10 @@
       "subtitle": "Teatro Municipale",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/la-cenerentola/"
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -7318,7 +7754,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/macbeth/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -7332,7 +7771,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -7346,7 +7788,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/carmen/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -7360,7 +7805,10 @@
       "subtitle": "Teatro Municipale",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/aida/"
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -7374,7 +7822,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -7388,7 +7839,10 @@
       "subtitle": "Teatro Nazionale",
       "title": "Code: Unknown",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-nazionale/code-unknown/"
+      "url": "https://opera.plus/atlas/roma/teatro-nazionale/code-unknown/",
+      "work_ids": [
+        "oa-w-000074"
+      ]
     },
     {
       "aliases": [],
@@ -7402,7 +7856,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Falstaff",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/falstaff/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/falstaff/",
+      "work_ids": [
+        "oa-w-000054"
+      ]
     },
     {
       "aliases": [],
@@ -7416,7 +7873,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Il trovatore",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-trovatore/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
     },
     {
       "aliases": [],
@@ -7430,7 +7890,10 @@
       "subtitle": "Teatro Municipale",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -7444,7 +7907,10 @@
       "subtitle": "Teatro Municipale",
       "title": "Siberia",
       "type": "production",
-      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/siberia/"
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/siberia/",
+      "work_ids": [
+        "oa-w-000076"
+      ]
     },
     {
       "aliases": [],
@@ -7458,7 +7924,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Il gobbo del Califfo",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-gobbo-del-califfo/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/il-gobbo-del-califfo/",
+      "work_ids": [
+        "oa-w-000077"
+      ]
     },
     {
       "aliases": [],
@@ -7472,7 +7941,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "La Cecchina",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-cecchina/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/la-cecchina/",
+      "work_ids": [
+        "oa-w-000078"
+      ]
     },
     {
       "aliases": [],
@@ -7486,7 +7958,10 @@
       "subtitle": "Teatro Petruzzelli",
       "title": "Bona Sforza",
       "type": "production",
-      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/bona-sforza/"
+      "url": "https://opera.plus/atlas/bari/teatro-petruzzelli/bona-sforza/",
+      "work_ids": [
+        "oa-w-000079"
+      ]
     },
     {
       "aliases": [],
@@ -7500,7 +7975,10 @@
       "subtitle": "Teatro Valli",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -7514,7 +7992,10 @@
       "subtitle": "Teatro Valli",
       "title": "Death in Venice",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/death-in-venice-death-in-venice/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/death-in-venice-death-in-venice/",
+      "work_ids": [
+        "oa-w-000013"
+      ]
     },
     {
       "aliases": [],
@@ -7528,7 +8009,10 @@
       "subtitle": "Teatro Valli",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -7542,7 +8026,10 @@
       "subtitle": "Teatro Valli",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/macbeth/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -7556,7 +8043,10 @@
       "subtitle": "Teatro Sangiorgi",
       "title": "Il quinto moschettiere",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-sangiorgi/il-quinto-moschettiere/"
+      "url": "https://opera.plus/atlas/catania/teatro-sangiorgi/il-quinto-moschettiere/",
+      "work_ids": [
+        "oa-w-000080"
+      ]
     },
     {
       "aliases": [],
@@ -7570,7 +8060,10 @@
       "subtitle": "Teatro Ariosto",
       "title": "Veleno",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-ariosto/veleno/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-ariosto/veleno/",
+      "work_ids": [
+        "oa-w-000081"
+      ]
     },
     {
       "aliases": [],
@@ -7584,7 +8077,10 @@
       "subtitle": "Teatro Sangiorgi",
       "title": "Le nozze dell’orso",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-sangiorgi/le-nozze-dell-orso/"
+      "url": "https://opera.plus/atlas/catania/teatro-sangiorgi/le-nozze-dell-orso/",
+      "work_ids": [
+        "oa-w-000082"
+      ]
     },
     {
       "aliases": [],
@@ -7598,7 +8094,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -7612,7 +8111,10 @@
       "subtitle": "Teatro Goldoni",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -7626,7 +8128,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Fidelio",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/fidelio/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/fidelio/",
+      "work_ids": [
+        "oa-w-000048"
+      ]
     },
     {
       "aliases": [],
@@ -7640,7 +8145,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/tosca/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -7654,7 +8162,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "Il trovatore",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-trovatore/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
     },
     {
       "aliases": [],
@@ -7668,7 +8179,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/macbeth/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -7682,7 +8196,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/turandot/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -7696,7 +8213,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -7710,7 +8230,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/la-traviata/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -7724,7 +8247,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Rigoletto",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/rigoletto/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
     },
     {
       "aliases": [],
@@ -7738,7 +8264,10 @@
       "subtitle": "Teatro Goldoni",
       "title": "Otello",
       "type": "production",
-      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/otello/"
+      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/otello/",
+      "work_ids": [
+        "oa-w-000014"
+      ]
     },
     {
       "aliases": [],
@@ -7752,7 +8281,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -7766,7 +8298,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -7780,7 +8315,10 @@
       "subtitle": "Teatro delle Muse",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/ancona/teatro-delle-muse/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/ancona/teatro-delle-muse/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -7794,7 +8332,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "Le convenienze ed inconvenienze teatrali",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/le-convenienze-ed-inconvenienze-teatrali/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
     },
     {
       "aliases": [],
@@ -7808,7 +8349,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Alahor in Granata",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-sociale/alahor-in-granata/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-sociale/alahor-in-granata/",
+      "work_ids": [
+        "oa-w-000084"
+      ]
     },
     {
       "aliases": [],
@@ -7822,7 +8366,10 @@
       "subtitle": "Teatro Verdi",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -7836,7 +8383,10 @@
       "subtitle": "Teatro Verdi",
       "title": "Dido and Æneas",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/dido-and-aeneas/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
     },
     {
       "aliases": [],
@@ -7850,7 +8400,10 @@
       "subtitle": "Teatro Giovan Battista Pergolesi",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/nabucco/"
+      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -7864,7 +8417,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/la-cenerentola/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -7878,7 +8434,10 @@
       "subtitle": "Teatro Verdi",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/aida/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -7892,7 +8451,10 @@
       "subtitle": "Teatro Verdi",
       "title": "Otello",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/otello/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/otello/",
+      "work_ids": [
+        "oa-w-000014"
+      ]
     },
     {
       "aliases": [],
@@ -7906,7 +8468,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/pagliacci/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -7920,7 +8485,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Cristoforo Colombo",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/cristoforo-colombo/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/cristoforo-colombo/",
+      "work_ids": [
+        "oa-w-000085"
+      ]
     },
     {
       "aliases": [],
@@ -7934,7 +8502,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Il signor Bruschino",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/il-signor-bruschino/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/il-signor-bruschino/",
+      "work_ids": [
+        "oa-w-000086"
+      ]
     },
     {
       "aliases": [],
@@ -7948,7 +8519,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Alzira",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/alzira/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/alzira/",
+      "work_ids": [
+        "oa-w-000087"
+      ]
     },
     {
       "aliases": [],
@@ -7962,7 +8536,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Il ratto dal serraglio",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/il-ratto-dal-serraglio/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/il-ratto-dal-serraglio/",
+      "work_ids": [
+        "oa-w-000088"
+      ]
     },
     {
       "aliases": [],
@@ -7976,7 +8553,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "Il signor Bruschino",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-signor-bruschino/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/il-signor-bruschino/",
+      "work_ids": [
+        "oa-w-000086"
+      ]
     },
     {
       "aliases": [],
@@ -7990,7 +8570,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "Dido and Æneas",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/dido-and-aeneas/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
     },
     {
       "aliases": [],
@@ -8004,7 +8587,10 @@
       "subtitle": "Teatro Goldoni",
       "title": "Dido and Æneas",
       "type": "production",
-      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/dido-and-aeneas/"
+      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
     },
     {
       "aliases": [],
@@ -8018,7 +8604,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -8032,7 +8621,10 @@
       "subtitle": "Teatro Verdi",
       "title": "L'occasione fa il ladro",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/occasione-fa-il-ladro/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/occasione-fa-il-ladro/",
+      "work_ids": [
+        "oa-w-000089"
+      ]
     },
     {
       "aliases": [],
@@ -8046,7 +8638,10 @@
       "subtitle": "Teatro Politeama Greco",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -8060,7 +8655,10 @@
       "subtitle": "Teatro Politeama Greco",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/nabucco/"
+      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -8074,7 +8672,10 @@
       "subtitle": "Teatro Politeama Greco",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/turandot/"
+      "url": "https://opera.plus/atlas/lecce/teatro-politeama-greco/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -8088,7 +8689,10 @@
       "subtitle": "Teatro Verdi",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/padova/teatro-verdi/la-traviata/"
+      "url": "https://opera.plus/atlas/padova/teatro-verdi/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8102,7 +8706,10 @@
       "subtitle": "Teatro Verdi",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/padova/teatro-verdi/pagliacci/"
+      "url": "https://opera.plus/atlas/padova/teatro-verdi/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -8116,7 +8723,10 @@
       "subtitle": "Teatro Municipale Giuseppe Verdi",
       "title": "La vedova allegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/la-vedova-allegra/"
+      "url": "https://opera.plus/atlas/salerno/teatro-municipale-giuseppe-verdi/la-vedova-allegra/",
+      "work_ids": [
+        "oa-w-000094"
+      ]
     },
     {
       "aliases": [],
@@ -8130,7 +8740,10 @@
       "subtitle": "Teatro Giovan Battista Pergolesi",
       "title": "Don Pasquale",
       "type": "production",
-      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/don-pasquale/"
+      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/don-pasquale/",
+      "work_ids": [
+        "oa-w-000090"
+      ]
     },
     {
       "aliases": [],
@@ -8144,7 +8757,10 @@
       "subtitle": "Teatro Giovan Battista Pergolesi",
       "title": "L'esecuzione",
       "type": "production",
-      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/esecuzione/"
+      "url": "https://opera.plus/atlas/jesi/teatro-giovan-battista-pergolesi/esecuzione/",
+      "work_ids": [
+        "oa-w-000095"
+      ]
     },
     {
       "aliases": [],
@@ -8158,7 +8774,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -8172,7 +8791,10 @@
       "subtitle": "Teatro Vittorio Emanuele",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/madama-butterfly/"
+      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -8186,7 +8808,10 @@
       "subtitle": "Teatro Vittorio Emanuele",
       "title": "Al cavallino bianco",
       "type": "production",
-      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/al-cavallino-bianco/"
+      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/al-cavallino-bianco/",
+      "work_ids": [
+        "oa-w-000027"
+      ]
     },
     {
       "aliases": [],
@@ -8200,7 +8825,10 @@
       "subtitle": "Teatro Vittorio Emanuele",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/la-traviata/"
+      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8214,7 +8842,10 @@
       "subtitle": "Teatro Comunale Mario del Monaco",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/la-traviata/"
+      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8228,7 +8859,10 @@
       "subtitle": "Teatro Comunale Mario del Monaco",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/pagliacci/"
+      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -8242,7 +8876,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Siberia",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/siberia/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/siberia/",
+      "work_ids": [
+        "oa-w-000076"
+      ]
     },
     {
       "aliases": [],
@@ -8256,7 +8893,10 @@
       "subtitle": "Teatro del Giglio Giacomo Puccini",
       "title": "Otello",
       "type": "production",
-      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/otello/"
+      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/otello/",
+      "work_ids": [
+        "oa-w-000014"
+      ]
     },
     {
       "aliases": [],
@@ -8270,7 +8910,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "L'esecuzione",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/esecuzione/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/esecuzione/",
+      "work_ids": [
+        "oa-w-000095"
+      ]
     },
     {
       "aliases": [],
@@ -8284,7 +8927,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/macbeth/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -8298,7 +8944,10 @@
       "subtitle": "Teatro Comunale di Sassari",
       "title": "Don Carlos",
       "type": "production",
-      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/don-carlos/"
+      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/don-carlos/",
+      "work_ids": [
+        "oa-w-000071"
+      ]
     },
     {
       "aliases": [],
@@ -8312,7 +8961,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Le convenienze ed inconvenienze teatrali",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/le-convenienze-ed-inconvenienze-teatrali/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
     },
     {
       "aliases": [],
@@ -8326,7 +8978,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/la-cenerentola/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -8340,7 +8995,10 @@
       "subtitle": "Teatro del Giglio Giacomo Puccini",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -8354,7 +9012,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -8368,7 +9029,10 @@
       "subtitle": "Teatro Comunale di Sassari",
       "title": "Rigoletto",
       "type": "production",
-      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/rigoletto/"
+      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
     },
     {
       "aliases": [],
@@ -8382,7 +9046,10 @@
       "subtitle": "Teatro del Giglio Giacomo Puccini",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/aida/"
+      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -8396,7 +9063,10 @@
       "subtitle": "Teatro Comunale di Sassari",
       "title": "Die Zauberflöte",
       "type": "production",
-      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/die-zauberflote/"
+      "url": "https://opera.plus/atlas/sassari/teatro-comunale-di-sassari/die-zauberflote/",
+      "work_ids": [
+        "oa-w-000056"
+      ]
     },
     {
       "aliases": [],
@@ -8410,7 +9080,10 @@
       "subtitle": "Teatro Marrucino",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/la-traviata/"
+      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8424,7 +9097,10 @@
       "subtitle": "Teatro Marrucino",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -8438,7 +9114,10 @@
       "subtitle": "Teatro Marrucino",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/turandot/"
+      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -8452,7 +9131,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Der fliegende Holländer",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/der-fliegende-hollander/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/der-fliegende-hollander/",
+      "work_ids": [
+        "oa-w-000096"
+      ]
     },
     {
       "aliases": [],
@@ -8466,7 +9148,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "Veleno",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/veleno/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/veleno/",
+      "work_ids": [
+        "oa-w-000081"
+      ]
     },
     {
       "aliases": [],
@@ -8480,7 +9165,10 @@
       "subtitle": "Teatro Nuovo Gian Carlo Menotti",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/spoleto/teatro-nuovo-gian-carlo-menotti/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/spoleto/teatro-nuovo-gian-carlo-menotti/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -8494,7 +9182,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-boheme/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -8508,7 +9199,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/madama-butterfly/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -8522,7 +9216,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/tosca/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -8536,7 +9233,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/turandot/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -8550,7 +9250,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "I salvatori della mezzanotte",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/i-salvatori-della-mezzanotte/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/i-salvatori-della-mezzanotte/",
+      "work_ids": [
+        "oa-w-000097"
+      ]
     },
     {
       "aliases": [],
@@ -8564,7 +9267,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Candide",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/candide/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/candide/",
+      "work_ids": [
+        "oa-w-000098"
+      ]
     },
     {
       "aliases": [],
@@ -8578,7 +9284,10 @@
       "subtitle": "Teatro Sociale",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/la-traviata/"
+      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8592,7 +9301,10 @@
       "subtitle": "Teatro Sociale",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/la-cenerentola/"
+      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -8606,7 +9318,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/aida/"
+      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -8620,7 +9335,10 @@
       "subtitle": "Piazza Goldoni",
       "title": "Cavalleria rusticana",
       "type": "production",
-      "url": "https://opera.plus/atlas/livorno/piazza-goldoni/cavalleria-rusticana/"
+      "url": "https://opera.plus/atlas/livorno/piazza-goldoni/cavalleria-rusticana/",
+      "work_ids": [
+        "oa-w-000005"
+      ]
     },
     {
       "aliases": [],
@@ -8634,7 +9352,10 @@
       "subtitle": "Forte della Maddalena",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/alghero/forte-della-maddalena/pagliacci/"
+      "url": "https://opera.plus/atlas/alghero/forte-della-maddalena/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -8648,7 +9369,10 @@
       "subtitle": "Teatro Gabriello Chiabrera",
       "title": "I salvatori della mezzanotte",
       "type": "production",
-      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/i-salvatori-della-mezzanotte/"
+      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/i-salvatori-della-mezzanotte/",
+      "work_ids": [
+        "oa-w-000097"
+      ]
     },
     {
       "aliases": [],
@@ -8662,7 +9386,10 @@
       "subtitle": "Teatro Gabriello Chiabrera",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/la-traviata/"
+      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -8676,7 +9403,10 @@
       "subtitle": "Teatro Gabriello Chiabrera",
       "title": "L'arca di Noè",
       "type": "production",
-      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/arca-di-noe/"
+      "url": "https://opera.plus/atlas/savona/teatro-chiabrera/arca-di-noe/",
+      "work_ids": [
+        "oa-w-000065"
+      ]
     },
     {
       "aliases": [],
@@ -8690,7 +9420,10 @@
       "subtitle": "Forte della Maddalena",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/alghero/forte-della-maddalena/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/alghero/forte-della-maddalena/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -8704,7 +9437,10 @@
       "subtitle": "Teatro Apollo",
       "title": "Le avventure di Pinocchio",
       "type": "production",
-      "url": "https://opera.plus/atlas/lecce/teatro-apollo/le-avventure-di-pinocchio/"
+      "url": "https://opera.plus/atlas/lecce/teatro-apollo/le-avventure-di-pinocchio/",
+      "work_ids": [
+        "oa-w-000101"
+      ]
     },
     {
       "aliases": [],
@@ -8718,7 +9454,10 @@
       "subtitle": "Teatro Sociale",
       "title": "La clemenza di Tito",
       "type": "production",
-      "url": "https://opera.plus/atlas/trento/teatro-sociale/la-clemenza-di-tito/"
+      "url": "https://opera.plus/atlas/trento/teatro-sociale/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
     },
     {
       "aliases": [],
@@ -8732,7 +9471,10 @@
       "subtitle": "Giardini di Palazzo Natta",
       "title": "Il noce di Benevento",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/giardini-di-palazzo-natta/il-noce-di-benevento/"
+      "url": "https://opera.plus/atlas/novara/giardini-di-palazzo-natta/il-noce-di-benevento/",
+      "work_ids": [
+        "oa-w-000102"
+      ]
     },
     {
       "aliases": [],
@@ -8748,7 +9490,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Dove nasce il melograno",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/dove-nasce-il-melograno/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/dove-nasce-il-melograno/",
+      "work_ids": [
+        "oa-w-000103"
+      ]
     },
     {
       "aliases": [],
@@ -8762,7 +9507,10 @@
       "subtitle": "Teatro Alfieri",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/asti/teatro-alfieri/aida/"
+      "url": "https://opera.plus/atlas/asti/teatro-alfieri/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -8776,7 +9524,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Cronaca di un amore. Callas e Pasolini",
       "type": "production",
-      "url": "https://opera.plus/atlas/trento/teatro-sociale/cronaca-di-un-amore-callas-e-pasolini/"
+      "url": "https://opera.plus/atlas/trento/teatro-sociale/cronaca-di-un-amore-callas-e-pasolini/",
+      "work_ids": [
+        "oa-w-000104"
+      ]
     },
     {
       "aliases": [],
@@ -8790,7 +9541,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/don-giovanni/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -8804,7 +9558,10 @@
       "subtitle": "Teatro Carlo Felice",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -8818,7 +9575,10 @@
       "subtitle": "Palazzo Ducale di Martina Franca",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/martina-franca/palazzo-ducale-di-martina-franca/carmen/"
+      "url": "https://opera.plus/atlas/martina-franca/palazzo-ducale-di-martina-franca/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -8832,7 +9592,10 @@
       "subtitle": "Teatro Gioachino Rossini",
       "title": "L'occasione fa il ladro",
       "type": "production",
-      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/occasione-fa-il-ladro/"
+      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/occasione-fa-il-ladro/",
+      "work_ids": [
+        "oa-w-000089"
+      ]
     },
     {
       "aliases": [],
@@ -8846,7 +9609,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Piccolo Orso e la montagna di ghiaccio",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/piccolo-orso-e-la-montagna-di-ghiaccio/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "work_ids": [
+        "oa-w-000105"
+      ]
     },
     {
       "aliases": [],
@@ -8860,7 +9626,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/aida/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -8874,7 +9643,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/pagliacci/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -8888,7 +9660,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/madama-butterfly/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -8902,7 +9677,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -8916,7 +9694,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Luisa Miller",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/luisa-miller/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/luisa-miller/",
+      "work_ids": [
+        "oa-w-000106"
+      ]
     },
     {
       "aliases": [],
@@ -8930,7 +9711,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Peter Grimes",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/peter-grimes/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/peter-grimes/",
+      "work_ids": [
+        "oa-w-000107"
+      ]
     },
     {
       "aliases": [],
@@ -8944,7 +9728,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Nina o sia La pazza per amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/nina-o-sia-la-pazza-per-amore/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/nina-o-sia-la-pazza-per-amore/",
+      "work_ids": [
+        "oa-w-000108"
+      ]
     },
     {
       "aliases": [],
@@ -8958,7 +9745,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia/",
+      "work_ids": [
+        "oa-w-000109"
+      ]
     },
     {
       "aliases": [],
@@ -8973,7 +9763,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "La chute de la maison Usher",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/la-chute-de-la-maison-usher/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/la-chute-de-la-maison-usher/",
+      "work_ids": [
+        "oa-w-000110"
+      ]
     },
     {
       "aliases": [],
@@ -8987,7 +9780,10 @@
       "subtitle": "Teatro di San Carlo",
       "title": "La damnation de Faust",
       "type": "production",
-      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/la-damnation-de-faust/"
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/la-damnation-de-faust/",
+      "work_ids": [
+        "oa-w-000111"
+      ]
     },
     {
       "aliases": [],
@@ -9001,7 +9797,10 @@
       "subtitle": "Teatro Alfonso Rendano",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -9015,7 +9814,10 @@
       "subtitle": "Auditorium Scavolini",
       "title": "Le Siège de Corinthe",
       "type": "production",
-      "url": "https://opera.plus/atlas/pesaro/auditorium-scavolini/le-siege-de-corinthe/"
+      "url": "https://opera.plus/atlas/pesaro/auditorium-scavolini/le-siege-de-corinthe/",
+      "work_ids": [
+        "oa-w-000112"
+      ]
     },
     {
       "aliases": [],
@@ -9029,7 +9831,10 @@
       "subtitle": "Teatro Gioachino Rossini",
       "title": "Il viaggio a Reims",
       "type": "production",
-      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/il-viaggio-a-reims/"
+      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/il-viaggio-a-reims/",
+      "work_ids": [
+        "oa-w-000113"
+      ]
     },
     {
       "aliases": [],
@@ -9043,7 +9848,10 @@
       "subtitle": "Teatro Gioachino Rossini",
       "title": "La scala di seta",
       "type": "production",
-      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/la-scala-di-seta/"
+      "url": "https://opera.plus/atlas/pesaro/teatro-gioachino-rossini/la-scala-di-seta/",
+      "work_ids": [
+        "oa-w-000114"
+      ]
     },
     {
       "aliases": [],
@@ -9057,7 +9865,10 @@
       "subtitle": "Teatro Alfonso Rendano",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -9071,7 +9882,10 @@
       "subtitle": "Teatro Alfonso Rendano",
       "title": "La mère coupable",
       "type": "production",
-      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/la-mere-coupable/"
+      "url": "https://opera.plus/atlas/cosenza/teatro-alfonso-rendano/la-mere-coupable/",
+      "work_ids": [
+        "oa-w-000115"
+      ]
     },
     {
       "aliases": [],
@@ -9085,7 +9899,10 @@
       "subtitle": "Teatro Giuseppe Di Stefano",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -9099,7 +9916,10 @@
       "subtitle": "Teatro Giuseppe Di Stefano",
       "title": "I Capuleti e i Montecchi",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/i-capuleti-e-i-montecchi/"
+      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/i-capuleti-e-i-montecchi/",
+      "work_ids": [
+        "oa-w-000055"
+      ]
     },
     {
       "aliases": [],
@@ -9113,7 +9933,10 @@
       "subtitle": "Teatro Giuseppe Di Stefano",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/nabucco/"
+      "url": "https://opera.plus/atlas/trapani/teatro-giuseppe-di-stefano/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -9127,7 +9950,10 @@
       "subtitle": "Teatro M° Tonino Pardo",
       "title": "Fuori Fuoco",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/fuori-fuoco/"
+      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/fuori-fuoco/",
+      "work_ids": [
+        "oa-w-000116"
+      ]
     },
     {
       "aliases": [],
@@ -9141,7 +9967,10 @@
       "subtitle": "Teatro M° Tonino Pardo",
       "title": "Ghost Cafè",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/ghost-cafe/"
+      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/ghost-cafe/",
+      "work_ids": [
+        "oa-w-000117"
+      ]
     },
     {
       "aliases": [],
@@ -9155,7 +9984,10 @@
       "subtitle": "Chiostro del Carmine",
       "title": "Il schiavo di sua moglie",
       "type": "production",
-      "url": "https://opera.plus/atlas/martina-franca/chiostro-del-carmine/il-schiavo-di-sua-moglie/"
+      "url": "https://opera.plus/atlas/martina-franca/chiostro-del-carmine/il-schiavo-di-sua-moglie/",
+      "work_ids": [
+        "oa-w-000118"
+      ]
     },
     {
       "aliases": [],
@@ -9169,7 +10001,10 @@
       "subtitle": "Teatro M° Tonino Pardo",
       "title": "Magic Words Circus",
       "type": "production",
-      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/magic-words-circus/"
+      "url": "https://opera.plus/atlas/trapani/teatro-m-tonino-pardo/magic-words-circus/",
+      "work_ids": [
+        "oa-w-000119"
+      ]
     },
     {
       "aliases": [],
@@ -9183,7 +10018,10 @@
       "subtitle": "Palazzo Ducale di Martina Franca",
       "title": "La favola di Orfeo",
       "type": "production",
-      "url": "https://opera.plus/atlas/martina-franca/palazzo-ducale-di-martina-franca/la-favola-di-orfeo/"
+      "url": "https://opera.plus/atlas/martina-franca/palazzo-ducale-di-martina-franca/la-favola-di-orfeo/",
+      "work_ids": [
+        "oa-w-000120"
+      ]
     },
     {
       "aliases": [],
@@ -9197,7 +10035,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Alzira",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/alzira/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/alzira/",
+      "work_ids": [
+        "oa-w-000087"
+      ]
     },
     {
       "aliases": [],
@@ -9211,7 +10052,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/nabucco/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -9225,7 +10069,10 @@
       "subtitle": "Teatro Giuseppe Verdi",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/busseto/teatro-giuseppe-verdi/aida/"
+      "url": "https://opera.plus/atlas/busseto/teatro-giuseppe-verdi/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -9239,7 +10086,10 @@
       "subtitle": "Teatro Olimpico",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/vicenza/teatro-olimpico/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/vicenza/teatro-olimpico/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -9253,7 +10103,10 @@
       "subtitle": "Teatro Olimpico",
       "title": "Il filosofo di campagna",
       "type": "production",
-      "url": "https://opera.plus/atlas/vicenza/teatro-olimpico/il-filosofo-di-campagna/"
+      "url": "https://opera.plus/atlas/vicenza/teatro-olimpico/il-filosofo-di-campagna/",
+      "work_ids": [
+        "oa-w-000123"
+      ]
     },
     {
       "aliases": [],
@@ -9267,7 +10120,10 @@
       "subtitle": "Villa Pisani Bonetti",
       "title": "L'Orfeo",
       "type": "production",
-      "url": "https://opera.plus/atlas/lonigo/villa-pisani-bonetti/orfeo/"
+      "url": "https://opera.plus/atlas/lonigo/villa-pisani-bonetti/orfeo/",
+      "work_ids": [
+        "oa-w-000124"
+      ]
     },
     {
       "aliases": [],
@@ -9281,7 +10137,10 @@
       "subtitle": "Teatro Giuseppe Verdi",
       "title": "Stiffelio",
       "type": "production",
-      "url": "https://opera.plus/atlas/busseto/teatro-giuseppe-verdi/stiffelio/"
+      "url": "https://opera.plus/atlas/busseto/teatro-giuseppe-verdi/stiffelio/",
+      "work_ids": [
+        "oa-w-000122"
+      ]
     },
     {
       "aliases": [],
@@ -9295,7 +10154,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Aroldo",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/aroldo/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/aroldo/",
+      "work_ids": [
+        "oa-w-000121"
+      ]
     },
     {
       "aliases": [],
@@ -9309,7 +10171,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/la-traviata/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -9323,7 +10188,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/carmen/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -9337,7 +10205,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -9351,7 +10222,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/nabucco/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -9365,7 +10239,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/turandot/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -9379,7 +10256,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/carmen-2025-2026/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/carmen-2025-2026/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -9393,7 +10273,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/la-traviata/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -9407,7 +10290,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Lohengrin",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/lohengrin/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/lohengrin/",
+      "work_ids": [
+        "oa-w-000069"
+      ]
     },
     {
       "aliases": [],
@@ -9421,7 +10307,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Simon Boccanegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/simon-boccanegra/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
     },
     {
       "aliases": [],
@@ -9435,7 +10324,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "La Cenerentola",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/la-cenerentola/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
     },
     {
       "aliases": [],
@@ -9449,7 +10341,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/macbeth/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -9463,7 +10358,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "I puritani",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/i-puritani/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/i-puritani/",
+      "work_ids": [
+        "oa-w-000036"
+      ]
     },
     {
       "aliases": [],
@@ -9477,7 +10375,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Das Rheingold",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/das-rheingold/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/das-rheingold/",
+      "work_ids": [
+        "oa-w-000125"
+      ]
     },
     {
       "aliases": [],
@@ -9491,7 +10392,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Die Walküre",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/die-walkure/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/die-walkure/",
+      "work_ids": [
+        "oa-w-000126"
+      ]
     },
     {
       "aliases": [],
@@ -9505,7 +10409,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Götterdämmerung",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/gotterdammerung/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/gotterdammerung/",
+      "work_ids": [
+        "oa-w-000127"
+      ]
     },
     {
       "aliases": [],
@@ -9519,7 +10426,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Götterdämmerung",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/gotterdammerung-gotterdammerung-febbraio/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/gotterdammerung-gotterdammerung-febbraio/",
+      "work_ids": [
+        "oa-w-000127"
+      ]
     },
     {
       "aliases": [],
@@ -9533,7 +10443,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Pelléas et Mélisande",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/pelleas-et-melisande/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/pelleas-et-melisande/",
+      "work_ids": [
+        "oa-w-000128"
+      ]
     },
     {
       "aliases": [],
@@ -9547,7 +10460,10 @@
       "subtitle": "Teatro alla Scala",
       "title": "Siegfried",
       "type": "production",
-      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/siegfried/"
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/siegfried/",
+      "work_ids": [
+        "oa-w-000129"
+      ]
     },
     {
       "aliases": [],
@@ -9561,7 +10477,10 @@
       "subtitle": "Teatro Malibran",
       "title": "Enrico di Borgogna",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-malibran/enrico-di-borgogna/"
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/enrico-di-borgogna/",
+      "work_ids": [
+        "oa-w-000130"
+      ]
     },
     {
       "aliases": [],
@@ -9575,7 +10494,10 @@
       "subtitle": "Teatro Malibran",
       "title": "Ottone in villa",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-malibran/ottone-in-villa/"
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/ottone-in-villa/",
+      "work_ids": [
+        "oa-w-000131"
+      ]
     },
     {
       "aliases": [],
@@ -9589,7 +10511,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Dialoghi delle carmelitane",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/dialoghi-delle-carmelitane/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/dialoghi-delle-carmelitane/",
+      "work_ids": [
+        "oa-w-000132"
+      ]
     },
     {
       "aliases": [],
@@ -9603,7 +10528,10 @@
       "subtitle": "Teatro La Fenice",
       "title": "Venere e Adone",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/venere-e-adone/"
+      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/venere-e-adone/",
+      "work_ids": [
+        "oa-w-000133"
+      ]
     },
     {
       "aliases": [],
@@ -9617,7 +10545,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Dido and Æneas",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/dido-and-aeneas/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
     },
     {
       "aliases": [],
@@ -9631,7 +10562,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Semiramide",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/semiramide/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/semiramide/",
+      "work_ids": [
+        "oa-w-000134"
+      ]
     },
     {
       "aliases": [],
@@ -9645,7 +10579,10 @@
       "subtitle": "Teatro Massimo",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/palermo/teatro-massimo/aida/"
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -9659,7 +10596,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/aida/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -9673,7 +10613,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "La vedova allegra",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/la-vedova-allegra/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/la-vedova-allegra/",
+      "work_ids": [
+        "oa-w-000094"
+      ]
     },
     {
       "aliases": [],
@@ -9687,7 +10630,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "Andrea Chénier",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/andrea-chenier/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/andrea-chenier/",
+      "work_ids": [
+        "oa-w-000060"
+      ]
     },
     {
       "aliases": [],
@@ -9701,7 +10647,10 @@
       "subtitle": "Teatro Verdi",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/carmen/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -9715,7 +10664,10 @@
       "subtitle": "Teatro Verdi",
       "title": "The Turn of the Screw",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/the-turn-of-the-screw/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/the-turn-of-the-screw/",
+      "work_ids": [
+        "oa-w-000135"
+      ]
     },
     {
       "aliases": [],
@@ -9729,7 +10681,10 @@
       "subtitle": "Teatro Verdi",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/pisa/teatro-verdi/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/pisa/teatro-verdi/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -9743,7 +10698,10 @@
       "subtitle": "Teatro Comunale Pavarotti-Freni",
       "title": "La costanza trionfante",
       "type": "production",
-      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/la-costanza-trionfante/"
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/la-costanza-trionfante/",
+      "work_ids": [
+        "oa-w-000136"
+      ]
     },
     {
       "aliases": [],
@@ -9757,7 +10715,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Norma",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/norma/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
     },
     {
       "aliases": [],
@@ -9771,7 +10732,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/turandot/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -9785,7 +10749,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Rigoletto",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/rigoletto/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
     },
     {
       "aliases": [],
@@ -9799,7 +10766,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Don Quichotte",
       "type": "production",
-      "url": "https://opera.plus/atlas/como/teatro-sociale/don-quichotte/"
+      "url": "https://opera.plus/atlas/como/teatro-sociale/don-quichotte/",
+      "work_ids": [
+        "oa-w-000030"
+      ]
     },
     {
       "aliases": [],
@@ -9813,7 +10783,10 @@
       "subtitle": "Arena di Verona",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida-2026/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/aida-2026/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -9827,7 +10800,10 @@
       "subtitle": "Arena di Verona",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/nabucco-2026/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/nabucco-2026/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -9841,7 +10817,10 @@
       "subtitle": "Arena di Verona",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/arena-di-verona/la-traviata-2026/"
+      "url": "https://opera.plus/atlas/verona/arena-di-verona/la-traviata-2026/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -9855,7 +10834,10 @@
       "subtitle": "Teatro Filarmonico",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/don-giovanni/"
+      "url": "https://opera.plus/atlas/verona/teatro-filarmonico/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -9869,7 +10851,10 @@
       "subtitle": "Teatro Vittorio Emanuele",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/turandot/"
+      "url": "https://opera.plus/atlas/messina/teatro-vittorio-emanuele/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -9883,7 +10868,10 @@
       "subtitle": "Teatro del Giglio Giacomo Puccini",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/nabucco/"
+      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -9897,7 +10885,10 @@
       "subtitle": "Teatro del Giglio Giacomo Puccini",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/turandot/"
+      "url": "https://opera.plus/atlas/lucca/teatro-del-giglio-giacomo-puccini/turandot/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -9911,7 +10902,10 @@
       "subtitle": "Teatro Coccia",
       "title": "Don Pasquale",
       "type": "production",
-      "url": "https://opera.plus/atlas/novara/teatro-coccia/don-pasquale/"
+      "url": "https://opera.plus/atlas/novara/teatro-coccia/don-pasquale/",
+      "work_ids": [
+        "oa-w-000090"
+      ]
     },
     {
       "aliases": [],
@@ -9925,7 +10919,10 @@
       "subtitle": "Teatro Sociale di Mantova",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/mantova/teatro-sociale-di-mantova/la-traviata/"
+      "url": "https://opera.plus/atlas/mantova/teatro-sociale-di-mantova/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -9939,7 +10936,10 @@
       "subtitle": "Teatro Alfieri",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/asti/teatro-alfieri/la-boheme/"
+      "url": "https://opera.plus/atlas/asti/teatro-alfieri/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -9953,7 +10953,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Lucrezia Borgia",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/lucrezia-borgia/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/lucrezia-borgia/",
+      "work_ids": [
+        "oa-w-000137"
+      ]
     },
     {
       "aliases": [],
@@ -9967,7 +10970,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Così fan tutte",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/cosi-fan-tutte/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/cosi-fan-tutte/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
     },
     {
       "aliases": [],
@@ -9981,7 +10987,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Il cappello di paglia di Firenze",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/il-cappello-di-paglia-di-firenze/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/il-cappello-di-paglia-di-firenze/",
+      "work_ids": [
+        "oa-w-000139"
+      ]
     },
     {
       "aliases": [],
@@ -9995,7 +11004,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/nabucco/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -10009,7 +11021,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -10023,7 +11038,10 @@
       "subtitle": "Arena Sferisterio",
       "title": "Il trovatore",
       "type": "production",
-      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/il-trovatore/"
+      "url": "https://opera.plus/atlas/macerata/arena-sferisterio/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
     },
     {
       "aliases": [],
@@ -10037,7 +11055,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Turandot",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/turandot-2026/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/turandot-2026/",
+      "work_ids": [
+        "oa-w-000011"
+      ]
     },
     {
       "aliases": [],
@@ -10051,7 +11072,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/tosca-2026/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/tosca-2026/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -10065,7 +11089,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "Madama Butterfly",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/madama-butterfly-2026/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/madama-butterfly-2026/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
     },
     {
       "aliases": [],
@@ -10079,7 +11106,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-boheme-2026/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-boheme-2026/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -10093,7 +11123,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "Macbeth",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/macbeth/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
     },
     {
       "aliases": [],
@@ -10107,7 +11140,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "L’italiana in Algeri",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/italiana-in-algeri/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
     },
     {
       "aliases": [],
@@ -10121,7 +11157,10 @@
       "subtitle": "Teatro Dante Alighieri",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/carmen/"
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
     },
     {
       "aliases": [],
@@ -10135,7 +11174,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "La fanciulla del West",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-fanciulla-del-west/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-fanciulla-del-west/",
+      "work_ids": [
+        "oa-w-000140"
+      ]
     },
     {
       "aliases": [],
@@ -10149,7 +11191,10 @@
       "subtitle": "Teatro all'Antica",
       "title": "L'Orfeo",
       "type": "production",
-      "url": "https://opera.plus/atlas/sabbioneta/teatro-all-antica/orfeo/"
+      "url": "https://opera.plus/atlas/sabbioneta/teatro-all-antica/orfeo/",
+      "work_ids": [
+        "oa-w-000124"
+      ]
     },
     {
       "aliases": [],
@@ -10163,7 +11208,10 @@
       "subtitle": "Teatro all'Antica",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/sabbioneta/teatro-all-antica/il-barbiere-di-siviglia/"
+      "url": "https://opera.plus/atlas/sabbioneta/teatro-all-antica/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -10177,7 +11225,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/pagliacci/"
+      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -10191,7 +11242,10 @@
       "subtitle": "Teatro Nazionale",
       "title": "La vita nuda",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-nazionale/la-vita-nuda/"
+      "url": "https://opera.plus/atlas/roma/teatro-nazionale/la-vita-nuda/",
+      "work_ids": [
+        "oa-w-000141"
+      ]
     },
     {
       "aliases": [],
@@ -10205,7 +11259,10 @@
       "subtitle": "Teatro Auditorium Manzoni",
       "title": "Samson et Dalila",
       "type": "production",
-      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/samson-et-dalila/"
+      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/samson-et-dalila/",
+      "work_ids": [
+        "oa-w-000017"
+      ]
     },
     {
       "aliases": [],
@@ -10219,7 +11276,10 @@
       "subtitle": "Teatro Ariosto",
       "title": "L’heure espagnole",
       "type": "production",
-      "url": "https://opera.plus/atlas/reggio-emilia/teatro-ariosto/heure-espagnole/"
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-ariosto/heure-espagnole/",
+      "work_ids": [
+        "oa-w-000142"
+      ]
     },
     {
       "aliases": [],
@@ -10233,7 +11293,10 @@
       "subtitle": "Teatro Comunale di Bolzano",
       "title": "Note to a Friend",
       "type": "production",
-      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/note-to-a-friend/"
+      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/note-to-a-friend/",
+      "work_ids": [
+        "oa-w-000143"
+      ]
     },
     {
       "aliases": [],
@@ -10247,7 +11310,10 @@
       "subtitle": "Sanbàpolis",
       "title": "Note to a Friend",
       "type": "production",
-      "url": "https://opera.plus/atlas/trento/sanbapolis/note-to-a-friend/"
+      "url": "https://opera.plus/atlas/trento/sanbapolis/note-to-a-friend/",
+      "work_ids": [
+        "oa-w-000143"
+      ]
     },
     {
       "aliases": [],
@@ -10261,7 +11327,10 @@
       "subtitle": "Teatro Antico di Taormina",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/taormina/teatro-antico-di-taormina/nabucco/"
+      "url": "https://opera.plus/atlas/taormina/teatro-antico-di-taormina/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -10275,7 +11344,10 @@
       "subtitle": "Teatro Marrucino",
       "title": "Le avventure di Pinocchio",
       "type": "production",
-      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/le-avventure-di-pinocchio/"
+      "url": "https://opera.plus/atlas/chieti/teatro-marrucino/le-avventure-di-pinocchio/",
+      "work_ids": [
+        "oa-w-000101"
+      ]
     },
     {
       "aliases": [],
@@ -10289,7 +11361,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Falstaff",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/falstaff/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/falstaff/",
+      "work_ids": [
+        "oa-w-000054"
+      ]
     },
     {
       "aliases": [],
@@ -10303,7 +11378,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "La traviata",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-traviata/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
     },
     {
       "aliases": [],
@@ -10317,7 +11395,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/tosca/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -10331,7 +11412,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-boheme/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -10345,7 +11429,10 @@
       "subtitle": "Circo Massimo",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/circo-massimo/aida/"
+      "url": "https://opera.plus/atlas/roma/circo-massimo/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -10359,7 +11446,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Le nozze di Figaro",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/le-nozze-di-figaro/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
     },
     {
       "aliases": [],
@@ -10373,7 +11463,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Lohengrin",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/lohengrin/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/lohengrin/",
+      "work_ids": [
+        "oa-w-000069"
+      ]
     },
     {
       "aliases": [],
@@ -10387,7 +11480,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Ariadne auf Naxos",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/ariadne-auf-naxos/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/ariadne-auf-naxos/",
+      "work_ids": [
+        "oa-w-000144"
+      ]
     },
     {
       "aliases": [],
@@ -10401,7 +11497,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Tancredi",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/tancredi/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/tancredi/",
+      "work_ids": [
+        "oa-w-000145"
+      ]
     },
     {
       "aliases": [],
@@ -10415,7 +11514,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Roméo et Juliette",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/romeo-et-juliette/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/romeo-et-juliette/",
+      "work_ids": [
+        "oa-w-000146"
+      ]
     },
     {
       "aliases": [],
@@ -10429,7 +11531,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Inferno",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/inferno/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/inferno/",
+      "work_ids": [
+        "oa-w-000147"
+      ]
     },
     {
       "aliases": [],
@@ -10443,7 +11548,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Il trionfo del Tempo e del Disinganno",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-trionfo-del-tempo-e-del-disinganno/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-trionfo-del-tempo-e-del-disinganno/",
+      "work_ids": [
+        "oa-w-000148"
+      ]
     },
     {
       "aliases": [],
@@ -10457,7 +11565,10 @@
       "subtitle": "Teatro dell'Opera di Roma",
       "title": "Il barbiere di Siviglia",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-barbiere-di-siviglia-operacamion-2026/"
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-barbiere-di-siviglia-operacamion-2026/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
     },
     {
       "aliases": [],
@@ -10471,7 +11582,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "Nabucco",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/nabucco/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
     },
     {
       "aliases": [],
@@ -10485,7 +11599,10 @@
       "subtitle": "Teatro Massimo Bellini",
       "title": "Das Rheingold",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/das-rheingold/"
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/das-rheingold/",
+      "work_ids": [
+        "oa-w-000125"
+      ]
     },
     {
       "aliases": [],
@@ -10499,7 +11616,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Anna Bolena",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/anna-bolena/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/anna-bolena/",
+      "work_ids": [
+        "oa-w-000035"
+      ]
     },
     {
       "aliases": [],
@@ -10513,7 +11633,10 @@
       "subtitle": "Teatro Comunale di Bolzano",
       "title": "Anna A.",
       "type": "production",
-      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/anna-a/"
+      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/anna-a/",
+      "work_ids": [
+        "oa-w-000149"
+      ]
     },
     {
       "aliases": [],
@@ -10527,7 +11650,10 @@
       "subtitle": "Teatro Lirico di Cagliari",
       "title": "Figlie di maggio",
       "type": "production",
-      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/figlie-di-maggio/"
+      "url": "https://opera.plus/atlas/cagliari/teatro-lirico-di-cagliari/figlie-di-maggio/",
+      "work_ids": [
+        "oa-w-000150"
+      ]
     },
     {
       "aliases": [],
@@ -10541,7 +11667,10 @@
       "subtitle": "Teatro Nazionale",
       "title": "La piccola Cubana",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/teatro-nazionale/la-piccola-cubana/"
+      "url": "https://opera.plus/atlas/roma/teatro-nazionale/la-piccola-cubana/",
+      "work_ids": [
+        "oa-w-000151"
+      ]
     },
     {
       "aliases": [],
@@ -10555,7 +11684,10 @@
       "subtitle": "Teatro Lirico Giuseppe Verdi",
       "title": "Hänsel und Gretel",
       "type": "production",
-      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/hansel-und-gretel/"
+      "url": "https://opera.plus/atlas/trieste/teatro-lirico-giuseppe-verdi/hansel-und-gretel/",
+      "work_ids": [
+        "oa-w-000057"
+      ]
     },
     {
       "aliases": [],
@@ -10569,7 +11701,10 @@
       "subtitle": "Gran Teatro Giacomo Puccini",
       "title": "La rondine",
       "type": "production",
-      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-rondine/"
+      "url": "https://opera.plus/atlas/torre-del-lago-puccini/gran-teatro-giacomo-puccini/la-rondine/",
+      "work_ids": [
+        "oa-w-000064"
+      ]
     },
     {
       "aliases": [],
@@ -10583,7 +11718,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Otto mesi in due ore o sia Gli esiliati in Siberia",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-sociale/otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-sociale/otto-mesi-in-due-ore-o-sia-gli-esiliati-in-siberia/",
+      "work_ids": [
+        "oa-w-000109"
+      ]
     },
     {
       "aliases": [],
@@ -10597,7 +11735,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "La fille du régiment",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/la-fille-du-regiment/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/la-fille-du-regiment/",
+      "work_ids": [
+        "oa-w-000152"
+      ]
     },
     {
       "aliases": [],
@@ -10611,7 +11752,10 @@
       "subtitle": "Teatro Donizetti",
       "title": "Poliuto",
       "type": "production",
-      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/poliuto/"
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/poliuto/",
+      "work_ids": [
+        "oa-w-000153"
+      ]
     },
     {
       "aliases": [],
@@ -10625,7 +11769,10 @@
       "subtitle": "Teatro Sociale",
       "title": "Pimpinone",
       "type": "production",
-      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/pimpinone/"
+      "url": "https://opera.plus/atlas/rovigo/teatro-sociale/pimpinone/",
+      "work_ids": [
+        "oa-w-000154"
+      ]
     },
     {
       "aliases": [],
@@ -10639,7 +11786,10 @@
       "subtitle": "Teatro Regio di Torino",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/torino/teatro-regio/tosca/"
+      "url": "https://opera.plus/atlas/torino/teatro-regio/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -10653,7 +11803,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "A Midsummer Night’s Dream",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/a-midsummer-night-s-dream/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/a-midsummer-night-s-dream/",
+      "work_ids": [
+        "oa-w-000155"
+      ]
     },
     {
       "aliases": [],
@@ -10667,7 +11820,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Elektra",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/elektra/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/elektra/",
+      "work_ids": [
+        "oa-w-000156"
+      ]
     },
     {
       "aliases": [],
@@ -10681,7 +11837,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Tosca",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/tosca/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
     },
     {
       "aliases": [],
@@ -10695,7 +11854,10 @@
       "subtitle": "Teatro del Maggio Musicale Fiorentino",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/don-giovanni/"
+      "url": "https://opera.plus/atlas/firenze/teatro-del-maggio-musicale-fiorentino/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -10709,7 +11871,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Il Giasone",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-giasone/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-giasone/",
+      "work_ids": [
+        "oa-w-000157"
+      ]
     },
     {
       "aliases": [],
@@ -10723,7 +11888,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Il ritorno di Ulisse in patria",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-ritorno-di-ulisse-in-patria/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/il-ritorno-di-ulisse-in-patria/",
+      "work_ids": [
+        "oa-w-000043"
+      ]
     },
     {
       "aliases": [],
@@ -10737,7 +11905,10 @@
       "subtitle": "Teatro Ponchielli",
       "title": "Minotauro",
       "type": "production",
-      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/minotauro/"
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/minotauro/",
+      "work_ids": [
+        "oa-w-000158"
+      ]
     },
     {
       "aliases": [],
@@ -10751,7 +11922,10 @@
       "subtitle": "Teatro Comunale Claudio Abbado",
       "title": "Procedura penale",
       "type": "production",
-      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/procedura-penale/"
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/procedura-penale/",
+      "work_ids": [
+        "oa-w-000159"
+      ]
     },
     {
       "aliases": [],
@@ -10765,7 +11939,10 @@
       "subtitle": "Auditorium Parco della Musica Ennio Morricone",
       "title": "Pagliacci",
       "type": "production",
-      "url": "https://opera.plus/atlas/roma/auditorium-parco-della-musica-ennio-morricone/pagliacci/"
+      "url": "https://opera.plus/atlas/roma/auditorium-parco-della-musica-ennio-morricone/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
     },
     {
       "aliases": [],
@@ -10779,7 +11956,10 @@
       "subtitle": "Teatro Nuovo Giovanni da Udine",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/don-giovanni/"
+      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -10793,7 +11973,10 @@
       "subtitle": "Teatro Nuovo Giovanni da Udine",
       "title": "Aida",
       "type": "production",
-      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/aida/"
+      "url": "https://opera.plus/atlas/udine/teatro-nuovo-giovanni-da-udine/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
     },
     {
       "aliases": [],
@@ -10807,7 +11990,10 @@
       "subtitle": "Teatro Comunale di Bolzano",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/la-boheme/"
+      "url": "https://opera.plus/atlas/bolzano/teatro-comunale-di-bolzano/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -10821,7 +12007,10 @@
       "subtitle": "Teatro Regio di Parma",
       "title": "Veleno",
       "type": "production",
-      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/veleno/"
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/veleno/",
+      "work_ids": [
+        "oa-w-000081"
+      ]
     },
     {
       "aliases": [],
@@ -10835,7 +12024,10 @@
       "subtitle": "Teatro Comunale Mario del Monaco",
       "title": "Il cappello di paglia di Firenze",
       "type": "production",
-      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/il-cappello-di-paglia-di-firenze/"
+      "url": "https://opera.plus/atlas/treviso/teatro-comunale-mario-del-monaco/il-cappello-di-paglia-di-firenze/",
+      "work_ids": [
+        "oa-w-000139"
+      ]
     },
     {
       "aliases": [],
@@ -10849,7 +12041,10 @@
       "subtitle": "Teatro Orfeo",
       "title": "La bohème",
       "type": "production",
-      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-boheme/"
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
     },
     {
       "aliases": [],
@@ -10863,7 +12058,10 @@
       "subtitle": "Teatro Orfeo",
       "title": "La Molinara",
       "type": "production",
-      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-molinara/"
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/la-molinara/",
+      "work_ids": [
+        "oa-w-000160"
+      ]
     },
     {
       "aliases": [],
@@ -10877,7 +12075,10 @@
       "subtitle": "Teatro Orfeo",
       "title": "Rigoletto",
       "type": "production",
-      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/rigoletto/"
+      "url": "https://opera.plus/atlas/taranto/teatro-orfeo/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
     },
     {
       "aliases": [],
@@ -10891,7 +12092,10 @@
       "subtitle": "Teatro Incontro",
       "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/elisir-d-amore/"
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
     },
     {
       "aliases": [],
@@ -10905,7 +12109,10 @@
       "subtitle": "Teatro Ventidio Basso",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -10919,7 +12126,10 @@
       "subtitle": "Teatro dell’Aquila",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -10933,7 +12143,10 @@
       "subtitle": "Teatro della Fortuna",
       "title": "Lucia di Lammermoor",
       "type": "production",
-      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/lucia-di-lammermoor/"
+      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/lucia-di-lammermoor/",
+      "work_ids": [
+        "oa-w-000021"
+      ]
     },
     {
       "aliases": [],
@@ -10947,7 +12160,10 @@
       "subtitle": "Teatro della Fortuna",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/don-giovanni/"
+      "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -10961,7 +12177,10 @@
       "subtitle": "Teatro dell’Aquila",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/don-giovanni/"
+      "url": "https://opera.plus/atlas/fermo/teatro-dell-aquila/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -10975,7 +12194,10 @@
       "subtitle": "Teatro Ventidio Basso",
       "title": "Don Giovanni",
       "type": "production",
-      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/don-giovanni/"
+      "url": "https://opera.plus/atlas/ascoli-piceno/teatro-ventidio-basso/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
     },
     {
       "aliases": [],
@@ -11870,5 +13092,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "29f7027cb8fdb2a487838b4972ab14a26c739aa0"
+  "source_revision": "bbfce61e62697ca2cb73452cc34cee9cc9bfc122"
 }
