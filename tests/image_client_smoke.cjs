@@ -129,7 +129,7 @@ assert.equal(serva.kind,"archival_work_image");
 for(const id of ["oa-v-000080","oa-v-000081","oa-v-000082","oa-v-000083"]){
   const venue=theatreFeed.venues.find(v=>v.id===id);
   const image=lib.venue({...venue,venue:venue.name,municipality:venue.city});
-  assert.ok(image.src.startsWith("https://"),id+" must have a real image");
+  assert.ok(image.src.startsWith("https://") || /^\/atlas\/assets\/images\/media\/[0-9a-f]{64}\.jpg$/.test(image.src),id+" must have a real image");
   assert.equal(image.sourceUrl,venue.photo_source_url,id);
   assert.ok(image.credit,id+" must have attribution");
 }
