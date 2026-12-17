@@ -29,6 +29,9 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "rete-marche-rolling-fano": ("Fano|Teatro della Fortuna",),
+    "rete-marche-rolling-fermo": ("Fermo|Teatro dell’Aquila",),
+    "rete-marche-rolling-ascoli": ("Ascoli Piceno|Teatro Ventidio Basso",),
     "cosenza-inprimafila-rolling-opera": ("Cosenza|Teatro Alfonso Rendano",),
     "taormina-arte-rolling-opera": ("Taormina|Teatro Antico di Taormina",),
     "taormina-opera-festival-rolling": ("Taormina|Teatro Antico di Taormina",),

@@ -1235,8 +1235,34 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
         url = production["source_url"]
         local = local_review.get(production["key"])
         if local is not None or url in local_urls:
-            if local is None or production != local:
+            if local is None:
                 raise ValueError("unreviewed Pinerolo or Marche production or showtimes")
+            if production != local:
+                # The rolling Marche scanner may add recite to an existing
+                # production only after the official detail checkpoint verifies
+                # every new date and time. Original reviewed slots stay fixed.
+                same_identity = all(production.get(k) == v for k, v in local.items()
+                                    if k != "dates")
+                original = {tuple(slot) for slot in local["dates"]}
+                observed = {tuple(slot) for slot in production.get("dates", [])}
+                verified = set()
+                if same_identity and local["key"].startswith("rete-marche-"):
+                    checkpoint = ROOT / "data/candidate-detail-evidence.json"
+                    if checkpoint.exists():
+                        from opera_atlas.rete_lirica_marche import ROLLING_KEYS
+                        for entry in json.loads(checkpoint.read_text(encoding="utf-8")).get("evidence", []):
+                            if (entry.get("source_key") not in ROLLING_KEYS
+                                or entry.get("source_url") != url
+                                or entry.get("status") != "needs_editorial_review"):
+                                continue
+                            for row in entry.get("event_facts", []):
+                                if (row.get("event_title") == local["title"]
+                                    and row.get("composer") == local["composer"]
+                                    and row.get("venue") == local["venue"]
+                                    and row.get("starts_at", "")[:10] == row.get("date")):
+                                    verified.add((row["date"], row["starts_at"][11:16]))
+                if not (same_identity and original <= observed and observed - original <= verified):
+                    raise ValueError("unreviewed Pinerolo or Marche production or showtimes")
         taranto = taranto_review.get(production["key"])
         if taranto is not None or url in taranto_urls:
             if taranto is None or any(production.get(k) != v for k, v in taranto.items()):

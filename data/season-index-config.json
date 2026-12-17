@@ -631,6 +631,27 @@
       "url": "https://www.donizettiopera.org/it/opere-2027/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "rete-marche-rolling-fano",
+      "url": "https://www.fondazioneliricamarche.it/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "rete-marche-rolling-fermo",
+      "url": "https://www.fondazioneliricamarche.it/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "rete-marche-rolling-ascoli",
+      "url": "https://www.fondazioneliricamarche.it/",
+      "official_url": "https://www.fondazioneliricamarche.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

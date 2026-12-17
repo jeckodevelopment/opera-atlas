@@ -372,6 +372,10 @@ ARCHIVAL_OFFICIAL_EVENTS = {
 }
 
 def classify(key:str,url:str,reviewed:set[str])->str:
+    from opera_atlas.rete_lirica_marche import ROLLING_KEYS, eligible_detail
+    if key in ROLLING_KEYS and eligible_detail(url):
+        # Published pages remain live: their schedule can gain new recite.
+        return "needs_review"
     if (key,url) in ARCHIVAL_OFFICIAL_EVENTS:
         return "not_in_official_season"
     # Keep this exact regional season URL eligible as a programme/PDF
@@ -603,6 +607,9 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading_text=[]
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas.rete_lirica_marche import ROLLING_KEYS, eligible_detail
+    if key in ROLLING_KEYS:
+        return eligible_detail(url)
     if key.startswith("reviewed-double-bill-"):
         from scripts.reviewed_double_bills import eligible as reviewed_eligible
         return reviewed_eligible(key,url)
@@ -948,6 +955,9 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas.rete_lirica_marche import ROLLING_KEYS, extract_index
+    if key in ROLLING_KEYS:
+        return extract_index(html,url=index_url,min_links=min_links)
     if key=="teatro-grande-opera-2026":
         return _teatro_grande_links(index_url,html,min_links)
     if key=="cosenza-inprimafila-rolling-opera":
@@ -1139,6 +1149,9 @@ def validate_config(config:dict)->list[dict]:
     if config.get("schema_version")!=1 or not isinstance(config.get("sources"),list):
         raise ValueError("invalid season index configuration")
     allowed={
+        "rete-marche-rolling-fano":("www.fondazioneliricamarche.it","/"),
+        "rete-marche-rolling-fermo":("www.fondazioneliricamarche.it","/"),
+        "rete-marche-rolling-ascoli":("www.fondazioneliricamarche.it","/"),
         "cosenza-inprimafila-rolling-opera":("www.inprimafila.net","/index.php/eventi"),
         "taormina-arte-rolling-opera":("festivaltaorminarte.it","/programma/"),
         "taormina-opera-festival-rolling":("www.taorminaoperafestival.org","/"),
@@ -1239,7 +1252,9 @@ def validate_config(config:dict)->list[dict]:
         seen.add(key)
         index=urlsplit(item["url"])
         host,path=allowed[key]
-        if key=="mantova-sociale-rolling-opera":
+        if key.startswith("rete-marche-rolling-"):
+            valid_season=index.path=="/" and not index.query
+        elif key=="mantova-sociale-rolling-opera":
             valid_season=(index.path=="/it-it/ricerca.aspx"
                           and index.query=="fti=opera+lirica")
         elif key in ("scala-season-2026-27","fenice-opera-2026-27",

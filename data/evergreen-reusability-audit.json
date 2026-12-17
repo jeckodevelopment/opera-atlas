@@ -226,6 +226,21 @@
       "source_key": "cosenza-inprimafila-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "The official ticket partner's /index.php/eventi listing is year-neutral; per-event detail URL and exact showtime are validated independently before reconciliation. Future-season coverage remains unverified until a successful live scan."
+    },
+    {
+      "source_key": "rete-marche-rolling-fano",
+      "scope": "dynamic_category",
+      "evidence": "The Foundation homepage links current productions via Maggiori dettagli. The rolling reader verifies composer, staged genre, physical theatre and public times on each detail page. Live future editions remain unverified."
+    },
+    {
+      "source_key": "rete-marche-rolling-fermo",
+      "scope": "dynamic_category",
+      "evidence": "The Foundation homepage links current productions via Maggiori dettagli. The rolling reader verifies composer, staged genre, physical theatre and public times on each detail page. Live future editions remain unverified."
+    },
+    {
+      "source_key": "rete-marche-rolling-ascoli",
+      "scope": "dynamic_category",
+      "evidence": "The Foundation homepage links current productions via Maggiori dettagli. The rolling reader verifies composer, staged genre, physical theatre and public times on each detail page. Live future editions remain unverified."
     }
   ]
 }

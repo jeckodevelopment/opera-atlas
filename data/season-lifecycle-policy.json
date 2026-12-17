@@ -361,6 +361,18 @@
     "donizetti-fille-opera-2027": {
       "strategy": "legacy_year_bound",
       "verification": "test_verified"
+    },
+    "rete-marche-rolling-fano": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "rete-marche-rolling-fermo": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "rete-marche-rolling-ascoli": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
