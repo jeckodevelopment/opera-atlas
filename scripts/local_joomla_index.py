@@ -83,7 +83,57 @@ def venue_image(venue, reviewed, registry, folder):
                                alt=venue.get("photo_caption") or "Fotografia di " + venue["name"])
 
 
+def production_schedules(works, venues, stages, events, groups, programs):
+    """Project dated recitals onto the existing canonical production identities."""
+    by_work = {w["id"]: w for w in works}
+    by_venue = {v["id"]: v for v in venues}
+    by_stage = {s["id"]: s for s in stages}
+    group_by_stage = {s: g["id"] for g in groups for s in g["staging_ids"]}
+    replaced = {ref for p in programs for r in p["performances"]
+                for ref in r.get("legacy_performance_ids", [])}
+    schedules = {}
+
+    def add(key, event, title, composer, venue, city, region):
+        if event.get("status", "announced") in ("cancelled", "canceled"):
+            return
+        schedules.setdefault(key, []).append({
+            "date": event["local_date"], "starts_at": event.get("starts_at") if event.get("time_known", True) else None,
+            "title": title, "composer": composer, "venue": venue,
+            "municipality": city, "region": region,
+        })
+
+    for event in events:
+        if event["id"] in replaced:
+            continue
+        stage = by_stage[event["staging_id"]]
+        work, venue = by_work[stage["work_id"]], by_venue[stage["venue_id"]]
+        add(group_by_stage.get(stage["id"], stage["id"]), event,
+            work["title"], work["composer"], venue.get("display_name") or venue["name"],
+            venue["city"], venue["region"])
+    for program in programs:
+        composer = " · ".join(dict.fromkeys(c["composer"] for c in program["components"]))
+        for event in program["performances"]:
+            add(program["id"], event, program["title"], composer, program["venue"],
+                program["municipality"], program["region"])
+    for rows in schedules.values():
+        rows.sort(key=lambda r: (r["date"], r["starts_at"] is None, r["starts_at"] or "", r["municipality"], r["venue"]))
+    return schedules
+
+
+def load_production_schedules(catalog):
+    # Reuse the integration publisher's verified content-addressed channels.
+    from scripts.publish_integration_index import channel
+    base = catalog / "v2"
+    manifest = json.loads((base / "manifest.json").read_text())
+    works, venues, stages, events = (channel(base, manifest, k)
+                                     for k in ("works", "venues", "stagings", "performances"))
+    groups = json.loads((base / "production-groups.json").read_text())["groups"]
+    programs = json.loads((catalog / "programs.json").read_text())["programs"]
+    return production_schedules(works, venues, stages, events, groups, programs)
+
+
 def build(folder, index=None, *, venues=None, reviewed_venues=None):
+    schedules = load_production_schedules(ROOT / "public/catalog") if index is None else {}
     if index is None:
         index = json.loads((ROOT / "public/integrations/v1/entities.json").read_text())
     registry = json.loads((folder / "media-local-resolutions.json").read_text())
@@ -109,5 +159,7 @@ def build(folder, index=None, *, venues=None, reviewed_venues=None):
             item["image"] = venue_image(by_venue.get(item["id"]), reviewed_venues, registry, folder)
         # These are external editorial references, not approved module images.
         item.pop("editorial_image", None)
+        if item.get("type") == "production" and item["id"] in schedules:
+            item["schedule"] = schedules[item["id"]]
         entities.append(item)
     (folder / "entities-local.json").write_text(json.dumps({**index, "entities": entities}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
