@@ -69,7 +69,7 @@
       "id": "oa-index-0367019a912bd8e54f1d",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-18T17:40:15+00:00"
     },
@@ -2165,7 +2165,7 @@
       "id": "oa-index-8b8b169b7e4faeaabf50",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-18T17:40:15+00:00"
     },
@@ -3205,7 +3205,7 @@
       "id": "oa-index-cda7ef0064d93e1a48df",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-18T17:40:15+00:00"
     },
@@ -3325,7 +3325,7 @@
       "id": "oa-index-d2c56b67a5b9b605994c",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-18T17:40:15+00:00"
     },
