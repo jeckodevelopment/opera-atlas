@@ -26,7 +26,11 @@ def evaluate(catalog: dict) -> dict:
         if not isinstance(identity, str) or identity in seen:
             raise ValueError("invalid or duplicated work identity")
         seen.add(identity)
-        # Pending premieres are intentionally unpublished editorial drafts.\n        # They must not block rebuilding the review queue.\n        if work.get("editorial_status") == "pending_synopsis" and work.get("synopsis") == "":\n            continue\n        title, composer, synopsis = (
+        # Pending premieres are intentionally unpublished editorial drafts.
+        # They must not block rebuilding the review queue.
+        if work.get("editorial_status") == "pending_synopsis" and work.get("synopsis") == "":
+            continue
+        title, composer, synopsis = (
             work.get("title"), work.get("composer"), work.get("synopsis"))
         if not all(isinstance(x, str) and x.strip() for x in (title, composer, synopsis)):
             raise ValueError("incomplete work editorial fields")
