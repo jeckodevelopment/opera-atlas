@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T22:32:40+00:00",
+  "checked_at": "2026-12-18T22:34:12+00:00",
   "total": 521,
   "states": {
     "already_catalogued": 318,
@@ -8,26 +8,5 @@
     "excluded_nonopera": 187,
     "needs_review": 4
   },
-  "changes": [
-    {
-      "candidate_id": "oa-index-0367019a912bd8e54f1d",
-      "before": "excluded_nonopera",
-      "after": "needs_review"
-    },
-    {
-      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
-      "before": "excluded_nonopera",
-      "after": "needs_review"
-    },
-    {
-      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
-      "before": "excluded_nonopera",
-      "after": "needs_review"
-    },
-    {
-      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
-      "before": "excluded_nonopera",
-      "after": "needs_review"
-    }
-  ]
+  "changes": []
 }
