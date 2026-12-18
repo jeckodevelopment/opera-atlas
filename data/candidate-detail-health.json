@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T13:52:35+00:00",
+  "checked_at": "2026-12-18T17:54:18+00:00",
   "scope": "national",
-  "attempted": 34,
+  "attempted": 38,
   "outcomes": [
     {
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
@@ -10,7 +10,7 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
+      "candidate_id": "oa-index-e831cbf742e2f848f44b",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -60,14 +60,13 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e831cbf742e2f848f44b",
-      "outcome": "facts_found",
-      "rows": 1
+      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-f4226333be6c3f44d995",
@@ -95,6 +94,15 @@
       "rows": 1
     },
     {
+      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "outcome": "facts_found",
       "rows": 1
@@ -106,6 +114,29 @@
     },
     {
       "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -173,7 +204,11 @@
       "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
       "outcome": "facts_found",
       "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
+      "outcome": "facts_found",
+      "rows": 1
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
