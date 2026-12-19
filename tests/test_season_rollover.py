@@ -78,6 +78,8 @@ class SeasonRolloverTests(unittest.TestCase):
                 '<h1>Tipo di evento: Opera 27/28</h1><h2>Spettacoli</h2>'
                 +''.join(f'<a href="/evento/opera-futura-{n}/">Opera</a>'
                          for n in range(3)),
+            "lirico-gaber-milano-rolling-opera":
+                ''.join(f'<a href="/produzione/opera-futura-{n}/">Opera</a>' for n in range(3)),
             "scala-season-2026-27":"".join(
                 f'<a href="/it/stagione/2027-2028/opera/opera-{n}.html">Opera</a>'
                 for n in range(3)),
@@ -109,7 +111,7 @@ class SeasonRolloverTests(unittest.TestCase):
             return FetchResult(url,html,"a"*64,len(html))
         result,health=roll(self.config,today=date(2027,6,1),
                            network_enabled=True,fetcher=fetch)
-        self.assertEqual(sum(x["status"]=="rolled" for x in health),12)
+        self.assertEqual(sum(x["status"]=="rolled" for x in health),13)
         self.assertEqual(len(result["sources"]),len(self.config["sources"]))
         validate_config(result)
         scala=next(x for x in result["sources"] if x["key"]=="scala-season-2026-27")
@@ -123,7 +125,7 @@ class SeasonRolloverTests(unittest.TestCase):
         result,status=roll(self.config,today=date(2027,6,1),
                            network_enabled=True,fetcher=deny)
         self.assertEqual(result,self.config)
-        self.assertEqual(len(status),12)
+        self.assertEqual(len(status),13)
         self.assertTrue(all(x["status"]=="kept_last_known_good" for x in status))
         def incomplete(db,*,source_id,url,network_enabled):
             html='<a href="/event/just-one/">One</a>'

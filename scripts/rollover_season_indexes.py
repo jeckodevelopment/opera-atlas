@@ -18,6 +18,7 @@ from scripts.publish_catalog_v2 import ROOT
 
 HEALTH=ROOT/"data"/"season-rollover-health.json"
 ROLLOVER_KEYS={
+    "lirico-gaber-milano-rolling-opera",
     "pesaro-rof-2026",
     "martina-valle-itria-2026",
     "trapani-luglio-musicale-2026",
@@ -51,6 +52,15 @@ def next_index(source:dict,*,today:date,allow_early:bool=False)->str|None:
     if key not in ROLLOVER_KEYS or source["access_status"]!="approved":
         return None
     url=urlsplit(source["url"])
+    if key=="lirico-gaber-milano-rolling-opera":
+        match=re.fullmatch(r"/stagione-(20\d{2})-(20\d{2})/",url.path)
+        if (not match or url.hostname!="teatroliricogiorgiogaber.it"
+                or int(match[2])!=int(match[1])+1 or not 2026<=int(match[1])<2098):
+            return None
+        start=int(match[1])
+        if not allow_early and today<date(start+1,6,1):
+            return None
+        return f"https://{url.hostname}/stagione-{start+1}-{start+2}/"
     if key=="pesaro-rof-2026":
         m=re.fullmatch(r"/archivio/stagione-(20\d{2})/",url.path)
         if not m or url.hostname!="www.rossinioperafestival.it":return None

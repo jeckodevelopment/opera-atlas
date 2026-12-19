@@ -10565,6 +10565,66 @@
           "18:00"
         ]
       ]
+    },
+    {
+      "key": "gregorianum-2026-barbiere",
+      "title": "Il barbiere di Siviglia",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Gregorianum",
+      "municipality": "Milano",
+      "region": "Lombardia",
+      "source_url": "https://www.comune.milano.it/web/municipio-3/w/invito-all-opera-stagione-lirica-2026-2027",
+      "dates": [
+        [
+          "2026-10-25",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "gregorianum-2027-vedova-allegra",
+      "title": "La vedova allegra",
+      "composer": "Franz Lehár",
+      "venue": "Teatro Gregorianum",
+      "municipality": "Milano",
+      "region": "Lombardia",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027",
+      "dates": [
+        [
+          "2027-02-28",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "gregorianum-2027-flauto-magico",
+      "title": "Die Zauberflöte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Gregorianum",
+      "municipality": "Milano",
+      "region": "Lombardia",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027",
+      "dates": [
+        [
+          "2027-04-18",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "lirico-gaber-2026-caruso",
+      "title": "Caruso & the Girl",
+      "composer": "Paolo Coggiola",
+      "venue": "Teatro Lirico Giorgio Gaber",
+      "municipality": "Milano",
+      "region": "Lombardia",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+      "dates": [
+        [
+          "2026-11-05",
+          "20:30"
+        ]
+      ]
     }
   ]
 }

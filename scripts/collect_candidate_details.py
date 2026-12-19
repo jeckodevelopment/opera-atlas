@@ -824,6 +824,12 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 
 
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
+    from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES, parse_detail as milano_detail
+    if source_key in MILANO_SOURCES:
+        title,composer,venue,recite=milano_detail(source_key,url,html)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in recite]
     """Carry source composer evidence to independent authority research."""
     from opera_atlas.new_regional_opera import SOURCES, parse_detail
     if source_key in SOURCES:
@@ -1865,7 +1871,11 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 from opera_atlas import trieste_hansel_reduction as family
                 from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url
                 from opera_atlas.new_regional_opera import SOURCES as regional_sources
-                if item["source_key"] in regional_sources:
+                from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
+                if item["source_key"] in MILANO_SOURCES:
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"] in regional_sources:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in preview_keys and item["official_url"]==preview_url:

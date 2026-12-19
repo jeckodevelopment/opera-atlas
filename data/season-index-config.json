@@ -694,6 +694,20 @@
       "url": "https://visitcittasantangelo.it/eventi/",
       "access_status": "pending",
       "min_links": 1
+    },
+    {
+      "key": "pime-milano-rolling-opera",
+      "official_url": "https://teatropime.it/",
+      "url": "https://teatropime.it/stagione-pime",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "lirico-gaber-milano-rolling-opera",
+      "official_url": "https://teatroliricogiorgiogaber.it/",
+      "url": "https://teatroliricogiorgiogaber.it/stagione-2026-2027/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }
