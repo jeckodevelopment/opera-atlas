@@ -172,9 +172,9 @@ def extract_index(key:str,url:str,html:str,min_links:int)->list[str]:
         or not re.search(r"(?i)\b(?:teatro|comunale)\b",text)):
         raise ValueError("future programme identity not established")
     # Require a dated programme, not an empty landing page or navigation.
-    if not (re.search(rf"(?<!\d){start}(?!\d)",text) and
-            re.search(r"(?i)\b(?:musica\s+di|giuseppe\s+verdi|gaetano\s+donizetti|"
-                      r"gioachino\s+rossini|ruggero\s+leoncavallo|giacomo\s+puccini)\b",text)):
+    from opera_atlas.credited_work import programme_credits
+    if not (re.search(rf"(?<!\d){start}(?!\d)",text)
+            and programme_credits(html)[1]):
         raise ValueError("no source-credited future opera")
     return [url]
 
@@ -214,27 +214,20 @@ def known_recite(key:str,url:str,html:str,registry:dict):
             raise ValueError("Lecce edition and year not confirmed")
     text=clean(html)
     if CANCEL.search(text):return []
+    from opera_atlas.credited_work import programme_credits, identity
+    visible, pairs = programme_credits(html)
     results=[]
-    works=registry.get("works",{}) if isinstance(registry,dict) else {}
-    for row in works.values():
-        if not isinstance(row,dict):continue
-        title,composer=row.get("title"),row.get("composer")
-        if not isinstance(title,str) or not isinstance(composer,str):continue
-        # Keep identity and credited authorship in the same compact passage.
-        for mention in re.finditer(r"(?i)(?<!\w)"+re.escape(title)+r"(?!\w)",text):
-            body=text[mention.end():mention.end()+260]
-            if not re.search(r"(?i)\b(?:musica\s+di|di)\s+"+re.escape(composer)+r"\b",body):
-                continue
-            identity=resolve_work(registry,title,composer)
-            if identity is None:continue
-            dates=[]
-            for found in PERFORMANCE.finditer(body):
-                day,month,year,hour,minute=found.groups()
-                when=date(int(year),MONTHS[month.lower()],int(day))
-                if not (date(start,1,1)<=when<=date(end,12,31)):
-                    raise ValueError("future performance outside official season")
-                dates.append((when.isoformat(),f"{int(hour):02d}:{minute}"))
-            if not dates or len(set(dates))!=len(dates) or len(dates)>24:continue
-            results.extend((identity["title"],identity["composer"],theatre,day,hour)
-                           for day,hour in dates)
+    for i,(title,composer,start_pos,end_pos) in enumerate(pairs):
+        stop=pairs[i+1][2] if i+1<len(pairs) else len(visible)
+        body=visible[end_pos:min(stop,end_pos+260)]
+        title,composer=identity(title,composer,registry)
+        dates=[]
+        for found in PERFORMANCE.finditer(body):
+            day,month,year,hour,minute=found.groups()
+            when=date(int(year),MONTHS[month.lower()],int(day))
+            if not date(start,1,1)<=when<=date(end,12,31):
+                raise ValueError("future performance outside official season")
+            dates.append((when.isoformat(),f"{int(hour):02d}:{minute}"))
+        if not dates or len(set(dates))!=len(dates) or len(dates)>24:continue
+        results.extend((title,composer,theatre,day,hour) for day,hour in dates)
     return sorted(set(results))

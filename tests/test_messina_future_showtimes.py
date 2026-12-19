@@ -40,12 +40,13 @@ class MessinaFutureShowtimesTests(unittest.TestCase):
         self.assertEqual(parse_detail(html,url=URL,registry=REGISTRY)[3],
                          [("2028-10-10","20:00")])
 
-    def test_future_parser_rejects_missing_registry_or_mismatched_identity(self):
-        for registry in (None,{"works":{}},
-                         {"works":{"x":{"title":"Aida","composer":"Giuseppe Verdi"}}}):
-            with self.assertRaises(ValueError):
-                parse_detail(future_page(),url=URL,registry=registry)
-        for html in (future_page(composer="Giacomo Puccini"),
+    def test_future_parser_reads_new_identity_from_source(self):
+        title,composer,_,rows=parse_detail(
+            future_page(title="Una nuova opera",composer="Mario Rossi"),
+            url=URL,registry={"works":{}})
+        self.assertEqual((title,composer),("Una nuova opera","Mario Rossi"))
+        self.assertEqual(len(rows),2)
+        for html in (future_page().replace("di Giuseppe Verdi","regia Mario Rossi"),
                      future_page(title="Concerto jazz"),
                      future_page(season="Prosa 27/28"),
                      future_page(venue="Sala Laudamo - Teatro Vittorio Emanuele")):
@@ -80,3 +81,4 @@ class MessinaFutureShowtimesTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

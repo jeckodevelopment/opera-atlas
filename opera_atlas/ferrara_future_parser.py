@@ -112,19 +112,16 @@ def parse_known_recite(html:str,*,url:str,registry:dict)->list[tuple[str,str,str
     for heading,body,start,end,dates in _opera_sections(html,url=url):
         if NONOPERA.search(body[:200]):
             continue
-        recognized=[]
-        for work in registry.get("works",{}).values():
-            if not isinstance(work,dict):continue
-            title,composer=work.get("title"),work.get("composer")
-            if not isinstance(title,str) or not isinstance(composer,str):continue
-            heading_base=fold(heading)
-            if heading_base not in (fold(title),fold(title+" - "+composer)):
+        from opera_atlas.credited_work import composer_credit, identity
+        try:
+            title = re.split(r"\s+[–-]\s+", heading, maxsplit=1)[0].strip()
+            composer = composer_credit(body, title=title)
+            suffix = re.split(r"\s+[–-]\s+", heading, maxsplit=1)
+            if len(suffix)==2 and suffix[1].casefold()!=composer.casefold():
                 continue
-            if not re.search(r"(?i)\bmusica\s+di\s+"+re.escape(composer)+r"\b",body):
-                continue
-            canonical=resolve_work(registry,title,composer)
-            if canonical is not None:recognized.append(canonical)
-        if len(recognized)!=1:continue
+            title,composer = identity(title,composer,registry)
+        except ValueError:
+            continue
         exact=[]
         for m in TIMED.finditer(body):
             day,month,year,hour,minute=m.groups()
@@ -138,7 +135,7 @@ def parse_known_recite(html:str,*,url:str,registry:dict)->list[tuple[str,str,str
             continue
         if set(dates)!=set(d for d,_ in exact):
             continue
-        work=recognized[0]
-        rows.extend((work["title"],work["composer"],VENUE,day,clock)
+        rows.extend((title,composer,VENUE,day,clock)
                     for day,clock in exact)
     return sorted(set(rows))
+

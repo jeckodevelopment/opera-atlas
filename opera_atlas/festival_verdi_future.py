@@ -135,9 +135,8 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
         raise ValueError("composer not verified on official page")
     if not re.search(rf"\b{year}\b", first):
         raise ValueError("festival detail year not confirmed")
-    work = resolve_work(registry, title, "Giuseppe Verdi")
-    if work is None:
-        return []  # Unknown Verdi works require authority reconciliation.
+    from opera_atlas.credited_work import identity
+    title,composer = identity(title, "Giuseppe Verdi", registry)
     section = text.split("Musica Giuseppe Verdi", 1)
     if len(section) != 2:
         raise ValueError("Festival Verdi official composer credit absent")
@@ -149,11 +148,12 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
              else "Teatro Regio di Parma")
     dates = parse_national_showtimes(
         html, source_key="parma-opera-2027", url=url,
-        title=work["title"] if title.casefold() == work["title"].casefold() else title,
+        title=title,
         composer="Giuseppe Verdi")
     # Reject cancelled/under-30 cards through existing strict showtime parser.
     if not dates or any(not day.startswith(str(year)) for day, _ in dates):
         raise ValueError("no verified Festival Verdi showtimes for edition")
-    return [{"event_title": work["title"], "composer": "Giuseppe Verdi",
+    return [{"event_title": title, "composer": composer,
              "venue": venue, "date": day,
              "starts_at": official_local_time(day, clock)} for day, clock in dates]
+

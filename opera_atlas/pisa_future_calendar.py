@@ -109,18 +109,9 @@ def parse_calendar_detail(html:str,*,url:str,registry:dict):
     credit_block=text[heading_offset:heading_offset+1300]
     if CANCEL.search(text[:heading_offset+1800]):
         raise ValueError("cancelled opera requires review")
-    resolved=[]
-    works=registry.get("works",{}) if isinstance(registry,dict) else {}
-    for record in works.values():
-        if not isinstance(record,dict):continue
-        composer=record.get("composer")
-        if not isinstance(composer,str) or not isinstance(record.get("title"),str):
-            continue
-        if (re.search(r"(?i)\bMusica\s+di\s+"+re.escape(composer)+r"\b",credit_block)
-                and resolve_work(registry,title,composer) is not None):
-            resolved.append(resolve_work(registry,title,composer))
-    if len(resolved)!=1:
-        raise ValueError("Pisa event title and composer not uniquely canonical")
+    from opera_atlas.credited_work import composer_credit, identity
+    composer=composer_credit(credit_block,title=title)
+    title,composer=identity(title,composer,registry)
     # Single recurring event page: only the explicit Details section can
     # supply the date and time, never a historical premiere in the synopsis.
     block=re.search(
@@ -137,6 +128,6 @@ def parse_calendar_detail(html:str,*,url:str,registry:dict):
     hour,minute=hour_match.groups()
     if CANCEL.search(block[1]):
         raise ValueError("event cancellation requires review")
-    canonical=resolved[0]
-    return [(canonical["title"],canonical["composer"],VENUE,
+    return [(title,composer,VENUE,
              when.isoformat(),f"{int(hour):02d}:{minute}")]
+
