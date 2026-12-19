@@ -828,7 +828,15 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 
 
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
-    """Carry first-party composer evidence to independent authority research."""
+    """Carry source composer evidence to independent authority research."""
+    from opera_atlas.new_regional_opera import SOURCES, parse_detail
+    if source_key in SOURCES:
+        from scripts.publish_catalog_v2 import REGISTRY
+        import json
+        registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for title,composer,venue,day,clock in parse_detail(source_key,url,html,registry)]
     from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url,parse_work
     if source_key=="regio-torino-rolling-opera":
         from opera_atlas.regio_rolling_opera import parse_detail
@@ -1860,7 +1868,11 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                             item["source_key"],item["official_url"],page.html)))
                 from opera_atlas import trieste_hansel_reduction as family
                 from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url
-                if item["source_key"] in preview_keys and item["official_url"]==preview_url:
+                from opera_atlas.new_regional_opera import SOURCES as regional_sources
+                if item["source_key"] in regional_sources:
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"] in preview_keys and item["official_url"]==preview_url:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"]==family.SOURCE and item["official_url"]==family.URL:
