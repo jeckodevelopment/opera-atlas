@@ -1960,6 +1960,21 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 if item["source_key"] in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027"):
                     from opera_atlas.bologna_detail_parser import normalize_event_fact
                     facts=[normalize_event_fact(row) for row in facts]
+                # A source adapter may return several independently credited
+                # components of one ticket. Route only explicit, complete
+                # programme headings through the existing programme publisher.
+                from opera_atlas.programs import composite_evidence
+                program_heading=composite_evidence(page.html,facts)
+                if program_heading:
+                    retained[item["id"]]={
+                        "candidate_id":item["id"],"source_key":item["source_key"],
+                        "source_url":item["official_url"],"content_sha256":page.sha256,
+                        "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "status":"needs_program_review","program_heading":program_heading,
+                        "program_heading_source_url":item["official_url"],"event_facts":facts}
+                    health.append({"candidate_id":item["id"],
+                                   "outcome":"verified_composite_program","rows":len(facts)})
+                    continue
                 # Capture authenticated image metadata during the same
                 # robots-gated production fetch. An unrelated promotional
                 # picture must not become the new canonical opera's cover.

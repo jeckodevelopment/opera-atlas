@@ -18,7 +18,7 @@ def credited_components(heading: str) -> list[dict]:
     """Extract an unambiguous first-party composite heading, no URL guesses."""
     if not isinstance(heading,str) or len(heading)>700:
         raise ValueError("invalid official program heading")
-    segments=[x.strip() for x in heading.split("|")]
+    segments=[x.strip() for x in re.split(r"\s*\|\s*|\s+/\s+",heading)]
     # Last segment may be the season date range, never a composition.
     if segments and re.search(r"\b(?:gennaio|febbraio|marzo|aprile|maggio|giugno|"
                               r"luglio|agosto|settembre|ottobre|novembre|dicembre)\b",
@@ -63,6 +63,37 @@ def heading_from_html(html:str)->str|None:
     try:credited_components(h.found)
     except ValueError:return None
     return h.found
+
+
+def composite_evidence(html: str, facts: list[dict]) -> str | None:
+    """Recognize a shared ticket only from explicit credits and verified rows.
+
+    The source adapter remains responsible for venue, date and time evidence.
+    A season list or coincident performances cannot supply a programme title.
+    """
+    heading=heading_from_html(html)
+    if not heading or not facts:
+        return None
+    parts=credited_components(heading)
+    expected={(normalized(p["title"]),normalized(p["composer"])) for p in parts}
+    groups={}
+    for row in facts:
+        if not isinstance(row,dict):
+            return None
+        values=[row.get(k) for k in ("event_title","composer","venue","date","starts_at")]
+        if not all(isinstance(v,str) and v.strip() for v in values):
+            return None
+        title,composer,venue,day,clock=values
+        identity=(normalized(title),normalized(composer))
+        group=groups.setdefault((venue,day,clock),set())
+        if identity not in expected or identity in group:
+            return None
+        group.add(identity)
+    if (len({venue for venue,_,_ in groups})!=1
+        or len({day for _,day,_ in groups})!=len(groups)
+        or any(group!=expected for group in groups.values())):
+        return None
+    return heading
 
 
 def program_from_evidence(*,heading:str,source_key:str,source_url:str,
@@ -173,3 +204,4 @@ def program_from_evidence(*,heading:str,source_key:str,source_url:str,
             "id":"oa-pr-"+hashlib.sha256((pid+"|"+d["local_date"]).encode()).hexdigest()[:16],
             "program_id":pid,**d} for d in sorted(dates,key=lambda x:x["local_date"])]
     }
+

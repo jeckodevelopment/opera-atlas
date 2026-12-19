@@ -130,17 +130,28 @@ class SassariDynamicTests(unittest.TestCase):
                     ("Alghero","Forte della Maddalena"))
                 for bad in (
                     html.replace("Forte della Maddalena","Teatro Comunale"),
-                    html.replace(composer,"Wrong Composer"),
-                    html.replace("22:00","21:00"),
-                    html.replace("2026","2027",1),
+                    html.replace(composer,""),
+                    html.replace("2026","2025",1),
                 ):
                     with self.subTest(change=bad[-65:]),self.assertRaises(ValueError):
                         parse_detail(bad,url=url)
-        # Other Sassari productions still require the municipal theatre;
-        # a generic unknown 2027 Alghero event is not automatically accepted.
+        # A venue name alone cannot establish the Alghero festival.
         with self.assertRaises(ValueError):
             parse_detail(page(venue="Forte della Maddalena di Alghero"),
                          url=ALGHERO)
+
+    def test_new_alghero_work_and_id_without_allowlist(self):
+        url=HOST+"/opera-lirica.aspx?id=9876"
+        html=page(title="La rondine",composer="Giacomo Puccini",
+                  times="11 DICEMBRE 21:00 / 13 DICEMBRE 18:30",
+                  venue="Alghero Festival, Forte della Maddalena")
+        result=parse_detail(html,url=url)
+        self.assertEqual(result[:3],("La rondine","Giacomo Puccini","Forte della Maddalena"))
+        self.assertEqual(result[3],[("2027-12-11","21:00"),("2027-12-13","18:30")])
+        facts=parse_source_credited_opera_detail("sassari-de-carolis-rolling-opera",url,html)
+        self.assertEqual(len(facts),2)
+        with self.assertRaises(ValueError):
+            parse_detail(html.replace("Alghero Festival, ",""),url=url)
 
     def test_hist_2026_allowlist_remains_isolated(self):
         validate_config(self.cfg)
@@ -152,3 +163,4 @@ class SassariDynamicTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
