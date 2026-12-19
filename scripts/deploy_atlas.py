@@ -30,7 +30,7 @@ FILES = frozenset((
     "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
     "opera-stage.svg", "cover-jenufa.svg", "cover-nixon-in-china.svg", "performances.json", "work-synopses.json",
     "work-history.json", "theatre-profiles.json", "og-atlas.png", "sitemap.xml", "seo-routes.json"
-)) | frozenset("assets/images/venues/"+id+".webp" for id in ["oa-vd-000071","oa-vd-000084","oa-vd-000085","oa-vd-000086","oa-vd-000087"])
+))
 # Keep this allowlist explicit; no dotfiles except routing .htaccess,
 # no credentials, test fixtures, scripts or automatic catalog data.
 CANONICAL = ("opere/la-traviata/", "torino/teatro-regio/",
@@ -38,6 +38,7 @@ CANONICAL = ("opere/la-traviata/", "torino/teatro-regio/",
              "produzioni/oa-g-lombardia-italiana-2026/", "trento/sanbapolis/")
 
 
+VENUE_ASSETS = frozenset("assets/images/venues/oa-vd-000"+n+".webp" for n in ("071","084","085","086","087"))
 SANBAPOLIS_ASSET = "assets/images/venues/sanbapolis-platea.jpg"
 SANBAPOLIS_ORIGINAL = "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/trento/storage/images/media/images/teatro-sanbapolis/37879-2-ita-IT/Teatro-Sanbapolis_reference.jpg"
 SANBAPOLIS_PROXY = "https://flyimg.opencityitalia.it/upload/rf_1,o_auto,w_2500,h_2500/https:%2F%2Fs3-eu-west-1.amazonaws.com%2Fstatic.opencity.opencontent.it%2Fvar%2Ftrento%2Fstorage%2Fimages%2Fmedia%2Fimages%2Fteatro-sanbapolis%2F37879-2-ita-IT%2FTeatro-Sanbapolis_reference.jpg"
@@ -106,6 +107,13 @@ def build(destination: Path) -> None:
     (destination / "media-local-resolutions.json").write_text('{"schema_version":1,"commons":{},"external":{}}', encoding="utf-8")
     from scripts.local_joomla_index import build as build_integration
     build_integration(destination)
+    for name in sorted(VENUE_ASSETS):
+        data = (SOURCE / name).read_bytes()
+        if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+            raise ValueError("Invalid reviewed venue WebP: " + name)
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     orfeo = (SOURCE / ORFEO_ASSET).read_bytes()
     if orfeo[:4] != b"RIFF" or orfeo[8:12] != b"WEBP" or sha(orfeo) != Path(ORFEO_ASSET).stem:
         raise ValueError("Invalid reviewed Teatro Orfeo WebP")
