@@ -1690,25 +1690,33 @@
       "region": "Marche",
       "slug": "teatro-della-fortuna",
       "city_slug": "fano"
+    },
+    "Rovereto|Teatro Zandonai": {
+      "id": "oa-v-000085",
+      "slug": "teatro-zandonai",
+      "city_slug": "rovereto",
+      "name": "Teatro Zandonai",
+      "city": "Rovereto",
+      "region": "Trentino-Alto Adige"
     }
   },
   "stagings": {
-  "rho-2026-boheme": {
-    "id": "oa-s-000412",
-    "work_id": "oa-w-000024",
-    "venue_id": "oa-v-000084",
-    "slug": "la-boheme",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
-    "season": "2026/27"
-  },
-  "rho-2026-traviata": {
-    "id": "oa-s-000413",
-    "work_id": "oa-w-000001",
-    "venue_id": "oa-v-000084",
-    "slug": "la-traviata",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
-    "season": "2026/27"
-  },
+    "rho-2026-boheme": {
+      "id": "oa-s-000412",
+      "work_id": "oa-w-000024",
+      "venue_id": "oa-v-000084",
+      "slug": "la-boheme",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "season": "2026/27"
+    },
+    "rho-2026-traviata": {
+      "id": "oa-s-000413",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000084",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "season": "2026/27"
+    },
     "regio-traviata-2027": {
       "id": "oa-s-000001",
       "work_id": "oa-w-000001",
@@ -4408,7 +4416,11 @@
       "venue_id": "oa-v-000070",
       "slug": "il-barbiere-di-siviglia",
       "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-      "season": "2026"
+      "season": "2026",
+      "supporting_source_urls": [
+        "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
+        "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
+      ]
     },
     "historical-2026-rovigo-pagliacci": {
       "id": "oa-s-000350",
@@ -4898,33 +4910,49 @@
       "slug": "don-giovanni",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "season": "2026/27"
+    },
+    "auto-a07deab100a72ac5": {
+      "id": "oa-s-000414",
+      "work_id": "oa-w-000045",
+      "venue_id": "oa-v-000085",
+      "slug": "le-nozze-di-figaro",
+      "source_url": "https://www.euritmus.com/pro26_nozze/",
+      "season": "2026"
+    },
+    "auto-a7de2d1e5509e638": {
+      "id": "oa-s-000415",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000085",
+      "slug": "rigoletto",
+      "source_url": "https://www.euritmus.com/pro25_rigoletto/",
+      "season": "2025"
     }
   },
   "performances": {
-  "rho-2026-boheme|2026-11-28": {
-    "id": "oa-r-001578",
-    "staging_id": "oa-s-000412",
-    "original_date": "2026-11-28",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-boheme|2026-11-29": {
-    "id": "oa-r-001579",
-    "staging_id": "oa-s-000412",
-    "original_date": "2026-11-29",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-traviata|2026-12-11": {
-    "id": "oa-r-001580",
-    "staging_id": "oa-s-000413",
-    "original_date": "2026-12-11",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-traviata|2026-12-13": {
-    "id": "oa-r-001581",
-    "staging_id": "oa-s-000413",
-    "original_date": "2026-12-13",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
+    "rho-2026-boheme|2026-11-28": {
+      "id": "oa-r-001578",
+      "staging_id": "oa-s-000412",
+      "original_date": "2026-11-28",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-boheme|2026-11-29": {
+      "id": "oa-r-001579",
+      "staging_id": "oa-s-000412",
+      "original_date": "2026-11-29",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-traviata|2026-12-11": {
+      "id": "oa-r-001580",
+      "staging_id": "oa-s-000413",
+      "original_date": "2026-12-11",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-traviata|2026-12-13": {
+      "id": "oa-r-001581",
+      "staging_id": "oa-s-000413",
+      "original_date": "2026-12-13",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
     "regio-traviata-2027|2027-02-26": {
       "id": "oa-r-000001",
       "staging_id": "oa-s-000001",
@@ -14023,6 +14051,24 @@
       "staging_id": "oa-s-000411",
       "original_date": "2026-11-28",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/"
+    },
+    "auto-a07deab100a72ac5|2026-10-25": {
+      "id": "oa-r-001582",
+      "staging_id": "oa-s-000414",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.euritmus.com/pro26_nozze/"
+    },
+    "auto-a7de2d1e5509e638|2025-10-17": {
+      "id": "oa-r-001583",
+      "staging_id": "oa-s-000415",
+      "original_date": "2025-10-17",
+      "source_url": "https://www.euritmus.com/pro25_rigoletto/"
+    },
+    "auto-a7de2d1e5509e638|2025-10-19": {
+      "id": "oa-r-001584",
+      "staging_id": "oa-s-000415",
+      "original_date": "2025-10-19",
+      "source_url": "https://www.euritmus.com/pro25_rigoletto/"
     }
   },
   "reserved_works": {

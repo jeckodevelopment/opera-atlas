@@ -548,6 +548,36 @@
       ]
     },
     {
+      "id": "oa-p-3d07b1f2e9f578a3",
+      "title": "LA SERVA PADRONA / LA SERVA LADRONA",
+      "components": [
+        {
+          "title": "LA SERVA PADRONA",
+          "composer": "Giovan Battista Pergolesi",
+          "work_id": null
+        },
+        {
+          "title": "LA SERVA LADRONA",
+          "composer": "Alessandro Meacci",
+          "work_id": null
+        }
+      ],
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "source_url": "https://www.euritmus.com/2756-2/",
+      "venue": "Teatro Rosmini",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "route_slug": "la-serva-padrona-la-serva-ladrona",
+      "performances": [
+        {
+          "id": "oa-pr-3af06b75351d96bf",
+          "program_id": "oa-p-3d07b1f2e9f578a3",
+          "local_date": "2026-12-03",
+          "starts_at": "2026-12-03T20:30:00+01:00"
+        }
+      ]
+    },
+    {
       "id": "oa-p-4277f285769ff880",
       "title": "Il tabarro / Suor Angelica / Gianni Schicchi",
       "components": [

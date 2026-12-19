@@ -2,6 +2,42 @@
   "schema_version": 1,
   "performances": [
     {
+      "id": "curated:auto-a7de2d1e5509e638:2025-10-17",
+      "starts_at": "2025-10-17T20:45:00+02:00",
+      "local_date": "2025-10-17",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.euritmus.com/pro25_rigoletto/"
+      ]
+    },
+    {
+      "id": "curated:auto-a7de2d1e5509e638:2025-10-19",
+      "starts_at": "2025-10-19T17:00:00+02:00",
+      "local_date": "2025-10-19",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.euritmus.com/pro25_rigoletto/"
+      ]
+    },
+    {
       "id": "curated:auto-7475e8c93d79a7a7:2025-11-01",
       "starts_at": "2025-11-01T20:15:00+01:00",
       "local_date": "2025-11-01",
@@ -8796,6 +8832,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/la-vita-nuda/"
+      ]
+    },
+    {
+      "id": "curated:auto-a07deab100a72ac5:2026-10-25",
+      "starts_at": "2026-10-25T17:00:00+01:00",
+      "local_date": "2026-10-25",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Le nozze di Figaro",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.euritmus.com/pro26_nozze/"
       ]
     },
     {
