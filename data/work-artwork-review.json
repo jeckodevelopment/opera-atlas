@@ -36,7 +36,10 @@
       "composer": "Alessandro Meacci",
       "status": "no_commons_match",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164"
+      "work_id": "oa-w-000164",
+      "publication_without_artwork": true,
+      "review_note": "Opera contemporanea verificata nel programma Euritmus; nessuna immagine autentica disponibile nella ricerca del 19 dicembre 2026. Pubblicare senza copertina fino a nuova verifica.",
+      "source_url": "https://www.euritmus.com/2756-2/"
     }
   ]
 }
