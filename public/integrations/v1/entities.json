@@ -26,6 +26,10 @@
       {
         "composer": "Alessandro Meacci",
         "work_id": "oa-w-000164"
+      },
+      {
+        "composer": "Paolo Coggiola",
+        "work_id": "oa-w-000165"
       }
     ]
   },
@@ -5312,6 +5316,17 @@
       "title": "La serva ladrona",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/la-serva-ladrona/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000165",
+      "image": null,
+      "subtitle": "Paolo Coggiola",
+      "title": "Caruso & the Girl",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/caruso-the-girl/"
     },
     {
       "aliases": [],
@@ -12427,6 +12442,72 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000421",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Gregorianum",
+      "title": "Il barbiere di Siviglia",
+      "type": "production",
+      "url": "https://opera.plus/atlas/milano/teatro-gregorianum/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000030"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000423",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Gregorianum",
+      "title": "La vedova allegra",
+      "type": "production",
+      "url": "https://opera.plus/atlas/milano/teatro-gregorianum/la-vedova-allegra/",
+      "work_ids": [
+        "oa-w-000094"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000424",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Gregorianum",
+      "title": "Die Zauberflöte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/milano/teatro-gregorianum/die-zauberflote/",
+      "work_ids": [
+        "oa-w-000056"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-s-000425",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Lirico Giorgio Gaber",
+      "title": "Caruso & the Girl",
+      "type": "production",
+      "url": "https://opera.plus/atlas/milano/teatro-lirico-giorgio-gaber/caruso-the-girl/",
+      "work_ids": [
+        "oa-w-000165"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13364,6 +13445,28 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000088",
+      "image": null,
+      "subtitle": "Milano",
+      "title": "Teatro Gregorianum",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/milano/teatro-gregorianum/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000090",
+      "image": null,
+      "subtitle": "Milano",
+      "title": "Teatro Lirico Giorgio Gaber",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/milano/teatro-lirico-giorgio-gaber/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13373,5 +13476,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "bf2bd2010999a6c27a872ebea829de20c8fe297a"
+  "source_revision": "356305737e131ae4458fa17ae30417c3942f5263"
 }
