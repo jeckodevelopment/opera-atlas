@@ -13484,8 +13484,41 @@
       "title": "Teatro PIME",
       "type": "theatre",
       "url": "https://opera.plus/atlas/milano/teatro-pime/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000091",
+      "image": null,
+      "subtitle": "Camogli",
+      "title": "Teatro Sociale di Camogli",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000092",
+      "image": null,
+      "subtitle": "Parma",
+      "title": "Teatro Farnese",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/parma/teatro-farnese/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000093",
+      "image": null,
+      "subtitle": "Roma",
+      "title": "Terme di Caracalla",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/roma/terme-di-caracalla/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "f6fdca2b7cd2e7ff20e3f9fbcc374d6123457014"
+  "source_revision": "4ad43e7e71054fb1a1ee3b5fb1a9004930737e50"
 }
