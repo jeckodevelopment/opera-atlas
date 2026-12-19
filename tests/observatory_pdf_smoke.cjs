@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {pdfBytes,summarize}=require("../observatory/report-pdf-manrope-v3.js");
+const {pdfBytes,summarize}=require("../observatory/report-pdf-manrope-v4.js");
 const row=(id,day,workId,work,composer,venueId,venue,city,region,stagingId)=>({
   id,date:day,year:day.slice(0,4),season:"2026-2027",region,city,venueId,venue,workId,work,composer,stagingId
 });
@@ -20,6 +20,7 @@ assert.equal(summary.counts.works,2);
 assert.equal(summary.counts.stagings,3);
 assert.equal(summary.months.reduce((a,b)=>a+b,0),4);
 assert.equal(summary.weekdays.reduce((a,b)=>a+b,0),4);
+assert.equal(summary.circulation.find(w=>w.title==="L'esecuzione").performances.size,3);
 assert.equal(summary.circulation.find(w=>w.title==="L'esecuzione").venues.size,2);
 assert.equal(summary.circulation.find(w=>w.title==="L'esecuzione").regions.size,2);
 assert.equal(summary.premieres.length,1);
@@ -82,3 +83,8 @@ const coverSource=Buffer.from(pdfBytes({...input,year:"2027",season:"2026-2027",
 for(const value of ["2027","2026-2027","Marche","2026-12-19","Dati aggiornati al"])assert.ok(coverSource.includes(value),value);
 const allCover=Buffer.from(pdfBytes({...input,year:"all",season:"all",region:"all"})).toString("latin1");
 for(const value of ["Tutti gli anni","Tutte le stagioni","Tutta Italia"])assert.ok(allCover.includes(value),value);
+
+assert.equal(result.circulation.find(w=>w.title==="Opera A").performances.size,2);
+assert.equal(result.circulation.find(w=>w.title==="Opera B").performances.size,1);
+assert.equal(result.circulation.find(w=>w.title==="Opera C").performances.size,1);
+assert.ok(validatePdf(input).includes("(RECITE)"));

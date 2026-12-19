@@ -63,7 +63,7 @@ async function realCatalog(){
  assert.ok(result.length>0&&result.every(r=>r.works.every(w=>w.id===rigoletto.id)));
 
  // Exercise the actual Observatory script against exactly the same feed.
- const pdf=require("../observatory/report-pdf-manrope-v3.js");
+ const pdf=require("../observatory/report-pdf-manrope-v4.js");
  const X=require("../observatory-explore/export.js");
  const elements=new Map();
  class Element{
@@ -95,6 +95,19 @@ async function realCatalog(){
   const report=pdf.summarize({rows:filtered,allRows:rows,year,season,region});
   assert.deepEqual(report.counts,{recite:totals.performances,venues:totals.venues,works:totals.works,stagings:totals.productions});
   assert.equal(report.months.reduce((a,b)=>a+b,0),totals.performances);
+  const table=get("circulation-rows").children;
+  for(const entry of table){
+   const row=entry.children;
+   if(row.length!==5)continue; // Empty-state row.
+   const [title,composer]=row[0].children.map(el=>el.textContent);
+   const ids=new Set(filtered.filter(r=>r.works.some(w=>w.title===title&&w.composer===composer)).map(r=>r.id));
+   assert.ok(ids.size>0);
+   assert.equal(row[1].textContent,nf.format(ids.size));
+  }
+  for(const item of report.circulation){
+   const expected=new Set(filtered.filter(r=>r.works.some(w=>w.title===item.title&&w.composer===item.composer)).map(r=>r.id));
+   assert.equal(item.performances.size,expected.size);
+  }
   return filtered;
  };
  for(const year of years)for(const region of regions)check(year,"all",region);
