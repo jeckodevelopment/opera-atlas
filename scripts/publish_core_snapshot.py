@@ -27,6 +27,7 @@ def publish_core(*, include_editorial: bool) -> None:
     print(f"Wrote {len(catalog['performances'])} reviewed recite", flush=True)
 
     blobs, manifest = v2._release_parts_from_graph(facts, graph)
+    v2.sync_review_date(facts, manifest)
     v2._publish_release(registry, blobs, manifest)
     print(json.dumps({"catalog_schema": 2, "reviewed_on": manifest["reviewed_on"],
                       "counts": {k: v["count"] for k, v in manifest["files"].items()}}),
