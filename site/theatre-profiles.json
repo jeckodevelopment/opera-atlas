@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-19",
+  "reviewed_on": "2026-12-20",
   "notes": "Schede editoriali basate su siti dei teatri e portali comunali; sede fisica distinta dal soggetto produttore.",
   "venues": {
     "Rho|Teatro Civico Roberto de Silva": {
@@ -1098,6 +1098,51 @@
       "photo_credit": "Alberto Panzani / Wikimedia Commons",
       "photo_license": "CC BY-SA 4.0",
       "photo_alt": "Facciata del Teatro Lirico Giorgio Gaber su via Larga a Milano",
+      "photo_status": "verified"
+    },
+    "Camogli|Teatro Sociale di Camogli": {
+      "city": "Camogli",
+      "name": "Teatro Sociale di Camogli",
+      "address": "Piazza Giacomo Matteotti 5",
+      "description": "Nel centro di Camogli, il Teatro Sociale ospita spettacoli e la programmazione lirica del Festival Spazio Musica.",
+      "website": "https://www.teatrosocialecamogli.it/",
+      "history": "Inaugurato il 30 settembre 1876, il teatro nacque per iniziativa di sessanta famiglie della borghesia marinara locale. Dopo una lunga chiusura, la Fondazione Teatro Sociale ha promosso il recupero della sala.",
+      "source": "https://www.teatrosocialecamogli.it/teatro/storia/",
+      "photo_file": "Camogli-teatro sociale-complesso (2026).jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Camogli-teatro_sociale-complesso_(2026).jpg",
+      "photo_credit": "Dapa19 — Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Teatro Sociale di Camogli",
+      "photo_status": "verified"
+    },
+    "Parma|Teatro Farnese": {
+      "city": "Parma",
+      "name": "Teatro Farnese",
+      "address": "Piazzale della Pilotta 15",
+      "description": "Nel Complesso Monumentale della Pilotta, il Teatro Farnese ospita anche appuntamenti di teatro musicale legati al Festival Verdi.",
+      "website": "https://complessopilotta.it/teatro-farnese/",
+      "history": "Costruito in legno nel primo Seicento per Ranuccio I Farnese, fu inaugurato nel 1628 con Mercurio e Marte, su musiche di Claudio Monteverdi. Danneggiato durante la guerra, è stato successivamente ricostruito.",
+      "source": "https://complessopilotta.it/teatro-farnese/",
+      "photo_file": "Teatro Farnese Parma 01.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Farnese_Parma_01.jpg",
+      "photo_credit": "FrDr — Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Interno del Teatro Farnese a Parma",
+      "photo_status": "verified"
+    },
+    "Roma|Terme di Caracalla": {
+      "city": "Roma",
+      "name": "Terme di Caracalla",
+      "address": "Viale delle Terme di Caracalla",
+      "description": "Il complesso archeologico delle Terme di Caracalla ha ospitato la stagione lirica estiva del Teatro dell’Opera di Roma.",
+      "website": "https://www.operaroma.it/",
+      "history": "Il teatro all’aperto nell’area delle terme romane nacque nel 1937. Dopo la sospensione del 1993, gli spettacoli ripresero nel 2001 con un diverso assetto scenico. La sede estiva va verificata per ciascuna edizione.",
+      "source": "https://www.operaroma.it/luoghi-terme-di-caracalla/",
+      "photo_file": "Terme di Caracalla.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Terme_di_Caracalla.jpg",
+      "photo_credit": "СССР — Wikimedia Commons",
+      "photo_license": "CC BY-SA 2.5 Canada",
+      "photo_alt": "Complesso archeologico delle Terme di Caracalla",
       "photo_status": "verified"
     }
   }
