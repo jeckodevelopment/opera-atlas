@@ -248,7 +248,7 @@ async function main(){
     });
     if(!blob || blob.type!=="application/pdf" || blob.size<1000)throw Error("Il report PDF generato non è valido.");
     const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="opera-plus-osservatorio-manrope-v2-"+(year==="all"?"tutti-gli-anni":year)+".pdf";
+    a.href=url;a.download="opera-plus-osservatorio-"+(year==="all"?"tutti-gli-anni":year)+".pdf";
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
    }catch(error){
