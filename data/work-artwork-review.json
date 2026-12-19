@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-19T13:32:23+00:00",
+      "checked_at": "2026-12-19T15:07:52+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -32,14 +32,11 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-19T13:32:30+00:00",
+      "checked_at": "2026-12-19T15:07:53+00:00",
       "composer": "Alessandro Meacci",
       "status": "no_commons_match",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164",
-      "publication_without_artwork": true,
-      "review_note": "Opera contemporanea verificata nel programma Euritmus; nessuna immagine autentica disponibile nella ricerca del 19 dicembre 2026. Pubblicare senza copertina fino a nuova verifica.",
-      "source_url": "https://www.euritmus.com/2756-2/"
+      "work_id": "oa-w-000164"
     }
   ]
 }
