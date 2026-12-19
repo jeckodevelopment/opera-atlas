@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T01:13:13+00:00",
+  "checked_at": "2026-12-19T01:34:21+00:00",
   "network_enabled": false,
   "last_network_run_at": "2026-12-19T01:10:20+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 162,
+  "total_works": 164,
   "covered_works": 161,
   "images_by_kind": {
     "archival_work_image": 122,
@@ -21,21 +21,47 @@
       "candidate_urls": [],
       "attempts": [],
       "status": "review_required"
+    },
+    {
+      "work_id": "oa-w-000163",
+      "candidate_urls": [
+        "https://www.euritmus.com/pro26_ekebu/"
+      ],
+      "attempts": [],
+      "status": "pending_source_review"
+    },
+    {
+      "work_id": "oa-w-000164",
+      "candidate_urls": [],
+      "attempts": [],
+      "status": "review_required"
     }
   ],
   "checked_pages": 0,
   "official_images": 15,
   "archival_images": 122,
   "editorial_fallbacks": 0,
-  "missing_images": 1,
+  "missing_images": 3,
   "missing_work_ids": [
-    "oa-w-000162"
+    "oa-w-000162",
+    "oa-w-000163",
+    "oa-w-000164"
   ],
   "missing_works": [
     {
       "work_id": "oa-w-000162",
       "title": "L'amor mio",
       "composer": "Cristian Carrara"
+    },
+    {
+      "work_id": "oa-w-000163",
+      "title": "I Cavalieri di Ekebù",
+      "composer": "Riccardo Zandonai"
+    },
+    {
+      "work_id": "oa-w-000164",
+      "title": "La serva ladrona",
+      "composer": "Alessandro Meacci"
     }
   ],
   "outcomes": []

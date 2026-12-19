@@ -130,15 +130,16 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
         "event_facts":[{"event_title":part["title"],"composer":part["composer"],
             "venue":"Teatro Rosmini","date":"2026-12-03",
             "starts_at":official_local_time("2026-12-03","20:30")} for part in rovereto_parts]}
-    if not any(x.get("source_url")==rovereto_url and x.get("status")=="needs_program_review" for x in rows):
-        rovereto=program_from_evidence(heading=rovereto_heading,source_key=rovereto_key,
-            source_url=rovereto_url,candidate={"source_key":rovereto_key,"official_url":rovereto_url},
-            detail=rovereto_detail,registry=registry,venue="Teatro Rosmini",
-            city="Rovereto",region="Trentino-Alto Adige")
-        for part in rovereto["components"]:
-            profile=reviewed_by_identity.get((normalized(part["title"]),normalized(part["composer"])))
-            if profile is not None:part["editorial"]=profile
-        items.append(rovereto)
+    # Replace the raw spelling "Giovan Battista" with the reviewed canonical credit.
+    rows=[x for x in rows if x.get("source_url")!=rovereto_url]
+    rovereto=program_from_evidence(heading=rovereto_heading,source_key=rovereto_key,
+        source_url=rovereto_url,candidate={"source_key":rovereto_key,"official_url":rovereto_url},
+        detail=rovereto_detail,registry=registry,venue="Teatro Rosmini",
+        city="Rovereto",region="Trentino-Alto Adige")
+    for part in rovereto["components"]:
+        profile=reviewed_by_identity.get((normalized(part["title"]),normalized(part["composer"])))
+        if profile is not None:part["editorial"]=profile
+    items.append(rovereto)
     program_ids={p["id"] for p in items}
     performances={r["id"] for p in items for r in p["performances"]}
     for item in sorted(rows,key=lambda x:x.get("candidate_id","")):

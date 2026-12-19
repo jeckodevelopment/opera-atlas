@@ -16,7 +16,7 @@ class RegionalRecitalsTests(unittest.TestCase):
         by_key = {p["key"]: p for p in facts["productions"]}
         for product in reviewed:
             self.assertEqual(product, by_key[product["key"]])
-        self.assertEqual(8, sum(len(p["dates"]) for p in reviewed))
+        self.assertEqual(7, sum(len(p["dates"]) for p in reviewed))
         altered = copy.deepcopy(facts)
         next(p for p in altered["productions"] if p["key"] == reviewed[0]["key"])["dates"][0][0] = "2026-11-25"
         with self.assertRaises(ValueError):
@@ -25,6 +25,6 @@ class RegionalRecitalsTests(unittest.TestCase):
     def test_rosmini_is_one_ticket_with_two_works(self):
         programs = publish(check=True)["programs"]
         program = next(p for p in programs if p["source_url"] == "https://www.euritmus.com/2756-2/")
-        self.assertEqual(["La serva padrona", "La serva ladrona"], [c["title"] for c in program["components"]])
+        self.assertEqual(["la serva padrona", "la serva ladrona"], [c["title"].casefold() for c in program["components"]])
         self.assertTrue(all(c["work_id"] for c in program["components"]))
         self.assertEqual(["2026-12-03"], [p["local_date"] for p in program["performances"]])

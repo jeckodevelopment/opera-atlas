@@ -10450,6 +10450,40 @@
       ]
     },
     {
+      "key": "auto-a07deab100a72ac5",
+      "title": "Le nozze di Figaro",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "source_url": "https://www.euritmus.com/pro26_nozze/",
+      "dates": [
+        [
+          "2026-10-25",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-a7de2d1e5509e638",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "source_url": "https://www.euritmus.com/pro25_rigoletto/",
+      "dates": [
+        [
+          "2025-10-17",
+          "20:45"
+        ],
+        [
+          "2025-10-19",
+          "17:00"
+        ]
+      ]
+    },
+    {
       "key": "fidenza-2026-simon-boccanegra",
       "title": "Simon Boccanegra",
       "composer": "Giuseppe Verdi",
@@ -10509,21 +10543,6 @@
         ],
         [
           "2026-04-26",
-          "17:00"
-        ]
-      ]
-    },
-    {
-      "key": "rovereto-2026-nozze",
-      "title": "Le nozze di Figaro",
-      "composer": "Wolfgang Amadeus Mozart",
-      "venue": "Teatro Zandonai",
-      "municipality": "Rovereto",
-      "region": "Trentino-Alto Adige",
-      "source_url": "https://www.euritmus.com/pro26_nozze/",
-      "dates": [
-        [
-          "2026-10-25",
           "17:00"
         ]
       ]
