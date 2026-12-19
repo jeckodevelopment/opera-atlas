@@ -80,7 +80,7 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual(21,r["official_2026_opera_lead_venue_count"])
         self.assertEqual(0,r["official_unpublished_opera_lead_count"])
         self.assertEqual(0,r["official_lead_venues_with_zero_published"])
-        self.assertEqual(7,r["zero_published_venue_count"])
+        self.assertEqual(11,r["zero_published_venue_count"])
         # These newly profiled theatres have verified 2027 dates only.
         zero={v["venue"] for v in r["venue_audit_priorities"]
               if v["audit_priority"]=="zero_published_acquired_calendar"}
