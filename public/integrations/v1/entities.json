@@ -13473,8 +13473,19 @@
       "title": "Teatro Rosmini",
       "type": "theatre",
       "url": "https://opera.plus/atlas/rovereto/teatro-rosmini/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000089",
+      "image": null,
+      "subtitle": "Milano",
+      "title": "Teatro PIME",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/milano/teatro-pime/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "acffff056c34a94457eb5d292cf6f724b2a2e63e"
+  "source_revision": "bd7f24b3cfd932ab10845a5674c0c21de060ce39"
 }
