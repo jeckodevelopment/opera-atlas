@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-19T18:03:43+00:00",
+      "checked_at": "2026-12-19T18:11:16+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -32,25 +32,21 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-19T18:03:44+00:00",
+      "checked_at": "2026-12-19T18:11:18+00:00",
       "composer": "Alessandro Meacci",
-      "status": "no_commons_match",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164",
-      "source_url": "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/",
-      "publication_without_artwork": true,
-      "review_note": "Identità confermata dalla fonte indicata. La ricerca Commons non ha restituito un'immagine attribuibile con certezza all'opera; pubblicare senza copertina fino alla selezione di un originale verificato."
+      "work_id": "oa-w-000164"
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-19T18:03:36+00:00",
+      "checked_at": "2026-12-19T18:11:09+00:00",
       "composer": "Paolo Coggiola",
-      "status": "no_commons_match",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "Caruso & the Girl",
-      "work_id": "oa-w-000165",
-      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
-      "publication_without_artwork": true,
-      "review_note": "Identità confermata dalla fonte indicata. La ricerca Commons non ha restituito un'immagine attribuibile con certezza all'opera; pubblicare senza copertina fino alla selezione di un originale verificato."
+      "work_id": "oa-w-000165"
     }
   ]
 }
