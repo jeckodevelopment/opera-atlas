@@ -18,7 +18,16 @@
       "total": 84,
       "with_image": 75
     },
-    "unresolved_composer_works": []
+    "unresolved_composer_works": [
+      {
+        "composer": "Riccardo Zandonai",
+        "work_id": "oa-w-000163"
+      },
+      {
+        "composer": "Alessandro Meacci",
+        "work_id": "oa-w-000164"
+      }
+    ]
   },
   "entities": [
     {
@@ -5284,6 +5293,28 @@
     },
     {
       "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000163",
+      "image": null,
+      "subtitle": "Riccardo Zandonai",
+      "title": "I Cavalieri di Ekebù",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/i-cavalieri-di-ekebu/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000164",
+      "image": null,
+      "subtitle": "Alessandro Meacci",
+      "title": "La serva ladrona",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-serva-ladrona/"
+    },
+    {
+      "aliases": [],
       "composer_ids": [
         "oa-c-000041"
       ],
@@ -5496,6 +5527,24 @@
       "work_ids": [
         "oa-w-000005",
         "oa-w-000006"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000084"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-3d07b1f2e9f578a3",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Rosmini",
+      "title": "La serva padrona / La serva ladrona",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-3d07b1f2e9f578a3/",
+      "work_ids": [
+        "oa-w-000161",
+        "oa-w-000164"
       ]
     },
     {
@@ -12261,6 +12310,123 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000414",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Zandonai",
+      "title": "Le nozze di Figaro",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/le-nozze-di-figaro/",
+      "work_ids": [
+        "oa-w-000045"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000415",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Zandonai",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000416",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Girolamo Magnani",
+      "title": "Simon Boccanegra",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fidenza/teatro-girolamo-magnani/simon-boccanegra/",
+      "work_ids": [
+        "oa-w-000075"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000417",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Girolamo Magnani",
+      "title": "Norma",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fidenza/teatro-girolamo-magnani/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000418",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Girolamo Magnani",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/fidenza/teatro-girolamo-magnani/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-s-000419",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Zandonai",
+      "title": "I Cavalieri di Ekebù",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/i-cavalieri-di-ekebu/",
+      "work_ids": [
+        "oa-w-000163"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000420",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale",
+      "title": "Così fan tutte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/citta-sant-angelo/teatro-comunale/cosi-fan-tutte/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13165,7 +13331,18 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
-      "id": "oa-vd-000084",
+      "id": "oa-v-000085",
+      "image": null,
+      "subtitle": "Rovereto",
+      "title": "Teatro Zandonai",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000086",
       "image": null,
       "subtitle": "Fidenza",
       "title": "Teatro Girolamo Magnani",
@@ -13176,12 +13353,12 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
-      "id": "oa-vd-000085",
+      "id": "oa-v-000087",
       "image": null,
-      "subtitle": "Rovereto",
-      "title": "Teatro Zandonai",
+      "subtitle": "Città Sant’Angelo",
+      "title": "Teatro Comunale",
       "type": "theatre",
-      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/"
+      "url": "https://opera.plus/atlas/citta-sant-angelo/teatro-comunale/"
     },
     {
       "aliases": [],
@@ -13193,19 +13370,8 @@
       "title": "Teatro Rosmini",
       "type": "theatre",
       "url": "https://opera.plus/atlas/rovereto/teatro-rosmini/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [],
-      "fallback_image": null,
-      "id": "oa-vd-000087",
-      "image": null,
-      "subtitle": "Città Sant’Angelo",
-      "title": "Teatro Comunale",
-      "type": "theatre",
-      "url": "https://opera.plus/atlas/citta-sant-angelo/teatro-comunale/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "b2da6bea5a12c48413a9f14b04246ef7b9671494"
+  "source_revision": "0766c01fab65eb1161e0f53fc271ab4e8bb0add2"
 }
