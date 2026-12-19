@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T13:31:11+00:00",
+  "checked_at": "2026-12-19T15:16:19+00:00",
   "scope": "national",
   "attempted": 17,
   "outcomes": [
@@ -16,19 +16,13 @@
     {
       "candidate_id": "oa-index-98ff0de986df5209df6e",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
       "candidate_id": "oa-index-c0df708a3593de1de239",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
@@ -52,10 +46,7 @@
     {
       "candidate_id": "oa-index-ed25f5f6346e030a3faa",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
@@ -96,16 +87,14 @@
     },
     {
       "candidate_id": "oa-index-3d07b1f2e9f578a36150",
-      "outcome": "verified_composite_program",
-      "rows": 2
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-40dc305f03a71a10611e",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
@@ -120,10 +109,7 @@
     {
       "candidate_id": "oa-index-6b8702fb7fc00654dcfb",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
@@ -147,12 +133,8 @@
     {
       "candidate_id": "oa-index-93b2a0ca0c48e926b1bc",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
