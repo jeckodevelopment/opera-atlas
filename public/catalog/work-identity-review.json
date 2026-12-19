@@ -17,53 +17,19 @@
         }
       ],
       "title": "I CAVALIERI DI EKEBÙ"
-    },
-    {
-      "candidate_ids": [
-        "oa-index-3d07b1f2e9f578a36150"
-      ],
-      "category": "new_work_candidate",
-      "composer": "Alessandro Meacci",
-      "exact_title_matches": [],
-      "possible_canonical_match": null,
-      "recite_observed": 1,
-      "sources": [
-        {
-          "source_key": "rovereto-rosmini-rolling-opera",
-          "url": "https://www.euritmus.com/2756-2/"
-        }
-      ],
-      "title": "LA SERVA LADRONA"
-    },
-    {
-      "candidate_ids": [
-        "oa-index-3d07b1f2e9f578a36150"
-      ],
-      "category": "new_work_candidate",
-      "composer": "Giovan Battista Pergolesi",
-      "exact_title_matches": [],
-      "possible_canonical_match": null,
-      "recite_observed": 1,
-      "sources": [
-        {
-          "source_key": "rovereto-rosmini-rolling-opera",
-          "url": "https://www.euritmus.com/2756-2/"
-        }
-      ],
-      "title": "LA SERVA PADRONA"
     }
   ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 20,
+    "candidates_checked": 1,
     "candidates_without_facts": 0,
-    "facts_examined": 58,
-    "facts_resolved": 54,
+    "facts_examined": 2,
+    "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 4,
-    "unmatched_groups": 3
+    "unmatched_facts": 2,
+    "unmatched_groups": 1
   },
   "truncated": false
 }
