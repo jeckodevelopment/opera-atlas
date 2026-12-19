@@ -79,7 +79,9 @@ class FerraraRollingSeasonTests(unittest.TestCase):
                          " - TEATRO COMUNALE DI FERRARA</p>",url=URL)
 
     def test_crossover_ballet_and_uncredited_new_work_never_get_times(self):
-        self.assertEqual(parse_known_recite(page(),url=URL,registry={"works":{}}),[])
+        self.assertEqual(len(parse_known_recite(page(),url=URL,registry={"works":{}})),2)
+        self.assertEqual(len(parse_known_recite(page(heading="NUOVA OPERA"),url=URL,
+                                                registry={"works":{}})),2)
         self.assertEqual(parse_known_recite(page(heading="MACBETH - Giorgio Rossi"),
                                             url=URL,registry=REGISTRY),[])
         for existing in ("ferrara-macbeth-opera-2026-27",
@@ -92,3 +94,4 @@ class FerraraRollingSeasonTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

@@ -91,13 +91,7 @@ class _Headings(HTMLParser):
 
 def parse_future_detail(html:str,*,url:str,season_start:int,
                         registry:dict|None):
-    """Future season: source-credited, known opera identities and exact recite.
-
-    Requires first-party event HTML already discovered via the official
-    season index. Unknown works remain for authority review, never guessed.
-    """
-    if not registry or not isinstance(registry.get("works"),dict):
-        raise ValueError("future Messina opera needs a canonical registry")
+    """Read source-credited identities and exact recite for future seasons."""
     headings=_Headings()
     headings.feed(html)
     if len(headings.headings)!=1 or not headings.headings[0]:
@@ -107,16 +101,9 @@ def parse_future_detail(html:str,*,url:str,season_start:int,
     head=text.split("Orario spettacoli e turni abbonati",1)[0]
     if head==text:
         raise ValueError("showtime section absent")
-    from opera_atlas.work_identity import resolve_work
-    recognized=[]
-    for composer in {w["composer"] for w in registry["works"].values()
-                     if isinstance(w,dict) and isinstance(w.get("composer"),str)}:
-        if (re.search(r"(?i)\bdi\s+"+re.escape(composer)+r"\b",head)
-                and resolve_work(registry,title,composer) is not None):
-            recognized.append(composer)
-    if len(recognized)!=1:
-        raise ValueError("unique title and explicit composer credit required")
-    composer=recognized[0]
+    from opera_atlas.credited_work import composer_credit, identity
+    composer=composer_credit(head,title=title)
+    title,composer=identity(title,composer,registry)
     block=re.search(r"(?i)\bOrario spettacoli e turni abbonati\b(.*?)\bDate spettacolo\b",
                     text,re.S)
     if not block:
@@ -138,3 +125,4 @@ def parse_future_detail(html:str,*,url:str,season_start:int,
             or len(times)!=len(rows) or len(set(rows))!=len(rows)):
         raise ValueError("future Messina showtimes incomplete or duplicate")
     return title,composer,VENUE,sorted(rows)
+

@@ -99,41 +99,27 @@ def parse_known_opera_program(html:str,*,url:str,source_key:str,
     manual/central review.
     """
     text,year,venue=season_context(html,url=url,source_key=source_key)
-    from opera_atlas.work_identity import resolve_work
-    works=registry.get("works",{}) if isinstance(registry,dict) else {}
-    if not isinstance(works,dict):
+    from opera_atlas.credited_work import programme_credits, identity
+    visible,pairs=programme_credits(html)
+    # Use the same normalized text for offsets and the season's date checks.
+    marker=visible.find(text[:80])
+    if marker<0:
         return []
-    rows=_date_rows(text,year)
+    # Historical text outside this season must not supply showtimes.
+    scoped=visible[marker:]
+    rows=_date_rows(scoped,year)
     evidence=[]
-    for work in works.values():
-        if not (isinstance(work,dict) and isinstance(work.get("title"),str)
-                and isinstance(work.get("composer"),str)):
+    for i,(title,composer,start_pos,end_pos) in enumerate(pairs):
+        pos=start_pos-marker
+        if pos<0:continue
+        previous=[r for r in rows if pos-270<=r[1]<=pos]
+        if len(previous)!=2 or len({r[2] for r in previous})!=2:
             continue
-        title,composer=work["title"],work["composer"]
-        # A title in a later synopsis or publicity mention must not become
-        # a programme entry without directly adjacent showtime and credit.
-        match=re.compile(r"(?i)(?<!\w)"+re.escape(title)+r"(?!\w)")
-        for hit in match.finditer(text):
-            before=text[max(0,hit.start()-270):hit.start()]
-            previous=[r for r in rows if hit.start()-270<=r[1]<=hit.start()]
-            # A standard theatre programme may have an educational preview;
-            # reject unclear groupings instead of silently making up recite.
-            if len(previous)!=2:
-                continue
-            credit=text[hit.end():hit.end()+250]
-            if not re.search(r"(?i)\bmusica\s+di\s+"+re.escape(composer)+r"\b",credit):
-                continue
-            if re.search(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b",
-                         before+" "+credit):
-                continue
-            resolved=resolve_work(registry,title,composer)
-            if resolved is None:
-                continue
-            dates=[(row[2],row[3]) for row in previous]
-            if len({x[0] for x in dates})!=2:
-                continue
-            for day,clock in dates:
-                evidence.append((resolved["title"],resolved["composer"],venue,
-                                 day,clock))
-    # Identical programme mentions are never double-counted.
+        stop=pairs[i+1][2] if i+1<len(pairs) else len(visible)
+        if re.search(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b",
+                     visible[start_pos: min(stop,end_pos+100)]):
+            continue
+        title,composer=identity(title,composer,registry)
+        for _,_,day,clock in previous:
+            evidence.append((title,composer,venue,day,clock))
     return sorted(set(evidence))

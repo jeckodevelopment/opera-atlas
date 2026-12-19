@@ -56,7 +56,7 @@ class PisaFutureCalendarTests(unittest.TestCase):
         self.assertEqual(evidence[0]["date"],"2028-03-08")
         self.assertTrue(evidence[0]["starts_at"].startswith("2028-03-08T20:30"))
     def test_unknown_or_mixed_show_never_published(self):
-        for html in (detail(composer="Giacomo Puccini"),
+        for html in (detail().replace("Musica di Giuseppe Verdi","Regia di Mario Rossi"),
                      detail(title="Il musical pop"),
                      detail(category="prosa"),
                      detail(year=2026),
@@ -67,8 +67,9 @@ class PisaFutureCalendarTests(unittest.TestCase):
                      detail().replace("Data: 8 Marzo 2028","Annullato Data: 8 Marzo 2028")):
             with self.subTest(html=html[:65]),self.assertRaises(ValueError):
                 parse_calendar_detail(html,url=EVENT,registry=REGISTRY)
-        with self.assertRaises(ValueError):
-            parse_calendar_detail(detail(),url=EVENT,registry={"works":{}})
+        self.assertEqual(parse_calendar_detail(detail(title="Una nuova opera",
+            composer="Mario Rossi"),url=EVENT,registry={"works":{}})[0][:2],
+            ("Una nuova opera","Mario Rossi"))
     def test_history_and_successor_remain_independent(self):
         config=copy.deepcopy(self.config)
         validate_config(config)
@@ -82,3 +83,4 @@ class PisaFutureCalendarTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

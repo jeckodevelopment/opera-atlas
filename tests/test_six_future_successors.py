@@ -133,8 +133,9 @@ class SixSuccessorContractTests(unittest.TestCase):
         key="modena-municipal-opera-2027-28"
         url=self.sources[key]["url"]
         html=programme("2027/2028","Modena","Teatro Comunale")
-        self.assertEqual(known_recite(key,url,html,{"works":{}}),[])
+        self.assertEqual(len(known_recite(key,url,html,{"works":{}})),1)
         self.assertEqual(known_recite(key,url,html.replace("ore 20:00","nel pomeriggio"),REGISTRY),[])
 
 if __name__=="__main__":
     unittest.main()
+

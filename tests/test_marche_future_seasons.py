@@ -76,10 +76,14 @@ class MarcheFutureSeasonTests(unittest.TestCase):
     def test_no_guessed_work_when_composer_not_source_credited(self):
         key,(url,venue,_)=next(iter(CASES.items()))
         html=page(venue)
-        for wrong in (html.replace("Giuseppe Verdi","Giacomo Puccini"),
-                      html.replace("La traviata","Una nuova opera sconosciuta")):
-            self.assertEqual(parse_known_opera_program(
-                wrong,url=url,source_key=key,registry=REGISTRY),[])
+        self.assertEqual(parse_known_opera_program(
+            html.replace("musica di Giuseppe Verdi","regia di Mario Rossi"),
+            url=url,source_key=key,registry=REGISTRY),[])
+        unknown=html.replace("La traviata","Una nuova opera")
+        rows=parse_known_opera_program(unknown,url=url,source_key=key,registry={"works":{}})
+        self.assertEqual(len(rows),2)
+        self.assertEqual(rows[0][:2],("Una nuova opera","Giuseppe Verdi"))
+
 
     def test_legacy_six_productions_stay_2026_bound(self):
         keys={x["key"] for x in self.config["sources"]}
@@ -89,3 +93,4 @@ class MarcheFutureSeasonTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
