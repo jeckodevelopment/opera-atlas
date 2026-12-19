@@ -36,7 +36,10 @@
       "composer": "Alessandro Meacci",
       "status": "no_commons_match",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164"
+      "work_id": "oa-w-000164",
+      "source_url": "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/",
+      "publication_without_artwork": true,
+      "review_note": "Identità confermata dalla fonte indicata. La ricerca Commons non ha restituito un'immagine attribuibile con certezza all'opera; pubblicare senza copertina fino alla selezione di un originale verificato."
     },
     {
       "candidates": [],
@@ -44,7 +47,10 @@
       "composer": "Paolo Coggiola",
       "status": "no_commons_match",
       "title": "Caruso & the Girl",
-      "work_id": "oa-w-000165"
+      "work_id": "oa-w-000165",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+      "publication_without_artwork": true,
+      "review_note": "Identità confermata dalla fonte indicata. La ricerca Commons non ha restituito un'immagine attribuibile con certezza all'opera; pubblicare senza copertina fino alla selezione di un originale verificato."
     }
   ]
 }
