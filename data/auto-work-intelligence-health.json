@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T18:01:48+00:00",
+  "checked_at": "2026-12-19T00:38:57+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -367,6 +367,13 @@
       "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
     },
     {
+      "candidate_id": "oa-index-32b900ccbb0a5bf4a331",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000010",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/evgenij-onegin"
+    },
+    {
       "candidate_id": "oa-index-354c5969c88c2a8c3339",
       "status": "already_catalogued",
       "work_id": "oa-w-000095",
@@ -647,6 +654,13 @@
       "official_url": "https://www.liricocagliari.it/evento/figlie-di-maggio/"
     },
     {
+      "candidate_id": "oa-index-651b1ee43bccf799263a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000003",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/edgar"
+    },
+    {
       "candidate_id": "oa-index-663c5bda82d136bbbdcc",
       "status": "already_catalogued",
       "work_id": "oa-w-000077",
@@ -876,6 +890,13 @@
       "work_id": "oa-w-000070",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/maria-stuarda/"
+    },
+    {
+      "candidate_id": "oa-index-860f12713eaf94e49a3f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000007",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme"
     },
     {
       "candidate_id": "oa-index-8676dac9bb2f419b8a63",
@@ -1263,6 +1284,13 @@
       "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/"
     },
     {
+      "candidate_id": "oa-index-b64b8d8619ae3b65dfb2",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000004",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome"
+    },
+    {
       "candidate_id": "oa-index-b67d637b2f593f6756c7",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -1373,6 +1401,13 @@
       "work_id": "oa-w-000056",
       "source_key": "sassari-de-carolis-opera-2026",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372"
+    },
+    {
+      "candidate_id": "oa-index-cdd31fc347130709c69a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/carmen"
     },
     {
       "candidate_id": "oa-index-cde049d5c057e0c050b2",
@@ -1648,6 +1683,13 @@
       "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/cenerentola"
     },
     {
+      "candidate_id": "oa-index-eed401ad542a59be4d65",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-traviata"
+    },
+    {
       "candidate_id": "oa-index-eedca6da108bd27e8d30",
       "status": "already_catalogued",
       "work_id": "oa-w-000062",
@@ -1660,6 +1702,13 @@
       "work_id": "oa-w-000025",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/nabucco-di-giuseppe-verdi-12-19-marzo/"
+    },
+    {
+      "candidate_id": "oa-index-f0289ce5fe16c5fe204b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000008",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris"
     },
     {
       "candidate_id": "oa-index-f2e706992e9fbbf83950",
