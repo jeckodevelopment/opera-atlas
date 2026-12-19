@@ -71,7 +71,7 @@
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
       "status": "needs_review",
       "first_seen": "2026-12-18T17:40:15+00:00",
-      "last_seen": "2026-12-18T22:17:53+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-03fa95f1d0382ffee131",
@@ -306,6 +306,14 @@
       "last_seen": "2026-11-20T23:23:42+00:00"
     },
     {
+      "id": "oa-index-11e9922c60ca4ef702c8",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/juditha-triumphans",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-12331785031cba8e278a",
       "source_key": "mantova-sociale-rolling-opera",
       "official_url": "https://www.teatrosocialemantova.it/it-it/affitta-il-teatro.aspx",
@@ -349,7 +357,7 @@
       "id": "oa-index-16181b2d47cf17dea1e4",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/lucrezia-borgia/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -538,6 +546,14 @@
       "last_seen": "2026-11-22T00:42:35+00:00"
     },
     {
+      "id": "oa-index-1ea7a59de024982eee33",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/lo-schiaccianoci",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-1eded048ae5a2c491b5e",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/oper-a-intro-19",
@@ -677,7 +693,7 @@
       "id": "oa-index-24979e668286aa66e398",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/norma/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -693,9 +709,9 @@
       "id": "oa-index-2583140715d654277a2b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-25a49d03498e16ccbf46",
@@ -848,6 +864,14 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T22:26:09+00:00",
       "last_seen": "2026-11-23T01:37:09+00:00"
+    },
+    {
+      "id": "oa-index-32b900ccbb0a5bf4a331",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/evgenij-onegin",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-34af45b22fceed456f7a",
@@ -1037,9 +1061,9 @@
       "id": "oa-index-3dd311e249392dc4b1e5",
       "source_key": "rete-marche-rolling-fano",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-3ecfe7d7bdd94b368b17",
@@ -1117,15 +1141,15 @@
       "id": "oa-index-41acaf1f090fbeedb4a7",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello-3/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-424f0996b47508273e69",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/il-cappello-di-paglia-di-firenze/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -1285,7 +1309,7 @@
       "id": "oa-index-535b054411d3b3c9ea01",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia-2/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2026-12-06T11:45:03+00:00"
     },
@@ -1333,9 +1357,9 @@
       "id": "oa-index-5792e49e85af54417734",
       "source_key": "rete-marche-rolling-ascoli",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-58413a3bbbee689b82bc",
@@ -1381,17 +1405,17 @@
       "id": "oa-index-5957ac7d6a8b0d34cb4b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "official_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T00:27:03+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-59b4a6e5b8f0087fd73d",
@@ -1453,9 +1477,9 @@
       "id": "oa-index-5d1a527520f2e599f5b0",
       "source_key": "rete-marche-rolling-fermo",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-5d418650c96075ff3ff4",
@@ -1618,6 +1642,14 @@
       "last_seen": "2026-12-07T15:19:23+00:00"
     },
     {
+      "id": "oa-index-651b1ee43bccf799263a",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/edgar",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-663c5bda82d136bbbdcc",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/il-gobbo-del-califfo-casavola-21-24-maggio/",
@@ -1698,6 +1730,14 @@
       "last_seen": "2026-11-21T22:34:11+00:00"
     },
     {
+      "id": "oa-index-6ad74386237b1ca2cd1c",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/roberto-bolle-and-friends",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-6ae3cb7b4d77a89231d0",
       "source_key": "taormina-arte-rolling-opera",
       "official_url": "https://festivaltaorminarte.it/evento/roberta-torre-masterclass/",
@@ -1757,9 +1797,9 @@
       "id": "oa-index-70313ef8895b42a91a5b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-71feb2c03e06415fa1c9",
@@ -1792,6 +1832,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-21T19:46:19+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
+    },
+    {
+      "id": "oa-index-739e6e6a5326eb8e7bbf",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/tokyo-ballet",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-743dd5f2381d26feece2",
@@ -1877,7 +1925,7 @@
       "id": "oa-index-795566dacc905fc5e7f2",
       "source_key": "teatro-grande-opera-2026",
       "official_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T12:00:43+00:00",
       "last_seen": "2026-11-28T16:18:48+00:00"
     },
@@ -1909,9 +1957,9 @@
       "id": "oa-index-7b6b273b4dfbfb8e9909",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-7c5094030a6e57d37a84",
@@ -2021,9 +2069,9 @@
       "id": "oa-index-8363522db558a0faf2d0",
       "source_key": "rete-marche-rolling-fermo",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-84e8ac0695f45f81567d",
@@ -2048,6 +2096,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-21T19:46:19+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
+    },
+    {
+      "id": "oa-index-860f12713eaf94e49a3f",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-86746cfadaad21a68f9a",
@@ -2149,9 +2205,9 @@
       "id": "oa-index-8b365c1813cc387d9297",
       "source_key": "rete-marche-rolling-fano",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-8b8963495db255b726e5",
@@ -2167,7 +2223,7 @@
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
       "status": "needs_review",
       "first_seen": "2026-12-18T17:40:15+00:00",
-      "last_seen": "2026-12-18T22:17:53+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-8bc8b40e1da92efab27d",
@@ -2306,6 +2362,14 @@
       "last_seen": "2026-11-22T12:32:18+00:00"
     },
     {
+      "id": "oa-index-93889f015769e89c3fac",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/pagliacci",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-93c5f576f90532fd4b77",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/carmina-burana/",
@@ -2429,7 +2493,7 @@
       "id": "oa-index-9871aa4f1201e959bf0b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2026-12-04T15:58:30+00:00"
     },
@@ -2653,9 +2717,9 @@
       "id": "oa-index-a4402559616047a0367b",
       "source_key": "savona-giocosa-rolling-opera",
       "official_url": "https://operagiocosa.it/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T17:52:01+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-a50d4128ef4b9605dc15",
@@ -2797,9 +2861,9 @@
       "id": "oa-index-adcaf50673c64d4d07c9",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/anna-a",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-28T00:07:24+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-addcc48a211cf5aea678",
@@ -2909,9 +2973,9 @@
       "id": "oa-index-b4aaa5341d6c996550c0",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T18:52:31+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-b4ae738f2728d4430578",
@@ -2920,6 +2984,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T20:57:27+00:00",
       "last_seen": "2026-11-23T08:06:00+00:00"
+    },
+    {
+      "id": "oa-index-b64b8d8619ae3b65dfb2",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-b67d637b2f593f6756c7",
@@ -3141,7 +3213,7 @@
       "id": "oa-index-c92159dc5d75c3f1caf8",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/cosi-fan-tutte/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -3149,9 +3221,9 @@
       "id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-cba6318304dc4958be8a",
@@ -3189,9 +3261,9 @@
       "id": "oa-index-cd6e3c395e6b5bbc1ff4",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello-2/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-cd84917faf717ff6c4ca",
@@ -3207,7 +3279,15 @@
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
       "status": "needs_review",
       "first_seen": "2026-12-18T17:40:15+00:00",
-      "last_seen": "2026-12-18T22:17:53+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
+      "id": "oa-index-cdd31fc347130709c69a",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/carmen",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-cde049d5c057e0c050b2",
@@ -3285,7 +3365,7 @@
       "id": "oa-index-d0724b9f69ef63abf375",
       "source_key": "sabbioneta-antica-rolling-opera",
       "official_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-12T23:07:29+00:00",
       "last_seen": "2026-12-12T23:07:29+00:00"
     },
@@ -3301,9 +3381,9 @@
       "id": "oa-index-d1c1b3127d4e683424be",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/aida/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-d23bf6d97c388939e0da",
@@ -3327,7 +3407,7 @@
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
       "status": "needs_review",
       "first_seen": "2026-12-18T17:40:15+00:00",
-      "last_seen": "2026-12-18T22:17:53+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-d30d8809ab9bf16b07b7",
@@ -3514,6 +3594,14 @@
       "last_seen": "2026-11-22T00:42:35+00:00"
     },
     {
+      "id": "oa-index-dd3b04056e92189b7405",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme-il-primo-amore",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
@@ -3541,9 +3629,9 @@
       "id": "oa-index-df2fab0c88c0e4ca68c2",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-18T21:27:35+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-df584882c5e7e377064c",
@@ -3613,9 +3701,17 @@
       "id": "oa-index-e0c88bff5883ca11cf6e",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
+      "id": "oa-index-e1a84870e1c700006e69",
+      "source_key": "rho-rolling-opera",
+      "official_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-e1bb2cc8491121303ddb",
@@ -3669,9 +3765,17 @@
       "id": "oa-index-e44f89c2a6d468342e8a",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
+      "id": "oa-index-e50fcc39941533e75c08",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/cavalleria-rusticana",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-e5301e900e7fefdfd2a5",
@@ -3685,9 +3789,9 @@
       "id": "oa-index-e53411d24e7f725d8bb9",
       "source_key": "rete-marche-rolling-ascoli",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-e559c661c59ed30ea597",
@@ -3741,9 +3845,9 @@
       "id": "oa-index-e831cbf742e2f848f44b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-e89b9abe4c2c6b6c247d",
@@ -3834,6 +3938,14 @@
       "last_seen": "2026-11-22T17:51:53+00:00"
     },
     {
+      "id": "oa-index-eed401ad542a59be4d65",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-traviata",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
       "id": "oa-index-eedca6da108bd27e8d30",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/il-trovatore-verdi-18-27-ottobre/",
@@ -3880,6 +3992,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-24T23:52:00+00:00",
       "last_seen": "2026-11-24T23:52:00+00:00"
+    },
+    {
+      "id": "oa-index-f0289ce5fe16c5fe204b",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-f08abe1f6518b001a598",
@@ -3949,7 +4069,7 @@
       "id": "oa-index-f3d0b1311d04c3e46c05",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/la-clemenza-di-tito",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T18:52:31+00:00",
       "last_seen": "2026-11-27T23:51:24+00:00"
     },
@@ -3957,9 +4077,9 @@
       "id": "oa-index-f4226333be6c3f44d995",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-18T21:53:30+00:00"
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-f437d2811434d3e312c2",
@@ -3997,7 +4117,7 @@
       "id": "oa-index-f74f890e392b92a8bd3b",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/turandot/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -4021,9 +4141,17 @@
       "id": "oa-index-f7ff40a261425be67b36",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/rigoletto/",
-      "status": "already_catalogued",
+      "status": "needs_review",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
+    },
+    {
+      "id": "oa-index-f80f2addaa6d1d07f36a",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-tragedie-de-carmen",
+      "status": "needs_review",
+      "first_seen": "2026-12-19T00:29:48+00:00",
+      "last_seen": "2026-12-19T00:29:48+00:00"
     },
     {
       "id": "oa-index-f8122a2cac3109445aaa",
