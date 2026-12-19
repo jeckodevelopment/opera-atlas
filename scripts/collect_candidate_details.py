@@ -631,17 +631,13 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
         venue,raw=parse_roma_detail(html,url=url,title=work["title"],
                                     composer=work["composer"])
     elif source_key=="teatro-grande-opera-2026":
-        from opera_atlas.brescia_detail_parser import Heading,parse_brescia_detail,canonical_text
-        heading=Heading()
-        heading.feed(html)
-        works=[w for w in registry.get("works",{}).values()
-               if canonical_text(heading.h1 or "")==
-                  canonical_text(w["title"]+" di "+w["composer"])]
-        if len(works)!=1:return []
-        work=works[0]
-        raw=parse_brescia_detail(html,url=url,title=work["title"],
-                                 composer=work["composer"])
+        from opera_atlas.brescia_detail_parser import parse_brescia_credited_detail
+        title,composer,raw=parse_brescia_credited_detail(
+            html,url=url,works=registry.get("works",{}))
         venue="Teatro Grande"
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in raw]
     elif source_key in ("carlo-felice-season-2026-27","donizetti-opera-2026","donizetti-opera-2027"):
         from opera_atlas.italian_detail_parser import parse_detail
         work=heading_work(html,registry)
@@ -1825,9 +1821,9 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     else:
                         reader=Heading()
                         reader.feed(page.html)
-                        credits=[
-                            {"title":"Cavalleria rusticana","composer":"Pietro Mascagni"},
-                            {"title":"Pagliacci","composer":"Ruggero Leoncavallo"}]
+                        credits=[{"title":title,"composer":composer}
+                                 for title,composer in dict.fromkeys(
+                                     (r["event_title"],r["composer"]) for r in rows)]
                         facts=[
                             {"event_title":r["event_title"],"composer":r["composer"],
                              "date":r["date"],

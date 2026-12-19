@@ -59,6 +59,11 @@ def parse_brescia_detail(html:str,*,url:str,title:str,composer:str):
 
 def ticket_dates(html:str,*,url:str,heading:str):
     parsed=urlsplit(url)
+    if (parsed.scheme!="https" or parsed.hostname!="teatrogrande.it"
+        or parsed.query or parsed.fragment or parsed.port is not None
+        or parsed.username or parsed.password
+        or not re.fullmatch(r"/it/stagioni/20\d{2}/[a-z0-9-]+",parsed.path)):
+        raise ValueError("untrusted Brescia ticket source")
     text=clean(html)
     # Delimit ticket cards before the actual work heading; this excludes
     # price tables and dated accessibility activities lower on the page.
@@ -86,6 +91,26 @@ def ticket_dates(html:str,*,url:str,heading:str):
     return sorted(found.items())
 
 
+def parse_brescia_credited_detail(html: str, *, url: str, works: dict):
+    """Read a single official heading and corroborate its music credit."""
+    heading=Heading()
+    heading.feed(html)
+    if not heading.h1 or " di " not in heading.h1:
+        raise ValueError("missing Brescia work heading")
+    title,composer=heading.h1.rsplit(" di ",1)
+    if "/" in title or "/" in composer:
+        raise ValueError("combined bill requires separate credits")
+    text=clean(html)
+    pos=text.find(heading.h1)
+    if pos<0 or not re.search(
+            r"(?i)\b(?:Parole\s+e\s+)?Musica\s+di\s+"+
+            re.escape(composer)+r"\b",text[pos+len(heading.h1):pos+1200]):
+        raise ValueError("missing Brescia independent composer credit")
+    from opera_atlas.credited_work import identity
+    title,composer=identity(title,composer,{"works":works})
+    return title,composer,ticket_dates(html,url=url,heading=heading.h1)
+
+
 DOUBLE_TITLE="Cavalleria Rusticana/Pagliacci"
 DOUBLE_COMPOSERS="Pietro Mascagni/Ruggero Leoncavallo"
 
@@ -100,32 +125,34 @@ def parse_brescia_double_bill(html:str,*,url:str,works:dict):
     if (parsed.scheme!="https" or parsed.hostname!="teatrogrande.it"
         or parsed.query or parsed.fragment or parsed.port is not None
         or parsed.username or parsed.password
-        or parsed.path!="/it/stagioni/2026/cavalleria-rusticana-pagliacci"):
+        or not re.fullmatch(r"/it/stagioni/20\d{2}/[a-z0-9-]+",parsed.path)):
         raise ValueError("untrusted Brescia double-bill URL")
     heading=Heading()
     heading.feed(html)
-    if canonical_text(heading.h1 or "")!=canonical_text(
-        DOUBLE_TITLE+" di "+DOUBLE_COMPOSERS):
-        raise ValueError("unverified double-bill title and composers")
+    if not heading.h1 or " di " not in heading.h1:
+        raise ValueError("missing double-bill heading")
+    titles,credits=heading.h1.rsplit(" di ",1)
+    titles=[x.strip() for x in titles.split("/")]
+    composers=[x.strip() for x in credits.split("/")]
+    if not 2<=len(titles)<=8 or len(titles)!=len(composers):
+        raise ValueError("ambiguous double-bill credits")
     text=clean(html)
-    # Both independently credited works must be documented on this same
-    # official page; combined slash title alone is insufficient.
-    if not re.search(r"(?i)\bCavalleria\s+Rusticana\s+"
-                     r"Melodramma\s+in\s+un\s+atto\b.{0,250}?"
-                     r"Musica\s+di\s+Pietro\s+Mascagni\b",text):
-        raise ValueError("Cavalleria independent work credit missing")
-    if not re.search(r"(?i)\bPagliacci\s+Dramma\s+in\s+un\s+prologo\b"
-                     r".{0,250}?Parole\s+e\s+musica\s+di\s+Ruggero\s+Leoncavallo\b",text):
-        raise ValueError("Pagliacci independent work credit missing")
-    identities=(("Cavalleria rusticana","Pietro Mascagni"),
-                ("Pagliacci","Ruggero Leoncavallo"))
     recognized=[]
-    for title,composer in identities:
-        matches=[w for w in works.values()
-                 if canonical_text(w["title"])==canonical_text(title)
-                 and canonical_text(w["composer"])==canonical_text(composer)]
-        if len(matches)!=1:raise ValueError("ambiguous canonical double-bill work")
-        recognized.append(matches[0])
+    from opera_atlas.credited_work import identity
+    seen=set()
+    for title,composer in zip(titles,composers):
+        # Each component must have its own genre and composer credit in
+        # the official description. A composite heading alone is insufficient.
+        pattern=(r"(?i)\b"+re.escape(title)+r"\s+"
+                 r"(?:Melodramma|Dramma|Opera|Commedia)\b.{0,250}?"
+                 r"(?:Parole\s+e\s+)?Musica\s+di\s+"+re.escape(composer)+r"\b")
+        if not re.search(pattern,text):
+            raise ValueError("independent work credit missing")
+        title,composer=identity(title,composer,{"works":works})
+        if (title,composer) in seen:
+            raise ValueError("duplicate Brescia work")
+        seen.add((title,composer))
+        recognized.append({"title":title,"composer":composer})
     dates=ticket_dates(html,url=url,heading=heading.h1)
     return [{"event_title":w["title"],"composer":w["composer"],
              "date":day,"clock":hour,"venue":"Teatro Grande"}
