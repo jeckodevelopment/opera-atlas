@@ -38,7 +38,11 @@ def build(source:dict, registry:dict)->dict:
             raise ValueError("missing theatre address: "+venue["id"])
         if not isinstance(venue.get("history"),str) or len(venue["history"].strip())<80:
             raise ValueError("missing theatre history: "+venue["id"])
-        if venue.get("photo_url") and venue["id"] in {"oa-vd-000086", "oa-vd-000087"}:
+        if venue.get("photo_url") and venue["id"] in {"oa-vd-000088", "oa-vd-000089"}:
+            reviewed = {"oa-vd-000088":["https://static.wixstatic.com/media/82264f_5063e391bb3447628056d9f977c2dacf~mv2.jpg","https://www.gregorianum.com/la-storia","Sala Gregorianum, fotografia pubblicata sul sito ufficiale","Diritti non specificati; sito ufficiale"],"oa-vd-000089":["https://centropime.org/wp-content/uploads/2023/08/affitto_sale_teatro.jpg","https://centropime.org/affitto-sale/","Centro PIME, fotografia della sala teatrale","Diritti non specificati; sito ufficiale"]}
+            if [venue.get(k) for k in ("photo_url", "photo_source_url", "photo_credit", "photo_license")] != reviewed[venue["id"]]:
+                raise ValueError("unverified Milan theatre photograph")
+        elif venue.get("photo_url") and venue["id"] in {"oa-vd-000086", "oa-vd-000087"}:
             reviewed = {
                 "oa-vd-000086": ("https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg", "https://www.teatrorosminirovereto.it/", "Teatro Rosmini, fotografia pubblicata sul sito ufficiale", "Diritti non specificati; immagine servita dal sito ufficiale"),
                 "oa-vd-000087": ("https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg", "https://visitcittasantangelo.it/luoghi/teatro-comunale/", "Visit Città Sant’Angelo, fotografia del Teatro Comunale", "Diritti non specificati; immagine servita dal portale turistico"),
