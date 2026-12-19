@@ -1,0 +1,210 @@
+"""Rolling, title-independent readers for three regional opera programmes.
+
+Index links are candidates only. Each detail must establish its venue, genre,
+credit and date. No titles or future seasons are maintained in this module.
+"""
+from datetime import date
+from html.parser import HTMLParser
+import re
+from urllib.parse import urljoin, urlsplit
+
+from opera_atlas.national_detail_parser import clean
+
+SOURCES = {
+    "fidenza-magnani-rolling-opera": (
+        "https://visitfidenza.it/events/category/teatro/opera/", "Fidenza",
+        ("Teatro Girolamo Magnani",)),
+    "rovereto-zandonai-rolling-opera": (
+        "https://www.euritmus.com/progetto-opera/", "Rovereto",
+        ("Teatro Zandonai",)),
+    "rovereto-rosmini-rolling-opera": (
+        "https://www.euritmus.com/progetto-opera/", "Rovereto", ("Teatro Rosmini",)),
+    "csa-music-rolling-opera": (
+        "https://visitcittasantangelo.it/eventi/", "Città Sant’Angelo",
+        ("Teatro Comunale",)),
+}
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(href)
+
+
+def eligible_detail(key, url):
+    if key not in SOURCES:
+        return False
+    u, base = urlsplit(url), urlsplit(SOURCES[key][0])
+    if (u.scheme != "https" or u.netloc != base.netloc or u.query or u.fragment):
+        return False
+    pattern = {
+        "fidenza-magnani-rolling-opera": r"/event/[a-z0-9-]+/",
+        "rovereto-zandonai-rolling-opera": r"/pro[0-9]{2}_[a-z0-9_]+/",
+        "rovereto-rosmini-rolling-opera": r"/pro[0-9]{2}_[a-z0-9_]+/",
+        "csa-music-rolling-opera": r"/evento/citta-santangelo-music-festival-20[0-9]{2}-20[0-9]{2}/",
+    }[key]
+    return bool(re.fullmatch(pattern, u.path))
+
+
+def extract_index(key, html, *, url, min_links=1):
+    if key not in SOURCES or url != SOURCES[key][0]:
+        raise ValueError("unapproved regional index")
+    reader = Links()
+    reader.feed(html)
+    links = sorted({target for href in reader.links
+                    if eligible_detail(key, target := urljoin(url, href))})
+    if key.startswith("rovereto-"):
+        links = [u for u in links if int(urlsplit(u).path[4:6]) >= date.today().year % 100 - 1]
+    if len(links) < min_links:
+        raise ValueError("regional programme links unavailable")
+    return links
+
+
+MONTHS = dict(zip(
+    "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
+    range(1, 13)))
+MONTH = "(?:" + "|".join(MONTHS) + ")"
+DAY = r"(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)"
+CLOCK = r"([01]?\d|2[0-3])[:.,]([0-5]\d)"
+
+
+class Paragraphs(HTMLParser):
+    """Preserve line boundaries in programme cards."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.paragraphs = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        if tag == "p":
+            self.current = [""]
+        elif tag == "br" and self.current is not None:
+            self.current.append("")
+    def handle_data(self, text):
+        if self.current is not None:
+            self.current[-1] += text
+    def handle_endtag(self, tag):
+        if tag == "p" and self.current is not None:
+            self.paragraphs.append([" ".join(x.split()) for x in self.current if x.strip()])
+            self.current = None
+
+
+def stamp(day, month, year, hour, minute):
+    return date(int(year), MONTHS[month.casefold()], int(day)).isoformat(), f"{int(hour):02}:{minute}"
+
+
+def parse_csa(html):
+    text = clean(html)
+    season = re.search(r"Stagione\s+(20\d\d)\s*/\s*(20\d\d)", text, re.I)
+    if not season or int(season[2]) != int(season[1]) + 1:
+        raise ValueError("missing CSA season")
+    parser = Paragraphs()
+    parser.feed(html)
+    rows = []
+    slot = re.compile(r"(?i)" + DAY + r"\s+(\d{1,2})\s+(" + MONTH + r")\s*//\s*" + CLOCK)
+    for lines in parser.paragraphs:
+        if "Opera lirica" not in lines or "Al Teatro Comunale" not in lines:
+            continue
+        i = lines.index("Opera lirica")
+        if i < 2 or i + 2 >= len(lines) or lines[i-1] != "Al Teatro Comunale":
+            continue
+        title, composer = lines[i+1:i+3]
+        if not title or not composer or re.search(r"(?i)scuol|famigl|anteprima|balletto", " ".join(lines)):
+            continue
+        matches = list(slot.finditer(" ".join(lines[:i-1])))
+        for m in matches:
+            # The programme is printed in chronological order across the
+            # named autumn-to-spring season. Require the initial dated
+            # event's full year as an independent season anchor.
+            anchor = re.search(r"\b\d{1,2}\s+dicembre\s*\(" + season[1] + r"\)", text, re.I)
+            # Some tourism cards carry the year in their event metadata.
+            # The first full ISO date anchors the printed season.
+            if not anchor and not re.search(r"\b" + season[1] + r"-12-\d\d\b", html):
+                raise ValueError("unanchored CSA season dates")
+            year = season[1] if MONTHS[m[2].casefold()] >= 9 else season[2]
+            day, clock = stamp(m[1], m[2], year, m[3], m[4])
+            rows.append((title, composer, "Teatro Comunale", day, clock))
+    return sorted(set(rows))
+
+
+def parse_rovereto(html):
+    text = clean(html)
+    # Euritmus labels each dated card with its actual venue and an explicit
+    # title/composer followed by the genre. Concerts and guides cannot match.
+    venues = r"Teatro (?:Zandonai|Rosmini) di Rovereto"
+    rows = []
+    slots = list(re.finditer(r"(?i)" + DAY + r"\s+(\d{1,2})\s+(" + MONTH +
+                              r")\s+(20\d\d)\s+ore\s+" + CLOCK, text))
+    for i, m in enumerate(slots):
+        block = text[m.end():slots[i+1].start() if i+1 < len(slots) else len(text)]
+        prefix = text[max(0, m.start()-45):m.start()]
+        if re.search(r"(?i)(?:per le scuole|anteprima|prova aperta)\s*$", prefix):
+            continue
+        block = re.split(r"(?i)\bINGRESSO\b", block, maxsplit=1)[0]
+        venue = re.match(r"(?i)\s*(" + venues + r")\s+(.+)", block)
+        if not venue or re.search(r"(?i)scuol|famigl|anteprima|prova aperta", block[:350]):
+            continue
+        body = venue[2]
+        # Two layouts: TITLE di COMPOSER Opera in ... or
+        # TITLE Opera buffa ... musica di COMPOSER.
+        direct = re.match(r"(?i)(.{2,140})\s+di\s+([A-Za-zÀ-ÿ’' .-]{4,90}?)"
+                          r"\s+Opera\s+in\s+", body)
+        if direct:
+            title, composer = direct[1].strip(), direct[2].strip()
+        else:
+            title_match = re.match(r"(?i)(.{2,140}?)\s+(?:Opera\s+(?:buffa|seria|lirica|in\s+\w+)|"
+                                   r"Dramma\s+(?:lirico|giocoso|per musica))\b", body)
+            credit = re.search(r"(?i)\bmusica\s+di\s+([A-Za-zÀ-ÿ’' .-]{4,90}?)"
+                               r"(?=\s*$|\s+Biglietti\b)", body)
+            if not title_match or not credit:
+                continue
+            title, composer = title_match[1].strip(), credit[1].strip()
+        day, clock = stamp(m[1], m[2], m[3], m[4], m[5])
+        rows.append((title, composer, venue[1].split(" di Rovereto")[0], day, clock))
+    return sorted(set(rows))
+
+
+def parse_fidenza(html, registry):
+    if "tribe_events_cat-opera" not in html:
+        raise ValueError("missing Fidenza opera category")
+    from scripts.collect_candidate_details import FirstHeading
+    heading = FirstHeading()
+    heading.feed(html)
+    match = re.fullmatch(r'[“"«](.+?)[”"»]\s+al Teatro Magnani di Fidenza', heading.first or "", re.I)
+    if not match:
+        raise ValueError("missing Fidenza work heading")
+    title = match[1].strip()
+    # Resolve an exact, unique canonical work identity; ambiguous or new
+    # titles require independent composer research before publication.
+    norm = lambda s: " ".join(s.casefold().replace("’", "'").split())
+    works = [w for w in registry.get("works", {}).values() if norm(w["title"]) == norm(title)]
+    if len(works) != 1:
+        raise ValueError("Fidenza composer requires independent verification")
+    text = clean(html)
+    rx = re.compile(r"(?i)" + DAY + r"\s+(\d{1,2})\s+(" + MONTH +
+                    r")\s+(20\d\d)\s+Ore\s+" + CLOCK +
+                    r"\s*[-–]\s*Teatro Girolamo Magnani di Fidenza\b")
+    matches = list(rx.finditer(text))
+    if len(matches) != 1:
+        raise ValueError("missing or ambiguous Fidenza public date")
+    m = matches[0]
+    day, clock = stamp(m[1], m[2], m[3], m[4], m[5])
+    return [(works[0]["title"], works[0]["composer"], "Teatro Girolamo Magnani", day, clock)]
+
+
+def parse_detail(key, url, html, registry):
+    if not eligible_detail(key, url):
+        raise ValueError("unapproved regional detail")
+    if key == "fidenza-magnani-rolling-opera":
+        rows = parse_fidenza(html, registry)
+    elif key.startswith("rovereto-"):
+        rows = [r for r in parse_rovereto(html) if r[2] in SOURCES[key][2]]
+    else:
+        rows = parse_csa(html)
+    if not rows or any(row[2] not in SOURCES[key][2] for row in rows):
+        raise ValueError("no verified public regional opera performances")
+    return rows
