@@ -691,6 +691,14 @@
       "source_url": "https://www.euritmus.com/pro26_ekebu/",
       "last_attempt": "2026-12-19",
       "reason": "no_suitable_official_poster"
+    },
+    "oa-w-000165|https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/": {
+      "retry_after": "2026-12-21",
+      "policy_version": 4,
+      "work_id": "oa-w-000165",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+      "last_attempt": "2026-12-19",
+      "reason": "no_suitable_official_poster"
     }
   }
 }
