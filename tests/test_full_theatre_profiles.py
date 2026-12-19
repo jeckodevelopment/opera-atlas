@@ -52,11 +52,11 @@ class FullTheatreProfileTests(unittest.TestCase):
         photos=[v for v in self.directory if v.get("photo_file")]
         pending=[v for v in self.directory if v.get("photo_status")=="review_pending"]
         self.assertEqual(pending,[])
-        self.assertEqual(len(photos),len(self.directory)-9)
+        self.assertEqual(len(photos),len(self.directory)-8)
         external=[v for v in self.directory if v.get("photo_url")]
         self.assertEqual({v["name"] for v in external},{"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
-                          "Teatro Rosmini","Teatro Comunale"})
+                          "Teatro Rosmini"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
         municipal=next(v for v in photos if v["name"]=="Teatro Nazionale")
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
@@ -69,7 +69,7 @@ class FullTheatreProfileTests(unittest.TestCase):
         self.assertEqual({v["name"] for v in without},
                          {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
-                          "Teatro Rosmini","Teatro Comunale"})
+                          "Teatro Rosmini"})
         self.assertEqual(next(v for v in without if v["name"]=="Teatro Politeama Greco")["photo_status"],"verified")
         self.assertEqual(next(v for v in without if v["name"]=="Teatro M° Tonino Pardo")["photo_status"],"verified")
         self.assertFalse(any(v["slug"]=="teatro-comunale-nouveau" for v in self.directory))
@@ -77,6 +77,16 @@ class FullTheatreProfileTests(unittest.TestCase):
                          {"Teatro Comunale di Bologna","Teatro Auditorium Manzoni"})
         self.assertNotEqual(next(v["photo_file"] for v in photos if v["name"]=="Arena di Verona"),
                             next(v["photo_file"] for v in photos if v["name"]=="Teatro Filarmonico"))
+
+    def test_archived_venue_photos_are_local_webp(self):
+        script=(SITE/"image-client.js").read_text(encoding="utf-8")
+        for number in ("071","084","085","086","087"):
+            name="oa-vd-000"+number+".webp"
+            data=(SITE/"assets/images/venues"/name).read_bytes()
+            self.assertEqual(data[:4],b"RIFF",name)
+            self.assertEqual(data[8:12],b"WEBP",name)
+        self.assertIn('verified_local_venue',script)
+        self.assertIn('LigaDue / Wikimedia Commons',script)
 
     def test_bolzano_studio_is_canonical_and_sanbapolis_has_renderable_photo(self):
         bolzano=[v for v in self.directory if v["city"]=="Bolzano"]
