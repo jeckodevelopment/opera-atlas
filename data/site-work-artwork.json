@@ -194,6 +194,15 @@
       "local_asset": "data/editorial-media/reviewed/la-serva-padrona.jpg",
       "local_sha256": "9bfad10c15cf850368e385820d1dae071501467df8efd8ffd043ecabd77d2fc2",
       "license_url": "https://commons.wikimedia.org/wiki/File:1930-Serva-padrona.jpg"
+    },
+    "oa-w-000163": {
+      "work_id": "oa-w-000163",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Riccardo_Zandonai_-_I_cavalieri_di_Ekeb%C3%B9_-_cover_of_the_libretto_-_Milan_1925.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Riccardo_Zandonai_-_I_cavalieri_di_Ekeb%C3%B9_-_cover_of_the_libretto_-_Milan_1925.png",
+      "alt": "Copertina storica del libretto di I cavalieri di Ekebù, Riccardo Zandonai, Milano 1925",
+      "credit": "Libretto di Arturo Rossato, Milano 1925, scansione Corago (Università di Bologna) via Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   }
 }
