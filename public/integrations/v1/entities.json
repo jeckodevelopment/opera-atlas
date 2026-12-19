@@ -12227,6 +12227,40 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000412",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Civico Roberto de Silva",
+      "title": "La bohème",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rho/teatro-civico-roberto-de-silva/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000413",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Civico Roberto de Silva",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rho/teatro-civico-roberto-de-silva/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13115,8 +13149,19 @@
       "title": "Teatro della Fortuna",
       "type": "theatre",
       "url": "https://opera.plus/atlas/fano/teatro-della-fortuna/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000084",
+      "image": null,
+      "subtitle": "Rho",
+      "title": "Teatro Civico Roberto de Silva",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rho/teatro-civico-roberto-de-silva/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "55dede15eea21690ccdd6509825d30380d2764ce"
+  "source_revision": "511ea062211d64ff02d10c495f5131a89752b4f7"
 }
