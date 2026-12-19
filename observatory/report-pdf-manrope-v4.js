@@ -174,8 +174,9 @@
     const grouped=new Map();
     for(const r of componentRows){
       if(!grouped.has(r.workId))grouped.set(r.workId,{
-        title:r.work,composer:r.composer,venues:new Set(),cities:new Set(),regions:new Set()});
+        title:r.work,composer:r.composer,performances:new Set(),venues:new Set(),cities:new Set(),regions:new Set()});
       const g=grouped.get(r.workId);
+      g.performances.add(r.id);
       g.venues.add(r.venueId);
       if(r.city && r.city!=="Non indicata")g.cities.add(JSON.stringify([r.region,r.city]));
       if(r.region&&r.region!=="Non indicata")g.regions.add(r.region);
@@ -353,21 +354,23 @@
     // 08 - circulation
     page(doc,"La circolazione delle opere",8,p=>{
       p.section("07 / CIRCOLAZIONE","La diffusione del repertorio",
-        "Numero di sedi, città e regioni differenti in cui ogni opera è presente nel campione.");
+        "Recite rilevate e numero di sedi, città e regioni differenti per ciascuna opera nel campione.");
       const y=209;
       p.rect(L,y,CW,33,NAVY);
       p.text("OPERA",L+11,y+10,9,"bold",WHITE);
-      p.text("SEDI",W-R-142,y+10,9,"bold",WHITE);
-      p.text("CITTÀ",W-R-98,y+10,9,"bold",WHITE);
-      p.text("REG.",W-R-44,y+10,9,"bold",WHITE);
+      p.text("RECITE",L+224,y+10,9,"bold",WHITE);
+      p.text("SEDI",L+296,y+10,9,"bold",WHITE);
+      p.text("CITTÀ",L+360,y+10,9,"bold",WHITE);
+      p.text("REG.",L+432,y+10,9,"bold",WHITE);
       s.circulation.slice(0,12).forEach((w,i)=>{
         const yy=y+34+i*38;
         if(i%2===0)p.rect(L,yy,CW,38,IVORY);
-        p.text(splitLines(w.title,269,10,1)[0]||"",L+10,yy+8,10,"bold",INK);
-        p.text(splitLines(w.composer,269,8,1)[0]||"",L+10,yy+22,8,"sans",MUTED);
-        p.text(String(w.venues.size),W-R-130,yy+12,10,"bold",BURGUNDY);
-        p.text(String(w.cities.size),W-R-85,yy+12,10,"bold",INK);
-        p.text(String(w.regions.size),W-R-32,yy+12,10,"bold",INK);
+        p.text(splitLines(w.title,205,10,1)[0]||"",L+10,yy+8,10,"bold",INK);
+        p.text(splitLines(w.composer,205,8,1)[0]||"",L+10,yy+22,8,"sans",MUTED);
+        p.text(num(w.performances.size),L+224,yy+12,10,"bold",BURGUNDY);
+        p.text(num(w.venues.size),L+296,yy+12,10,"bold",INK);
+        p.text(num(w.cities.size),L+360,yy+12,10,"bold",INK);
+        p.text(num(w.regions.size),L+432,yy+12,10,"bold",INK);
       });
       p.paragraph("Ogni opera è identificata dal suo ID canonico: repliche e fonti diverse nella stessa sede non aumentano la diffusione geografica.",
         L,721,CW,9,14,MUTED,4);
@@ -438,5 +441,5 @@
   async function create(input){
     return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
-  return {version:"manrope-3",create,pdfBytes,summarize};
+  return {version:"manrope-4",create,pdfBytes,summarize};
 });

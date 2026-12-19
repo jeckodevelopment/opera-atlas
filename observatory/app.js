@@ -101,9 +101,10 @@ function circulation(selected){
  const groups=new Map();
  for(const r of workRows(selected)){
   if(!groups.has(r.workId))groups.set(r.workId,{
-   work:r.work,composer:r.composer,venues:new Set(),cities:new Set(),regions:new Set()
+   work:r.work,composer:r.composer,performances:new Set(),venues:new Set(),cities:new Set(),regions:new Set()
   });
   const g=groups.get(r.workId);
+  g.performances.add(r.id);
   g.venues.add(r.venueId);
   if(r.city!=="Non indicata")g.cities.add(JSON.stringify([r.region,r.city]));
   if(r.region!=="Non indicata")g.regions.add(r.region);
@@ -114,7 +115,7 @@ function circulation(selected){
  const root=$("circulation-rows");root.replaceChildren();
  if(!ordered.length){
   const tr=document.createElement("tr"),td=document.createElement("td");
-  td.colSpan=4;td.textContent="Nessuna opera nel campione selezionato.";
+  td.colSpan=5;td.textContent="Nessuna opera nel campione selezionato.";
   tr.append(td);root.append(tr);return;
  }
  for(const item of ordered.slice(0,8)){
@@ -123,7 +124,7 @@ function circulation(selected){
   title.textContent=item.work;const composer=document.createElement("small");
   composer.textContent=item.composer;
   name.append(title,composer);tr.append(name);
-  for(const value of [item.venues.size,item.cities.size,item.regions.size]){
+  for(const value of [item.performances.size,item.venues.size,item.cities.size,item.regions.size]){
    const cell=document.createElement("td");
    cell.textContent=fmt.format(value);tr.append(cell);
   }
@@ -236,9 +237,9 @@ async function main(){
   populate();$("year").addEventListener("change",render);$("season").addEventListener("change",render);$("region").addEventListener("change",render);
   render();$("content").hidden=false;
   const pdfButton=$("report-pdf");
-  if(window.OperaPlusPdfReport?.version==="manrope-3")pdfButton.disabled=false;
+  if(window.OperaPlusPdfReport?.version==="manrope-4")pdfButton.disabled=false;
   pdfButton.addEventListener("click",async()=>{
-   if(window.OperaPlusPdfReport?.version!=="manrope-3" || !catalogue || pdfButton.disabled)return;
+   if(window.OperaPlusPdfReport?.version!=="manrope-4" || !catalogue || pdfButton.disabled)return;
    const year=$("year").value,season=$("season").value,region=$("region").value;
    const selected=selection(year,season,region);
    pdfButton.disabled=true;pdfButton.setAttribute("aria-busy","true");
