@@ -19,16 +19,6 @@ SOURCES={
 }
 MONTHS={"gennaio":1,"febbraio":2,"marzo":3,"aprile":4,"maggio":5,"giugno":6,
         "luglio":7,"agosto":8,"settembre":9,"ottobre":10,"novembre":11,"dicembre":12}
-WORKS={"nabucco":("Nabucco","Giuseppe Verdi"),
-       "la traviata":("La traviata","Giuseppe Verdi"),
-       "cavalleria rusticana":("Cavalleria rusticana","Pietro Mascagni"),
-       "pagliacci":("Pagliacci","Ruggero Leoncavallo"),
-       "carmen":("Carmen","Georges Bizet"),
-       "manon lescaut":("Manon Lescaut","Giacomo Puccini"),
-       "aida":("Aida","Giuseppe Verdi"),
-       "rigoletto":("Rigoletto","Giuseppe Verdi"),
-       "il trovatore":("Il trovatore","Giuseppe Verdi"),
-       "norma":("Norma","Vincenzo Bellini")}
 EXCLUDE=re.compile(r"\b(?:gala|galà|concerto|recital|aria|arie|omaggio|"
                    r"sinfonico|musical|balletto|danza|talk|film|jazz|pop)\b",re.I)
 # Explicitly observed informational pages, not performance detail links.
@@ -100,20 +90,23 @@ def extract_index(key:str,html:str,*,url:str,min_links:int=1)->list[str]:
         raise ValueError("Taormina official event links missing or index incomplete")
     return candidates
 
-def _work(text:str)->tuple[str,str]:
-    # Exact work mentions only; two different works require a compound event
-    # review, never silent selection of a work in a gala or double bill.
-    found=[(canonical,composer) for title,(canonical,composer) in WORKS.items()
-           if re.search(r"(?<!\w)"+re.escape(title)+r"(?!\w)",text,re.I)]
-    if len(found)!=1:raise ValueError("Taormina work title ambiguous or missing")
-    return found[0]
+def _composer(parts:list[str])->str:
+    # Only an explicitly labelled credit in the production block is evidence.
+    name=r"[A-ZÀ-Ž][A-Za-zÀ-ÿ'’.-]+(?:\s+[A-ZÀ-Ž][A-Za-zÀ-ÿ'’.-]+){1,5}"
+    credits=[m[1] for part in parts if (m:=re.fullmatch(r"(?i:(?:musica\s+di|compositore\s*:|di))\s+("+name+r")",part.strip()))]
+    unique=set(credits)
+    if len(unique)!=1:
+        raise ValueError("Taormina composer credit missing or ambiguous")
+    return unique.pop()
+
 
 def parse_detail(key:str,html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     if not eligible_detail(key,url):raise ValueError("unapproved Taormina event detail")
     reader=Reader();reader.feed(html)
     if not reader.h1:raise ValueError("Taormina production heading missing")
     title=" ".join(reader.h1).strip()
-    if EXCLUDE.search(title):raise ValueError("Taormina detail is a nonopera")
+    if EXCLUDE.search(title) or re.search(r"(?i)\s(?:e|and|/)\s",title):
+        raise ValueError("Taormina detail is a nonopera or composite bill")
     try:offset=reader.parts.index(reader.h1[0])
     except ValueError as exc:raise ValueError("Taormina detail section missing") from exc
     # Exclude global news links, featured articles and related-event cards.
@@ -125,7 +118,7 @@ def parse_detail(key:str,html:str,*,url:str)->tuple[str,str,str,list[tuple[str,s
         raise ValueError("Taormina detail does not independently verify opera genre")
     if not VENUE.search(primary):
         raise ValueError("Taormina event is not at the Teatro Antico")
-    work,composer=_work(title)
+    work,composer=title,_composer(reader.parts[offset:offset+75])
     # Composer must be independently credited, not inferred solely from title.
     if not re.search(r"\b(?:di|musica\s+di|compositore\s*:)\s+"+
                      re.escape(composer)+r"\b",primary,re.I):
@@ -139,3 +132,4 @@ def parse_detail(key:str,html:str,*,url:str)->tuple[str,str,str,list[tuple[str,s
         except ValueError as exc:raise ValueError("invalid Taormina official date") from exc
     if not rows or len(rows)>20:raise ValueError("Taormina official local recitals not verified")
     return work,composer,"Teatro Antico di Taormina",sorted(rows)
+

@@ -93,6 +93,26 @@ def extract_index(html:str,*,url:str=INDEX,min_links:int=1)->list[str]:
         raise ValueError("Cosenza ticketing listing has no verified event links")
     return urls
 
+def _source_identity(title:str,block:str)->tuple[str,str]:
+    """Read an unfamiliar work from its own labelled credit and genre."""
+    if not 2<=len(title)<=150 or NONOPERA.search(title):
+        raise ValueError("invalid Cosenza opera heading")
+    genre=r"\b(?:opera\s+(?:buffa|seria|lirica|in\s+\w+\s+atti)|melodramma|dramma\s+(?:lirico|per\s+musica)|atto\s+unico\s+su\s+libretto)\b"
+    if not re.search(genre,block,re.I):
+        raise ValueError("Cosenza lyric genre not independently credited")
+    name=r"[A-ZÀ-Ž][A-Za-zÀ-ÿ'’.-]+(?:\s+[A-ZÀ-Ž][A-Za-zÀ-ÿ'’.-]+){1,5}"
+    credit_block=re.split(genre,block,maxsplit=1,flags=re.I)[0]
+    credit_block=re.sub(re.escape(title)," ",credit_block,flags=re.I)
+    credits=re.findall(r"(?i:\b(?:musica\s+di|di))\s+("+name+r")",credit_block)
+    credits={c.strip() for c in credits}
+    if len(credits)!=1:
+        raise ValueError("Cosenza composer not independently credited")
+    composer=credits.pop()
+    def display(value):
+        return value.title() if value.isupper() else value
+    return display(title),display(composer)
+
+
 def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     if not eligible_detail(url):raise ValueError("unapproved Cosenza ticket event")
     path=urlsplit(url).path
@@ -101,27 +121,31 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     # treat a future "Figaro" event as an opera if title/genre is absent.
     matches=[(prefix,details) for prefix,details in WORKS.items()
              if slug==prefix or slug.startswith(prefix+"-20")]
-    if len(matches)!=1:raise ValueError("Cosenza event is not a verified opera")
-    _,(canonical,composer,credit,genre)=matches[0]
+    legacy=matches[0][1] if len(matches)==1 else None
     reader=Reader();reader.feed(html)
     if len(reader.title)!=1:raise ValueError("Cosenza official ticket heading missing")
     heading=reader.title[0]
     if NONOPERA.search(heading):raise ValueError("non-operatic Cosenza show")
-    expected=re.sub(r"[- ]"," ",canonical).casefold()
-    normalized=re.sub(r"[- ]"," ",heading).casefold()
-    if expected not in normalized and not (canonical=="La mère coupable" and "la mère coupable" in normalized):
-        # The seller omits "Il" in "BARBIERE DI SIVIGLIA".
-        if not (canonical=="Il barbiere di Siviglia" and "barbiere di siviglia" in normalized):
-            raise ValueError("ticket title not matched to opera")
-    try:start=reader.parts.index(reader.title[0])
+    try:start=reader.parts.index(heading)
     except ValueError as ex:raise ValueError("Cosenza event content missing") from ex
     body=" ".join(reader.parts[start:start+95]).split("Settori e Prezzi",1)[0]
     if not VENUE.search(body[:600]):
         raise ValueError("Cosenza production is at another venue")
-    if not re.search(genre,body[:1500],re.I):
-        raise ValueError("Cosenza lyric genre not independently credited")
-    if not re.search(credit,body[:1500],re.I):
-        raise ValueError("Cosenza composer not independently credited")
+    if legacy:
+        canonical,composer,credit,genre=legacy
+        expected=re.sub(r"[- ]"," ",canonical).casefold()
+        normalized=re.sub(r"[- ]"," ",heading).casefold()
+        if expected not in normalized and not (
+            canonical=="Il barbiere di Siviglia" and "barbiere di siviglia" in normalized
+        ):
+            raise ValueError("ticket title not matched to opera")
+        if not re.search(genre,body[:1500],re.I):
+            raise ValueError("Cosenza lyric genre not independently credited")
+        if not re.search(credit,body[:1500],re.I):
+            raise ValueError("Cosenza composer not independently credited")
+    else:
+        title=re.sub(r"\s*[-–]\s*Cosenza\s*$","",heading,flags=re.I).strip()
+        canonical,composer=_source_identity(title,body[:1500])
     # The full local clock line is before the venue and production title.
     date_header=body.split("Teatro A.Rendano",1)[0]
     # The ticket page appends a separately advertised general rehearsal
@@ -180,16 +204,19 @@ def parse_season_summary(html:str,*,url:str)->list[tuple[str,str,str,list[tuple[
             short=slug.replace("-"," ").removeprefix("il ")
             if re.search(r"(?<!\w)"+re.escape(short)+r"(?!\w)",normalized_title,re.I):
                 matching.append((slug,canonical,composer,credit,genre))
-        if len(matching)!=1:
-            continue
-        slug,canonical,composer,credit,genre=matching[0]
         next_boundary=next((n for n in range(i+1,len(parts))
                             if VENUE.search(parts[n])),len(parts))
         segment=" ".join(parts[i+1:min(next_boundary,i+28)])
-        if not re.search(genre,segment,re.I):
-            continue
-        if not re.search(credit,segment,re.I):
-            continue
+        if len(matching)==1:
+            slug,canonical,composer,credit,genre=matching[0]
+            if not re.search(genre,segment,re.I) or not re.search(credit,segment,re.I):
+                continue
+        else:
+            title=re.split(r"\s+(?:musica di|di)\s+(?=[A-ZÀ-Ž]{2,}\b)",first_title,maxsplit=1)[0]
+            try:
+                canonical,composer=_source_identity(title,segment)
+            except ValueError:
+                continue
         # The date/hour tokens are independently published immediately
         # before this verified venue block. The single-event parser expects
         # a different Joomla layout, so parse these same explicit facts here.
@@ -213,3 +240,4 @@ def parse_season_summary(html:str,*,url:str)->list[tuple[str,str,str,list[tuple[
     if not events or len({row[0] for row in events})!=len(events):
         raise ValueError("Cosenza season opera blocks absent or ambiguous")
     return sorted(events,key=lambda row:row[0])
+
