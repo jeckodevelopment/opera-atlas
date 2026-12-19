@@ -381,7 +381,22 @@
     "rete-marche-rolling-ascoli": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "fidenza-magnani-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "rovereto-zandonai-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "rovereto-rosmini-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "csa-music-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
-
