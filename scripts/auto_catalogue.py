@@ -235,8 +235,7 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
                 or not 45<=len(seed["synopsis"].strip())<=300):
             raise ValueError("invalid or duplicate source-grounded work seed")
         seeds[(key,url)]=seed
-    known={(entry.get("source_key"),entry.get("source_url"))
-           for entry in intelligence.get("works",[])}
+    known={entry.get("candidate_id") for entry in intelligence.get("works",[])}
     candidates_by_id={x["id"]:x for x in candidates.get("candidates",[])
                       if x.get("status")=="needs_review"}
     results=copy.deepcopy(intelligence.get("works",[]))
@@ -302,6 +301,10 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
                                             ("2026-12-05","18:00")}:
             continue
         seed=seeds.get((key,url))
+        if record.get("parent_candidate_id") and seed and (
+            normalized(seed["title"])!=normalized(title) or
+            normalized(seed["composer"])!=normalized(composer)):
+            seed=None
         if seed and (normalized(seed["title"])!=normalized(title)
                      or normalized(seed["composer"])!=normalized(composer)):
             # Strict callers (including security tests) must still fail closed.
@@ -326,9 +329,10 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
         # an incomplete editorial record. Reconcile its *exact official URL*
         # and credited identity before the publication transaction, instead
         # of skipping source-verified material merely because it was researched.
-        if (key,url) in known:
+        if record["candidate_id"] in known:
             matching=[work for work in results
-                      if work.get("source_key")==key and work.get("source_url")==url]
+                      if work.get("candidate_id")==record["candidate_id"]
+                      and work.get("source_key")==key and work.get("source_url")==url]
             if seed and len(matching)==1 and (
                     normalized(matching[0].get("title",""))==normalized(title)
                     and normalized(matching[0].get("composer",""))==normalized(composer)):
@@ -344,7 +348,7 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
                         "title":title,"composer":composer,"synopsis":summary,
                         "history":seed["history"] if seed else None,
                         "official_authority_url":url})
-        known.add((key,url))
+        known.add(record["candidate_id"])
     return {"schema_version":1,"works":results}
 
 # These two source labels identify internal rooms of the same building.
@@ -1516,8 +1520,6 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
             continue
         # The canonical work route must remain unique; no title-based
         # overwrites and no guessing which composer an old URL identifies.
-        staging_key="auto-"+hashlib.sha256((source_key+"|"+url).encode()).hexdigest()[:16]
-        if staging_key in next_registry["stagings"]:continue
         canonical_venue=ensure_venue(next_registry,city,venue,canonical_venue)
         # Reserved program-only identities hold immutable IDs even before
         # their first standalone staging; never allocate a colliding ID.
@@ -1530,6 +1532,11 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
                          or reserved.get("composer")!=composer):
             raise ValueError("reserved canonical work identity mismatch")
         work_id=reserved["id"] if reserved else next_id(occupied,"oa-w-")
+        stage_identity=source_key+"|"+url
+        if candidate.get("parent_candidate_id") or source_key in _MULTI_WORK_SEASONS or source_key=="savona-giocosa-rolling-opera":
+            stage_identity+="|"+work_id
+        staging_key="auto-"+hashlib.sha256(stage_identity.encode()).hexdigest()[:16]
+        if staging_key in next_registry["stagings"]:continue
         stage_id=next_staging_id(next_registry)
         next_registry["works"][work_key]={
             "id":work_id,"slug":slug,"title":title,"composer":composer,
@@ -1762,18 +1769,20 @@ def main():
     report["new_recite"]+=calendar["new_recite"]
     report["auto_skipped"]+=calendar["auto_skipped"]
     from scripts.publish_work_editorial import EDITORIAL, build_editorial
+    from scripts.work_candidates import expand_work_candidates
+    work_candidates,work_evidence=expand_work_candidates(candidates,evidence)
     identity_quarantine=[]
     intelligence=official_identity_candidates(
-        evidence,candidates,intelligence,quarantine=identity_quarantine)
+        work_evidence,work_candidates,intelligence,quarantine=identity_quarantine)
     # Previously identified works should not wait for a second remote lookup
     # when their source-attributed synopsis, history and archival art exist.
-    intelligence=complete_cached_verified_work_cards(intelligence,evidence)
+    intelligence=complete_cached_verified_work_cards(intelligence,work_evidence)
     editorial=json.loads(EDITORIAL.read_text(encoding="utf-8"))
     from scripts.publish_work_editorial import HISTORY, validate_history
     historical=json.loads(HISTORY.read_text(encoding="utf-8"))
     prior_to_new_work_publication=next_facts
     next_facts,next_registry,urls,next_editorial,next_history,newworks=promote_new_works(
-        next_facts,next_registry,evidence,candidates,intelligence,editorial,urls,
+        next_facts,next_registry,work_evidence,work_candidates,intelligence,editorial,urls,
         today=date.today(),history=historical,require_editorial=True)
     report=remove_retries_for_published_works(
         report,candidates,prior_to_new_work_publication,next_facts)
