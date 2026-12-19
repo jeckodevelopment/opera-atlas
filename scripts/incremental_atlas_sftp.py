@@ -13,7 +13,7 @@ import uuid
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from scripts.deploy_atlas import FILES, SANBAPOLIS_ASSET, PUBLIC_URL
+from scripts.deploy_atlas import FILES, SANBAPOLIS_ASSET, VENUE_ASSETS, PUBLIC_URL
 from scripts.prerender_atlas import validated_route
 
 MANIFEST = ".atlas-release-manifest.json"
@@ -26,7 +26,7 @@ DIGEST = re.compile(r"[0-9a-f]{64}")
 def owned(path):
     if not isinstance(path, str):
         return False
-    if path in FILES or path == SANBAPOLIS_ASSET or MEDIA.fullmatch(path):
+    if path in FILES or path == SANBAPOLIS_ASSET or path in VENUE_ASSETS or MEDIA.fullmatch(path):
         return True
     if not path.endswith("/index.html") or path.startswith("/"):
         return False
@@ -41,7 +41,7 @@ def digest(data):
 
 
 def release(folder, generated):
-    names = set(FILES) | {SANBAPOLIS_ASSET} | set(generated)
+    names = set(FILES) | {SANBAPOLIS_ASSET} | set(VENUE_ASSETS) | set(generated)
     media = folder / "assets/images/media"
     if media.is_symlink():
         raise ValueError("Unsafe media directory")

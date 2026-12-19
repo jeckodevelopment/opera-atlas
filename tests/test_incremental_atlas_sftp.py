@@ -47,6 +47,9 @@ class IncrementalDeployTests(unittest.TestCase):
         self.sftp = FakeSFTP(self.server)
         self.sftp.mkdir("/atlas")
         self.patch = patch.object(m, "FILES", {"index.html", "app.js"})
+        self.venue_patch = patch.object(m, "VENUE_ASSETS", set())
+        self.venue_patch.start()
+        self.addCleanup(self.venue_patch.stop)
         self.patch.start()
         self.addCleanup(self.patch.stop)
         self.write("index.html", b"index")
@@ -80,6 +83,13 @@ class IncrementalDeployTests(unittest.TestCase):
         self.assertEqual(self.run_deploy()["uploaded"], 5)
         self.write("app.js", b"new")
         self.assertEqual(self.run_deploy()["uploaded"], 1)
+    def test_reviewed_venue_asset_is_published(self):
+        name = "assets/images/venues/oa-vd-000071.webp"
+        self.write(name, b"RIFFtestWEBP")
+        with patch.object(m, "VENUE_ASSETS", {name}):
+            self.assertTrue(m.owned(name))
+            self.assertEqual(self.run_deploy()["uploaded"], 5)
+            self.assertEqual(self.sftp.path("/atlas/" + name).read_bytes(), b"RIFFtestWEBP")
     def test_interrupted_verification_recovery(self):
         self.run_deploy()
         self.write("app.js", b"changed")
