@@ -24,19 +24,17 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-19T16:50:55+00:00",
+      "checked_at": "2026-12-19T16:57:25+00:00",
       "composer": "Cristian Carrara",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "review_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-19T16:51:02+00:00",
+      "checked_at": "2026-12-19T16:57:25+00:00",
       "composer": "Alessandro Meacci",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "no_commons_match",
       "title": "La serva ladrona",
       "work_id": "oa-w-000164"
     }
