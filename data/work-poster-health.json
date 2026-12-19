@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T01:40:33+00:00",
+  "checked_at": "2026-12-19T01:41:52+00:00",
   "network_enabled": true,
-  "last_network_run_at": "2026-12-19T01:40:33+00:00",
-  "last_network_checked_pages": 1,
+  "last_network_run_at": "2026-12-19T01:41:52+00:00",
+  "last_network_checked_pages": 0,
   "total_works": 164,
   "covered_works": 161,
   "images_by_kind": {
@@ -46,7 +46,7 @@
       "status": "review_required"
     }
   ],
-  "checked_pages": 1,
+  "checked_pages": 0,
   "official_images": 15,
   "archival_images": 122,
   "editorial_fallbacks": 0,
@@ -73,12 +73,5 @@
       "composer": "Alessandro Meacci"
     }
   ],
-  "outcomes": [
-    {
-      "slug": "i-cavalieri-di-ekebu",
-      "work_id": "oa-w-000163",
-      "source_url": "https://www.euritmus.com/pro26_ekebu/",
-      "status": "no_suitable_official_poster"
-    }
-  ]
+  "outcomes": []
 }
