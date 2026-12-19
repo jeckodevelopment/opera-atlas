@@ -3,13 +3,6 @@
   "policy": "Conditional owner-authorized monitoring of explicitly listed official season indexes; fresh robots permission required for each retrieval. Factual production links only, no inference of composers or performance dates.",
   "sources": [
     {
-      "key": "rho-rolling-opera",
-      "url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
-      "official_url": "https://www.teatrocivicorho.com/",
-      "access_status": "approved",
-      "min_links": 1
-    },
-    {
       "key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/",
       "url": "https://www.teatroallascala.org/it/stagione/2026-2027/index.html",
@@ -657,6 +650,13 @@
       "key": "rete-marche-rolling-ascoli",
       "url": "https://www.fondazioneliricamarche.it/",
       "official_url": "https://www.fondazioneliricamarche.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "rho-rolling-opera",
+      "url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "official_url": "https://www.teatrocivicorho.com/",
       "access_status": "approved",
       "min_links": 1
     }

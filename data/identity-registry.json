@@ -1693,6 +1693,22 @@
     }
   },
   "stagings": {
+  "rho-2026-boheme": {
+    "id": "oa-s-000412",
+    "work_id": "oa-w-000024",
+    "venue_id": "oa-v-000084",
+    "slug": "la-boheme",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+    "season": "2026/27"
+  },
+  "rho-2026-traviata": {
+    "id": "oa-s-000413",
+    "work_id": "oa-w-000001",
+    "venue_id": "oa-v-000084",
+    "slug": "la-traviata",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+    "season": "2026/27"
+  },
     "regio-traviata-2027": {
       "id": "oa-s-000001",
       "work_id": "oa-w-000001",
@@ -4885,6 +4901,30 @@
     }
   },
   "performances": {
+  "rho-2026-boheme|2026-11-28": {
+    "id": "oa-r-001578",
+    "staging_id": "oa-s-000412",
+    "original_date": "2026-11-28",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+  },
+  "rho-2026-boheme|2026-11-29": {
+    "id": "oa-r-001579",
+    "staging_id": "oa-s-000412",
+    "original_date": "2026-11-29",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+  },
+  "rho-2026-traviata|2026-12-11": {
+    "id": "oa-r-001580",
+    "staging_id": "oa-s-000413",
+    "original_date": "2026-12-11",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+  },
+  "rho-2026-traviata|2026-12-13": {
+    "id": "oa-r-001581",
+    "staging_id": "oa-s-000413",
+    "original_date": "2026-12-13",
+    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+  },
     "regio-traviata-2027|2027-02-26": {
       "id": "oa-r-000001",
       "staging_id": "oa-s-000001",
