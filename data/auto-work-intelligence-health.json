@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T01:45:24+00:00",
+  "checked_at": "2026-12-19T12:05:43+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1254,6 +1254,13 @@
       "work_id": "oa-w-000026",
       "source_key": "sassari-de-carolis-opera-2026",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375"
+    },
+    {
+      "candidate_id": "oa-index-ae80357acc16299f542c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "mantova-sociale-rolling-opera",
+      "official_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     },
     {
       "candidate_id": "oa-index-aed31bfdfcf807eecb1a",
