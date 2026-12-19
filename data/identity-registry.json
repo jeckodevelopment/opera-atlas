@@ -1744,6 +1744,30 @@
       "name": "Teatro Lirico Giorgio Gaber",
       "city": "Milano",
       "region": "Lombardia"
+    },
+    "Camogli|Teatro Sociale di Camogli": {
+      "id": "oa-v-000091",
+      "slug": "teatro-sociale-di-camogli",
+      "city_slug": "camogli",
+      "name": "Teatro Sociale di Camogli",
+      "city": "Camogli",
+      "region": "Liguria"
+    },
+    "Parma|Teatro Farnese": {
+      "id": "oa-v-000092",
+      "slug": "teatro-farnese",
+      "city_slug": "parma",
+      "name": "Teatro Farnese",
+      "city": "Parma",
+      "region": "Emilia-Romagna"
+    },
+    "Roma|Terme di Caracalla": {
+      "id": "oa-v-000093",
+      "slug": "terme-di-caracalla",
+      "city_slug": "roma",
+      "name": "Terme di Caracalla",
+      "city": "Roma",
+      "region": "Lazio"
     }
   },
   "stagings": {
