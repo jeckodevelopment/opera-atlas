@@ -1441,11 +1441,19 @@
       "alt": "Copertina storica di La serva padrona di Pergolesi, edizione A. Barion del 1930; non rappresenta una produzione attuale",
       "credit": "A. Barion editore · Wikimedia Commons",
       "license": "Public domain"
+    },
+    "oa-w-000163": {
+      "work_id": "oa-w-000163",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Riccardo_Zandonai_-_I_cavalieri_di_Ekeb%C3%B9_-_cover_of_the_libretto_-_Milan_1925.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Riccardo_Zandonai_-_I_cavalieri_di_Ekeb%C3%B9_-_cover_of_the_libretto_-_Milan_1925.png",
+      "alt": "Copertina storica del libretto di I cavalieri di Ekebù, Riccardo Zandonai, Milano 1925",
+      "credit": "Libretto di Arturo Rossato, Milano 1925, scansione Corago (Università di Bologna) via Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000163",
     "oa-w-000164"
   ]
 }
