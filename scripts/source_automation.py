@@ -29,6 +29,10 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "fidenza-magnani-rolling-opera": ("Fidenza|Teatro Girolamo Magnani",),
+    "rovereto-zandonai-rolling-opera": ("Rovereto|Teatro Zandonai",),
+    "rovereto-rosmini-rolling-opera": ("Rovereto|Teatro Rosmini",),
+    "csa-music-rolling-opera": ("Città Sant’Angelo|Teatro Comunale",),
     "regio-torino-rolling-opera": ("Torino|Teatro Regio di Torino",),
     "rho-rolling-opera": ("Rho|Teatro Civico Roberto de Silva",),
     "rete-marche-rolling-fano": ("Fano|Teatro della Fortuna",),
