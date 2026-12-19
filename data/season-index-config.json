@@ -659,6 +659,14 @@
       "official_url": "https://www.teatrocivicorho.com/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/",
+      "url": "https://www.teatroregio.torino.it/calendario/opera",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }
+

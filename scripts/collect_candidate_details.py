@@ -830,6 +830,12 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
     """Carry first-party composer evidence to independent authority research."""
     from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url,parse_work
+    if source_key=="regio-torino-rolling-opera":
+        from opera_atlas.regio_rolling_opera import parse_detail
+        title,composer,venue,dates=parse_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in dates]
     if source_key in preview_keys and url==preview_url:
         title,composer,venue,dates=parse_work(html,source_key=source_key,url=url)
         return [{"event_title":title,"composer":composer,"venue":venue,
@@ -1860,6 +1866,10 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 elif item["source_key"]==family.SOURCE and item["official_url"]==family.URL:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"]=="regio-torino-rolling-opera":
+                    parsers=[("official_composer_credit",
+                        lambda:parse_source_credited_opera_detail(
+                            item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in (
                     "sabbioneta-antica-rolling-opera",
                     "mantova-sociale-rolling-opera",
@@ -2176,3 +2186,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

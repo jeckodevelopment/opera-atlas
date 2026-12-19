@@ -607,6 +607,9 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading_text=[]
 
 def eligible(key:str,url:str)->bool:
+    if key=="regio-torino-rolling-opera":
+        from opera_atlas.regio_rolling_opera import eligible_detail
+        return eligible_detail(url)
     from opera_atlas.rete_lirica_marche import ROLLING_KEYS, eligible_detail
     if key in ROLLING_KEYS:
         return eligible_detail(url)
@@ -958,6 +961,9 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    if key=="regio-torino-rolling-opera":
+        from opera_atlas.regio_rolling_opera import extract_index
+        return extract_index(html,url=index_url,min_links=min_links)
     from opera_atlas.rete_lirica_marche import ROLLING_KEYS, extract_index
     if key in ROLLING_KEYS:
         return extract_index(html,url=index_url,min_links=min_links)
@@ -1157,6 +1163,7 @@ def validate_config(config:dict)->list[dict]:
     if config.get("schema_version")!=1 or not isinstance(config.get("sources"),list):
         raise ValueError("invalid season index configuration")
     allowed={
+        "regio-torino-rolling-opera":("www.teatroregio.torino.it","/calendario/opera"),
         "rete-marche-rolling-fano":("www.fondazioneliricamarche.it","/"),
         "rete-marche-rolling-fermo":("www.fondazioneliricamarche.it","/"),
         "rete-marche-rolling-ascoli":("www.fondazioneliricamarche.it","/"),
@@ -1981,3 +1988,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
