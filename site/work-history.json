@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "it",
-  "reviewed_on": "2026-11-23",
+  "reviewed_on": "2026-12-19",
   "note": "Campi storici documentati con fonti. L'anno di composizione è riportato esclusivamente dove indipendentemente confermato; non è inferito dall'anno della prima.",
   "works": {
     "la-traviata": {
@@ -1556,6 +1556,16 @@
       "sources": [
         "https://archiviostorico.operaroma.it/opera/i-cavalieri-di-ekebu/",
         "https://corago.unibo.it/opera/0000699281"
+      ]
+    },
+    "caruso-the-girl": {
+      "librettist": "Serena Nardi",
+      "premiere_year": 2026,
+      "premiere_venue": "Teatro Lirico Giorgio Gaber",
+      "premiere_city": "Milano",
+      "sources": [
+        "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+        "https://www.connessiallopera.it/recensioni/2026/milano-teatro-lirico-giorgio-gaber-caruso-the-girl/"
       ]
     }
   },
