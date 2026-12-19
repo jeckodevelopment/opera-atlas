@@ -57,7 +57,7 @@ logo = {"width": im.width, "height": im.height,
         "rgb": b64(zlib.compress(rgb.tobytes(), 9)),
         "alpha": b64(zlib.compress(alpha.tobytes(), 9))}
 assets = json.dumps({"fonts": fonts, "logo": logo}, separators=(",", ":"))
-out = Path(__file__).resolve().parents[1] / "observatory/pdf-assets.js"
+out = Path(__file__).resolve().parents[1] / "observatory/pdf-assets-manrope-v2.js"
 out.write_text("(function(root){const assets=" + assets +
                ";if(typeof module==='object'&&module.exports)module.exports=assets;"
                "if(root)root.OperaPlusPdfAssets=assets;})(typeof window!=='undefined'?window:null);\n")

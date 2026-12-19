@@ -5,7 +5,7 @@
  * PDF 1.4 / embedded Manrope TrueType fonts / vector charts.
  */
 (function (root, factory) {
-  const assets=typeof module==="object"&&module.exports?require("./pdf-assets.js"):root.OperaPlusPdfAssets;
+  const assets=typeof module==="object"&&module.exports?require("./pdf-assets-manrope-v2.js"):root.OperaPlusPdfAssets;
   const api=factory(assets);
   if (typeof module==="object" && module.exports)module.exports=api;
   if (root)root.OperaPlusPdfReport=api;
@@ -425,5 +425,5 @@
   async function create(input){
     return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
-  return {create,pdfBytes,summarize};
+  return {version:"manrope-2",create,pdfBytes,summarize};
 });

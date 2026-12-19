@@ -13,11 +13,11 @@ class ObservatoryPdfTests(unittest.TestCase):
         deploy = (ROOT / "scripts/deploy_observatory_sftp.py").read_text(encoding="utf-8")
         app = (ROOT / "observatory/app.js").read_text(encoding="utf-8")
         self.assertEqual(html.count('id="report-pdf"'), 1)
-        self.assertIn('src="./report-pdf.js"', html)
+        self.assertIn('src="./report-pdf-manrope-v2.js"', html)
         self.assertIn('id="report-pdf" class="header-export pdf-export"', html)
-        self.assertIn('"report-pdf.js"', deploy)
-        self.assertLess(html.index('src="./pdf-assets.js"'), html.index('src="./report-pdf.js"'))
-        for asset in ("pdf-assets.js", "OFL-Manrope.txt"):
+        self.assertIn('"report-pdf-manrope-v2.js"', deploy)
+        self.assertLess(html.index('src="./pdf-assets-manrope-v2.js"'), html.index('src="./report-pdf-manrope-v2.js"'))
+        for asset in ("pdf-assets-manrope-v2.js", "OFL-Manrope.txt"):
             self.assertIn('"' + asset + '"', deploy)
             self.assertTrue((ROOT / "observatory" / asset).is_file())
         self.assertIn('window.OperaPlusPdfReport.create(', app)
@@ -27,7 +27,7 @@ class ObservatoryPdfTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node required for PDF generation smoke test")
     def test_pdf_smoke(self):
         subprocess.run(
-            ["node", "--check", "observatory/report-pdf.js"],
+            ["node", "--check", "observatory/report-pdf-manrope-v2.js"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         )
         result = subprocess.run(

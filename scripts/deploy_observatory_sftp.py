@@ -1,12 +1,13 @@
 """Deploy standalone Opera+ Observatory beside /atlas, never modifying Atlas files."""
 from __future__ import annotations
+import hashlib
 import os
 import posixpath
 import stat
 from pathlib import Path
 from scripts.deploy_atlas_sftp import configuration, make_client, target_path
 
-FILES = ("styles.css", "app.js", "opera-plus-logo.svg", "mockup-theatre-banner.svg", "pdf-assets.js", "OFL-Manrope.txt", "report-pdf.js", "index.html")
+FILES = ("styles.css", "app.js", "opera-plus-logo.svg", "mockup-theatre-banner.svg", "pdf-assets-manrope-v2.js", "OFL-Manrope.txt", "report-pdf-manrope-v2.js", "index.html")
 SOURCE = Path(__file__).resolve().parents[1] / "observatory"
 
 def publish():
@@ -31,7 +32,14 @@ def publish():
                 src = SOURCE / name
                 if not src.is_file():
                     raise FileNotFoundError(src)
-                sftp.put(str(src), posixpath.join(destination, name), confirm=True)
+                remote = posixpath.join(destination, name)
+                sftp.put(str(src), remote, confirm=True)
+                # Confirm the bytes served from the publication directory.
+                with sftp.open(remote, "rb") as stream:
+                    actual = hashlib.sha256(stream.read()).digest()
+                if actual != hashlib.sha256(src.read_bytes()).digest():
+                    raise IOError(f"Published file checksum mismatch: {name}")
+                print(f"Verified SFTP: {name}")
             print("Published independent Observatory to https://opera.plus/osservatorio/")
     finally:
         client.close()
