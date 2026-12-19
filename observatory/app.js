@@ -236,9 +236,9 @@ async function main(){
   populate();$("year").addEventListener("change",render);$("season").addEventListener("change",render);$("region").addEventListener("change",render);
   render();$("content").hidden=false;
   const pdfButton=$("report-pdf");
-  if(window.OperaPlusPdfReport?.version==="manrope-2")pdfButton.disabled=false;
+  if(window.OperaPlusPdfReport?.version==="manrope-3")pdfButton.disabled=false;
   pdfButton.addEventListener("click",async()=>{
-   if(window.OperaPlusPdfReport?.version!=="manrope-2" || !catalogue || pdfButton.disabled)return;
+   if(window.OperaPlusPdfReport?.version!=="manrope-3" || !catalogue || pdfButton.disabled)return;
    const year=$("year").value,season=$("season").value,region=$("region").value;
    const selected=selection(year,season,region);
    pdfButton.disabled=true;pdfButton.setAttribute("aria-busy","true");
