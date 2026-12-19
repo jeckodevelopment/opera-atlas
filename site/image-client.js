@@ -149,6 +149,11 @@ window.OperaAtlasImages=Object.freeze((()=>{
     sourceUrl:"https://www.tarantoperafestival.it/",credit:"Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",kind:"verified_festival_venue"});
   function localize(item,title){
     const src=item.src||"";
+    // Permit only the reviewed Rho photograph with its exact attribution.
+    if(src==="https://wp.bracco.gamma.promemoriagroup.com/wp-content/uploads/2023/02/PAL3329.jpg" &&
+       item.kind==="verified_official_venue" &&
+       item.sourceUrl==="https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico" &&
+       item.credit)return item;
     if(src==="https://www.arteinvitapinerolo.it/images/home-gruppo.webp" &&
        item.kind==="verified_official_venue" && item.sourceUrl==="https://www.arteinvitapinerolo.it/")return item;
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
