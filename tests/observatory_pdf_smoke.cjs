@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {pdfBytes,summarize}=require("../observatory/report-pdf.js");
+const {pdfBytes,summarize}=require("../observatory/report-pdf-manrope-v2.js");
 const row=(id,day,workId,work,composer,venueId,venue,city,region,stagingId)=>({
   id,date:day,year:day.slice(0,4),season:"2026-2027",region,city,venueId,venue,workId,work,composer,stagingId
 });

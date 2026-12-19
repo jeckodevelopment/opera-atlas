@@ -236,9 +236,9 @@ async function main(){
   populate();$("year").addEventListener("change",render);$("season").addEventListener("change",render);$("region").addEventListener("change",render);
   render();$("content").hidden=false;
   const pdfButton=$("report-pdf");
-  if(window.OperaPlusPdfReport)pdfButton.disabled=false;
+  if(window.OperaPlusPdfReport?.version==="manrope-2")pdfButton.disabled=false;
   pdfButton.addEventListener("click",async()=>{
-   if(!window.OperaPlusPdfReport || !catalogue || pdfButton.disabled)return;
+   if(window.OperaPlusPdfReport?.version!=="manrope-2" || !catalogue || pdfButton.disabled)return;
    const year=$("year").value,season=$("season").value,region=$("region").value;
    const selected=selection(year,season,region);
    pdfButton.disabled=true;pdfButton.setAttribute("aria-busy","true");
@@ -248,7 +248,7 @@ async function main(){
     });
     if(!blob || blob.type!=="application/pdf" || blob.size<1000)throw Error("Il report PDF generato non è valido.");
     const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="opera-plus-osservatorio-"+(year==="all"?"tutti-gli-anni":year)+".pdf";
+    a.href=url;a.download="opera-plus-osservatorio-manrope-v2-"+(year==="all"?"tutti-gli-anni":year)+".pdf";
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
    }catch(error){
