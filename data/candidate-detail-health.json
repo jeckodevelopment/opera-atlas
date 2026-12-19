@@ -1,7 +1,44 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T22:28:44+00:00",
+  "checked_at": "2026-12-19T00:25:24+00:00",
   "scope": "national",
-  "attempted": 0,
-  "outcomes": []
+  "attempted": 4,
+  "outcomes": [
+    {
+      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    }
+  ]
 }
