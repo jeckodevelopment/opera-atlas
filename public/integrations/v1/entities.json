@@ -13160,8 +13160,52 @@
       "title": "Teatro Civico Roberto de Silva",
       "type": "theatre",
       "url": "https://opera.plus/atlas/rho/teatro-civico-roberto-de-silva/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000084",
+      "image": null,
+      "subtitle": "Fidenza",
+      "title": "Teatro Girolamo Magnani",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/fidenza/teatro-girolamo-magnani/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000085",
+      "image": null,
+      "subtitle": "Rovereto",
+      "title": "Teatro Zandonai",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rovereto/teatro-zandonai/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000086",
+      "image": null,
+      "subtitle": "Rovereto",
+      "title": "Teatro Rosmini",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rovereto/teatro-rosmini/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000087",
+      "image": null,
+      "subtitle": "Città Sant’Angelo",
+      "title": "Teatro Comunale",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/citta-sant-angelo/teatro-comunale/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "2830d431061d06c4a3c961d8fd2c4938d28ca2fb"
+  "source_revision": "fe1876528afac9a8f27e0a4f9e60fa6b7de8846c"
 }
