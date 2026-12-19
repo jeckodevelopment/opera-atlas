@@ -60,6 +60,14 @@ def build(source:dict, registry:dict)->dict:
             reviewed = {'oa-v-000077': ('https://www.auditorium.com/wp-content/uploads/2023/01/Immagine-pagina-storia.jpg', 'https://www.auditorium.com/it/storia-auditorium/', 'Fondazione Musica per Roma, immagine del sito ufficiale', 'Diritti non specificati; immagine servita dal sito ufficiale'), 'oa-v-000078': ('https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg', 'https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine', 'teatroudine.it, via Comune di Udine', 'CC BY 4.0')}
             if tuple(venue.get(k) for k in ("photo_url", "photo_source_url", "photo_credit", "photo_license")) != reviewed[venue["id"]]:
                 raise ValueError("unverified venue photo for 2027 calendar reconciliation")
+        elif venue.get("photo_url") and venue["id"] == "oa-vd-000071":
+            if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_license")) != (
+                "https://wp.bracco.gamma.promemoriagroup.com/wp-content/uploads/2023/02/PAL3329.jpg",
+                "https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico",
+                "Archivio Storico Bracco, vista esterna del teatro (2022)",
+                "Diritti non specificati; immagine servita dall’Archivio Storico Bracco",
+            ):
+                raise ValueError("unverified Rho theatre photograph")
         elif venue.get("photo_url") and venue["id"] == "oa-v-000080":
             if (venue["photo_url"], venue.get("photo_source_url"), venue.get("photo_credit"), venue.get("photo_license")) != (
                 "https://www.arteinvitapinerolo.it/images/home-gruppo.webp",

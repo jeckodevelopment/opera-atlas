@@ -265,6 +265,13 @@ window.OperaAtlasImages=Object.freeze((()=>{
       ? "Genova - Teatro Carlo Felice.jpg" : null;
     // An explicitly sourced and credited venue photograph may be hosted outside Commons.
     const external=event?.photo_url;
+    if(city==="rho" && title==="Teatro Civico Roberto de Silva" &&
+       external==="https://wp.bracco.gamma.promemoriagroup.com/wp-content/uploads/2023/02/PAL3329.jpg" &&
+       event?.photo_source_url==="https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico"){
+      return {src:external,alt:"Facciata vetrata del Teatro Civico Roberto de Silva a Rho",
+        fallbackSrc:null,sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license,
+        kind:"verified_official_venue"};
+    }
     if(city==="taranto" && title==="Teatro Orfeo" && external==="https://opera.plus/atlas/assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp"
        && event?.photo_source_url===ORFEO_ART.sourceUrl && event?.photo_credit===ORFEO_ART.credit) return ORFEO_ART;
     // Explicitly pin the municipal photograph to this Rome venue: no city-wide
