@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-19",
+  "reviewed_on": "2026-11-27",
   "notes": "Anagrafica di sedi fisiche indipendente dagli spettacoli. Lo stato di acquisizione del calendario è distinto dalla presenza di prossime date. Le fonti ufficiali e le foto sono tracciate separatamente.",
   "venues": [
     {
@@ -1697,59 +1697,6 @@
       "photo_alt": "Teatro Comunale di Città Sant’Angelo",
       "photo_status": "verified",
       "photo_file": "CittaSantAngeloTeatroComunale1.jpg"
-    },
-    {
-      "id": "oa-v-000088",
-      "canonical_venue_id": "oa-v-000088",
-      "profile_key": "Milano|Teatro Gregorianum",
-      "name": "Teatro Gregorianum",
-      "city": "Milano",
-      "region": "Lombardia",
-      "slug": "teatro-gregorianum",
-      "city_slug": "milano",
-      "website": "https://www.gregorianum.com/",
-      "source_url": "https://www.gregorianum.com/la-storia",
-      "description": "La Sala Gregorianum ospita la rassegna Invito all’Opera della Compagnia del BelCanto.",
-      "history": "La sala della comunità è stata inaugurata nel 1995 dopo la ristrutturazione del precedente cinema parrocchiale.",
-      "address": "Via Lodovico Settala 27",
-      "monitoring_status": "programma_censito",
-      "calendar_status": "acquired",
-      "photo_status": "review_pending"
-    },
-    {
-      "id": "oa-vd-000089",
-      "profile_key": "Milano|Teatro PIME",
-      "name": "Teatro PIME",
-      "city": "Milano",
-      "region": "Lombardia",
-      "slug": "teatro-pime",
-      "city_slug": "milano",
-      "website": "https://teatropime.it/",
-      "source_url": "https://teatropime.it/centro-culturale-teatro-pime",
-      "description": "Il teatro ospita prosa, musica e spettacoli culturali. La rassegna Opera Breve propone riduzioni escluse dal catalogo lirico.",
-      "history": "Il Teatro PIME è una delle attività del centro di cultura e animazione missionaria PIME di Milano, attivo da oltre cinquant’anni. Il suo auditorium ospita spettacoli, concerti e iniziative culturali.",
-      "address": "Via Mosè Bianchi 94",
-      "monitoring_status": "anagrafica_censita",
-      "calendar_status": "not_acquired",
-      "photo_status": "review_pending"
-    },
-    {
-      "id": "oa-v-000090",
-      "canonical_venue_id": "oa-v-000090",
-      "profile_key": "Milano|Teatro Lirico Giorgio Gaber",
-      "name": "Teatro Lirico Giorgio Gaber",
-      "city": "Milano",
-      "region": "Lombardia",
-      "slug": "teatro-lirico-giorgio-gaber",
-      "city_slug": "milano",
-      "website": "https://teatroliricogiorgiogaber.it/",
-      "source_url": "https://teatroliricogiorgiogaber.it/la-storia-del-teatro-lirico/",
-      "description": "Teatro milanese con programmazione di prosa, danza, musica e occasionali opere liriche.",
-      "history": "Nato nel 1779 come Teatro alla Cannobiana su progetto di Giuseppe Piermarini, il teatro restaurato ha riaperto nel 2021.",
-      "address": "Via Larga 14",
-      "monitoring_status": "programma_censito",
-      "calendar_status": "acquired",
-      "photo_status": "review_pending"
     }
   ],
   "related_organizations": [

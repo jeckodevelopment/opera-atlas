@@ -825,13 +825,6 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
     from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES, parse_detail as milano_detail
-    if source_key=="gregorianum-milano-2026-27":
-        from opera_atlas.milano_lirica import eligible_detail, parse_gregorianum
-        if not eligible_detail(source_key,url):
-            raise ValueError("unapproved Gregorianum programme")
-        return [{"event_title":title,"composer":composer,"venue":venue,
-                 "date":day,"starts_at":official_local_time(day,clock)}
-                for title,composer,venue,day,clock in parse_gregorianum(html)]
     if source_key in MILANO_SOURCES:
         title,composer,venue,recite=milano_detail(source_key,url,html)
         return [{"event_title":title,"composer":composer,"venue":venue,

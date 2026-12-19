@@ -10,11 +10,6 @@ from urllib.parse import urljoin, urlsplit
 from opera_atlas.asti_alfieri_parser import Reader
 
 SOURCES = {
-    "gregorianum-milano-2026-27": {
-        "index": "https://www.comune.milano.it/web/municipio-3/w/invito-all-opera-stagione-lirica-2026-2027",
-        "host": "www.comune.milano.it", "prefix": "",
-        "venue": "Teatro Gregorianum",
-    },
     "pime-milano-rolling-opera": {
         "index": "https://teatropime.it/stagione-pime",
         "host": "teatropime.it", "prefix": "/spettacolo/",
@@ -42,8 +37,6 @@ def eligible_detail(key, url):
     if key not in SOURCES:
         return False
     source = SOURCES[key]
-    if key == "gregorianum-milano-2026-27":
-        return url == source["index"]
     u = urlsplit(url)
     return (u.scheme == "https" and u.hostname == source["host"]
             and u.port is None and not u.username and not u.password
@@ -51,13 +44,22 @@ def eligible_detail(key, url):
             and bool(re.fullmatch(re.escape(source["prefix"])+r"[a-z0-9-]+/", u.path)))
 
 
+def valid_index(key, url):
+    if key not in SOURCES:
+        return False
+    if key == "lirico-gaber-milano-rolling-opera":
+        u = urlsplit(url)
+        match = re.fullmatch(r"/stagione-(20\d{2})-(20\d{2})/", u.path)
+        return bool(u.scheme == "https" and u.hostname == SOURCES[key]["host"]
+                    and not u.query and not u.fragment and u.port is None
+                    and not u.username and match and 2026 <= int(match[1]) < 2099
+                    and int(match[2]) == int(match[1])+1)
+    return url == SOURCES[key]["index"]
+
+
 def extract_index(key, html, *, url, min_links=1):
-    if key not in SOURCES or url != SOURCES[key]["index"]:
+    if key not in SOURCES or not valid_index(key,url):
         raise ValueError("unapproved Milan season index")
-    if key == "gregorianum-milano-2026-27":
-        if not parse_gregorianum(html):
-            raise ValueError("Gregorianum programme missing or changed")
-        return [url]
     reader = Reader()
     reader.feed(html)
     links = sorted({target for href in reader.links

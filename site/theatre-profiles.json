@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-27",
+  "reviewed_on": "2026-12-19",
   "notes": "Schede editoriali basate su siti dei teatri e portali comunali; sede fisica distinta dal soggetto produttore.",
   "venues": {
     "Rho|Teatro Civico Roberto de Silva": {
@@ -1054,6 +1054,36 @@
       "photo_alt": "Facciata del Teatro Comunale di Città Sant’Angelo",
       "photo_url": "https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg",
       "source": "https://visitcittasantangelo.it/luoghi/teatro-comunale/"
+    },
+    "Milano|Teatro Gregorianum": {
+      "city": "Milano",
+      "name": "Teatro Gregorianum",
+      "address": "Via Lodovico Settala 27",
+      "description": "La Sala Gregorianum ospita la rassegna Invito all’Opera della Compagnia del BelCanto.",
+      "website": "https://www.gregorianum.com/",
+      "history": "La sala della comunità è stata inaugurata nel 1995 dopo la ristrutturazione del precedente cinema parrocchiale.",
+      "source": "https://www.gregorianum.com/la-storia",
+      "photo_status": "review_pending"
+    },
+    "Milano|Teatro PIME": {
+      "city": "Milano",
+      "name": "Teatro PIME",
+      "address": "Via Mosè Bianchi 94",
+      "description": "Il teatro ospita prosa, musica e spettacoli culturali. La rassegna Opera Breve propone riduzioni escluse dal catalogo lirico.",
+      "website": "https://teatropime.it/",
+      "history": "Il Teatro PIME è una delle attività del centro di cultura e animazione missionaria PIME di Milano, attivo da oltre cinquant’anni. Il suo auditorium ospita spettacoli, concerti e iniziative culturali.",
+      "source": "https://teatropime.it/centro-culturale-teatro-pime",
+      "photo_status": "review_pending"
+    },
+    "Milano|Teatro Lirico Giorgio Gaber": {
+      "city": "Milano",
+      "name": "Teatro Lirico Giorgio Gaber",
+      "address": "Via Larga 14",
+      "description": "Teatro milanese con programmazione di prosa, danza, musica e occasionali opere liriche.",
+      "website": "https://teatroliricogiorgiogaber.it/",
+      "history": "Nato nel 1779 come Teatro alla Cannobiana su progetto di Giuseppe Piermarini, il teatro restaurato ha riaperto nel 2021.",
+      "source": "https://teatroliricogiorgiogaber.it/la-storia-del-teatro-lirico/",
+      "photo_status": "review_pending"
     }
   }
 }

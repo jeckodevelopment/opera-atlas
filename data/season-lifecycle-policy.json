@@ -397,6 +397,14 @@
     "csa-music-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "pime-milano-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "lirico-gaber-milano-rolling-opera": {
+      "strategy": "verified_rollover",
+      "verification": "test_verified"
     }
   }
 }

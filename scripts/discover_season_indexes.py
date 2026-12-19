@@ -1286,7 +1286,10 @@ def validate_config(config:dict)->list[dict]:
         seen.add(key)
         index=urlsplit(item["url"])
         host,path=allowed[key]
-        if key.startswith("rete-marche-rolling-"):
+        if key=="lirico-gaber-milano-rolling-opera":
+            from opera_atlas.milano_lirica import valid_index
+            valid_season=valid_index(key,item["url"])
+        elif key.startswith("rete-marche-rolling-"):
             valid_season=index.path=="/" and not index.query
         elif key=="mantova-sociale-rolling-opera":
             valid_season=(index.path=="/it-it/ricerca.aspx"
