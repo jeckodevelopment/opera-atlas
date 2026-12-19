@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 33446)
-Total output lines: 2204
-
 """Bounded, robots-gated reading of newly discovered official production pages.
 
 Records only explicit, structured factual Event metadata from JSON-LD.
@@ -1048,7 +1045,256 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
     if source_key=="modena-opera-2026-27":
         from opera_atlas.modena_opera_parser import parse_detail as modena_detail
         title,composer,venue,recite=modena_detail(html,url=url)
-        return [{"ev…3446 tokens truncated…                from opera_atlas.spoleto_municipal_parser import URL,ORIGIN
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in recite]
+    if source_key=="bellini-catania-opera-2026-27":
+        from opera_atlas.catania_detail_parser import parse_detail as bellini_detail
+        title,composer,venue,recite=bellini_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in recite]
+    if source_key=="lirico-cagliari-opera-2027":
+        from opera_atlas.cagliari_detail_parser import parse_detail as cagliari_detail
+        title,composer,venue,recite=cagliari_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in recite]
+    if source_key=="verdi-trieste-season-2026-27":
+        from opera_atlas.trieste_detail_parser import parse_detail as trieste_detail
+        title,composer,venue,recite=trieste_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in recite]
+    if source_key=="opera-roma-season-2026-27":
+        from opera_atlas.roma_detail_parser import parse_roma_credited_detail
+        title,composer,venue,dates=parse_roma_credited_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in dates]
+    if source_key in ("donizetti-opera-2026","donizetti-opera-2027","donizetti-opera-2027"):
+        from opera_atlas.donizetti_credited_detail import parse_credited_detail
+        title,composer,venue,recite=parse_credited_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in recite]
+    if source_key=="scala-season-2026-27":
+        from opera_atlas.scala_credited_detail import parse_scala_credited_opera
+        title,composer,recite=parse_scala_credited_opera(html,url=url)
+        return [{"event_title":title,"composer":composer,
+                 "date":day,"starts_at":official_local_time(day,hour),
+                 "venue":"Teatro alla Scala"} for day,hour in recite]
+    if source_key in ("petruzzelli-opera-2026","petruzzelli-opera-2027"):
+        from opera_atlas.petruzzelli_detail_parser import (extract_official_petr_opera,
+            official_petruzzelli_other_year)
+        year=int(source_key.rsplit("-",1)[-1])
+        other=official_petruzzelli_other_year(html,url=url,season_year=year)
+        if other is not None and int(other)>=2026:
+            year=int(other)
+        title,composer,venue,recite=extract_official_petr_opera(
+            html,url=url,season_year=year)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,hour)}
+                for day,hour in recite]
+    if source_key in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027"):
+        from opera_atlas.bologna_detail_parser import parse_detail
+        title,composer,venue,recite=parse_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)} for day,clock in recite]
+    if source_key=="fenice-opera-2026-27":
+        if urlsplit(url).hostname!="www.teatrolafenice.it":
+            return []
+        from opera_atlas.national_detail_parser import fenice_primary_credits
+        title,composer,venue=fenice_primary_credits(html)
+        days=parse_national_showtimes(html,source_key=source_key,url=url,
+                                     title=title,composer=composer)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in days]
+    if source_key=="parma-opera-2027":
+        return parse_official_parma_work_detail(url,html)
+    if source_key=="massimo-season-2026-27":
+        return parse_official_massimo_work_detail(url,html)
+    if source_key!="carlo-felice-season-2026-27":
+        return []
+    from opera_atlas.italian_detail_parser import extract_source_credited_carlo_felice
+    title,composer,venue,recite=extract_source_credited_carlo_felice(
+        html,url=url)
+    return [{"event_title":title,"composer":composer,
+             "date":day,"starts_at":official_local_time(day,hour),
+             "venue":venue} for day,hour in recite]
+
+
+def selected_candidates(candidates:dict,*,today:date|None=None)->list[dict]:
+    if candidates.get("schema_version")!=1 or not isinstance(candidates.get("candidates"),list):
+        raise ValueError("invalid discovery candidate registry")
+    allowed={x["key"]:x for x in validate_config(json.loads(CONFIG.read_text(encoding="utf-8")))
+             if x["access_status"]=="approved"}
+    possible=[]
+    for x in candidates["candidates"]:
+        if x.get("status")!="needs_review":continue
+        key=x.get("source_key")
+        source=allowed.get(key)
+        if source is None:continue
+        url=urlsplit(x.get("official_url",""))
+        parent=urlsplit(source["official_url"])
+        municipal_spoleto=False
+        if key=="spoleto-tls-lirica-2026":
+            from opera_atlas.spoleto_municipal_parser import URL as municipal
+            municipal_spoleto=(x["official_url"]==municipal)
+        if (url.scheme!="https" or
+            (url.hostname!=parent.hostname and not municipal_spoleto)
+            or not eligible(key,x["official_url"]) or url.port is not None
+            or (url.query and key not in {"sassari-de-carolis-opera-2026",
+                                        "sassari-de-carolis-rolling-opera"})
+            or url.fragment or url.username or url.password):continue
+        possible.append(x)
+    possible.sort(key=lambda x:x["id"])
+    if not possible:return []
+    # Prioritize candidates we can already recognize deterministically:
+    # they can become published productions on this very same execution.
+    registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
+    known_slugs={work["slug"] for work in registry["works"].values()}
+    recognized=[]
+    other=[]
+    for item in possible:
+        path=urlsplit(item["official_url"]).path.rstrip("/").split("/")[-1]
+        slug=(urlsplit(item["official_url"]).path.rstrip("/").split("/")[-2]
+              if item["source_key"]=="donizetti-opera-2026" and
+                 __import__("re").fullmatch(r"20\d{2}-\d{2}-\d{2}",path)
+              else path).removesuffix(".html")
+        if (item["source_key"] in ("scala-season-2026-27","arena-festival-2027")
+            and (slug in known_slugs or
+                 (item["source_key"]=="arena-festival-2027" and
+                  known_arena_edition_work(slug,registry) is not None))):
+            recognized.append(item)
+        else:
+            other.append(item)
+    # Every theatre receives one first-pass opportunity per day (up to
+    # MAX_PAGES sources), rather than allowing a dense Scala index to take
+    # every slot. Within each category advance by one position per day.
+    ordinal=(today or date.today()).toordinal()
+    def rotate(items):
+        if not items:return []
+        offset=ordinal%len(items)
+        return items[offset:]+items[:offset]
+    recognized=rotate(recognized)
+    other=rotate(other)
+    from scripts.auto_work_research import preverified_work_material
+    prepared=preverified_work_material()
+    # An original, source-bound editorial seed is also a completed candidate
+    # card, even before it enters the published site/ JSON. Otherwise the
+    # first-party new-opera pipeline can starve its own most actionable works
+    # behind a national backlog of unstructured historic links.
+    seed_path=ROOT/"data"/"verified-work-authority-seeds.json"
+    seed_doc=json.loads(seed_path.read_text(encoding="utf-8"))
+    if seed_doc.get("schema_version")!=1 or not isinstance(seed_doc.get("works"),list):
+        raise ValueError("invalid official candidate seed registry")
+    from scripts.publish_work_editorial import validate_history
+    seeded_urls=set()
+    for seed in seed_doc["works"]:
+        key,url=seed.get("source_key"),seed.get("source_url")
+        if (key in allowed and isinstance(url,str)
+                and eligible(key,url)
+                and urlsplit(url).hostname==urlsplit(allowed[key]["official_url"]).hostname
+                and isinstance(seed.get("title"),str) and seed["title"].strip()
+                and isinstance(seed.get("composer"),str) and seed["composer"].strip()
+                and isinstance(seed.get("synopsis"),str)
+                and 45<=len(seed["synopsis"].strip())<=300
+                and validate_history(seed.get("history"))):
+            seeded_urls.add((key,url))
+    def has_card(item):
+        if (item["source_key"],item["official_url"]) in seeded_urls:
+            return True
+        parts=urlsplit(item["official_url"]).path.rstrip("/").split("/")
+        slug=(parts[-2] if item["source_key"]=="donizetti-opera-2026"
+              and __import__("re").fullmatch(r"20\d{2}-\d{2}-\d{2}",parts[-1])
+              else parts[-1]).removesuffix(".html")
+        return slug in prepared
+    # Reserve up to two fast-path slots for already sourced new operas;
+    # rotate the remaining unknowns rather than starving them indefinitely.
+    ready=[x for x in other if has_card(x)]
+    unexplored=[x for x in other if not has_card(x)]
+    other=ready[:2]+unexplored+ready[2:]
+    reserved=min(4,len(other)) if recognized else min(MAX_PAGES,len(other))
+    target_known=min(len(recognized),MAX_PAGES-reserved)
+    target_other=min(len(other),MAX_PAGES-target_known)
+    target_known=min(len(recognized),MAX_PAGES-target_other)
+    selected=[]
+    seen_ids=set()
+    counts={"known":0,"other":0}
+    per_source={}
+    def take(item,kind,limit):
+        source=item["source_key"]
+        if (item["id"] in seen_ids or counts[kind]>=limit or
+                per_source.get(source,0)>=MAX_PER_SOURCE):
+            return False
+        seen_ids.add(item["id"])
+        per_source[source]=per_source.get(source,0)+1
+        selected.append(item)
+        counts[kind]+=1
+        return True
+    sources=sorted({x["source_key"] for x in recognized+other})
+    # One candidate per source where feasible; prefer recognizable pages,
+    # but respect the separate unknown-work quota.
+    for source in sources:
+        if len(selected)>=MAX_PAGES:break
+        for kind,items,limit in (("known",recognized,target_known),
+                                 ("other",other,target_other)):
+            item=next((x for x in items if x["source_key"]==source
+                       and x["id"] not in seen_ids),None)
+            if item is not None and take(item,kind,limit):break
+    for kind,items,limit in (("known",recognized,target_known),
+                             ("other",other,target_other)):
+        for item in items:
+            if counts[kind]>=limit:break
+            take(item,kind,limit)
+    return selected
+
+def collect(candidates:dict,previous:dict,*,network_enabled:bool,
+            fetcher=fetch_official_html,today:date|None=None,
+            pause=None,reusable:dict|None=None):
+    if previous.get("schema_version")!=1 or not isinstance(previous.get("evidence"),list):
+        raise ValueError("invalid previous evidence")
+    retained={x["candidate_id"]:x.copy() for x in previous["evidence"]}
+    chosen=selected_candidates(candidates,today=today)
+    registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
+    from scripts.auto_work_research import OUT as RESEARCH
+    intelligence=(json.loads(RESEARCH.read_text(encoding="utf-8"))
+                  if RESEARCH.exists() else {"schema_version":1,"works":[]})
+    sources={x["key"]:x for x in validate_config(json.loads(CONFIG.read_text(encoding="utf-8")))}
+    health=[]
+    # The same official season programme may yield several distinct opera
+    # candidates (Jesi, Ancona, Livorno). Reuse its *verified fetched bytes*
+    # within this single scan, keyed by source policy ID and exact URL;
+    # never cache failed fetches or share across different source policies.
+    fetched_pages={}
+    distinct_fetches=0
+    repeated_pages=0
+    # Network pacing is injected only by the production CLI; unit tests use
+    # deterministic mocked page fetchers and never wait or perform HTTP.
+    pause=pause or (lambda seconds:None)
+    db=connect()
+    try:
+        migrate(db)
+        for index,item in enumerate(chosen):
+            source=sources[item["source_key"]]
+            # Reuse only exact successful evidence collected earlier in this
+            # runner. The selection budget and per-source order stay intact.
+            if network_enabled and reusable:
+                record=reusable.get(item["id"],{})
+                evidence=retained.get(item["id"])
+                if reusable_detail(record,item,source,evidence):
+                    health.append({**record["outcome"],"reused_in_run":True,
+                                   "observed_at":evidence["checked_at"]})
+                    continue
+            # Rate-limit actual network requests only; an in-memory,
+            # source-scoped cache hit does not contact the official host.
+            try:
+                if not network_enabled:raise AccessDenied("network disabled")
+                source_origin=source["official_url"]
+                if item["source_key"]=="spoleto-tls-lirica-2026":
+                    from opera_atlas.spoleto_municipal_parser import URL,ORIGIN
                     if item["official_url"]==URL:
                         source_origin=ORIGIN
                 db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",
