@@ -24,12 +24,36 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-19T01:10:20+00:00",
+      "checked_at": "2026-12-19T01:40:41+00:00",
       "composer": "Cristian Carrara",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "review_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
+    },
+    {
+      "candidates": [
+        {
+          "file": "File:Riccardo Zandonai - I cavalieri di Ekebù - cover of the libretto - Milan 1925.png",
+          "page_id": 60451888
+        },
+        {
+          "file": "File:Riccardo Zandonai - I cavalieri di Ekebù - title page of the libretto - Milan 1925.png",
+          "page_id": 60451889
+        }
+      ],
+      "checked_at": "2026-12-19T01:40:33+00:00",
+      "composer": "Riccardo Zandonai",
+      "status": "review_required",
+      "title": "I Cavalieri di Ekebù",
+      "work_id": "oa-w-000163"
+    },
+    {
+      "candidates": [],
+      "checked_at": "2026-12-19T01:40:40+00:00",
+      "composer": "Alessandro Meacci",
+      "status": "no_commons_match",
+      "title": "La serva ladrona",
+      "work_id": "oa-w-000164"
     }
   ]
 }
