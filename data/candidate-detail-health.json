@@ -1,9 +1,63 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T00:25:24+00:00",
+  "checked_at": "2026-12-19T00:41:55+00:00",
   "scope": "national",
-  "attempted": 4,
+  "attempted": 10,
   "outcomes": [
+    {
+      "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:unique Regio composer credit required"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-11e9922c60ca4ef702c8",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1ea7a59de024982eee33",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-6ad74386237b1ca2cd1c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-739e6e6a5326eb8e7bbf",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
     {
       "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
       "outcome": "unavailable_or_unstructured",
@@ -32,11 +86,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "candidate_id": "oa-index-dd3b04056e92189b7405",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
-        "official_composer_credit:Trapani first-party composer missing"
+        "official_composer_credit:Regio opera genre not independently verified"
       ],
       "rows": 0
     }
