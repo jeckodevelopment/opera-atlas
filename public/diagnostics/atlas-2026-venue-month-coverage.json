@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "generated_at": "2026-12-19T01:12:58+00:00",
+  "generated_at": "2026-12-19T01:41:54+00:00",
   "read_only": true,
   "catalog_updated": false,
   "venue_count": 86,
@@ -10,13 +10,13 @@
   "complete_venue_months": 0,
   "complete_annual_venues": 0,
   "status_counts": {
-    "coverage_not_established": 852,
-    "published_dates_not_exhaustively_verified": 180
+    "coverage_not_established": 847,
+    "published_dates_not_exhaustively_verified": 185
   },
-  "zero_published_venue_count": 11,
+  "zero_published_venue_count": 8,
   "zero_published_by_calendar_status": {
     "acquired": 5,
-    "not_acquired": 6
+    "not_acquired": 3
   },
   "venue_audit_priorities": [
     {
@@ -142,63 +142,12 @@
       "missing_recite_certified": false
     },
     {
-      "venue_id": "oa-vd-000084",
-      "venue": "Teatro Girolamo Magnani",
-      "city": "Fidenza",
-      "region": "Emilia-Romagna",
-      "calendar_status": "not_acquired",
-      "monitoring_status": "anagrafica_censita",
-      "published_2026_showtimes": 0,
-      "published_months": 0,
-      "official_verified_opera_lead_count": 0,
-      "official_unpublished_opera_lead_count": 0,
-      "official_opera_lead_review_required": false,
-      "historical_source_seed_count": 0,
-      "official_historical_sources": [],
-      "audit_priority": "zero_published_calendar_not_acquired",
-      "missing_recite_certified": false
-    },
-    {
       "venue_id": "oa-vd-000055",
       "venue": "Teatro Valle Franca Valeri",
       "city": "Roma",
       "region": "Lazio",
       "calendar_status": "not_acquired",
       "monitoring_status": "programma_censito",
-      "published_2026_showtimes": 0,
-      "published_months": 0,
-      "official_verified_opera_lead_count": 0,
-      "official_unpublished_opera_lead_count": 0,
-      "official_opera_lead_review_required": false,
-      "historical_source_seed_count": 0,
-      "official_historical_sources": [],
-      "audit_priority": "zero_published_calendar_not_acquired",
-      "missing_recite_certified": false
-    },
-    {
-      "venue_id": "oa-vd-000086",
-      "venue": "Teatro Rosmini",
-      "city": "Rovereto",
-      "region": "Trentino-Alto Adige",
-      "calendar_status": "not_acquired",
-      "monitoring_status": "anagrafica_censita",
-      "published_2026_showtimes": 0,
-      "published_months": 0,
-      "official_verified_opera_lead_count": 0,
-      "official_unpublished_opera_lead_count": 0,
-      "official_opera_lead_review_required": false,
-      "historical_source_seed_count": 0,
-      "official_historical_sources": [],
-      "audit_priority": "zero_published_calendar_not_acquired",
-      "missing_recite_certified": false
-    },
-    {
-      "venue_id": "oa-vd-000085",
-      "venue": "Teatro Zandonai",
-      "city": "Rovereto",
-      "region": "Trentino-Alto Adige",
-      "calendar_status": "not_acquired",
-      "monitoring_status": "anagrafica_censita",
       "published_2026_showtimes": 0,
       "published_months": 0,
       "official_verified_opera_lead_count": 0,
@@ -900,6 +849,23 @@
       "missing_recite_certified": false
     },
     {
+      "venue_id": "oa-vd-000084",
+      "venue": "Teatro Girolamo Magnani",
+      "city": "Fidenza",
+      "region": "Emilia-Romagna",
+      "calendar_status": "not_acquired",
+      "monitoring_status": "anagrafica_censita",
+      "published_2026_showtimes": 3,
+      "published_months": 2,
+      "official_verified_opera_lead_count": 0,
+      "official_unpublished_opera_lead_count": 0,
+      "official_opera_lead_review_required": false,
+      "historical_source_seed_count": 0,
+      "official_historical_sources": [],
+      "audit_priority": "published_not_exhaustively_verified",
+      "missing_recite_certified": false
+    },
+    {
       "venue_id": "oa-vd-000030",
       "venue": "Teatro del Maggio Musicale Fiorentino",
       "city": "Firenze",
@@ -1231,6 +1197,40 @@
       "monitoring_status": "anagrafica_censita",
       "published_2026_showtimes": 80,
       "published_months": 10,
+      "official_verified_opera_lead_count": 0,
+      "official_unpublished_opera_lead_count": 0,
+      "official_opera_lead_review_required": false,
+      "historical_source_seed_count": 0,
+      "official_historical_sources": [],
+      "audit_priority": "published_not_exhaustively_verified",
+      "missing_recite_certified": false
+    },
+    {
+      "venue_id": "oa-vd-000086",
+      "venue": "Teatro Rosmini",
+      "city": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "calendar_status": "not_acquired",
+      "monitoring_status": "anagrafica_censita",
+      "published_2026_showtimes": 1,
+      "published_months": 1,
+      "official_verified_opera_lead_count": 0,
+      "official_unpublished_opera_lead_count": 0,
+      "official_opera_lead_review_required": false,
+      "historical_source_seed_count": 0,
+      "official_historical_sources": [],
+      "audit_priority": "published_not_exhaustively_verified",
+      "missing_recite_certified": false
+    },
+    {
+      "venue_id": "oa-vd-000085",
+      "venue": "Teatro Zandonai",
+      "city": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "calendar_status": "not_acquired",
+      "monitoring_status": "anagrafica_censita",
+      "published_2026_showtimes": 3,
+      "published_months": 2,
       "official_verified_opera_lead_count": 0,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -2814,7 +2814,7 @@
     }
   ],
   "official_lead_venues_with_zero_published": 0,
-  "published_2026_showtimes": 683,
+  "published_2026_showtimes": 690,
   "observed_2026_opera_showtimes": 142,
   "unmatched_source_showtimes": 0,
   "h1_scope_review": [
@@ -21273,7 +21273,7 @@
       "city": "Fidenza",
       "region": "Emilia-Romagna",
       "month": "2026-11",
-      "published_showtimes": 0,
+      "published_showtimes": 1,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -21283,7 +21283,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000084",
@@ -21291,7 +21291,7 @@
       "city": "Fidenza",
       "region": "Emilia-Romagna",
       "month": "2026-12",
-      "published_showtimes": 0,
+      "published_showtimes": 2,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -21301,7 +21301,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000085",
@@ -21363,7 +21363,7 @@
       "city": "Rovereto",
       "region": "Trentino-Alto Adige",
       "month": "2026-04",
-      "published_showtimes": 0,
+      "published_showtimes": 2,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -21373,7 +21373,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000085",
@@ -21471,7 +21471,7 @@
       "city": "Rovereto",
       "region": "Trentino-Alto Adige",
       "month": "2026-10",
-      "published_showtimes": 0,
+      "published_showtimes": 1,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -21481,7 +21481,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000085",
@@ -21723,7 +21723,7 @@
       "city": "Rovereto",
       "region": "Trentino-Alto Adige",
       "month": "2026-12",
-      "published_showtimes": 0,
+      "published_showtimes": 1,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -21733,7 +21733,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000087",
