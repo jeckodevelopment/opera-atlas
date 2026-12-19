@@ -1968,6 +1968,27 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 if item["source_key"] in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027"):
                     from opera_atlas.bologna_detail_parser import normalize_event_fact
                     facts=[normalize_event_fact(row) for row in facts]
+                # Euritmus prints independent component credits in programme
+                # paragraphs. Preserve the shared ticket as a single programme.
+                from opera_atlas.new_regional_opera import rovereto_composite, SOURCES as regional_sources
+                if item["source_key"] in regional_sources and item["source_key"].startswith("rovereto-"):
+                    components = rovereto_composite(page.html)
+                    if components and len(components) == len(facts) and all(
+                        (r["event_title"], r["composer"], r["venue"], r["date"]) == c[:4]
+                        for r, c in zip(facts, components)
+                    ):
+                        credits = [{"title": c[0], "composer": c[1]} for c in components]
+                        heading = " / ".join(c["title"] + " di " + c["composer"] for c in credits)
+                        retained[item["id"]] = {
+                            "candidate_id": item["id"], "source_key": item["source_key"],
+                            "source_url": item["official_url"], "content_sha256": page.sha256,
+                            "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "status": "needs_program_review", "program_heading": heading,
+                            "program_components": credits,
+                            "program_heading_source_url": item["official_url"], "event_facts": facts}
+                        health.append({"candidate_id": item["id"], "outcome": "verified_composite_program",
+                                       "rows": len(facts)})
+                        continue
                 # A source adapter may return several independently credited
                 # components of one ticket. Route only explicit, complete
                 # programme headings through the existing programme publisher.
