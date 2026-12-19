@@ -16,6 +16,10 @@ class ObservatoryPdfTests(unittest.TestCase):
         self.assertIn('src="./report-pdf.js"', html)
         self.assertIn('id="report-pdf" class="header-export pdf-export"', html)
         self.assertIn('"report-pdf.js"', deploy)
+        self.assertLess(html.index('src="./pdf-assets.js"'), html.index('src="./report-pdf.js"'))
+        for asset in ("pdf-assets.js", "OFL-Manrope.txt"):
+            self.assertIn('"' + asset + '"', deploy)
+            self.assertTrue((ROOT / "observatory" / asset).is_file())
         self.assertIn('window.OperaPlusPdfReport.create(', app)
         self.assertIn('reviewedOn:catalogue.manifest.reviewed_on', app)
         self.assertIn('pdfButton.disabled=true', app)

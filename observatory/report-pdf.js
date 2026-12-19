@@ -2,13 +2,14 @@
 /*
  * Opera+ Observatory: dependency-free, client-side, A4 editorial PDF.
  * Uses only filtered, verified public catalogue data. No external PDF service.
- * PDF 1.4 / WinAnsi Type 1 base fonts / vector charts.
+ * PDF 1.4 / embedded Manrope TrueType fonts / vector charts.
  */
 (function (root, factory) {
-  const api=factory();
+  const assets=typeof module==="object"&&module.exports?require("./pdf-assets.js"):root.OperaPlusPdfAssets;
+  const api=factory(assets);
   if (typeof module==="object" && module.exports)module.exports=api;
   if (root)root.OperaPlusPdfReport=api;
-})(typeof window!=="undefined"?window:null,function(){
+})(typeof window!=="undefined"?window:null,function(assets){
   const W=595.28,H=841.89,L=44,R=44,CW=W-L-R;
   const NAVY=[16,28,43], BURGUNDY=[142,31,69], GOLD=[186,147,85],
     INK=[39,41,52], MUTED=[100,104,115], IVORY=[250,248,245],
@@ -38,8 +39,10 @@
   }
   const pdfText=s=>serializeText(s).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
   const rgb=c=>c.map(v=>(v/255).toFixed(3)).join(" ");
-  const approx=(s,sz,kind="sans")=>Array.from(serializeText(s)).reduce((w,c)=>
-    w+(c===" "?0.24:/[iIl!.,:;|']/.test(c)?0.27:/[mwMW@]/.test(c)?0.83:0.51)*sz,0)*(kind==="serif"?1.02:1);
+  const approx=(s,sz)=>Array.from(serializeText(s)).reduce((width,ch)=>{
+    const code=ch.charCodeAt(0);
+    return width+(assets.fonts["400"].widths[code-32]||500)*sz/1000;
+  },0);
   function splitLines(value,width,size,limit=10){
     const words=serializeText(value).split(/\s+/),out=[];let line="";
     for(const word of words){
@@ -59,12 +62,26 @@
   class PdfDocument{
     constructor(){
       this.objects=[""];this.pages=[];this.pagesId=this.object("");
-      this.fonts={
-        sans:this.object("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),
-        bold:this.object("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"),
-        serif:this.object("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>"),
-        display:this.object("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>")
-      };
+      this.fonts={};
+      for(const [role,weight] of Object.entries({sans:400,serif:400,bold:700,display:800,medium:600})){
+        if(weight===400&&role==="serif"){this.fonts[role]=this.fonts.sans;continue}
+        const f=assets.fonts[String(weight)], data=atob(f.data);
+        const file=this.object("<< /Length "+data.length+" /Length1 "+data.length+" >>\nstream\n"+data+"\nendstream");
+        const descriptor=this.object("<< /Type /FontDescriptor /FontName /"+f.name+
+          " /Flags 32 /FontBBox ["+f.bbox.join(" ")+"] /ItalicAngle 0 /Ascent "+f.ascent+
+          " /Descent "+f.descent+" /CapHeight "+f.cap+" /StemV 80 /FontFile2 "+file+" 0 R >>");
+        this.fonts[role]=this.object("<< /Type /Font /Subtype /TrueType /BaseFont /"+f.name+
+          " /Encoding /WinAnsiEncoding /FirstChar 32 /LastChar 255 /Widths ["+f.widths.join(" ")+
+          "] /FontDescriptor "+descriptor+" 0 R >>");
+      }
+      const logo=assets.logo;
+      const alpha=atob(logo.alpha), rgbData=atob(logo.rgb);
+      const mask=this.object("<< /Type /XObject /Subtype /Image /Width "+logo.width+" /Height "+logo.height+
+        " /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length "+alpha.length+
+        " >>\nstream\n"+alpha+"\nendstream");
+      this.logoId=this.object("<< /Type /XObject /Subtype /Image /Width "+logo.width+" /Height "+logo.height+
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /SMask "+mask+
+        " 0 R /Length "+rgbData.length+" >>\nstream\n"+rgbData+"\nendstream");
     }
     object(s){this.objects.push(s);return this.objects.length-1}
     addPage(ops,extra=""){
@@ -72,13 +89,9 @@
       const content=ops.join("\n");
       const dataId=this.object("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
       const ref=this.object("<< /Type /Page /Parent "+this.pagesId+" 0 R /MediaBox [0 0 "+W+" "+H+"] "+
-        "/Resources << /Font << /F1 "+this.fonts.sans+" 0 R /F2 "+this.fonts.bold+" 0 R /F3 "+this.fonts.serif+" 0 R /F4 "+this.fonts.display+" 0 R >> "+extra+" >> "+
+        "/Resources << /Font << /F1 "+this.fonts.sans+" 0 R /F2 "+this.fonts.bold+" 0 R /F3 "+this.fonts.serif+" 0 R /F4 "+this.fonts.display+" 0 R /F5 "+this.fonts.medium+" 0 R >> "+extra+" >> "+
         "/Contents "+dataId+" 0 R >>");
       this.pages.push(ref);
-    }
-    addJpeg(binary,width,height){
-      this.logoId=this.object("<< /Type /XObject /Subtype /Image /Width "+width+" /Height "+height+
-        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+binary.length+" >>\nstream\n"+binary+"\nendstream");
     }
     binary(){
       this.objects[this.pagesId]="<< /Type /Pages /Count "+this.pages.length+" /Kids ["+
@@ -101,17 +114,18 @@
       this.ops=[];
       if(index===1)return;
       this.rect(0,0,W,9,NAVY);
-      this.text("OPERA+",L,27,12,"display",BURGUNDY);
-      this.text("OSSERVATORIO  /  "+serializeText(label).toUpperCase(),L,45,8,"bold",MUTED);
+      this.logo(L,19,49);
+      this.text("OSSERVATORIO  /  "+serializeText(label).toUpperCase(),L+65,30,8,"bold",MUTED);
       this.line(L,60,W-R,60,BORDER,.7);
       this.line(L,H-50,W-R,H-50,BORDER,.7);
       this.text("Associazione Opera+  -  C.F. 97925160018",L,H-34,8,"sans",MUTED);
       this.text(String(index).padStart(2,"0"),W-R-18,H-34,9,"bold",BURGUNDY);
     }
+    logo(x,y,w){const h=w*assets.logo.height/assets.logo.width;this.ops.push("q "+w+" 0 0 "+h.toFixed(2)+" "+x+" "+(H-y-h).toFixed(2)+" cm /Logo Do Q")}
     rect(x,y,w,h,color){this.ops.push(rgb(color)+" rg "+x.toFixed(2)+" "+(H-y-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     line(x,y,x2,y2,color,width=1){this.ops.push(rgb(color)+" RG "+width+" w "+x+" "+(H-y)+" m "+x2+" "+(H-y2)+" l S")}
     text(value,x,y,size=11,font="sans",color=INK){
-      this.ops.push(rgb(color)+" rg BT /F"+({sans:1,bold:2,serif:3,display:4}[font]||1)+" "+size+" Tf "+
+      this.ops.push(rgb(color)+" rg BT /F"+({sans:1,bold:2,serif:3,display:4,medium:5}[font]||1)+" "+size+" Tf "+
         x.toFixed(2)+" "+(H-y-size).toFixed(2)+" Td ("+pdfText(value)+") Tj ET");
     }
     paragraph(value,x,y,w,size=10,leading=15,color=INK,maxLines=12,font="sans"){
@@ -121,7 +135,7 @@
     }
     section(no,title,subtitle){
       this.text(no,L,82,9,"bold",BURGUNDY);
-      this.text(title,L,101,27,"display",NAVY);
+      this.text(title,L,101,27,"bold",NAVY);
       this.paragraph(subtitle,L,143,CW,10,15,MUTED,3);
     }
     pill(value,x,y,w){
@@ -223,7 +237,7 @@
   }
   function pdfBytes(input){
     const s=summarize(input),doc=new PdfDocument();
-    if(input.logo&&typeof input.logo.binary==="string")doc.addJpeg(input.logo.binary,input.logo.width,input.logo.height);
+
     const selection=[
       "Anno solare: "+(s.year==="all"?"tutti":s.year),
       "Stagione: "+(s.season==="all"?"tutte":s.season),
@@ -231,30 +245,30 @@
     ];
     // 01 - Cover
     page(doc,"Copertina",1,p=>{
-      p.rect(0,0,W,H,NAVY);
-      p.rect(W-146,0,146,H,[26,31,45]);
-      for(let i=0;i<5;i++)p.line(W-160+i*24,0,W-290+i*24,H,[43,43,55],2);
-      p.rect(L,73,92,2,GOLD);
-      if(doc.logoId){p.ops.push("q 156 0 0 73 "+L+" "+(H-102-73)+" cm /Logo Do Q")}
-      else p.text("Opera+",L,100,35,"display",WHITE);
-      p.text("OSSERVATORIO",L,173,12,"bold",GOLD);
-      p.text("L'opera in Italia",L,227,40,"display",WHITE);
+      p.rect(0,0,W,H,WHITE);
+      p.rect(0,0,W,8,NAVY);
+      p.logo(L,65,136);
+      p.rect(L,168,74,2,GOLD);
+      p.text("OSSERVATORIO",L,194,12,"bold",BURGUNDY);
+      p.text("L'opera in Italia",L,223,40,"display",NAVY);
       p.paragraph("Rapporto sull'attività operistica rilevata da Opera+ Atlas.",
-        L,289,375,15,23,[218,215,214],3,"serif");
-      p.rect(L,371,CW,1,GOLD);
-      p.text("PERIMETRO DELL'ANALISI",L,397,9,"bold",GOLD);
-      selection.forEach((x,i)=>p.text(x,L,420+i*25,12,"sans",WHITE));
-      p.text("Edizione dati: "+s.reviewedOn,L,523,10,"sans",[222,214,212]);
+        L,282,420,15,23,MUTED,3);
+      p.line(L,353,W-R,353,BORDER,.8);
+      p.text("PERIMETRO DELL'ANALISI",L,376,10,"bold",BURGUNDY);
+      selection.forEach((x,i)=>p.text(x,L,400+i*23,12,"sans",INK));
+      p.text("Edizione dati: "+s.reviewedOn,L,485,10,"medium",MUTED);
       const ks=[["Recite",s.counts.recite],["Teatri e sedi",s.counts.venues],
         ["Opere",s.counts.works],["Allestimenti",s.counts.stagings]];
       ks.forEach(([label,n],i)=>{
-        let x=L+(i%2)*250,y=576+Math.floor(i/2)*67;
-        p.text(num(n),x,y,28,"display",WHITE);p.text(label,x,y+34,10,"sans",[201,195,198]);
+        let x=L+(i%2)*250,y=541+Math.floor(i/2)*76;
+        p.rect(x,y,236,66,IVORY);
+        p.text(num(n),x+12,y+5,27,"display",BURGUNDY);
+        p.text(label,x+12,y+40,10,"medium",MUTED);
       });
-      p.line(L,H-87,W-R,H-87,GOLD,1);
-      p.text("Associazione Opera+  -  C.F. 97925160018",L,H-67,10,"sans",WHITE);
+      p.line(L,H-87,W-R,H-87,BORDER,1);
+      p.text("Associazione Opera+  -  C.F. 97925160018",L,H-67,10,"medium",NAVY);
       p.paragraph("Dati non esaustivi del territorio italiano. Nessuna stima di spettatori o copertura nazionale.",
-        L,H-44,CW,9,13,[213,208,208],2);
+        L,H-44,CW,9,13,MUTED,2);
     });
     // 02 - Panorama
     page(doc,"Il quadro generale",2,p=>{
@@ -273,7 +287,7 @@
     // 03 - calendar months
     page(doc,"La programmazione mensile",3,p=>{
       p.section("02 / TEMPO","L'attività mese per mese",
-        s.year==="all"?"Somma delle recite per mese su tutte le annualita selezionate.":"Calendario civile "+s.year+", con gli altri filtri applicati.");
+        s.year==="all"?"Somma delle recite per mese su tutte le annualità selezionate.":"Calendario civile "+s.year+", con gli altri filtri applicati.");
       const top=235,graph=310,max=Math.max(1,...s.months),gap=8,bw=(CW-11*gap)/12;
       p.line(L,top+graph,W-R,top+graph,BORDER,1);
       s.months.forEach((value,i)=>{
@@ -289,7 +303,7 @@
     // 04 - weekdays
     page(doc,"Giorni della settimana",4,p=>{
       p.section("03 / TEMPO","La settimana dell'opera",
-        "Come si distribuiscono le date delle rappresentazioni dal lunedi alla domenica.");
+        "Come si distribuiscono le date delle rappresentazioni dal lunedì alla domenica.");
       p.bars(DAYS.map((x,i)=>[x,s.weekdays[i]]),L,227,CW,{limit:7,step:58,labelWidth:98});
       p.rect(L,681,CW,59,IVORY);
       p.paragraph("I giorni sono letti dalla data locale verificata della recita. Non si ricostruiscono date o orari da un'etichetta di stagione.",
@@ -306,7 +320,7 @@
       p.bars(s.varied.slice(0,3),L,666,CW,{limit:3,step:30,labelWidth:143,barColor:GOLD});
     });
     // 06 - cities and theatres
-    page(doc,"Citta e teatri",6,p=>{
+    page(doc,"Città e teatri",6,p=>{
       p.section("05 / GEOGRAFIA","Le sedi dell'attività operistica",
         "Graduatorie basate esclusivamente sulle rappresentazioni pubblicate in Atlas.");
       p.text("CITTÀ CON PIÙ RECITE RILEVATE",L,206,13,"bold",BURGUNDY);
@@ -326,7 +340,7 @@
     // 08 - circulation
     page(doc,"La circolazione delle opere",8,p=>{
       p.section("07 / CIRCOLAZIONE","La diffusione del repertorio",
-        "Numero di sedi, città e regioni differenti in cui ogni opera e presente nel campione.");
+        "Numero di sedi, città e regioni differenti in cui ogni opera è presente nel campione.");
       const y=209;
       p.rect(L,y,CW,33,NAVY);
       p.text("OPERA",L+11,y+10,9,"bold",WHITE);
@@ -392,11 +406,11 @@
         "Definizioni e limiti indispensabili per un utilizzo corretto dei risultati.");
       const blocks=[
         ["Fonte dei dati","Catalogo pubblico Opera+ Atlas. I quattro canali canonici contengono opere, sedi, allestimenti e recite verificate. Le prime assolute derivano dal distinto feed editoriale pubblico."],
-        ["Identita e conteggi","Una recita viene contata una sola volta; le fonti multiple di un medesimo evento non costituiscono recite aggiuntive. Le opere sono distinte per ID canonico, non soltanto per titolo."],
+        ["Identità e conteggi","Una recita viene contata una sola volta; le fonti multiple di un medesimo evento non costituiscono recite aggiuntive. Le opere sono distinte per ID canonico, non soltanto per titolo."],
         ["Anno solare e stagione","L'anno solare delle recite è ricavato dalle date verificate, la stagione è quella riportata per l'allestimento. I due filtri sono indipendenti e combinabili."],
         ["Prime assolute","L'anno di prima assoluta è un dato storico dell'opera. Una nuova produzione di un titolo preesistente non viene contata come nuova opera. Le date future e quelle non specificate non sono trattate come eventi già avvenuti."],
         ["Copertura","I dati non rappresentano necessariamente tutte le attività operistiche italiane. Non si formulano stime di pubblico, incassi o percentuali di copertura nazionale; un valore zero significa soltanto zero recite rilevate nel campione."],
-        ["Aggiornamento e riproducibilita","Versione catalogo: "+s.reviewedOn+". Filtro anno: "+s.year+"; stagione: "+s.season+"; territorio: "+s.region+". Le classifiche sono ricalcolate a partire da questa selezione."],
+        ["Aggiornamento e riproducibilità","Versione catalogo: "+s.reviewedOn+". Filtro anno: "+s.year+"; stagione: "+s.season+"; territorio: "+s.region+". Le classifiche sono ricalcolate a partire da questa selezione."],
       ];
       let y=209;
       for(const [heading,body] of blocks){
@@ -408,30 +422,8 @@
     });
     return doc.binary();
   }
-  async function logoImage(){
-    if(typeof document==="undefined"||typeof Image==="undefined")return null;
-    return new Promise(resolve=>{
-      const img=new Image();
-      img.onload=()=>{
-        try{
-          const canvas=document.createElement("canvas");
-          canvas.width=500;canvas.height=235;
-          const context=canvas.getContext("2d");
-          if(!context)throw Error("Canvas non disponibile");
-          context.fillStyle="#101c2b";context.fillRect(0,0,500,235);
-          context.drawImage(img,0,0,500,235);
-          const data=canvas.toDataURL("image/jpeg",0.91).split(",")[1];
-          resolve({binary:atob(data),width:500,height:235});
-        }catch(_error){resolve(null)}
-      };
-      img.onerror=()=>resolve(null);
-      img.src="./opera-plus-logo.svg";
-    });
-  }
   async function create(input){
-    const logo=await logoImage();
-    const bytes=pdfBytes({...input,logo});
-    return new Blob([bytes],{type:"application/pdf"});
+    return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
   return {create,pdfBytes,summarize};
 });

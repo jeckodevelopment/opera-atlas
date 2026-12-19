@@ -30,6 +30,13 @@ function validatePdf(params){
  assert.equal((source.match(/\/Type \/Page \/Parent/g)||[]).length,11);
  const xref=Number(source.match(/startxref\n(\d+)\n%%EOF$/)?.[1]);
  assert.equal(source.slice(xref,xref+5),"xref\n");
+ assert.match(source,/\/BaseFont \/Manrope-400/);
+ assert.match(source,/\/BaseFont \/Manrope-700/);
+ assert.match(source,/\/BaseFont \/Manrope-800/);
+ assert.match(source,/\/FontFile2 \d+ 0 R/);
+ assert.match(source,/\/SMask \d+ 0 R/);
+ assert.match(source,/\/Filter \/FlateDecode/);
+ assert.ok(!source.includes("/DCTDecode"),"Logo must remain lossless");
  assert.match(source,/Associazione Opera/);
  assert.match(source,/METODOLOGIA/);
  assert.match(source,/La traviata/);
