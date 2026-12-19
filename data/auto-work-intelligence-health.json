@@ -1,7 +1,105 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T12:05:43+00:00",
+  "checked_at": "2026-12-19T13:31:23+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-tragedie-de-carmen",
+      "title_hint": "la tragedie de carmen"
+    },
+    {
+      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
+      "title_hint": "christmas vibes"
+    },
+    {
+      "candidate_id": "oa-index-11e9922c60ca4ef702c8",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/juditha-triumphans",
+      "title_hint": "juditha triumphans"
+    },
+    {
+      "candidate_id": "oa-index-1ea7a59de024982eee33",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/lo-schiaccianoci",
+      "title_hint": "lo schiaccianoci"
+    },
+    {
+      "candidate_id": "oa-index-3d07b1f2e9f578a36150",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "official_url": "https://www.euritmus.com/2756-2/",
+      "title_hint": "2756 2"
+    },
+    {
+      "candidate_id": "oa-index-6ad74386237b1ca2cd1c",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/roberto-bolle-and-friends",
+      "title_hint": "roberto bolle and friends"
+    },
+    {
+      "candidate_id": "oa-index-739e6e6a5326eb8e7bbf",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/tokyo-ballet",
+      "title_hint": "tokyo ballet"
+    },
+    {
+      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
+      "title_hint": "la lirica sotto l albero"
+    },
+    {
+      "candidate_id": "oa-index-98ff0de986df5209df6e",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "official_url": "https://www.euritmus.com/2454-2/",
+      "title_hint": "2454 2"
+    },
+    {
+      "candidate_id": "oa-index-c0df708a3593de1de239",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/2454-2/",
+      "title_hint": "2454 2"
+    },
+    {
+      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
+      "title_hint": "merry christmas and happy new swing"
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
+      "title_hint": "babbo natale e l amuleto magico"
+    },
+    {
+      "candidate_id": "oa-index-dd3b04056e92189b7405",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "regio-torino-rolling-opera",
+      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme-il-primo-amore",
+      "title_hint": "la boheme il primo amore"
+    },
+    {
+      "candidate_id": "oa-index-ed25f5f6346e030a3faa",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/2756-2/",
+      "title_hint": "2756 2"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
