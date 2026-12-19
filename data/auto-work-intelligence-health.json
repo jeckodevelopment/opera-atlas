@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T13:31:23+00:00",
+  "checked_at": "2026-12-19T18:21:11+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
@@ -1310,6 +1310,13 @@
       "work_id": "oa-w-000124",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/lorfeo-monteverdi/"
+    },
+    {
+      "candidate_id": "oa-index-a8c54384e937bfaacf11",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000165",
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "official_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/"
     },
     {
       "candidate_id": "oa-index-a98083086627ce6e0225",
