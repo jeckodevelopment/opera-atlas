@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T00:38:57+00:00",
+  "checked_at": "2026-12-19T01:45:24+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1158,6 +1158,13 @@
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html"
     },
     {
+      "candidate_id": "oa-index-a07deab100a72ac50a39",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000045",
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/pro26_nozze/"
+    },
+    {
       "candidate_id": "oa-index-a0eba5854831ebbf26c0",
       "status": "already_catalogued",
       "work_id": "oa-w-000048",
@@ -1191,6 +1198,13 @@
       "work_id": "oa-w-000065",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/larca-di-noe/"
+    },
+    {
+      "candidate_id": "oa-index-a7de2d1e5509e638fbb3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/pro25_rigoletto/"
     },
     {
       "candidate_id": "oa-index-a825bbef331ecdd019f7",
@@ -1373,6 +1387,13 @@
       "work_id": "oa-w-000151",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+    },
+    {
+      "candidate_id": "oa-index-c4ed514ec35929314578",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000163",
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/pro26_ekebu/"
     },
     {
       "candidate_id": "oa-index-c7a26f1f7611da36ad2a",
