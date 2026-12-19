@@ -1,11 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T19:17:22+00:00",
+  "checked_at": "2026-12-19T21:21:50+00:00",
   "scope": "national",
-  "attempted": 41,
+  "attempted": 60,
   "outcomes": [
     {
-      "candidate_id": "oa-index-1dfe9962a190cd9ae85b",
+      "candidate_id": "oa-index-59710f07c60abb84e3ea",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-cab03dfcd8aeff155178",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
+      "outcome": "facts_found",
+      "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-7e5baa44e3614122d099",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -14,7 +34,12 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-1ea7a59de024982eee33",
+      "candidate_id": "oa-index-9871aa4f1201e959bf0b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-dd3b04056e92189b7405",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -23,7 +48,22 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-3d07b1f2e9f578a36150",
+      "candidate_id": "oa-index-e53411d24e7f725d8bb9",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-8b365c1813cc387d9297",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-8363522db558a0faf2d0",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-98ff0de986df5209df6e",
       "outcome": "unavailable_or_unstructured",
       "reason": "FetchUnavailable",
       "rows": 0
@@ -35,6 +75,21 @@
       "rows": 0
     },
     {
+      "candidate_id": "oa-index-d0724b9f69ef63abf375",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-a4402559616047a0367b",
+      "outcome": "facts_found",
+      "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-795566dacc905fc5e7f2",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
       "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -44,7 +99,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-25996f04c5f39240d2d6",
+      "candidate_id": "oa-index-80f7d6ae895fd327cc43",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -53,7 +108,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-259f0de27f2511618d8e",
+      "candidate_id": "oa-index-81275b4ee34aa74b089f",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -62,7 +117,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-2cfc2d327f840604ba8b",
+      "candidate_id": "oa-index-81f520821291520312c7",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -71,7 +126,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-3202eb5a7e8f15a8c25b",
+      "candidate_id": "oa-index-8262f86bfab2e631a147",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -80,7 +135,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-33f3b4646867e07a305b",
+      "candidate_id": "oa-index-877908cc01c2f7b34393",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -89,7 +144,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-3563a862b9e333796a50",
+      "candidate_id": "oa-index-8e33b0f8aa4789c804fa",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -98,13 +153,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-40dc305f03a71a10611e",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-40e9e9b92cdc2656b11f",
+      "candidate_id": "oa-index-8f3e5944c57054cde536",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -113,7 +162,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-486f17d802d0467d7705",
+      "candidate_id": "oa-index-91c003ca8e39d485c256",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -122,7 +171,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-488b9e553bb2a1e287e4",
+      "candidate_id": "oa-index-986c1f0f3fa851922504",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -131,7 +180,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-49ae80fb303542dad9e9",
+      "candidate_id": "oa-index-98efc681b788084b60dc",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -140,7 +189,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-4bddfae3d8bbf5b0c25a",
+      "candidate_id": "oa-index-9a7fabf5d59e89173445",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -149,7 +198,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-4f1a02eb267c7e947e35",
+      "candidate_id": "oa-index-9f8fa1d70704aa1b4a06",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -158,7 +207,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-4f4481387e4218507bef",
+      "candidate_id": "oa-index-a2a677b696e852a90626",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -167,7 +216,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-576b2e66991464d49895",
+      "candidate_id": "oa-index-a4cd0edac1d9c6b67833",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -176,7 +225,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-58308923d6702a8cf48a",
+      "candidate_id": "oa-index-a781f8b1cc92c5c04f6a",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -185,7 +234,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-5e26c44aae2ebb6de55c",
+      "candidate_id": "oa-index-abf887908a3b8619ece2",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -194,7 +243,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-5f37447a5a7301c613b5",
+      "candidate_id": "oa-index-afdf652b9fb5f4fd85b4",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -203,7 +252,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-61eb16f5b1ef9b46f628",
+      "candidate_id": "oa-index-b19e33ebe34a14fc5ec9",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -212,7 +261,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-6451a20eaa1313be47d0",
+      "candidate_id": "oa-index-b2501d44398ce8da4359",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -221,7 +270,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-6799234ca4b3833ec8ec",
+      "candidate_id": "oa-index-b29b937ac6ef494e574d",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -230,31 +279,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-6ad74386237b1ca2cd1c",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Regio opera genre not independently verified"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-6b8702fb7fc00654dcfb",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-739e6e6a5326eb8e7bbf",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Regio opera genre not independently verified"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-76f8373d3ccc578f04b2",
+      "candidate_id": "oa-index-b38de8185499d79047e1",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -263,7 +288,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-7c863a9550eaaf292adb",
+      "candidate_id": "oa-index-b9cc4b513b2e5dce2654",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -272,7 +297,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-7cea57bf779976b6f246",
+      "candidate_id": "oa-index-c1e3787b4927a705f404",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -281,16 +306,9 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-93b2a0ca0c48e926b1bc",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-98ff0de986df5209df6e",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-cda7ef0064d93e1a48df",
@@ -311,19 +329,19 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-dd3b04056e92189b7405",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Regio opera genre not independently verified"
-      ],
-      "rows": 0
+      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
-      "candidate_id": "oa-index-ed25f5f6346e030a3faa",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
+      "candidate_id": "oa-index-e831cbf742e2f848f44b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-f4226333be6c3f44d995",
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
@@ -351,6 +369,78 @@
         "official_composer_credit:Regio opera genre not independently verified"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1ea7a59de024982eee33",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-535b054411d3b3c9ea01",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-6ad74386237b1ca2cd1c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-70313ef8895b42a91a5b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-739e6e6a5326eb8e7bbf",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Regio opera genre not independently verified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-b4aaa5341d6c996550c0",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-d1c1b3127d4e683424be",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
+      "outcome": "facts_found",
+      "rows": 1
     }
   ]
 }
