@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "works": {
+    "i-cavalieri-di-ekebu": {
+      "file": "Riccardo Zandonai - I cavalieri di Ekebù - cover of the libretto - Milan 1925.png",
+      "description": "Copertina storica del libretto di I cavalieri di Ekebù, Riccardo Zandonai, Milano 1925",
+      "credit": "Libretto di Arturo Rossato, Milano 1925, scansione Corago (Università di Bologna) via Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
     "al-cavallino-bianco": {
       "file": "Im weißen Rößl (Ralph Benatzky) - LABW - Generallandesarchiv Karlsruhe 57-3 Nr. 7798.jpg",
       "description": "Fotografia d'archivio legata all'operetta Al cavallino bianco, non allestimento in calendario",
