@@ -224,6 +224,21 @@
           "https://corago.unibo.it/opera/Z000005324"
         ]
       }
+    },
+    {
+      "title": "La serva ladrona",
+      "composer": "Alessandro Meacci",
+      "synopsis": "Serpina e Uberto, ormai sposati, ritrovano Vespone in una nuova vicenda comica che mette alla prova le aspettative della loro vita domestica.",
+      "history": {
+        "librettist": "Giacomo Fornari",
+        "premiere_year": 2026,
+        "premiere_venue": "Teatro Rosmini",
+        "premiere_city": "Rovereto",
+        "sources": [
+          "https://www.euritmus.com/2756-2/",
+          "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/"
+        ]
+      }
     }
   ]
 }

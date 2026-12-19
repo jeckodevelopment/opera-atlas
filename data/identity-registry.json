@@ -1031,6 +1031,13 @@
       "title": "La Molinara",
       "composer": "Giovanni Paisiello",
       "slug": "la-molinara"
+    },
+    "i cavalieri di ekebù|riccardo zandonai": {
+      "id": "oa-w-000163",
+      "slug": "i-cavalieri-di-ekebu",
+      "title": "I Cavalieri di Ekebù",
+      "composer": "Riccardo Zandonai",
+      "authority_url": "https://www.euritmus.com/pro26_ekebu/"
     }
   },
   "venues": {
@@ -1690,25 +1697,49 @@
       "region": "Marche",
       "slug": "teatro-della-fortuna",
       "city_slug": "fano"
+    },
+    "Fidenza|Teatro Girolamo Magnani": {
+      "id": "oa-v-000085",
+      "slug": "teatro-girolamo-magnani",
+      "city_slug": "fidenza",
+      "name": "Teatro Girolamo Magnani",
+      "city": "Fidenza",
+      "region": "Emilia-Romagna"
+    },
+    "Rovereto|Teatro Zandonai": {
+      "id": "oa-v-000086",
+      "slug": "teatro-zandonai",
+      "city_slug": "rovereto",
+      "name": "Teatro Zandonai",
+      "city": "Rovereto",
+      "region": "Trentino-Alto Adige"
+    },
+    "Città Sant’Angelo|Teatro Comunale": {
+      "id": "oa-v-000087",
+      "slug": "teatro-comunale",
+      "city_slug": "citta-sant-angelo",
+      "name": "Teatro Comunale",
+      "city": "Città Sant’Angelo",
+      "region": "Abruzzo"
     }
   },
   "stagings": {
-  "rho-2026-boheme": {
-    "id": "oa-s-000412",
-    "work_id": "oa-w-000024",
-    "venue_id": "oa-v-000084",
-    "slug": "la-boheme",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
-    "season": "2026/27"
-  },
-  "rho-2026-traviata": {
-    "id": "oa-s-000413",
-    "work_id": "oa-w-000001",
-    "venue_id": "oa-v-000084",
-    "slug": "la-traviata",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
-    "season": "2026/27"
-  },
+    "rho-2026-boheme": {
+      "id": "oa-s-000412",
+      "work_id": "oa-w-000024",
+      "venue_id": "oa-v-000084",
+      "slug": "la-boheme",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "season": "2026/27"
+    },
+    "rho-2026-traviata": {
+      "id": "oa-s-000413",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000084",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "season": "2026/27"
+    },
     "regio-traviata-2027": {
       "id": "oa-s-000001",
       "work_id": "oa-w-000001",
@@ -4898,33 +4929,81 @@
       "slug": "don-giovanni",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "season": "2026/27"
+    },
+    "fidenza-2026-simon-boccanegra": {
+      "id": "oa-s-000414",
+      "work_id": "oa-w-000075",
+      "venue_id": "oa-v-000085",
+      "slug": "simon-boccanegra",
+      "source_url": "https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "fidenza-2026-norma": {
+      "id": "oa-s-000415",
+      "work_id": "oa-w-000031",
+      "venue_id": "oa-v-000085",
+      "slug": "norma",
+      "source_url": "https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "fidenza-2026-rigoletto": {
+      "id": "oa-s-000416",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000085",
+      "slug": "rigoletto",
+      "source_url": "https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "rovereto-2026-cavalieri-ekebu": {
+      "id": "oa-s-000417",
+      "work_id": "oa-w-000163",
+      "venue_id": "oa-v-000086",
+      "slug": "i-cavalieri-di-ekebu",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/",
+      "season": "2026"
+    },
+    "rovereto-2026-nozze": {
+      "id": "oa-s-000418",
+      "work_id": "oa-w-000045",
+      "venue_id": "oa-v-000086",
+      "slug": "le-nozze-di-figaro",
+      "source_url": "https://www.euritmus.com/pro26_nozze/",
+      "season": "2026"
+    },
+    "csa-2027-cosi": {
+      "id": "oa-s-000419",
+      "work_id": "oa-w-000138",
+      "venue_id": "oa-v-000087",
+      "slug": "cosi-fan-tutte",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/",
+      "season": "2026-2027"
     }
   },
   "performances": {
-  "rho-2026-boheme|2026-11-28": {
-    "id": "oa-r-001578",
-    "staging_id": "oa-s-000412",
-    "original_date": "2026-11-28",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-boheme|2026-11-29": {
-    "id": "oa-r-001579",
-    "staging_id": "oa-s-000412",
-    "original_date": "2026-11-29",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-traviata|2026-12-11": {
-    "id": "oa-r-001580",
-    "staging_id": "oa-s-000413",
-    "original_date": "2026-12-11",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
-  "rho-2026-traviata|2026-12-13": {
-    "id": "oa-r-001581",
-    "staging_id": "oa-s-000413",
-    "original_date": "2026-12-13",
-    "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
-  },
+    "rho-2026-boheme|2026-11-28": {
+      "id": "oa-r-001578",
+      "staging_id": "oa-s-000412",
+      "original_date": "2026-11-28",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-boheme|2026-11-29": {
+      "id": "oa-r-001579",
+      "staging_id": "oa-s-000412",
+      "original_date": "2026-11-29",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-traviata|2026-12-11": {
+      "id": "oa-r-001580",
+      "staging_id": "oa-s-000413",
+      "original_date": "2026-12-11",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
+    "rho-2026-traviata|2026-12-13": {
+      "id": "oa-r-001581",
+      "staging_id": "oa-s-000413",
+      "original_date": "2026-12-13",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica"
+    },
     "regio-traviata-2027|2027-02-26": {
       "id": "oa-r-000001",
       "staging_id": "oa-s-000001",
@@ -14023,6 +14102,54 @@
       "staging_id": "oa-s-000411",
       "original_date": "2026-11-28",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/"
+    },
+    "fidenza-2026-simon-boccanegra|2026-11-24": {
+      "id": "oa-r-001582",
+      "staging_id": "oa-s-000414",
+      "original_date": "2026-11-24",
+      "source_url": "https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/"
+    },
+    "fidenza-2026-norma|2026-12-01": {
+      "id": "oa-r-001583",
+      "staging_id": "oa-s-000415",
+      "original_date": "2026-12-01",
+      "source_url": "https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/"
+    },
+    "fidenza-2026-rigoletto|2026-12-18": {
+      "id": "oa-r-001584",
+      "staging_id": "oa-s-000416",
+      "original_date": "2026-12-18",
+      "source_url": "https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/"
+    },
+    "rovereto-2026-cavalieri-ekebu|2026-04-24": {
+      "id": "oa-r-001585",
+      "staging_id": "oa-s-000417",
+      "original_date": "2026-04-24",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    "rovereto-2026-cavalieri-ekebu|2026-04-26": {
+      "id": "oa-r-001586",
+      "staging_id": "oa-s-000417",
+      "original_date": "2026-04-26",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    "rovereto-2026-nozze|2026-10-25": {
+      "id": "oa-r-001587",
+      "staging_id": "oa-s-000418",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.euritmus.com/pro26_nozze/"
+    },
+    "csa-2027-cosi|2027-05-21": {
+      "id": "oa-r-001588",
+      "staging_id": "oa-s-000419",
+      "original_date": "2027-05-21",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/"
+    },
+    "csa-2027-cosi|2027-05-23": {
+      "id": "oa-r-001589",
+      "staging_id": "oa-s-000419",
+      "original_date": "2027-05-23",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/"
     }
   },
   "reserved_works": {
@@ -14079,6 +14206,13 @@
       "title": "L'amor mio",
       "composer": "Cristian Carrara",
       "status": "source_verified_pending_synopsis"
+    },
+    "la serva ladrona|alessandro meacci": {
+      "id": "oa-w-000164",
+      "title": "La serva ladrona",
+      "composer": "Alessandro Meacci",
+      "slug": "la-serva-ladrona",
+      "status": "editorial_verified_pending_staging"
     }
   },
   "retired_stagings": {

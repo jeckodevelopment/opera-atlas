@@ -1225,6 +1225,14 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     rho_document = json.loads((ROOT / "data/reviewed-rho-opera.json").read_text(encoding="utf-8"))
     if rho_document.get("schema_version") != 1:
         raise ValueError("invalid reviewed Rho programme")
+    regional_document = json.loads((ROOT / "data/reviewed-fidenza-rovereto-csa.json").read_text(encoding="utf-8"))
+    if regional_document.get("schema_version") != 1:
+        raise ValueError("invalid reviewed regional programme")
+    regional_rows = regional_document["productions"]
+    regional_review = {row["key"]: row for row in regional_rows}
+    if len(regional_review) != len(regional_rows):
+        raise ValueError("duplicate reviewed regional production")
+    permitted.update(row["source_url"] for row in regional_rows)
     local_rows = local_document["productions"] + rho_document["productions"]
     local_review = {row["key"]: row for row in local_rows}
     if local_document.get("schema_version") != 1 or len(local_review) != len(local_rows):
@@ -1239,6 +1247,10 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        regional = regional_review.get(production["key"])
+        if regional is not None or url in {row["source_url"] for row in regional_rows}:
+            if regional is None or production != regional:
+                raise ValueError("unreviewed regional production or showtimes")
         local = local_review.get(production["key"])
         if local is not None or url in local_urls:
             if local is None:

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "productions": [
+    {"key":"fidenza-2026-simon-boccanegra","title":"Simon Boccanegra","composer":"Giuseppe Verdi","venue":"Teatro Girolamo Magnani","municipality":"Fidenza","region":"Emilia-Romagna","source_url":"https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/","dates":[["2026-11-24","20:30"]]},
+    {"key":"fidenza-2026-norma","title":"Norma","composer":"Vincenzo Bellini","venue":"Teatro Girolamo Magnani","municipality":"Fidenza","region":"Emilia-Romagna","source_url":"https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/","dates":[["2026-12-01","20:30"]]},
+    {"key":"fidenza-2026-rigoletto","title":"Rigoletto","composer":"Giuseppe Verdi","venue":"Teatro Girolamo Magnani","municipality":"Fidenza","region":"Emilia-Romagna","source_url":"https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/","dates":[["2026-12-18","20:30"]]},
+    {"key":"rovereto-2026-cavalieri-ekebu","title":"I Cavalieri di Ekebù","composer":"Riccardo Zandonai","venue":"Teatro Zandonai","municipality":"Rovereto","region":"Trentino-Alto Adige","source_url":"https://www.euritmus.com/pro26_ekebu/","dates":[["2026-04-24","20:30"],["2026-04-26","17:00"]]},
+    {"key":"rovereto-2026-nozze","title":"Le nozze di Figaro","composer":"Wolfgang Amadeus Mozart","venue":"Teatro Zandonai","municipality":"Rovereto","region":"Trentino-Alto Adige","source_url":"https://www.euritmus.com/pro26_nozze/","dates":[["2026-10-25","17:00"]]},
+    {"key":"csa-2027-cosi","title":"Così fan tutte","composer":"Wolfgang Amadeus Mozart","venue":"Teatro Comunale","municipality":"Città Sant’Angelo","region":"Abruzzo","source_url":"https://www.csamusicfestival.it/stagione2022/","dates":[["2027-05-21","20:00"],["2027-05-23","18:00"]]}
+  ]
+}

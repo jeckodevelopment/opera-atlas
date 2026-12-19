@@ -116,6 +116,29 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
                 for day in ("2026-01-22","2026-01-23") for p in rome_parts]})
     from scripts.reviewed_double_bills import programs as reviewed_double_bills
     items=reviewed_double_bills(registry, facts)
+    # Euritmus sells this double bill as a single ticket. Preserve both
+    # independently credited works and the one public performance.
+    from scripts.build_verified_catalog import official_local_time
+    rovereto_key="rovereto-rosmini-rolling-opera"
+    rovereto_url="https://www.euritmus.com/2756-2/"
+    rovereto_parts=[{"title":"La serva padrona","composer":"Giovanni Battista Pergolesi"},
+                    {"title":"La serva ladrona","composer":"Alessandro Meacci"}]
+    rovereto_heading="La serva padrona di Giovanni Battista Pergolesi / La serva ladrona di Alessandro Meacci"
+    rovereto_detail={"source_key":rovereto_key,"source_url":rovereto_url,
+        "status":"needs_program_review","program_heading":rovereto_heading,
+        "program_components":rovereto_parts,
+        "event_facts":[{"event_title":part["title"],"composer":part["composer"],
+            "venue":"Teatro Rosmini","date":"2026-12-03",
+            "starts_at":official_local_time("2026-12-03","20:30")} for part in rovereto_parts]}
+    if not any(x.get("source_url")==rovereto_url and x.get("status")=="needs_program_review" for x in rows):
+        rovereto=program_from_evidence(heading=rovereto_heading,source_key=rovereto_key,
+            source_url=rovereto_url,candidate={"source_key":rovereto_key,"official_url":rovereto_url},
+            detail=rovereto_detail,registry=registry,venue="Teatro Rosmini",
+            city="Rovereto",region="Trentino-Alto Adige")
+        for part in rovereto["components"]:
+            profile=reviewed_by_identity.get((normalized(part["title"]),normalized(part["composer"])))
+            if profile is not None:part["editorial"]=profile
+        items.append(rovereto)
     program_ids={p["id"] for p in items}
     performances={r["id"] for p in items for r in p["performances"]}
     for item in sorted(rows,key=lambda x:x.get("candidate_id","")):

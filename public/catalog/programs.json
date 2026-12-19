@@ -432,6 +432,62 @@
       ]
     },
     {
+      "id": "oa-p-3d07b1f2e9f578a3",
+      "title": "La serva padrona / La serva ladrona",
+      "components": [
+        {
+          "title": "La serva padrona",
+          "composer": "Giovanni Battista Pergolesi",
+          "work_id": "oa-w-000161",
+          "editorial": {
+            "synopsis": "Serpina, domestica di Uberto, escogita uno stratagemma per farsi sposare dal padrone. Il servo Vespone partecipa alla messinscena che conduce alle nozze.",
+            "history": {
+              "librettist": "Gennaro Antonio Federico",
+              "premiere_year": 1733,
+              "premiere_venue": "Teatro San Bartolomeo",
+              "premiere_city": "Napoli",
+              "sources": [
+                "https://www.teatrotrianon.org/programmazione/festa-della-musica-con-la-serva-padrona/",
+                "https://corago.unibo.it/opera/Z000005324"
+              ]
+            }
+          }
+        },
+        {
+          "title": "La serva ladrona",
+          "composer": "Alessandro Meacci",
+          "work_id": "oa-w-000164",
+          "editorial": {
+            "synopsis": "Serpina e Uberto, ormai sposati, ritrovano Vespone in una nuova vicenda comica che mette alla prova le aspettative della loro vita domestica.",
+            "history": {
+              "librettist": "Giacomo Fornari",
+              "premiere_year": 2026,
+              "premiere_venue": "Teatro Rosmini",
+              "premiere_city": "Rovereto",
+              "sources": [
+                "https://www.euritmus.com/2756-2/",
+                "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/"
+              ]
+            }
+          }
+        }
+      ],
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "source_url": "https://www.euritmus.com/2756-2/",
+      "venue": "Teatro Rosmini",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "route_slug": "la-serva-padrona-la-serva-ladrona",
+      "performances": [
+        {
+          "id": "oa-pr-3af06b75351d96bf",
+          "program_id": "oa-p-3d07b1f2e9f578a3",
+          "local_date": "2026-12-03",
+          "starts_at": "2026-12-03T20:30:00+01:00"
+        }
+      ]
+    },
+    {
       "id": "oa-p-212db41a4c6f7afc",
       "title": "Cavalleria rusticana / Pagliacci",
       "components": [

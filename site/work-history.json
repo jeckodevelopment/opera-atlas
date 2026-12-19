@@ -1547,6 +1547,16 @@
       "sources": [
         "https://corago.unibo.it/opera/Z000005324"
       ]
+    },
+    "i-cavalieri-di-ekebu": {
+      "librettist": "Arturo Rossato",
+      "premiere_year": 1925,
+      "premiere_venue": "Teatro alla Scala",
+      "premiere_city": "Milano",
+      "sources": [
+        "https://archiviostorico.operaroma.it/opera/i-cavalieri-di-ekebu/",
+        "https://corago.unibo.it/opera/0000699281"
+      ]
     }
   },
   "works_by_id": {
