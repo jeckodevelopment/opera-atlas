@@ -64,7 +64,8 @@ def reviewed_unillustrated_ids(root: Path, poster_feed: dict) -> set[str]:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     identities = {
         row["id"]: (row["title"], row["composer"])
-        for row in registry.get("reserved_works", {}).values()
+        for collection in ("works", "reserved_works")
+        for row in registry.get(collection, {}).values()
     }
     missing = set(poster_feed.get("missing_work_ids", [])) - set(poster_feed["works"])
     return {
