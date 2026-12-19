@@ -1691,12 +1691,12 @@
       "monitoring_status": "anagrafica_censita",
       "calendar_status": "not_acquired",
       "history": "L’edificio era in origine una chiesa dei Padri Basiliani e divenne poi il refettorio del convento francescano. Nel 1856 fu destinato a teatro. I lavori di ristrutturazione hanno riportato alla luce tracce della precedente struttura ecclesiale.",
-      "photo_url": "https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg",
-      "photo_source_url": "https://visitcittasantangelo.it/luoghi/teatro-comunale/",
-      "photo_credit": "Visit Città Sant’Angelo, fotografia del Teatro Comunale",
-      "photo_license": "Diritti non specificati; immagine servita dal portale turistico",
-      "photo_alt": "Facciata del Teatro Comunale di Città Sant’Angelo",
-      "photo_status": "verified"
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:CittaSantAngeloTeatroComunale1.jpg",
+      "photo_credit": "LigaDue / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Teatro Comunale di Città Sant’Angelo",
+      "photo_status": "verified",
+      "photo_file": "CittaSantAngeloTeatroComunale1.jpg"
     }
   ],
   "related_organizations": [

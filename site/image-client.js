@@ -162,7 +162,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
-    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-0000(?:71|84|85|86|87)\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
       try{
@@ -269,6 +269,12 @@ window.OperaAtlasImages=Object.freeze((()=>{
     // The homepage may render a staging before the separate venue directory
     // has finished loading. Use only a venue-specific, sourced photo here,
     // never assume all theatres in one city share the same building.
+    // Reviewed venue photographs are served from the Atlas release.
+    const storedVenuePhotos={"rho|Teatro Civico Roberto de Silva":{"id":"oa-vd-000071","sourceUrl":"https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico","credit":"Archivio Storico Bracco, vista esterna del teatro (2022)","license":"Diritti non specificati; immagine servita dall’Archivio Storico Bracco","alt":"Facciata vetrata del Teatro Civico Roberto de Silva a Rho"},"fidenza|Teatro Girolamo Magnani":{"id":"oa-vd-000084","sourceUrl":"https://commons.wikimedia.org/wiki/File:Teatro_Girolamo_Magnani_(Fidenza)_-_facciata_1_2019-10-02.jpg","credit":"Parma1983 / Wikimedia Commons","license":"CC BY-SA 4.0","alt":"Facciata del Teatro Girolamo Magnani a Fidenza"},"rovereto|Teatro Zandonai":{"id":"oa-vd-000085","sourceUrl":"https://commons.wikimedia.org/wiki/File:Teatro_comunale_Zandonai_04.jpg","credit":"Lungoleno / Wikimedia Commons","license":"CC BY-SA 4.0","alt":"Facciata del Teatro Zandonai su corso Bettini a Rovereto"},"rovereto|Teatro Rosmini":{"id":"oa-vd-000086","sourceUrl":"https://www.teatrorosminirovereto.it/","credit":"Teatro Rosmini, fotografia pubblicata sul sito ufficiale","license":"Diritti non specificati; immagine servita dal sito ufficiale","alt":"Ingresso e facciata del Teatro Rosmini a Rovereto"},"città sant’angelo|Teatro Comunale":{"id":"oa-vd-000087","sourceUrl":"https://commons.wikimedia.org/wiki/File:CittaSantAngeloTeatroComunale1.jpg","credit":"LigaDue / Wikimedia Commons","license":"CC BY-SA 4.0","alt":"Teatro Comunale di Città Sant’Angelo"}};
+    const storedPhoto=storedVenuePhotos[city+"|"+title];
+    if(storedPhoto) return {src:"/atlas/assets/images/venues/"+storedPhoto.id+".webp",
+      alt:storedPhoto.alt,sourceUrl:storedPhoto.sourceUrl,credit:storedPhoto.credit,
+      license:storedPhoto.license,kind:"verified_local_venue"};
     const knownVenueFile=city==="genova" && title==="Teatro Carlo Felice"
       ? "Genova - Teatro Carlo Felice.jpg" : null;
     // An explicitly sourced and credited venue photograph may be hosted outside Commons.

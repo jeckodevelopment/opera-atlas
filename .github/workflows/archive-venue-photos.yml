@@ -1,0 +1,34 @@
+name: Archive reviewed venue photographs
+on:
+  pull_request:
+    paths:
+      - 'data/venue-photo-sources.json'
+      - 'scripts/archive_venue_photos.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - run: python -m scripts.archive_venue_photos
+      - name: Commit archived WebP files
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/assets/images/venues/*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive venue photographs as WebP"
+            git push origin "HEAD:$BRANCH"
+          fi

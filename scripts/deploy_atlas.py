@@ -30,7 +30,7 @@ FILES = frozenset((
     "atlas-hero-mockup.webp", "banner-opera.webp", "banner-magazine.webp",
     "opera-stage.svg", "cover-jenufa.svg", "cover-nixon-in-china.svg", "performances.json", "work-synopses.json",
     "work-history.json", "theatre-profiles.json", "og-atlas.png", "sitemap.xml", "seo-routes.json"
-))
+)) | frozenset("assets/images/venues/"+id+".webp" for id in ["oa-vd-000071","oa-vd-000084","oa-vd-000085","oa-vd-000086","oa-vd-000087"])
 # Keep this allowlist explicit; no dotfiles except routing .htaccess,
 # no credentials, test fixtures, scripts or automatic catalog data.
 CANONICAL = ("opere/la-traviata/", "torino/teatro-regio/",
@@ -100,6 +100,7 @@ def build(destination: Path) -> None:
         data = src.read_bytes()
         if len(data) > 3_000_000:
             raise ValueError("Oversized frontend file: " + filename)
+        (destination / filename).parent.mkdir(parents=True, exist_ok=True)
         (destination / filename).write_bytes(data)
     (destination / "composer-local-media.json").write_text('{"schema_version":1,"portraits":{}}', encoding="utf-8")
     (destination / "media-local-resolutions.json").write_text('{"schema_version":1,"commons":{},"external":{}}', encoding="utf-8")
