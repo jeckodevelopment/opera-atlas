@@ -994,6 +994,66 @@
       "photo_credit": "Accurimbono · Wikimedia Commons",
       "photo_license": "CC BY-SA 4.0",
       "photo_status": "verified"
+    },
+    "Fidenza|Teatro Girolamo Magnani": {
+      "city": "Fidenza",
+      "name": "Teatro Girolamo Magnani",
+      "address": "Piazza Giuseppe Verdi 1",
+      "description": "Teatro storico inaugurato nel 1861, sede della stagione lirico-sinfonica di Fidenza.",
+      "website": "https://www.comune.fidenza.pr.it/",
+      "history": "Inaugurato il 26 ottobre 1861 con Il trovatore, il teatro fu dedicato nel 1889 allo scenografo fidentino Girolamo Magnani, autore delle decorazioni della sala. La facciata neoclassica introduce una platea circondata da tre ordini di palchi.",
+      "photo_status": "verified",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Girolamo_Magnani_(Fidenza)_-_facciata_1_2019-10-02.jpg",
+      "photo_credit": "Parma1983 / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Facciata del Teatro Girolamo Magnani a Fidenza",
+      "photo_file": "Teatro Girolamo Magnani (Fidenza) - facciata 1 2019-10-02.jpg",
+      "source": "https://spettacolo.emiliaromagnacultura.it/it/luogo/teatro-municipale-girolamo-magnani/"
+    },
+    "Rovereto|Teatro Zandonai": {
+      "city": "Rovereto",
+      "name": "Teatro Zandonai",
+      "address": "Corso Bettini 78",
+      "description": "Teatro roveretano che ospita le produzioni liriche di Progetto Opera, organizzato da Euritmus.",
+      "website": "https://www.comune.rovereto.tn.it/Vivere-il-comune/Luoghi/Teatro-comunale-Riccardo-Zandonai",
+      "history": "Il teatro nacque nel Settecento e fu ampliato nell’Ottocento. La facciata su corso Bettini risale agli interventi del 1871. Il restauro concluso nel 2013 ha recuperato i quattro ordini di palchi, il soffitto e le decorazioni storiche del foyer.",
+      "photo_status": "verified",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_Zandonai_04.jpg",
+      "photo_credit": "Lungoleno / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Facciata del Teatro Zandonai su corso Bettini a Rovereto",
+      "photo_file": "Teatro comunale Zandonai 04.jpg",
+      "source": "https://www.comune.rovereto.tn.it/Vivere-il-comune/Luoghi/Teatro-comunale-Riccardo-Zandonai"
+    },
+    "Rovereto|Teatro Rosmini": {
+      "city": "Rovereto",
+      "name": "Teatro Rosmini",
+      "address": "Via Paganini 14",
+      "description": "Sede culturale nel centro storico di Rovereto e sede operativa dell’associazione Euritmus.",
+      "website": "https://www.teatrorosminirovereto.it/",
+      "history": "Inaugurato nel 1912, il Teatro Rosmini nacque accanto all’edificio educativo della città grazie a una raccolta di fondi tra i cittadini. Il progetto a pianta a L presenta elementi decorativi liberty nella facciata e negli ambienti interni.",
+      "photo_status": "verified",
+      "photo_source_url": "https://www.teatrorosminirovereto.it/",
+      "photo_credit": "Teatro Rosmini, fotografia pubblicata sul sito ufficiale",
+      "photo_license": "Diritti non specificati; immagine servita dal sito ufficiale",
+      "photo_alt": "Ingresso e facciata del Teatro Rosmini a Rovereto",
+      "photo_url": "https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg",
+      "source": "https://www.teatrorosminirovereto.it/storia-del-teatro-2/"
+    },
+    "Città Sant’Angelo|Teatro Comunale": {
+      "city": "Città Sant’Angelo",
+      "name": "Teatro Comunale",
+      "address": "Piazza IV Novembre 1",
+      "description": "Teatro comunale che ospita appuntamenti del Città Sant’Angelo Music Festival.",
+      "website": "https://visitcittasantangelo.it/",
+      "history": "L’edificio era in origine una chiesa dei Padri Basiliani e divenne poi il refettorio del convento francescano. Nel 1856 fu destinato a teatro. I lavori di ristrutturazione hanno riportato alla luce tracce della precedente struttura ecclesiale.",
+      "photo_status": "verified",
+      "photo_source_url": "https://visitcittasantangelo.it/luoghi/teatro-comunale/",
+      "photo_credit": "Visit Città Sant’Angelo, fotografia del Teatro Comunale",
+      "photo_license": "Diritti non specificati; immagine servita dal portale turistico",
+      "photo_alt": "Facciata del Teatro Comunale di Città Sant’Angelo",
+      "photo_url": "https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg",
+      "source": "https://visitcittasantangelo.it/luoghi/teatro-comunale/"
     }
   }
 }
