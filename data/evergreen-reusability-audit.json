@@ -3,6 +3,11 @@
   "description": "Static code-level audit of evergreen URL reusability, not live verification of next-year programme availability.",
   "sources": [
     {
+      "source_key": "regio-torino-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "The official opera and ballet calendar links season production pages. Tests verify extraction of unlisted titles from explicit credits and timed recitals; live acquisition remains unverified."
+    },
+    {
       "source_key": "rho-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "The theatre maintains a year-independent lyric page. The parser requires explicit dated slots, work and composer credits; future seasons have not yet been verified live."
@@ -249,3 +254,4 @@
     }
   ]
 }
+
