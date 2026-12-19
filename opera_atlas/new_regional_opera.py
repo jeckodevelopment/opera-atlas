@@ -44,8 +44,8 @@ def eligible_detail(key, url):
         return False
     pattern = {
         "fidenza-magnani-rolling-opera": r"/event/[a-z0-9-]+/",
-        "rovereto-zandonai-rolling-opera": r"/pro[0-9]{2}_[a-z0-9_]+/",
-        "rovereto-rosmini-rolling-opera": r"/pro[0-9]{2}_[a-z0-9_]+/",
+        "rovereto-zandonai-rolling-opera": r"/(?:pro[0-9]{2}_[a-z0-9_]+|[0-9]+(?:-[0-9]+)?)/",
+        "rovereto-rosmini-rolling-opera": r"/(?:pro[0-9]{2}_[a-z0-9_]+|[0-9]+(?:-[0-9]+)?)/",
         "csa-music-rolling-opera": r"/evento/citta-santangelo-music-festival-20[0-9]{2}-20[0-9]{2}/",
     }[key]
     return bool(re.fullmatch(pattern, u.path))
@@ -59,7 +59,8 @@ def extract_index(key, html, *, url, min_links=1):
     links = sorted({target for href in reader.links
                     if eligible_detail(key, target := urljoin(url, href))})
     if key.startswith("rovereto-"):
-        links = [u for u in links if int(urlsplit(u).path[4:6]) >= date.today().year % 100 - 1]
+        links = [u for u in links if not urlsplit(u).path.startswith("/pro")
+                 or int(urlsplit(u).path[4:6]) >= date.today().year % 100 - 1]
     if len(links) < min_links:
         raise ValueError("regional programme links unavailable")
     return links
@@ -168,6 +169,30 @@ def parse_rovereto(html):
     return sorted(set(rows))
 
 
+def rovereto_composite(html):
+    """Read explicit composer/title groups of a single dated double bill."""
+    parser = Paragraphs()
+    parser.feed(html)
+    lines = [" ".join(p) for p in parser.paragraphs if p]
+    slot = re.search(r"(?i)Rovereto,\s*Teatro (Zandonai|Rosmini),\s*" + DAY +
+                     r"\s+(\d{1,2})\s+(" + MONTH + r")\s+(20\d\d),?\s*ore\s+" + CLOCK, clean(html))
+    if not slot or not any(x.casefold() == "dittico" for x in lines):
+        return None
+    groups = []
+    for i, line in enumerate(lines[:-2]):
+        if re.match(r"(?i)^libretto di\s+", lines[i+2]):
+            composer, title = line.strip(), lines[i+1].strip()
+            if (not re.fullmatch(r"[A-Za-zÀ-ÿ’' .-]{4,90}", composer)
+                or not re.fullmatch(r"[A-Za-zÀ-ÿ’' .-]{2,140}", title)):
+                return None
+            groups.append((title, composer))
+    if not 2 <= len(groups) <= 8 or len(set(groups)) != len(groups):
+        return None
+    day, clock = stamp(slot[2], slot[3], slot[4], slot[5], slot[6])
+    venue = "Teatro " + slot[1].capitalize()
+    return [(title, composer, venue, day, clock) for title, composer in groups]
+
+
 def parse_fidenza(html, registry):
     if "tribe_events_cat-opera" not in html:
         raise ValueError("missing Fidenza opera category")
@@ -202,7 +227,7 @@ def parse_detail(key, url, html, registry):
     if key == "fidenza-magnani-rolling-opera":
         rows = parse_fidenza(html, registry)
     elif key.startswith("rovereto-"):
-        rows = [r for r in parse_rovereto(html) if r[2] in SOURCES[key][2]]
+        rows = [r for r in (rovereto_composite(html) or parse_rovereto(html)) if r[2] in SOURCES[key][2]]
     else:
         rows = parse_csa(html)
     if not rows or any(row[2] not in SOURCES[key][2] for row in rows):
