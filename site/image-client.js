@@ -154,6 +154,9 @@ window.OperaAtlasImages=Object.freeze((()=>{
        item.kind==="verified_official_venue" &&
        item.sourceUrl==="https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico" &&
        item.credit)return item;
+    if(item.kind==="verified_official_venue" && item.credit && (
+       (src==="https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg" && item.sourceUrl==="https://www.teatrorosminirovereto.it/") ||
+       (src==="https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg" && item.sourceUrl==="https://visitcittasantangelo.it/luoghi/teatro-comunale/")))return item;
     if(src==="https://www.arteinvitapinerolo.it/images/home-gruppo.webp" &&
        item.kind==="verified_official_venue" && item.sourceUrl==="https://www.arteinvitapinerolo.it/")return item;
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
@@ -270,6 +273,14 @@ window.OperaAtlasImages=Object.freeze((()=>{
       ? "Genova - Teatro Carlo Felice.jpg" : null;
     // An explicitly sourced and credited venue photograph may be hosted outside Commons.
     const external=event?.photo_url;
+    const regionalPhoto={
+      "rovereto|Teatro Rosmini":["https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg","https://www.teatrorosminirovereto.it/"],
+      "città sant’angelo|Teatro Comunale":["https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg","https://visitcittasantangelo.it/luoghi/teatro-comunale/"]
+    }[city+"|"+title];
+    if(regionalPhoto && external===regionalPhoto[0] && event.photo_source_url===regionalPhoto[1] && event.photo_credit){
+      return {src:external,alt:event.photo_alt||title,fallbackSrc:null,sourceUrl:event.photo_source_url,
+        credit:event.photo_credit,license:event.photo_license||"",kind:"verified_official_venue"};
+    }
     if(city==="rho" && title==="Teatro Civico Roberto de Silva" &&
        external==="https://wp.bracco.gamma.promemoriagroup.com/wp-content/uploads/2023/02/PAL3329.jpg" &&
        event?.photo_source_url==="https://www.archiviostoricobracco.com/it/bracco-stories/cultura/dallindustria-dei-profumi-al-profumo-del-palcoscenico"){

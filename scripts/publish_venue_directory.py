@@ -38,7 +38,14 @@ def build(source:dict, registry:dict)->dict:
             raise ValueError("missing theatre address: "+venue["id"])
         if not isinstance(venue.get("history"),str) or len(venue["history"].strip())<80:
             raise ValueError("missing theatre history: "+venue["id"])
-        if venue.get("photo_url") and venue["id"]=="oa-vd-000070":
+        if venue.get("photo_url") and venue["id"] in {"oa-vd-000086", "oa-vd-000087"}:
+            reviewed = {
+                "oa-vd-000086": ("https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg", "https://www.teatrorosminirovereto.it/", "Teatro Rosmini, fotografia pubblicata sul sito ufficiale", "Diritti non specificati; immagine servita dal sito ufficiale"),
+                "oa-vd-000087": ("https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg", "https://visitcittasantangelo.it/luoghi/teatro-comunale/", "Visit Città Sant’Angelo, fotografia del Teatro Comunale", "Diritti non specificati; immagine servita dal portale turistico"),
+            }
+            if tuple(venue.get(k) for k in ("photo_url", "photo_source_url", "photo_credit", "photo_license")) != reviewed[venue["id"]]:
+                raise ValueError("unverified regional theatre photograph")
+        elif venue.get("photo_url") and venue["id"]=="oa-vd-000070":
             if not (venue["photo_url"]=="https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg" and
                     venue.get("photo_source_url")=="https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/" and
                     venue.get("photo_credit")=="Comune di Trapani — CC BY 4.0" and venue.get("photo_license")=="CC BY 4.0"):

@@ -666,7 +666,34 @@
       "url": "https://www.teatroregio.torino.it/calendario/opera",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "fidenza-magnani-rolling-opera",
+      "official_url": "https://visitfidenza.it/",
+      "url": "https://visitfidenza.it/events/category/teatro/opera/",
+      "access_status": "pending",
+      "min_links": 1
+    },
+    {
+      "key": "rovereto-zandonai-rolling-opera",
+      "official_url": "https://www.euritmus.com/",
+      "url": "https://www.euritmus.com/progetto-opera/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "rovereto-rosmini-rolling-opera",
+      "official_url": "https://www.euritmus.com/",
+      "url": "https://www.euritmus.com/progetto-opera/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "csa-music-rolling-opera",
+      "official_url": "https://visitcittasantangelo.it/",
+      "url": "https://visitcittasantangelo.it/eventi/",
+      "access_status": "pending",
+      "min_links": 1
     }
   ]
 }
-

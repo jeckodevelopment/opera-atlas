@@ -251,7 +251,26 @@
       "source_key": "rete-marche-rolling-ascoli",
       "scope": "dynamic_category",
       "evidence": "The Foundation homepage links current productions via Maggiori dettagli. The rolling reader verifies composer, staged genre, physical theatre and public times on each detail page. Live future editions remain unverified."
+    },
+    {
+      "source_key": "fidenza-magnani-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-neutral programme index discovers new detail pages without a fixed title list. Public performances require independent work, venue and date evidence; future editions remain unverified."
+    },
+    {
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-neutral programme index discovers new detail pages without a fixed title list. Public performances require independent work, venue and date evidence; future editions remain unverified."
+    },
+    {
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-neutral programme index discovers new detail pages without a fixed title list. Public performances require independent work, venue and date evidence; future editions remain unverified."
+    },
+    {
+      "source_key": "csa-music-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-neutral programme index discovers new detail pages without a fixed title list. Public performances require independent work, venue and date evidence; future editions remain unverified."
     }
   ]
 }
-
