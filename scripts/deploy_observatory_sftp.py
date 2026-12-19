@@ -7,7 +7,7 @@ import stat
 from pathlib import Path
 from scripts.deploy_atlas_sftp import configuration, make_client, target_path
 
-FILES = ("styles.css", "app.js", "opera-plus-logo.svg", "mockup-theatre-banner.svg", "pdf-assets-manrope-v2.js", "OFL-Manrope.txt", "report-pdf-manrope-v2.js", "index.html")
+FILES = ("styles.css", "app.js", "opera-plus-logo.svg", "mockup-theatre-banner.svg", "pdf-assets-manrope-v2.js", "OFL-Manrope.txt", "report-pdf-manrope-v3.js", "index.html")
 SOURCE = Path(__file__).resolve().parents[1] / "observatory"
 
 def publish():

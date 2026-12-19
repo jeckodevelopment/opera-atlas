@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {pdfBytes,summarize}=require("../observatory/report-pdf-manrope-v2.js");
+const {pdfBytes,summarize}=require("../observatory/report-pdf-manrope-v3.js");
 const row=(id,day,workId,work,composer,venueId,venue,city,region,stagingId)=>({
   id,date:day,year:day.slice(0,4),season:"2026-2027",region,city,venueId,venue,workId,work,composer,stagingId
 });
@@ -76,3 +76,9 @@ assert.equal(result.works.find(x=>x[0]==="Opera A")[1],2);
 assert.equal(result.varied.find(x=>x[0]==="Marche")[1],3);
 assert.equal(result.staging.find(x=>x[0].startsWith("Trittico"))[1],1);
 console.log("Composite program parity with Explore passed");
+
+// Cover filters are taken from the same selection as the report.
+const coverSource=Buffer.from(pdfBytes({...input,year:"2027",season:"2026-2027",region:"Marche",reviewedOn:"2026-12-19"})).toString("latin1");
+for(const value of ["2027","2026-2027","Marche","2026-12-19","Dati aggiornati al"])assert.ok(coverSource.includes(value),value);
+const allCover=Buffer.from(pdfBytes({...input,year:"all",season:"all",region:"all"})).toString("latin1");
+for(const value of ["Tutti gli anni","Tutte le stagioni","Tutta Italia"])assert.ok(allCover.includes(value),value);

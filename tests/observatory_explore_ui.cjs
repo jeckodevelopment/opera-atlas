@@ -63,7 +63,7 @@ async function realCatalog(){
  assert.ok(result.length>0&&result.every(r=>r.works.every(w=>w.id===rigoletto.id)));
 
  // Exercise the actual Observatory script against exactly the same feed.
- const pdf=require("../observatory/report-pdf-manrope-v2.js");
+ const pdf=require("../observatory/report-pdf-manrope-v3.js");
  const X=require("../observatory-explore/export.js");
  const elements=new Map();
  class Element{

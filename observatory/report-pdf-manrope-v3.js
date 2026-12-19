@@ -124,8 +124,8 @@
     logo(x,y,w){const h=w*assets.logo.height/assets.logo.width;this.ops.push("q "+w+" 0 0 "+h.toFixed(2)+" "+x+" "+(H-y-h).toFixed(2)+" cm /Logo Do Q")}
     rect(x,y,w,h,color){this.ops.push(rgb(color)+" rg "+x.toFixed(2)+" "+(H-y-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     line(x,y,x2,y2,color,width=1){this.ops.push(rgb(color)+" RG "+width+" w "+x+" "+(H-y)+" m "+x2+" "+(H-y2)+" l S")}
-    text(value,x,y,size=11,font="sans",color=INK){
-      this.ops.push(rgb(color)+" rg BT /F"+({sans:1,bold:2,serif:3,display:4,medium:5}[font]||1)+" "+size+" Tf "+
+    text(value,x,y,size=11,font="sans",color=INK,tracking=0){
+      this.ops.push(rgb(color)+" rg BT /F"+({sans:1,bold:2,serif:3,display:4,medium:5}[font]||1)+" "+size+" Tf "+tracking+" Tc "+
         x.toFixed(2)+" "+(H-y-size).toFixed(2)+" Td ("+pdfText(value)+") Tj ET");
     }
     paragraph(value,x,y,w,size=10,leading=15,color=INK,maxLines=12,font="sans"){
@@ -238,37 +238,50 @@
   function pdfBytes(input){
     const s=summarize(input),doc=new PdfDocument();
 
-    const selection=[
-      "Anno solare: "+(s.year==="all"?"tutti":s.year),
-      "Stagione: "+(s.season==="all"?"tutte":s.season),
-      "Territorio: "+(s.region==="all"?"tutta Italia":s.region)
-    ];
     // 01 - Cover
     page(doc,"Copertina",1,p=>{
-      p.rect(0,0,W,H,WHITE);
-      p.rect(0,0,W,8,NAVY);
-      p.logo(L,65,136);
-      p.rect(L,168,74,2,GOLD);
-      p.text("OSSERVATORIO",L,194,12,"bold",BURGUNDY);
-      p.text("L'opera in Italia",L,223,40,"display",NAVY);
-      p.paragraph("Rapporto sull'attività operistica rilevata da Opera+ Atlas.",
-        L,282,420,15,23,MUTED,3);
-      p.line(L,353,W-R,353,BORDER,.8);
-      p.text("PERIMETRO DELL'ANALISI",L,376,10,"bold",BURGUNDY);
-      selection.forEach((x,i)=>p.text(x,L,400+i*23,12,"sans",INK));
-      p.text("Edizione dati: "+s.reviewedOn,L,485,10,"medium",MUTED);
-      const ks=[["Recite",s.counts.recite],["Teatri e sedi",s.counts.venues],
-        ["Opere",s.counts.works],["Allestimenti",s.counts.stagings]];
-      ks.forEach(([label,n],i)=>{
-        let x=L+(i%2)*250,y=541+Math.floor(i/2)*76;
-        p.rect(x,y,236,66,IVORY);
-        p.text(num(n),x+12,y+5,27,"display",BURGUNDY);
-        p.text(label,x+12,y+40,10,"medium",MUTED);
-      });
-      p.line(L,H-87,W-R,H-87,BORDER,1);
-      p.text("Associazione Opera+  -  C.F. 97925160018",L,H-67,10,"medium",NAVY);
-      p.paragraph("Dati non esaustivi del territorio italiano. Nessuna stima di spettatori o copertura nazionale.",
-        L,H-44,CW,9,13,MUTED,2);
+      const PAPER=[250,248,243], PANEL=[80,27,50], DARK=[22,36,49],
+        SUB=[83,91,98], RULE=[220,212,199], ACCENT=[142,31,69];
+      // Coordinates match the approved A4 cover. The PDF coordinate system
+      // starts at the bottom, while Page methods start at the top.
+      const ct=(value,x,baseline,size,font,col,tracking=0)=>
+        p.text(value,x,H-baseline-size,size,font,col,tracking);
+      p.rect(0,0,W,H,PAPER);
+      p.rect(377,0,W-377,H,PANEL);
+      p.ops.push("q 377 0 "+(W-377).toFixed(2)+" "+H+" re W n");
+      for(let i=0;i<17;i++){
+        const radius=62+i*10.4,cx=509,spring=448-i*1.6,top=spring+radius*1.28;
+        const n=v=>v.toFixed(2);
+        const point=(x,y)=>n(x)+" "+n(y);
+        const strong=[0,5,10,16].includes(i);
+        const col=strong?[200,156,96]:[149,96,78];
+        p.ops.push(rgb(col)+" RG "+(strong?1.05:.55)+" w "+
+          point(cx-radius,-15)+" m "+point(cx-radius,spring)+" l "+
+          point(cx-radius,spring+(top-spring)*.57)+" "+point(cx-radius*.55,top)+" "+point(cx,top)+" c "+
+          point(cx+radius*.55,top)+" "+point(cx+radius,spring+(top-spring)*.57)+" "+point(cx+radius,spring)+" c "+
+          point(cx+radius,-15)+" l S");
+      }
+      p.ops.push("Q");
+      const logoH=110*assets.logo.height/assets.logo.width;
+      p.logo(48,H-736-logoH,110);
+      p.line(48,H-697,328,H-697,RULE,.8);
+      ct("OSSERVATORIO",48,660,11,"bold",ACCENT,2.2);
+      ct("L'opera",45,564,56,"display",DARK);
+      ct("in Italia",45,499,56,"display",DARK);
+      p.rect(48,H-467,52,2,[178,139,80]);
+      ct("Rapporto sull'attività operistica",48,429,14,"sans",SUB);
+      ct("rilevata da Opera+ Atlas.",48,408,14,"sans",SUB);
+      ct("ANNO SOLARE",48,295,9,"bold",ACCENT,1.5);
+      ct(splitLines(s.year==="all"?"Tutti gli anni":s.year,280,38,1)[0],46,247,s.year==="all"?27:38,"display",DARK);
+      p.line(48,H-219,328,H-219,RULE,.8);
+      ct("Territorio",48,193,10,"medium",SUB);
+      ct(splitLines(s.region==="all"?"Tutta Italia":s.region,280,12,1)[0],48,175,12,"bold",DARK);
+      ct("Stagione",48,155,9,"medium",SUB);
+      ct(splitLines(s.season==="all"?"Tutte le stagioni":s.season,280,11,1)[0],48,140,11,"bold",DARK);
+      ct("Dati aggiornati al "+s.reviewedOn,48,110,9,"sans",SUB);
+      p.line(48,H-90,328,H-90,RULE,.8);
+      ct("Associazione Opera+",48,66,9,"medium",SUB);
+      ct("C.F. 97925160018",48,51,8,"sans",SUB);
     });
     // 02 - Panorama
     page(doc,"Il quadro generale",2,p=>{
@@ -425,5 +438,5 @@
   async function create(input){
     return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
-  return {version:"manrope-2",create,pdfBytes,summarize};
+  return {version:"manrope-3",create,pdfBytes,summarize};
 });
