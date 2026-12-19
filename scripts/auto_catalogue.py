@@ -605,6 +605,35 @@ def split_verified_season(item:dict)->list[dict]:
     Incomplete evidence must never silently publish the subset that happened
     to be parsable. All derived records retain the original source hash.
     """
+    # A season may contain independently ticketed works on one official
+    # page. Use the verified facts themselves when no historical manifest
+    # applies. Shared tickets belong to the programme publisher.
+    if item.get("status")!="needs_editorial_review":
+        return [item]
+    if (item.get("source_key") not in _MULTI_WORK_SEASONS
+        and item.get("source_key")!="savona-giocosa-rolling-opera"):
+        rows=item.get("event_facts")
+        if not isinstance(rows,list) or not rows:
+            return [item]
+        groups={}
+        tickets={}
+        for row in rows:
+            if not isinstance(row,dict) or not all(
+                    isinstance(row.get(k),str) and row[k].strip()
+                    for k in ("event_title","composer","venue","date","starts_at")):
+                return [item]
+            identity=(normalized(row["event_title"]),normalized(row["composer"]))
+            ticket=(row["venue"],row["date"],row["starts_at"])
+            if ticket in tickets and tickets[ticket]!=identity:
+                return [item]
+            if ticket in tickets:
+                return [item]
+            tickets[ticket]=identity
+            groups.setdefault(identity,[]).append(row)
+        if len(groups)>1:
+            return [{**item,"event_facts":group,"_multi_work_split":True}
+                    for _,group in sorted(groups.items())]
+        return [item]
     if item.get("source_key")=="savona-giocosa-rolling-opera":
         # Official evergreen homepage: independently ticketed, differently
         # credited works share one source URL. Split only fully bounded,
@@ -1047,7 +1076,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             # The immutable staging identity must therefore include the
             # verified work ID, not just the shared announcement URL.
             staging_identity=(key+"|"+url+"|"+work["id"]
-                              if key in _MULTI_WORK_SEASONS or key=="savona-giocosa-rolling-opera"
+                              if key in _MULTI_WORK_SEASONS or key=="savona-giocosa-rolling-opera" or item.get("_multi_work_split")
                               else key+"|"+url)
             staging_key="auto-"+hashlib.sha256(staging_identity.encode()).hexdigest()[:16]
             if staging_key in next_registry["stagings"]:
