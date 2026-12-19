@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T17:59:14+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-19T17:44:51+00:00",
-  "last_network_checked_pages": 1,
+  "checked_at": "2026-12-19T18:00:23+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-19T18:00:23+00:00",
+  "last_network_checked_pages": 0,
   "total_works": 165,
   "covered_works": 162,
   "images_by_kind": {
@@ -73,12 +73,5 @@
       "composer": "Paolo Coggiola"
     }
   ],
-  "outcomes": [
-    {
-      "slug": "caruso-the-girl",
-      "work_id": "oa-w-000165",
-      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
-      "status": "no_suitable_official_poster"
-    }
-  ]
+  "outcomes": []
 }
