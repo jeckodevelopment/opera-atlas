@@ -3440,6 +3440,24 @@
       ]
     },
     {
+      "id": "curated:rovereto-2026-cavalieri-ekebu:2026-04-24",
+      "starts_at": "2026-04-24T20:30:00+02:00",
+      "local_date": "2026-04-24",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "I Cavalieri di Ekebù",
+      "composer": "Riccardo Zandonai",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.euritmus.com/pro26_ekebu/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-lucca-teatro-del-giglio-giacomo-puccini-turandot:2026-04-25",
       "starts_at": "2026-04-25T18:00:00+02:00",
       "local_date": "2026-04-25",
@@ -3527,6 +3545,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2025-2026/"
+      ]
+    },
+    {
+      "id": "curated:rovereto-2026-cavalieri-ekebu:2026-04-26",
+      "starts_at": "2026-04-26T17:00:00+02:00",
+      "local_date": "2026-04-26",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "I Cavalieri di Ekebù",
+      "composer": "Riccardo Zandonai",
+      "venue": "Teatro Zandonai",
+      "municipality": "Rovereto",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.euritmus.com/pro26_ekebu/"
       ]
     },
     {
@@ -10496,6 +10532,24 @@
       ]
     },
     {
+      "id": "curated:fidenza-2026-simon-boccanegra:2026-11-24",
+      "starts_at": "2026-11-24T20:30:00+01:00",
+      "local_date": "2026-11-24",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Simon Boccanegra",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Girolamo Magnani",
+      "municipality": "Fidenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/"
+      ]
+    },
+    {
       "id": "curated:massimo-samson-dalila-2026:2026-11-25",
       "starts_at": "2026-11-25T19:00:00+01:00",
       "local_date": "2026-11-25",
@@ -11056,6 +11110,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/the-rakes-progress-la-carriera-di-un-libertino/"
+      ]
+    },
+    {
+      "id": "curated:fidenza-2026-norma:2026-12-01",
+      "starts_at": "2026-12-01T20:30:00+01:00",
+      "local_date": "2026-12-01",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Girolamo Magnani",
+      "municipality": "Fidenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/"
       ]
     },
     {
@@ -11976,6 +12048,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/il-barbiere-di-siviglia-rossini-16-22-dicembre/"
+      ]
+    },
+    {
+      "id": "curated:fidenza-2026-rigoletto:2026-12-18",
+      "starts_at": "2026-12-18T20:30:00+01:00",
+      "local_date": "2026-12-18",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Girolamo Magnani",
+      "municipality": "Fidenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/"
       ]
     },
     {
@@ -21021,6 +21111,24 @@
       ]
     },
     {
+      "id": "curated:csa-2027-cosi:2027-05-21",
+      "starts_at": "2027-05-21T20:00:00+02:00",
+      "local_date": "2027-05-21",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Comunale",
+      "municipality": "Città Sant’Angelo",
+      "region": "Abruzzo",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.csamusicfestival.it/stagione2022/"
+      ]
+    },
+    {
       "id": "curated:auto-b1c24780a29d634e:2027-05-22",
       "starts_at": "2027-05-22T15:00:00+02:00",
       "local_date": "2027-05-22",
@@ -21324,6 +21432,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/"
+      ]
+    },
+    {
+      "id": "curated:csa-2027-cosi:2027-05-23",
+      "starts_at": "2027-05-23T18:00:00+02:00",
+      "local_date": "2027-05-23",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Comunale",
+      "municipality": "Città Sant’Angelo",
+      "region": "Abruzzo",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.csamusicfestival.it/stagione2022/"
       ]
     },
     {
