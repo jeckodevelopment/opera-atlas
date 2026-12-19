@@ -74,31 +74,29 @@ def parse_credited_detail(html:str,*,url:str):
         if match:names.append(match[1].strip())
         elif re.fullmatch(r"Musica\s+di",line,re.I) and i+1<len(intro):
             names.append(intro[i+1].strip())
+    if not names:
+        # Some official pages split the label and name across inline tags.
+        # Read the bounded pre-cast credits directly from the source.
+        visible=" ".join(intro)
+        tokens=re.findall(r"(?i)\bMusica\s+di\s+(.+?)\s+"
+                          r"(?:Prima rappresentazione|Edizione critica|Libretto|Cast)\b",
+                          visible+" Cast")
+        names=[token.strip() for token in tokens]
     if len(names)!=1:
-        # The first-party Donizetti pages can break the same explicit
-        # "Musica di" credit across markup nodes; block-level extraction
-        # then has no standalone matching line. Only source-bound reviewed
-        # opera identities may use this rendered-text fallback.
-        from opera_atlas.national_detail_parser import clean
-        from scripts.publish_catalog_v2 import ROOT
-        registry=json.loads((ROOT/"data/verified-work-authority-seeds.json").read_text(encoding="utf-8"))
-        matching=[w for w in registry.get("works",[])
-                  if w.get("source_key")=="donizetti-opera-2026"
-                  and w.get("source_url")==url and normalized(w.get("title",""))==normalized(title)]
-        if len(names)>1 or len(matching)!=1:
-            raise ValueError("missing or conflicting labelled Donizetti composer")
-        proposed=matching[0]["composer"]
-        visible=clean(html)
-        # Only the selected opera's textual credit BEFORE Cast is trusted.
-        start=visible.find(title)
-        end=visible.find("Cast",start+len(title)) if start>=0 else -1
-        bounded=visible[start+len(title):end] if end>start else ""
-        token=re.findall(r"(?i)\bMusica\s+di\s+(.+?)\s+"
-                         r"(?:Prima rappresentazione|Edizione critica|Cast)\b",bounded)
-        if (len(token)!=1 or normalized(token[0])!=normalized(proposed)):
-            raise ValueError("missing or conflicting labelled Donizetti composer")
-        names=[proposed]
+        raise ValueError("missing or conflicting labelled Donizetti composer")
     composer=names[0]
+    # Reviewed source identities are an optional consistency check. They
+    # never supply a missing credit and are not required for new pages.
+    from scripts.publish_catalog_v2 import ROOT
+    seed_file=ROOT/"data/verified-work-authority-seeds.json"
+    if seed_file.exists():
+        seeds=json.loads(seed_file.read_text(encoding="utf-8")).get("works",[])
+        for seed in seeds:
+            if (seed.get("source_key")=="donizetti-opera-2026"
+                and seed.get("source_url")==url
+                and normalized(seed.get("title",""))==normalized(title)
+                and normalized(seed.get("composer",""))!=normalized(composer)):
+                raise ValueError("conflicting labelled Donizetti composer")
     if (not 4<=len(composer)<=100
         or not re.fullmatch(r"[A-Za-zÀ-ÿ'’.\-]+(?:\s+[A-Za-zÀ-ÿ'’.\-]+){1,4}",
                             composer)

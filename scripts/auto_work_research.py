@@ -515,6 +515,9 @@ def research(candidates:dict,existing:dict,known_slugs:set[str],*,
              generate=None,generate_history=None,api_key:str="",
              allow_authority:bool=False,prepared:dict|None=None,
              lookup_history=None):
+    if evidence is not None:
+        from scripts.work_candidates import expand_work_candidates
+        candidates,evidence=expand_work_candidates(candidates,evidence)
     existing_works={x["candidate_id"]:x.copy() for x in existing.get("works",[])}
     prepared=preverified_work_material() if prepared is None else prepared
     statuses=[]
@@ -730,6 +733,8 @@ def main():
     result,statuses=research(candidates,previous,{x["slug"] for x in known["works"].values()},
                              today=date.today(),evidence=evidence,
                              allow_authority=args.allow_network)
+    from scripts.work_candidates import expand_work_candidates
+    candidates,_=expand_work_candidates(candidates,evidence)
     statuses=reconcile_published_outcomes(candidates,statuses,known)
     _write_atomic(OUT,result)
     _write_atomic(HEALTH,{"schema_version":1,"checked_at":datetime.now(timezone.utc).isoformat(
