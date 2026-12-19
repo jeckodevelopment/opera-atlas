@@ -126,6 +126,7 @@ class MultiWorkProgramTests(unittest.TestCase):
             ("il tabarro","giacomo puccini"),
             ("suor angelica","giacomo puccini"),
             ("la serva padrona","giovanni battista pergolesi"),
+            ("la serva ladrona","alessandro meacci"),
             ("gianni schicchi","giacomo puccini"),
             ("jeanne d’arc au bûcher","arthur honegger"),
             ("jeanne dark","fabio vacchi"),

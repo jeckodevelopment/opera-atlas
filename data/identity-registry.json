@@ -1031,6 +1031,13 @@
       "title": "La Molinara",
       "composer": "Giovanni Paisiello",
       "slug": "la-molinara"
+    },
+    "i cavalieri di ekebù|riccardo zandonai": {
+      "id": "oa-w-000163",
+      "slug": "i-cavalieri-di-ekebu",
+      "title": "I Cavalieri di Ekebù",
+      "composer": "Riccardo Zandonai",
+      "authority_url": "https://www.euritmus.com/pro26_ekebu/"
     }
   },
   "venues": {
@@ -1698,6 +1705,22 @@
       "name": "Teatro Zandonai",
       "city": "Rovereto",
       "region": "Trentino-Alto Adige"
+    },
+    "Fidenza|Teatro Girolamo Magnani": {
+      "id": "oa-v-000086",
+      "slug": "teatro-girolamo-magnani",
+      "city_slug": "fidenza",
+      "name": "Teatro Girolamo Magnani",
+      "city": "Fidenza",
+      "region": "Emilia-Romagna"
+    },
+    "Città Sant’Angelo|Teatro Comunale": {
+      "id": "oa-v-000087",
+      "slug": "teatro-comunale",
+      "city_slug": "citta-sant-angelo",
+      "name": "Teatro Comunale",
+      "city": "Città Sant’Angelo",
+      "region": "Abruzzo"
     }
   },
   "stagings": {
@@ -4926,6 +4949,46 @@
       "slug": "rigoletto",
       "source_url": "https://www.euritmus.com/pro25_rigoletto/",
       "season": "2025"
+    },
+    "fidenza-2026-simon-boccanegra": {
+      "id": "oa-s-000416",
+      "work_id": "oa-w-000075",
+      "venue_id": "oa-v-000086",
+      "slug": "simon-boccanegra",
+      "source_url": "https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "fidenza-2026-norma": {
+      "id": "oa-s-000417",
+      "work_id": "oa-w-000031",
+      "venue_id": "oa-v-000086",
+      "slug": "norma",
+      "source_url": "https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "fidenza-2026-rigoletto": {
+      "id": "oa-s-000418",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000086",
+      "slug": "rigoletto",
+      "source_url": "https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/",
+      "season": "2026"
+    },
+    "rovereto-2026-cavalieri-ekebu": {
+      "id": "oa-s-000419",
+      "work_id": "oa-w-000163",
+      "venue_id": "oa-v-000085",
+      "slug": "i-cavalieri-di-ekebu",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/",
+      "season": "2026"
+    },
+    "csa-2027-cosi": {
+      "id": "oa-s-000420",
+      "work_id": "oa-w-000138",
+      "venue_id": "oa-v-000087",
+      "slug": "cosi-fan-tutte",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/",
+      "season": "2026-2027"
     }
   },
   "performances": {
@@ -14069,6 +14132,48 @@
       "staging_id": "oa-s-000415",
       "original_date": "2025-10-19",
       "source_url": "https://www.euritmus.com/pro25_rigoletto/"
+    },
+    "fidenza-2026-simon-boccanegra|2026-11-24": {
+      "id": "oa-r-001585",
+      "staging_id": "oa-s-000416",
+      "original_date": "2026-11-24",
+      "source_url": "https://visitfidenza.it/event/simon-boccanegra-al-teatro-magnani-di-fidenza/"
+    },
+    "fidenza-2026-norma|2026-12-01": {
+      "id": "oa-r-001586",
+      "staging_id": "oa-s-000417",
+      "original_date": "2026-12-01",
+      "source_url": "https://visitfidenza.it/event/norma-al-teatro-magnani-di-fidenza/"
+    },
+    "fidenza-2026-rigoletto|2026-12-18": {
+      "id": "oa-r-001587",
+      "staging_id": "oa-s-000418",
+      "original_date": "2026-12-18",
+      "source_url": "https://visitfidenza.it/event/rigoletto-al-teatro-magnani-di-fidenza/"
+    },
+    "rovereto-2026-cavalieri-ekebu|2026-04-24": {
+      "id": "oa-r-001588",
+      "staging_id": "oa-s-000419",
+      "original_date": "2026-04-24",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    "rovereto-2026-cavalieri-ekebu|2026-04-26": {
+      "id": "oa-r-001589",
+      "staging_id": "oa-s-000419",
+      "original_date": "2026-04-26",
+      "source_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    "csa-2027-cosi|2027-05-21": {
+      "id": "oa-r-001590",
+      "staging_id": "oa-s-000420",
+      "original_date": "2027-05-21",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/"
+    },
+    "csa-2027-cosi|2027-05-23": {
+      "id": "oa-r-001591",
+      "staging_id": "oa-s-000420",
+      "original_date": "2027-05-23",
+      "source_url": "https://www.csamusicfestival.it/stagione2022/"
     }
   },
   "reserved_works": {
@@ -14125,6 +14230,13 @@
       "title": "L'amor mio",
       "composer": "Cristian Carrara",
       "status": "source_verified_pending_synopsis"
+    },
+    "la serva ladrona|alessandro meacci": {
+      "id": "oa-w-000164",
+      "title": "La serva ladrona",
+      "composer": "Alessandro Meacci",
+      "slug": "la-serva-ladrona",
+      "status": "editorial_verified_pending_staging"
     }
   },
   "retired_stagings": {
