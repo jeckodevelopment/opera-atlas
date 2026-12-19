@@ -197,6 +197,11 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
             out.append({"event_title":title,"composer":composer,"venue":venue,
                         "date":day,"starts_at":official_local_time(day,hour)})
         return out
+    if source_key=="rho-rolling-opera":
+        from opera_atlas.rho_lirica import parse
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for title,composer,venue,day,clock in parse(html,url,registry["works"])]
     if source_key=="sassari-de-carolis-rolling-opera":
         from opera_atlas.sassari_future_parser import parse_detail
         from opera_atlas.work_identity import resolve_work as resolve_future_work
@@ -1901,6 +1906,10 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers=[("official_composer_credit",
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"]=="rho-rolling-opera":
+                    parsers=[("official_composer_credit",
+                        lambda:parse_known_opera_detail(item["source_key"],item["official_url"],
+                                                        page.html,registry))]
                 elif item["source_key"] in ("rete-marche-rolling-fano",
                                                 "rete-marche-rolling-fermo",
                                                 "rete-marche-rolling-ascoli"):

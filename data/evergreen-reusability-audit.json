@@ -3,6 +3,11 @@
   "description": "Static code-level audit of evergreen URL reusability, not live verification of next-year programme availability.",
   "sources": [
     {
+      "source_key": "rho-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "The theatre maintains a year-independent lyric page. The parser requires explicit dated slots, work and composer credits; future seasons have not yet been verified live."
+    },
+    {
       "source_key": "arena-festival-2027",
       "scope": "dynamic_category",
       "evidence": "Future title URLs are not hardcoded in the index eligibility rule; complete future-season performance verification is still pending."

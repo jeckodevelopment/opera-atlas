@@ -2,6 +2,10 @@
   "schema_version": 1,
   "description": "Lifecycle contract. Each new season-index source must explicitly declare a durable discovery strategy and verified rollover coverage.",
   "sources": {
+    "rho-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
     "ancona-cavalleria-program-2026": {
       "strategy": "legacy_year_bound",
       "verification": "legacy_baseline_2026_11_22"

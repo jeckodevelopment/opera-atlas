@@ -4,6 +4,24 @@
   "notes": "Anagrafica di sedi fisiche indipendente dagli spettacoli. Lo stato di acquisizione del calendario è distinto dalla presenza di prossime date. Le fonti ufficiali e le foto sono tracciate separatamente.",
   "venues": [
     {
+      "id": "oa-vd-000071",
+      "canonical_venue_id": "oa-v-000084",
+      "profile_key": "Rho|Teatro Civico Roberto de Silva",
+      "name": "Teatro Civico Roberto de Silva",
+      "city": "Rho",
+      "region": "Lombardia",
+      "slug": "teatro-civico-roberto-de-silva",
+      "city_slug": "rho",
+      "website": "https://www.teatrocivicorho.com/",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "description": "Il Teatro Civico Roberto de Silva di Rho ospita una stagione lirica giunta nel 2026 alla terza edizione, con produzioni e coproduzioni insieme ad altri teatri italiani.",
+      "address": "Piazza Jannacci 1",
+      "history": "Il Teatro Civico Roberto de Silva ospita la stagione lirica di Rho, arrivata alla terza edizione nel 2026. La programmazione comprende produzioni locali e coproduzioni con altri teatri italiani.",
+      "photo_status": "review_pending",
+      "monitoring_status": "anagrafica_censita",
+      "calendar_status": "not_acquired"
+    },
+    {
       "id": "oa-v-000001",
       "name": "Teatro Regio di Torino",
       "city": "Torino",

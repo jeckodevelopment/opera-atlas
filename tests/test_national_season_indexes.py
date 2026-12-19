@@ -168,6 +168,7 @@ class NationalIndexTests(unittest.TestCase):
 
     def test_all_indexes_are_explicitly_configured(self):
         self.assertEqual({x["key"] for x in self.config["sources"]},{
+            "rho-rolling-opera",
             "rete-marche-rolling-fano", "rete-marche-rolling-fermo",
             "rete-marche-rolling-ascoli",
             "mantova-sociale-rolling-opera",

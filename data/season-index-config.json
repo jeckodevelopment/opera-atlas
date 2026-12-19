@@ -652,6 +652,13 @@
       "official_url": "https://www.fondazioneliricamarche.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "rho-rolling-opera",
+      "url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "official_url": "https://www.teatrocivicorho.com/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

@@ -654,6 +654,9 @@ def eligible(key:str,url:str)->bool:
         return (parsed.scheme=="https" and parsed.hostname=="operagiocosa.it"
                 and parsed.path=="/" and not parsed.query and not parsed.fragment
                 and not parsed.username and not parsed.password and parsed.port is None)
+    if key=="rho-rolling-opera":
+        from opera_atlas.rho_lirica import URL
+        return url == URL
     if key=="sassari-de-carolis-rolling-opera":
         from opera_atlas.sassari_future_parser import eligible_detail
         return eligible_detail(url)
@@ -1001,6 +1004,11 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
         if len(parse_homepage(html,url=index_url))<min_links:
             raise ValueError("season index incomplete or structure changed")
         return [index_url]
+    if key=="rho-rolling-opera":
+        from opera_atlas.rho_lirica import URL
+        if index_url != URL or not html:
+            raise ValueError("invalid Rho index")
+        return [URL]
     if key=="sassari-de-carolis-rolling-opera":
         from opera_atlas.sassari_future_parser import extract_index
         return extract_index(html,url=index_url,min_links=min_links)
@@ -1168,6 +1176,7 @@ def validate_config(config:dict)->list[dict]:
         "asti-alfieri-rolling-opera":("www.teatroalfieriasti.it","/events/categoria/fuori-abbonamento/"),
         "savona-giocosa-rolling-opera":("operagiocosa.it","/"),
         "sassari-de-carolis-opera-2026":("www.marialisadecarolis.it","/opere-liriche.aspx"),
+        "rho-rolling-opera":("www.teatrocivicorho.com","/glispettacoli/lalirica"),
         "sassari-de-carolis-rolling-opera":("www.marialisadecarolis.it","/opere-liriche.aspx"),
         "messina-vittorio-opera-2026-27":("www.teatrovittorioemanuele.it","/event_listing_type/opera-26-27/"),
         "lecce-apollo-pinocchio-2026":("www.provincia.le.it","/al-via-la-51-stagione-lirica-della-provincia-di-lecce-teatro-di-tradizione-si-inaugura-con-turandot-di-puccini/"),
