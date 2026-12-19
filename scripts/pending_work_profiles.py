@@ -50,3 +50,28 @@ def artwork_pending_ids(root: Path, poster_feed: dict) -> set[str]:
         if key in identities and record.get("status") == "source_verified_pending_synopsis"
         and record["id"] in missing and record["id"] not in posters
     }
+
+
+def reviewed_unillustrated_ids(root: Path, poster_feed: dict) -> set[str]:
+    """Permit explicitly reviewed identities to publish without invented artwork."""
+    review_path = root / "data/work-artwork-review.json"
+    registry_path = root / "data/identity-registry.json"
+    if not review_path.exists() or not registry_path.exists():
+        return set()
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    if review.get("schema_version") != 1:
+        raise ValueError("invalid artwork review")
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    identities = {
+        row["id"]: (row["title"], row["composer"])
+        for row in registry.get("reserved_works", {}).values()
+    }
+    missing = set(poster_feed.get("missing_work_ids", [])) - set(poster_feed["works"])
+    return {
+        row["work_id"] for row in review.get("works", [])
+        if row.get("publication_without_artwork") is True
+        and row.get("status") == "no_commons_match"
+        and row.get("source_url", "").startswith("https://")
+        and row.get("work_id") in missing
+        and identities.get(row["work_id"]) == (row.get("title"), row.get("composer"))
+    }
