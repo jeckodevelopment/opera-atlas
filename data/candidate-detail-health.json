@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T01:30:48+00:00",
+  "checked_at": "2026-12-19T05:12:15+00:00",
   "scope": "national",
-  "attempted": 54,
+  "attempted": 46,
   "outcomes": [
     {
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
@@ -10,9 +10,9 @@
       "rows": 2
     },
     {
-      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
+      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
       "outcome": "facts_found",
-      "rows": 2
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-adcaf50673c64d4d07c9",
@@ -20,12 +20,12 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-424f0996b47508273e69",
+      "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
       "outcome": "facts_found",
       "rows": 5
     },
     {
-      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
+      "candidate_id": "oa-index-70313ef8895b42a91a5b",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -39,12 +39,12 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-5792e49e85af54417734",
+      "candidate_id": "oa-index-e53411d24e7f725d8bb9",
       "outcome": "facts_found",
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-3dd311e249392dc4b1e5",
+      "candidate_id": "oa-index-8b365c1813cc387d9297",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -54,18 +54,16 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-40dc305f03a71a10611e",
+      "candidate_id": "oa-index-98ff0de986df5209df6e",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-a07deab100a72ac50a39",
-      "outcome": "facts_found",
-      "rows": 1
+      "candidate_id": "oa-index-c0df708a3593de1de239",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
@@ -92,21 +90,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-535b054411d3b3c9ea01",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-6b8702fb7fc00654dcfb",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-70313ef8895b42a91a5b",
+      "candidate_id": "oa-index-8363522db558a0faf2d0",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -120,51 +104,9 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-93b2a0ca0c48e926b1bc",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
-      "rows": 0
-    },
-    {
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "outcome": "facts_found",
       "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-98ff0de986df5209df6e",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-a7de2d1e5509e638fbb3",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-c0df708a3593de1de239",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-c4ed514ec35929314578",
-      "outcome": "facts_found",
-      "rows": 2
     },
     {
       "candidate_id": "oa-index-cab03dfcd8aeff155178",
@@ -214,15 +156,6 @@
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-ed25f5f6346e030a3faa",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:no verified public regional opera performances"
-      ],
-      "rows": 0
-    },
-    {
       "candidate_id": "oa-index-f4226333be6c3f44d995",
       "outcome": "facts_found",
       "rows": 1
@@ -264,29 +197,24 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-3d07b1f2e9f578a36150",
-      "outcome": "verified_composite_program",
+      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-535b054411d3b3c9ea01",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
+      "outcome": "facts_found",
       "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-8363522db558a0faf2d0",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-8b365c1813cc387d9297",
-      "outcome": "facts_found",
-      "rows": 1
     },
     {
       "candidate_id": "oa-index-b4aaa5341d6c996550c0",
       "outcome": "facts_found",
       "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
-      "outcome": "facts_found",
-      "rows": 5
     },
     {
       "candidate_id": "oa-index-d1c1b3127d4e683424be",
@@ -300,11 +228,6 @@
     },
     {
       "candidate_id": "oa-index-e44f89c2a6d468342e8a",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e53411d24e7f725d8bb9",
       "outcome": "facts_found",
       "rows": 1
     },
@@ -337,7 +260,21 @@
       "candidate_id": "oa-index-2583140715d654277a2b",
       "outcome": "facts_found",
       "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-3dd311e249392dc4b1e5",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-424f0996b47508273e69",
+      "outcome": "facts_found",
+      "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-5792e49e85af54417734",
+      "outcome": "facts_found",
+      "rows": 1
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
