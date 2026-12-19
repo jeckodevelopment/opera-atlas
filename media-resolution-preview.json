@@ -4485,6 +4485,27 @@
         }
       ]
     },
+    "Teatro Girolamo Magnani (Fidenza) - facciata 1 2019-10-02.jpg": {
+      "author": "Parma1983",
+      "credit": "Parma1983 — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/1b4410ffaa61c4b989f1588eabc28dec1dbc9df7f76b2941cc9fcedfed7d1e76.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Girolamo_Magnani_(Fidenza)_-_facciata_1_2019-10-02.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[82]:oa-vd-000084",
+            "data/venue-directory.json.venues[82]:oa-vd-000084.photo_file",
+            "public/catalog/venue-directory.json.venues[82]:oa-vd-000084",
+            "public/catalog/venue-directory.json.venues[82]:oa-vd-000084.photo_file"
+          ],
+          "source": "Teatro Girolamo Magnani (Fidenza) - facciata 1 2019-10-02.jpg"
+        }
+      ]
+    },
     "Teatro Goldoni a Livorno.JPG": {
       "author": "Luca Aless",
       "credit": "Luca Aless — Wikimedia Commons — CC-BY-SA-3.0",
@@ -4928,6 +4949,27 @@
             "site/image-client.js:FILES"
           ],
           "source": "Teatro alla Scala interior Milan.jpg"
+        }
+      ]
+    },
+    "Teatro comunale Zandonai 04.jpg": {
+      "author": "Lungoleno",
+      "credit": "Lungoleno — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/c2961e539f67455263e845a9abcfe752b83be50b3a24ca5d2ce389b4be5129e1.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_Zandonai_04.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[83]:oa-vd-000085",
+            "data/venue-directory.json.venues[83]:oa-vd-000085.photo_file",
+            "public/catalog/venue-directory.json.venues[83]:oa-vd-000085",
+            "public/catalog/venue-directory.json.venues[83]:oa-vd-000085.photo_file"
+          ],
+          "source": "Teatro comunale Zandonai 04.jpg"
         }
       ]
     },
@@ -5891,6 +5933,17 @@
         },
         "status": "unresolved"
       },
+      "https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg": {
+        "origins": [
+          "data/venue-directory.json.venues[85]:oa-vd-000087.photo_url",
+          "public/catalog/venue-directory.json.venues[85]:oa-vd-000087.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "review": {
+          "decision": "review_required"
+        },
+        "status": "unresolved"
+      },
       "https://wp.bracco.gamma.promemoriagroup.com/wp-content/uploads/2023/02/PAL3329.jpg": {
         "origins": [
           "data/venue-directory.json.venues[0]:oa-vd-000071.photo_url",
@@ -6150,6 +6203,17 @@
           "reason": "No verified permission for local reproduction and public redistribution; obtain permission or an accurately identified licensed alternative.",
           "source": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
           "subject": "Locandina ufficiale Le nozze dell’orso, musica di Joe Schittino, Teatro Sangiorgi"
+        },
+        "status": "unresolved"
+      },
+      "https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg": {
+        "origins": [
+          "data/venue-directory.json.venues[84]:oa-vd-000086.photo_url",
+          "public/catalog/venue-directory.json.venues[84]:oa-vd-000086.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "review": {
+          "decision": "review_required"
         },
         "status": "unresolved"
       },
@@ -10804,7 +10868,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1797642140,
+          "verified_at": 1797642276,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -11764,6 +11828,34 @@
         ],
         "status": "original_ready"
       },
+      "Teatro Girolamo Magnani (Fidenza) - facciata 1 2019-10-02.jpg": {
+        "asset": {
+          "archive_key": "Teatro Girolamo Magnani (Fidenza) - facciata 1 2019-10-02.jpg",
+          "author": "Parma1983",
+          "bytes": 145172,
+          "credit": "Parma1983 — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 1200,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "1c0066921ab334a65bab064249deac4fbc641bbb17cf1e9cb9e4f82315ced4e6",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Teatro_Girolamo_Magnani_%28Fidenza%29_-_facciata_1_2019-10-02.jpg/960px-Teatro_Girolamo_Magnani_%28Fidenza%29_-_facciata_1_2019-10-02.jpg",
+          "path": "/atlas/assets/images/media/1b4410ffaa61c4b989f1588eabc28dec1dbc9df7f76b2941cc9fcedfed7d1e76.webp",
+          "sha256": "1b4410ffaa61c4b989f1588eabc28dec1dbc9df7f76b2941cc9fcedfed7d1e76",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Girolamo_Magnani_(Fidenza)_-_facciata_1_2019-10-02.jpg",
+          "usage_scope": "general",
+          "verified_at": 1797642262,
+          "width": 900
+        },
+        "origins": [
+          "data/venue-directory.json.venues[82]:oa-vd-000084",
+          "data/venue-directory.json.venues[82]:oa-vd-000084.photo_file",
+          "public/catalog/venue-directory.json.venues[82]:oa-vd-000084",
+          "public/catalog/venue-directory.json.venues[82]:oa-vd-000084.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "Teatro Goldoni a Livorno.JPG": {
         "asset": {
           "archive_key": "Teatro Goldoni a Livorno.JPG",
@@ -12331,6 +12423,34 @@
           "public/catalog/venue-directory.json.venues[5]:oa-v-000006",
           "public/catalog/venue-directory.json.venues[5]:oa-v-000006.photo_file",
           "site/image-client.js:FILES"
+        ],
+        "status": "original_ready"
+      },
+      "Teatro comunale Zandonai 04.jpg": {
+        "asset": {
+          "archive_key": "Teatro comunale Zandonai 04.jpg",
+          "author": "Lungoleno",
+          "bytes": 87744,
+          "credit": "Lungoleno — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 840,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "f253bcc3f8620c9b2ae67e4e60f5ae309a1d415e37b66c9b9f6c9ab8f82a3403",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Teatro_comunale_Zandonai_04.jpg/960px-Teatro_comunale_Zandonai_04.jpg",
+          "path": "/atlas/assets/images/media/c2961e539f67455263e845a9abcfe752b83be50b3a24ca5d2ce389b4be5129e1.webp",
+          "sha256": "c2961e539f67455263e845a9abcfe752b83be50b3a24ca5d2ce389b4be5129e1",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_Zandonai_04.jpg",
+          "usage_scope": "general",
+          "verified_at": 1797642262,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[83]:oa-vd-000085",
+          "data/venue-directory.json.venues[83]:oa-vd-000085.photo_file",
+          "public/catalog/venue-directory.json.venues[83]:oa-vd-000085",
+          "public/catalog/venue-directory.json.venues[83]:oa-vd-000085.photo_file"
         ],
         "status": "original_ready"
       },
@@ -13102,7 +13222,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1797642140,
+          "verified_at": 1797642276,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -13303,7 +13423,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 1024
         },
         "origins": [
@@ -13367,7 +13487,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 1170
         },
         "origins": [
@@ -13515,7 +13635,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 1170
         },
         "origins": [
@@ -13551,7 +13671,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 900
         },
         "origins": [
@@ -13580,7 +13700,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 1200
         },
         "origins": [
@@ -13733,7 +13853,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1797642140,
+          "verified_at": 1797642276,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -13746,6 +13866,14 @@
       "https://upload.wikimedia.org/wikipedia/commons/7/79/Francsco_Cavalli_-_Giasone_-_picture_from_the_libretto_-_Venice_1649.png": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000157:oa-w-000157.image_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "status": "unresolved"
+      },
+      "https://visitcittasantangelo.it/wp-content/uploads/2021/07/Teatro_Comunale_Citta_Sant_Angelo.jpg": {
+        "origins": [
+          "data/venue-directory.json.venues[85]:oa-vd-000087.photo_url",
+          "public/catalog/venue-directory.json.venues[85]:oa-vd-000087.photo_url"
         ],
         "reason": "permission_or_open_alternative_required",
         "status": "unresolved"
@@ -13821,7 +13949,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1797642135,
+          "verified_at": 1797642270,
           "width": 380
         },
         "origins": [
@@ -14408,6 +14536,14 @@
         "reason": "permission_or_open_alternative_required",
         "status": "unresolved"
       },
+      "https://www.teatrorosminirovereto.it/wp-content/uploads/2025/01/Teatro-Rosmini-1.jpeg": {
+        "origins": [
+          "data/venue-directory.json.venues[84]:oa-vd-000086.photo_url",
+          "public/catalog/venue-directory.json.venues[84]:oa-vd-000086.photo_url"
+        ],
+        "reason": "permission_or_open_alternative_required",
+        "status": "unresolved"
+      },
       "https://www.ticketone.it/obj/media/IT-eventim/teaser/evo/artwork/2027/code-unknow-biglietti.jpg": {
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000074:oa-w-000074.image_url"
@@ -14421,13 +14557,13 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 238,
+      "original_ready": 240,
       "unresolved": 4
     },
     "external": {
       "alternative_ready": 26,
       "original_ready": 6,
-      "unresolved": 32
+      "unresolved": 34
     }
   }
 }
