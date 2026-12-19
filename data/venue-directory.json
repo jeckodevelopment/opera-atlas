@@ -1767,13 +1767,12 @@
       "photo_alt": "Facciata del Teatro Lirico Giorgio Gaber su via Larga a Milano"
     },
     {
-      "id": "oa-v-000091",
+      "id": "oa-vd-000091",
       "slug": "teatro-sociale-di-camogli",
       "city_slug": "camogli",
       "name": "Teatro Sociale di Camogli",
       "city": "Camogli",
       "region": "Liguria",
-      "canonical_venue_id": "oa-v-000091",
       "profile_key": "Camogli|Teatro Sociale di Camogli",
       "website": "https://www.teatrosocialecamogli.it/",
       "source_url": "https://www.teatrosocialecamogli.it/teatro/storia/",
@@ -1790,13 +1789,12 @@
       "calendar_status": "not_acquired"
     },
     {
-      "id": "oa-v-000092",
+      "id": "oa-vd-000092",
       "slug": "teatro-farnese",
       "city_slug": "parma",
       "name": "Teatro Farnese",
       "city": "Parma",
       "region": "Emilia-Romagna",
-      "canonical_venue_id": "oa-v-000092",
       "profile_key": "Parma|Teatro Farnese",
       "website": "https://complessopilotta.it/teatro-farnese/",
       "source_url": "https://complessopilotta.it/teatro-farnese/",
@@ -1813,13 +1811,12 @@
       "calendar_status": "not_acquired"
     },
     {
-      "id": "oa-v-000093",
+      "id": "oa-vd-000093",
       "slug": "terme-di-caracalla",
       "city_slug": "roma",
       "name": "Terme di Caracalla",
       "city": "Roma",
       "region": "Lazio",
-      "canonical_venue_id": "oa-v-000093",
       "profile_key": "Roma|Terme di Caracalla",
       "website": "https://www.operaroma.it/",
       "source_url": "https://www.operaroma.it/luoghi-terme-di-caracalla/",
