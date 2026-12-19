@@ -1222,11 +1222,17 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
         raise ValueError("invalid reviewed Taranto winter programme")
     permitted.update(taranto_urls)
     local_document = json.loads((ROOT / "data/reviewed-pinerolo-marche-2026-27.json").read_text(encoding="utf-8"))
-    local_rows = local_document["productions"]
+    rho_document = json.loads((ROOT / "data/reviewed-rho-opera.json").read_text(encoding="utf-8"))
+    if rho_document.get("schema_version") != 1:
+        raise ValueError("invalid reviewed Rho programme")
+    local_rows = local_document["productions"] + rho_document["productions"]
     local_review = {row["key"]: row for row in local_rows}
     if local_document.get("schema_version") != 1 or len(local_review) != len(local_rows):
         raise ValueError("invalid reviewed Pinerolo and Marche programme")
-    local_urls = {row["source_url"] for row in local_rows}
+    # Rho uses a rolling page shared by past and future productions.
+    # Freeze reviewed identities, while allowing independently verified additions.
+    local_urls = {row["source_url"] for row in local_document["productions"]}
+    permitted.update(row["source_url"] for row in rho_document["productions"])
     permitted.update(local_urls)
     events = []
     keys = set()

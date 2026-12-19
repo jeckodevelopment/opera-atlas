@@ -4,6 +4,44 @@
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
+      "key": "rho-2026-boheme",
+      "title": "La bohème",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Civico Roberto de Silva",
+      "municipality": "Rho",
+      "region": "Lombardia",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "dates": [
+        [
+          "2026-11-28",
+          "20:30"
+        ],
+        [
+          "2026-11-29",
+          "15:30"
+        ]
+      ]
+    },
+    {
+      "key": "rho-2026-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Civico Roberto de Silva",
+      "municipality": "Rho",
+      "region": "Lombardia",
+      "source_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
+      "dates": [
+        [
+          "2026-12-11",
+          "20:30"
+        ],
+        [
+          "2026-12-13",
+          "15:30"
+        ]
+      ]
+    },
+    {
       "key": "regio-traviata-2027",
       "title": "La traviata",
       "composer": "Giuseppe Verdi",

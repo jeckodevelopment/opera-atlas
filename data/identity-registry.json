@@ -1034,6 +1034,14 @@
     }
   },
   "venues": {
+    "Rho|Teatro Civico Roberto de Silva": {
+      "id": "oa-v-000084",
+      "name": "Teatro Civico Roberto de Silva",
+      "city": "Rho",
+      "region": "Lombardia",
+      "slug": "teatro-civico-roberto-de-silva",
+      "city_slug": "rho"
+    },
     "Torino|Teatro Regio": {
       "id": "oa-v-000001",
       "slug": "teatro-regio",
