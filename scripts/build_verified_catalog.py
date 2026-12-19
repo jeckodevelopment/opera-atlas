@@ -382,7 +382,14 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     # already-persisted approved URLs: after a successful import tests rebuild
     # the expanded canonical catalog, not the original static launch seed.
     historical_approved = approved_historical_h1()
+    milano_document = json.loads((ROOT / "data/reviewed-milano-opera.json").read_text(encoding="utf-8"))
+    if milano_document.get("schema_version") != 1:
+        raise ValueError("invalid reviewed Milan programme")
+    milano_review = {p["key"]: p for p in milano_document["productions"]}
+    if len(milano_review) != len(milano_document["productions"]):
+        raise ValueError("duplicate reviewed Milan production")
     permitted = APPROVED_PAGES | auto_approved_pages() | set(historical_approved) | (approved_extra or set())
+    permitted.update(p["source_url"] for p in milano_review.values())
     cagliari_archive = "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html"
     cagliari_approved = {
         "historical-2026-cagliari-norma": {
@@ -1247,6 +1254,9 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        if (production["key"] in milano_review or url in {p["source_url"] for p in milano_review.values()}):
+            if milano_review.get(production["key"]) != production:
+                raise ValueError("unreviewed Milan production or showtimes")
         regional = regional_review.get(production["key"])
         if regional is not None or url in {row["source_url"] for row in regional_rows}:
             if regional is None or production != regional:

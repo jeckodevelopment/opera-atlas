@@ -1038,6 +1038,13 @@
       "title": "I Cavalieri di Ekebù",
       "composer": "Riccardo Zandonai",
       "authority_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    "caruso & the girl|paolo coggiola": {
+      "id": "oa-w-000165",
+      "slug": "caruso-the-girl",
+      "title": "Caruso & the Girl",
+      "composer": "Paolo Coggiola",
+      "authority_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/"
     }
   },
   "venues": {
@@ -1721,6 +1728,22 @@
       "name": "Teatro Comunale",
       "city": "Città Sant’Angelo",
       "region": "Abruzzo"
+    },
+    "Milano|Teatro Gregorianum": {
+      "id": "oa-v-000088",
+      "slug": "teatro-gregorianum",
+      "city_slug": "milano",
+      "name": "Teatro Gregorianum",
+      "city": "Milano",
+      "region": "Lombardia"
+    },
+    "Milano|Teatro Lirico Giorgio Gaber": {
+      "id": "oa-v-000090",
+      "slug": "teatro-lirico-giorgio-gaber",
+      "city_slug": "milano",
+      "name": "Teatro Lirico Giorgio Gaber",
+      "city": "Milano",
+      "region": "Lombardia"
     }
   },
   "stagings": {
@@ -4988,6 +5011,38 @@
       "venue_id": "oa-v-000087",
       "slug": "cosi-fan-tutte",
       "source_url": "https://www.csamusicfestival.it/stagione2022/",
+      "season": "2026-2027"
+    },
+    "gregorianum-2026-barbiere": {
+      "id": "oa-s-000421",
+      "work_id": "oa-w-000038",
+      "venue_id": "oa-v-000088",
+      "slug": "il-barbiere-di-siviglia",
+      "source_url": "https://www.comune.milano.it/web/municipio-3/w/invito-all-opera-stagione-lirica-2026-2027",
+      "season": "2026-2027"
+    },
+    "gregorianum-2027-vedova-allegra": {
+      "id": "oa-s-000423",
+      "work_id": "oa-w-000094",
+      "venue_id": "oa-v-000088",
+      "slug": "la-vedova-allegra",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027",
+      "season": "2026-2027"
+    },
+    "gregorianum-2027-flauto-magico": {
+      "id": "oa-s-000424",
+      "work_id": "oa-w-000056",
+      "venue_id": "oa-v-000088",
+      "slug": "die-zauberflote",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027",
+      "season": "2026-2027"
+    },
+    "lirico-gaber-2026-caruso": {
+      "id": "oa-s-000425",
+      "work_id": "oa-w-000165",
+      "venue_id": "oa-v-000090",
+      "slug": "caruso-the-girl",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
       "season": "2026-2027"
     }
   },
@@ -14174,6 +14229,30 @@
       "staging_id": "oa-s-000420",
       "original_date": "2027-05-23",
       "source_url": "https://www.csamusicfestival.it/stagione2022/"
+    },
+    "gregorianum-2026-barbiere|2026-10-25": {
+      "id": "oa-r-001592",
+      "staging_id": "oa-s-000421",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.comune.milano.it/web/municipio-3/w/invito-all-opera-stagione-lirica-2026-2027"
+    },
+    "gregorianum-2027-vedova-allegra|2027-02-28": {
+      "id": "oa-r-001594",
+      "staging_id": "oa-s-000423",
+      "original_date": "2027-02-28",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027"
+    },
+    "gregorianum-2027-flauto-magico|2027-04-18": {
+      "id": "oa-r-001595",
+      "staging_id": "oa-s-000424",
+      "original_date": "2027-04-18",
+      "source_url": "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027"
+    },
+    "lirico-gaber-2026-caruso|2026-11-05": {
+      "id": "oa-r-001596",
+      "staging_id": "oa-s-000425",
+      "original_date": "2026-11-05",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/"
     }
   },
   "reserved_works": {

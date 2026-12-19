@@ -607,6 +607,9 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading_text=[]
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas.milano_lirica import SOURCES, eligible_detail as milano_eligible
+    if key in SOURCES:
+        return milano_eligible(key,url)
     from opera_atlas.new_regional_opera import SOURCES, eligible_detail
     if key in SOURCES:
         return eligible_detail(key,url)
@@ -964,6 +967,9 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas.milano_lirica import SOURCES, extract_index as milano_index
+    if key in SOURCES:
+        return milano_index(key,html,url=index_url,min_links=min_links)
     from opera_atlas.new_regional_opera import SOURCES, extract_index
     if key in SOURCES:
         return extract_index(key,html,url=index_url,min_links=min_links)
@@ -1169,7 +1175,10 @@ def validate_config(config:dict)->list[dict]:
     if config.get("schema_version")!=1 or not isinstance(config.get("sources"),list):
         raise ValueError("invalid season index configuration")
     from opera_atlas.new_regional_opera import SOURCES
+    from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
     allowed={
+        **{key:(urlsplit(info["index"]).hostname,urlsplit(info["index"]).path)
+           for key,info in MILANO_SOURCES.items()},
         **{key:(urlsplit(value[0]).hostname,urlsplit(value[0]).path)
            for key,value in SOURCES.items()},
         "regio-torino-rolling-opera":("www.teatroregio.torino.it","/calendario/opera"),
