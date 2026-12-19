@@ -27,19 +27,20 @@ def parse(html, url, works):
         while j >= 0 and not text[matches[j].end():group[0].start()].strip():
             group.insert(0, matches[j])
             j -= 1
-        block = text[end:end+500].lstrip()
-        credit = re.search(r"Musica di ([A-Za-zÀ-ÿ’' .-]+?)(?=\s+(?:una |Una |Libretto|libretto|CAST)|$)", block)
-        if not credit or not re.search(r"Opera in (?:uno|due|tre|quattro|cinque|un)\b", block[:credit.start()], re.I):
+        stop=matches[i+1].start() if i+1<len(matches) else len(text)
+        block=text[end:min(end+500,stop)].lstrip()
+        genre=re.search(r"(?i)\bOpera in (?:uno|due|tre|quattro|cinque|un)\b",block)
+        if not genre or not 2<=len(block[:genre.start()].strip())<=150:
             continue
-        title_part = block[:credit.start()]
-        for work in works.values():
-            title, composer = work["title"], work["composer"]
-            if not title_part.casefold().startswith(title.casefold() + " "):
-                continue
-            if credit[1].strip().casefold() != composer.casefold():
-                continue
-            for slot in group:
-                day, month, year, hour, minute = slot.groups()
-                stamp = datetime(int(year), MONTHS[month.upper()], int(day), int(hour), int(minute))
-                result.append((title, composer, VENUE, stamp.date().isoformat(), stamp.strftime("%H:%M")))
+        title=block[:genre.start()].strip(" |:–-")
+        from opera_atlas.credited_work import composer_credit, identity
+        try:
+            composer=composer_credit(block[genre.end():])
+            title,composer=identity(title,composer,{"works":works} if works is not None else None)
+        except ValueError:
+            continue
+        for slot in group:
+            day, month, year, hour, minute = slot.groups()
+            stamp = datetime(int(year), MONTHS[month.upper()], int(day), int(hour), int(minute))
+            result.append((title, composer, VENUE, stamp.date().isoformat(), stamp.strftime("%H:%M")))
     return list(dict.fromkeys(result))

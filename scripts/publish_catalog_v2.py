@@ -14,6 +14,7 @@ import unicodedata
 from pathlib import Path
 
 from scripts.build_verified_catalog import MANIFEST, build as legacy_build
+from scripts.catalog_review_date import sync_review_date as _sync_review_date
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "identity-registry.json"
@@ -359,10 +360,16 @@ def build_festival_directory(identities: dict, editions: dict, registry: dict) -
     return {"schema_version": 1, "festivals": sorted(result.values(), key=lambda f: f["id"])}
 
 
+def sync_review_date(facts: dict, manifest: dict) -> None:
+    _sync_review_date(facts, manifest, source=MANIFEST, previous=PUBLIC / "manifest.json")
+
+
 def publish(*, check: bool = False) -> dict:
     facts = json.loads(MANIFEST.read_text(encoding="utf-8"))
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     blobs, manifest = release_parts(facts, registry)
+    if not check:
+        sync_review_date(facts, manifest)
     return _publish_release(registry, blobs, manifest, check=check)
 
 
