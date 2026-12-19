@@ -206,8 +206,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[78]:oa-v-000081",
-            "data/venue-directory.json.venues[78]:oa-v-000081.photo_file",
+            "data/venue-directory.json.venues[79]:oa-v-000081",
+            "data/venue-directory.json.venues[79]:oa-v-000081.photo_file",
             "public/catalog/venue-directory.json.venues[30]:oa-v-000081",
             "public/catalog/venue-directory.json.venues[30]:oa-v-000081.photo_file"
           ],
@@ -227,8 +227,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[58]:oa-v-000037",
-            "data/venue-directory.json.venues[58]:oa-v-000037.photo_file",
+            "data/venue-directory.json.venues[59]:oa-v-000037",
+            "data/venue-directory.json.venues[59]:oa-v-000037.photo_file",
             "public/catalog/venue-directory.json.venues[17]:oa-v-000037",
             "public/catalog/venue-directory.json.venues[17]:oa-v-000037.photo_file"
           ],
@@ -344,8 +344,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[65]:oa-v-000052",
-            "data/venue-directory.json.venues[65]:oa-v-000052.photo_file",
+            "data/venue-directory.json.venues[66]:oa-v-000052",
+            "data/venue-directory.json.venues[66]:oa-v-000052.photo_file",
             "public/catalog/venue-directory.json.venues[19]:oa-v-000052",
             "public/catalog/venue-directory.json.venues[19]:oa-v-000052.photo_file"
           ],
@@ -422,8 +422,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[6]:oa-v-000007",
-            "data/venue-directory.json.venues[6]:oa-v-000007.photo_file",
+            "data/venue-directory.json.venues[7]:oa-v-000007",
+            "data/venue-directory.json.venues[7]:oa-v-000007.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[0]:arena-opera-festival",
             "public/catalog/v2/festival-directory.json.festivals[0]:arena-opera-festival.photo_file",
             "public/catalog/venue-directory.json.venues[6]:oa-v-000007",
@@ -503,8 +503,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[51]:oa-vd-000053",
-            "data/venue-directory.json.venues[51]:oa-vd-000053.photo_file",
+            "data/venue-directory.json.venues[52]:oa-vd-000053",
+            "data/venue-directory.json.venues[52]:oa-vd-000053.photo_file",
             "public/catalog/venue-directory.json.venues[70]:oa-vd-000053",
             "public/catalog/venue-directory.json.venues[70]:oa-vd-000053.photo_file"
           ],
@@ -714,8 +714,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[68]:oa-vd-000069",
-            "data/venue-directory.json.venues[68]:oa-vd-000069.photo_file",
+            "data/venue-directory.json.venues[69]:oa-vd-000069",
+            "data/venue-directory.json.venues[69]:oa-vd-000069.photo_file",
             "public/catalog/venue-directory.json.venues[79]:oa-vd-000069",
             "public/catalog/venue-directory.json.venues[79]:oa-vd-000069.photo_file"
           ],
@@ -735,8 +735,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[73]:oa-v-000074",
-            "data/venue-directory.json.venues[73]:oa-v-000074.photo_file",
+            "data/venue-directory.json.venues[74]:oa-v-000074",
+            "data/venue-directory.json.venues[74]:oa-v-000074.photo_file",
             "public/catalog/venue-directory.json.venues[25]:oa-v-000074",
             "public/catalog/venue-directory.json.venues[25]:oa-v-000074.photo_file"
           ],
@@ -832,8 +832,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[60]:oa-vd-000058",
-            "data/venue-directory.json.venues[60]:oa-vd-000058.photo_file",
+            "data/venue-directory.json.venues[61]:oa-vd-000058",
+            "data/venue-directory.json.venues[61]:oa-vd-000058.photo_file",
             "public/catalog/venue-directory.json.venues[75]:oa-vd-000058",
             "public/catalog/venue-directory.json.venues[75]:oa-vd-000058.photo_file"
           ],
@@ -1164,8 +1164,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[19]:oa-vd-000020",
-            "data/venue-directory.json.venues[19]:oa-vd-000020.photo_file",
+            "data/venue-directory.json.venues[20]:oa-vd-000020",
+            "data/venue-directory.json.venues[20]:oa-vd-000020.photo_file",
             "public/catalog/venue-directory.json.venues[38]:oa-vd-000020",
             "public/catalog/venue-directory.json.venues[38]:oa-vd-000020.photo_file"
           ],
@@ -1185,8 +1185,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[59]:oa-vd-000057",
-            "data/venue-directory.json.venues[59]:oa-vd-000057.photo_file",
+            "data/venue-directory.json.venues[60]:oa-vd-000057",
+            "data/venue-directory.json.venues[60]:oa-vd-000057.photo_file",
             "public/catalog/venue-directory.json.venues[74]:oa-vd-000057",
             "public/catalog/venue-directory.json.venues[74]:oa-vd-000057.photo_file"
           ],
@@ -1206,8 +1206,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[56]:oa-v-000030",
-            "data/venue-directory.json.venues[56]:oa-v-000030.photo_file",
+            "data/venue-directory.json.venues[57]:oa-v-000030",
+            "data/venue-directory.json.venues[57]:oa-v-000030.photo_file",
             "public/catalog/venue-directory.json.venues[15]:oa-v-000030",
             "public/catalog/venue-directory.json.venues[15]:oa-v-000030.photo_file"
           ],
@@ -1246,8 +1246,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[79]:oa-v-000082",
-            "data/venue-directory.json.venues[79]:oa-v-000082.photo_file",
+            "data/venue-directory.json.venues[80]:oa-v-000082",
+            "data/venue-directory.json.venues[80]:oa-v-000082.photo_file",
             "public/catalog/venue-directory.json.venues[31]:oa-v-000082",
             "public/catalog/venue-directory.json.venues[31]:oa-v-000082.photo_file"
           ],
@@ -1286,8 +1286,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[28]:oa-vd-000030",
-            "data/venue-directory.json.venues[28]:oa-vd-000030.photo_file",
+            "data/venue-directory.json.venues[29]:oa-vd-000030",
+            "data/venue-directory.json.venues[29]:oa-vd-000030.photo_file",
             "public/catalog/venue-directory.json.venues[47]:oa-vd-000030",
             "public/catalog/venue-directory.json.venues[47]:oa-vd-000030.photo_file"
           ],
@@ -1610,8 +1610,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[15]:oa-vd-000016",
-            "data/venue-directory.json.venues[15]:oa-vd-000016.photo_file",
+            "data/venue-directory.json.venues[16]:oa-vd-000016",
+            "data/venue-directory.json.venues[16]:oa-vd-000016.photo_file",
             "public/catalog/venue-directory.json.venues[34]:oa-vd-000016",
             "public/catalog/venue-directory.json.venues[34]:oa-vd-000016.photo_file"
           ],
@@ -2398,8 +2398,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[26]:oa-vd-000028",
-            "data/venue-directory.json.venues[26]:oa-vd-000028.photo_file",
+            "data/venue-directory.json.venues[27]:oa-vd-000028",
+            "data/venue-directory.json.venues[27]:oa-vd-000028.photo_file",
             "public/catalog/venue-directory.json.venues[45]:oa-vd-000028",
             "public/catalog/venue-directory.json.venues[45]:oa-vd-000028.photo_file"
           ],
@@ -2419,8 +2419,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[14]:oa-vd-000015",
-            "data/venue-directory.json.venues[14]:oa-vd-000015.photo_file",
+            "data/venue-directory.json.venues[15]:oa-vd-000015",
+            "data/venue-directory.json.venues[15]:oa-vd-000015.photo_file",
             "public/catalog/venue-directory.json.venues[33]:oa-vd-000015",
             "public/catalog/venue-directory.json.venues[33]:oa-vd-000015.photo_file"
           ],
@@ -2440,8 +2440,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[7]:oa-v-000008",
-            "data/venue-directory.json.venues[7]:oa-v-000008.photo_file",
+            "data/venue-directory.json.venues[8]:oa-v-000008",
+            "data/venue-directory.json.venues[8]:oa-v-000008.photo_file",
             "public/catalog/venue-directory.json.venues[7]:oa-v-000008",
             "public/catalog/venue-directory.json.venues[7]:oa-v-000008.photo_file",
             "site/image-client.js:FILES",
@@ -2463,8 +2463,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[8]:oa-v-000009",
-            "data/venue-directory.json.venues[8]:oa-v-000009.photo_file",
+            "data/venue-directory.json.venues[9]:oa-v-000009",
+            "data/venue-directory.json.venues[9]:oa-v-000009.photo_file",
             "public/catalog/venue-directory.json.venues[8]:oa-v-000009",
             "public/catalog/venue-directory.json.venues[8]:oa-v-000009.photo_file",
             "site/image-client.js:FILES"
@@ -2485,8 +2485,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[9]:oa-v-000010",
-            "data/venue-directory.json.venues[9]:oa-v-000010.photo_file",
+            "data/venue-directory.json.venues[10]:oa-v-000010",
+            "data/venue-directory.json.venues[10]:oa-v-000010.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[5]:festival-verdi",
             "public/catalog/v2/festival-directory.json.festivals[5]:festival-verdi.photo_file",
             "public/catalog/venue-directory.json.venues[9]:oa-v-000010",
@@ -2644,8 +2644,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[35]:oa-vd-000037",
-            "data/venue-directory.json.venues[35]:oa-vd-000037.photo_file",
+            "data/venue-directory.json.venues[36]:oa-vd-000037",
+            "data/venue-directory.json.venues[36]:oa-vd-000037.photo_file",
             "public/catalog/venue-directory.json.venues[54]:oa-vd-000037",
             "public/catalog/venue-directory.json.venues[54]:oa-vd-000037.photo_file"
           ],
@@ -3129,8 +3129,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[47]:oa-vd-000049",
-            "data/venue-directory.json.venues[47]:oa-vd-000049.photo_file",
+            "data/venue-directory.json.venues[48]:oa-vd-000049",
+            "data/venue-directory.json.venues[48]:oa-vd-000049.photo_file",
             "public/catalog/venue-directory.json.venues[66]:oa-vd-000049",
             "public/catalog/venue-directory.json.venues[66]:oa-vd-000049.photo_file"
           ],
@@ -3244,8 +3244,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[34]:oa-vd-000036",
-            "data/venue-directory.json.venues[34]:oa-vd-000036.photo_file",
+            "data/venue-directory.json.venues[35]:oa-vd-000036",
+            "data/venue-directory.json.venues[35]:oa-vd-000036.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival",
             "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival.photo_file",
             "public/catalog/venue-directory.json.venues[53]:oa-vd-000036",
@@ -3459,8 +3459,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[67]:oa-v-000056",
-            "data/venue-directory.json.venues[67]:oa-v-000056.photo_file",
+            "data/venue-directory.json.venues[68]:oa-v-000056",
+            "data/venue-directory.json.venues[68]:oa-v-000056.photo_file",
             "public/catalog/venue-directory.json.venues[20]:oa-v-000056",
             "public/catalog/venue-directory.json.venues[20]:oa-v-000056.photo_file"
           ],
@@ -3480,8 +3480,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[22]:oa-vd-000023",
-            "data/venue-directory.json.venues[22]:oa-vd-000023.photo_file",
+            "data/venue-directory.json.venues[23]:oa-vd-000023",
+            "data/venue-directory.json.venues[23]:oa-vd-000023.photo_file",
             "public/catalog/venue-directory.json.venues[41]:oa-vd-000023",
             "public/catalog/venue-directory.json.venues[41]:oa-vd-000023.photo_file"
           ],
@@ -3501,8 +3501,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[32]:oa-vd-000034",
-            "data/venue-directory.json.venues[32]:oa-vd-000034.photo_file",
+            "data/venue-directory.json.venues[33]:oa-vd-000034",
+            "data/venue-directory.json.venues[33]:oa-vd-000034.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini",
             "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini.photo_file",
             "public/catalog/venue-directory.json.venues[51]:oa-vd-000034",
@@ -3543,8 +3543,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[20]:oa-vd-000021",
-            "data/venue-directory.json.venues[20]:oa-vd-000021.photo_file",
+            "data/venue-directory.json.venues[21]:oa-vd-000021",
+            "data/venue-directory.json.venues[21]:oa-vd-000021.photo_file",
             "public/catalog/venue-directory.json.venues[39]:oa-vd-000021",
             "public/catalog/venue-directory.json.venues[39]:oa-vd-000021.photo_file"
           ],
@@ -3622,8 +3622,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[42]:oa-vd-000044",
-            "data/venue-directory.json.venues[42]:oa-vd-000044.photo_file",
+            "data/venue-directory.json.venues[43]:oa-vd-000044",
+            "data/venue-directory.json.venues[43]:oa-vd-000044.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria",
             "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria.photo_file",
             "public/catalog/venue-directory.json.venues[61]:oa-vd-000044",
@@ -3645,8 +3645,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[74]:oa-v-000077",
-            "data/venue-directory.json.venues[74]:oa-v-000077.photo_file",
+            "data/venue-directory.json.venues[75]:oa-v-000077",
+            "data/venue-directory.json.venues[75]:oa-v-000077.photo_file",
             "public/catalog/venue-directory.json.venues[26]:oa-v-000077",
             "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_file"
           ],
@@ -3969,8 +3969,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[57]:oa-v-000031",
-            "data/venue-directory.json.venues[57]:oa-v-000031.photo_file",
+            "data/venue-directory.json.venues[58]:oa-v-000031",
+            "data/venue-directory.json.venues[58]:oa-v-000031.photo_file",
             "public/catalog/venue-directory.json.venues[16]:oa-v-000031",
             "public/catalog/venue-directory.json.venues[16]:oa-v-000031.photo_file"
           ],
@@ -4029,8 +4029,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[54]:oa-vd-000055",
-            "data/venue-directory.json.venues[54]:oa-vd-000055.photo_file",
+            "data/venue-directory.json.venues[55]:oa-vd-000055",
+            "data/venue-directory.json.venues[55]:oa-vd-000055.photo_file",
             "public/catalog/venue-directory.json.venues[72]:oa-vd-000055",
             "public/catalog/venue-directory.json.venues[72]:oa-vd-000055.photo_file"
           ],
@@ -4107,8 +4107,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[64]:oa-v-000062",
-            "data/venue-directory.json.venues[64]:oa-v-000062.photo_file",
+            "data/venue-directory.json.venues[65]:oa-v-000062",
+            "data/venue-directory.json.venues[65]:oa-v-000062.photo_file",
             "public/catalog/venue-directory.json.venues[21]:oa-v-000062",
             "public/catalog/venue-directory.json.venues[21]:oa-v-000062.photo_file"
           ],
@@ -4165,8 +4165,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[55]:oa-vd-000056",
-            "data/venue-directory.json.venues[55]:oa-vd-000056.photo_file",
+            "data/venue-directory.json.venues[56]:oa-vd-000056",
+            "data/venue-directory.json.venues[56]:oa-vd-000056.photo_file",
             "public/catalog/venue-directory.json.venues[73]:oa-vd-000056",
             "public/catalog/venue-directory.json.venues[73]:oa-vd-000056.photo_file"
           ],
@@ -4186,8 +4186,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[62]:oa-vd-000060",
-            "data/venue-directory.json.venues[62]:oa-vd-000060.photo_file",
+            "data/venue-directory.json.venues[63]:oa-vd-000060",
+            "data/venue-directory.json.venues[63]:oa-vd-000060.photo_file",
             "public/catalog/venue-directory.json.venues[77]:oa-vd-000060",
             "public/catalog/venue-directory.json.venues[77]:oa-vd-000060.photo_file"
           ],
@@ -4244,8 +4244,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[16]:oa-vd-000017",
-            "data/venue-directory.json.venues[16]:oa-vd-000017.photo_file",
+            "data/venue-directory.json.venues[17]:oa-vd-000017",
+            "data/venue-directory.json.venues[17]:oa-vd-000017.photo_file",
             "public/catalog/venue-directory.json.venues[35]:oa-vd-000017",
             "public/catalog/venue-directory.json.venues[35]:oa-vd-000017.photo_file"
           ],
@@ -4321,8 +4321,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[63]:oa-vd-000061",
-            "data/venue-directory.json.venues[63]:oa-vd-000061.photo_file",
+            "data/venue-directory.json.venues[64]:oa-vd-000061",
+            "data/venue-directory.json.venues[64]:oa-vd-000061.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra",
             "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra.photo_file",
             "public/catalog/venue-directory.json.venues[78]:oa-vd-000061",
@@ -4344,8 +4344,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[50]:oa-vd-000052",
-            "data/venue-directory.json.venues[50]:oa-vd-000052.photo_file",
+            "data/venue-directory.json.venues[51]:oa-vd-000052",
+            "data/venue-directory.json.venues[51]:oa-vd-000052.photo_file",
             "public/catalog/venue-directory.json.venues[69]:oa-vd-000052",
             "public/catalog/venue-directory.json.venues[69]:oa-vd-000052.photo_file"
           ],
@@ -4365,8 +4365,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[10]:oa-v-000011",
-            "data/venue-directory.json.venues[10]:oa-v-000011.photo_file",
+            "data/venue-directory.json.venues[11]:oa-v-000011",
+            "data/venue-directory.json.venues[11]:oa-v-000011.photo_file",
             "public/catalog/venue-directory.json.venues[10]:oa-v-000011",
             "public/catalog/venue-directory.json.venues[10]:oa-v-000011.photo_file",
             "site/image-client.js:FILES"
@@ -4387,8 +4387,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[24]:oa-vd-000025",
-            "data/venue-directory.json.venues[24]:oa-vd-000025.photo_file",
+            "data/venue-directory.json.venues[25]:oa-vd-000025",
+            "data/venue-directory.json.venues[25]:oa-vd-000025.photo_file",
             "public/catalog/venue-directory.json.venues[43]:oa-vd-000025",
             "public/catalog/venue-directory.json.venues[43]:oa-vd-000025.photo_file"
           ],
@@ -4408,8 +4408,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[13]:oa-v-000014",
-            "data/venue-directory.json.venues[13]:oa-v-000014.photo_file",
+            "data/venue-directory.json.venues[14]:oa-v-000014",
+            "data/venue-directory.json.venues[14]:oa-v-000014.photo_file",
             "public/catalog/venue-directory.json.venues[13]:oa-v-000014",
             "public/catalog/venue-directory.json.venues[13]:oa-v-000014.photo_file",
             "site/image-client.js:FILES"
@@ -4430,8 +4430,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[11]:oa-v-000012",
-            "data/venue-directory.json.venues[11]:oa-v-000012.photo_file",
+            "data/venue-directory.json.venues[12]:oa-v-000012",
+            "data/venue-directory.json.venues[12]:oa-v-000012.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[1]:donizetti-opera",
             "public/catalog/v2/festival-directory.json.festivals[1]:donizetti-opera.photo_file",
             "public/catalog/venue-directory.json.venues[11]:oa-v-000012",
@@ -4454,8 +4454,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[18]:oa-vd-000019",
-            "data/venue-directory.json.venues[18]:oa-vd-000019.photo_file",
+            "data/venue-directory.json.venues[19]:oa-vd-000019",
+            "data/venue-directory.json.venues[19]:oa-vd-000019.photo_file",
             "public/catalog/venue-directory.json.venues[37]:oa-vd-000019",
             "public/catalog/venue-directory.json.venues[37]:oa-vd-000019.photo_file"
           ],
@@ -4475,8 +4475,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[2]:oa-v-000003",
-            "data/venue-directory.json.venues[2]:oa-v-000003.photo_file",
+            "data/venue-directory.json.venues[3]:oa-v-000003",
+            "data/venue-directory.json.venues[3]:oa-v-000003.photo_file",
             "public/catalog/venue-directory.json.venues[2]:oa-v-000003",
             "public/catalog/venue-directory.json.venues[2]:oa-v-000003.photo_file",
             "site/image-client.js:FILES"
@@ -4497,8 +4497,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[66]:oa-v-000051",
-            "data/venue-directory.json.venues[66]:oa-v-000051.photo_file",
+            "data/venue-directory.json.venues[67]:oa-v-000051",
+            "data/venue-directory.json.venues[67]:oa-v-000051.photo_file",
             "public/catalog/venue-directory.json.venues[18]:oa-v-000051",
             "public/catalog/venue-directory.json.venues[18]:oa-v-000051.photo_file"
           ],
@@ -4518,8 +4518,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[31]:oa-vd-000033",
-            "data/venue-directory.json.venues[31]:oa-vd-000033.photo_file",
+            "data/venue-directory.json.venues[32]:oa-vd-000033",
+            "data/venue-directory.json.venues[32]:oa-vd-000033.photo_file",
             "public/catalog/venue-directory.json.venues[50]:oa-vd-000033",
             "public/catalog/venue-directory.json.venues[50]:oa-vd-000033.photo_file"
           ],
@@ -4539,8 +4539,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[3]:oa-v-000004",
-            "data/venue-directory.json.venues[3]:oa-v-000004.photo_file",
+            "data/venue-directory.json.venues[4]:oa-v-000004",
+            "data/venue-directory.json.venues[4]:oa-v-000004.photo_file",
             "public/catalog/venue-directory.json.venues[3]:oa-v-000004",
             "public/catalog/venue-directory.json.venues[3]:oa-v-000004.photo_file",
             "site/image-client.js:FILES"
@@ -4561,8 +4561,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[43]:oa-vd-000045",
-            "data/venue-directory.json.venues[43]:oa-vd-000045.photo_file",
+            "data/venue-directory.json.venues[44]:oa-vd-000045",
+            "data/venue-directory.json.venues[44]:oa-vd-000045.photo_file",
             "public/catalog/venue-directory.json.venues[62]:oa-vd-000045",
             "public/catalog/venue-directory.json.venues[62]:oa-vd-000045.photo_file"
           ],
@@ -4582,8 +4582,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[44]:oa-vd-000046",
-            "data/venue-directory.json.venues[44]:oa-vd-000046.photo_file",
+            "data/venue-directory.json.venues[45]:oa-vd-000046",
+            "data/venue-directory.json.venues[45]:oa-vd-000046.photo_file",
             "public/catalog/venue-directory.json.venues[63]:oa-vd-000046",
             "public/catalog/venue-directory.json.venues[63]:oa-vd-000046.photo_file"
           ],
@@ -4603,8 +4603,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[25]:oa-vd-000027",
-            "data/venue-directory.json.venues[25]:oa-vd-000027.photo_file",
+            "data/venue-directory.json.venues[26]:oa-vd-000027",
+            "data/venue-directory.json.venues[26]:oa-vd-000027.photo_file",
             "public/catalog/venue-directory.json.venues[44]:oa-vd-000027",
             "public/catalog/venue-directory.json.venues[44]:oa-vd-000027.photo_file"
           ],
@@ -4624,8 +4624,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[37]:oa-vd-000039",
-            "data/venue-directory.json.venues[37]:oa-vd-000039.photo_file",
+            "data/venue-directory.json.venues[38]:oa-vd-000039",
+            "data/venue-directory.json.venues[38]:oa-vd-000039.photo_file",
             "public/catalog/venue-directory.json.venues[56]:oa-vd-000039",
             "public/catalog/venue-directory.json.venues[56]:oa-vd-000039.photo_file"
           ],
@@ -4645,8 +4645,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[41]:oa-vd-000043",
-            "data/venue-directory.json.venues[41]:oa-vd-000043.photo_file",
+            "data/venue-directory.json.venues[42]:oa-vd-000043",
+            "data/venue-directory.json.venues[42]:oa-vd-000043.photo_file",
             "public/catalog/venue-directory.json.venues[60]:oa-vd-000043",
             "public/catalog/venue-directory.json.venues[60]:oa-vd-000043.photo_file"
           ],
@@ -4666,8 +4666,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[4]:oa-v-000005",
-            "data/venue-directory.json.venues[4]:oa-v-000005.photo_file",
+            "data/venue-directory.json.venues[5]:oa-v-000005",
+            "data/venue-directory.json.venues[5]:oa-v-000005.photo_file",
             "public/catalog/venue-directory.json.venues[4]:oa-v-000005",
             "public/catalog/venue-directory.json.venues[4]:oa-v-000005.photo_file",
             "site/image-client.js:FILES"
@@ -4688,8 +4688,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[0]:oa-v-000001",
-            "data/venue-directory.json.venues[0]:oa-v-000001.photo_file",
+            "data/venue-directory.json.venues[1]:oa-v-000001",
+            "data/venue-directory.json.venues[1]:oa-v-000001.photo_file",
             "public/catalog/venue-directory.json.venues[0]:oa-v-000001",
             "public/catalog/venue-directory.json.venues[0]:oa-v-000001.photo_file",
             "site/image-client.js:FILES"
@@ -4710,8 +4710,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[36]:oa-vd-000038",
-            "data/venue-directory.json.venues[36]:oa-vd-000038.photo_file",
+            "data/venue-directory.json.venues[37]:oa-vd-000038",
+            "data/venue-directory.json.venues[37]:oa-vd-000038.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival",
             "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival.photo_file",
             "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
@@ -4733,8 +4733,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[39]:oa-vd-000041",
-            "data/venue-directory.json.venues[39]:oa-vd-000041.photo_file",
+            "data/venue-directory.json.venues[40]:oa-vd-000041",
+            "data/venue-directory.json.venues[40]:oa-vd-000041.photo_file",
             "public/catalog/venue-directory.json.venues[58]:oa-vd-000041",
             "public/catalog/venue-directory.json.venues[58]:oa-vd-000041.photo_file"
           ],
@@ -4754,8 +4754,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[1]:oa-v-000002",
-            "data/venue-directory.json.venues[1]:oa-v-000002.photo_file",
+            "data/venue-directory.json.venues[2]:oa-v-000002",
+            "data/venue-directory.json.venues[2]:oa-v-000002.photo_file",
             "public/catalog/venue-directory.json.venues[1]:oa-v-000002",
             "public/catalog/venue-directory.json.venues[1]:oa-v-000002.photo_file",
             "site/image-client.js:FILES"
@@ -4776,8 +4776,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[23]:oa-vd-000024",
-            "data/venue-directory.json.venues[23]:oa-vd-000024.photo_file",
+            "data/venue-directory.json.venues[24]:oa-vd-000024",
+            "data/venue-directory.json.venues[24]:oa-vd-000024.photo_file",
             "public/catalog/venue-directory.json.venues[42]:oa-vd-000024",
             "public/catalog/venue-directory.json.venues[42]:oa-vd-000024.photo_file"
           ],
@@ -4797,8 +4797,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[21]:oa-vd-000022",
-            "data/venue-directory.json.venues[21]:oa-vd-000022.photo_file",
+            "data/venue-directory.json.venues[22]:oa-vd-000022",
+            "data/venue-directory.json.venues[22]:oa-vd-000022.photo_file",
             "public/catalog/venue-directory.json.venues[40]:oa-vd-000022",
             "public/catalog/venue-directory.json.venues[40]:oa-vd-000022.photo_file"
           ],
@@ -4836,8 +4836,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[12]:oa-v-000013",
-            "data/venue-directory.json.venues[12]:oa-v-000013.photo_file",
+            "data/venue-directory.json.venues[13]:oa-v-000013",
+            "data/venue-directory.json.venues[13]:oa-v-000013.photo_file",
             "public/catalog/venue-directory.json.venues[12]:oa-v-000013",
             "public/catalog/venue-directory.json.venues[12]:oa-v-000013.photo_file",
             "site/image-client.js:FILES"
@@ -4858,8 +4858,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[70]:oa-v-000066",
-            "data/venue-directory.json.venues[70]:oa-v-000066.photo_file",
+            "data/venue-directory.json.venues[71]:oa-v-000066",
+            "data/venue-directory.json.venues[71]:oa-v-000066.photo_file",
             "public/catalog/venue-directory.json.venues[22]:oa-v-000066",
             "public/catalog/venue-directory.json.venues[22]:oa-v-000066.photo_file"
           ],
@@ -4879,8 +4879,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[40]:oa-vd-000042",
-            "data/venue-directory.json.venues[40]:oa-vd-000042.photo_file",
+            "data/venue-directory.json.venues[41]:oa-vd-000042",
+            "data/venue-directory.json.venues[41]:oa-vd-000042.photo_file",
             "public/catalog/venue-directory.json.venues[59]:oa-vd-000042",
             "public/catalog/venue-directory.json.venues[59]:oa-vd-000042.photo_file"
           ],
@@ -4900,8 +4900,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[45]:oa-vd-000047",
-            "data/venue-directory.json.venues[45]:oa-vd-000047.photo_file",
+            "data/venue-directory.json.venues[46]:oa-vd-000047",
+            "data/venue-directory.json.venues[46]:oa-vd-000047.photo_file",
             "public/catalog/venue-directory.json.venues[64]:oa-vd-000047",
             "public/catalog/venue-directory.json.venues[64]:oa-vd-000047.photo_file"
           ],
@@ -4921,8 +4921,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[5]:oa-v-000006",
-            "data/venue-directory.json.venues[5]:oa-v-000006.photo_file",
+            "data/venue-directory.json.venues[6]:oa-v-000006",
+            "data/venue-directory.json.venues[6]:oa-v-000006.photo_file",
             "public/catalog/venue-directory.json.venues[5]:oa-v-000006",
             "public/catalog/venue-directory.json.venues[5]:oa-v-000006.photo_file",
             "site/image-client.js:FILES"
@@ -4943,8 +4943,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[27]:oa-vd-000029",
-            "data/venue-directory.json.venues[27]:oa-vd-000029.photo_file",
+            "data/venue-directory.json.venues[28]:oa-vd-000029",
+            "data/venue-directory.json.venues[28]:oa-vd-000029.photo_file",
             "public/catalog/venue-directory.json.venues[46]:oa-vd-000029",
             "public/catalog/venue-directory.json.venues[46]:oa-vd-000029.photo_file"
           ],
@@ -4964,8 +4964,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[48]:oa-vd-000050",
-            "data/venue-directory.json.venues[48]:oa-vd-000050.photo_file",
+            "data/venue-directory.json.venues[49]:oa-vd-000050",
+            "data/venue-directory.json.venues[49]:oa-vd-000050.photo_file",
             "public/catalog/venue-directory.json.venues[67]:oa-vd-000050",
             "public/catalog/venue-directory.json.venues[67]:oa-vd-000050.photo_file"
           ],
@@ -4985,8 +4985,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[29]:oa-vd-000031",
-            "data/venue-directory.json.venues[29]:oa-vd-000031.photo_file",
+            "data/venue-directory.json.venues[30]:oa-vd-000031",
+            "data/venue-directory.json.venues[30]:oa-vd-000031.photo_file",
             "public/catalog/venue-directory.json.venues[48]:oa-vd-000031",
             "public/catalog/venue-directory.json.venues[48]:oa-vd-000031.photo_file"
           ],
@@ -5006,8 +5006,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[38]:oa-vd-000040",
-            "data/venue-directory.json.venues[38]:oa-vd-000040.photo_file",
+            "data/venue-directory.json.venues[39]:oa-vd-000040",
+            "data/venue-directory.json.venues[39]:oa-vd-000040.photo_file",
             "public/catalog/venue-directory.json.venues[57]:oa-vd-000040",
             "public/catalog/venue-directory.json.venues[57]:oa-vd-000040.photo_file"
           ],
@@ -5027,8 +5027,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[80]:oa-v-000083",
-            "data/venue-directory.json.venues[80]:oa-v-000083.photo_file",
+            "data/venue-directory.json.venues[81]:oa-v-000083",
+            "data/venue-directory.json.venues[81]:oa-v-000083.photo_file",
             "public/catalog/venue-directory.json.venues[32]:oa-v-000083",
             "public/catalog/venue-directory.json.venues[32]:oa-v-000083.photo_file"
           ],
@@ -5048,8 +5048,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[33]:oa-vd-000035",
-            "data/venue-directory.json.venues[33]:oa-vd-000035.photo_file",
+            "data/venue-directory.json.venues[34]:oa-vd-000035",
+            "data/venue-directory.json.venues[34]:oa-vd-000035.photo_file",
             "public/catalog/venue-directory.json.venues[52]:oa-vd-000035",
             "public/catalog/venue-directory.json.venues[52]:oa-vd-000035.photo_file"
           ],
@@ -5069,8 +5069,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[53]:oa-vd-000054",
-            "data/venue-directory.json.venues[53]:oa-vd-000054.photo_file",
+            "data/venue-directory.json.venues[54]:oa-vd-000054",
+            "data/venue-directory.json.venues[54]:oa-vd-000054.photo_file",
             "public/catalog/venue-directory.json.venues[71]:oa-vd-000054",
             "public/catalog/venue-directory.json.venues[71]:oa-vd-000054.photo_file"
           ],
@@ -5090,8 +5090,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[61]:oa-vd-000059",
-            "data/venue-directory.json.venues[61]:oa-vd-000059.photo_file",
+            "data/venue-directory.json.venues[62]:oa-vd-000059",
+            "data/venue-directory.json.venues[62]:oa-vd-000059.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica",
             "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica.photo_file",
             "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
@@ -5113,8 +5113,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[30]:oa-vd-000032",
-            "data/venue-directory.json.venues[30]:oa-vd-000032.photo_file",
+            "data/venue-directory.json.venues[31]:oa-vd-000032",
+            "data/venue-directory.json.venues[31]:oa-vd-000032.photo_file",
             "public/catalog/venue-directory.json.venues[49]:oa-vd-000032",
             "public/catalog/venue-directory.json.venues[49]:oa-vd-000032.photo_file"
           ],
@@ -5152,8 +5152,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[17]:oa-vd-000018",
-            "data/venue-directory.json.venues[17]:oa-vd-000018.photo_file",
+            "data/venue-directory.json.venues[18]:oa-vd-000018",
+            "data/venue-directory.json.venues[18]:oa-vd-000018.photo_file",
             "public/catalog/venue-directory.json.venues[36]:oa-vd-000018",
             "public/catalog/venue-directory.json.venues[36]:oa-vd-000018.photo_file"
           ],
@@ -5192,8 +5192,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[52]:oa-v-000021",
-            "data/venue-directory.json.venues[52]:oa-v-000021.photo_file",
+            "data/venue-directory.json.venues[53]:oa-v-000021",
+            "data/venue-directory.json.venues[53]:oa-v-000021.photo_file",
             "public/catalog/venue-directory.json.venues[14]:oa-v-000021",
             "public/catalog/venue-directory.json.venues[14]:oa-v-000021.photo_file"
           ],
@@ -5231,8 +5231,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[46]:oa-vd-000048",
-            "data/venue-directory.json.venues[46]:oa-vd-000048.photo_file",
+            "data/venue-directory.json.venues[47]:oa-vd-000048",
+            "data/venue-directory.json.venues[47]:oa-vd-000048.photo_file",
             "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese",
             "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese.photo_file",
             "public/catalog/venue-directory.json.venues[65]:oa-vd-000048",
@@ -5368,8 +5368,8 @@
         {
           "group": "commons",
           "origins": [
-            "data/venue-directory.json.venues[71]:oa-v-000068",
-            "data/venue-directory.json.venues[71]:oa-v-000068.photo_file",
+            "data/venue-directory.json.venues[72]:oa-v-000068",
+            "data/venue-directory.json.venues[72]:oa-v-000068.photo_file",
             "public/catalog/venue-directory.json.venues[23]:oa-v-000068",
             "public/catalog/venue-directory.json.venues[23]:oa-v-000068.photo_file"
           ],
@@ -5617,7 +5617,7 @@
         {
           "group": "external",
           "origins": [
-            "data/venue-directory.json.venues[72]:oa-v-000072.photo_url",
+            "data/venue-directory.json.venues[73]:oa-v-000072.photo_url",
             "public/catalog/venue-directory.json.venues[24]:oa-v-000072.photo_url"
           ],
           "source": "https://flyimg.opencityitalia.it/upload/rf_1%2Co_auto%2Cw_2500%2Ch_2500/https%3A%2F%2Fs3-eu-west-1.amazonaws.com%2Fstatic.opencity.opencontent.it%2Fvar%2Ftrento%2Fstorage%2Fimages%2Fmedia%2Fimages%2Fteatro-sanbapolis%2F37879-2-ita-IT%2FTeatro-Sanbapolis_reference.jpg"
@@ -5637,7 +5637,7 @@
         {
           "group": "external",
           "origins": [
-            "data/venue-directory.json.venues[49]:oa-vd-000051.photo_url",
+            "data/venue-directory.json.venues[50]:oa-vd-000051.photo_url",
             "public/catalog/venue-directory.json.venues[68]:oa-vd-000051.photo_url"
           ],
           "source": "https://salentosagreeventi.it/media/places/30410/PE97OpX-1200.webp"
@@ -5657,7 +5657,7 @@
         {
           "group": "external",
           "origins": [
-            "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
+            "data/venue-directory.json.venues[70]:oa-vd-000070.photo_url",
             "public/catalog/venue-directory.json.venues[80]:oa-vd-000070.photo_url"
           ],
           "source": "https://comune.trapani.it/wp-content/uploads/2024/12/Teatro-Pardo.jpg"
@@ -5857,7 +5857,7 @@
       },
       "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg": {
         "origins": [
-          "data/venue-directory.json.venues[75]:oa-v-000078.photo_url",
+          "data/venue-directory.json.venues[76]:oa-v-000078.photo_url",
           "public/catalog/venue-directory.json.venues[27]:oa-v-000078.photo_url"
         ],
         "reason": "permission_or_open_alternative_required",
@@ -5903,7 +5903,7 @@
       },
       "https://www.arteinvitapinerolo.it/images/home-gruppo.webp": {
         "origins": [
-          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "data/venue-directory.json.venues[78]:oa-v-000080.photo_url",
           "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
         ],
         "reason": "permission_or_open_alternative_required",
@@ -6370,8 +6370,8 @@
           "width": 800
         },
         "origins": [
-          "data/venue-directory.json.venues[78]:oa-v-000081",
-          "data/venue-directory.json.venues[78]:oa-v-000081.photo_file",
+          "data/venue-directory.json.venues[79]:oa-v-000081",
+          "data/venue-directory.json.venues[79]:oa-v-000081.photo_file",
           "public/catalog/venue-directory.json.venues[30]:oa-v-000081",
           "public/catalog/venue-directory.json.venues[30]:oa-v-000081.photo_file"
         ],
@@ -6398,8 +6398,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[58]:oa-v-000037",
-          "data/venue-directory.json.venues[58]:oa-v-000037.photo_file",
+          "data/venue-directory.json.venues[59]:oa-v-000037",
+          "data/venue-directory.json.venues[59]:oa-v-000037.photo_file",
           "public/catalog/venue-directory.json.venues[17]:oa-v-000037",
           "public/catalog/venue-directory.json.venues[17]:oa-v-000037.photo_file"
         ],
@@ -6530,8 +6530,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[65]:oa-v-000052",
-          "data/venue-directory.json.venues[65]:oa-v-000052.photo_file",
+          "data/venue-directory.json.venues[66]:oa-v-000052",
+          "data/venue-directory.json.venues[66]:oa-v-000052.photo_file",
           "public/catalog/venue-directory.json.venues[19]:oa-v-000052",
           "public/catalog/venue-directory.json.venues[19]:oa-v-000052.photo_file"
         ],
@@ -6669,8 +6669,8 @@
         },
         "kind": "venue_photo",
         "origins": [
-          "data/venue-directory.json.venues[6]:oa-v-000007",
-          "data/venue-directory.json.venues[6]:oa-v-000007.photo_file",
+          "data/venue-directory.json.venues[7]:oa-v-000007",
+          "data/venue-directory.json.venues[7]:oa-v-000007.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[0]:arena-opera-festival",
           "public/catalog/v2/festival-directory.json.festivals[0]:arena-opera-festival.photo_file",
           "public/catalog/venue-directory.json.venues[6]:oa-v-000007",
@@ -6781,8 +6781,8 @@
           "width": 807
         },
         "origins": [
-          "data/venue-directory.json.venues[51]:oa-vd-000053",
-          "data/venue-directory.json.venues[51]:oa-vd-000053.photo_file",
+          "data/venue-directory.json.venues[52]:oa-vd-000053",
+          "data/venue-directory.json.venues[52]:oa-vd-000053.photo_file",
           "public/catalog/venue-directory.json.venues[70]:oa-vd-000053",
           "public/catalog/venue-directory.json.venues[70]:oa-vd-000053.photo_file"
         ],
@@ -7044,8 +7044,8 @@
           "width": 919
         },
         "origins": [
-          "data/venue-directory.json.venues[68]:oa-vd-000069",
-          "data/venue-directory.json.venues[68]:oa-vd-000069.photo_file",
+          "data/venue-directory.json.venues[69]:oa-vd-000069",
+          "data/venue-directory.json.venues[69]:oa-vd-000069.photo_file",
           "public/catalog/venue-directory.json.venues[79]:oa-vd-000069",
           "public/catalog/venue-directory.json.venues[79]:oa-vd-000069.photo_file"
         ],
@@ -7072,8 +7072,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[73]:oa-v-000074",
-          "data/venue-directory.json.venues[73]:oa-v-000074.photo_file",
+          "data/venue-directory.json.venues[74]:oa-v-000074",
+          "data/venue-directory.json.venues[74]:oa-v-000074.photo_file",
           "public/catalog/venue-directory.json.venues[25]:oa-v-000074",
           "public/catalog/venue-directory.json.venues[25]:oa-v-000074.photo_file"
         ],
@@ -7204,8 +7204,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[60]:oa-vd-000058",
-          "data/venue-directory.json.venues[60]:oa-vd-000058.photo_file",
+          "data/venue-directory.json.venues[61]:oa-vd-000058",
+          "data/venue-directory.json.venues[61]:oa-vd-000058.photo_file",
           "public/catalog/venue-directory.json.venues[75]:oa-vd-000058",
           "public/catalog/venue-directory.json.venues[75]:oa-vd-000058.photo_file"
         ],
@@ -7628,8 +7628,8 @@
           "width": 924
         },
         "origins": [
-          "data/venue-directory.json.venues[19]:oa-vd-000020",
-          "data/venue-directory.json.venues[19]:oa-vd-000020.photo_file",
+          "data/venue-directory.json.venues[20]:oa-vd-000020",
+          "data/venue-directory.json.venues[20]:oa-vd-000020.photo_file",
           "public/catalog/venue-directory.json.venues[38]:oa-vd-000020",
           "public/catalog/venue-directory.json.venues[38]:oa-vd-000020.photo_file"
         ],
@@ -7656,8 +7656,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[59]:oa-vd-000057",
-          "data/venue-directory.json.venues[59]:oa-vd-000057.photo_file",
+          "data/venue-directory.json.venues[60]:oa-vd-000057",
+          "data/venue-directory.json.venues[60]:oa-vd-000057.photo_file",
           "public/catalog/venue-directory.json.venues[74]:oa-vd-000057",
           "public/catalog/venue-directory.json.venues[74]:oa-vd-000057.photo_file"
         ],
@@ -7712,8 +7712,8 @@
           "width": 868
         },
         "origins": [
-          "data/venue-directory.json.venues[56]:oa-v-000030",
-          "data/venue-directory.json.venues[56]:oa-v-000030.photo_file",
+          "data/venue-directory.json.venues[57]:oa-v-000030",
+          "data/venue-directory.json.venues[57]:oa-v-000030.photo_file",
           "public/catalog/venue-directory.json.venues[15]:oa-v-000030",
           "public/catalog/venue-directory.json.venues[15]:oa-v-000030.photo_file"
         ],
@@ -7766,8 +7766,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[79]:oa-v-000082",
-          "data/venue-directory.json.venues[79]:oa-v-000082.photo_file",
+          "data/venue-directory.json.venues[80]:oa-v-000082",
+          "data/venue-directory.json.venues[80]:oa-v-000082.photo_file",
           "public/catalog/venue-directory.json.venues[31]:oa-v-000082",
           "public/catalog/venue-directory.json.venues[31]:oa-v-000082.photo_file"
         ],
@@ -7848,8 +7848,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[28]:oa-vd-000030",
-          "data/venue-directory.json.venues[28]:oa-vd-000030.photo_file",
+          "data/venue-directory.json.venues[29]:oa-vd-000030",
+          "data/venue-directory.json.venues[29]:oa-vd-000030.photo_file",
           "public/catalog/venue-directory.json.venues[47]:oa-vd-000030",
           "public/catalog/venue-directory.json.venues[47]:oa-vd-000030.photo_file"
         ],
@@ -8268,8 +8268,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[15]:oa-vd-000016",
-          "data/venue-directory.json.venues[15]:oa-vd-000016.photo_file",
+          "data/venue-directory.json.venues[16]:oa-vd-000016",
+          "data/venue-directory.json.venues[16]:oa-vd-000016.photo_file",
           "public/catalog/venue-directory.json.venues[34]:oa-vd-000016",
           "public/catalog/venue-directory.json.venues[34]:oa-vd-000016.photo_file"
         ],
@@ -9226,8 +9226,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[26]:oa-vd-000028",
-          "data/venue-directory.json.venues[26]:oa-vd-000028.photo_file",
+          "data/venue-directory.json.venues[27]:oa-vd-000028",
+          "data/venue-directory.json.venues[27]:oa-vd-000028.photo_file",
           "public/catalog/venue-directory.json.venues[45]:oa-vd-000028",
           "public/catalog/venue-directory.json.venues[45]:oa-vd-000028.photo_file"
         ],
@@ -9254,8 +9254,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[14]:oa-vd-000015",
-          "data/venue-directory.json.venues[14]:oa-vd-000015.photo_file",
+          "data/venue-directory.json.venues[15]:oa-vd-000015",
+          "data/venue-directory.json.venues[15]:oa-vd-000015.photo_file",
           "public/catalog/venue-directory.json.venues[33]:oa-vd-000015",
           "public/catalog/venue-directory.json.venues[33]:oa-vd-000015.photo_file"
         ],
@@ -9282,8 +9282,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[8]:oa-v-000009",
-          "data/venue-directory.json.venues[8]:oa-v-000009.photo_file",
+          "data/venue-directory.json.venues[9]:oa-v-000009",
+          "data/venue-directory.json.venues[9]:oa-v-000009.photo_file",
           "public/catalog/venue-directory.json.venues[8]:oa-v-000009",
           "public/catalog/venue-directory.json.venues[8]:oa-v-000009.photo_file",
           "site/image-client.js:FILES"
@@ -9311,8 +9311,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[9]:oa-v-000010",
-          "data/venue-directory.json.venues[9]:oa-v-000010.photo_file",
+          "data/venue-directory.json.venues[10]:oa-v-000010",
+          "data/venue-directory.json.venues[10]:oa-v-000010.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[5]:festival-verdi",
           "public/catalog/v2/festival-directory.json.festivals[5]:festival-verdi.photo_file",
           "public/catalog/venue-directory.json.venues[9]:oa-v-000010",
@@ -9477,8 +9477,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[35]:oa-vd-000037",
-          "data/venue-directory.json.venues[35]:oa-vd-000037.photo_file",
+          "data/venue-directory.json.venues[36]:oa-vd-000037",
+          "data/venue-directory.json.venues[36]:oa-vd-000037.photo_file",
           "public/catalog/venue-directory.json.venues[54]:oa-vd-000037",
           "public/catalog/venue-directory.json.venues[54]:oa-vd-000037.photo_file"
         ],
@@ -10060,8 +10060,8 @@
           "width": 640
         },
         "origins": [
-          "data/venue-directory.json.venues[47]:oa-vd-000049",
-          "data/venue-directory.json.venues[47]:oa-vd-000049.photo_file",
+          "data/venue-directory.json.venues[48]:oa-vd-000049",
+          "data/venue-directory.json.venues[48]:oa-vd-000049.photo_file",
           "public/catalog/venue-directory.json.venues[66]:oa-vd-000049",
           "public/catalog/venue-directory.json.venues[66]:oa-vd-000049.photo_file"
         ],
@@ -10198,8 +10198,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[34]:oa-vd-000036",
-          "data/venue-directory.json.venues[34]:oa-vd-000036.photo_file",
+          "data/venue-directory.json.venues[35]:oa-vd-000036",
+          "data/venue-directory.json.venues[35]:oa-vd-000036.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival",
           "public/catalog/v2/festival-directory.json.festivals[7]:macerata-opera-festival.photo_file",
           "public/catalog/venue-directory.json.venues[53]:oa-vd-000036",
@@ -10476,8 +10476,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[67]:oa-v-000056",
-          "data/venue-directory.json.venues[67]:oa-v-000056.photo_file",
+          "data/venue-directory.json.venues[68]:oa-v-000056",
+          "data/venue-directory.json.venues[68]:oa-v-000056.photo_file",
           "public/catalog/venue-directory.json.venues[20]:oa-v-000056",
           "public/catalog/venue-directory.json.venues[20]:oa-v-000056.photo_file"
         ],
@@ -10504,8 +10504,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[32]:oa-vd-000034",
-          "data/venue-directory.json.venues[32]:oa-vd-000034.photo_file",
+          "data/venue-directory.json.venues[33]:oa-vd-000034",
+          "data/venue-directory.json.venues[33]:oa-vd-000034.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini",
           "public/catalog/v2/festival-directory.json.festivals[3]:festival-puccini.photo_file",
           "public/catalog/venue-directory.json.venues[51]:oa-vd-000034",
@@ -10560,8 +10560,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[20]:oa-vd-000021",
-          "data/venue-directory.json.venues[20]:oa-vd-000021.photo_file",
+          "data/venue-directory.json.venues[21]:oa-vd-000021",
+          "data/venue-directory.json.venues[21]:oa-vd-000021.photo_file",
           "public/catalog/venue-directory.json.venues[39]:oa-vd-000021",
           "public/catalog/venue-directory.json.venues[39]:oa-vd-000021.photo_file"
         ],
@@ -10670,8 +10670,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[42]:oa-vd-000044",
-          "data/venue-directory.json.venues[42]:oa-vd-000044.photo_file",
+          "data/venue-directory.json.venues[43]:oa-vd-000044",
+          "data/venue-directory.json.venues[43]:oa-vd-000044.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria",
           "public/catalog/v2/festival-directory.json.festivals[4]:festival-valle-ditria.photo_file",
           "public/catalog/venue-directory.json.venues[61]:oa-vd-000044",
@@ -10700,8 +10700,8 @@
           "width": 800
         },
         "origins": [
-          "data/venue-directory.json.venues[74]:oa-v-000077",
-          "data/venue-directory.json.venues[74]:oa-v-000077.photo_file",
+          "data/venue-directory.json.venues[75]:oa-v-000077",
+          "data/venue-directory.json.venues[75]:oa-v-000077.photo_file",
           "public/catalog/venue-directory.json.venues[26]:oa-v-000077",
           "public/catalog/venue-directory.json.venues[26]:oa-v-000077.photo_file"
         ],
@@ -10793,7 +10793,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1797633237,
+          "verified_at": 1797639186,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -11074,8 +11074,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[57]:oa-v-000031",
-          "data/venue-directory.json.venues[57]:oa-v-000031.photo_file",
+          "data/venue-directory.json.venues[58]:oa-v-000031",
+          "data/venue-directory.json.venues[58]:oa-v-000031.photo_file",
           "public/catalog/venue-directory.json.venues[16]:oa-v-000031",
           "public/catalog/venue-directory.json.venues[16]:oa-v-000031.photo_file"
         ],
@@ -11155,8 +11155,8 @@
           "width": 768
         },
         "origins": [
-          "data/venue-directory.json.venues[54]:oa-vd-000055",
-          "data/venue-directory.json.venues[54]:oa-vd-000055.photo_file",
+          "data/venue-directory.json.venues[55]:oa-vd-000055",
+          "data/venue-directory.json.venues[55]:oa-vd-000055.photo_file",
           "public/catalog/venue-directory.json.venues[72]:oa-vd-000055",
           "public/catalog/venue-directory.json.venues[72]:oa-vd-000055.photo_file"
         ],
@@ -11236,8 +11236,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[64]:oa-v-000062",
-          "data/venue-directory.json.venues[64]:oa-v-000062.photo_file",
+          "data/venue-directory.json.venues[65]:oa-v-000062",
+          "data/venue-directory.json.venues[65]:oa-v-000062.photo_file",
           "public/catalog/venue-directory.json.venues[21]:oa-v-000062",
           "public/catalog/venue-directory.json.venues[21]:oa-v-000062.photo_file"
         ],
@@ -11290,8 +11290,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[55]:oa-vd-000056",
-          "data/venue-directory.json.venues[55]:oa-vd-000056.photo_file",
+          "data/venue-directory.json.venues[56]:oa-vd-000056",
+          "data/venue-directory.json.venues[56]:oa-vd-000056.photo_file",
           "public/catalog/venue-directory.json.venues[73]:oa-vd-000056",
           "public/catalog/venue-directory.json.venues[73]:oa-vd-000056.photo_file"
         ],
@@ -11318,8 +11318,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[62]:oa-vd-000060",
-          "data/venue-directory.json.venues[62]:oa-vd-000060.photo_file",
+          "data/venue-directory.json.venues[63]:oa-vd-000060",
+          "data/venue-directory.json.venues[63]:oa-vd-000060.photo_file",
           "public/catalog/venue-directory.json.venues[77]:oa-vd-000060",
           "public/catalog/venue-directory.json.venues[77]:oa-vd-000060.photo_file"
         ],
@@ -11401,8 +11401,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[16]:oa-vd-000017",
-          "data/venue-directory.json.venues[16]:oa-vd-000017.photo_file",
+          "data/venue-directory.json.venues[17]:oa-vd-000017",
+          "data/venue-directory.json.venues[17]:oa-vd-000017.photo_file",
           "public/catalog/venue-directory.json.venues[35]:oa-vd-000017",
           "public/catalog/venue-directory.json.venues[35]:oa-vd-000017.photo_file"
         ],
@@ -11512,8 +11512,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[63]:oa-vd-000061",
-          "data/venue-directory.json.venues[63]:oa-vd-000061.photo_file",
+          "data/venue-directory.json.venues[64]:oa-vd-000061",
+          "data/venue-directory.json.venues[64]:oa-vd-000061.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra",
           "public/catalog/v2/festival-directory.json.festivals[2]:festival-lirico-dei-teatri-di-pietra.photo_file",
           "public/catalog/venue-directory.json.venues[78]:oa-vd-000061",
@@ -11542,8 +11542,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[50]:oa-vd-000052",
-          "data/venue-directory.json.venues[50]:oa-vd-000052.photo_file",
+          "data/venue-directory.json.venues[51]:oa-vd-000052",
+          "data/venue-directory.json.venues[51]:oa-vd-000052.photo_file",
           "public/catalog/venue-directory.json.venues[69]:oa-vd-000052",
           "public/catalog/venue-directory.json.venues[69]:oa-vd-000052.photo_file"
         ],
@@ -11570,8 +11570,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[10]:oa-v-000011",
-          "data/venue-directory.json.venues[10]:oa-v-000011.photo_file",
+          "data/venue-directory.json.venues[11]:oa-v-000011",
+          "data/venue-directory.json.venues[11]:oa-v-000011.photo_file",
           "public/catalog/venue-directory.json.venues[10]:oa-v-000011",
           "public/catalog/venue-directory.json.venues[10]:oa-v-000011.photo_file",
           "site/image-client.js:FILES"
@@ -11601,8 +11601,8 @@
         },
         "kind": "venue_photo",
         "origins": [
-          "data/venue-directory.json.venues[22]:oa-vd-000023",
-          "data/venue-directory.json.venues[22]:oa-vd-000023.photo_file",
+          "data/venue-directory.json.venues[23]:oa-vd-000023",
+          "data/venue-directory.json.venues[23]:oa-vd-000023.photo_file",
           "public/catalog/venue-directory.json.venues[41]:oa-vd-000023",
           "public/catalog/venue-directory.json.venues[41]:oa-vd-000023.photo_file"
         ],
@@ -11629,8 +11629,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[24]:oa-vd-000025",
-          "data/venue-directory.json.venues[24]:oa-vd-000025.photo_file",
+          "data/venue-directory.json.venues[25]:oa-vd-000025",
+          "data/venue-directory.json.venues[25]:oa-vd-000025.photo_file",
           "public/catalog/venue-directory.json.venues[43]:oa-vd-000025",
           "public/catalog/venue-directory.json.venues[43]:oa-vd-000025.photo_file"
         ],
@@ -11657,8 +11657,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[13]:oa-v-000014",
-          "data/venue-directory.json.venues[13]:oa-v-000014.photo_file",
+          "data/venue-directory.json.venues[14]:oa-v-000014",
+          "data/venue-directory.json.venues[14]:oa-v-000014.photo_file",
           "public/catalog/venue-directory.json.venues[13]:oa-v-000014",
           "public/catalog/venue-directory.json.venues[13]:oa-v-000014.photo_file",
           "site/image-client.js:FILES"
@@ -11686,8 +11686,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[11]:oa-v-000012",
-          "data/venue-directory.json.venues[11]:oa-v-000012.photo_file",
+          "data/venue-directory.json.venues[12]:oa-v-000012",
+          "data/venue-directory.json.venues[12]:oa-v-000012.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[1]:donizetti-opera",
           "public/catalog/v2/festival-directory.json.festivals[1]:donizetti-opera.photo_file",
           "public/catalog/venue-directory.json.venues[11]:oa-v-000012",
@@ -11717,8 +11717,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[18]:oa-vd-000019",
-          "data/venue-directory.json.venues[18]:oa-vd-000019.photo_file",
+          "data/venue-directory.json.venues[19]:oa-vd-000019",
+          "data/venue-directory.json.venues[19]:oa-vd-000019.photo_file",
           "public/catalog/venue-directory.json.venues[37]:oa-vd-000019",
           "public/catalog/venue-directory.json.venues[37]:oa-vd-000019.photo_file"
         ],
@@ -11745,8 +11745,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[2]:oa-v-000003",
-          "data/venue-directory.json.venues[2]:oa-v-000003.photo_file",
+          "data/venue-directory.json.venues[3]:oa-v-000003",
+          "data/venue-directory.json.venues[3]:oa-v-000003.photo_file",
           "public/catalog/venue-directory.json.venues[2]:oa-v-000003",
           "public/catalog/venue-directory.json.venues[2]:oa-v-000003.photo_file",
           "site/image-client.js:FILES"
@@ -11774,8 +11774,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[66]:oa-v-000051",
-          "data/venue-directory.json.venues[66]:oa-v-000051.photo_file",
+          "data/venue-directory.json.venues[67]:oa-v-000051",
+          "data/venue-directory.json.venues[67]:oa-v-000051.photo_file",
           "public/catalog/venue-directory.json.venues[18]:oa-v-000051",
           "public/catalog/venue-directory.json.venues[18]:oa-v-000051.photo_file"
         ],
@@ -11802,8 +11802,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[31]:oa-vd-000033",
-          "data/venue-directory.json.venues[31]:oa-vd-000033.photo_file",
+          "data/venue-directory.json.venues[32]:oa-vd-000033",
+          "data/venue-directory.json.venues[32]:oa-vd-000033.photo_file",
           "public/catalog/venue-directory.json.venues[50]:oa-vd-000033",
           "public/catalog/venue-directory.json.venues[50]:oa-vd-000033.photo_file"
         ],
@@ -11830,8 +11830,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[3]:oa-v-000004",
-          "data/venue-directory.json.venues[3]:oa-v-000004.photo_file",
+          "data/venue-directory.json.venues[4]:oa-v-000004",
+          "data/venue-directory.json.venues[4]:oa-v-000004.photo_file",
           "public/catalog/venue-directory.json.venues[3]:oa-v-000004",
           "public/catalog/venue-directory.json.venues[3]:oa-v-000004.photo_file",
           "site/image-client.js:FILES"
@@ -11859,8 +11859,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[43]:oa-vd-000045",
-          "data/venue-directory.json.venues[43]:oa-vd-000045.photo_file",
+          "data/venue-directory.json.venues[44]:oa-vd-000045",
+          "data/venue-directory.json.venues[44]:oa-vd-000045.photo_file",
           "public/catalog/venue-directory.json.venues[62]:oa-vd-000045",
           "public/catalog/venue-directory.json.venues[62]:oa-vd-000045.photo_file"
         ],
@@ -11889,8 +11889,8 @@
         },
         "kind": "venue_photo",
         "origins": [
-          "data/venue-directory.json.venues[44]:oa-vd-000046",
-          "data/venue-directory.json.venues[44]:oa-vd-000046.photo_file",
+          "data/venue-directory.json.venues[45]:oa-vd-000046",
+          "data/venue-directory.json.venues[45]:oa-vd-000046.photo_file",
           "public/catalog/venue-directory.json.venues[63]:oa-vd-000046",
           "public/catalog/venue-directory.json.venues[63]:oa-vd-000046.photo_file"
         ],
@@ -11917,8 +11917,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[25]:oa-vd-000027",
-          "data/venue-directory.json.venues[25]:oa-vd-000027.photo_file",
+          "data/venue-directory.json.venues[26]:oa-vd-000027",
+          "data/venue-directory.json.venues[26]:oa-vd-000027.photo_file",
           "public/catalog/venue-directory.json.venues[44]:oa-vd-000027",
           "public/catalog/venue-directory.json.venues[44]:oa-vd-000027.photo_file"
         ],
@@ -11945,8 +11945,8 @@
           "width": 739
         },
         "origins": [
-          "data/venue-directory.json.venues[37]:oa-vd-000039",
-          "data/venue-directory.json.venues[37]:oa-vd-000039.photo_file",
+          "data/venue-directory.json.venues[38]:oa-vd-000039",
+          "data/venue-directory.json.venues[38]:oa-vd-000039.photo_file",
           "public/catalog/venue-directory.json.venues[56]:oa-vd-000039",
           "public/catalog/venue-directory.json.venues[56]:oa-vd-000039.photo_file"
         ],
@@ -11973,8 +11973,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[41]:oa-vd-000043",
-          "data/venue-directory.json.venues[41]:oa-vd-000043.photo_file",
+          "data/venue-directory.json.venues[42]:oa-vd-000043",
+          "data/venue-directory.json.venues[42]:oa-vd-000043.photo_file",
           "public/catalog/venue-directory.json.venues[60]:oa-vd-000043",
           "public/catalog/venue-directory.json.venues[60]:oa-vd-000043.photo_file"
         ],
@@ -12001,8 +12001,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[4]:oa-v-000005",
-          "data/venue-directory.json.venues[4]:oa-v-000005.photo_file",
+          "data/venue-directory.json.venues[5]:oa-v-000005",
+          "data/venue-directory.json.venues[5]:oa-v-000005.photo_file",
           "public/catalog/venue-directory.json.venues[4]:oa-v-000005",
           "public/catalog/venue-directory.json.venues[4]:oa-v-000005.photo_file",
           "site/image-client.js:FILES"
@@ -12030,8 +12030,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[0]:oa-v-000001",
-          "data/venue-directory.json.venues[0]:oa-v-000001.photo_file",
+          "data/venue-directory.json.venues[1]:oa-v-000001",
+          "data/venue-directory.json.venues[1]:oa-v-000001.photo_file",
           "public/catalog/venue-directory.json.venues[0]:oa-v-000001",
           "public/catalog/venue-directory.json.venues[0]:oa-v-000001.photo_file",
           "site/image-client.js:FILES"
@@ -12059,8 +12059,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[36]:oa-vd-000038",
-          "data/venue-directory.json.venues[36]:oa-vd-000038.photo_file",
+          "data/venue-directory.json.venues[37]:oa-vd-000038",
+          "data/venue-directory.json.venues[37]:oa-vd-000038.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival",
           "public/catalog/v2/festival-directory.json.festivals[8]:rossini-opera-festival.photo_file",
           "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
@@ -12089,8 +12089,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[39]:oa-vd-000041",
-          "data/venue-directory.json.venues[39]:oa-vd-000041.photo_file",
+          "data/venue-directory.json.venues[40]:oa-vd-000041",
+          "data/venue-directory.json.venues[40]:oa-vd-000041.photo_file",
           "public/catalog/venue-directory.json.venues[58]:oa-vd-000041",
           "public/catalog/venue-directory.json.venues[58]:oa-vd-000041.photo_file"
         ],
@@ -12117,8 +12117,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[1]:oa-v-000002",
-          "data/venue-directory.json.venues[1]:oa-v-000002.photo_file",
+          "data/venue-directory.json.venues[2]:oa-v-000002",
+          "data/venue-directory.json.venues[2]:oa-v-000002.photo_file",
           "public/catalog/venue-directory.json.venues[1]:oa-v-000002",
           "public/catalog/venue-directory.json.venues[1]:oa-v-000002.photo_file",
           "site/image-client.js:FILES"
@@ -12146,8 +12146,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[23]:oa-vd-000024",
-          "data/venue-directory.json.venues[23]:oa-vd-000024.photo_file",
+          "data/venue-directory.json.venues[24]:oa-vd-000024",
+          "data/venue-directory.json.venues[24]:oa-vd-000024.photo_file",
           "public/catalog/venue-directory.json.venues[42]:oa-vd-000024",
           "public/catalog/venue-directory.json.venues[42]:oa-vd-000024.photo_file"
         ],
@@ -12174,8 +12174,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[21]:oa-vd-000022",
-          "data/venue-directory.json.venues[21]:oa-vd-000022.photo_file",
+          "data/venue-directory.json.venues[22]:oa-vd-000022",
+          "data/venue-directory.json.venues[22]:oa-vd-000022.photo_file",
           "public/catalog/venue-directory.json.venues[40]:oa-vd-000022",
           "public/catalog/venue-directory.json.venues[40]:oa-vd-000022.photo_file"
         ],
@@ -12202,8 +12202,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[12]:oa-v-000013",
-          "data/venue-directory.json.venues[12]:oa-v-000013.photo_file",
+          "data/venue-directory.json.venues[13]:oa-v-000013",
+          "data/venue-directory.json.venues[13]:oa-v-000013.photo_file",
           "public/catalog/venue-directory.json.venues[12]:oa-v-000013",
           "public/catalog/venue-directory.json.venues[12]:oa-v-000013.photo_file",
           "site/image-client.js:FILES"
@@ -12231,8 +12231,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[70]:oa-v-000066",
-          "data/venue-directory.json.venues[70]:oa-v-000066.photo_file",
+          "data/venue-directory.json.venues[71]:oa-v-000066",
+          "data/venue-directory.json.venues[71]:oa-v-000066.photo_file",
           "public/catalog/venue-directory.json.venues[22]:oa-v-000066",
           "public/catalog/venue-directory.json.venues[22]:oa-v-000066.photo_file"
         ],
@@ -12259,8 +12259,8 @@
           "width": 800
         },
         "origins": [
-          "data/venue-directory.json.venues[40]:oa-vd-000042",
-          "data/venue-directory.json.venues[40]:oa-vd-000042.photo_file",
+          "data/venue-directory.json.venues[41]:oa-vd-000042",
+          "data/venue-directory.json.venues[41]:oa-vd-000042.photo_file",
           "public/catalog/venue-directory.json.venues[59]:oa-vd-000042",
           "public/catalog/venue-directory.json.venues[59]:oa-vd-000042.photo_file"
         ],
@@ -12287,8 +12287,8 @@
           "width": 800
         },
         "origins": [
-          "data/venue-directory.json.venues[45]:oa-vd-000047",
-          "data/venue-directory.json.venues[45]:oa-vd-000047.photo_file",
+          "data/venue-directory.json.venues[46]:oa-vd-000047",
+          "data/venue-directory.json.venues[46]:oa-vd-000047.photo_file",
           "public/catalog/venue-directory.json.venues[64]:oa-vd-000047",
           "public/catalog/venue-directory.json.venues[64]:oa-vd-000047.photo_file"
         ],
@@ -12315,8 +12315,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[5]:oa-v-000006",
-          "data/venue-directory.json.venues[5]:oa-v-000006.photo_file",
+          "data/venue-directory.json.venues[6]:oa-v-000006",
+          "data/venue-directory.json.venues[6]:oa-v-000006.photo_file",
           "public/catalog/venue-directory.json.venues[5]:oa-v-000006",
           "public/catalog/venue-directory.json.venues[5]:oa-v-000006.photo_file",
           "site/image-client.js:FILES"
@@ -12344,8 +12344,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[27]:oa-vd-000029",
-          "data/venue-directory.json.venues[27]:oa-vd-000029.photo_file",
+          "data/venue-directory.json.venues[28]:oa-vd-000029",
+          "data/venue-directory.json.venues[28]:oa-vd-000029.photo_file",
           "public/catalog/venue-directory.json.venues[46]:oa-vd-000029",
           "public/catalog/venue-directory.json.venues[46]:oa-vd-000029.photo_file"
         ],
@@ -12372,8 +12372,8 @@
           "width": 300
         },
         "origins": [
-          "data/venue-directory.json.venues[48]:oa-vd-000050",
-          "data/venue-directory.json.venues[48]:oa-vd-000050.photo_file",
+          "data/venue-directory.json.venues[49]:oa-vd-000050",
+          "data/venue-directory.json.venues[49]:oa-vd-000050.photo_file",
           "public/catalog/venue-directory.json.venues[67]:oa-vd-000050",
           "public/catalog/venue-directory.json.venues[67]:oa-vd-000050.photo_file"
         ],
@@ -12400,8 +12400,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[29]:oa-vd-000031",
-          "data/venue-directory.json.venues[29]:oa-vd-000031.photo_file",
+          "data/venue-directory.json.venues[30]:oa-vd-000031",
+          "data/venue-directory.json.venues[30]:oa-vd-000031.photo_file",
           "public/catalog/venue-directory.json.venues[48]:oa-vd-000031",
           "public/catalog/venue-directory.json.venues[48]:oa-vd-000031.photo_file"
         ],
@@ -12428,8 +12428,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[38]:oa-vd-000040",
-          "data/venue-directory.json.venues[38]:oa-vd-000040.photo_file",
+          "data/venue-directory.json.venues[39]:oa-vd-000040",
+          "data/venue-directory.json.venues[39]:oa-vd-000040.photo_file",
           "public/catalog/venue-directory.json.venues[57]:oa-vd-000040",
           "public/catalog/venue-directory.json.venues[57]:oa-vd-000040.photo_file"
         ],
@@ -12456,8 +12456,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[80]:oa-v-000083",
-          "data/venue-directory.json.venues[80]:oa-v-000083.photo_file",
+          "data/venue-directory.json.venues[81]:oa-v-000083",
+          "data/venue-directory.json.venues[81]:oa-v-000083.photo_file",
           "public/catalog/venue-directory.json.venues[32]:oa-v-000083",
           "public/catalog/venue-directory.json.venues[32]:oa-v-000083.photo_file"
         ],
@@ -12484,8 +12484,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[33]:oa-vd-000035",
-          "data/venue-directory.json.venues[33]:oa-vd-000035.photo_file",
+          "data/venue-directory.json.venues[34]:oa-vd-000035",
+          "data/venue-directory.json.venues[34]:oa-vd-000035.photo_file",
           "public/catalog/venue-directory.json.venues[52]:oa-vd-000035",
           "public/catalog/venue-directory.json.venues[52]:oa-vd-000035.photo_file"
         ],
@@ -12512,8 +12512,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[53]:oa-vd-000054",
-          "data/venue-directory.json.venues[53]:oa-vd-000054.photo_file",
+          "data/venue-directory.json.venues[54]:oa-vd-000054",
+          "data/venue-directory.json.venues[54]:oa-vd-000054.photo_file",
           "public/catalog/venue-directory.json.venues[71]:oa-vd-000054",
           "public/catalog/venue-directory.json.venues[71]:oa-vd-000054.photo_file"
         ],
@@ -12540,8 +12540,8 @@
           "width": 797
         },
         "origins": [
-          "data/venue-directory.json.venues[61]:oa-vd-000059",
-          "data/venue-directory.json.venues[61]:oa-vd-000059.photo_file",
+          "data/venue-directory.json.venues[62]:oa-vd-000059",
+          "data/venue-directory.json.venues[62]:oa-vd-000059.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica",
           "public/catalog/v2/festival-directory.json.festivals[10]:vicenza-in-lirica.photo_file",
           "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
@@ -12572,8 +12572,8 @@
         },
         "kind": "venue_photo",
         "origins": [
-          "data/venue-directory.json.venues[7]:oa-v-000008",
-          "data/venue-directory.json.venues[7]:oa-v-000008.photo_file",
+          "data/venue-directory.json.venues[8]:oa-v-000008",
+          "data/venue-directory.json.venues[8]:oa-v-000008.photo_file",
           "public/catalog/venue-directory.json.venues[7]:oa-v-000008",
           "public/catalog/venue-directory.json.venues[7]:oa-v-000008.photo_file",
           "site/image-client.js:FILES",
@@ -12602,8 +12602,8 @@
           "width": 838
         },
         "origins": [
-          "data/venue-directory.json.venues[30]:oa-vd-000032",
-          "data/venue-directory.json.venues[30]:oa-vd-000032.photo_file",
+          "data/venue-directory.json.venues[31]:oa-vd-000032",
+          "data/venue-directory.json.venues[31]:oa-vd-000032.photo_file",
           "public/catalog/venue-directory.json.venues[49]:oa-vd-000032",
           "public/catalog/venue-directory.json.venues[49]:oa-vd-000032.photo_file"
         ],
@@ -12655,8 +12655,8 @@
           "width": 800
         },
         "origins": [
-          "data/venue-directory.json.venues[17]:oa-vd-000018",
-          "data/venue-directory.json.venues[17]:oa-vd-000018.photo_file",
+          "data/venue-directory.json.venues[18]:oa-vd-000018",
+          "data/venue-directory.json.venues[18]:oa-vd-000018.photo_file",
           "public/catalog/venue-directory.json.venues[36]:oa-vd-000018",
           "public/catalog/venue-directory.json.venues[36]:oa-vd-000018.photo_file"
         ],
@@ -12709,8 +12709,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[52]:oa-v-000021",
-          "data/venue-directory.json.venues[52]:oa-v-000021.photo_file",
+          "data/venue-directory.json.venues[53]:oa-v-000021",
+          "data/venue-directory.json.venues[53]:oa-v-000021.photo_file",
           "public/catalog/venue-directory.json.venues[14]:oa-v-000021",
           "public/catalog/venue-directory.json.venues[14]:oa-v-000021.photo_file"
         ],
@@ -12762,8 +12762,8 @@
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[46]:oa-vd-000048",
-          "data/venue-directory.json.venues[46]:oa-vd-000048.photo_file",
+          "data/venue-directory.json.venues[47]:oa-vd-000048",
+          "data/venue-directory.json.venues[47]:oa-vd-000048.photo_file",
           "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese",
           "public/catalog/v2/festival-directory.json.festivals[6]:luglio-musicale-trapanese.photo_file",
           "public/catalog/venue-directory.json.venues[65]:oa-vd-000048",
@@ -12983,8 +12983,8 @@
           "width": 960
         },
         "origins": [
-          "data/venue-directory.json.venues[71]:oa-v-000068",
-          "data/venue-directory.json.venues[71]:oa-v-000068.photo_file",
+          "data/venue-directory.json.venues[72]:oa-v-000068",
+          "data/venue-directory.json.venues[72]:oa-v-000068.photo_file",
           "public/catalog/venue-directory.json.venues[23]:oa-v-000068",
           "public/catalog/venue-directory.json.venues[23]:oa-v-000068.photo_file"
         ],
@@ -13091,7 +13091,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1797633237,
+          "verified_at": 1797639186,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -13292,11 +13292,11 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1797633191,
+          "verified_at": 1797639178,
           "width": 1024
         },
         "origins": [
-          "data/venue-directory.json.venues[69]:oa-vd-000070.photo_url",
+          "data/venue-directory.json.venues[70]:oa-vd-000070.photo_url",
           "public/catalog/venue-directory.json.venues[80]:oa-vd-000070.photo_url"
         ],
         "status": "original_ready"
@@ -13356,11 +13356,11 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1797633191,
+          "verified_at": 1797639178,
           "width": 1170
         },
         "origins": [
-          "data/venue-directory.json.venues[72]:oa-v-000072.photo_url",
+          "data/venue-directory.json.venues[73]:oa-v-000072.photo_url",
           "public/catalog/venue-directory.json.venues[24]:oa-v-000072.photo_url"
         ],
         "status": "original_ready"
@@ -13504,7 +13504,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1797633191,
+          "verified_at": 1797639178,
           "width": 1170
         },
         "origins": [
@@ -13514,7 +13514,7 @@
       },
       "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/udine/storage/images/media/images/teatro-nuovo-giovanni-da-udine/13452-5-ita-IT/Teatro-Nuovo-Giovanni-Da-Udine_large.jpg": {
         "origins": [
-          "data/venue-directory.json.venues[75]:oa-v-000078.photo_url",
+          "data/venue-directory.json.venues[76]:oa-v-000078.photo_url",
           "public/catalog/venue-directory.json.venues[27]:oa-v-000078.photo_url"
         ],
         "reason": "permission_or_open_alternative_required",
@@ -13540,11 +13540,11 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1797633191,
+          "verified_at": 1797639178,
           "width": 900
         },
         "origins": [
-          "data/venue-directory.json.venues[49]:oa-vd-000051.photo_url",
+          "data/venue-directory.json.venues[50]:oa-vd-000051.photo_url",
           "public/catalog/venue-directory.json.venues[68]:oa-vd-000051.photo_url"
         ],
         "status": "original_ready"
@@ -13569,7 +13569,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1797633191,
+          "verified_at": 1797639178,
           "width": 1200
         },
         "origins": [
@@ -13722,7 +13722,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1797633237,
+          "verified_at": 1797639186,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -13748,7 +13748,7 @@
       },
       "https://www.arteinvitapinerolo.it/images/home-gruppo.webp": {
         "origins": [
-          "data/venue-directory.json.venues[77]:oa-v-000080.photo_url",
+          "data/venue-directory.json.venues[78]:oa-v-000080.photo_url",
           "public/catalog/venue-directory.json.venues[29]:oa-v-000080.photo_url"
         ],
         "reason": "permission_or_open_alternative_required",
@@ -13802,7 +13802,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1797630248,
+          "verified_at": 1797639178,
           "width": 380
         },
         "origins": [
