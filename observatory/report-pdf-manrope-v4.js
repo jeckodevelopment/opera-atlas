@@ -499,6 +499,26 @@
     return doc.binary();
   }
   async function create(input){
+    // Load the independent venue directory only when exporting the PDF.
+    // A directory outage must never prevent viewing the Observatory.
+    if(!Array.isArray(input.venues) && typeof window!=="undefined"){
+      const urls=[
+        "https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/catalog/venue-directory.json",
+        "https://cdn.jsdelivr.net/gh/jeckodevelopment/opera-atlas@main/public/catalog/venue-directory.json"
+      ];
+      for(const url of urls){
+        try{
+          const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(10000)});
+          if(!response.ok)continue;
+          const doc=await response.json();
+          if(doc.schema_version!==1||!Array.isArray(doc.venues)||!doc.venues.length||
+             doc.venues.some(v=>!v||!v.id||!v.name)||
+             new Set(doc.venues.map(v=>v.id)).size!==doc.venues.length)continue;
+          input={...input,venues:doc.venues,venuesReviewedOn:doc.reviewed_on};
+          break;
+        }catch(_error){}
+      }
+    }
     return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
   return {version:"manrope-4",create,pdfBytes,summarize,italianDate,exactPremiere};
