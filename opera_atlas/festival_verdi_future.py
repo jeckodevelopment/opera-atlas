@@ -140,12 +140,12 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
     section = text.split("Musica Giuseppe Verdi", 1)
     if len(section) != 2:
         raise ValueError("Festival Verdi official composer credit absent")
-    venue_hits = set(re.findall(r"\bTeatro (?:Regio di Parma|Giuseppe Verdi(?: di Busseto)?)\b",
+    venue_hits = set(re.findall(r"\bTeatro (?:Regio di Parma|Farnese|Giuseppe Verdi(?: di Busseto)?)\b",
                                section[1].split("Ticket a partire", 1)[0]))
     if len(venue_hits) != 1:
         raise ValueError("Festival Verdi theatre ambiguous")
-    venue = ("Teatro Giuseppe Verdi" if "Giuseppe Verdi" in next(iter(venue_hits))
-             else "Teatro Regio di Parma")
+    official_venue=next(iter(venue_hits))
+    venue=("Teatro Giuseppe Verdi" if "Giuseppe Verdi" in official_venue else official_venue)
     dates = parse_national_showtimes(
         html, source_key="parma-opera-2027", url=url,
         title=title,
