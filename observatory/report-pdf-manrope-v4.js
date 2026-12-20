@@ -181,7 +181,10 @@
     }
   }
   function summarize(input){
-    const selected=input.rows||[],all=input.allRows||selected;
+    const year=String(input.year||"all"),season=String(input.season||"all"),region=String(input.region||"all");
+    const selected=(input.rows||[]).filter(r=>(year==="all"||String(r.year||r.date?.slice(0,4))===year)&&
+      (season==="all"||r.season===season)&&(region==="all"||r.region===region));
+    const all=input.allRows||selected;
     // One event per ticket; work and composer memberships are separate.
     const members=r=>Array.isArray(r.works)?r.works:r.workId?[{id:r.workId,title:r.work,composer:r.composer}]:[];
     const workRows=records=>records.flatMap(r=>members(r).map(w=>({...r,workId:w.id,work:w.title,composer:w.composer})));
@@ -190,7 +193,7 @@
     const grouped=new Map();
     for(const r of componentRows){
       if(!grouped.has(r.workId))grouped.set(r.workId,{
-        title:r.work,composer:r.composer,performances:new Set(),venues:new Set(),cities:new Set(),regions:new Set()});
+        id:r.workId,title:r.work,composer:r.composer,performances:new Set(),venues:new Set(),cities:new Set(),regions:new Set()});
       const g=grouped.get(r.workId);
       g.performances.add(r.id);
       g.venues.add(r.venueId);
@@ -225,7 +228,6 @@
     }
     const varied=[...diversity].map(([k,v])=>[k,v.size])
       .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"it"));
-    const year=String(input.year||"all"),season=String(input.season||"all"),region=String(input.region||"all");
     const filterRows=all.filter(r=>(season==="all"||r.season===season)&&(region==="all"||r.region===region));
     const allowed=new Set(workRows(filterRows).map(r=>r.workId));
     const editorials=input.editorials;
@@ -302,200 +304,233 @@
       ct("Associazione Opera+",48,66,9,"medium",SUB);
       ct("C.F. 97925160018",48,51,8,"sans",SUB);
     });
-    // 02 - Panorama
-    page(doc,"Il quadro generale",2,p=>{
-      p.section("01 / QUADRO GENERALE","La programmazione rilevata",
-        "I numeri descrivono esclusivamente le recite pubblicate nel catalogo verificato.");
-      p.numbers([["Recite rilevate",s.counts.recite],["Teatri e sedi con recite",s.counts.venues],
-        ["Opere canoniche",s.counts.works],["Allestimenti",s.counts.stagings]],L,195,236);
-      p.text("LETTURA DEL CAMPIONE",L,437,10,"bold",BURGUNDY);
-      p.paragraph("Ogni recita è contata una sola volta. Titoli identici ma opere differenti mantengono identità canoniche separate. Le sedi sono contate solo quando presentano recite nel periodo selezionato.",
-        L,463,CW,11,19,INK,6);
-      p.rect(L,584,CW,102,PALE);
-      p.text("Un dato da interpretare, non una classifica nazionale",L+20,606,15,"display",BURGUNDY);
-      p.paragraph("L'Osservatorio misura ciò che è stato verificato e pubblicato da Atlas. Teatri monitorati, stagioni e repertorio possono avere coperture diverse: non stimiamo ciò che non è censito.",
-        L+20,638,CW-40,10,15,INK,4);
+    // All report sections below use the same filtered selection as the overview.
+    const add=(label,fn)=>page(doc,label,doc.pages.length+1,fn);
+    const members=r=>Array.isArray(r.works)?r.works:r.workId?[{id:r.workId,title:r.work,composer:r.composer}]:[];
+    const byVenue=new Map(),byRegion=new Map(),stageInfo=new Map(),stageCounts=new Map();
+    const get=(map,id,make)=>{if(!map.has(id))map.set(id,make());return map.get(id)};
+    for(const r of s.selected){
+      const v=get(byVenue,r.venueId,()=>({name:r.venue,city:r.city,n:0,works:new Set()}));v.n++;
+      const g=get(byRegion,r.region||"Non indicata",()=>({n:0,venues:new Set(),works:new Set()}));
+      g.n++;if(r.venueId)g.venues.add(r.venueId);
+      for(const w of members(r)){
+        if(!w.id)continue;
+        v.works.add(w.id);g.works.add(w.id);
+      }
+      if(r.stagingId){
+        stageInfo.set(r.stagingId,(r.title||r.work||"Programma")+" · "+(r.venue||""));
+        stageCounts.set(r.stagingId,(stageCounts.get(r.stagingId)||0)+1);
+      }
+    }
+    const venues=[...byVenue.values()].sort((a,b)=>b.n-a.n||String(a.name).localeCompare(String(b.name),"it"));
+    const regions=[...byRegion].sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0],"it"));
+    const works=s.circulation.map(w=>({...w,n:w.performances.size}))
+      .sort((a,b)=>b.n-a.n||a.title.localeCompare(b.title,"it"));
+    const reach=s.circulation;
+    // Use canonical IDs to avoid conflating homonymous works.
+    const topWorkIds=new Set(works.slice(0,10).map(w=>w.id));
+    const topN=s.selected.filter(r=>members(r).some(w=>topWorkIds.has(w.id))).length;
+    const percent=n=>n.toLocaleString("it-IT",{maximumFractionDigits:1})+"%";
+    const selectionLabel=[s.year==="all"?"Tutti gli anni":s.year,
+      s.season==="all"?"Tutte le stagioni":s.season,s.region==="all"?"Tutta Italia":s.region].join(" · ");
+    add("Sintesi",p=>{
+      p.section("SINTESI / RISULTATI","I risultati in breve",selectionLabel);
+      p.numbers([["Recite rilevate",s.counts.recite],["Sedi con recite",s.counts.venues],
+        ["Opere distinte",s.counts.works],["Allestimenti e programmi",s.counts.stagings]],L,196,236);
+      p.text("EVIDENZE DELLA SELEZIONE",L,435,11,"bold",BURGUNDY);
+      const facts=[];
+      if(regions.length)facts.push(regions[0][0]+" registra "+num(regions[0][1].n)+" recite rilevate.");
+      if(works.length)facts.push(works[0].title+" è l'opera con più recite rilevate: "+num(works[0].n)+".");
+      if(s.counts.recite&&works.length)facts.push("Le dieci opere più presenti comprendono almeno una componente nel "+
+        percent(100*topN/s.counts.recite)+" delle recite.");
+      if(s.premieres!==null)facts.push(num(s.premieres.length)+" opere della selezione hanno una prima assoluta attribuita al "+s.year+".");
+      if(!facts.length)facts.push("Nessuna recita disponibile per i filtri selezionati.");
+      let y=465;
+      for(const f of facts){p.rect(L,y+5,5,5,GOLD);y=p.paragraph(f,L+15,y,CW-15,11,17,INK,3)+15;}
+      p.rect(L,700,CW,65,PALE);
+      p.paragraph("I risultati descrivono il catalogo Atlas alla data di aggiornamento. La copertura può variare tra territori e periodi.",
+        L+13,712,CW-26,10,15,INK,3);
     });
-    // 03 - calendar months
-    page(doc,"La programmazione mensile",3,p=>{
-      p.section("02 / TEMPO","L'attività mese per mese",
-        s.year==="all"?"Somma delle recite per mese su tutte le annualità selezionate.":"Calendario civile "+s.year+", con gli altri filtri applicati.");
-      const top=235,graph=310,max=Math.max(1,...s.months),gap=8,bw=(CW-11*gap)/12;
-      p.line(L,top+graph,W-R,top+graph,BORDER,1);
-      s.months.forEach((value,i)=>{
-        const x=L+i*(bw+gap),height=(value/max)*(graph-30);
-        p.rect(x,top+graph-height,bw,height,BURGUNDY);
-        p.text(num(value),x,top+graph-height-19,9,"bold",BURGUNDY);
-        p.text(MONTHS[i],x,top+graph+10,8,"bold",INK);
-      });
-      p.rect(L,638,CW,76,IVORY);
-      p.paragraph("Un valore zero significa nessuna recita rilevata nel catalogo per quel mese e per i filtri scelti, non assenza di attività sul territorio.",
-        L+18,658,CW-36,10,16,MUTED,4);
-    });
-    // 04 - weekdays
-    page(doc,"Giorni della settimana",4,p=>{
-      p.section("03 / TEMPO","La settimana dell'opera",
-        "Come si distribuiscono le date delle rappresentazioni dal lunedì alla domenica.");
-      p.bars(DAYS.map((x,i)=>[x,s.weekdays[i]]),L,227,CW,{limit:7,step:58,labelWidth:98});
-      p.rect(L,681,CW,59,IVORY);
-      p.paragraph("I giorni sono letti dalla data locale verificata della recita. Non si ricostruiscono date o orari da un'etichetta di stagione.",
-        L+15,696,CW-30,9,14,MUTED,3);
-    });
-    // 05 - regions and diversity
-    page(doc,"Distribuzione territoriale",5,p=>{
-      p.section("04 / GEOGRAFIA","Le regioni dell'opera",
-        "Distribuzione delle recite e delle opere distinte nelle regioni presenti nel campione.");
-      p.text("RECITE PER REGIONE",L,196,11,"bold",BURGUNDY);
-      p.bars(s.regions,L,226,CW,{limit:10,step:32,labelWidth:143});
-      p.text("VARIETÀ DEL REPERTORIO",L,606,11,"bold",BURGUNDY);
-      p.paragraph("Opere canoniche differenti, indipendentemente dal numero di repliche.",L,628,CW,10,15,MUTED,2);
-      p.bars(s.varied.slice(0,3),L,666,CW,{limit:3,step:30,labelWidth:143,barColor:GOLD});
-    });
-    // 06 - cities and theatres
-    page(doc,"Città e teatri",6,p=>{
-      p.section("05 / GEOGRAFIA","Le sedi dell'attività operistica",
-        "Graduatorie basate esclusivamente sulle rappresentazioni pubblicate in Atlas.");
-      p.text("CITTÀ CON PIÙ RECITE RILEVATE",L,206,13,"bold",BURGUNDY);
-      p.bars(s.cities,L,242,CW,{limit:7,step:37,labelWidth:171});
-      p.text("TEATRI E SEDI CON PIÙ RECITE",L,553,13,"bold",BURGUNDY);
-      p.bars(s.venues,L,591,CW,{limit:5,step:32,labelWidth:177,barColor:GOLD});
-    });
-    // 07 - repertoire
-    page(doc,"Il repertorio",7,p=>{
-      p.section("06 / REPERTORIO","Opere e compositori",
-        "Il numero di rappresentazioni non è sinonimo di varietà del repertorio.");
-      p.text("OPERE CON PIÙ RECITE",L,207,13,"bold",BURGUNDY);
-      p.bars(s.works,L,245,CW,{limit:9,step:33,labelWidth:178});
-      p.text("COMPOSITORI CON PIÙ RECITE",L,577,13,"bold",BURGUNDY);
-      p.bars(s.composers,L,614,CW,{limit:5,step:32,labelWidth:178,barColor:GOLD});
-    });
-    // 08 - circulation
-    page(doc,"La circolazione delle opere",8,p=>{
-      p.section("07 / CIRCOLAZIONE","La diffusione del repertorio",
-        "Recite rilevate e numero di sedi, città e regioni differenti per ciascuna opera nel campione.");
-      const y=209;
-      p.rect(L,y,CW,33,NAVY);
-      p.text("OPERA",L+11,y+10,9,"bold",WHITE);
-      p.text("RECITE",L+224,y+10,9,"bold",WHITE);
-      p.text("SEDI",L+296,y+10,9,"bold",WHITE);
-      p.text("CITTÀ",L+360,y+10,9,"bold",WHITE);
-      p.text("REG.",L+432,y+10,9,"bold",WHITE);
-      s.circulation.slice(0,12).forEach((w,i)=>{
-        const yy=y+34+i*38;
-        if(i%2===0)p.rect(L,yy,CW,38,IVORY);
-        p.text(splitLines(w.title,205,10,1)[0]||"",L+10,yy+8,10,"bold",INK);
-        p.text(splitLines(w.composer,205,8,1)[0]||"",L+10,yy+22,8,"sans",MUTED);
-        p.text(num(w.performances.size),L+224,yy+12,10,"bold",BURGUNDY);
-        p.text(num(w.venues.size),L+296,yy+12,10,"bold",INK);
-        p.text(num(w.cities.size),L+360,yy+12,10,"bold",INK);
-        p.text(num(w.regions.size),L+432,yy+12,10,"bold",INK);
-      });
-      p.paragraph("Ogni opera è identificata dal suo ID canonico: repliche e fonti diverse nella stessa sede non aumentano la diffusione geografica.",
-        L,721,CW,9,14,MUTED,4);
-    });
-    // 09 - premieres
-    const premierePages=Math.max(1,Math.ceil((s.premieres?.length||0)/10));
-    for(let part=0;part<premierePages;part++){
-      page(doc,"Prime assolute",doc.pages.length+1,p=>{
-        p.section("08 / NUOVE OPERE","Le prime assolute",
-          "Nuove composizioni riconosciute tramite le schede editoriali con anno storico di debutto verificato.");
-        if(s.premieres===null){
-          const noYear=s.year==="all";
-          p.text(noYear?"Seleziona un singolo anno solare":"Dati editoriali non disponibili",L,221,22,"display",BURGUNDY);
-          p.paragraph(noYear?"Il report non aggrega prime assolute di secoli diversi quando il filtro Anno solare è impostato su Tutti gli anni. Seleziona un anno nell'Osservatorio e rigenera il PDF.":"Non è stato possibile verificare il feed editoriale delle prime assolute. Nessun numero è stato stimato.",
-            L,271,CW,11,18,MUTED,7);
-        }else{
-          p.text(num(s.premieres.length),L,202,50,"display",BURGUNDY);
-          p.text("Opere con prima assoluta attribuita al "+s.year,L+80,230,12,"bold",INK);
-          p.line(L,282,W-R,282,BORDER,.8);
-          const yearOnly=s.premieres.some(e=>!exactPremiere(e.history));
-          s.premieres.slice(part*10,part*10+10).forEach((e,i)=>{
-            const h=e.history,y=300+i*44;
-            p.text(splitLines(e.work.title,270,11,1)[0]||"",L,y,11,"bold",INK);
-            p.text(splitLines(e.work.composer,260,9,1)[0]||"",L,y+14,9,"sans",MUTED);
-            const place=[h.premiere_venue,h.premiere_city].filter(Boolean).join(" - ");
-            if(place)p.text(splitLines(place,CW-22,8.5,1)[0]||"",L,y+26,8.5,"sans",MUTED);
-            const when=yearOnly?String(h.premiere_year):italianDate(h.premiere_date,{premiere:true});
-            p.text(when,W-R-93,y+3,10,"bold",BURGUNDY);
-            p.line(L,y+40,W-R,y+40,BORDER,.6);
+    function chart(label,tag,title,sub,values,unit,foot=""){
+      add(label,p=>{
+        p.section(tag,title,sub);p.text(unit,L,195,11,"bold",BURGUNDY);
+        if(values.length && values[0].length>2){
+          const visible=values.slice(0,12),max=Math.max(1,...visible.map(v=>v[1])),barW=CW-282;
+          const step=Math.min(40,460/visible.length);
+          visible.forEach(([label,n,detail],i)=>{
+            const y=224+i*step;
+            p.text(splitLines(label,210,10,1)[0]||"",L,y,10,"bold",INK);
+            if(detail)p.text(splitLines(detail,210,8.5,1)[0]||"",L,y+14,8.5,"sans",MUTED);
+            p.rect(L+216,y+5,barW,15,PALE);
+            if(n)p.rect(L+216,y+5,barW*n/max,15,GOLD);
+            p.text(num(n),L+225+barW,y+6,10,"bold",INK);
           });
-          p.paragraph("Le date possono essere incomplete o future. Stagione e territorio selezionano le opere censite in Atlas, non il luogo storico della prima.",
-            L,750,CW,9,14,MUTED,3);
-        }
+        }else p.bars(values,L,225,CW,{limit:12,step:Math.min(37,440/Math.max(1,Math.min(12,values.length))),labelWidth:216,barColor:GOLD});
+        if(foot)p.paragraph(foot,L,704,CW,10,15,MUTED,5);
       });
     }
-    // 10 - stagings and rarities
-    page(doc,"Allestimenti e rarita",10,p=>{
-      p.section("09 / APPROFONDIMENTI","Allestimenti e titoli meno frequenti",
-        "La stessa opera può avere allestimenti distinti e numeri di repliche differenti.");
-      p.text("ALLESTIMENTI CON PIÙ RECITE",L,210,12,"bold",BURGUNDY);
-      p.bars(s.staging,L,243,CW,{limit:8,step:36,labelWidth:206});
-      p.text("OPERE CON 1-3 RECITE NEL CAMPIONE",L,582,12,"bold",BURGUNDY);
-      const oneThree=s.rare.slice(0,6);
-      oneThree.forEach(([name,n],i)=>{
-        const yy=621+i*25;
-        p.text(splitLines(name,390,9,1)[0]||"",L,yy,9,"sans",INK);
-        p.text(num(n),W-R-24,yy,10,"bold",BURGUNDY);
+    chart("Calendario","01 / TEMPO","L'attività mese per mese",selectionLabel,
+      MONTHS.map((m,i)=>[m,s.months[i]]),"RECITE PER MESE",
+      s.year==="all"?"I mesi sono sommati su tutte le annualità selezionate.":"I mesi derivano dalle date locali delle recite selezionate.");
+    chart("Giorni","02 / TEMPO","La settimana dell'opera",selectionLabel,
+      DAYS.map((d,i)=>[d,s.weekdays[i]]),"RECITE PER GIORNO");
+    chart("Regioni","03 / GEOGRAFIA","Le regioni dell'opera",selectionLabel,
+      regions.map(([r,g])=>[r,g.n]),"RECITE PER REGIONE","Tutte le regioni rilevate sono riportate nell'appendice B1.");
+    chart("Città","04 / GEOGRAFIA","Le città più attive",selectionLabel,s.cities,"RECITE PER CITTÀ");
+    chart("Teatri","05 / GEOGRAFIA","Le sedi più attive",selectionLabel,
+      venues.map(v=>[v.name||"Sede non indicata",v.n,v.city||""]),"RECITE PER SEDE","La directory completa è nell'appendice B.");
+    chart("Opere","06 / REPERTORIO","Le opere più rappresentate",selectionLabel,
+      works.map(w=>[w.title,w.n,w.composer||""]),"RECITE PER OPERA",
+      "Un dittico conta come una recita complessiva e compare nel conteggio di entrambe le opere.");
+    chart("Compositori","07 / REPERTORIO","I compositori più presenti",selectionLabel,
+      s.composers,"RECITE PER COMPOSITORE");
+    chart("Circolazione","08 / CIRCOLAZIONE","Le opere più diffuse",selectionLabel,
+      reach.map(w=>[w.title,w.venues.size,w.composer||""]),"SEDI DISTINTE PER OPERA",
+      "I valori completi di recite, sedi, città e regioni sono nell'appendice A.");
+    add("Diversità regionale",p=>{
+      p.section("09 / REPERTORIO","Il repertorio per regione",selectionLabel);
+      p.rect(L,195,CW,30,NAVY);
+      for(const [label,x] of [["REGIONE",9],["OPERE DISTINTE",230],["RECITE",380]])p.text(label,L+x,204,9,"bold",WHITE);
+      regions.forEach(([r,g],i)=>{
+        const y=225+i*24;if(i%2===0)p.rect(L,y,CW,24,IVORY);
+        p.text(r,L+9,y+6,10,"bold",INK);p.text(num(g.works.size),L+230,y+6,10,"bold",BURGUNDY);
+        p.text(num(g.n),L+380,y+6,10,"bold",BURGUNDY);
       });
-      if(!oneThree.length)p.text("Nessun titolo in questa classe.",L,631,10,"sans",MUTED);
+      if(!regions.length)p.text("Nessuna regione nella selezione.",L,240,10,"sans",MUTED);
     });
-    // 11 - methodology
-    page(doc,"Metodologia e fonti",11,p=>{
-      p.section("10 / METODOLOGIA","Come leggere il rapporto",
-        "Definizioni e limiti indispensabili per un utilizzo corretto dei risultati.");
-      const blocks=[
-        ["Fonte dei dati","Catalogo pubblico Opera+ Atlas. I quattro canali canonici contengono opere, sedi, allestimenti e recite verificate. Le prime assolute derivano dal distinto feed editoriale pubblico."],
-        ["Identità e conteggi","Una recita viene contata una sola volta; le fonti multiple di un medesimo evento non costituiscono recite aggiuntive. Le opere sono distinte per ID canonico, non soltanto per titolo."],
-        ["Anno solare e stagione","L'anno solare delle recite è ricavato dalle date verificate, la stagione è quella riportata per l'allestimento. I due filtri sono indipendenti e combinabili."],
-        ["Prime assolute","L'anno di prima assoluta è un dato storico dell'opera. Una nuova produzione di un titolo preesistente non viene contata come nuova opera. Le date future e quelle non specificate non sono trattate come eventi già avvenuti."],
-        ["Copertura","I dati non rappresentano necessariamente tutte le attività operistiche italiane. Non si formulano stime di pubblico, incassi o percentuali di copertura nazionale; un valore zero significa soltanto zero recite rilevate nel campione."],
-        ["Aggiornamento e riproducibilità","Versione catalogo: "+italianDate(s.reviewedOn)+". Anno: "+s.year+", stagione: "+s.season+", territorio: "+s.region+". Le classifiche sono ricalcolate a partire da questa selezione."],
-      ];
-      let y=209;
-      for(const [heading,body] of blocks){
-        p.text(heading,L,y,12,"bold",BURGUNDY);
-        y=p.paragraph(body,L,y+22,CW,9.5,14,INK,4)+19;
+    add("Diversità",p=>{
+      p.section("10 / REPERTORIO","Diversità e concentrazione",selectionLabel);
+      p.text(s.counts.recite?percent(100*topN/s.counts.recite):"-",L,204,36,"display",BURGUNDY);
+      p.paragraph("delle recite comprende almeno una delle dieci opere più presenti.",L,257,CW,12,18,INK,3);
+      p.text("OPERE CON POCHE RECITE",L,340,11,"bold",BURGUNDY);
+      p.bars([["1 recita",works.filter(w=>w.n===1).length],["2 recite",works.filter(w=>w.n===2).length],
+        ["3 recite",works.filter(w=>w.n===3).length],["4 o più",works.filter(w=>w.n>=4).length]],
+        L,372,CW,{limit:4,step:42,labelWidth:145});
+      p.paragraph("Ogni opera è contata una volta nella classe corrispondente al numero di recite.",L,605,CW,10,16,MUTED,5);
+    });
+    chart("Allestimenti","11 / PRODUZIONI","Gli allestimenti più presenti",selectionLabel,
+      [...stageCounts].map(([id,n])=>[stageInfo.get(id)||id,n]).sort((a,b)=>b[1]-a[1]),
+      "RECITE PER ALLESTIMENTO");
+    chart("Titoli meno frequenti","12 / REPERTORIO","I titoli meno frequenti",selectionLabel,
+      works.filter(w=>w.n<=3).sort((a,b)=>a.n-b.n||a.title.localeCompare(b.title,"it"))
+        .map(w=>[w.title,w.n,w.composer||""]),"RECITE PER OPERA",
+      "La frequenza si riferisce ai filtri del rapporto.");
+    const premierePages=Math.max(1,Math.ceil((s.premieres?.length||0)/10));
+    for(let part=0;part<premierePages;part++)add("Prime assolute",p=>{
+      p.section("13 / PRIME ASSOLUTE","Le prime assolute","Anno storico di debutto dalle schede editoriali Atlas.");
+      if(s.premieres===null){
+        p.text(s.year==="all"?"Seleziona un singolo anno solare":"Dati editoriali non disponibili",L,221,22,"display",BURGUNDY);return;
       }
-      p.line(L,721,W-R,721,BORDER,.8);
-      p.text("opera.plus/atlas   |   opera.plus/osservatorio",L,736,10,"bold",BURGUNDY);
+      p.text(num(s.premieres.length),L,195,38,"display",BURGUNDY);
+      p.text("OPERE CON PRIMA ASSOLUTA NEL "+s.year,L+65,217,10,"bold",BURGUNDY);
+      const yearOnly=s.premieres.some(e=>!exactPremiere(e.history));
+      s.premieres.slice(part*10,part*10+10).forEach((e,i)=>{
+        const h=e.history,y=280+i*45;
+        p.text(splitLines(e.work.title,260,10,1)[0]||"",L,y,10,"bold",INK);
+        p.text(splitLines(e.work.composer,260,8,1)[0]||"",L,y+13,8,"sans",MUTED);
+        p.text(splitLines([h.premiere_venue,h.premiere_city].filter(Boolean).join(" - "),CW-20,8,1)[0]||"",L,y+24,8,"sans",MUTED);
+        p.text(yearOnly?String(h.premiere_year):italianDate(h.premiere_date,{premiere:true}),W-R-93,y+3,10,"bold",BURGUNDY);
+        p.line(L,y+39,W-R,y+39,BORDER,.6);
+      });
+      p.paragraph("Stagione e territorio selezionano la presenza dell'opera nel catalogo, senza attribuire la prima a quel territorio.",L,748,CW,9,14,MUTED,3);
     });
-    // The directory is independent of performance publication. Count only
-    // explicit canonical links, and never infer identity from a theatre name.
-    const directory=s.directory?.filter(v=>v && v.id && v.name &&
-      (s.region==="all"||v.region===s.region))
+    // Compare only years in the selected sample, excluding the incomplete 2025 series.
+    const annual=countBy(s.selected.filter(r=>Number(r.year||r.date?.slice(0,4))>=2026),
+      r=>String(r.year||r.date?.slice(0,4))).sort((a,b)=>a[0].localeCompare(b[0]));
+    if(s.year==="all" && annual.length>1){
+      chart("Confronto storico","14 / EVOLUZIONE","Il confronto nel tempo",selectionLabel,
+        annual,"RECITE PER ANNO","Il confronto risente della copertura del catalogo e dei nuovi annunci. Il 2025 è escluso per insufficienza dei dati.");
+    }
+    add("Metodo",p=>{
+      p.section("METODO / 1","Metodo e perimetro",selectionLabel);
+      let y=195;
+      for(const [h,b] of [
+        ["Fonte","Catalogo pubblico Opera+ Atlas, revisione "+italianDate(s.reviewedOn)+"."],
+        ["Unità di analisi","Ogni ID recita è contato una volta. Sono escluse le recite annullate o rinviate."],
+        ["Opere e compositori","Le opere sono distinte per ID canonico. Un programma composto contribuisce a ciascuna opera collegata. Un compositore è contato una volta per recita."],
+        ["Territorio","Sedi per ID, città per coppia regione/comune. Si usa la localizzazione pubblicata per la recita."],
+        ["Prime assolute","L'anno storico proviene dalla scheda editoriale dell'opera."],
+        ["Copertura","Il censimento delle sedi e la programmazione acquisita hanno perimetri distinti. Zero indica nessuna recita rilevata nei filtri."]
+      ]){p.text(h,L,y,12,"bold",BURGUNDY);y=p.paragraph(b,L,y+21,CW,10,15,INK,5)+18;}
+    });
+    add("Riproducibilità",p=>{
+      p.section("METODO / 2","Come ripetere la ricerca",selectionLabel);
+      let y=195;
+      for(const [h,b] of [
+        ["Aprire Esplora","https://opera.plus/osservatorio/esplora/"],
+        ["Impostare i filtri","Anno solare: "+(s.year==="all"?"tutti":s.year)+". Stagione: "+(s.season==="all"?"tutte":s.season)+
+          ". Territorio: "+(s.region==="all"?"tutta Italia":s.region)+"."],
+        ["Riprodurre le analisi","Scegliere il raggruppamento per mese, regione, città, teatro, opera o compositore. Per la circolazione confrontare il numero di sedi distinte per opera."],
+        ["Prime assolute","Nella panoramica selezionare un singolo anno solare. L'anno storico proviene dalla scheda editoriale dell'opera."],
+        ["Data del rapporto","Catalogo revisionato il "+italianDate(s.reviewedOn)+". Esplora interroga il catalogo aggiornato e i risultati possono cambiare."],
+        ["Formula di concentrazione","Recite che comprendono almeno una delle dieci opere più presenti, divise per il totale delle recite selezionate, moltiplicate per 100."]
+      ]){p.text(h,L,y,12,"bold",BURGUNDY);y=p.paragraph(b,L,y+21,CW,10,15,INK,6)+19;}
+    });
+    function table(label,tag,title,sub,headers,data,draw,step=32,per=16){
+      for(let off=0;off<data.length;off+=per)add(label,p=>{
+        p.section(tag,title,sub);p.rect(L,202,CW,30,NAVY);
+        for(const [name,x] of headers)p.text(name,L+x,211,8.5,"bold",WHITE);
+        data.slice(off,off+per).forEach((v,i)=>{
+          const y=232+i*step;if(i%2===0)p.rect(L,y,CW,step,IVORY);draw(p,v,y);
+        });
+        p.text("Righe "+num(off+1)+"-"+num(Math.min(off+per,data.length))+" di "+num(data.length),L,756,9,"sans",MUTED);
+      });
+    }
+    table("Appendice opere","APPENDICE A","Le opere nel dettaglio","Tutte le opere della selezione, ordinate per recite.",
+      [["OPERA / COMPOSITORE",9],["RECITE",235],["SEDI",300],["CITTÀ",355],["REGIONI",420]],
+      works,(p,w,y)=>{
+        p.text(splitLines(w.title,215,9.5,1)[0]||"",L+9,y+3,9.5,"bold",INK);
+        p.text(splitLines(w.composer||"Non indicato",215,8,1)[0]||"",L+9,y+17,8,"sans",MUTED);
+        [w.n,w.venues.size,w.cities.size,w.regions.size].forEach((v,i)=>p.text(num(v),L+[235,300,355,420][i],y+9,10,"bold",BURGUNDY));
+      });
+    table("Appendice regioni","APPENDICE B1","Tutte le regioni rilevate","Recite, opere distinte e teatri con recite per regione.",
+      [["REGIONE",9],["RECITE",235],["OPERE",320],["TEATRI",410]],regions,(p,[r,g],y)=>{
+        p.text(r,L+9,y+8,10,"bold",INK);
+        [g.n,g.works.size,g.venues.size].forEach((v,i)=>p.text(num(v),L+[235,320,410][i],y+8,10,"bold",BURGUNDY));
+      },30,17);
+    const directory=s.directory?.filter(v=>v&&v.id&&v.name&&(s.region==="all"||v.region===s.region))
       .sort((a,b)=>String(a.region||"").localeCompare(String(b.region||""),"it")||
         String(a.city||"").localeCompare(String(b.city||""),"it")||a.name.localeCompare(b.name,"it"));
     if(directory?.length){
-      const counts=new Map();
-      for(const row of s.selected)counts.set(row.venueId,(counts.get(row.venueId)||0)+1);
-      const perPage=23;
-      for(let offset=0;offset<directory.length;offset+=perPage){
-        const index=doc.pages.length+1;
-        page(doc,"Copertura territoriale",index,p=>{
-          p.section("11 / COPERTURA","Teatri censiti",
-            "Directory nazionale"+(s.region==="all"?"":" - "+s.region)+". Le recite si riferiscono ai filtri del rapporto.");
-          p.text("SEDE / LOCALITÀ",L,194,10,"bold",BURGUNDY);
-          p.text("RECITE",W-R-47,194,10,"bold",BURGUNDY);
-          directory.slice(offset,offset+perPage).forEach((v,i)=>{
-            const y=215+i*22;
-            p.text(splitLines(v.name,CW-78,9,1)[0]||"",L,y,9,"bold",INK);
-            p.text(splitLines([v.city,v.region].filter(Boolean).join(" - "),CW-78,8,1)[0]||"",L,y+11,8,"sans",MUTED);
-            const linked=Boolean(v.canonical_venue_id);
-            p.text(linked?num(counts.get(v.canonical_venue_id)||0):"-",W-R-40,y+3,9,"bold",BURGUNDY);
-          });
-          p.paragraph("Directory aggiornata al "+italianDate(s.directoryReviewedOn)+
-            ". Il trattino indica assenza di collegamento canonico. Zero indica nessuna recita pubblicata nei filtri, non assenza di attività. Il censimento non certifica il monitoraggio completo.",
-            L,736,CW,8.5,13,MUTED,4);
-        });
+      const pages=[];let entries=[],used=0;
+      for(const v of directory){
+        const lines=splitLines(v.name,315,9.5,2),height=lines.length>1?38:27;
+        if(used+height>500&&entries.length){pages.push(entries);entries=[];used=0;}
+        entries.push({v,lines,height});used+=height;
       }
-    }else{
-      page(doc,"Copertura territoriale",doc.pages.length+1,p=>{
-        p.section("11 / COPERTURA","Teatri censiti",
-          s.directory===null?"Directory non disponibile al momento della generazione.":"Nessuna sede nella directory per il territorio selezionato.");
-        p.paragraph("La directory delle sedi è distinta dal catalogo delle recite. Non è possibile dedurre la copertura nazionale dal solo numero di sedi con recite.",
-          L,210,CW,11,17,MUTED,5);
+      if(entries.length)pages.push(entries);
+      let offset=0;
+      for(const items of pages){
+        add("Appendice territorio",p=>{
+          p.section("APPENDICE B","Regioni e teatri censiti","Recite e opere distinte per teatro, secondo i filtri del rapporto.");
+          p.rect(L,202,CW,30,NAVY);
+          for(const [name,x] of [["TEATRO / LOCALITÀ",9],["RECITE",335],["OPERE DISTINTE",398]])p.text(name,L+x,211,8.5,"bold",WHITE);
+          let y=232;
+          items.forEach(({v,lines,height},i)=>{
+            if(i%2===0)p.rect(L,y,CW,height,IVORY);
+            lines.forEach((line,j)=>p.text(line,L+9,y+3+j*11,9.5,"bold",INK));
+            p.text(splitLines([v.city,v.region].filter(Boolean).join(" - "),315,8,1)[0]||"",L+9,y+3+lines.length*11,8,"sans",MUTED);
+            const linked=Boolean(v.canonical_venue_id),info=byVenue.get(v.canonical_venue_id);
+            p.text(linked?num(info?.n||0):"-",L+335,y+6,10,"bold",BURGUNDY);
+            p.text(linked?num(info?.works.size||0):"-",L+398,y+6,10,"bold",BURGUNDY);y+=height;
+          });
+          p.text("Righe "+num(offset+1)+"-"+num(offset+items.length)+" di "+num(directory.length),L,756,9,"sans",MUTED);
+        });offset+=items.length;
+      }
+    }else add("Appendice territorio",p=>{
+      p.section("APPENDICE B","Regioni e teatri censiti",s.directory===null?
+        "Directory delle sedi non disponibile.":"Nessuna sede nella directory per il territorio selezionato.");
+    });
+    const yearOnlyPremieres=s.premieres?.some(e=>!exactPremiere(e.history));
+    if(s.premieres!==null)table("Appendice prime","APPENDICE C","Prime assolute documentate",
+      "Dati storici dalle schede editoriali Atlas.",
+      [["OPERA / COMPOSITORE",9],["PRIMA / LUOGO",260]],s.premieres,(p,e,y)=>{
+        const h=e.history;
+        p.text(splitLines(e.work.title,245,9.5,1)[0]||"",L+9,y+3,9.5,"bold",INK);
+        p.text(splitLines(e.work.composer||"Non indicato",245,8,1)[0]||"",L+9,y+17,8,"sans",MUTED);
+        p.text(!yearOnlyPremieres&&exactPremiere(h)?italianDate(h.premiere_date,{premiere:true}):String(h.premiere_year),L+260,y+3,9.5,"bold",BURGUNDY);
+        p.text(splitLines([h.premiere_venue,h.premiere_city].filter(Boolean).join(" - ")||"Luogo non indicato",225,8,1)[0]||"",L+260,y+17,8,"sans",MUTED);
       });
-    }
     return doc.binary();
   }
   async function create(input){
