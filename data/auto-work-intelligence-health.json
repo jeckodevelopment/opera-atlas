@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T01:16:11+00:00",
+  "checked_at": "2026-12-20T15:28:44+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
@@ -197,6 +197,13 @@
       "work_id": "oa-w-000046",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/"
+    },
+    {
+      "candidate_id": "oa-index-07813209b8d6a404a717",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000031",
+      "source_key": "pordenone-verdi-rolling",
+      "official_url": "https://teatroverdipordenone.it/spettacolo/norma/"
     },
     {
       "candidate_id": "oa-index-08102433798cc6aa1215",
@@ -729,6 +736,13 @@
       "work_id": "oa-w-000104",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini"
+    },
+    {
+      "candidate_id": "oa-index-6131d194c478da9d5862",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000031",
+      "source_key": "pinerolo-incontro-rolling",
+      "official_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma"
     },
     {
       "candidate_id": "oa-index-6270274da7ef189d5bec",
@@ -1319,6 +1333,13 @@
       "official_url": "https://www.liricocagliari.it/evento/alcina/"
     },
     {
+      "candidate_id": "oa-index-a608a0b69b7ba14b5d44",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000160",
+      "source_key": "taranto-opera-rolling",
+      "official_url": "https://www.tarantoperafestival.it/la-molinara/"
+    },
+    {
       "candidate_id": "oa-index-a6cead48df9475df119e",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -1415,6 +1436,13 @@
       "work_id": "oa-w-000025",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-b21f2e96cea599665d83",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "taranto-opera-rolling",
+      "official_url": "https://www.tarantoperafestival.it/rigoletto/"
     },
     {
       "candidate_id": "oa-index-b2a88f78e60bd3f79d16",
@@ -1648,6 +1676,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/tancredi/"
     },
     {
+      "candidate_id": "oa-index-d2ef656825ce4e763a57",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000073",
+      "source_key": "pinerolo-incontro-rolling",
+      "official_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-02-13-l-elisir-d-amore"
+    },
+    {
       "candidate_id": "oa-index-d54e9b021b5167cfb735",
       "status": "already_catalogued",
       "work_id": "oa-w-000082",
@@ -1723,6 +1758,13 @@
       "work_id": "oa-w-000024",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/la-boheme/"
+    },
+    {
+      "candidate_id": "oa-index-db8eddac5919252bf728",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "pordenone-verdi-rolling",
+      "official_url": "https://teatroverdipordenone.it/spettacolo/aida/"
     },
     {
       "candidate_id": "oa-index-dc6e8ff3bddba01de089",
