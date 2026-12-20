@@ -5,6 +5,8 @@ No scheduling, no recursive crawling, no storage of copyrighted HTML by default.
 from __future__ import annotations
 
 import hashlib
+import socket
+import ssl
 import sqlite3
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
@@ -26,9 +28,11 @@ class AccessDenied(ValueError):
 
 
 class FetchUnavailable(RuntimeError):
-    def __init__(self, message: str, *, status_code: int | None = None):
+    def __init__(self, message: str, *, status_code: int | None = None,
+                 category: str | None = None):
         super().__init__(message)
         self.status_code = status_code
+        self.category = category
 
 
 @dataclass(frozen=True)
@@ -37,6 +41,18 @@ class FetchResult:
     html: str
     sha256: str
     byte_count: int
+
+
+def _network_failure_category(exc: BaseException) -> str:
+    """Return a bounded diagnostic without exposing URLs or remote messages."""
+    cause = exc.reason if isinstance(exc, URLError) else exc
+    if isinstance(cause, socket.gaierror):
+        return "dns_error"
+    if isinstance(cause, (TimeoutError, socket.timeout)):
+        return "timeout"
+    if isinstance(cause, ssl.SSLError):
+        return "tls_error"
+    return "connection_error"
 
 
 class _NoRedirects(HTTPRedirectHandler):
@@ -115,25 +131,27 @@ def fetch_official_html(
                 # marking the source scan successful.
                 if response.status not in (200, 202):
                     raise FetchUnavailable("unexpected HTTP status",
-                                           status_code=response.status)
+                                           status_code=response.status, category="http_status")
                 content_type = response.headers.get("Content-Type", "").lower()
                 if "text/html" not in content_type:
                     raise FetchUnavailable("not an HTML page",
                                            status_code=(response.status
                                                         if response.status != 200
-                                                        else None))
+                                                        else None), category="non_html")
                 body = response.read(max_bytes + 1)
                 if len(body) > max_bytes:
-                    raise FetchUnavailable("HTML response too large")
+                    raise FetchUnavailable("HTML response too large", category="response_too_large")
             break
         except HTTPError as exc:
             if attempt == 0 and 500 <= exc.code <= 599:
                 continue
-            raise FetchUnavailable("page unavailable", status_code=exc.code) from exc
+            raise FetchUnavailable("page unavailable", status_code=exc.code,
+                                   category="http_status") from exc
         except (URLError, OSError, TimeoutError) as exc:
             if attempt == 0:
                 continue
-            raise FetchUnavailable("page unavailable") from exc
+            raise FetchUnavailable("page unavailable",
+                                   category=_network_failure_category(exc)) from exc
     return FetchResult(url, body.decode("utf-8", errors="replace"),
                        hashlib.sha256(body).hexdigest(), len(body))
 
