@@ -12751,6 +12751,74 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000442",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Petrarca",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/arezzo/teatro-petrarca/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000443",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Casa della Musica",
+      "title": "Così fan tutte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/arezzo/casa-della-musica/cosi-fan-tutte/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000444",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Cineteatro Comunale Gerardo Guerrieri",
+      "title": "Don Pasquale",
+      "type": "production",
+      "url": "https://opera.plus/atlas/matera/cineteatro-comunale-gerardo-guerrieri/don-pasquale/",
+      "work_ids": [
+        "oa-w-000090"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000445",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Anfiteatro Romano di Luni",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/luni/anfiteatro-romano-di-luni/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13809,6 +13877,50 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000100",
+      "image": null,
+      "subtitle": "Arezzo",
+      "title": "Teatro Petrarca",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/arezzo/teatro-petrarca/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000101",
+      "image": null,
+      "subtitle": "Arezzo",
+      "title": "Casa della Musica",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/arezzo/casa-della-musica/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000102",
+      "image": null,
+      "subtitle": "Matera",
+      "title": "Cineteatro Comunale Gerardo Guerrieri",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/matera/cineteatro-comunale-gerardo-guerrieri/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000103",
+      "image": null,
+      "subtitle": "Luni",
+      "title": "Anfiteatro Romano di Luni",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/luni/anfiteatro-romano-di-luni/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13840,5 +13952,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "3e22771f2c6c973f33871e80e12c06feeafc2c23"
+  "source_revision": "6ce9ff4eb58dcc84679def7b2c114d18aaafc1a6"
 }
