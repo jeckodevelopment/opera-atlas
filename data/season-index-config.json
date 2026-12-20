@@ -799,6 +799,20 @@
       "official_url": "https://www.comune.luni.sp.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "arezzo-camu-rolling-opera",
+      "url": "https://www.fondazioneguidodarezzo.com/luogo/casa-della-musica/",
+      "official_url": "https://www.fondazioneguidodarezzo.com/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "matera-guerrieri-rolling-opera",
+      "url": "https://www.basilicataturistica.it/luoghi/cineteatro-comunale-g-guerrieri/",
+      "official_url": "https://www.basilicataturistica.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

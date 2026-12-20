@@ -457,6 +457,14 @@
     "luni-anfiteatro-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "arezzo-camu-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "matera-guerrieri-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

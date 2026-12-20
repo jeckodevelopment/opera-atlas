@@ -173,6 +173,7 @@ class NationalIndexTests(unittest.TestCase):
             "rho-rolling-opera", "regio-torino-rolling-opera",
             "camogli-spazio-musica-rolling",
             "arezzo-petrarca-rolling-opera", "luni-anfiteatro-rolling-opera",
+            "arezzo-camu-rolling-opera", "matera-guerrieri-rolling-opera",
             "pordenone-verdi-rolling", "udine-nuovo-rolling",
             "taranto-opera-rolling", "pinerolo-incontro-rolling",
             "rete-marche-rolling-fano", "rete-marche-rolling-fermo",
