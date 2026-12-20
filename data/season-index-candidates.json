@@ -405,7 +405,7 @@
       "id": "oa-index-12c1955de203d1c71ae5",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/gloria-il-musical/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -429,7 +429,7 @@
       "id": "oa-index-144d06e2c8c8b9fa8918",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/la-vera-storia-di-topo-gigio-il-musical/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -605,7 +605,7 @@
       "id": "oa-index-1d3d6b609ea6c89ad081",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/i-fratelli-de-filippo/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -1221,7 +1221,7 @@
       "id": "oa-index-3a2e66c2b4478310424a",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/vasame-lamore-e-rivoluzionario/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -1237,7 +1237,7 @@
       "id": "oa-index-3aacc865a94e27a98e04",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/benvenuti-in-casa-esposito/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -2045,7 +2045,7 @@
       "id": "oa-index-63edabfa274c26d9cdd1",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/il-sindaco-del-rione-sanita-cilea-2027/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -2637,7 +2637,7 @@
       "id": "oa-index-854187ec051cdbbc11a6",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/fiat-voluntas-dei/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -2661,7 +2661,7 @@
       "id": "oa-index-85d61cb889bda7a15fe1",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/aggiungi-un-posto-a-tavola-cilea-2027/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -3637,7 +3637,7 @@
       "id": "oa-index-adc0f522303ff9b31350",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/la-grande-opera-in-jazz/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
@@ -4597,7 +4597,7 @@
       "id": "oa-index-dea27a76e1345cc923a9",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/deledda-cenere-e-le-canzoni-della-rivoluzione-silenziosa/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
     },
