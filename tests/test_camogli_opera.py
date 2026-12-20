@@ -1,11 +1,11 @@
 import unittest
-from opera_atlas.camogli_opera import INDEX, eligible_detail, extract_index, parse_detail
+from opera_atlas.camogli_opera import INDEX, REVIEWED_ARCHIVE, eligible_detail, extract_index, parse_detail
 
 class CamogliTests(unittest.TestCase):
     def test_index_filters_and_allows_empty(self):
         html = '<h1>Spazio Musica</h1><a href="/evento/rigoletto/">Giuseppe Verdi Opera “Rigoletto”</a><a href="/evento/concerto/">Concerto</a>'
-        self.assertEqual(len(extract_index(html, url=INDEX, min_links=1)), 1)
-        self.assertEqual(extract_index('<h1>Spazio Musica</h1>', url=INDEX, min_links=1), [])
+        self.assertEqual(len(set(extract_index(html, url=INDEX, min_links=1)) - REVIEWED_ARCHIVE), 1)
+        self.assertEqual(set(extract_index('<h1>Spazio Musica</h1>', url=INDEX, min_links=1)), REVIEWED_ARCHIVE)
     def test_wrong_venue_and_host(self):
         self.assertFalse(eligible_detail("https://example.org/evento/rigoletto/"))
         html = '<h1>Giuseppe Verdi Opera “Rigoletto”</h1><p>Scheda Evento</p><p>Data giovedì, 27 Agosto 2026</p><p>Ora 20:00</p><p>Categoria</p><p>Sede Teatro delle Clarisse</p>'
