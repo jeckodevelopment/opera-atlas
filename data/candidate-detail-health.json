@@ -1,27 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T23:01:58+00:00",
+  "checked_at": "2026-12-20T23:06:35+00:00",
   "scope": "national",
-  "attempted": 23,
+  "attempted": 13,
   "outcomes": [
-    {
-      "candidate_id": "oa-index-adc0f522303ff9b31350",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-d2cc1a884dd7f13f0814",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
     {
       "candidate_id": "oa-index-f2a4bd394e6b815cddc2",
       "outcome": "unavailable_or_unstructured",
@@ -32,38 +14,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-aab7c108691561ecda7e",
+      "candidate_id": "oa-index-d2cc1a884dd7f13f0814",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b84d2dbcbda4b1c5ed7c",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-ba7a0db380e0059c257e",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-dea27a76e1345cc923a9",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
       ],
       "rows": 0
     },
@@ -86,56 +41,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-12c1955de203d1c71ae5",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-144d06e2c8c8b9fa8918",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera genre missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1d3d6b609ea6c89ad081",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera genre missing"
-      ],
-      "rows": 0
-    },
-    {
       "candidate_id": "oa-index-371d39963c7ca57bf2cd",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-3a2e66c2b4478310424a",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera genre missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-3aacc865a94e27a98e04",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
       ],
       "rows": 0
     },
@@ -176,34 +86,34 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-63edabfa274c26d9cdd1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-854187ec051cdbbc11a6",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-85d61cb889bda7a15fe1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Cilea opera credit missing or ambiguous"
-      ],
-      "rows": 0
-    },
-    {
       "candidate_id": "oa-index-8bd099b7b6a0dff350e6",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-aab7c108691561ecda7e",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-b84d2dbcbda4b1c5ed7c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-ba7a0db380e0059c257e",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
