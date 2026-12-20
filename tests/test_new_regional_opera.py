@@ -20,7 +20,7 @@ class RegionalOperaTests(unittest.TestCase):
             self.assertEqual(config[key]["url"], url)
             self.assertEqual(VENUE_BY_SOURCE[key], (city, venues[0]))
             self.assertEqual(INDEX_VENUES[key], (city+"|"+venues[0],))
-        self.assertEqual(config[FIDENTE]["access_status"], "pending")
+        self.assertEqual(config[FIDENTE]["access_status"], "approved")
         self.assertEqual(config[CSA]["access_status"], "pending")
         self.assertEqual(config[ZANDONAI]["access_status"], "approved")
 
