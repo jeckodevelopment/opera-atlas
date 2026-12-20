@@ -5,10 +5,10 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 18,
+    "candidates_checked": 3,
     "candidates_without_facts": 0,
-    "facts_examined": 53,
-    "facts_resolved": 53,
+    "facts_examined": 3,
+    "facts_resolved": 3,
     "translated_facts_resolved": 0,
     "unmatched_facts": 0,
     "unmatched_groups": 0
