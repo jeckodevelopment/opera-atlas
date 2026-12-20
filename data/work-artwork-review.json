@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-20T00:23:38+00:00",
+      "checked_at": "2026-12-20T00:38:13+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -32,7 +32,7 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-20T00:23:42+00:00",
+      "checked_at": "2026-12-20T00:38:20+00:00",
       "composer": "Alessandro Meacci",
       "status": "no_commons_match",
       "title": "La serva ladrona",
@@ -40,9 +40,10 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-20T00:23:41+00:00",
+      "checked_at": "2026-12-20T00:38:13+00:00",
       "composer": "Paolo Coggiola",
-      "status": "no_commons_match",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "Caruso & the Girl",
       "work_id": "oa-w-000165"
     }
