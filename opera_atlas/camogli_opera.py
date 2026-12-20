@@ -4,7 +4,8 @@ from html.parser import HTMLParser
 import re
 from urllib.parse import urljoin, urlsplit
 
-INDEX = "https://www.teatrosocialecamogli.it/programma-stagione/spazio-musica/"
+INDEX = "https://www.teatrosocialecamogli.it/programma-stagione/"
+SPAZIO_MUSICA = INDEX + "spazio-musica/"
 VENUE = "Teatro Sociale di Camogli"
 # Public opera tickets for the 2026 Spazio Musica season.
 REVIEWED_ARCHIVE = frozenset(
@@ -49,18 +50,24 @@ class Links(HTMLParser):
             self.anchor = None
 
 def extract_index(html, *, url, min_links):
-    if url != INDEX:
+    if url not in (INDEX, SPAZIO_MUSICA):
         raise ValueError("unapproved Camogli index")
     parser = Links()
     parser.feed(html)
-    if "Spazio Musica" not in (parser.heading or ""):
+    if (parser.heading or "").strip() not in ("Stagione", "Spazio Musica"):
         raise ValueError("Camogli programme heading missing")
     # Mixed programmes may contain no operas. Only explicitly credited
     # opera cards become candidates; every detail must verify its venue.
     links = set()
     for href, label in parser.links:
         target = urljoin(url, href)
-        if eligible_detail(target) and CREDIT.fullmatch(" ".join(label.split())):
+        label = " ".join(label.split())
+        # Mixed seasons also publish plain titles. Discover those leads and
+        # require independent opera credits and venue evidence on the detail.
+        if (eligible_detail(target) and label
+            and label.casefold() not in {"dettagli eventoscorpi di più", "scopri di più"}
+            and not label.casefold().startswith("dettagli evento")
+            and not re.search(r"(?i)\b(?:musical|concerto|capodanno|cabaret|laboratorio|bambini)\b", label)):
             links.add(target)
     # Official archived tickets verified individually on the theatre site.
     links.update(REVIEWED_ARCHIVE)
@@ -72,12 +79,16 @@ def parse_detail(html, *, url, registry):
     parser = Links()
     parser.feed(html)
     match = CREDIT.fullmatch(" ".join((parser.heading or "").split()))
-    if not match:
-        raise ValueError("explicit opera and composer heading missing")
     from opera_atlas.national_detail_parser import clean
-    from opera_atlas.credited_work import identity
-    title, composer = identity(match[2], match[1], registry)
+    from opera_atlas.credited_work import identity, composer_credit
     visible = clean(html)
+    if match:
+        title, composer = identity(match[2], match[1], registry)
+    else:
+        heading = " ".join((parser.heading or "").split())
+        if not re.search(r"(?i)\b(?:opera lirica|opera in |dramma lirico|melodramma)\b", visible):
+            raise ValueError("explicit opera classification missing")
+        title, composer = identity(heading, composer_credit(visible, title=heading), registry)
     if re.search(r"(?i)\b(?:annullat[oa]|rinviat[oa]|cancellat[oa]|prova generale|scuole)\b", visible):
         raise ValueError("cancelled or restricted event")
     matches = list(DAY.finditer(visible))

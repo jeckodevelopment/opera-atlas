@@ -171,6 +171,8 @@ class NationalIndexTests(unittest.TestCase):
             "pime-milano-rolling-opera", "lirico-gaber-milano-rolling-opera",
             "rho-rolling-opera", "regio-torino-rolling-opera",
             "camogli-spazio-musica-rolling",
+            "pordenone-verdi-rolling", "udine-nuovo-rolling",
+            "taranto-opera-rolling", "pinerolo-incontro-rolling",
             "rete-marche-rolling-fano", "rete-marche-rolling-fermo",
             "rete-marche-rolling-ascoli",
             "mantova-sociale-rolling-opera",

@@ -409,6 +409,22 @@
     "camogli-spazio-musica-rolling": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "pordenone-verdi-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "udine-nuovo-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "taranto-opera-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "pinerolo-incontro-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

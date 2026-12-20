@@ -165,6 +165,10 @@ def known_arena_edition_work(slug:str,registry:dict)->dict|None:
     return matches[0] if len(matches)==1 else None
 
 def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->list[dict]:
+    from opera_atlas.national_rolling_venues import SOURCES as national, parse_detail
+    if source_key in national:
+        return [{**row,"starts_at":official_local_time(row["date"],row["starts_at"])}
+                for row in parse_detail(html,key=source_key,url=url,registry=registry)]
     """Fallback only for unambiguous canonical title+composer and verified HTML.
 
     Never infer metadata for a newly discovered work from a URL slug alone.
@@ -2002,6 +2006,24 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     ):
                         credits = [{"title": c[0], "composer": c[1]} for c in components]
                         heading = " / ".join(c["title"] + " di " + c["composer"] for c in credits)
+                        retained[item["id"]] = {
+                            "candidate_id": item["id"], "source_key": item["source_key"],
+                            "source_url": item["official_url"], "content_sha256": page.sha256,
+                            "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "status": "needs_program_review", "program_heading": heading,
+                            "program_components": credits,
+                            "program_heading_source_url": item["official_url"], "event_facts": facts}
+                        health.append({"candidate_id": item["id"], "outcome": "verified_composite_program",
+                                       "rows": len(facts)})
+                        continue
+                if item["source_key"] == "pinerolo-incontro-rolling":
+                    # The adapter emits multiple identities only for an
+                    # independently credited, shared official ticket.
+                    components = list(dict.fromkeys(
+                        (r["event_title"], r["composer"]) for r in facts))
+                    if len(components) > 1:
+                        credits = [{"title": t, "composer": c} for t, c in components]
+                        heading = " / ".join(t + " di " + c for t, c in components)
                         retained[item["id"]] = {
                             "candidate_id": item["id"], "source_key": item["source_key"],
                             "source_url": item["official_url"], "content_sha256": page.sha256,

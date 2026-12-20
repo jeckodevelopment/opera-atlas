@@ -712,7 +712,35 @@
     {
       "key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/",
-      "url": "https://www.teatrosocialecamogli.it/programma-stagione/spazio-musica/",
+      "url": "https://www.teatrosocialecamogli.it/programma-stagione/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "pordenone-verdi-rolling",
+      "url": "https://teatroverdipordenone.it/la-stagione/lirica/",
+      "official_url": "https://teatroverdipordenone.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "udine-nuovo-rolling",
+      "url": "https://www.teatroudine.it/calendario/opera-operetta-danza/",
+      "official_url": "https://www.teatroudine.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "taranto-opera-rolling",
+      "url": "https://www.tarantoperafestival.it/",
+      "official_url": "https://www.tarantoperafestival.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "pinerolo-incontro-rolling",
+      "url": "https://teatro.arteinvitapinerolo.it/calendario/",
+      "official_url": "https://teatro.arteinvitapinerolo.it/",
       "access_status": "approved",
       "min_links": 1
     }

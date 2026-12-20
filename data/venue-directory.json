@@ -1831,6 +1831,28 @@
       "photo_status": "verified",
       "monitoring_status": "anagrafica_censita",
       "calendar_status": "not_acquired"
+    },
+    {
+      "id": "oa-vd-000094",
+      "slug": "teatro-comunale-giuseppe-verdi",
+      "city_slug": "pordenone",
+      "name": "Teatro comunale Giuseppe Verdi",
+      "city": "Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "profile_key": "Pordenone|Teatro comunale Giuseppe Verdi",
+      "website": "https://teatroverdipordenone.it/",
+      "source_url": "https://www.comune.pordenone.it/it/vivere-pordenone/luoghi/teatro-verdi-1",
+      "description": "Il Teatro comunale Giuseppe Verdi ospita la stagione lirica di Pordenone, insieme a prosa, musica e danza.",
+      "address": "Viale Franco Martelli 2, Pordenone",
+      "history": "Il teatro attuale, inaugurato nel maggio 2005, sorse dopo la demolizione del precedente Cinema Teatro Verdi. La storia teatrale cittadina comprende il Teatro Sociale ottocentesco e il Teatro Licinio.",
+      "photo_file": "Pordenone silent film festival.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Pordenone_silent_film_festival.jpg",
+      "photo_credit": "Luke McKernan / Wikimedia Commons",
+      "photo_license": "CC BY-SA 2.0",
+      "photo_alt": "Platea del Teatro Verdi di Pordenone durante le Giornate del Cinema Muto",
+      "photo_status": "verified",
+      "monitoring_status": "anagrafica_censita",
+      "calendar_status": "not_acquired"
     }
   ],
   "related_organizations": [
