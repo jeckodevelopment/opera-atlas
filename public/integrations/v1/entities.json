@@ -12598,6 +12598,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000433",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Incontro",
+      "title": "Norma",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pinerolo/teatro-incontro/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13621,5 +13638,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "aa25fffe05cad6cbbf3d10957c867cf148625986"
+  "source_revision": "c324c8073229704c48d448f389024b38b2c2412d"
 }
