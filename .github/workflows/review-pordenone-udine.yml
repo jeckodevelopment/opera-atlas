@@ -1,0 +1,40 @@
+name: Publish reviewed Pordenone and Udine dates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/review-pordenone-udine.yml'
+permissions:
+  contents: write
+concurrency:
+  group: atlas-reviewed-pordenone-udine
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - name: Validate reviewed corrections
+        run: |
+          python -m unittest discover -s tests -p 'test_review_pordenone_udine.py' -v
+          python -m scripts.publish_reviewed_pordenone_udine
+          python -m scripts.catalog_finalize --profile cached
+          python -m scripts.publish_work_editorial
+          python -m scripts.publish_work_editorial --check
+          python -m scripts.reconcile_published_candidates
+      - name: Publish validated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site public/catalog
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(catalog): publish reviewed Pordenone dates and withdraw piano reduction [skip ci]"
+          python -m scripts.safe_push_catalog
