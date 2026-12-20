@@ -52,6 +52,15 @@ class MilanoLiricaTests(unittest.TestCase):
         self.assertEqual(rows[0], ("Il barbiere di Siviglia", "Gioachino Rossini",
                                    "Teatro Gregorianum", "2026-10-25", "16:00"))
 
+    def test_pime_official_links_without_trailing_slash(self):
+        key = "pime-milano-rolling-opera"
+        index = SOURCES[key]["index"]
+        url = "https://teatropime.it/spettacolo/rigoletto"
+        self.assertTrue(eligible_detail(key, url))
+        self.assertEqual(extract_index(key, '<a href="/spettacolo/rigoletto">Rigoletto</a>', url=index), [url])
+        with self.assertRaises(ValueError):
+            parse_detail(key, url, "<h1>Rigoletto</h1><p>Riduzione. Musica di Giuseppe Verdi</p>")
+
     def test_index_origin_and_paths(self):
         key = "pime-milano-rolling-opera"
         index = SOURCES[key]["index"]
