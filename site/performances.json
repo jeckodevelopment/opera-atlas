@@ -1154,6 +1154,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-arezzo-rigoletto:2026-02-06",
+      "starts_at": "2026-02-06T20:00:00+01:00",
+      "local_date": "2026-02-06",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Petrarca",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-milano-teatro-alla-scala-gotterdammerung-febbraio:2026-02-08",
       "starts_at": "2026-02-08T14:30:00+01:00",
       "local_date": "2026-02-08",
@@ -5879,6 +5897,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-luni-rigoletto:2026-07-02",
+      "starts_at": "2026-07-02T21:00:00+02:00",
+      "local_date": "2026-07-02",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Anfiteatro Romano di Luni",
+      "municipality": "Luni",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/"
+      ]
+    },
+    {
       "id": "curated:auto-fecbb06d8dc649b6:2026-07-03",
       "starts_at": "2026-07-03T22:00:00+02:00",
       "local_date": "2026-07-03",
@@ -6203,6 +6239,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-arezzo-seme-cosi-fan-tutte:2026-07-23",
+      "starts_at": "2026-07-23T21:00:00+02:00",
+      "local_date": "2026-07-23",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Casa della Musica",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaseme.org/it/festival/2026"
+      ]
+    },
+    {
       "id": "curated:auto-d57d2a1cbc3f370f:2026-07-24",
       "starts_at": "2026-07-24T21:00:00+02:00",
       "local_date": "2026-07-24",
@@ -6236,6 +6290,24 @@
       "longitude": null,
       "sources": [
         "https://www.sferisterio.it/macerata-opera-festival/il-barbiere-di-siviglia-2026"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-arezzo-seme-cosi-fan-tutte:2026-07-24",
+      "starts_at": "2026-07-24T21:00:00+02:00",
+      "local_date": "2026-07-24",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Casa della Musica",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaseme.org/it/festival/2026"
       ]
     },
     {
@@ -11161,6 +11233,24 @@
       "sources": [
         "https://www.operalombardia.it/calendario/",
         "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-un-ballo-maschera"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-matera-don-pasquale:2026-11-27",
+      "starts_at": "2026-11-27T20:00:00+01:00",
+      "local_date": "2026-11-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Don Pasquale",
+      "composer": "Gaetano Donizetti",
+      "venue": "Cineteatro Comunale Gerardo Guerrieri",
+      "municipality": "Matera",
+      "region": "Basilicata",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.sassilive.it/cultura-e-spettacoli/musica-cultura-e-spettacoli/successo-a-matera-per-opera-lirica-don-pasquale-di-gaetano-donizetti-evento-di-lucania-arte-teatro-per-18-edizione-del-citta-dei-sassi-opera-festival-report-video-foto/"
       ]
     },
     {

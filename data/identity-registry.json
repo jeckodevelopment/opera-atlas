@@ -1823,6 +1823,38 @@
       "name": "Teatro Francesco Cilea",
       "city": "Reggio Calabria",
       "region": "Calabria"
+    },
+    "Arezzo|Teatro Petrarca": {
+      "id": "oa-v-000100",
+      "slug": "teatro-petrarca",
+      "city_slug": "arezzo",
+      "name": "Teatro Petrarca",
+      "city": "Arezzo",
+      "region": "Toscana"
+    },
+    "Arezzo|Casa della Musica": {
+      "id": "oa-v-000101",
+      "slug": "casa-della-musica",
+      "city_slug": "arezzo",
+      "name": "Casa della Musica",
+      "city": "Arezzo",
+      "region": "Toscana"
+    },
+    "Matera|Cineteatro Comunale Gerardo Guerrieri": {
+      "id": "oa-v-000102",
+      "slug": "cineteatro-comunale-gerardo-guerrieri",
+      "city_slug": "matera",
+      "name": "Cineteatro Comunale Gerardo Guerrieri",
+      "city": "Matera",
+      "region": "Basilicata"
+    },
+    "Luni|Anfiteatro Romano di Luni": {
+      "id": "oa-v-000103",
+      "slug": "anfiteatro-romano-di-luni",
+      "city_slug": "luni",
+      "name": "Anfiteatro Romano di Luni",
+      "city": "Luni",
+      "region": "Liguria"
     }
   },
   "stagings": {
@@ -5222,6 +5254,38 @@
       "venue_id": "oa-v-000099",
       "slug": "tosca",
       "source_url": "https://www.catonateatro.it/spettacolo/tosca/",
+      "season": "2026"
+    },
+    "reviewed-2026-arezzo-rigoletto": {
+      "id": "oa-s-000442",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000100",
+      "slug": "rigoletto",
+      "source_url": "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/",
+      "season": "2026"
+    },
+    "reviewed-2026-arezzo-seme-cosi-fan-tutte": {
+      "id": "oa-s-000443",
+      "work_id": "oa-w-000138",
+      "venue_id": "oa-v-000101",
+      "slug": "cosi-fan-tutte",
+      "source_url": "https://www.operaseme.org/it/festival/2026",
+      "season": "2026"
+    },
+    "reviewed-2026-matera-don-pasquale": {
+      "id": "oa-s-000444",
+      "work_id": "oa-w-000090",
+      "venue_id": "oa-v-000102",
+      "slug": "don-pasquale",
+      "source_url": "https://www.sassilive.it/cultura-e-spettacoli/musica-cultura-e-spettacoli/successo-a-matera-per-opera-lirica-don-pasquale-di-gaetano-donizetti-evento-di-lucania-arte-teatro-per-18-edizione-del-citta-dei-sassi-opera-festival-report-video-foto/",
+      "season": "2026"
+    },
+    "reviewed-2026-luni-rigoletto": {
+      "id": "oa-s-000445",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000103",
+      "slug": "rigoletto",
+      "source_url": "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/",
       "season": "2026"
     }
   },
@@ -14568,6 +14632,36 @@
       "staging_id": "oa-s-000441",
       "original_date": "2026-03-29",
       "source_url": "https://www.catonateatro.it/spettacolo/tosca/"
+    },
+    "reviewed-2026-arezzo-rigoletto|2026-02-06": {
+      "id": "oa-r-001620",
+      "staging_id": "oa-s-000442",
+      "original_date": "2026-02-06",
+      "source_url": "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/"
+    },
+    "reviewed-2026-arezzo-seme-cosi-fan-tutte|2026-07-23": {
+      "id": "oa-r-001621",
+      "staging_id": "oa-s-000443",
+      "original_date": "2026-07-23",
+      "source_url": "https://www.operaseme.org/it/festival/2026"
+    },
+    "reviewed-2026-arezzo-seme-cosi-fan-tutte|2026-07-24": {
+      "id": "oa-r-001622",
+      "staging_id": "oa-s-000443",
+      "original_date": "2026-07-24",
+      "source_url": "https://www.operaseme.org/it/festival/2026"
+    },
+    "reviewed-2026-matera-don-pasquale|2026-11-27": {
+      "id": "oa-r-001623",
+      "staging_id": "oa-s-000444",
+      "original_date": "2026-11-27",
+      "source_url": "https://www.sassilive.it/cultura-e-spettacoli/musica-cultura-e-spettacoli/successo-a-matera-per-opera-lirica-don-pasquale-di-gaetano-donizetti-evento-di-lucania-arte-teatro-per-18-edizione-del-citta-dei-sassi-opera-festival-report-video-foto/"
+    },
+    "reviewed-2026-luni-rigoletto|2026-07-02": {
+      "id": "oa-r-001624",
+      "staging_id": "oa-s-000445",
+      "original_date": "2026-07-02",
+      "source_url": "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/"
     }
   },
   "reserved_works": {

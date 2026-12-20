@@ -82,5 +82,19 @@
     "source_url": "https://turismo.reggiocal.it/cultura/teatro/teatro-cilea",
     "credit": "Turismo Reggio Calabria",
     "license": "Diritti non specificati; immagine dal sito istituzionale"
+  },
+  {
+    "id": "oa-vd-000101",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/94/Teatro_Petrarca_Arezzo.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Petrarca_Arezzo.jpg",
+    "credit": "Photo2023 / Wikimedia Commons",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "oa-vd-000103",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Anfiteatro_romano_di_Luni.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anfiteatro_romano_di_Luni.jpg",
+    "credit": "Angela Tanania / Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
   }
 ]

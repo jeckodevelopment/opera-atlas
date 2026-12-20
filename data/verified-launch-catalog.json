@@ -10856,6 +10856,70 @@
           "17:30"
         ]
       ]
+    },
+    {
+      "key": "reviewed-2026-arezzo-rigoletto",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Petrarca",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "source_url": "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/",
+      "dates": [
+        [
+          "2026-02-06",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-arezzo-seme-cosi-fan-tutte",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Casa della Musica",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "source_url": "https://www.operaseme.org/it/festival/2026",
+      "dates": [
+        [
+          "2026-07-23",
+          "21:00"
+        ],
+        [
+          "2026-07-24",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-matera-don-pasquale",
+      "title": "Don Pasquale",
+      "composer": "Gaetano Donizetti",
+      "venue": "Cineteatro Comunale Gerardo Guerrieri",
+      "municipality": "Matera",
+      "region": "Basilicata",
+      "source_url": "https://www.sassilive.it/cultura-e-spettacoli/musica-cultura-e-spettacoli/successo-a-matera-per-opera-lirica-don-pasquale-di-gaetano-donizetti-evento-di-lucania-arte-teatro-per-18-edizione-del-citta-dei-sassi-opera-festival-report-video-foto/",
+      "dates": [
+        [
+          "2026-11-27",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-luni-rigoletto",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Anfiteatro Romano di Luni",
+      "municipality": "Luni",
+      "region": "Liguria",
+      "source_url": "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/",
+      "dates": [
+        [
+          "2026-07-02",
+          "21:00"
+        ]
+      ]
     }
   ]
 }

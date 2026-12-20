@@ -1253,6 +1253,11 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     umbria_review = {row["key"]: row for row in umbria_document["productions"]}
     if umbria_document.get("schema_version") != 1 or len(umbria_review) != len(umbria_document["productions"]):
         raise ValueError("invalid reviewed Umbria and Cilea programme")
+    local_census_document = json.loads((ROOT / "data/reviewed-arezzo-matera-luni-2026.json").read_text(encoding="utf-8"))
+    local_census_review = {row["key"]: row for row in local_census_document["productions"]}
+    if local_census_document.get("schema_version") != 1 or len(local_census_review) != len(local_census_document["productions"]):
+        raise ValueError("invalid reviewed local census programme")
+    permitted.update(row["source_url"] for row in local_census_review.values())
     umbria_urls = {row["source_url"] for row in umbria_review.values()}
     permitted.update(umbria_urls)
     events = []
@@ -1260,6 +1265,10 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        if (production["key"] in local_census_review or
+                url in {row["source_url"] for row in local_census_review.values()}):
+            if local_census_review.get(production["key"]) != production:
+                raise ValueError("unreviewed local census production or showtimes")
         if production["key"].startswith("reviewed-2026-") and production["key"] in umbria_review and umbria_review[production["key"]] != production:
             raise ValueError("unreviewed Umbria or Cilea production")
         if (production["key"] in milano_review or url in {p["source_url"] for p in milano_review.values()}):

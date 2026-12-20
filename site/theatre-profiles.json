@@ -1243,6 +1243,56 @@
       "photo_credit": "Turismo Reggio Calabria",
       "photo_license": "Diritti non specificati; immagine dal sito istituzionale",
       "photo_alt": "Teatro Francesco Cilea a Reggio Calabria"
+    },
+    "Arezzo|Teatro Petrarca": {
+      "city": "Arezzo",
+      "name": "Teatro Petrarca",
+      "address": "Via Guido Monaco 12",
+      "description": "Il Teatro Petrarca ospita spettacoli e produzioni musicali nel centro di Arezzo.",
+      "website": "https://www.fondazioneguidodarezzo.com/luogo/teatro-petrarca/",
+      "history": "Il teatro nacque per iniziativa di cittadini aretini su progetto di Vittorio Bellini. Inaugurato il 21 aprile 1833 con Anna Bolena di Donizetti, fu ampliato e rinnovato alla fine dell’Ottocento.",
+      "source": "https://www.fondazioneguidodarezzo.com/affitto-spazi/teatro-petrarca/",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Petrarca_Arezzo.jpg",
+      "photo_credit": "Photo2023 / Wikimedia Commons",
+      "photo_license": "CC BY 4.0",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Teatro_Petrarca_Arezzo.jpg",
+      "photo_status": "verified",
+      "photo_alt": "Teatro Petrarca ad Arezzo"
+    },
+    "Matera|Cineteatro Comunale Gerardo Guerrieri": {
+      "city": "Matera",
+      "name": "Cineteatro Comunale Gerardo Guerrieri",
+      "address": "Piazza Vittorio Veneto 23",
+      "description": "Il cineteatro comunale ospita spettacoli teatrali, proiezioni e appuntamenti musicali nel centro di Matera.",
+      "website": "https://cineteatroguerrieri.it/",
+      "history": "Situato nel Palazzo dell’Annunziata, lo spazio fu conosciuto come Cine-Teatro Impero e poi come Comunale. Nel 2019 è stato intitolato al drammaturgo e regista materano Gerardo Guerrieri.",
+      "source": "https://www.basilicataturistica.it/luoghi/cineteatro-comunale-g-guerrieri/",
+      "photo_status": "review_pending"
+    },
+    "Luni|Anfiteatro Romano di Luni": {
+      "city": "Luni",
+      "name": "Anfiteatro Romano di Luni",
+      "address": "Via Appia 5",
+      "description": "L’anfiteatro dell’antica Luna ospita anche il Luni Opera Festival.",
+      "website": "https://luni.cultura.gov.it/archeologia/area-archeologica/anfiteatro/",
+      "history": "L’edificio sorge fuori dalle mura orientali dell’antica città di Luna. La struttura ellittica conserva parte della cavea e delle gallerie che sostenevano le gradinate.",
+      "source": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/cosa-vedere/l-anfiteatro-di-portus-lunae-51955-1-4874a30431e6139ea2e22863ac3d884e",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Anfiteatro_romano_di_Luni.jpg",
+      "photo_credit": "Angela Tanania / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Anfiteatro_romano_di_Luni.jpg",
+      "photo_status": "verified",
+      "photo_alt": "Anfiteatro romano di Luni"
+    },
+    "Arezzo|Casa della Musica": {
+      "city": "Arezzo",
+      "name": "Casa della Musica",
+      "address": "Palazzo della Fraternita dei Laici, Piazza Grande",
+      "description": "La Casa della Musica di Arezzo ospita attività musicali e rappresentazioni dell’Opera Seme Festival.",
+      "website": "https://www.camuarezzo.it/",
+      "history": "Il Comune di Arezzo ha promosso la Casa della Musica nel Palazzo della Fraternita dei Laici. CaMu ha aperto nel 2017 con la collaborazione della Scuola di Musica di Fiesole.",
+      "source": "https://www.camuarezzo.it/it/info/dove-siamo",
+      "photo_status": "review_pending"
     }
   }
 }
