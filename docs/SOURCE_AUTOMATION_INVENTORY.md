@@ -45,6 +45,16 @@ esplicita alle sedi, implementare e testare parser, rispettare robots.txt,
 registrare esiti in health e verificare pubblicazione canonica. La sola
 inclusione in directory o il conteggio di un link non rende la sede operativa.
 
+## Programmi in attesa e diagnostica dei connettori
+
+`automated` conta le sedi con almeno un connettore approvato associato.
+`awaiting_official_programme` conta le sedi il cui programma futuro non è
+ancora verificato. Sono incluse in `automated` e non generano allarmi tecnici.
+`configured_without_verified_scan` conta le altre sedi configurate senza
+scansione riuscita recente. `automation_remaining` conta soltanto le sedi
+senza connettore associato (`not_automated`). Il campo storico
+`configured_not_operational` include anche le sedi in attesa del programma.
+
 ## Diagnostica dei connettori non operativi
 
 Il feed espone `source_attention` per ogni sede: `none` (almeno una fonte
