@@ -34,7 +34,7 @@ function pdf(params){
  assert.ok(!src.includes("NaN"));return src;
 }
 const filtered=pdf(input);
-for(const value of ["Regioni e teatri censiti","OPERE DISTINTE","Autore A","Autore B","Sede non collegata","Come ripetere la ricerca","Ogni 100 recite rilevate","Su 2 recite rilevate"])
+for(const value of ["Regioni e teatri censiti","OPERE DISTINTE","Autore A","Autore B","Sede non collegata","Come ripetere la ricerca","Come si calcola la concentrazione","Su 2 recite rilevate"])
  assert.ok(filtered.includes(value),value);
 assert.ok(!filtered.includes("(Teatro B)"),"Regional directory must be filtered");
 const empty=R.summarize({...input,year:"2030"});
