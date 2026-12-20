@@ -13,10 +13,10 @@ class ObservatoryPdfTests(unittest.TestCase):
         deploy = (ROOT / "scripts/deploy_observatory_sftp.py").read_text(encoding="utf-8")
         app = (ROOT / "observatory/app.js").read_text(encoding="utf-8")
         self.assertEqual(html.count('id="report-pdf"'), 1)
-        self.assertIn('src="./report-pdf-manrope-v4.js?v=8"', html)
+        self.assertIn('src="./report-pdf-manrope-v4.js?v=9"', html)
         self.assertIn('id="report-pdf" class="header-export pdf-export"', html)
         self.assertIn('"report-pdf-manrope-v4.js"', deploy)
-        self.assertLess(html.index('src="./pdf-assets-manrope-v2.js"'), html.index('src="./report-pdf-manrope-v4.js?v=8"'))
+        self.assertLess(html.index('src="./pdf-assets-manrope-v2.js"'), html.index('src="./report-pdf-manrope-v4.js?v=9"'))
         for asset in ("pdf-assets-manrope-v2.js", "OFL-Manrope.txt"):
             self.assertIn('"' + asset + '"', deploy)
             self.assertTrue((ROOT / "observatory" / asset).is_file())
