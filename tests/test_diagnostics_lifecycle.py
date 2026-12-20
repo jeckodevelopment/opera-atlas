@@ -86,7 +86,7 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
 
     def test_three_layers_are_independent_and_auditable(self):
         for label in (
-            "Tre livelli di verifica", "1 · Fonti operative",
+            "Tre livelli di verifica", "1 · Fonti configurate",
             "2 · Catalogazione", "3 · Pubblicazione sul sito",
             "function auditSummary()", "catalog_release_sha256",
             "Snapshot precedente o non confrontabile",
