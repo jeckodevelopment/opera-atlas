@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T18:28:29+00:00",
+  "checked_at": "2026-12-20T19:09:51+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-59b4a6e5b8f0087fd73d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000073",
+      "source_key": "spoleto-tls-lirica-2026",
+      "official_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -567,13 +574,6 @@
       "work_id": "oa-w-000073",
       "source_key": "macerata-festival-2027",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/elisir-damore"
-    },
-    {
-      "candidate_id": "oa-index-59b4a6e5b8f0087fd73d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000073",
-      "source_key": "spoleto-tls-lirica-2026",
-      "official_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
     },
     {
       "candidate_id": "oa-index-59f9f415de71b2b46733",
