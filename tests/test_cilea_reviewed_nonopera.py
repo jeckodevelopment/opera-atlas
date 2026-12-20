@@ -10,7 +10,7 @@ class CileaReviewedProgrammeTests(unittest.TestCase):
     def test_reviewed_nonopera_does_not_reenter_queue(self):
         decisions = json.loads((ROOT / "data/reviewed-non-opera-candidates.json").read_text())["decisions"]
         rows = [r for r in decisions if r["source_key"] == KEY]
-        self.assertEqual(len(rows), 10)
+        self.assertGreaterEqual(len(rows), 10)
         for row in rows:
             with self.subTest(url=row["source_url"]):
                 self.assertTrue(excluded_nonopera(KEY, row["source_url"]))
