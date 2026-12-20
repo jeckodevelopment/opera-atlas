@@ -1855,6 +1855,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     exc,RovigoFallbackNotVerified) else None)
                 statuses.append({"key":item["key"],"status":"unavailable_or_invalid",
                                  "reason":type(exc).__name__,"diagnostic":diagnostic,
+                                 **({"failure_category":exc.category}
+                                    if isinstance(exc,FetchUnavailable)
+                                    and exc.category is not None else {}),
                                  **({"http_status":exc.status_code}
                                     if isinstance(exc,FetchUnavailable)
                                     and exc.status_code is not None else {}),
