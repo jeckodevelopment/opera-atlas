@@ -46,6 +46,27 @@ class FetchTests(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
 
+    def test_large_calendar_limit_is_scoped_to_camogli_index(self):
+        origin = "https://www.teatrosocialecamogli.it/"
+        index = origin + "programma-stagione/"
+        self.conn.execute(
+            "INSERT INTO sources(official_url,access_status) VALUES (?, 'approved')",
+            (origin,),
+        )
+        source_id = self.conn.execute(
+            "SELECT id FROM sources WHERE official_url=?", (origin,)
+        ).fetchone()[0]
+        opener = FakeOpener(html=b"x" * 2_100_000)
+        result = fetch_official_html(self.conn, source_id=source_id, url=index,
+                                     network_enabled=True, opener=opener)
+        self.assertEqual(result.byte_count, 2_100_000)
+        with self.assertRaises(FetchUnavailable):
+            fetch_official_html(self.conn, source_id=source_id, url=origin + "other/",
+                                network_enabled=True, opener=opener)
+        with self.assertRaises(FetchUnavailable):
+            fetch_official_html(self.conn, source_id=source_id, url=index,
+                                network_enabled=True, opener=FakeOpener(html=b"x" * 3_000_001))
+
     def test_network_disabled_by_default(self):
         with self.assertRaises(AccessDenied):
             fetch_official_html(self.conn, source_id=1,url=URL)

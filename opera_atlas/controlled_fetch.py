@@ -13,6 +13,10 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.robotparser import RobotFileParser
 
 MAX_BYTES = 2_000_000
+# The official Camogli season page embeds a large event calendar.
+LARGE_INDEX_LIMITS = {
+    "https://www.teatrosocialecamogli.it/programma-stagione/": 3_000_000,
+}
 USER_AGENT = "OperaAtlasResearch/0.1 (+https://github.com/jeckodevelopment/opera-atlas)"
 TIMEOUT = 12
 
@@ -99,6 +103,7 @@ def fetch_official_html(
     # A transient connection failure or server-side 5xx may be retried once.
     # Do not retry 401/403/429, redirects, robots denial, invalid content or
     # any other policy/validation failure. Each attempt remains time-bounded.
+    max_bytes = LARGE_INDEX_LIMITS.get(url, MAX_BYTES)
     for attempt in range(2):
         try:
             with client.open(Request(url, headers={
@@ -117,8 +122,8 @@ def fetch_official_html(
                                            status_code=(response.status
                                                         if response.status != 200
                                                         else None))
-                body = response.read(MAX_BYTES + 1)
-                if len(body) > MAX_BYTES:
+                body = response.read(max_bytes + 1)
+                if len(body) > max_bytes:
                     raise FetchUnavailable("HTML response too large")
             break
         except HTTPError as exc:
