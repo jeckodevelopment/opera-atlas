@@ -609,6 +609,27 @@
       "wikipedia_url": "https://it.wikipedia.org/wiki/Falstaff_(Verdi)"
     },
     {
+      "source_key": "festival-verdi-rolling",
+      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+      "title": "Zenobia Regina",
+      "composer": "Lucia Ronchetti",
+      "synopsis": "La vicenda di Zenobia, regina di Palmira, si intreccia con l’esperienza di una donna siriana in fuga dalla guerra. Voci, recitazione e frammenti dell’opera di Albinoni mettono in dialogo il passato e la migrazione contemporanea.",
+      "history": {
+        "librettist": "Mohammad Al Attar",
+        "premiere_year": 2026,
+        "premiere_venue": "Teatro Farnese (prima della versione italiana e araba)",
+        "premiere_city": "Parma",
+        "sources": [
+          "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+          "https://complessopilotta.it/2026/10/15/zenobia-regina/",
+          "https://www.luciaronchetti.com/fileupload/lucia-ronchetti_764_1.pdf"
+        ]
+      },
+      "candidate_id": "oa-index-c203c8506bfca77a049b",
+      "official_authority_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+      "verified_at": "2026-12-20T00:42:52+00:00"
+    },
+    {
       "candidate_id": "oa-index-d23bf6d97c388939e0da",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/tancredi/",
@@ -729,27 +750,6 @@
       "wikidata_id": "Q918714",
       "authority_url": "https://www.wikidata.org/wiki/Q918714",
       "wikipedia_url": "https://it.wikipedia.org/wiki/Romeo_e_Giulietta_(Gounod)"
-    },
-    {
-      "source_key": "festival-verdi-rolling",
-      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
-      "title": "Zenobia Regina",
-      "composer": "Lucia Ronchetti",
-      "synopsis": "La vicenda di Zenobia, regina di Palmira, si intreccia con l’esperienza di una donna siriana in fuga dalla guerra. Voci, recitazione e frammenti dell’opera di Albinoni mettono in dialogo il passato e la migrazione contemporanea.",
-      "history": {
-        "librettist": "Mohammad Al Attar",
-        "premiere_year": 2026,
-        "premiere_venue": "Teatro Farnese (prima della versione italiana e araba)",
-        "premiere_city": "Parma",
-        "sources": [
-          "https://teatroregioparma.it/spettacolo/zenobia-regina/",
-          "https://complessopilotta.it/2026/10/15/zenobia-regina/",
-          "https://www.luciaronchetti.com/fileupload/lucia-ronchetti_764_1.pdf"
-        ]
-      },
-      "candidate_id": "oa-index-c203c8506bfca77a049b",
-      "official_authority_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
-      "verified_at": "2026-12-20T00:42:52+00:00"
     }
   ]
 }

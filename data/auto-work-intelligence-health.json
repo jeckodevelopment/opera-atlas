@@ -1,43 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:33:26+00:00",
+  "checked_at": "2026-12-20T17:01:00+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-3d07b1f2e9f578a36150",
-      "status": "already_catalogued_program",
-      "source_key": "rovereto-rosmini-rolling-opera",
-      "official_url": "https://www.euritmus.com/2756-2/",
-      "title_hint": "2756 2",
-      "program_id": "oa-p-3d07b1f2e9f578a3"
-    },
-    {
-      "candidate_id": "oa-index-9f22675263cb98b60933",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000138",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
-    },
-    {
-      "candidate_id": "oa-index-a341b3d389db497a838d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000138",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
-    },
-    {
-      "candidate_id": "oa-index-e3ca969c8fb130ee4c4c",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000026",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
-    },
-    {
-      "candidate_id": "oa-index-f63247cb1b3b0c9550b9",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000026",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -65,12 +29,6 @@
       "work_id": "oa-w-000045",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/"
-    },
-    {
-      "candidate_id": "oa-index-0367019a912bd8e54f1d",
-      "status": "excluded_nonopera",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/"
     },
     {
       "candidate_id": "oa-index-03fa95f1d0382ffee131",
@@ -192,12 +150,6 @@
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/anna-bolena.html"
     },
     {
-      "candidate_id": "oa-index-11e9922c60ca4ef702c8",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/juditha-triumphans"
-    },
-    {
       "candidate_id": "oa-index-129b5be3f35d5762f8bb",
       "status": "already_catalogued",
       "work_id": "oa-w-000015",
@@ -308,12 +260,6 @@
       "work_id": "oa-w-000086",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-signor-bruschino/"
-    },
-    {
-      "candidate_id": "oa-index-1ea7a59de024982eee33",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/lo-schiaccianoci"
     },
     {
       "candidate_id": "oa-index-1f3de3e83ac863028cfc",
@@ -764,12 +710,6 @@
       "official_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/"
     },
     {
-      "candidate_id": "oa-index-6ad74386237b1ca2cd1c",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/roberto-bolle-and-friends"
-    },
-    {
       "candidate_id": "oa-index-6cd199691f7145a4d048",
       "status": "already_catalogued",
       "work_id": "oa-w-000057",
@@ -810,12 +750,6 @@
       "work_id": "oa-w-000038",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/"
-    },
-    {
-      "candidate_id": "oa-index-739e6e6a5326eb8e7bbf",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/tokyo-ballet"
     },
     {
       "candidate_id": "oa-index-743dd5f2381d26feece2",
@@ -1049,12 +983,6 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/"
     },
     {
-      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
-      "status": "excluded_nonopera",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/"
-    },
-    {
       "candidate_id": "oa-index-8bc8b40e1da92efab27d",
       "status": "already_catalogued",
       "work_id": "oa-w-000080",
@@ -1165,12 +1093,6 @@
       "work_id": "oa-w-000024",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/la-boheme-4/"
-    },
-    {
-      "candidate_id": "oa-index-98ff0de986df5209df6e",
-      "status": "excluded_nonopera",
-      "source_key": "rovereto-rosmini-rolling-opera",
-      "official_url": "https://www.euritmus.com/2454-2/"
     },
     {
       "candidate_id": "oa-index-991f446bf3f27044b019",
@@ -1516,12 +1438,6 @@
       "official_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
     },
     {
-      "candidate_id": "oa-index-c0df708a3593de1de239",
-      "status": "excluded_nonopera",
-      "source_key": "rovereto-zandonai-rolling-opera",
-      "official_url": "https://www.euritmus.com/2454-2/"
-    },
-    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "status": "already_catalogued",
       "work_id": "oa-w-000166",
@@ -1562,12 +1478,6 @@
       "work_id": "oa-w-000056",
       "source_key": "sassari-de-carolis-opera-2026",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372"
-    },
-    {
-      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
-      "status": "excluded_nonopera",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/"
     },
     {
       "candidate_id": "oa-index-cdd31fc347130709c69a",
@@ -1638,12 +1548,6 @@
       "work_id": "oa-w-000145",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/tancredi/"
-    },
-    {
-      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
-      "status": "excluded_nonopera",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/"
     },
     {
       "candidate_id": "oa-index-d2ef656825ce4e763a57",
@@ -1765,12 +1669,6 @@
       "official_url": "https://www.fondazionemuse.org/stagione-lirica-2026/"
     },
     {
-      "candidate_id": "oa-index-dd3b04056e92189b7405",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme-il-primo-amore"
-    },
-    {
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "status": "already_catalogued",
       "work_id": "oa-w-000039",
@@ -1869,12 +1767,6 @@
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/les-pecheurs-de-perles.html"
     },
     {
-      "candidate_id": "oa-index-ed25f5f6346e030a3faa",
-      "status": "not_at_venue",
-      "source_key": "rovereto-zandonai-rolling-opera",
-      "official_url": "https://www.euritmus.com/2756-2/"
-    },
-    {
       "candidate_id": "oa-index-edf6ac484882834fe426",
       "status": "already_catalogued",
       "work_id": "oa-w-000038",
@@ -1950,12 +1842,6 @@
       "work_id": "oa-w-000044",
       "source_key": "bologna-comunale-opera-2027",
       "official_url": "https://www.tcbo.it/evento/opera/accabadora-2027/"
-    },
-    {
-      "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
-      "status": "excluded_nonopera",
-      "source_key": "regio-torino-rolling-opera",
-      "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-tragedie-de-carmen"
     },
     {
       "candidate_id": "oa-index-f8122a2cac3109445aaa",
