@@ -313,7 +313,7 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
                 raise ValueError("invalid candidate entry")
             state = entry.get("status")
             if state not in ("needs_review", "already_catalogued",
-                             "excluded_nonopera", "not_in_official_season"):
+                             "excluded_nonopera", "not_in_official_season", "not_at_venue"):
                 raise ValueError("unknown candidate status")
             candidate_counts.setdefault(entry["source_key"], Counter())[state] += 1
     seen = set()

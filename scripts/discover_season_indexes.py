@@ -26,6 +26,16 @@ EXCLUDED_HAYDN_ANCILLARY=re.compile(
     r"dai-libri-allopera(?:-[0-9]+)?)$"
 )
 EXCLUDED_PATHS={
+    # The Regio 2026/27 index mixes opera with dance, a concert oratorio
+    # and two shortened adaptations. These exact pages were
+    # reviewed against the theatre's own descriptions.
+    "regio-torino-rolling-opera": frozenset({
+        "lo-schiaccianoci", "roberto-bolle-and-friends", "tokyo-ballet",
+        "juditha-triumphans", "la-boheme-il-primo-amore", "la-tragedie-de-carmen",
+    }),
+    # This is the Euritmus season overview, not an individual ticketed event.
+    "rovereto-zandonai-rolling-opera": frozenset({"2454-2"}),
+    "rovereto-rosmini-rolling-opera": frozenset({"2454-2"}),
     # Reviewed 2026 official festival programme: pop, science performance,
     # dance, prose, a music/theatre tribute and a masterclass.
     "taormina-arte-rolling-opera": frozenset({
