@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-20T01:07:50+00:00",
+      "checked_at": "2026-12-20T01:16:59+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -32,28 +32,19 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-20T01:07:53+00:00",
+      "checked_at": "2026-12-20T01:17:06+00:00",
       "composer": "Alessandro Meacci",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "no_commons_match",
       "title": "La serva ladrona",
       "work_id": "oa-w-000164"
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-20T01:07:53+00:00",
+      "checked_at": "2026-12-20T01:17:13+00:00",
       "composer": "Paolo Coggiola",
       "status": "no_commons_match",
       "title": "Caruso & the Girl",
       "work_id": "oa-w-000165"
-    },
-    {
-      "candidates": [],
-      "checked_at": "2026-12-20T01:07:43+00:00",
-      "composer": "Lucia Ronchetti",
-      "status": "no_commons_match",
-      "title": "Zenobia Regina",
-      "work_id": "oa-w-000166"
     }
   ]
 }
