@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T19:09:51+00:00",
+  "checked_at": "2026-12-20T19:15:58+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-59b4a6e5b8f0087fd73d",
@@ -1458,6 +1458,13 @@
       "official_url": "https://www.euritmus.com/pro26_ekebu/"
     },
     {
+      "candidate_id": "oa-index-c7550cc03f6919a29281",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000006",
+      "source_key": "cilea-reggio-rolling-opera",
+      "official_url": "https://www.catonateatro.it/spettacolo/pagliacci/"
+    },
+    {
       "candidate_id": "oa-index-c7a26f1f7611da36ad2a",
       "status": "already_catalogued",
       "work_id": "oa-w-000086",
@@ -1736,6 +1743,13 @@
       "work_id": "oa-w-000035",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    {
+      "candidate_id": "oa-index-e4861bd6c2c3952207f8",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000022",
+      "source_key": "cilea-reggio-rolling-opera",
+      "official_url": "https://www.catonateatro.it/spettacolo/tosca/"
     },
     {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
