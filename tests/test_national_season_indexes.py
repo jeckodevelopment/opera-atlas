@@ -170,6 +170,7 @@ class NationalIndexTests(unittest.TestCase):
         self.assertEqual({x["key"] for x in self.config["sources"]},{
             "pime-milano-rolling-opera", "lirico-gaber-milano-rolling-opera",
             "rho-rolling-opera", "regio-torino-rolling-opera",
+            "camogli-spazio-musica-rolling",
             "rete-marche-rolling-fano", "rete-marche-rolling-fermo",
             "rete-marche-rolling-ascoli",
             "mantova-sociale-rolling-opera",

@@ -432,6 +432,11 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
         return [{"event_title":work["title"],"composer":work["composer"],
                  "venue":venue,"date":day,"starts_at":official_local_time(day,clock)}
                 for day,clock in recite]
+    if source_key=="camogli-spazio-musica-rolling":
+        from opera_atlas.camogli_opera import parse_detail
+        title,composer,venue,day,clock=parse_detail(html,url=url,registry=registry)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}]
     if source_key=="festival-verdi-rolling":
         from opera_atlas.festival_verdi_future import parse_detail, edition_year
         from scripts.discover_season_indexes import CONFIG
@@ -824,6 +829,11 @@ def parse_official_massimo_work_detail(url:str,html:str)->list[dict]:
 
 
 def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[dict]:
+    if source_key=="camogli-spazio-musica-rolling":
+        from opera_atlas.camogli_opera import parse_detail
+        title,composer,venue,day,clock=parse_detail(html,url=url,registry=None)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}]
     from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES, parse_detail as milano_detail
     if source_key in MILANO_SOURCES:
         title,composer,venue,recite=milano_detail(source_key,url,html)
@@ -1934,6 +1944,9 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers=[("official_composer_credit",
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"]=="camogli-spazio-musica-rolling":
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"]=="rho-rolling-opera":
                     parsers=[("official_composer_credit",
                         lambda:parse_known_opera_detail(item["source_key"],item["official_url"],

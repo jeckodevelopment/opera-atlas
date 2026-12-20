@@ -1,0 +1,36 @@
+name: Camogli · official opera connector smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify official Camogli ticket pages
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from opera_atlas.camogli_opera import INDEX, REVIEWED_ARCHIVE, extract_index, parse_detail
+          from opera_atlas.controlled_fetch import fetch_official_html
+          db = sqlite3.connect(":memory:")
+          db.row_factory = sqlite3.Row
+          db.execute("CREATE TABLE sources (id INTEGER, official_url TEXT, access_status TEXT)")
+          db.execute("INSERT INTO sources VALUES (1, ?, 'approved')", ("https://www.teatrosocialecamogli.it/",))
+          def fetch(url):
+              return fetch_official_html(db, source_id=1, url=url, network_enabled=True).html
+          index = extract_index(fetch(INDEX), url=INDEX, min_links=1)
+          assert REVIEWED_ARCHIVE.issubset(index)
+          dates = set()
+          for url in sorted(REVIEWED_ARCHIVE):
+              title, composer, venue, day, clock = parse_detail(fetch(url), url=url, registry=None)
+              assert title == "Rigoletto" and composer == "Giuseppe Verdi"
+              assert venue == "Teatro Sociale di Camogli" and clock == "20:00"
+              dates.add(day)
+          assert dates == {"2026-08-27", "2026-08-28", "2026-08-29"}, dates
+          print("Verified", sorted(dates))
+          PY

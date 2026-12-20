@@ -276,6 +276,11 @@
       "source_key": "pime-milano-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "The year-independent season index links individual productions. The parser rejects Opera Breve, selections, musicals and concerts and requires an explicit opera credit, venue and timed date. Live future coverage remains unverified."
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Year-independent Spazio Musica category links explicitly credited opera tickets. Each detail requires an explicit date, time and Camogli venue. Three official 2026 archive tickets are separately reviewed; live runner availability and future editions remain unverified."
     }
   ]
 }

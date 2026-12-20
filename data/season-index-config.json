@@ -708,6 +708,13 @@
       "url": "https://teatroliricogiorgiogaber.it/stagione-2026-2027/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/",
+      "url": "https://www.teatrosocialecamogli.it/programma-stagione/spazio-musica/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }
