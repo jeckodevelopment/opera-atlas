@@ -806,6 +806,11 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         # Both the explicitly named work and composer must be present in the
         # evidence; an Event title alone never establishes a canonical opera.
         rows=item.get("event_facts",[])
+        if key=="udine-nuovo-rolling":
+            # Official Teatro Scuola lists these as school-only dress rehearsals.
+            from scripts.review_pordenone_udine import SCHOOL_DATES
+            school_days={day for _,day in SCHOOL_DATES}
+            rows=[row for row in rows if row.get("date") not in school_days]
         if key in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027"):
             # Normalize previous source checkpoint data as well as fresh reads;
             # do not require refetching all already verified showtimes.
