@@ -10636,37 +10636,15 @@
       "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/",
       "dates": [
         [
-          "2026-08-01",
+          "2026-07-30",
           "20:00"
-        ]
-      ]
-    },
-    {
-      "key": "auto-9f22675263cb98b6",
-      "title": "Così fan tutte",
-      "composer": "Wolfgang Amadeus Mozart",
-      "venue": "Teatro Sociale di Camogli",
-      "municipality": "Camogli",
-      "region": "Liguria",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/",
-      "dates": [
+        ],
         [
           "2026-07-31",
           "20:00"
-        ]
-      ]
-    },
-    {
-      "key": "auto-a341b3d389db497a",
-      "title": "Così fan tutte",
-      "composer": "Wolfgang Amadeus Mozart",
-      "venue": "Teatro Sociale di Camogli",
-      "municipality": "Camogli",
-      "region": "Liguria",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
-      "dates": [
+        ],
         [
-          "2026-07-30",
+          "2026-08-01",
           "20:00"
         ]
       ]
@@ -10681,20 +10659,13 @@
       "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/",
       "dates": [
         [
+          "2026-08-27",
+          "20:00"
+        ],
+        [
           "2026-08-28",
           "20:00"
-        ]
-      ]
-    },
-    {
-      "key": "auto-e3ca969c8fb130ee",
-      "title": "Rigoletto",
-      "composer": "Giuseppe Verdi",
-      "venue": "Teatro Sociale di Camogli",
-      "municipality": "Camogli",
-      "region": "Liguria",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/",
-      "dates": [
+        ],
         [
           "2026-08-29",
           "20:00"
@@ -10702,17 +10673,17 @@
       ]
     },
     {
-      "key": "auto-f63247cb1b3b0c95",
-      "title": "Rigoletto",
-      "composer": "Giuseppe Verdi",
-      "venue": "Teatro Sociale di Camogli",
-      "municipality": "Camogli",
-      "region": "Liguria",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/",
+      "key": "auto-c203c8506bfca77a",
+      "title": "Zenobia Regina",
+      "composer": "Lucia Ronchetti",
+      "venue": "Teatro Farnese",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
       "dates": [
         [
-          "2026-08-27",
-          "20:00"
+          "2026-10-15",
+          "21:00"
         ]
       ]
     }

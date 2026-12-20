@@ -1567,6 +1567,17 @@
         "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
         "https://www.connessiallopera.it/recensioni/2026/milano-teatro-lirico-giorgio-gaber-caruso-the-girl/"
       ]
+    },
+    "zenobia-regina": {
+      "librettist": "Mohammad Al Attar",
+      "premiere_year": 2026,
+      "premiere_venue": "Teatro Farnese (prima della versione italiana e araba)",
+      "premiere_city": "Parma",
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+        "https://complessopilotta.it/2026/10/15/zenobia-regina/",
+        "https://www.luciaronchetti.com/fileupload/lucia-ronchetti_764_1.pdf"
+      ]
     }
   },
   "works_by_id": {

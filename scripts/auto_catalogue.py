@@ -695,6 +695,9 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         reviewed_match, same_replica_group, valid_group, REVIEWED_TICKET_URLS)
     facts,registry,tito_migrated=consolidate_tito(facts,registry)
     consolidated_stagings+=tito_migrated
+    from scripts.consolidate_camogli_2026 import consolidate as consolidate_camogli
+    facts,registry,camogli_migrated=consolidate_camogli(facts,registry)
+    consolidated_stagings+=camogli_migrated
     next_facts=copy.deepcopy(facts)
     next_registry=copy.deepcopy(registry)
     approved=set(authorized_urls)

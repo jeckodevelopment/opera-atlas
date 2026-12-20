@@ -313,6 +313,20 @@ def reviewed_source_urls()->set[str]:
     from scripts.build_verified_catalog import MANIFEST
     document=json.loads(MANIFEST.read_text(encoding="utf-8"))
     reviewed={row["source_url"] for row in document["productions"]}
+    # Retain the individual official ticket sources of consolidated Camogli recite.
+    from scripts.publish_catalog_v2 import REGISTRY
+    from scripts.consolidate_camogli_2026 import GROUPS
+    registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
+    for title,slug,dates in GROUPS:
+        for day,suffix in dates:
+            url=f"https://www.teatrosocialecamogli.it/evento/{slug}{suffix}/"
+            for product in document["productions"]:
+                if (product.get("title")!=title or product.get("venue")!="Teatro Sociale di Camogli"
+                    or [day,"20:00"] not in product.get("dates",[])):
+                    continue
+                perf=registry["performances"].get(product["key"]+"|"+day,{})
+                if perf.get("original_ticket_source_url")==url:
+                    reviewed.add(url)
     # The official Carnival package includes the very same already published
     # Puccini recital, followed by a cocktail; it is not a second recital.
     # Close only while the exact canonical February 7 performance exists.
