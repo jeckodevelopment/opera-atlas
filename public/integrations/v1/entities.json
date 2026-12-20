@@ -11311,23 +11311,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000036"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000349",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro all'Antica",
-      "title": "Il barbiere di Siviglia",
-      "type": "production",
-      "url": "https://opera.plus/atlas/sabbioneta/teatro-all-antica/il-barbiere-di-siviglia/",
-      "work_ids": [
-        "oa-w-000038"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000064"
       ],
       "fallback_image": null,
@@ -12581,6 +12564,40 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000431",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro comunale Giuseppe Verdi",
+      "title": "Norma",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pordenone/teatro-comunale-giuseppe-verdi/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000432",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro comunale Giuseppe Verdi",
+      "title": "Aida",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pordenone/teatro-comunale-giuseppe-verdi/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13562,6 +13579,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000093",
+      "image": null,
+      "subtitle": "Pordenone",
+      "title": "Teatro comunale Giuseppe Verdi",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/pordenone/teatro-comunale-giuseppe-verdi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13590,19 +13618,8 @@
       "title": "Terme di Caracalla",
       "type": "theatre",
       "url": "https://opera.plus/atlas/roma/terme-di-caracalla/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [],
-      "fallback_image": null,
-      "id": "oa-vd-000094",
-      "image": null,
-      "subtitle": "Pordenone",
-      "title": "Teatro comunale Giuseppe Verdi",
-      "type": "theatre",
-      "url": "https://opera.plus/atlas/pordenone/teatro-comunale-giuseppe-verdi/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "d2d5b5379998af58bd7ce1959e867940fbfa4686"
+  "source_revision": "442781f94a73c8777c9eb4447278a67ec3964c09"
 }
