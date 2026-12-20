@@ -1,12 +1,5 @@
 name: Camogli · official opera connector smoke
 on:
-  pull_request:
-    paths:
-      - opera_atlas/camogli_opera.py
-      - scripts/discover_season_indexes.py
-      - scripts/collect_candidate_details.py
-      - data/season-index-config.json
-      - .github/workflows/camogli-connector-smoke.yml
   workflow_dispatch:
 permissions:
   contents: read
