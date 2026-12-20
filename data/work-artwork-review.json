@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-20T01:16:59+00:00",
+      "checked_at": "2026-12-20T01:22:56+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -34,20 +34,12 @@
       "candidates": [],
       "checked_at": "2026-12-20T01:17:06+00:00",
       "composer": "Alessandro Meacci",
+      "publication_without_artwork": true,
+      "reason": "Nessuna copertina autonoma verificata. Pubblicazione senza immagine approvata editorialmente.",
+      "source_url": "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/",
       "status": "no_commons_match",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164",
-      "publication_without_artwork": true,
-      "source_url": "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/",
-      "reason": "Nessuna copertina autonoma verificata. Pubblicazione senza immagine approvata editorialmente."
-    },
-    {
-      "candidates": [],
-      "checked_at": "2026-12-20T01:17:13+00:00",
-      "composer": "Paolo Coggiola",
-      "status": "no_commons_match",
-      "title": "Caruso & the Girl",
-      "work_id": "oa-w-000165"
+      "work_id": "oa-w-000164"
     }
   ]
 }
