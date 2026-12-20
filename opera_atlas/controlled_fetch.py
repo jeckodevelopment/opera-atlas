@@ -7,6 +7,8 @@ from __future__ import annotations
 import hashlib
 import socket
 import ssl
+import shutil
+import subprocess
 import sqlite3
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
@@ -76,6 +78,48 @@ def _official_target(url: str, official_url: str) -> None:
         raise AccessDenied("HTTPS URL must have exactly the approved official hostname")
 
 
+# These institutional sites have returned chains accepted by the system curl
+# trust store but not by Python's OpenSSL. Keep the fallback narrowly scoped.
+SYSTEM_TLS_HOSTS = frozenset({"www.basilicataturistica.it", "www.comune.luni.sp.it"})
+
+
+def _certificate_failure(exc):
+    cause = exc.reason if isinstance(exc, URLError) else exc
+    return isinstance(cause, ssl.SSLCertVerificationError)
+
+
+def _system_tls_fetch(url, limit):
+    """Use curl's verified system trust store, without redirects or user config."""
+    target = urlsplit(url)
+    if (target.scheme != "https" or target.hostname not in SYSTEM_TLS_HOSTS
+            or target.username or target.password or target.port is not None
+            or not shutil.which("curl")):
+        raise FetchUnavailable("page unavailable", category="tls_error")
+    command = [
+        "curl", "-q", "--silent", "--show-error", "--no-location",
+        "--proto", "=https", "--max-redirs", "0", "--max-time", str(TIMEOUT),
+        "--max-filesize", str(limit), "--user-agent", USER_AGENT,
+        "--header", "Accept: text/html", "--write-out",
+        "%{stderr}%{http_code}\n%{content_type}", "--", url,
+    ]
+    try:
+        result = subprocess.run(command, capture_output=True, timeout=TIMEOUT + 3,
+                                check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise FetchUnavailable("page unavailable", category="tls_error") from exc
+    if result.returncode:
+        raise FetchUnavailable("page unavailable", category="tls_error")
+    metadata = result.stderr.decode("utf-8", errors="replace").split("\n", 1)
+    if len(metadata) != 2 or not metadata[0].isdigit():
+        raise FetchUnavailable("page unavailable", category="http_status")
+    status = int(metadata[0])
+    if status not in (200, 202):
+        raise FetchUnavailable("page unavailable", status_code=status, category="http_status")
+    if len(result.stdout) > limit:
+        raise FetchUnavailable("HTML response too large", category="response_too_large")
+    return result.stdout, metadata[1].lower()
+
+
 def fetch_official_html(
     conn: sqlite3.Connection, *,
     source_id: int, url: str, network_enabled: bool = False,
@@ -110,9 +154,15 @@ def fetch_official_html(
                 raw_robots = response.read(256_001)
                 if len(raw_robots) <= 256_000:
                     robots = raw_robots.decode("utf-8", errors="replace")
-    except (HTTPError, URLError, OSError, TimeoutError):
-        # robots.txt cannot be read; leave the explicit-disallow set empty.
-        pass
+    except (HTTPError, URLError, OSError, TimeoutError) as exc:
+        if (opener is None and _certificate_failure(exc)
+                and urlsplit(robots_url).hostname in SYSTEM_TLS_HOSTS):
+            try:
+                raw_robots, _ = _system_tls_fetch(robots_url, 256_000)
+                robots = raw_robots.decode("utf-8", errors="replace")
+            except FetchUnavailable:
+                pass
+        # An unavailable robots file supplies no explicit Disallow directive.
     if robots is not None:
         rules = robots.splitlines()
         # HTML placeholders and malformed content have no valid directives.
@@ -155,6 +205,12 @@ def fetch_official_html(
             raise FetchUnavailable("page unavailable", status_code=exc.code,
                                    category="http_status") from exc
         except (URLError, OSError, TimeoutError) as exc:
+            if (opener is None and _certificate_failure(exc)
+                    and urlsplit(url).hostname in SYSTEM_TLS_HOSTS):
+                body, content_type = _system_tls_fetch(url, max_bytes)
+                if "text/html" not in content_type:
+                    raise FetchUnavailable("not an HTML page", category="non_html")
+                break
             if attempt == 0:
                 continue
             raise FetchUnavailable("page unavailable",
