@@ -47,6 +47,8 @@ on:
       - 'scripts/corroborate_performances.py'
       - 'tests/test_corrob_performances.py'
       - 'data/reviewed-performance-decisions.json'
+      # Editorial exclusions must reconcile the public candidate queue.
+      - 'data/reviewed-non-opera-candidates.json'
       - 'data/rovigo-reviewed-additional-productions.json'
       - 'scripts/apply_rovigo_additional_reviewed.py'
       - 'scripts/apply_reviewed_performance_evidence.py'
