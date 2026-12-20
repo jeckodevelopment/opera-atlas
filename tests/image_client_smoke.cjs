@@ -27,6 +27,20 @@ const context={window:{},document:doc,console,URL,fetch:async url=>({ok:true,jso
 vm.runInNewContext(source,context);
 const lib=context.window.OperaAtlasImages;
 assert.ok(lib,"image library must initialize");
+for(const [city,venue,id] of [
+  ["Camogli","Teatro Sociale di Camogli","091"],
+  ["Parma","Teatro Farnese","092"],
+  ["Roma","Terme di Caracalla","093"],
+  ["Pordenone","Teatro comunale Giuseppe Verdi","094"]
+]){
+  const item=lib.venue({municipality:city,venue});
+  assert.equal(item.src,"/atlas/assets/images/venues/oa-vd-000"+id+".webp",city);
+  assert.equal(item.kind,"verified_local_venue",city);
+  const bytes=fs.readFileSync(path.join(root,"site",item.src.replace("/atlas/","")));
+  assert.equal(bytes.toString("ascii",0,4),"RIFF",city);
+  assert.equal(bytes.toString("ascii",8,12),"WEBP",city);
+}
+
 for(const name of [...Object.values(lib.FILES),...Object.values(lib.WORKS)])manifest.commons[name]=asset(name);
 (async()=>{
 await lib.load();
