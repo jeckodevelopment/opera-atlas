@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T20:58:13+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-20T20:53:18+00:00",
-  "last_network_checked_pages": 0,
+  "checked_at": "2026-12-20T21:00:54+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-20T21:00:54+00:00",
+  "last_network_checked_pages": 1,
   "total_works": 167,
   "covered_works": 164,
   "images_by_kind": {
@@ -33,11 +33,20 @@
       "candidate_urls": [
         "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1"
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "retry_after": "2026-12-22",
+          "policy_version": 4,
+          "work_id": "oa-w-000167",
+          "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+          "last_attempt": "2026-12-20",
+          "reason": "no_suitable_official_poster"
+        }
+      ],
       "status": "pending_source_review"
     }
   ],
-  "checked_pages": 0,
+  "checked_pages": 1,
   "official_images": 15,
   "archival_images": 123,
   "editorial_fallbacks": 0,
@@ -64,5 +73,12 @@
       "composer": "Leonardo Vinci"
     }
   ],
-  "outcomes": []
+  "outcomes": [
+    {
+      "slug": "ammalato-immaginario",
+      "work_id": "oa-w-000167",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+      "status": "no_suitable_official_poster"
+    }
+  ]
 }

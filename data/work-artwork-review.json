@@ -24,7 +24,7 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-20T20:53:18+00:00",
+      "checked_at": "2026-12-20T21:01:01+00:00",
       "composer": "Cristian Carrara",
       "status": "review_required",
       "title": "L'amor mio",
@@ -40,6 +40,15 @@
       "status": "no_commons_match",
       "title": "La serva ladrona",
       "work_id": "oa-w-000164"
+    },
+    {
+      "candidates": [],
+      "checked_at": "2026-12-20T21:00:54+00:00",
+      "composer": "Leonardo Vinci",
+      "reason": "WikimediaError",
+      "status": "retry_required",
+      "title": "L’ammalato immaginario",
+      "work_id": "oa-w-000167"
     }
   ]
 }

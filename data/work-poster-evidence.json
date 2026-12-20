@@ -725,6 +725,14 @@
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
       "last_attempt": "2026-12-20",
       "reason": "no_suitable_official_poster"
+    },
+    "oa-w-000167|https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1": {
+      "retry_after": "2026-12-22",
+      "policy_version": 4,
+      "work_id": "oa-w-000167",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+      "last_attempt": "2026-12-20",
+      "reason": "no_suitable_official_poster"
     }
   }
 }
