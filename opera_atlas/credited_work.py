@@ -92,7 +92,7 @@ def programme_credits(html: str):
     pairs = []
     offset = 0
     for i, part in enumerate(reader.parts):
-        for label in reversed(list(re.finditer(r"(?i)\b(?:musica\s+di|di)\s+", part))):
+        for label in reversed(list(re.finditer(r"(?i)\b(?:musica\s+(?:di\s+)?|di\s+)", part))):
             prefix = part[:label.start()].strip(" |:–-")
             if prefix.casefold().endswith(("libretto", "regia", "direzione")):
                 continue

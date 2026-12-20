@@ -1894,7 +1894,14 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 from opera_atlas.donizetti_preview_2027 import KEYS as preview_keys,URL as preview_url
                 from opera_atlas.new_regional_opera import SOURCES as regional_sources
                 from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
-                if item["source_key"] in MILANO_SOURCES:
+                from opera_atlas.umbria_tour import VENUES as UMBRIA_TOUR_VENUES
+                from opera_atlas.cilea_opera import KEY as CILEA_KEY
+                if item["source_key"] in UMBRIA_TOUR_VENUES or item["source_key"] == CILEA_KEY:
+                    # Mixed programmes require the venue-specific, credited
+                    # parser. Generic event metadata cannot establish opera.
+                    parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
+                        item["source_key"],item["official_url"],page.html,registry))]
+                elif item["source_key"] in MILANO_SOURCES:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in regional_sources:

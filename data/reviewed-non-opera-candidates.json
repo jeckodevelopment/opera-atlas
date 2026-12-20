@@ -676,6 +676,69 @@
       "title": "Merry Christmas and Happy New Swing",
       "reason": "concerto",
       "evidence_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/brokeback-mountain/",
+      "title": "Brokeback Mountain",
+      "reason": "play with music, adattamento teatrale",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/brokeback-mountain/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/il-lago-dei-cigni/",
+      "title": "Il lago dei cigni",
+      "reason": "balletto con coreografie di Marius Petipa",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/il-lago-dei-cigni/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/la-vedova-allegra/",
+      "title": "La vedova allegra",
+      "reason": "operetta di Franz Lehár",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/la-vedova-allegra/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/il-medico-dei-pazzi/",
+      "title": "Il medico dei pazzi",
+      "reason": "commedia di Eduardo Scarpetta",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/il-medico-dei-pazzi/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/il-piacere-dellonesta/",
+      "title": "Il piacere dell’onestà",
+      "reason": "commedia di Luigi Pirandello",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/il-piacere-dellonesta/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/lungo-viaggio-verso-la-notte/",
+      "title": "Lungo viaggio verso la notte",
+      "reason": "dramma di Eugene O’Neill",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/lungo-viaggio-verso-la-notte/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/sabato-domenica-e-lunedi/",
+      "title": "Sabato, domenica e lunedì",
+      "reason": "commedia di Eduardo De Filippo",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/sabato-domenica-e-lunedi/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/malinconico-moderatamente-felice/",
+      "title": "Malinconico moderatamente felice",
+      "reason": "spettacolo teatrale di De Silva e Gallo",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/malinconico-moderatamente-felice/"
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "source_url": "https://www.catonateatro.it/spettacolo/quaranta-ma-non-li-dimostra-cilea-2026/",
+      "title": "Quaranta ma non li dimostra",
+      "reason": "commedia di Peppino e Titina De Filippo",
+      "evidence_url": "https://www.catonateatro.it/spettacolo/quaranta-ma-non-li-dimostra-cilea-2026/"
     }
   ]
 }

@@ -8,6 +8,7 @@ import re
 from urllib.parse import urlsplit
 from opera_atlas.national_detail_parser import clean, MONTHS
 from opera_atlas.spoleto_tls_parser import DATE_ROW, WEEKDAY
+from opera_atlas.credited_work import programme_credits, identity
 
 VENUES = {
     "spoleto-caio-tls-rolling": ("Spoleto", "Teatro Caio Melisso"),
@@ -30,54 +31,61 @@ def season_year(url):
 def parse(html, *, key, url, registry):
     year = season_year(url)
     city, venue = VENUES[key]
-    text = " ".join(clean(html).split())
-    # Caio Melisso may appear in the main season. The other stops must
-    # occur in the explicitly labelled regional section.
+    # Keep offsets in the same visible-text representation as the credit reader.
+    text, credits = programme_credits(html)
+    regional = re.search(r"(?i)\bSTAGIONE REGIONALE\b", text)
     if key == "spoleto-caio-tls-rolling":
-        section = text.split("STAGIONE REGIONALE")[0]
+        start, end = 0, regional.start() if regional else len(text)
     else:
-        sections = re.split(r"(?i)\bSTAGIONE REGIONALE\b", text, maxsplit=1)
-        if len(sections) != 2:
+        if not regional:
             raise ValueError("TLS regional programme not published")
-        section = sections[1]
-    matches = list(re.finditer(re.escape(venue) + r"\b", section, re.I))
-    if len(matches) != 1:
-        raise ValueError("TLS regional venue missing or ambiguous")
-    at = matches[0]
-    # The work heading must precede the venue in the regional section and
-    # its composer must be explicitly credited in the same programme.
-    before = (text[:text.index(section)] + section[:at.start()])[-2400:]
-    works = list(registry.get("works", {}).values())
-    def norm(s): return s.casefold().replace("’", "'").replace("æ", "ae")
-    normalized = norm(before)
-    hits = []
-    for work in works:
-        title = norm(work["title"])
-        pos = normalized.rfind(title)
-        if pos < 0: continue
-        credit = re.escape(work["composer"].split()[-1].casefold())
-        if re.search(r"\b" + credit + r"\b", norm(text[:text.index("STAGIONE REGIONALE")]) if "STAGIONE REGIONALE" in text else norm(text)):
-            hits.append((pos, work))
-    if not hits: raise ValueError("TLS regional work not credited")
-    last = max(x[0] for x in hits)
-    selected = [w for p,w in hits if p == last]
-    if len(selected) != 1: raise ValueError("ambiguous TLS regional work")
-    work = selected[0]
-    after = section[at.end():]
-    # Stop at the next venue, and reject cancellation or school-only notices.
-    end = re.search(r"(?i)\b(?:ASSISI|PERUGIA|CITTÀ DI CASTELLO|ORVIETO|TODI|SPOLETO|La stagione|I protagonisti)\b", after)
-    if end: after = after[:end.start()]
-    if re.search(r"(?i)\b(?:annullat[oa]|cancellat[oa]|rinviat[oa]|scuole)\b", after):
-        raise ValueError("unverified TLS public stop")
-    rows = []
+        start, end = regional.end(), len(text)
+    # A title/credit pair owns only the text before the next credited work.
+    credits = sorted(set(credits), key=lambda x: x[2])
+    locations = re.compile(
+        r"(?i)\b(?:SPOLETO\s+Teatro Caio Melisso|ASSISI\s+Teatro Lyrick|"
+        r"PERUGIA\s+Teatro Morlacchi|CITTÀ DI CASTELLO\s+Teatro degli Illuminati|"
+        r"TODI\s+Teatro Comunale|ORVIETO\s+Teatro[^,;]*?)\b"
+    )
     row_pattern = re.compile(DATE_ROW.pattern.replace("(?:ore|alle)", "(?:alle\\s+ore|ore|alle)"), re.I)
-    for weekday, day, month, hour, minute in row_pattern.findall(after):
-        dt = date(year, MONTHS[month.casefold()], int(day))
-        if dt.weekday() != WEEKDAY[weekday.casefold().replace("ì","i")]:
-            raise ValueError("TLS regional weekday mismatch")
-        rows.append({"event_title":work["title"], "composer":work["composer"],
-                     "venue":venue, "date":dt.isoformat(),
-                     "starts_at":f"{int(hour):02d}:{minute}"})
-    if not rows or len(rows) != len({r["date"] for r in rows}):
-        raise ValueError("TLS regional public dates missing or ambiguous")
-    return rows
+    rows = {}
+    for i, (title, composer, _, credit_end) in enumerate(credits):
+        if credit_end >= end:
+            continue
+        stop = min(end, credits[i + 1][2] if i + 1 < len(credits) else end)
+        section_start = max(start, credit_end)
+        if section_start >= stop:
+            continue
+        section = text[section_start:stop]
+        locations_found = list(locations.finditer(section))
+        for j, location in enumerate(locations_found):
+            if not re.search(re.escape(venue) + r"\b", location[0], re.I):
+                # Some official panels omit the city, so match the exact
+                # theatre below only when no city-labelled panel was found.
+                continue
+            panel = section[location.end():locations_found[j + 1].start()
+                            if j + 1 < len(locations_found) else len(section)]
+            if re.search(r"(?i)\b(?:annullat[oa]|cancellat[oa]|rinviat[oa])\b", panel):
+                continue
+            title, composer = identity(title, composer, registry)
+            for weekday, day, month, hour, minute in row_pattern.findall(panel):
+                dt = date(year, MONTHS[month.casefold()], int(day))
+                if dt.weekday() != WEEKDAY[weekday.casefold().replace("ì", "i")]:
+                    raise ValueError("TLS regional weekday mismatch")
+                # A school label attached to this date excludes that slot.
+                match = next(m for m in row_pattern.finditer(panel)
+                             if m.groups() == (weekday, day, month, hour, minute))
+                suffix = panel[match.end():]
+                next_row = row_pattern.search(suffix)
+                suffix = suffix[:next_row.start()] if next_row else suffix
+                if re.search(r"(?i)\b(?:scuole|scolastic[ah]e?|annullat[oa]|cancellat[oa]|rinviat[oa])\b", suffix):
+                    continue
+                row = {"event_title": title, "composer": composer, "venue": venue,
+                       "date": dt.isoformat(), "starts_at": f"{int(hour):02d}:{minute}"}
+                slot = (dt.isoformat(), row["starts_at"])
+                if slot in rows and rows[slot] != row:
+                    raise ValueError("conflicting TLS regional show identity")
+                rows[slot] = row
+    if not rows:
+        raise ValueError("TLS regional public dates or credits missing")
+    return [rows[slot] for slot in sorted(rows)]

@@ -431,6 +431,12 @@ def classify(key:str,url:str,reviewed:set[str])->str:
     if (key=="rovigo-regione-programma-2026-27"
         and url=="https://www.culturaveneto.it/spettacoli/musica/3563a671-d9b2-46bf-a10d-776af9ab17bc"):
         return "excluded_nonopera"
+    from opera_atlas.umbria_tour import VENUES as UMBRIA_VENUES
+    from opera_atlas.cilea_opera import KEY as CILEA_KEY, eligible as cilea_detail
+    if key in UMBRIA_VENUES or (key == CILEA_KEY and cilea_detail(url)):
+        # Shared season pages and individual event pages may gain dates.
+        # A previously published URL cannot close the live acquisition.
+        return "needs_review"
     if key=="savona-giocosa-rolling-opera":
         # One evergreen index contains independent works and recite; an URL
         # match to one published staging never closes the entire source.

@@ -260,6 +260,25 @@ def roll(config:dict,*,today:date,network_enabled:bool=False,
                               (item["official_url"],)).fetchone()["id"]
                 page=fetcher(db,source_id=source_id,url=prospective,network_enabled=True)
                 links=extract(item["key"],prospective,page.html,item["min_links"])
+                if item["key"] == "cilea-reggio-rolling-opera":
+                    # The mixed Cilea index alone cannot establish an opera
+                    # season. Verify at least one first-party detail before
+                    # switching the last known working index.
+                    from opera_atlas.cilea_opera import parse as parse_cilea, year as cilea_year
+                    from scripts.publish_catalog_v2 import REGISTRY
+                    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+                    verified = False
+                    for link in links[:12]:
+                        try:
+                            detail = fetcher(db, source_id=source_id, url=link, network_enabled=True)
+                            rows = parse_cilea(detail.html, link, registry)
+                            verified = any(int(row["date"][:4]) == cilea_year(prospective) for row in rows)
+                        except (AccessDenied, FetchUnavailable, ValueError, OSError):
+                            continue
+                        if verified:
+                            break
+                    if not verified:
+                        raise ValueError("Cilea future opera detail not verified")
                 # Index content must be structured and from the requested
                 # official season, not a generic redirect or legacy index.
                 if item["key"]=="scala-season-2026-27":
