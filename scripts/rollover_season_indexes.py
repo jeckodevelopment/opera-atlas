@@ -17,7 +17,10 @@ from scripts.daily_ingest import _write_atomic
 from scripts.publish_catalog_v2 import ROOT
 
 HEALTH=ROOT/"data"/"season-rollover-health.json"
+from opera_atlas.umbria_tour import VENUES as UMBRIA_VENUES, season_year as umbria_year
 ROLLOVER_KEYS={
+    *UMBRIA_VENUES,
+    "cilea-reggio-rolling-opera",
     "lirico-gaber-milano-rolling-opera",
     "pesaro-rof-2026",
     "martina-valle-itria-2026",
@@ -52,6 +55,17 @@ def next_index(source:dict,*,today:date,allow_early:bool=False)->str|None:
     if key not in ROLLOVER_KEYS or source["access_status"]!="approved":
         return None
     url=urlsplit(source["url"])
+    if key=="cilea-reggio-rolling-opera":
+        from opera_atlas.cilea_opera import year as cilea_year
+        try: year=cilea_year(source["url"])
+        except ValueError:return None
+        if year>=2099 or (not allow_early and today<date(year,10,1)):return None
+        return f"https://www.catonateatro.it/edizione/teatro-cilea-{year+1}/"
+    if key in UMBRIA_VENUES:
+        try: year=umbria_year(source["url"])
+        except ValueError: return None
+        if year>=2099 or (not allow_early and today<date(year,10,1)):return None
+        return f"https://www.tls-belli.it/stagione-lirica-{year+1}/"
     if key=="lirico-gaber-milano-rolling-opera":
         match=re.fullmatch(r"/stagione-(20\d{2})-(20\d{2})/",url.path)
         if (not match or url.hostname!="teatroliricogiorgiogaber.it"

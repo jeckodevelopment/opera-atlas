@@ -1028,6 +1028,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-reggio-calabria-pagliacci:2026-01-30",
+      "starts_at": "2026-01-30T21:00:00+01:00",
+      "local_date": "2026-01-30",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Pagliacci",
+      "composer": "Ruggero Leoncavallo",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.catonateatro.it/spettacolo/pagliacci/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-cagliari-lucrezia-borgia:2026-01-31",
       "starts_at": "2026-01-31T19:00:00+01:00",
       "local_date": "2026-01-31",
@@ -2576,6 +2594,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-reggio-calabria-tosca:2026-03-27",
+      "starts_at": "2026-03-27T21:00:00+01:00",
+      "local_date": "2026-03-27",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.catonateatro.it/spettacolo/tosca/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-pisa-verdi-elisir-d-amore:2026-03-29",
       "starts_at": "2026-03-29T15:30:00+02:00",
       "local_date": "2026-03-29",
@@ -2609,6 +2645,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/stagione-25-26-ottone-in-villa/"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-reggio-calabria-tosca:2026-03-29",
+      "starts_at": "2026-03-29T17:30:00+02:00",
+      "local_date": "2026-03-29",
+      "time_known": true,
+      "time_label": "17:30",
+      "status": "announced",
+      "title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.catonateatro.it/spettacolo/tosca/"
       ]
     },
     {
@@ -5681,6 +5735,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-todi-elisir-d-amore:2026-06-28",
+      "starts_at": "2026-06-28T18:00:00+02:00",
+      "local_date": "2026-06-28",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Comunale",
+      "municipality": "Todi",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://comune.todi.pg.it/it/news/118527/l-elisir-d-amore-per-i-150-anni-del-teatro-comunale-di-todi"
+      ]
+    },
+    {
       "id": "curated:historical-2026-venezia-fenice-venere-e-adone:2026-06-30",
       "starts_at": "2026-06-30T19:00:00+02:00",
       "local_date": "2026-06-30",
@@ -6635,6 +6707,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-spoleto-dido-and-aeneas:2026-08-07",
+      "starts_at": "2026-08-07T20:30:00+02:00",
+      "local_date": "2026-08-07",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Caio Melisso",
+      "municipality": "Spoleto",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.spoleto.pg.it/it/news/2022369"
+      ]
+    },
+    {
       "id": "curated:historical-2026-taormina-nabucco:2026-08-07",
       "starts_at": "2026-08-07T21:00:00+02:00",
       "local_date": "2026-08-07",
@@ -6671,6 +6761,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-spoleto-dido-and-aeneas:2026-08-08",
+      "starts_at": "2026-08-08T18:00:00+02:00",
+      "local_date": "2026-08-08",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Caio Melisso",
+      "municipality": "Spoleto",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.spoleto.pg.it/it/news/2022369"
+      ]
+    },
+    {
       "id": "curated:historical-2026-macerata-il-barbiere-di-siviglia:2026-08-08",
       "starts_at": "2026-08-08T21:00:00+02:00",
       "local_date": "2026-08-08",
@@ -6704,6 +6812,24 @@
       "longitude": null,
       "sources": [
         "https://www.comune.viareggio.lu.it/eventi/CLT-Puccini-Festival-2031.html"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-spoleto-dido-and-aeneas:2026-08-09",
+      "starts_at": "2026-08-09T17:00:00+02:00",
+      "local_date": "2026-08-09",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Caio Melisso",
+      "municipality": "Spoleto",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.spoleto.pg.it/it/news/2022369"
       ]
     },
     {
@@ -7691,6 +7817,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-assisi-elisir-d-amore:2026-09-21",
+      "starts_at": "2026-09-21T20:30:00+02:00",
+      "local_date": "2026-09-21",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Lyrick",
+      "municipality": "Assisi",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+      ]
+    },
+    {
       "id": "curated:auto-e0585c924c7d06c0:2026-09-22",
       "starts_at": "2026-09-22T19:00:00+02:00",
       "local_date": "2026-09-22",
@@ -7745,6 +7889,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-perugia-elisir-d-amore:2026-09-23",
+      "starts_at": "2026-09-23T20:30:00+02:00",
+      "local_date": "2026-09-23",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Morlacchi",
+      "municipality": "Perugia",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-cagliari-il-cappello-di-paglia-di-firenze:2026-09-24",
       "starts_at": "2026-09-24T19:00:00+02:00",
       "local_date": "2026-09-24",
@@ -7779,6 +7941,42 @@
       "sources": [
         "https://www.operalombardia.it/calendario/",
         "https://teatrosocialecomo.it/spettacoli/turandot-2/"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-citta-di-castello-elisir-d-amore:2026-09-24",
+      "starts_at": "2026-09-24T20:30:00+02:00",
+      "local_date": "2026-09-24",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro degli Illuminati",
+      "municipality": "Città di Castello",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-citta-di-castello-elisir-d-amore:2026-09-25",
+      "starts_at": "2026-09-25T18:00:00+02:00",
+      "local_date": "2026-09-25",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro degli Illuminati",
+      "municipality": "Città di Castello",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
       ]
     },
     {
@@ -7980,6 +8178,42 @@
       "longitude": null,
       "sources": [
         "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-todi-dido-and-aeneas:2026-09-27",
+      "starts_at": "2026-09-27T17:00:00+02:00",
+      "local_date": "2026-09-27",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Comunale",
+      "municipality": "Todi",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/"
+      ]
+    },
+    {
+      "id": "curated:reviewed-2026-todi-dido-and-aeneas:2026-09-28",
+      "starts_at": "2026-09-28T20:30:00+02:00",
+      "local_date": "2026-09-28",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Comunale",
+      "municipality": "Todi",
+      "region": "Umbria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/"
       ]
     },
     {

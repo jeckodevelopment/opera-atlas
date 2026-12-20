@@ -38,7 +38,17 @@ def build(source:dict, registry:dict)->dict:
             raise ValueError("missing theatre address: "+venue["id"])
         if not isinstance(venue.get("history"),str) or len(venue["history"].strip())<80:
             raise ValueError("missing theatre history: "+venue["id"])
-        if venue.get("photo_url") and venue["id"] in {"oa-vd-000088", "oa-vd-000089"}:
+        if venue.get("photo_url") and venue["id"] in {f"oa-vd-{n:06d}" for n in range(95, 101)}:
+            reviewed = {row["id"]: row for row in json.loads(
+                (ROOT / "data/venue-photo-sources.json").read_text(encoding="utf-8"))}
+            photo = reviewed.get(venue["id"])
+            if not photo or any(venue.get(k) != photo.get(v) for k,v in (
+                ("photo_url","source"),("photo_source_url","source_url"),
+                ("photo_credit","credit"),("photo_license","license"))):
+                raise ValueError("unverified Umbria or Cilea photograph")
+            if not (ROOT / "site/assets/images/venues" / (venue["id"] + ".webp")).is_file():
+                raise ValueError("missing archived venue photograph")
+        elif venue.get("photo_url") and venue["id"] in {"oa-vd-000088", "oa-vd-000089"}:
             reviewed = {"oa-vd-000088":["https://static.wixstatic.com/media/82264f_5063e391bb3447628056d9f977c2dacf~mv2.jpg","https://www.gregorianum.com/la-storia","Sala Gregorianum, fotografia pubblicata sul sito ufficiale","Diritti non specificati; sito ufficiale"],"oa-vd-000089":["https://centropime.org/wp-content/uploads/2023/08/affitto_sale_teatro.jpg","https://centropime.org/affitto-sale/","Centro PIME, fotografia della sala teatrale","Diritti non specificati; sito ufficiale"]}
             if [venue.get(k) for k in ("photo_url", "photo_source_url", "photo_credit", "photo_license")] != reviewed[venue["id"]]:
                 raise ValueError("unverified Milan theatre photograph")

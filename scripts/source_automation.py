@@ -29,6 +29,12 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "spoleto-caio-tls-rolling": ("Spoleto|Teatro Caio Melisso",),
+    "todi-comunale-tls-rolling": ("Todi|Teatro Comunale",),
+    "cilea-reggio-rolling-opera": ("Reggio Calabria|Teatro Francesco Cilea",),
+    "assisi-lyrick-tls-rolling": ("Assisi|Teatro Lyrick",),
+    "perugia-morlacchi-tls-rolling": ("Perugia|Teatro Morlacchi",),
+    "citta-castello-illuminati-tls-rolling": ("Città di Castello|Teatro degli Illuminati",),
     "pordenone-verdi-rolling": ("Pordenone|Teatro comunale Giuseppe Verdi",),
     "udine-nuovo-rolling": ("Udine|Teatro Nuovo Giovanni da Udine",),
     "taranto-opera-rolling": ("Taranto|Teatro Orfeo",),
