@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T15:38:47+00:00",
+  "checked_at": "2026-12-20T16:33:26+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-0367019a912bd8e54f1d",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
-      "title_hint": "christmas vibes"
-    },
     {
       "candidate_id": "oa-index-3d07b1f2e9f578a36150",
       "status": "already_catalogued_program",
@@ -16,27 +9,6 @@
       "official_url": "https://www.euritmus.com/2756-2/",
       "title_hint": "2756 2",
       "program_id": "oa-p-3d07b1f2e9f578a3"
-    },
-    {
-      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
-      "title_hint": "la lirica sotto l albero"
-    },
-    {
-      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
-      "title_hint": "merry christmas and happy new swing"
-    },
-    {
-      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "trapani-luglio-musicale-2026",
-      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
-      "title_hint": "babbo natale e l amuleto magico"
     },
     {
       "candidate_id": "oa-index-9f22675263cb98b60933",
@@ -93,6 +65,12 @@
       "work_id": "oa-w-000045",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/"
+    },
+    {
+      "candidate_id": "oa-index-0367019a912bd8e54f1d",
+      "status": "excluded_nonopera",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/"
     },
     {
       "candidate_id": "oa-index-03fa95f1d0382ffee131",
@@ -1071,6 +1049,12 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/"
     },
     {
+      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
+      "status": "excluded_nonopera",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/"
+    },
+    {
       "candidate_id": "oa-index-8bc8b40e1da92efab27d",
       "status": "already_catalogued",
       "work_id": "oa-w-000080",
@@ -1580,6 +1564,12 @@
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372"
     },
     {
+      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "status": "excluded_nonopera",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/"
+    },
+    {
       "candidate_id": "oa-index-cdd31fc347130709c69a",
       "status": "already_catalogued",
       "work_id": "oa-w-000009",
@@ -1648,6 +1638,12 @@
       "work_id": "oa-w-000145",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/tancredi/"
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
+      "status": "excluded_nonopera",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/"
     },
     {
       "candidate_id": "oa-index-d2ef656825ce4e763a57",
