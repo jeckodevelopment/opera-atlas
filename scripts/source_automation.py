@@ -465,6 +465,9 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
             "configured_connectors": len(approved),
             "recent_successful_connectors": len(successful),
             "source_attention": ("none" if successful else
+                                 "awaiting_official_programme" if approved and all(
+                                     s["failure_reason"] == "future_official_programme_unverified"
+                                     for s in approved) else
                                  "not_checked" if approved and all(
                                      s["last_status"] == "not_checked" for s in approved) else
                                  "scan_failed" if approved else "not_configured"),
