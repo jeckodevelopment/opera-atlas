@@ -82,7 +82,7 @@ class NationalVenueDirectoryTests(unittest.TestCase):
     def test_unprofiled_new_canonical_venue_does_not_block_verified_performances(self):
         registry=copy.deepcopy(self.registry)
         registry["venues"]["New City|New Theatre"]={
-            "id":"oa-v-000099","name":"New Theatre","city":"New City",
+            "id":"oa-v-999999","name":"New Theatre","city":"New City",
             "region":"Test","slug":"new-theatre","city_slug":"new-city"
         }
         result=build(self.source,registry)

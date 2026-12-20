@@ -10716,6 +10716,146 @@
           "20:00"
         ]
       ]
+    },
+    {
+      "key": "reviewed-2026-spoleto-dido-and-aeneas",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Caio Melisso",
+      "municipality": "Spoleto",
+      "region": "Umbria",
+      "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369",
+      "dates": [
+        [
+          "2026-08-07",
+          "20:30"
+        ],
+        [
+          "2026-08-08",
+          "18:00"
+        ],
+        [
+          "2026-08-09",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-todi-dido-and-aeneas",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Comunale",
+      "municipality": "Todi",
+      "region": "Umbria",
+      "source_url": "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/",
+      "dates": [
+        [
+          "2026-09-27",
+          "17:00"
+        ],
+        [
+          "2026-09-28",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-todi-elisir-d-amore",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Comunale",
+      "municipality": "Todi",
+      "region": "Umbria",
+      "source_url": "https://comune.todi.pg.it/it/news/118527/l-elisir-d-amore-per-i-150-anni-del-teatro-comunale-di-todi",
+      "dates": [
+        [
+          "2026-06-28",
+          "18:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-assisi-elisir-d-amore",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Lyrick",
+      "municipality": "Assisi",
+      "region": "Umbria",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "dates": [
+        [
+          "2026-09-21",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-perugia-elisir-d-amore",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Morlacchi",
+      "municipality": "Perugia",
+      "region": "Umbria",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "dates": [
+        [
+          "2026-09-23",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-citta-di-castello-elisir-d-amore",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro degli Illuminati",
+      "municipality": "Città di Castello",
+      "region": "Umbria",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "dates": [
+        [
+          "2026-09-24",
+          "20:30"
+        ],
+        [
+          "2026-09-25",
+          "18:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-reggio-calabria-pagliacci",
+      "title": "Pagliacci",
+      "composer": "Ruggero Leoncavallo",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
+      "dates": [
+        [
+          "2026-01-30",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-reggio-calabria-tosca",
+      "title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "source_url": "https://www.catonateatro.it/spettacolo/tosca/",
+      "dates": [
+        [
+          "2026-03-27",
+          "21:00"
+        ],
+        [
+          "2026-03-29",
+          "17:30"
+        ]
+      ]
     }
   ]
 }

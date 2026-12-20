@@ -21,6 +21,12 @@ ROOT=MANIFEST.parents[1]
 SOURCE_ALLOWLIST=ROOT/"data"/"auto-source-urls.json"
 HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
+    "spoleto-caio-tls-rolling":("Spoleto","Teatro Caio Melisso"),
+    "todi-comunale-tls-rolling":("Todi","Teatro Comunale"),
+    "cilea-reggio-rolling-opera":("Reggio Calabria","Teatro Francesco Cilea"),
+    "assisi-lyrick-tls-rolling":("Assisi","Teatro Lyrick"),
+    "perugia-morlacchi-tls-rolling":("Perugia","Teatro Morlacchi"),
+    "citta-castello-illuminati-tls-rolling":("Città di Castello","Teatro degli Illuminati"),
     "pordenone-verdi-rolling":("Pordenone","Teatro comunale Giuseppe Verdi"),
     "udine-nuovo-rolling":("Udine","Teatro Nuovo Giovanni da Udine"),
     "taranto-opera-rolling":("Taranto","Teatro Orfeo"),
@@ -455,7 +461,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
     if existing is not None:return existing
-    region={"Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
+    region={"Assisi":"Umbria","Perugia":"Umbria","Città di Castello":"Umbria","Todi":"Umbria","Reggio Calabria":"Calabria","Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
     if region is None:
         raise ValueError(f"cannot provision venue without verified region: {city!r}")
     key=city+"|"+venue

@@ -165,6 +165,14 @@ def known_arena_edition_work(slug:str,registry:dict)->dict|None:
     return matches[0] if len(matches)==1 else None
 
 def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->list[dict]:
+    from opera_atlas import cilea_opera as cilea
+    if source_key==cilea.KEY:
+        return [{**row,"starts_at":official_local_time(row["date"],row["starts_at"])}
+                for row in cilea.parse(html,url,registry)]
+    from opera_atlas.umbria_tour import VENUES, parse
+    if source_key in VENUES:
+        return [{**row,"starts_at":official_local_time(row["date"],row["starts_at"])}
+                for row in parse(html,key=source_key,url=url,registry=registry)]
     from opera_atlas.national_rolling_venues import SOURCES as national, parse_detail
     if source_key in national:
         return [{**row,"starts_at":official_local_time(row["date"],row["starts_at"])}

@@ -743,6 +743,48 @@
       "official_url": "https://teatro.arteinvitapinerolo.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "assisi-lyrick-tls-rolling",
+      "url": "https://www.tls-belli.it/stagione-lirica-2027/",
+      "official_url": "https://www.tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "perugia-morlacchi-tls-rolling",
+      "url": "https://www.tls-belli.it/stagione-lirica-2027/",
+      "official_url": "https://www.tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "citta-castello-illuminati-tls-rolling",
+      "url": "https://www.tls-belli.it/stagione-lirica-2027/",
+      "official_url": "https://www.tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "cilea-reggio-rolling-opera",
+      "url": "https://www.catonateatro.it/edizione/teatro-cilea-2026/",
+      "official_url": "https://www.catonateatro.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "spoleto-caio-tls-rolling",
+      "url": "https://www.tls-belli.it/stagione-lirica-2027/",
+      "official_url": "https://www.tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "todi-comunale-tls-rolling",
+      "url": "https://www.tls-belli.it/stagione-lirica-2027/",
+      "official_url": "https://www.tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

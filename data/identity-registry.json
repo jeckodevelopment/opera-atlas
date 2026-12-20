@@ -1775,6 +1775,54 @@
       "name": "Teatro comunale Giuseppe Verdi",
       "city": "Pordenone",
       "region": "Friuli-Venezia Giulia"
+    },
+    "Spoleto|Teatro Caio Melisso": {
+      "id": "oa-v-000094",
+      "slug": "teatro-caio-melisso",
+      "city_slug": "spoleto",
+      "name": "Teatro Caio Melisso",
+      "city": "Spoleto",
+      "region": "Umbria"
+    },
+    "Assisi|Teatro Lyrick": {
+      "id": "oa-v-000095",
+      "slug": "teatro-lyrick",
+      "city_slug": "assisi",
+      "name": "Teatro Lyrick",
+      "city": "Assisi",
+      "region": "Umbria"
+    },
+    "Perugia|Teatro Morlacchi": {
+      "id": "oa-v-000096",
+      "slug": "teatro-morlacchi",
+      "city_slug": "perugia",
+      "name": "Teatro Morlacchi",
+      "city": "Perugia",
+      "region": "Umbria"
+    },
+    "Città di Castello|Teatro degli Illuminati": {
+      "id": "oa-v-000097",
+      "slug": "teatro-degli-illuminati",
+      "city_slug": "citta-di-castello",
+      "name": "Teatro degli Illuminati",
+      "city": "Città di Castello",
+      "region": "Umbria"
+    },
+    "Todi|Teatro Comunale": {
+      "id": "oa-v-000098",
+      "slug": "teatro-comunale",
+      "city_slug": "todi",
+      "name": "Teatro Comunale",
+      "city": "Todi",
+      "region": "Umbria"
+    },
+    "Reggio Calabria|Teatro Francesco Cilea": {
+      "id": "oa-v-000099",
+      "slug": "teatro-francesco-cilea",
+      "city_slug": "reggio-calabria",
+      "name": "Teatro Francesco Cilea",
+      "city": "Reggio Calabria",
+      "region": "Calabria"
     }
   },
   "stagings": {
@@ -5111,6 +5159,70 @@
       "slug": "norma",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma",
       "season": "2026/27"
+    },
+    "reviewed-2026-spoleto-dido-and-aeneas": {
+      "id": "oa-s-000434",
+      "work_id": "oa-w-000052",
+      "venue_id": "oa-v-000094",
+      "slug": "dido-and-aeneas",
+      "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369",
+      "season": "2026"
+    },
+    "reviewed-2026-todi-dido-and-aeneas": {
+      "id": "oa-s-000435",
+      "work_id": "oa-w-000052",
+      "venue_id": "oa-v-000098",
+      "slug": "dido-and-aeneas",
+      "source_url": "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/",
+      "season": "2026"
+    },
+    "reviewed-2026-todi-elisir-d-amore": {
+      "id": "oa-s-000436",
+      "work_id": "oa-w-000073",
+      "venue_id": "oa-v-000098",
+      "slug": "elisir-d-amore",
+      "source_url": "https://comune.todi.pg.it/it/news/118527/l-elisir-d-amore-per-i-150-anni-del-teatro-comunale-di-todi",
+      "season": "2026"
+    },
+    "reviewed-2026-assisi-elisir-d-amore": {
+      "id": "oa-s-000437",
+      "work_id": "oa-w-000073",
+      "venue_id": "oa-v-000095",
+      "slug": "elisir-d-amore",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "season": "2026"
+    },
+    "reviewed-2026-perugia-elisir-d-amore": {
+      "id": "oa-s-000438",
+      "work_id": "oa-w-000073",
+      "venue_id": "oa-v-000096",
+      "slug": "elisir-d-amore",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "season": "2026"
+    },
+    "reviewed-2026-citta-di-castello-elisir-d-amore": {
+      "id": "oa-s-000439",
+      "work_id": "oa-w-000073",
+      "venue_id": "oa-v-000097",
+      "slug": "elisir-d-amore",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/",
+      "season": "2026"
+    },
+    "reviewed-2026-reggio-calabria-pagliacci": {
+      "id": "oa-s-000440",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000099",
+      "slug": "pagliacci",
+      "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
+      "season": "2026"
+    },
+    "reviewed-2026-reggio-calabria-tosca": {
+      "id": "oa-s-000441",
+      "work_id": "oa-w-000022",
+      "venue_id": "oa-v-000099",
+      "slug": "tosca",
+      "source_url": "https://www.catonateatro.it/spettacolo/tosca/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -14378,6 +14490,84 @@
       "staging_id": "oa-s-000433",
       "original_date": "2026-11-20",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma"
+    },
+    "reviewed-2026-spoleto-dido-and-aeneas|2026-08-07": {
+      "id": "oa-r-001607",
+      "staging_id": "oa-s-000434",
+      "original_date": "2026-08-07",
+      "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
+    },
+    "reviewed-2026-spoleto-dido-and-aeneas|2026-08-08": {
+      "id": "oa-r-001608",
+      "staging_id": "oa-s-000434",
+      "original_date": "2026-08-08",
+      "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
+    },
+    "reviewed-2026-spoleto-dido-and-aeneas|2026-08-09": {
+      "id": "oa-r-001609",
+      "staging_id": "oa-s-000434",
+      "original_date": "2026-08-09",
+      "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
+    },
+    "reviewed-2026-todi-dido-and-aeneas|2026-09-27": {
+      "id": "oa-r-001610",
+      "staging_id": "oa-s-000435",
+      "original_date": "2026-09-27",
+      "source_url": "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/"
+    },
+    "reviewed-2026-todi-dido-and-aeneas|2026-09-28": {
+      "id": "oa-r-001611",
+      "staging_id": "oa-s-000435",
+      "original_date": "2026-09-28",
+      "source_url": "https://www.tls-belli.it/2026/09/25/dido-and-aeneas-a-todi/"
+    },
+    "reviewed-2026-todi-elisir-d-amore|2026-06-28": {
+      "id": "oa-r-001612",
+      "staging_id": "oa-s-000436",
+      "original_date": "2026-06-28",
+      "source_url": "https://comune.todi.pg.it/it/news/118527/l-elisir-d-amore-per-i-150-anni-del-teatro-comunale-di-todi"
+    },
+    "reviewed-2026-assisi-elisir-d-amore|2026-09-21": {
+      "id": "oa-r-001613",
+      "staging_id": "oa-s-000437",
+      "original_date": "2026-09-21",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+    },
+    "reviewed-2026-perugia-elisir-d-amore|2026-09-23": {
+      "id": "oa-r-001614",
+      "staging_id": "oa-s-000438",
+      "original_date": "2026-09-23",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+    },
+    "reviewed-2026-citta-di-castello-elisir-d-amore|2026-09-24": {
+      "id": "oa-r-001615",
+      "staging_id": "oa-s-000439",
+      "original_date": "2026-09-24",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+    },
+    "reviewed-2026-citta-di-castello-elisir-d-amore|2026-09-25": {
+      "id": "oa-r-001616",
+      "staging_id": "oa-s-000439",
+      "original_date": "2026-09-25",
+      "source_url": "https://www.tls-belli.it/2026/06/29/la-tournee-regionale-si-aggiorna/"
+    },
+    "reviewed-2026-reggio-calabria-pagliacci|2026-01-30": {
+      "id": "oa-r-001617",
+      "staging_id": "oa-s-000440",
+      "original_date": "2026-01-30",
+      "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/"
+    },
+    "reviewed-2026-reggio-calabria-tosca|2026-03-27": {
+      "id": "oa-r-001618",
+      "staging_id": "oa-s-000441",
+      "original_date": "2026-03-27",
+      "source_url": "https://www.catonateatro.it/spettacolo/tosca/"
+    },
+    "reviewed-2026-reggio-calabria-tosca|2026-03-29": {
+      "id": "oa-r-001619",
+      "staging_id": "oa-s-000441",
+      "original_date": "2026-03-29",
+      "source_url": "https://www.catonateatro.it/spettacolo/tosca/"
     }
   },
   "reserved_works": {

@@ -653,7 +653,19 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading=None
             self.heading_text=[]
 
+def _cilea_season(url):
+    from opera_atlas.cilea_opera import year
+    try: year(url); return True
+    except ValueError:return False
+
 def eligible(key:str,url:str)->bool:
+    from opera_atlas import cilea_opera as cilea
+    if key==cilea.KEY:return cilea.eligible(url) or _cilea_season(url)
+    from opera_atlas.umbria_tour import VENUES, season_year
+    if key in VENUES:
+        try: season_year(url)
+        except ValueError: return False
+        return True
     from opera_atlas.national_rolling_venues import SOURCES as national, eligible_detail
     if key in national:
         return eligible_detail(key,url)
@@ -1020,6 +1032,17 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas import cilea_opera as cilea
+    if key==cilea.KEY:
+        from scripts.publish_catalog_v2 import REGISTRY
+        links=cilea.index(html,index_url,json.loads(REGISTRY.read_text(encoding="utf-8")))
+        if len(links)<min_links:raise ValueError("Cilea opera programme not verified")
+        return links
+    from opera_atlas.umbria_tour import VENUES, parse
+    if key in VENUES:
+        from scripts.publish_catalog_v2 import REGISTRY
+        parse(html,key=key,url=index_url,registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+        return [index_url]
     from opera_atlas.national_rolling_venues import SOURCES as national, extract_index
     if key in national:
         return extract_index(html,key=key,url=index_url,min_links=min_links)
@@ -1236,7 +1259,10 @@ def validate_config(config:dict)->list[dict]:
     from opera_atlas.new_regional_opera import SOURCES
     from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
     from opera_atlas.national_rolling_venues import SOURCES as national
+    from opera_atlas.umbria_tour import VENUES, HOST, season_year
     allowed={
+        **{key:(HOST,"/stagione-lirica-2027/") for key in VENUES},
+        "cilea-reggio-rolling-opera":("www.catonateatro.it","/edizione/teatro-cilea-2026/"),
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
            for key,info in national.items()},
         **{key:(urlsplit(info["index"]).hostname,urlsplit(info["index"]).path)
@@ -1349,7 +1375,12 @@ def validate_config(config:dict)->list[dict]:
         seen.add(key)
         index=urlsplit(item["url"])
         host,path=allowed[key]
-        if key in national:
+        if key=="cilea-reggio-rolling-opera":
+            valid_season=_cilea_season(item["url"])
+        elif key in VENUES:
+            try: season_year(item["url"]); valid_season=True
+            except ValueError: valid_season=False
+        elif key in national:
             valid_season=item["url"]==national[key][0]
         elif key=="lirico-gaber-milano-rolling-opera":
             from opera_atlas.milano_lirica import valid_index
@@ -1778,6 +1809,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     # for explicitly reviewed future-season endpoints. Keep
                     # 5xx, network errors and all other HTTP statuses technical.
                     future_endpoints={
+                        "spoleto-caio-tls-rolling",
+                        "todi-comunale-tls-rolling",
+                        "assisi-lyrick-tls-rolling",
+                        "perugia-morlacchi-tls-rolling",
+                        "citta-castello-illuminati-tls-rolling",
                         "modena-municipal-opera-2027-28",
                         "ferrara-season-opera-2027-28",
                         "jesi-opera-season-2027",
@@ -1809,6 +1845,13 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 elif (item["key"]=="salerno-verdi-rolling-opera" and
                       str(exc)=="future_salerno_season_not_yet_verified"):
                     # Official page still lists 2026; no 2027 recita verified.
+                    diagnostic="future_official_programme_unverified"
+                elif item["key"] in {
+                    "spoleto-caio-tls-rolling", "todi-comunale-tls-rolling",
+                    "assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
+                    "citta-castello-illuminati-tls-rolling"} and str(exc) in (
+                        "TLS regional programme not published",
+                        "TLS regional venue missing or ambiguous"):
                     diagnostic="future_official_programme_unverified"
                 elif item["key"]=="rovigo-sociale-opera-2026-27":
                     # The official municipal page changes format regularly.

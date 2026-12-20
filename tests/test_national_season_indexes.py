@@ -168,6 +168,7 @@ class NationalIndexTests(unittest.TestCase):
 
     def test_all_indexes_are_explicitly_configured(self):
         self.assertEqual({x["key"] for x in self.config["sources"]},{
+            *{'spoleto-caio-tls-rolling', 'assisi-lyrick-tls-rolling', 'cilea-reggio-rolling-opera', 'citta-castello-illuminati-tls-rolling', 'todi-comunale-tls-rolling', 'perugia-morlacchi-tls-rolling'},
             "pime-milano-rolling-opera", "lirico-gaber-milano-rolling-opera",
             "rho-rolling-opera", "regio-torino-rolling-opera",
             "camogli-spazio-musica-rolling",

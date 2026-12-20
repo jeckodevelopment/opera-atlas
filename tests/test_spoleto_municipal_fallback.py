@@ -114,7 +114,7 @@ class SpoletoMunicipalFallbackTests(unittest.TestCase):
         built,ids,urls,report=promote(facts,registry,evidence,candidates,[],
                                      today=date(2026,11,22))
         existing=[x for x in built["productions"]
-                  if x["municipality"]=="Spoleto" and x["source_url"]==URL]
+                  if x["municipality"]=="Spoleto" and x["venue"]=="Teatro Nuovo Gian Carlo Menotti" and x["source_url"]==URL]
         self.assertEqual(len(existing),1,report)
         self.assertEqual(len(existing[0]["dates"]),3,report)
         already_published=any(x["municipality"]=="Spoleto"

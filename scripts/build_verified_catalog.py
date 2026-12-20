@@ -1249,11 +1249,19 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     local_urls = {row["source_url"] for row in local_document["productions"]}
     permitted.update(row["source_url"] for row in rho_document["productions"])
     permitted.update(local_urls)
+    umbria_document = json.loads((ROOT / "data/reviewed-umbria-cilea-2026.json").read_text(encoding="utf-8"))
+    umbria_review = {row["key"]: row for row in umbria_document["productions"]}
+    if umbria_document.get("schema_version") != 1 or len(umbria_review) != len(umbria_document["productions"]):
+        raise ValueError("invalid reviewed Umbria and Cilea programme")
+    umbria_urls = {row["source_url"] for row in umbria_review.values()}
+    permitted.update(umbria_urls)
     events = []
     keys = set()
     for production in manifest["productions"]:
         validate_production(production,touring)
         url = production["source_url"]
+        if production["key"].startswith("reviewed-2026-") and production["key"] in umbria_review and umbria_review[production["key"]] != production:
+            raise ValueError("unreviewed Umbria or Cilea production")
         if (production["key"] in milano_review or url in {p["source_url"] for p in milano_review.values()}):
             if milano_review.get(production["key"]) != production:
                 raise ValueError("unreviewed Milan production or showtimes")
