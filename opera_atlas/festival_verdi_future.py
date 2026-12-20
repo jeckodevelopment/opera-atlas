@@ -16,6 +16,8 @@ from opera_atlas.work_identity import resolve_work
 
 HOST = "teatroregioparma.it"
 KEY = "festival-verdi-rolling"
+# Official 2026 public musical-theatre production at Teatro Farnese.
+FARNESE_ARCHIVE = "https://teatroregioparma.it/spettacolo/zenobia-regina/"
 EDITION = re.compile(r"/categoria-spettacoli/edizione-(\d{2})-festival-verdi/")
 DETAIL = re.compile(r"/spettacolo/([a-z0-9-]+)/?")
 NON_OPERA = re.compile(
@@ -120,6 +122,8 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
 
     Unknown operas are left for normal authority review rather than invented.
     """
+    if url == FARNESE_ARCHIVE:
+        return parse_farnese_archive(html, registry=registry)
     if not eligible_detail(url) or not 2027 <= year <= 2099:
         raise ValueError("unapproved Festival Verdi opera detail")
     from scripts.collect_candidate_details import FirstHeading
@@ -157,3 +161,33 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
              "venue": venue, "date": day,
              "starts_at": official_local_time(day, clock)} for day, clock in dates]
 
+
+
+def parse_farnese_archive(html: str, *, registry: dict) -> list[dict]:
+    """The official 2026 Zenobia Regina production, explicitly at Farnese.
+
+    The festival also lists unrelated concerts and meetings. Only this
+    independently reviewed production URL is eligible for this exception.
+    """
+    from scripts.collect_candidate_details import FirstHeading
+    from scripts.build_verified_catalog import official_local_time
+    from opera_atlas.credited_work import identity
+    heading = FirstHeading()
+    heading.feed(html)
+    if (heading.first or "").casefold() != "zenobia regina":
+        raise ValueError("Farnese archive title missing")
+    text = clean(html)
+    primary = text.split("Ticket a partire", 1)[0]
+    if not (re.search(r"\bMusica Lucia Ronchetti\b", primary, re.I)
+            and re.search(r"\bTeatro musicale\b", primary, re.I)
+            and re.search(r"\bTeatro Farnese\b", primary)
+            and re.search(r"\b2026\b", primary)):
+        raise ValueError("Farnese archive credits or venue missing")
+    title, composer = identity("Zenobia Regina", "Lucia Ronchetti", registry)
+    dates = parse_national_showtimes(html, source_key="parma-opera-2027",
+                                     url=FARNESE_ARCHIVE, title=title, composer=composer)
+    if dates != [("2026-10-15", "21:00")]:
+        raise ValueError("Farnese archive schedule changed")
+    return [{"event_title":title, "composer":composer, "venue":"Teatro Farnese",
+             "date":day, "starts_at":official_local_time(day, clock)}
+            for day, clock in dates]

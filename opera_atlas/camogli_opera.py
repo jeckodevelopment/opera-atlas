@@ -6,9 +6,11 @@ from urllib.parse import urljoin, urlsplit
 
 INDEX = "https://www.teatrosocialecamogli.it/programma-stagione/spazio-musica/"
 VENUE = "Teatro Sociale di Camogli"
-# Three public Rigoletto tickets, 27–29 August 2026.
+# Public opera tickets for the 2026 Spazio Musica season.
 REVIEWED_ARCHIVE = frozenset(
     "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto"+suffix+"/"
+    for suffix in ("", "-2", "-3")) | frozenset(
+    "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte"+suffix+"/"
     for suffix in ("", "-2", "-3"))
 MONTHS = dict(zip("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(), range(1, 13)))
 CREDIT = re.compile(r'^(.+?)\s+Opera\s+[“"«](.+?)[”"»]\s*$', re.I)

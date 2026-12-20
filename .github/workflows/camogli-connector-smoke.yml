@@ -25,12 +25,13 @@ jobs:
               return fetch_official_html(db, source_id=1, url=url, network_enabled=True).html
           index = extract_index(fetch(INDEX), url=INDEX, min_links=1)
           assert REVIEWED_ARCHIVE.issubset(index)
-          dates = set()
+          dates = {}
           for url in sorted(REVIEWED_ARCHIVE):
               title, composer, venue, day, clock = parse_detail(fetch(url), url=url, registry=None)
-              assert title == "Rigoletto" and composer == "Giuseppe Verdi"
+              assert (title, composer) in {("Rigoletto", "Giuseppe Verdi"), ("Così fan tutte", "Wolfgang Amadeus Mozart")}
               assert venue == "Teatro Sociale di Camogli" and clock == "20:00"
-              dates.add(day)
-          assert dates == {"2026-08-27", "2026-08-28", "2026-08-29"}, dates
-          print("Verified", sorted(dates))
+              dates.setdefault(title, set()).add(day)
+          assert dates == {"Rigoletto": {"2026-08-27", "2026-08-28", "2026-08-29"},
+                           "Così fan tutte": {"2026-07-30", "2026-07-31", "2026-08-01"}}, dates
+          print("Verified", dates)
           PY

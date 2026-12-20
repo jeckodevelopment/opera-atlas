@@ -36,7 +36,9 @@ class FestivalVerdiRollingTests(unittest.TestCase):
             "https://teatroregioparma.it/spettacolo/stiffelio/",
         ]
         self.assertEqual(extract_index(HTML, url=INDEX, min_links=3), expected)
-        self.assertEqual(extract("festival-verdi-rolling", INDEX, HTML, 3), expected)
+        from opera_atlas.festival_verdi_future import FARNESE_ARCHIVE
+        self.assertEqual(extract("festival-verdi-rolling", INDEX, HTML, 3),
+                         sorted(expected + [FARNESE_ARCHIVE]))
 
     def test_strict_index_year_and_detail_hosts(self):
         self.assertEqual(edition_year(INDEX), 2027)
