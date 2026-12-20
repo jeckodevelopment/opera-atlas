@@ -405,6 +405,10 @@
     "lirico-gaber-milano-rolling-opera": {
       "strategy": "verified_rollover",
       "verification": "test_verified"
+    },
+    "camogli-spazio-musica-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
