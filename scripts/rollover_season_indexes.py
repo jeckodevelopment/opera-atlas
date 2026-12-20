@@ -65,7 +65,7 @@ def next_index(source:dict,*,today:date,allow_early:bool=False)->str|None:
         try: year=umbria_year(source["url"])
         except ValueError: return None
         if year>=2099 or (not allow_early and today<date(year,10,1)):return None
-        return f"https://www.tls-belli.it/stagione-lirica-{year+1}/"
+        return f"https://tls-belli.it/stagione-lirica-{year+1}/"
     if key=="lirico-gaber-milano-rolling-opera":
         match=re.fullmatch(r"/stagione-(20\d{2})-(20\d{2})/",url.path)
         if (not match or url.hostname!="teatroliricogiorgiogaber.it"

@@ -17,7 +17,7 @@ VENUES = {
     "perugia-morlacchi-tls-rolling": ("Perugia", "Teatro Morlacchi"),
     "citta-castello-illuminati-tls-rolling": ("Città di Castello", "Teatro degli Illuminati"),
 }
-HOST = "www.tls-belli.it"
+HOST = "tls-belli.it"
 INDEX = "https://" + HOST + "/stagione-lirica-2027/"
 
 def season_year(url):
