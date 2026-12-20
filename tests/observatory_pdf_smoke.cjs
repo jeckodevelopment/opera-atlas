@@ -28,7 +28,7 @@ function validatePdf(params){
  const bytes=pdfBytes(params);
  const source=Buffer.from(bytes).toString("latin1");
  assert.ok(source.startsWith("%PDF-1.4\n"));
- assert.equal((source.match(/\/Type \/Page \/Parent/g)||[]).length,11);
+ assert.equal((source.match(/\/Type \/Page \/Parent/g)||[]).length,12);
  const xref=Number(source.match(/startxref\n(\d+)\n%%EOF$/)?.[1]);
  assert.equal(source.slice(xref,xref+5),"xref\n");
  assert.match(source,/\/BaseFont \/Manrope-400/);
@@ -59,8 +59,8 @@ assert.match(missing,/Dati editoriali non disponibili/);
 const noYear=validatePdf({...input,year:"all"});
 assert.match(noYear,/Seleziona un singolo anno solare/);
 const zero=pdfBytes({...input,rows:[],allRows:[],editorials:new Map()});
-assert.equal((Buffer.from(zero).toString("latin1").match(/\/Type \/Page \/Parent/g)||[]).length,11);
-console.log("PDF smoke tests passed: 11 pages, xref, filtering, missing data, empty selection.");
+assert.equal((Buffer.from(zero).toString("latin1").match(/\/Type \/Page \/Parent/g)||[]).length,12);
+console.log("PDF smoke tests passed: 12 pages without directory, xref, filtering, missing data, empty selection.");
 
 const E=require("../observatory-explore/engine.js");
 const normalized=E.normalize([
@@ -80,7 +80,7 @@ console.log("Composite program parity with Explore passed");
 
 // Cover filters are taken from the same selection as the report.
 const coverSource=Buffer.from(pdfBytes({...input,year:"2027",season:"2026-2027",region:"Marche",reviewedOn:"2026-12-19"})).toString("latin1");
-for(const value of ["2027","2026-2027","Marche","2026-12-19","Dati aggiornati al"])assert.ok(coverSource.includes(value),value);
+for(const value of ["2027","2026-2027","Marche","19/12/2026","Dati aggiornati al"])assert.ok(coverSource.includes(value),value);
 const allCover=Buffer.from(pdfBytes({...input,year:"all",season:"all",region:"all"})).toString("latin1");
 for(const value of ["Tutti gli anni","Tutte le stagioni","Tutta Italia"])assert.ok(allCover.includes(value),value);
 
@@ -88,3 +88,36 @@ assert.equal(result.circulation.find(w=>w.title==="Opera A").performances.size,2
 assert.equal(result.circulation.find(w=>w.title==="Opera B").performances.size,1);
 assert.equal(result.circulation.find(w=>w.title==="Opera C").performances.size,1);
 assert.ok(validatePdf(input).includes("(RECITE)"));
+
+
+const {italianDate,exactPremiere}=require("../observatory/report-pdf-manrope-v4.js");
+assert.equal(italianDate("2026-12-11"),"11/12/2026");
+assert.equal(italianDate("2026-12-11",{premiere:true}),"2026, Dic 11");
+assert.equal(exactPremiere({premiere_year:2026,premiere_date:"2025-12-11"}),false);
+const venueList=[
+ {id:"vd1",canonical_venue_id:"v1",name:"Teatro Pergolesi",city:"Jesi",region:"Marche"},
+ {id:"vd2",canonical_venue_id:"v2",name:"Sede directory Piemonte",city:"Torino",region:"Piemonte"},
+ {id:"vd3",name:"Sede censita",city:"Jesi",region:"Marche"}
+];
+const directoryPdf=Buffer.from(pdfBytes({...input,venues:venueList,venuesReviewedOn:"2026-12-19"})).toString("latin1");
+assert.match(directoryPdf,/Teatri censiti/);
+assert.match(directoryPdf,/Sede censita/);
+assert.match(directoryPdf,/19\/12\/2026/);
+const filteredPdf=Buffer.from(pdfBytes({...input,region:"Marche",venues:venueList})).toString("latin1");
+assert.ok(!filteredPdf.includes("Sede directory Piemonte"));
+const historyMap=new Map(input.editorials);
+historyMap.set("w2",{work:{title:"La traviata",composer:"Verdi"},history:{premiere_year:2026,premiere_venue:"Teatro La Fenice",premiere_city:"Venezia"}});
+const mixed=Buffer.from(pdfBytes({...input,editorials:historyMap})).toString("latin1");
+assert.ok(mixed.includes("Teatro La Fenice - Venezia"));
+assert.ok(!mixed.includes("2026, Nov 14"));
+assert.ok(validatePdf(input).includes("2026, Nov 14"));
+const many=new Map();
+const manyRows=[];
+for(let i=0;i<24;i++){
+ const id="w"+i;
+ manyRows.push({...rows[0],id:"r"+i,workId:id});
+ many.set(id,{work:{title:"Opera "+i,composer:"Autore"},history:{premiere_year:2026}});
+}
+const manyPdf=Buffer.from(pdfBytes({...input,rows:manyRows,allRows:manyRows,editorials:many})).toString("latin1");
+assert.equal((manyPdf.match(/\/Type \/Page \/Parent/g)||[]).length,14);
+console.log("Date italiane, luoghi, censimento e paginazione verificati.");
