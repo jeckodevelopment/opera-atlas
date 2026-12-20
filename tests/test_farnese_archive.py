@@ -13,5 +13,19 @@ class FarneseArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_farnese_archive(html.replace("Teatro Farnese", "Teatro Regio di Parma"), registry={})
 
+class VenueResolutionTests(unittest.TestCase):
+    def test_explicit_physical_venues(self):
+        from scripts.auto_catalogue import verified_venue
+        registry = {"venues": {}}
+        for source, city, venue in (
+            ("camogli-spazio-musica-rolling", "Camogli", "Teatro Sociale di Camogli"),
+            ("festival-verdi-rolling", "Parma", "Teatro Farnese"),
+            ("opera-roma-season-2026-27", "Roma", "Terme di Caracalla"),
+        ):
+            self.assertEqual(verified_venue(source, [{"venue": venue}], registry),
+                             (city, venue, None))
+        self.assertIsNone(verified_venue("festival-verdi-rolling",
+                                        [{"venue": "Teatro sconosciuto"}], registry))
+
 if __name__ == "__main__":
     unittest.main()
