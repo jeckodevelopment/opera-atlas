@@ -29,6 +29,7 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "lirico-gaber-milano-rolling-opera": ("Milano|Teatro Lirico Giorgio Gaber",),
     "arezzo-camu-rolling-opera": ("Arezzo|Casa della Musica",),
     "matera-guerrieri-rolling-opera": ("Matera|Cineteatro Comunale Gerardo Guerrieri",),
     "arezzo-petrarca-rolling-opera": ("Arezzo|Teatro Petrarca",),

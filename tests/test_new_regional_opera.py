@@ -21,7 +21,7 @@ class RegionalOperaTests(unittest.TestCase):
             self.assertEqual(VENUE_BY_SOURCE[key], (city, venues[0]))
             self.assertEqual(INDEX_VENUES[key], (city+"|"+venues[0],))
         self.assertEqual(config[FIDENTE]["access_status"], "approved")
-        self.assertEqual(config[CSA]["access_status"], "pending")
+        self.assertEqual(config[CSA]["access_status"], "approved")
         self.assertEqual(config[ZANDONAI]["access_status"], "approved")
 
     def test_index_discovers_new_titles_and_rejects_other_origins(self):
