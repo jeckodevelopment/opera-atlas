@@ -9,7 +9,15 @@ import re
 from urllib.parse import urljoin, urlsplit
 from opera_atlas.asti_alfieri_parser import Reader
 
+GREGORIANUM = "gregorianum-milano-rolling-opera"
+GREGORIANUM_LOCATION = "/location/0131450573509/sala-gregorianum"
+
 SOURCES = {
+    GREGORIANUM: {
+        "index": "https://www.mailticket.it" + GREGORIANUM_LOCATION,
+        "host": "www.mailticket.it", "prefix": "/evento/",
+        "venue": "Teatro Gregorianum",
+    },
     "pime-milano-rolling-opera": {
         "index": "https://teatropime.it/stagione-pime",
         "host": "teatropime.it", "prefix": "/spettacolo/",
@@ -38,6 +46,10 @@ def eligible_detail(key, url):
         return False
     source = SOURCES[key]
     u = urlsplit(url)
+    if key == GREGORIANUM:
+        return bool(u.scheme == "https" and u.netloc == source["host"]
+                    and not u.query and not u.fragment
+                    and re.fullmatch(r"/evento/[0-9]+/[a-z0-9-]+", u.path))
     return (u.scheme == "https" and u.hostname == source["host"]
             and u.port is None and not u.username and not u.password
             and not u.query and not u.fragment
@@ -60,6 +72,32 @@ def valid_index(key, url):
 def extract_index(key, html, *, url, min_links=1):
     if key not in SOURCES or not valid_index(key,url):
         raise ValueError("unapproved Milan season index")
+    if key == GREGORIANUM:
+        from html.parser import HTMLParser
+        class LocationEvents(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.depth = 0
+                self.links = set()
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "div":
+                    if self.depth:
+                        self.depth += 1
+                    elif "artist-event-item" in attrs.get("class", "").split():
+                        self.depth = 1
+                if self.depth and tag == "a":
+                    target = urljoin(url, attrs.get("href", ""))
+                    if eligible_detail(key, target):
+                        self.links.add(target)
+            def handle_endtag(self, tag):
+                if tag == "div" and self.depth:
+                    self.depth -= 1
+        parser = LocationEvents()
+        parser.feed(html)
+        if len(parser.links) < min_links:
+            raise ValueError("Gregorianum location events missing")
+        return sorted(parser.links)
     reader = Reader()
     reader.feed(html)
     links = sorted({target for href in reader.links
@@ -72,6 +110,8 @@ def extract_index(key, html, *, url, min_links=1):
 def parse_detail(key, url, html):
     if not eligible_detail(key, url):
         raise ValueError("unapproved Milan detail")
+    if key == GREGORIANUM:
+        return parse_gregorianum_ticket(html)
     reader = Reader()
     reader.feed(html)
     title = " ".join(reader.h1).strip()
@@ -139,3 +179,55 @@ def parse_gregorianum(html):
         rows.append((title, composer, "Teatro Gregorianum",
                      stamp.date().isoformat(), stamp.strftime("%H:%M")))
     return list(dict.fromkeys(rows))
+
+
+def parse_gregorianum_ticket(html):
+    """Read the authorized ticket page for this exact venue and a known opera."""
+    import json
+    from html import unescape
+    from pathlib import Path
+    from opera_atlas.national_detail_parser import clean
+    from opera_atlas.work_identity import canonical_title
+
+    def field(pattern):
+        match = re.search(pattern, html, re.I | re.S)
+        if not match:
+            raise ValueError("missing Gregorianum ticket field")
+        return clean(unescape(match[1])).strip()
+
+    title = field(r'<h1[^>]*id="titolo-man"[^>]*>(.*?)</h1>')
+    credit = field(r'<h2[^>]*id="h2mansottot"[^>]*>(.*?)</h2>')
+    if not credit.casefold().startswith("di ") or EXCLUDED.search(title):
+        raise ValueError("Gregorianum reduced or uncredited work")
+    venue = field(r'(<div class="nw_cntr">.*?</div>)')
+    if "Sala Gregorianum" not in venue or "Via Lodovico Settala" not in venue:
+        raise ValueError("Gregorianum physical venue missing")
+    if GREGORIANUM_LOCATION not in html:
+        raise ValueError("Gregorianum location link missing")
+    # Match the ticket seller's abbreviated composer against the canonical
+    # work and its reviewed multilingual aliases. Unknown works stay in review.
+    registry = json.loads((Path(__file__).resolve().parents[1] /
+                           "data/identity-registry.json").read_text())
+    def words(value):
+        return re.findall(r"[A-Za-zÀ-ÿ]+", value.casefold())
+    def matches_credit(composer):
+        actual, expected = words(credit[3:]), words(composer)
+        return bool(actual and len(actual) <= len(expected)
+                    and actual[-1] == expected[-1]
+                    and all(a == b or (len(a) == 1 and b.startswith(a))
+                            for a, b in zip(actual[:-1], expected[:-1]))
+                    and len(actual) == len(expected))
+    matches = [w for w in list(registry["works"].values()) +
+               list(registry.get("reserved_works", {}).values())
+               if matches_credit(w["composer"]) and
+               canonical_title(title.title() if title.isupper() else title,
+                               w["composer"]).casefold() == w["title"].casefold()]
+    if len(matches) != 1:
+        raise ValueError("Gregorianum work requires independent verification")
+    day = field(r'<p>\s*(?:luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)\s+(\d{2}/\d{2}/20\d{2})\s*</p>')
+    clock_match = re.search(r'Inizio:\s*([01]?\d|2[0-3]):([0-5]\d)', html, re.I)
+    if not clock_match:
+        raise ValueError("Gregorianum start time missing")
+    when = datetime.strptime(day, "%d/%m/%Y").date().isoformat()
+    return matches[0]["title"], matches[0]["composer"], "Teatro Gregorianum", [
+        (when, f"{int(clock_match[1]):02d}:{clock_match[2]}")]

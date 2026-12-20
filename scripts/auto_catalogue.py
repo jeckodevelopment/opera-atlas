@@ -21,6 +21,7 @@ ROOT=MANIFEST.parents[1]
 SOURCE_ALLOWLIST=ROOT/"data"/"auto-source-urls.json"
 HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
+    "gregorianum-milano-rolling-opera":("Milano","Teatro Gregorianum"),
     "spoleto-caio-tls-rolling":("Spoleto","Teatro Caio Melisso"),
     "todi-comunale-tls-rolling":("Todi","Teatro Comunale"),
     "cilea-reggio-rolling-opera":("Reggio Calabria","Teatro Francesco Cilea"),

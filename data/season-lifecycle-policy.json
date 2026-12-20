@@ -465,6 +465,10 @@
     "matera-guerrieri-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "gregorianum-milano-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
