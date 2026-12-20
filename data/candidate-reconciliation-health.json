@@ -1,13 +1,23 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:02:42+00:00",
+  "checked_at": "2026-12-20T16:23:47+00:00",
   "total": 656,
   "states": {
-    "already_catalogued": 348,
+    "already_catalogued": 350,
     "not_in_official_season": 12,
-    "excluded_nonopera": 195,
-    "needs_review": 97,
+    "excluded_nonopera": 290,
     "not_at_venue": 4
   },
-  "changes": []
+  "changes": [
+    {
+      "candidate_id": "oa-index-b38de8185499d79047e1",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    }
+  ]
 }

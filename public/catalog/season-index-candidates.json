@@ -69,7 +69,7 @@
       "id": "oa-index-0367019a912bd8e54f1d",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -173,7 +173,7 @@
       "id": "oa-index-07aa4fa18b7955a062f3",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-3/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -197,7 +197,7 @@
       "id": "oa-index-07fb2a44a72ed5501ff3",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/michele-bravi-commedia-musicale-tour/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -237,7 +237,7 @@
       "id": "oa-index-0b4becc34fbdc61c7c5e",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ed-obrien/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -253,7 +253,7 @@
       "id": "oa-index-0bbe4d32c9829c4aa840",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/vincenzo-schettini-viaggio-al-centro-della-fisica/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -341,7 +341,7 @@
       "id": "oa-index-11bbbf3a951efdf67716",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/omaggio-a-morricone-musiche-da-oscar-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -365,7 +365,7 @@
       "id": "oa-index-1210773da620b977f2c2",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/edoardo-leo-ti-racconto-una-storia-5/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -373,7 +373,7 @@
       "id": "oa-index-12160bfe524d81d6a1dc",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/edimaker/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -381,7 +381,7 @@
       "id": "oa-index-1219220f0230fb9df0c8",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/federica-camba-e-gianluca-scintilla-fubelli-io-marte-tu-mercole/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -429,7 +429,7 @@
       "id": "oa-index-15aedf76a2e0fee7b1eb",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/zitte-mai-4/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -453,7 +453,7 @@
       "id": "oa-index-182689b5e358d84139bf",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-kessisoglu-sfidati-di-me/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -533,7 +533,7 @@
       "id": "oa-index-1b2f3bf0057b86850cdd",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -573,7 +573,7 @@
       "id": "oa-index-1d2699ed5a86e590207b",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/il-grande-gatsby-the-show/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -605,7 +605,7 @@
       "id": "oa-index-1dfe9962a190cd9ae85b",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ghemon-la-prima-volta-lultima-voltalunica-volta/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -829,7 +829,7 @@
       "id": "oa-index-25996f04c5f39240d2d6",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/una-notte-per-faber/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -837,7 +837,7 @@
       "id": "oa-index-259f0de27f2511618d8e",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/raffaella-sognando-la-carra/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -885,7 +885,7 @@
       "id": "oa-index-28063f5ab1f944935a41",
       "source_key": "udine-nuovo-rolling",
       "official_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -957,7 +957,7 @@
       "id": "oa-index-2cfc2d327f840604ba8b",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/la-vie-en-rose-bolero-balletto-di-milano/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -989,7 +989,7 @@
       "id": "oa-index-2fe3dc71bb7aaa4372e0",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/la-scommessa/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1013,7 +1013,7 @@
       "id": "oa-index-3202eb5a7e8f15a8c25b",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ale-e-franz-capitolho/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1037,7 +1037,7 @@
       "id": "oa-index-33f3b4646867e07a305b",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/notre-dame-de-paris-balletto-di-milano-4/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1061,7 +1061,7 @@
       "id": "oa-index-3563a862b9e333796a50",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1149,7 +1149,7 @@
       "id": "oa-index-38b1ad3e7fef5fa81f0f",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1165,7 +1165,7 @@
       "id": "oa-index-38ea946db45e3c374922",
       "source_key": "udine-nuovo-rolling",
       "official_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -1245,7 +1245,7 @@
       "id": "oa-index-3d124d5521c9e654eeff",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/ix-sinfonia/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T12:01:27+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1341,7 +1341,7 @@
       "id": "oa-index-40e9e9b92cdc2656b11f",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/jannacci-e-dintorni-una-storia-raccontata-e-cantata/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1397,7 +1397,7 @@
       "id": "oa-index-46123e312d66d2edfb2c",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/reminiscences/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1429,7 +1429,7 @@
       "id": "oa-index-486f17d802d0467d7705",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/movies-the-show/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1437,7 +1437,7 @@
       "id": "oa-index-488b9e553bb2a1e287e4",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/mario-calabresi-in-anni-settanta-terrore-e-diritti-5/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1461,7 +1461,7 @@
       "id": "oa-index-49ae80fb303542dad9e9",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-fresu-quintet/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1469,7 +1469,7 @@
       "id": "oa-index-4bddfae3d8bbf5b0c25a",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/pietro-morello-fatti-di-musica/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1517,7 +1517,7 @@
       "id": "oa-index-4f1a02eb267c7e947e35",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-3/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1533,7 +1533,7 @@
       "id": "oa-index-4f4481387e4218507bef",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/maurizio-battista-uno-nessuno-e-centomila/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1565,7 +1565,7 @@
       "id": "oa-index-524023b7832c232f7664",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/armando-lettere-resistenti/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1645,7 +1645,7 @@
       "id": "oa-index-576b2e66991464d49895",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/adamo-romano-maledizioni-live-a-teatro/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1661,7 +1661,7 @@
       "id": "oa-index-58308923d6702a8cf48a",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/giovanni-storti-e-stefano-mancuso-lunga-vita-agli-alberi/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1805,7 +1805,7 @@
       "id": "oa-index-5e26c44aae2ebb6de55c",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/sergio-caputo-in-effetti-personali/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1813,7 +1813,7 @@
       "id": "oa-index-5f37447a5a7301c613b5",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/oblivion-win-for-love/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1877,7 +1877,7 @@
       "id": "oa-index-617b3d5ecab811617873",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/into-the-magic-campani-canta-disney/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1885,7 +1885,7 @@
       "id": "oa-index-61eb16f5b1ef9b46f628",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/barbara-durso-barbaramente/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -1957,7 +1957,7 @@
       "id": "oa-index-6451a20eaa1313be47d0",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/davide-van-de-sfroos-folkestra/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2029,7 +2029,7 @@
       "id": "oa-index-6799234ca4b3833ec8ec",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-fra-le-voci/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2277,7 +2277,7 @@
       "id": "oa-index-76f8373d3ccc578f04b2",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2357,7 +2357,7 @@
       "id": "oa-index-7c863a9550eaaf292adb",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/carolina-un-magico-natale-con-carolina/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2365,7 +2365,7 @@
       "id": "oa-index-7cea57bf779976b6f246",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-balletto-kiev/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2389,7 +2389,7 @@
       "id": "oa-index-7e5baa44e3614122d099",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/le-coliche-10-anni-di-coliche-e-siamo-ancora-vivi/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2429,7 +2429,7 @@
       "id": "oa-index-7f5dd1366d1b219910f2",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/la-sera-dei-miracoli-omaggio-a-lucio-dalla/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2477,7 +2477,7 @@
       "id": "oa-index-80f7d6ae895fd327cc43",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/immanuel-casto-non-ha-senso-ma-mi-adeguo-monologo-di-pragmatismo-comico/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2493,7 +2493,7 @@
       "id": "oa-index-81275b4ee34aa74b089f",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ryx/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2501,7 +2501,7 @@
       "id": "oa-index-81f520821291520312c7",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-nori-racconta-il-maestro-e-margherita-sympathy-for-the-devil/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2509,7 +2509,7 @@
       "id": "oa-index-8262f86bfab2e631a147",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/giuseppe-ninno-citofonare-casa-imbarazzi/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2541,7 +2541,7 @@
       "id": "oa-index-8556e121901565d71936",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/il-cerchio-della-vita/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2597,7 +2597,7 @@
       "id": "oa-index-877908cc01c2f7b34393",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/fabio-de-luigi-biol-in-carne-e-ossa-tour/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2685,7 +2685,7 @@
       "id": "oa-index-8b8b169b7e4faeaabf50",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2749,7 +2749,7 @@
       "id": "oa-index-8e33b0f8aa4789c804fa",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/non-aprite-quel-teatro-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2765,7 +2765,7 @@
       "id": "oa-index-8ed101bf65490cb487cc",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/la-camoglida/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2781,7 +2781,7 @@
       "id": "oa-index-8f3e5944c57054cde536",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/luca-bono-lillusionista-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2789,7 +2789,7 @@
       "id": "oa-index-8f4bfb70a078d4f299a3",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/speciale-pacchiani-alessandro-gori-lo-sgargabonzi/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -2845,7 +2845,7 @@
       "id": "oa-index-91c003ca8e39d485c256",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/haevn/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3013,7 +3013,7 @@
       "id": "oa-index-986c1f0f3fa851922504",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/incanti-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3029,7 +3029,7 @@
       "id": "oa-index-98efc681b788084b60dc",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/valentina-persia-nata-con-la-guepiere/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3077,7 +3077,7 @@
       "id": "oa-index-9a7fabf5d59e89173445",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/correspondences-live-by-soundwalk-collective-patti-smith/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3197,7 +3197,7 @@
       "id": "oa-index-9f8fa1d70704aa1b4a06",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/momix-botanica-season-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3285,7 +3285,7 @@
       "id": "oa-index-a2a677b696e852a90626",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3317,7 +3317,7 @@
       "id": "oa-index-a4cd0edac1d9c6b67833",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/the-musical-box-and-then-there-was-phil/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3357,7 +3357,7 @@
       "id": "oa-index-a6e1c18ee006d3c2a344",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3381,7 +3381,7 @@
       "id": "oa-index-a781f8b1cc92c5c04f6a",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/daniele-silvestri-teatri-a-sdraio/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3477,7 +3477,7 @@
       "id": "oa-index-abf887908a3b8619ece2",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ti-lascio-andare-un-viaggio-interiore-a-teatro/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3565,7 +3565,7 @@
       "id": "oa-index-afdf652b9fb5f4fd85b4",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/off-vanity/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3581,7 +3581,7 @@
       "id": "oa-index-b19e33ebe34a14fc5ec9",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/pierluca-mariti-abbi-pazienza/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3605,7 +3605,7 @@
       "id": "oa-index-b2501d44398ce8da4359",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-3/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3621,7 +3621,7 @@
       "id": "oa-index-b29b937ac6ef494e574d",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/oltre-il-sipario-riscriviamo-il-copione/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3653,7 +3653,7 @@
       "id": "oa-index-b38de8185499d79047e1",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/vinicio-capossela-e-morte-non-avra-dominio-ballad-opera-con-vinicio-capossela-e-pierpaolo-capovilla/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3765,7 +3765,7 @@
       "id": "oa-index-b9cc4b513b2e5dce2654",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/uno-nessuno-e-centomila-luigi-pirandello/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3885,7 +3885,7 @@
       "id": "oa-index-c1e3787b4927a705f404",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/joe-jackson-band-hope-and-fury-tour-2026/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -3909,7 +3909,7 @@
       "id": "oa-index-c3108a26950c6348d0ad",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/tess-masazza-sorridi-stupida/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4013,7 +4013,7 @@
       "id": "oa-index-cc706c0bc5cb1a82f8f1",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/miguel-angel-zotto-tango-historias-de-astor/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4021,7 +4021,7 @@
       "id": "oa-index-cd2faf56db3c6a8b8122",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/giardiniere-dei-sogni/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4045,7 +4045,7 @@
       "id": "oa-index-cda7ef0064d93e1a48df",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4133,7 +4133,7 @@
       "id": "oa-index-d0724b9f69ef63abf375",
       "source_key": "sabbioneta-antica-rolling-opera",
       "official_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-12T23:07:29+00:00",
       "last_seen": "2026-12-12T23:07:29+00:00"
     },
@@ -4157,7 +4157,7 @@
       "id": "oa-index-d20de4526164dc9ceb61",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/alessandro-cattelan-benvenuto-nellai/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4181,7 +4181,7 @@
       "id": "oa-index-d2c56b67a5b9b605994c",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-18T17:40:15+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4501,7 +4501,7 @@
       "id": "oa-index-e09492eddaa3db87a9e4",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/ti-dico-una-cosa-che-non-ho-mai-detto-a-nessuno/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4581,7 +4581,7 @@
       "id": "oa-index-e4369e60866732f29c73",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/me-la-canto-e-me-la-sogno/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4597,7 +4597,7 @@
       "id": "oa-index-e4faa5160c66ab8aeff1",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/arisa-live-premiere-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4613,7 +4613,7 @@
       "id": "oa-index-e5284d0121f42aa22d94",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/lo-schiaccianoci-balletto-di-milano-5/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4669,7 +4669,7 @@
       "id": "oa-index-e68b0b3faede7759c0c2",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/lelisir-damore/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4765,7 +4765,7 @@
       "id": "oa-index-ecb438b32deb32b8da22",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/millemila-baci-teatro-delle-clarisse-rapallo/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:35:29+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4853,7 +4853,7 @@
       "id": "oa-index-efbc0f3c9949b4c090b8",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/bancal-di-virginia-raffaele/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4885,7 +4885,7 @@
       "id": "oa-index-f21c47c49b1f5685ebc6",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/enrico-bertolino-una-serata-di-ordinaria-ironia/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4893,7 +4893,7 @@
       "id": "oa-index-f220000b69fa815aeaa4",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/geppi-cucciari-perfetta-3/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4901,7 +4901,7 @@
       "id": "oa-index-f25b24eda0a8b28bbcc2",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/carmen-balletto-di-milano-3/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -4973,7 +4973,7 @@
       "id": "oa-index-f3d0d96b9e6406a98ebb",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-capodanno-a-teatro/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -5021,7 +5021,7 @@
       "id": "oa-index-f608ad35cd67aa254141",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/stray-kids-tribute-live-show/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -5125,7 +5125,7 @@
       "id": "oa-index-fb0b5ecea4f5fc5218ec",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/pfm-on-the-road-again/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -5133,7 +5133,7 @@
       "id": "oa-index-fb52a6e789d2ffd76126",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-porcelli-safonov-in-odiario/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
@@ -5197,7 +5197,7 @@
       "id": "oa-index-fe67c8ddde0006c37268",
       "source_key": "fidenza-magnani-rolling-opera",
       "official_url": "https://visitfidenza.it/event/la-bajadera-al-teatro-magnani-di-fidenza/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T02:14:28+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
