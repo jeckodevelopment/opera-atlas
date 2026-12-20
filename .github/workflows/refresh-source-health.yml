@@ -92,6 +92,14 @@ jobs:
         run: |
           echo "published=false" >> "$GITHUB_OUTPUT"
           echo "new_candidates=false" >> "$GITHUB_OUTPUT"
+          # Another source-health writer may already have published a newer
+          # scan. Avoid repeating a multi-minute national crawl in that case.
+          git fetch --quiet origin main
+          if python -m scripts.source_health_superseded HEAD^ HEAD origin/main; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::A newer source scan is already published on main."
+            exit 0
+          fi
           for attempt in 1 2; do
             git fetch --quiet origin main
             git reset --hard origin/main
