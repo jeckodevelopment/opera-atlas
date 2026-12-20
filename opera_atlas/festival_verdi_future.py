@@ -114,7 +114,6 @@ def extract_index(html: str, *, url: str, min_links: int) -> list[str]:
             result.add(target)
     if len(result) < min_links:
         raise ValueError("Festival Verdi official opera index incomplete")
-    result.add(FARNESE_ARCHIVE)
     return sorted(result)
 
 
