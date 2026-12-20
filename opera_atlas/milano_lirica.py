@@ -41,7 +41,7 @@ def eligible_detail(key, url):
     return (u.scheme == "https" and u.hostname == source["host"]
             and u.port is None and not u.username and not u.password
             and not u.query and not u.fragment
-            and bool(re.fullmatch(re.escape(source["prefix"])+r"[a-z0-9-]+/", u.path)))
+            and bool(re.fullmatch(re.escape(source["prefix"])+r"[a-z0-9-]+/?", u.path)))
 
 
 def valid_index(key, url):
