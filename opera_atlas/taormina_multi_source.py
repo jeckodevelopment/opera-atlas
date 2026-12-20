@@ -15,7 +15,7 @@ from urllib.parse import urljoin,urlsplit
 SOURCES={
     "taormina-arte-rolling-opera":("https://festivaltaorminarte.it/programma/","festivaltaorminarte.it"),
     "taormina-opera-festival-rolling":("https://www.taorminaoperafestival.org/","www.taorminaoperafestival.org"),
-    "taormina-fondazione-rolling-opera":("https://www.fondazione-taormina.it/","www.fondazione-taormina.it"),
+    "taormina-fondazione-rolling-opera":("https://www.fondazione-taormina.it/eventi","www.fondazione-taormina.it"),
 }
 MONTHS={"gennaio":1,"febbraio":2,"marzo":3,"aprile":4,"maggio":5,"giugno":6,
         "luglio":7,"agosto":8,"settembre":9,"ottobre":10,"novembre":11,"dicembre":12}

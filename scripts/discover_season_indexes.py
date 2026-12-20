@@ -1282,7 +1282,7 @@ def validate_config(config:dict)->list[dict]:
         "cosenza-inprimafila-rolling-opera":("www.inprimafila.net","/index.php/eventi"),
         "taormina-arte-rolling-opera":("festivaltaorminarte.it","/programma/"),
         "taormina-opera-festival-rolling":("www.taorminaoperafestival.org","/"),
-        "taormina-fondazione-rolling-opera":("www.fondazione-taormina.it","/"),
+        "taormina-fondazione-rolling-opera":("www.fondazione-taormina.it","/eventi"),
         "sabbioneta-antica-rolling-opera":("sabbionetaoperafestival.it","/eventi/"),
         "vicenza-olimpico-rolling-opera":("www.vicenzainlirica.it","/"),
         "cosenza-rendano-rolling-opera":("www.teatrorendanocosenza.it","/lirica-2/"),
