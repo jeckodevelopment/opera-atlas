@@ -21,6 +21,7 @@ ROOT=MANIFEST.parents[1]
 SOURCE_ALLOWLIST=ROOT/"data"/"auto-source-urls.json"
 HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
+    "camogli-spazio-musica-rolling":("Camogli","Teatro Sociale di Camogli"),
     "fidenza-magnani-rolling-opera":("Fidenza","Teatro Girolamo Magnani"),
     "rovereto-zandonai-rolling-opera":("Rovereto","Teatro Zandonai"),
     "rovereto-rosmini-rolling-opera":("Rovereto","Teatro Rosmini"),
@@ -370,6 +371,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         # Never silently place Busseto recite at Parma.
         verified=next(iter(named))
         cities={"Teatro Regio di Parma":"Parma",
+                "Teatro Farnese":"Parma",
                 "Teatro Giuseppe Verdi":"Busseto"}
         if verified not in cities:return None
         city=cities[verified]
@@ -401,7 +403,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                if source_key in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027") else
                {"Teatro La Fenice","Teatro Malibran"}
                if source_key=="fenice-opera-2026-27" else
-               {"Teatro dell'Opera di Roma","Teatro Valle Franca Valeri","Teatro Nazionale","Circo Massimo"}
+               {"Teatro dell'Opera di Roma","Teatro Valle Franca Valeri","Teatro Nazionale","Circo Massimo","Terme di Caracalla"}
                if source_key=="opera-roma-season-2026-27" else
                {"Teatro del Maggio Musicale Fiorentino","Teatro Goldoni"}
                if source_key=="maggio-fiorentino-calendar-2027" else
@@ -418,7 +420,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
     if source_key=="vicenza-olimpico-rolling-opera":
         permitted={"Teatro Olimpico","Villa Pisani Bonetti"}
     if source_key=="festival-verdi-rolling":
-        permitted={"Teatro Regio di Parma","Teatro Giuseppe Verdi"}
+        permitted={"Teatro Regio di Parma","Teatro Giuseppe Verdi","Teatro Farnese"}
     if source_key=="pesaro-rof-2026":
         permitted={"Teatro Gioachino Rossini","Auditorium Scavolini"}
     if source_key=="martina-valle-itria-2026":
@@ -449,7 +451,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
     if existing is not None:return existing
-    region={"Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
+    region={"Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
     if region is None:
         raise ValueError(f"cannot provision venue without verified region: {city!r}")
     key=city+"|"+venue
