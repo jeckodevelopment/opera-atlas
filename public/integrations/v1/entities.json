@@ -30,6 +30,10 @@
       {
         "composer": "Paolo Coggiola",
         "work_id": "oa-w-000165"
+      },
+      {
+        "composer": "Leonardo Vinci",
+        "work_id": "oa-w-000167"
       }
     ]
   },
@@ -5349,6 +5353,17 @@
       "title": "Zenobia Regina",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/zenobia-regina/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000167",
+      "image": null,
+      "subtitle": "Leonardo Vinci",
+      "title": "L’ammalato immaginario",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/ammalato-immaginario/"
     },
     {
       "aliases": [],
@@ -12821,6 +12836,21 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-s-000446",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Anfiteatro Romano di Luni",
+      "title": "L’ammalato immaginario",
+      "type": "production",
+      "url": "https://opera.plus/atlas/luni/anfiteatro-romano-di-luni/ammalato-immaginario/",
+      "work_ids": [
+        "oa-w-000167"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-v-000001",
       "image": null,
       "subtitle": "Torino",
@@ -13952,5 +13982,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "6cabbd17a1aa4e25c345e26005573792eef3391d"
+  "source_revision": "7994414982aa6264ebb60f4680b05af1dedac25f"
 }
