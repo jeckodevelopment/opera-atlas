@@ -17,6 +17,20 @@
   const MONTHS=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
   const DAYS=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
   const num=n=>new Intl.NumberFormat("it-IT").format(n);
+  function italianDate(value,{premiere=false,yearOnly=false}={}){
+    const raw=String(value??"");
+    const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if(!match)return raw;
+    const [,year,month,day]=match;
+    if(+month<1||+month>12||+day<1||+day>31)return year;
+    if(premiere)return yearOnly?year:year+", "+MONTHS[+month-1]+" "+String(+day);
+    return day+"/"+month+"/"+year;
+  }
+  const exactPremiere=h=>typeof h.premiere_date==="string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(h.premiere_date) &&
+    h.premiere_date.slice(0,4)===String(h.premiere_year) &&
+    +h.premiere_date.slice(5,7)>=1 && +h.premiere_date.slice(5,7)<=12 &&
+    +h.premiere_date.slice(8,10)>=1 && +h.premiere_date.slice(8,10)<=31;
   const unique=a=>new Set(a).size;
   const countBy=(items,fn)=>{
     const m=new Map();for(const x of items){const k=fn(x);if(k!==null&&k!==undefined&&k!=="")m.set(k,(m.get(k)||0)+1)}
@@ -106,7 +120,9 @@
       out+="xref\n0 "+this.objects.length+"\n0000000000 65535 f \n";
       for(let i=1;i<this.objects.length;i++)out+=String(positions[i]).padStart(10,"0")+" 00000 n \n";
       out+="trailer\n<< /Size "+this.objects.length+" /Root "+catalog+" 0 R >>\nstartxref\n"+xref+"\n%%EOF";
-      return new Uint8Array(Array.from(out,c=>c.charCodeAt(0)&255));
+      const bytes=new Uint8Array(out.length);
+      for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+      return bytes;
     }
   }
   class Page{
@@ -219,10 +235,12 @@
     return {selected,months,weekdays,regions,cities,venues,works,composers,staging,rare,varied,circulation,premieres,
       counts:{recite:selected.length,venues:unique(selected.map(r=>r.venueId)),
         works:unique(componentRows.map(r=>r.workId)),stagings:unique(selected.map(r=>r.stagingId))},
-      year,season,region,reviewedOn:String(input.reviewedOn||"non indicata")};
+      year,season,region,reviewedOn:String(input.reviewedOn||"non indicata"),
+      directory:Array.isArray(input.venues)?input.venues:null,
+      directoryReviewedOn:String(input.venuesReviewedOn||"non indicata")};
   }
   function page(doc,label,index,fn){
-    const p=new Page(label,index);fn(p);doc.addPage(p.ops);
+    const p=new Page(label,doc.pages.length+1);fn(p);doc.addPage(p.ops);
   }
   function listPairs(p,pairs,y,{title,subtitle,limit=10}={}){
     if(title)p.text(title,L,y,16,"display",NAVY);
@@ -279,7 +297,7 @@
       ct(splitLines(s.region==="all"?"Tutta Italia":s.region,280,12,1)[0],48,175,12,"bold",DARK);
       ct("Stagione",48,155,9,"medium",SUB);
       ct(splitLines(s.season==="all"?"Tutte le stagioni":s.season,280,11,1)[0],48,140,11,"bold",DARK);
-      ct("Dati aggiornati al "+s.reviewedOn,48,110,9,"sans",SUB);
+      ct("Dati aggiornati al "+italianDate(s.reviewedOn),48,110,9,"sans",SUB);
       p.line(48,H-90,328,H-90,RULE,.8);
       ct("Associazione Opera+",48,66,9,"medium",SUB);
       ct("C.F. 97925160018",48,51,8,"sans",SUB);
@@ -295,7 +313,7 @@
         L,463,CW,11,19,INK,6);
       p.rect(L,584,CW,102,PALE);
       p.text("Un dato da interpretare, non una classifica nazionale",L+20,606,15,"display",BURGUNDY);
-      p.paragraph("L'Osservatorio misura ciò che è stato verificato e pubblicato da Atlas. Connettori, stagioni e repertorio possono avere coperture diverse: non stimiamo ciò che non è censito.",
+      p.paragraph("L'Osservatorio misura ciò che è stato verificato e pubblicato da Atlas. Teatri monitorati, stagioni e repertorio possono avere coperture diverse: non stimiamo ciò che non è censito.",
         L+20,638,CW-40,10,15,INK,4);
     });
     // 03 - calendar months
@@ -376,31 +394,36 @@
         L,721,CW,9,14,MUTED,4);
     });
     // 09 - premieres
-    page(doc,"Prime assolute",9,p=>{
-      p.section("08 / NUOVE OPERE","Le prime assolute",
-        "Nuove composizioni riconosciute tramite le schede editoriali con anno storico di debutto verificato.");
-      if(s.premieres===null){
-        const noYear=s.year==="all";
-        p.text(noYear?"Seleziona un singolo anno solare":"Dati editoriali non disponibili",L,221,22,"display",BURGUNDY);
-        p.paragraph(noYear?"Il report non aggrega prime assolute di secoli diversi quando il filtro Anno solare è impostato su Tutti gli anni. Seleziona un anno nell'Osservatorio e rigenera il PDF.":"Non è stato possibile verificare il feed editoriale delle prime assolute. Nessun numero è stato stimato o inventato.",
-          L,271,CW,11,18,MUTED,7);
-      }else{
-        p.text(num(s.premieres.length),L,202,50,"display",BURGUNDY);
-        p.text("Opere con prima assoluta documentata nel "+s.year,L+80,230,12,"bold",INK);
-        p.line(L,282,W-R,282,BORDER,.8);
-        const limit=10;
-        s.premieres.slice(0,limit).forEach((e,i)=>{
-          const h=e.history,y=300+i*42;
-          p.text(splitLines(e.work.title,270,11,1)[0]||"",L,y,11,"bold",INK);
-          p.text(splitLines(e.work.composer,260,9,1)[0]||"",L,y+17,9,"sans",MUTED);
-          const when=h.premiere_date||String(h.premiere_year);
-          p.text(when,W-R-93,y+3,10,"bold",BURGUNDY);
-          p.line(L,y+37,W-R,y+37,BORDER,.6);
-        });
-        p.paragraph("La data esatta può mancare; una prima annunciata nell'anno non è automaticamente già avvenuta. Stagione e territorio restringono le opere censite in Atlas, non la località storica della prima.",
-          L,734,CW,9,14,MUTED,3);
-      }
-    });
+    const premierePages=Math.max(1,Math.ceil((s.premieres?.length||0)/10));
+    for(let part=0;part<premierePages;part++){
+      page(doc,"Prime assolute",doc.pages.length+1,p=>{
+        p.section("08 / NUOVE OPERE","Le prime assolute",
+          "Nuove composizioni riconosciute tramite le schede editoriali con anno storico di debutto verificato.");
+        if(s.premieres===null){
+          const noYear=s.year==="all";
+          p.text(noYear?"Seleziona un singolo anno solare":"Dati editoriali non disponibili",L,221,22,"display",BURGUNDY);
+          p.paragraph(noYear?"Il report non aggrega prime assolute di secoli diversi quando il filtro Anno solare è impostato su Tutti gli anni. Seleziona un anno nell'Osservatorio e rigenera il PDF.":"Non è stato possibile verificare il feed editoriale delle prime assolute. Nessun numero è stato stimato.",
+            L,271,CW,11,18,MUTED,7);
+        }else{
+          p.text(num(s.premieres.length),L,202,50,"display",BURGUNDY);
+          p.text("Opere con prima assoluta attribuita al "+s.year,L+80,230,12,"bold",INK);
+          p.line(L,282,W-R,282,BORDER,.8);
+          const yearOnly=s.premieres.some(e=>!exactPremiere(e.history));
+          s.premieres.slice(part*10,part*10+10).forEach((e,i)=>{
+            const h=e.history,y=300+i*44;
+            p.text(splitLines(e.work.title,270,11,1)[0]||"",L,y,11,"bold",INK);
+            p.text(splitLines(e.work.composer,260,9,1)[0]||"",L,y+14,9,"sans",MUTED);
+            const place=[h.premiere_venue,h.premiere_city].filter(Boolean).join(" - ");
+            if(place)p.text(splitLines(place,CW-22,8.5,1)[0]||"",L,y+26,8.5,"sans",MUTED);
+            const when=yearOnly?String(h.premiere_year):italianDate(h.premiere_date,{premiere:true});
+            p.text(when,W-R-93,y+3,10,"bold",BURGUNDY);
+            p.line(L,y+40,W-R,y+40,BORDER,.6);
+          });
+          p.paragraph("Le date possono essere incomplete o future. Stagione e territorio selezionano le opere censite in Atlas, non il luogo storico della prima.",
+            L,750,CW,9,14,MUTED,3);
+        }
+      });
+    }
     // 10 - stagings and rarities
     page(doc,"Allestimenti e rarita",10,p=>{
       p.section("09 / APPROFONDIMENTI","Allestimenti e titoli meno frequenti",
@@ -426,7 +449,7 @@
         ["Anno solare e stagione","L'anno solare delle recite è ricavato dalle date verificate, la stagione è quella riportata per l'allestimento. I due filtri sono indipendenti e combinabili."],
         ["Prime assolute","L'anno di prima assoluta è un dato storico dell'opera. Una nuova produzione di un titolo preesistente non viene contata come nuova opera. Le date future e quelle non specificate non sono trattate come eventi già avvenuti."],
         ["Copertura","I dati non rappresentano necessariamente tutte le attività operistiche italiane. Non si formulano stime di pubblico, incassi o percentuali di copertura nazionale; un valore zero significa soltanto zero recite rilevate nel campione."],
-        ["Aggiornamento e riproducibilità","Versione catalogo: "+s.reviewedOn+". Filtro anno: "+s.year+"; stagione: "+s.season+"; territorio: "+s.region+". Le classifiche sono ricalcolate a partire da questa selezione."],
+        ["Aggiornamento e riproducibilità","Versione catalogo: "+italianDate(s.reviewedOn)+". Anno: "+s.year+", stagione: "+s.season+", territorio: "+s.region+". Le classifiche sono ricalcolate a partire da questa selezione."],
       ];
       let y=209;
       for(const [heading,body] of blocks){
@@ -436,10 +459,48 @@
       p.line(L,721,W-R,721,BORDER,.8);
       p.text("opera.plus/atlas   |   opera.plus/osservatorio",L,736,10,"bold",BURGUNDY);
     });
+    // The directory is independent of performance publication. Count only
+    // explicit canonical links, and never infer identity from a theatre name.
+    const directory=s.directory?.filter(v=>v && v.id && v.name &&
+      (s.region==="all"||v.region===s.region))
+      .sort((a,b)=>String(a.region||"").localeCompare(String(b.region||""),"it")||
+        String(a.city||"").localeCompare(String(b.city||""),"it")||a.name.localeCompare(b.name,"it"));
+    if(directory?.length){
+      const counts=new Map();
+      for(const row of s.selected)counts.set(row.venueId,(counts.get(row.venueId)||0)+1);
+      const perPage=23;
+      for(let offset=0;offset<directory.length;offset+=perPage){
+        const index=doc.pages.length+1;
+        page(doc,"Copertura territoriale",index,p=>{
+          p.section("11 / COPERTURA","Teatri censiti",
+            "Directory nazionale"+(s.region==="all"?"":" - "+s.region)+". Le recite si riferiscono ai filtri del rapporto.");
+          p.text("SEDE / LOCALITÀ",L,194,10,"bold",BURGUNDY);
+          p.text("RECITE",W-R-47,194,10,"bold",BURGUNDY);
+          directory.slice(offset,offset+perPage).forEach((v,i)=>{
+            const y=215+i*22;
+            p.text(splitLines(v.name,CW-78,9,1)[0]||"",L,y,9,"bold",INK);
+            p.text(splitLines([v.city,v.region].filter(Boolean).join(" - "),CW-78,8,1)[0]||"",L,y+11,8,"sans",MUTED);
+            const linked=Boolean(v.canonical_venue_id);
+            p.text(linked?num(counts.get(v.canonical_venue_id)||0):"-",W-R-40,y+3,9,"bold",BURGUNDY);
+          });
+          p.paragraph("Directory aggiornata al "+italianDate(s.directoryReviewedOn)+
+            ". Il trattino indica assenza di collegamento canonico. Zero indica nessuna recita pubblicata nei filtri, non assenza di attività. Il censimento non certifica il monitoraggio completo.",
+            L,736,CW,8.5,13,MUTED,4);
+        });
+      }
+    }else{
+      page(doc,"Copertura territoriale",doc.pages.length+1,p=>{
+        p.section("11 / COPERTURA","Teatri censiti",
+          s.directory===null?"Directory non disponibile al momento della generazione.":"Nessuna sede nella directory per il territorio selezionato.");
+        p.paragraph("La directory delle sedi è distinta dal catalogo delle recite. Non è possibile dedurre la copertura nazionale dal solo numero di sedi con recite.",
+          L,210,CW,11,17,MUTED,5);
+      });
+    }
     return doc.binary();
   }
   async function create(input){
     return new Blob([pdfBytes(input)],{type:"application/pdf"});
   }
-  return {version:"manrope-4",create,pdfBytes,summarize};
+  return {version:"manrope-4",create,pdfBytes,summarize,italianDate,exactPremiere};
 });
+
