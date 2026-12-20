@@ -35,9 +35,9 @@ def validate_history(entry: object) -> bool:
 
 def build_editorial(facts: dict, registry: dict, editorial: dict, *,
                     approved_extra: set[str] | None = None,
-                    history: dict | None = None) -> dict:
+                    history: dict | None = None, time_evidence: dict | None = None) -> dict:
     return _build_editorial_from_graph(
-        assemble(facts, registry, approved_extra=approved_extra), registry,
+        assemble(facts, registry, approved_extra=approved_extra, time_evidence=time_evidence), registry,
         editorial, history=history)
 
 

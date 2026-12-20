@@ -38,8 +38,9 @@ def normalized(value: str) -> str:
     return unicodedata.normalize("NFKC", value).casefold()
 
 
-def assemble(facts: dict, registry: dict, *, approved_extra: set[str] | None = None) -> dict:
-    legacy = legacy_build(facts, approved_extra=approved_extra)
+def assemble(facts: dict, registry: dict, *, approved_extra: set[str] | None = None,
+             time_evidence: dict | None = None) -> dict:
+    legacy = legacy_build(facts, evidence=time_evidence, approved_extra=approved_extra)
     return _assemble_from_legacy(facts, registry, legacy)
 
 

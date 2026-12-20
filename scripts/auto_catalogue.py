@@ -1848,9 +1848,9 @@ def main():
     report["enriched_recite_times"]=enriched
     report["normalized_work_titles"]=corrected_titles
     validate_auto_sources(urls)
-    assemble(next_facts,next_registry,approved_extra=set(urls))
+    assemble(next_facts,next_registry,approved_extra=set(urls),time_evidence=next_times)
     build_editorial(next_facts,next_registry,next_editorial,approved_extra=set(urls),
-                   history=next_history)
+                   history=next_history,time_evidence=next_times)
     # A new opera may publish without a cover. Any attached image must still
     # be real and correctly attributed; unresolved media has its own queue.
     # The public poster publisher independently loads archival artwork by
