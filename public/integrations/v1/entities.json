@@ -13590,8 +13590,19 @@
       "title": "Terme di Caracalla",
       "type": "theatre",
       "url": "https://opera.plus/atlas/roma/terme-di-caracalla/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-vd-000094",
+      "image": null,
+      "subtitle": "Pordenone",
+      "title": "Teatro comunale Giuseppe Verdi",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/pordenone/teatro-comunale-giuseppe-verdi/"
     }
   ],
   "schema_version": 1,
-  "source_revision": "4e5e2554147e6ad39ab33bdce59ea5e3e8446625"
+  "source_revision": "8d51f85a7eef01add02e1cbafb0693a79f4158d2"
 }
