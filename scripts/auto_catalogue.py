@@ -729,6 +729,10 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         key=candidate["source_key"]
         source=config.get(key)
         url=candidate["official_url"]
+        from scripts.review_pordenone_udine import FESTIVAL_URL, REDUCTION_URL
+        if url in (FESTIVAL_URL, REDUCTION_URL):
+            issues.append({"candidate_id":cid,"reason":"excluded_piano_reduction"})
+            continue
         municipal_spoleto=False
         if key=="spoleto-tls-lirica-2026":
             from opera_atlas.spoleto_municipal_parser import URL as municipal
@@ -802,6 +806,11 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         # Both the explicitly named work and composer must be present in the
         # evidence; an Event title alone never establishes a canonical opera.
         rows=item.get("event_facts",[])
+        if key=="udine-nuovo-rolling":
+            # Official Teatro Scuola lists these as school-only dress rehearsals.
+            from scripts.review_pordenone_udine import SCHOOL_DATES
+            school_days={day for _,day in SCHOOL_DATES}
+            rows=[row for row in rows if row.get("date") not in school_days]
         if key in ("bologna-comunale-opera-2026","bologna-comunale-opera-2027"):
             # Normalize previous source checkpoint data as well as fresh reads;
             # do not require refetching all already verified showtimes.
@@ -1760,8 +1769,11 @@ def main():
     # promote() fixture processing.
     from scripts.consolidate_haydn_cronaca import consolidate as consolidate_haydn
     facts,registry,haydn_migrated=consolidate_haydn(facts,registry)
+    from scripts.review_pordenone_udine import reviewed_evidence, exclude_reduction
+    facts,registry,excluded_reductions=exclude_reduction(facts,registry)
     evidence=json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {"evidence":[]}
     candidates=json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {"candidates":[]}
+    evidence=reviewed_evidence(evidence,candidates)
     approved=json.loads(SOURCE_ALLOWLIST.read_text(encoding="utf-8")) if SOURCE_ALLOWLIST.exists() else {"schema_version":1,"urls":[]}
     from scripts.auto_work_research import OUT as RESEARCH
     intelligence=(json.loads(RESEARCH.read_text(encoding="utf-8"))
@@ -1769,7 +1781,7 @@ def main():
     next_facts,next_registry,urls,report=promote(
         facts,registry,evidence,candidates,approved["urls"],today=date.today(),
         intelligence=intelligence)
-    report["consolidated_stagings"]+=haydn_migrated
+    report["consolidated_stagings"]+=haydn_migrated+excluded_reductions
     from scripts.daily_ingest import HEALTH as DAILY_HEALTH
     health=json.loads(DAILY_HEALTH.read_text(encoding="utf-8")) if DAILY_HEALTH.exists() else {"sources":[]}
     next_facts,next_registry,calendar=promote_calendar(
@@ -1824,7 +1836,11 @@ def main():
     # source allowlist; rollback-like behavior by pre-validating in memory.
     from scripts.build_verified_catalog import validate_auto_sources,TIME_EVIDENCE,validate_time_evidence
     old_times=json.loads(TIME_EVIDENCE.read_text(encoding="utf-8"))
+    if excluded_reductions:
+        from scripts.review_pordenone_udine import REDUCTION_KEY
+        old_times["times"].pop(REDUCTION_KEY+"|2026-11-14",None)
     next_times,enriched=enrich_existing_times(next_facts,evidence,candidates,old_times)
+    enriched+=excluded_reductions
     next_times,double_enriched=enrich_double_bill_times(
         next_facts,evidence,candidates,next_times)
     enriched+=double_enriched
