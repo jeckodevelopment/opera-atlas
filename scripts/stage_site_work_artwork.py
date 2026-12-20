@@ -109,6 +109,11 @@ def acquire(pin, download):
     if parsed.hostname == "commons.wikimedia.org":
         hosts.update({"upload.wikimedia.org", "thumb.wikimedia.org"})
     payload, mime = download(url, hosts, MAX_BYTES, TYPES)
+    # This exact municipal image appends two CRLF pairs after JPEG EOI.
+    # Preserve strict raster validation for every other source.
+    if (url == "https://www.comune.luni.sp.it/it-it/immagine/img-129050-O-28-1312-0-0-31cc029ce22514f53270467144444f02"
+            and mime == "image/jpeg" and payload.endswith(bytes.fromhex("ffd90d0a0d0a"))):
+        payload = payload[:-4]
     return webp(payload, mime)
 
 

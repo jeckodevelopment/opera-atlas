@@ -11,6 +11,10 @@ from urllib.parse import urlsplit
 
 REGISTRY=Path(__file__).resolve().parents[1]/"data"/"verified-original-work-art.json"
 APPROVED={
+ ("https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+  "L’ammalato immaginario","Leonardo Vinci"):(
+  "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+  "https://www.comune.luni.sp.it/it-it/immagine/img-129050-O-28-1312-0-0-31cc029ce22514f53270467144444f02"),
  ("https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/","Caruso & the Girl","Paolo Coggiola"):(
   "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
   "https://teatroliricogiorgiogaber.it/wp-content/uploads/2026/04/CARUSO_250x300-2.jpg"),
