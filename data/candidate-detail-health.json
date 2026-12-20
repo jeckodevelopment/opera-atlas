@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T15:43:59+00:00",
+  "checked_at": "2026-12-20T16:00:09+00:00",
   "scope": "national",
-  "attempted": 46,
+  "attempted": 60,
   "outcomes": [
     {
       "candidate_id": "oa-index-3d124d5521c9e654eeff",
@@ -16,7 +16,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-8ed101bf65490cb487cc",
+      "candidate_id": "oa-index-2fe3dc71bb7aaa4372e0",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -27,14 +27,33 @@
     {
       "candidate_id": "oa-index-fe67c8ddde0006c37268",
       "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Fidenza composer requires independent verification"
-      ],
+      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-8e33b0f8aa4789c804fa",
+      "candidate_id": "oa-index-59710f07c60abb84e3ea",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-16181b2d47cf17dea1e4",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-182689b5e358d84139bf",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -43,12 +62,47 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-d0724b9f69ef63abf375",
+      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
       "outcome": "facts_found",
       "rows": 1
     },
     {
-      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "candidate_id": "oa-index-5792e49e85af54417734",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-3dd311e249392dc4b1e5",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-5d1a527520f2e599f5b0",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-d0724b9f69ef63abf375",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Sabbioneta production title missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-a4402559616047a0367b",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-795566dacc905fc5e7f2",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -58,11 +112,18 @@
     },
     {
       "candidate_id": "oa-index-28063f5ab1f944935a41",
-      "outcome": "facts_found",
-      "rows": 1
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
     },
     {
-      "candidate_id": "oa-index-8f3e5944c57054cde536",
+      "candidate_id": "oa-index-24979e668286aa66e398",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1b2f3bf0057b86850cdd",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -71,16 +132,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-8f4bfb70a078d4f299a3",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-91c003ca8e39d485c256",
+      "candidate_id": "oa-index-1d2699ed5a86e590207b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -89,7 +141,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-986c1f0f3fa851922504",
+      "candidate_id": "oa-index-1dfe9962a190cd9ae85b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -98,7 +150,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-98efc681b788084b60dc",
+      "candidate_id": "oa-index-25996f04c5f39240d2d6",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -107,7 +159,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-9a7fabf5d59e89173445",
+      "candidate_id": "oa-index-259f0de27f2511618d8e",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -116,7 +168,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-9f8fa1d70704aa1b4a06",
+      "candidate_id": "oa-index-2cfc2d327f840604ba8b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -125,7 +177,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-a2a677b696e852a90626",
+      "candidate_id": "oa-index-3202eb5a7e8f15a8c25b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -134,7 +186,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-a4cd0edac1d9c6b67833",
+      "candidate_id": "oa-index-33f3b4646867e07a305b",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -143,200 +195,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-a6e1c18ee006d3c2a344",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-a781f8b1cc92c5c04f6a",
+      "candidate_id": "oa-index-3563a862b9e333796a50",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-abf887908a3b8619ece2",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-afdf652b9fb5f4fd85b4",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b19e33ebe34a14fc5ec9",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b2501d44398ce8da4359",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b29b937ac6ef494e574d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b38de8185499d79047e1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b9cc4b513b2e5dce2654",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-c1e3787b4927a705f404",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-c3108a26950c6348d0ad",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-cc706c0bc5cb1a82f8f1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-cd2faf56db3c6a8b8122",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-d20de4526164dc9ceb61",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Trapani first-party composer missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e09492eddaa3db87a9e4",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e4369e60866732f29c73",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e4faa5160c66ab8aeff1",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-ecb438b32deb32b8da22",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-0367019a912bd8e54f1d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Trapani first-party composer missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-07aa4fa18b7955a062f3",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-2fe3dc71bb7aaa4372e0",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:explicit opera classification missing"
       ],
       "rows": 0
     },
@@ -351,8 +214,18 @@
     },
     {
       "candidate_id": "oa-index-38ea946db45e3c374922",
-      "outcome": "facts_found",
-      "rows": 1
+      "outcome": "unavailable_or_unstructured",
+      "reason": "FetchUnavailable",
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-40e9e9b92cdc2656b11f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-46123e312d66d2edfb2c",
@@ -360,6 +233,60 @@
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:explicit opera classification missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-486f17d802d0467d7705",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-488b9e553bb2a1e287e4",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-49ae80fb303542dad9e9",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-4bddfae3d8bbf5b0c25a",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-4f1a02eb267c7e947e35",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-4f4481387e4218507bef",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
       ],
       "rows": 0
     },
@@ -373,6 +300,47 @@
       "rows": 0
     },
     {
+      "candidate_id": "oa-index-535b054411d3b3c9ea01",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-576b2e66991464d49895",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-58308923d6702a8cf48a",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-5e26c44aae2ebb6de55c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-5f37447a5a7301c613b5",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
       "candidate_id": "oa-index-617b3d5ecab811617873",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -380,6 +348,43 @@
         "official_composer_credit:explicit opera classification missing"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-61eb16f5b1ef9b46f628",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-6451a20eaa1313be47d0",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-6799234ca4b3833ec8ec",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-70313ef8895b42a91a5b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
+      "outcome": "facts_found",
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-7f5dd1366d1b219910f2",
@@ -400,7 +405,67 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-8b8b169b7e4faeaabf50",
+      "candidate_id": "oa-index-8ed101bf65490cb487cc",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:explicit opera classification missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-8f4bfb70a078d4f299a3",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:explicit opera classification missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-9871aa4f1201e959bf0b",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-a6e1c18ee006d3c2a344",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:explicit opera classification missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-cab03dfcd8aeff155178",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-cd2faf56db3c6a8b8122",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:explicit opera classification missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-cda7ef0064d93e1a48df",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Trapani first-party composer missing"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-d2c56b67a5b9b605994c",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
