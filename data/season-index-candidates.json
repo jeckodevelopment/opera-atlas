@@ -1165,7 +1165,7 @@
       "id": "oa-index-371d39963c7ca57bf2cd",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/mi-piace-da-morire",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -1533,7 +1533,7 @@
       "id": "oa-index-4b58abb0b313d3345b4d",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/gospel-christmas-26-21",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -1541,7 +1541,7 @@
       "id": "oa-index-4b5df752a4f6fa74b569",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/accetto-volontari",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -1741,7 +1741,7 @@
       "id": "oa-index-58305b7babc328d9f2f5",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/gospel-christmas-26-17",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -1893,7 +1893,7 @@
       "id": "oa-index-5d6c66c4c6982a49c539",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/donna-non-rieducabile",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -2829,7 +2829,7 @@
       "id": "oa-index-8bd099b7b6a0dff350e6",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/cambogia-se-fiorisce-la-liberta",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -3605,7 +3605,7 @@
       "id": "oa-index-aab7c108691561ecda7e",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/the-sound-of-christmas-swing",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -3909,7 +3909,7 @@
       "id": "oa-index-b84d2dbcbda4b1c5ed7c",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/artie-shaw-and-his-new-music",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -3933,7 +3933,7 @@
       "id": "oa-index-ba7a0db380e0059c257e",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/70-riassunto-delle-puntate-precedenti-giobbe-covatta",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -4365,7 +4365,7 @@
       "id": "oa-index-d2cc1a884dd7f13f0814",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/don-giovanni",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -5133,7 +5133,7 @@
       "id": "oa-index-f2a4bd394e6b815cddc2",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/rigoletto",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -5245,7 +5245,7 @@
       "id": "oa-index-f6599a685e3f25c97a79",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/nagai",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
@@ -5333,7 +5333,7 @@
       "id": "oa-index-fa4f1e25715d9462624a",
       "source_key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/spettacolo/a-decade-of-swing",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
