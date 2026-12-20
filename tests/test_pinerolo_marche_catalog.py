@@ -25,6 +25,7 @@ class PineroloMarcheCatalogTests(unittest.TestCase):
                 result.append((works[stage["work_id"]], venues[stage["venue_id"]]["city"],
                                p["starts_at"][:16]))
         self.assertCountEqual(result, [
+            ("Norma", "Pinerolo", "2026-11-20T20:45"),
             ("L’elisir d’amore", "Pinerolo", "2027-02-13T20:45"),
             ("Lucia di Lammermoor", "Ascoli Piceno", "2027-03-06T20:30"),
             ("Lucia di Lammermoor", "Fermo", "2027-03-13T20:30"),
