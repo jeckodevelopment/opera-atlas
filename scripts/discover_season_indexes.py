@@ -530,6 +530,7 @@ class TeatroGrandeSeasonCards(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.cards=[]
+        self.observed_categories=[]
         self.card=None
         self.category_depth=None
         self.depth=0
@@ -553,6 +554,8 @@ class TeatroGrandeSeasonCards(HTMLParser):
             self.category_depth=None
         if self.card is not None and tag=="article":
             category=" ".join(" ".join(self.card["category"]).split()).casefold()
+            if category and self.card["links"]:
+                self.observed_categories.append(category)
             if category=="opera":self.cards.extend(self.card["links"])
             self.card=None
             self.category_depth=None
@@ -577,6 +580,12 @@ def _teatro_grande_links(index_url:str,html:str,min_links:int)->list[str]:
                 and eligible("teatro-grande-opera-2026",target)):
             results.add(target)
     if len(results)<min_links:
+        # Only an intact listing of explicitly non-opera cards can be empty.
+        # Unknown or mixed categories still require investigation.
+        non_opera={"concerti","danza","conferenze","i progetti","educational"}
+        if (not results and len(parser.observed_categories)>=3
+                and set(parser.observed_categories)<=non_opera):
+            return []
         raise ValueError("season index incomplete or structure changed")
     return sorted(results)
 
@@ -1997,7 +2006,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                              **next_season_health,
                              "links":len(urls),
                              "empty_official_opera_calendar":(
-                                 item["key"]=="bologna-comunale-opera-2026" and len(urls)==0),
+                                 item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") and len(urls)==0),
                              "required_links":item["min_links"],
                              "new_review_candidates":sum(
                                  x["source_key"]==item["key"] and x["status"]=="needs_review"
