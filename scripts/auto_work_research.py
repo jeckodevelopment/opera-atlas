@@ -699,7 +699,7 @@ def reconcile_published_outcomes(candidates:dict, statuses:list[dict],
             continue
         state=candidate.get("status")
         cid=candidate.get("id")
-        if state in ("excluded_nonopera","not_in_official_season") and cid in observed_ids:
+        if state in ("excluded_nonopera","not_in_official_season","not_at_venue") and cid in observed_ids:
             # The canonical candidate registry has already made an explicit
             # editorial decision. Never continue claiming that an excluded
             # concert or an archival-only event awaits opera authority.

@@ -59,6 +59,9 @@ def extract_index(key, html, *, url, min_links=1):
     links = sorted({target for href in reader.links
                     if eligible_detail(key, target := urljoin(url, href))})
     if key.startswith("rovereto-"):
+        # Euritmus links its season overview from the project page as well.
+        # It is not a dated production and must never enter the review queue.
+        links = [u for u in links if urlsplit(u).path != "/2454-2/"]
         links = [u for u in links if not urlsplit(u).path.startswith("/pro")
                  or int(urlsplit(u).path[4:6]) >= date.today().year % 100 - 1]
     if len(links) < min_links:

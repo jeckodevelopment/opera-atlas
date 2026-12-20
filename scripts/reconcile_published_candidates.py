@@ -16,7 +16,7 @@ from scripts.publish_catalog_v2 import ROOT
 
 HEALTH=ROOT/"data"/"candidate-reconciliation-health.json"
 AUTO_STATES=frozenset({"needs_review","already_catalogued","excluded_nonopera",
-                       "not_in_official_season"})
+                       "not_in_official_season","not_at_venue"})
 
 def verified_pisa_recital_urls(manifest:dict, detail:dict)->set[str]:
     """Recognize calendar event URLs already represented by a Pisa staging.
@@ -513,11 +513,73 @@ def verified_shared_page_identities(candidates:dict, detail:dict,
     return ambiguous,published
 
 
+def verified_rovereto_venues(candidates:dict, detail:dict, manifest:dict,
+                             programs:dict)->tuple[set, set]:
+    """Resolve shared Euritmus links only against published, dated identities.
+
+    The same index is used for both theatres. A page belonging to the other
+    theatre must not become a second production or remain in its review queue.
+    """
+    from scripts.publish_catalog_v2 import normalized
+    from datetime import datetime
+    venues={"rovereto-zandonai-rolling-opera":"Teatro Zandonai",
+            "rovereto-rosmini-rolling-opera":"Teatro Rosmini"}
+    def norm(value):
+        return normalized(str(value or "")).replace("’","'").replace(
+            "giovan battista pergolesi","giovanni battista pergolesi")
+    def slot(fact):
+        try:
+            t=datetime.fromisoformat(fact["starts_at"])
+            if t.tzinfo is None or t.date().isoformat()!=fact["date"]:
+                return None
+            return (norm(fact["event_title"]),norm(fact["composer"]),
+                    fact["venue"],fact["date"],t.strftime("%H:%M"))
+        except (KeyError,TypeError,ValueError):
+            return None
+    published=set()
+    for p in manifest.get("productions",[]):
+        if p.get("municipality")!="Rovereto" or p.get("venue") not in venues.values():
+            continue
+        for day,clock in p.get("dates",[]):
+            published.add((norm(p["title"]),norm(p["composer"]),p["venue"],day,clock))
+    for p in programs.get("programs",[]):
+        if p.get("municipality")!="Rovereto" or p.get("venue") not in venues.values():
+            continue
+        for r in p.get("performances",[]):
+            try:
+                clock=datetime.fromisoformat(r["starts_at"]).strftime("%H:%M")
+                for c in p["components"]:
+                    published.add((norm(c["title"]),norm(c["composer"]),p["venue"],
+                                   r["local_date"],clock))
+            except (KeyError,TypeError,ValueError):
+                continue
+    proven={}
+    for e in detail.get("evidence",[]):
+        key=e.get("source_key")
+        if key not in venues or e.get("status") not in (
+                "needs_editorial_review","needs_program_review"):
+            continue
+        facts=e.get("event_facts") or []
+        slots=[slot(f) for f in facts if isinstance(f,dict)]
+        if (not slots or len(slots)!=len(facts) or any(
+                x is None or x[2]!=venues[key] or x not in published for x in slots)):
+            continue
+        proven[e["source_url"]]=venues[key]
+    resolved,other=set(),set()
+    for c in candidates.get("candidates",[]):
+        key,url=c.get("source_key"),c.get("official_url")
+        if key not in venues or url not in proven:
+            continue
+        (resolved if venues[key]==proven[url] else other).add((key,url))
+    return resolved,other
+
+
 def reconcile(candidates:dict,verified_urls:set[str],*,
               other_season_urls:set[tuple[str,str]]|None=None,
               cagliari_season_urls:set[str]|None=None,
               ambiguous_urls:set[str]|None=None,
-              identity_verified:set[tuple[str,str]]|None=None)->tuple[dict,dict]:
+              identity_verified:set[tuple[str,str]]|None=None,
+              other_venue_urls:set[tuple[str,str]]|None=None)->tuple[dict,dict]:
     if candidates.get("schema_version")!=1 or not isinstance(candidates.get("candidates"),list):
         raise ValueError("invalid season index candidate registry")
     updated={"schema_version":1,"candidates":[]}
@@ -528,6 +590,12 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
             key=(entry["source_key"],entry["official_url"])
             if excluded_nonopera(entry["source_key"],entry["official_url"]):
                 now="excluded_nonopera"
+            elif key in (other_venue_urls or set()):
+                now="not_at_venue"
+            elif (key[0] in ("rovereto-zandonai-rolling-opera",
+                             "rovereto-rosmini-rolling-opera")
+                  and key in (identity_verified or set())):
+                now="already_catalogued"
             elif (key in (other_season_urls or set())
                   and entry["official_url"] not in verified_urls):
                 # Exact official dated proof that this source event belongs to
@@ -621,11 +689,15 @@ def run(*,check:bool=False):
     programs=json.loads(programs_path.read_text(encoding="utf-8")) if programs_path.exists() else {"programs":[]}
     ambiguous,identity_verified=verified_shared_page_identities(
         original,detail,manifest,programs)
+    rovereto_verified,rovereto_other=verified_rovereto_venues(
+        original,detail,manifest,programs)
+    identity_verified.update(rovereto_verified)
     updated,report=reconcile(original,published,
                              other_season_urls=official_older,
                              cagliari_season_urls=cagliari_2027,
                              ambiguous_urls=ambiguous,
-                             identity_verified=identity_verified)
+                             identity_verified=identity_verified,
+                             other_venue_urls=rovereto_other)
     if check:
         if updated!=original:
             raise ValueError("discovery queue out of sync with canonical catalog")

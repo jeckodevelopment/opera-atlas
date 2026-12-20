@@ -19,7 +19,7 @@ DETAILS = ROOT / "data/candidate-detail-health.json"
 IDENTITY = ROOT / "public/catalog/work-identity-review.json"
 OUT = ROOT / "public/catalog/catalogation-diagnostics.json"
 STATES = ("already_catalogued", "needs_review", "excluded_nonopera",
-          "not_in_official_season")
+          "not_in_official_season","not_at_venue")
 
 
 def build(automation: dict, candidates: dict, details: dict, identity: dict) -> dict:

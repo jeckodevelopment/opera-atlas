@@ -357,7 +357,7 @@
       "id": "oa-index-11e9922c60ca4ef702c8",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/juditha-triumphans",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -661,7 +661,7 @@
       "id": "oa-index-1ea7a59de024982eee33",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/lo-schiaccianoci",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -1237,7 +1237,7 @@
       "id": "oa-index-3d07b1f2e9f578a36150",
       "source_key": "rovereto-rosmini-rolling-opera",
       "official_url": "https://www.euritmus.com/2756-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
     },
@@ -1325,7 +1325,7 @@
       "id": "oa-index-40dc305f03a71a10611e",
       "source_key": "rovereto-rosmini-rolling-opera",
       "official_url": "https://www.euritmus.com/pro25_rigoletto/",
-      "status": "needs_review",
+      "status": "not_at_venue",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
     },
@@ -2093,7 +2093,7 @@
       "id": "oa-index-6ad74386237b1ca2cd1c",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/roberto-bolle-and-friends",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -2109,7 +2109,7 @@
       "id": "oa-index-6b8702fb7fc00654dcfb",
       "source_key": "rovereto-rosmini-rolling-opera",
       "official_url": "https://www.euritmus.com/pro26_nozze/",
-      "status": "needs_review",
+      "status": "not_at_venue",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
     },
@@ -2213,7 +2213,7 @@
       "id": "oa-index-739e6e6a5326eb8e7bbf",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/tokyo-ballet",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -2885,7 +2885,7 @@
       "id": "oa-index-93b2a0ca0c48e926b1bc",
       "source_key": "rovereto-rosmini-rolling-opera",
       "official_url": "https://www.euritmus.com/pro26_ekebu/",
-      "status": "needs_review",
+      "status": "not_at_venue",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
     },
@@ -3037,7 +3037,7 @@
       "id": "oa-index-98ff0de986df5209df6e",
       "source_key": "rovereto-rosmini-rolling-opera",
       "official_url": "https://www.euritmus.com/2454-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T17:17:30+00:00"
     },
@@ -3877,7 +3877,7 @@
       "id": "oa-index-c0df708a3593de1de239",
       "source_key": "rovereto-zandonai-rolling-opera",
       "official_url": "https://www.euritmus.com/2454-2/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T17:17:30+00:00"
     },
@@ -4397,7 +4397,7 @@
       "id": "oa-index-dd3b04056e92189b7405",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme-il-primo-amore",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
@@ -4781,7 +4781,7 @@
       "id": "oa-index-ed25f5f6346e030a3faa",
       "source_key": "rovereto-zandonai-rolling-opera",
       "official_url": "https://www.euritmus.com/2756-2/",
-      "status": "needs_review",
+      "status": "not_at_venue",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
     },
@@ -5069,7 +5069,7 @@
       "id": "oa-index-f80f2addaa6d1d07f36a",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-tragedie-de-carmen",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-20T12:01:27+00:00"
     },
