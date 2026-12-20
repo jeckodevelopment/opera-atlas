@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 
 REGISTRY=Path(__file__).resolve().parents[1]/"data"/"verified-original-work-art.json"
 APPROVED={
+ ("https://teatroregioparma.it/spettacolo/zenobia-regina/","Zenobia Regina","Lucia Ronchetti"):(
+  "https://reggioparmafestival.it/zenobia-regina/",
+  "https://reggioparmafestival.it/wp-content/uploads/2026/08/zenobia.jpg"),
  ("https://teatroregioparma.it/spettacolo/piccolo-orso-e-la-montagna-di-ghiaccio/",
   "Piccolo Orso e la montagna di ghiaccio","Giovanni Sollima"):(
   "https://teatroregioparma.it/spettacolo/piccolo-orso-e-la-montagna-di-ghiaccio/",
