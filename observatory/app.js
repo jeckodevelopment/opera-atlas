@@ -4,7 +4,7 @@ const ROOT="https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/
 const FALLBACK="https://cdn.jsdelivr.net/gh/jeckodevelopment/opera-atlas@main/public/catalog/v2/";
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("it-IT");
-let catalogue, rows=[], editorials=null, venueDirectory=null;
+let catalogue, rows=[], editorials=null;
 const E=globalThis.OperaPlusExplore,D=globalThis.OperaPlusExploreData;
 const workRows=records=>records.flatMap(r=>r.works.map(w=>({...r,workId:w.id,work:w.title,composer:w.composer||"Non indicato"})));
 const composerRows=records=>records.flatMap(r=>[...new Set(r.works.map(w=>w.composer).filter(Boolean))].map(composer=>({...r,composer})));
@@ -131,23 +131,6 @@ function circulation(selected){
   root.append(tr);
  }
 }
-async function loadVenueDirectory(){
- const urls=[
-  "https://raw.githubusercontent.com/jeckodevelopment/opera-atlas/main/public/catalog/venue-directory.json",
-  "https://cdn.jsdelivr.net/gh/jeckodevelopment/opera-atlas@main/public/catalog/venue-directory.json"
- ];
- for(const url of urls){
-  try{
-   const response=await fetch(url,{cache:"no-store"});
-   if(!response.ok)continue;
-   const doc=await response.json();
-   if(doc.schema_version!==1||!Array.isArray(doc.venues)||!doc.venues.length||
-      doc.venues.some(v=>!v||!v.id||!v.name)||new Set(doc.venues.map(v=>v.id)).size!==doc.venues.length)continue;
-   return doc;
-  }catch(_error){}
- }
- return null;
-}
 async function loadEditorial(base){
  const response=await fetch(base.replace("/v2/","/")+"work-editorial.json",{cache:"no-store"});
  if(!response.ok)throw Error("Schede editoriali non disponibili: "+response.status);
@@ -206,9 +189,8 @@ function premieres(selected,year){
   const h=e.history,entry=document.createElement("div");entry.className="premiere-entry";
   const name=document.createElement("strong");name.textContent=e.work.title;
   const detail=document.createElement("span");
-  const formatter=window.OperaPlusPdfReport;
-  const yearOnly=applicable.some(item=>!formatter?.exactPremiere(item.history));
-  const date=yearOnly?String(h.premiere_year):formatter.italianDate(h.premiere_date,{premiere:true});
+  const date=typeof h.premiere_date==="string"&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(h.premiere_date)
+    ?h.premiere_date:h.premiere_year;
   const place=[h.premiere_city,h.premiere_venue].filter(Boolean).join(" · ");
   detail.textContent=e.work.composer+" · "+date+(place?" · "+place:"");
   entry.append(name,detail);root.append(entry);
@@ -251,9 +233,7 @@ async function main(){
   const loaded=await D.load(globalThis.OperaAtlasCatalog);
   catalogue={works:loaded.data.works,manifest:{reviewed_on:loaded.data.reviewed_on}};
   rows=E.normalize(loaded.data.performances,loaded.festivals);
-  const editorialPromise=loadEditorial(ROOT).catch(()=>loadEditorial(FALLBACK)).catch(()=>null);
-  const directoryPromise=loadVenueDirectory();
-  [editorials,venueDirectory]=await Promise.all([editorialPromise,directoryPromise]);
+  try{editorials=await loadEditorial(ROOT)}catch(_err){try{editorials=await loadEditorial(FALLBACK)}catch(_fallback){editorials=null}}
   populate();$("year").addEventListener("change",render);$("season").addEventListener("change",render);$("region").addEventListener("change",render);
   render();$("content").hidden=false;
   const pdfButton=$("report-pdf");
@@ -265,8 +245,7 @@ async function main(){
    pdfButton.disabled=true;pdfButton.setAttribute("aria-busy","true");
    try{
     const blob=await window.OperaPlusPdfReport.create({
-      rows:selected,allRows:rows,editorials,year,season,region,reviewedOn:catalogue.manifest.reviewed_on,
-      venues:venueDirectory?.venues??null,venuesReviewedOn:venueDirectory?.reviewed_on
+      rows:selected,allRows:rows,editorials,year,season,region,reviewedOn:catalogue.manifest.reviewed_on
     });
     if(!blob || blob.type!=="application/pdf" || blob.size<1000)throw Error("Il report PDF generato non è valido.");
     const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -277,7 +256,7 @@ async function main(){
     text($("status"),"Impossibile generare il rapporto PDF: "+error.message);
    }finally{pdfButton.disabled=false;pdfButton.removeAttribute("aria-busy")}
   });
-  text($("status"),"");text($("updated"),"Versione dati: "+(window.OperaPlusPdfReport?.italianDate(catalogue.manifest.reviewed_on)||"data non indicata")+". Programmi composti inclusi; recite annullate e rinviate escluse.");
+  text($("status"),"");text($("updated"),"Versione dati: "+(catalogue.manifest.reviewed_on||"data non indicata")+". Programmi composti inclusi; recite annullate e rinviate escluse.");
  }catch(error){text($("status"),"Dati temporaneamente non disponibili. Nessuna statistica mostrata: "+error.message)}
 }
 main();
