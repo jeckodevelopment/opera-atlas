@@ -1043,8 +1043,8 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
         from opera_atlas.camogli_opera import extract_index
         return extract_index(html,url=index_url,min_links=min_links)
     if key=="festival-verdi-rolling":
-        from opera_atlas.festival_verdi_future import extract_index
-        return extract_index(html,url=index_url,min_links=min_links)
+        from opera_atlas.festival_verdi_future import extract_index, FARNESE_ARCHIVE
+        return sorted(set(extract_index(html,url=index_url,min_links=min_links)) | {FARNESE_ARCHIVE})
     if key=="macerata-festival-rolling":
         from opera_atlas.macerata_future_parser import extract_index
         return extract_index(html,url=index_url,min_links=min_links)
