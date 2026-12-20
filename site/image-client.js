@@ -162,7 +162,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
-    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-0000(?:71|8[4-9]|9[0-4])\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-000(?:071|08[4-9]|09[0-4]|10[13])\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
       try{
@@ -278,6 +278,10 @@ window.OperaAtlasImages=Object.freeze((()=>{
       "parma|Teatro Farnese":{id:"oa-vd-000092",sourceUrl:"https://commons.wikimedia.org/wiki/File:Teatro_Farnese_Parma_01.jpg",credit:"FrDr / Wikimedia Commons",license:"CC BY-SA 4.0",alt:"Interno del Teatro Farnese a Parma"}
     });
     Object.assign(storedVenuePhotos,{"spoleto|Teatro Caio Melisso":{"id":"oa-vd-000095","sourceUrl":"https://teatrostabile.umbria.it/teatro/caio-melisso-spazio-carla-fendi/","credit":"Teatro Stabile dell’Umbria","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro Caio Melisso a Spoleto"},"assisi|Teatro Lyrick":{"id":"oa-vd-000096","sourceUrl":"https://teatrolyrick.com/","credit":"Teatro Lyrick","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro Lyrick a Assisi"},"perugia|Teatro Morlacchi":{"id":"oa-vd-000097","sourceUrl":"https://teatrostabile.umbria.it/teatro/morlacchi/","credit":"Teatro Stabile dell’Umbria","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro Morlacchi a Perugia"},"città di castello|Teatro degli Illuminati":{"id":"oa-vd-000098","sourceUrl":"https://teatrostabile.umbria.it/teatro/teatro-degli-illuminati/","credit":"Teatro Stabile dell’Umbria, foto Pier Nicola Bruno","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro degli Illuminati a Città di Castello"},"todi|Teatro Comunale":{"id":"oa-vd-000099","sourceUrl":"https://teatrostabile.umbria.it/teatro/teatro-comunale/","credit":"Teatro Stabile dell’Umbria, foto Pier Nicola Bruno","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro Comunale a Todi"},"reggio calabria|Teatro Francesco Cilea":{"id":"oa-vd-000100","sourceUrl":"https://turismo.reggiocal.it/cultura/teatro/teatro-cilea","credit":"Turismo Reggio Calabria","license":"Diritti non specificati; immagine dal sito istituzionale","alt":"Teatro Francesco Cilea a Reggio Calabria"}});
+    Object.assign(storedVenuePhotos,{
+      "arezzo|Teatro Petrarca":{id:"oa-vd-000101",sourceUrl:"https://commons.wikimedia.org/wiki/File:Teatro_Petrarca_Arezzo.jpg",credit:"Photo2023 / Wikimedia Commons",license:"CC BY 4.0",alt:"Teatro Petrarca ad Arezzo"},
+      "luni|Anfiteatro Romano di Luni":{id:"oa-vd-000103",sourceUrl:"https://commons.wikimedia.org/wiki/File:Anfiteatro_romano_di_Luni.jpg",credit:"Angela Tanania / Wikimedia Commons",license:"CC BY-SA 4.0",alt:"Anfiteatro romano di Luni"}
+    });
     const storedPhoto=storedVenuePhotos[city+"|"+title];
     if(storedPhoto) return {src:"/atlas/assets/images/venues/"+storedPhoto.id+".webp",
       alt:storedPhoto.alt,sourceUrl:storedPhoto.sourceUrl,credit:storedPhoto.credit,

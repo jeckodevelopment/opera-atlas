@@ -38,14 +38,14 @@ def build(source:dict, registry:dict)->dict:
             raise ValueError("missing theatre address: "+venue["id"])
         if not isinstance(venue.get("history"),str) or len(venue["history"].strip())<80:
             raise ValueError("missing theatre history: "+venue["id"])
-        if venue.get("photo_url") and venue["id"] in {f"oa-vd-{n:06d}" for n in range(95, 101)}:
+        if venue.get("photo_url") and venue["id"] in {f"oa-vd-{n:06d}" for n in range(95, 105)}:
             reviewed = {row["id"]: row for row in json.loads(
                 (ROOT / "data/venue-photo-sources.json").read_text(encoding="utf-8"))}
             photo = reviewed.get(venue["id"])
             if not photo or any(venue.get(k) != photo.get(v) for k,v in (
                 ("photo_url","source"),("photo_source_url","source_url"),
                 ("photo_credit","credit"),("photo_license","license"))):
-                raise ValueError("unverified Umbria or Cilea photograph")
+                raise ValueError("unverified archived venue photograph")
             if not (ROOT / "site/assets/images/venues" / (venue["id"] + ".webp")).is_file():
                 raise ValueError("missing archived venue photograph")
         elif venue.get("photo_url") and venue["id"] in {"oa-vd-000088", "oa-vd-000089"}:

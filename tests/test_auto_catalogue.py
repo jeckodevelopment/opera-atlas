@@ -232,6 +232,10 @@ class AutoCatalogueTests(unittest.TestCase):
             base_facts["productions"]=[
                 p for p in base_facts["productions"]
                 if p["key"] not in stages]
+            # The removed test work may have been the only production in a venue.
+            used_venues={v["venue_id"] for v in base_registry["stagings"].values()}
+            base_registry["venues"]={k:v for k,v in base_registry["venues"].items()
+                                     if v["id"] in used_venues}
         candidates["candidates"][0]["status"]="needs_review"
         facts,registry,urls,report=promote(base_facts,base_registry,rows,candidates,[],
                                            today=date(2026,11,22))
