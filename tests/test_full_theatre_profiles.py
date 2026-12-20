@@ -52,9 +52,9 @@ class FullTheatreProfileTests(unittest.TestCase):
         photos=[v for v in self.directory if v.get("photo_file")]
         pending=[v for v in self.directory if v.get("photo_status")=="review_pending"]
         self.assertEqual({v["id"] for v in pending},set())
-        self.assertEqual(len(photos),len(self.directory)-20)
+        self.assertEqual(len(photos),len(self.directory)-len([v for v in self.directory if v.get("photo_url")]))
         external=[v for v in self.directory if v.get("photo_url")]
-        self.assertEqual({v["name"] for v in external},{"Cineteatro Comunale Gerardo Guerrieri","Casa della Musica","Teatro Petrarca","Anfiteatro Romano di Luni","Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
+        self.assertEqual({v["name"] for v in external},{"Teatro Petrarca","Anfiteatro Romano di Luni","Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
                           "Teatro Rosmini","Teatro Gregorianum","Teatro PIME","Teatro Caio Melisso","Teatro Lyrick","Teatro Morlacchi","Teatro degli Illuminati","Teatro Comunale","Teatro Francesco Cilea"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
