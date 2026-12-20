@@ -51,8 +51,12 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertEqual(rows["Napoli","Teatro di San Carlo"]["source_attention"],"not_checked")
         self.assertEqual(rows["Roma","Teatro dell\'Opera di Roma"]["source_attention"],"none")
         self.assertEqual(report["total_venues"],len(directory["venues"]))
-        self.assertEqual(report["automation_remaining"],
-                         report["not_automated"]+report["configured_not_operational"])
+        self.assertEqual(report["automation_remaining"], report["not_automated"])
+        self.assertEqual(report["automated"], report["total_venues"] - report["not_automated"])
+        self.assertEqual(report["configured_not_operational"],
+                         report["awaiting_official_programme"] + report["configured_without_verified_scan"])
+        self.assertEqual(report["awaiting_official_programme"],
+                         sum(v["source_attention"] == "awaiting_official_programme" for v in report["venues"]))
 
     def test_trapani_shared_festival_source_covers_both_verified_physical_venues(self):
         from scripts.source_automation import DIRECTORY, DAILY, INDEX, INDEX_VENUES, build
