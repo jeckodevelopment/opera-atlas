@@ -34,4 +34,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/assets/images/venues/oa-vd-000093.webp
           git commit -m "Archive Caracalla venue photograph as WebP"
-          git push
+          git pull --rebase origin fix/venue-photos-caracalla
+          git push origin HEAD:fix/venue-photos-caracalla
