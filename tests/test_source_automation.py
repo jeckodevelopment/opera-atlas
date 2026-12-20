@@ -517,5 +517,23 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertIsNone(rows["Livorno","Teatro Goldoni"]["sources"][0]["failure_reason"])
 
 
+class FutureProgrammeAttentionTest(unittest.TestCase):
+    def test_future_programme_is_not_a_failed_scan(self):
+        from scripts.source_automation import DIRECTORY, DAILY, INDEX
+        import json
+        keys = ["assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
+                "citta-castello-illuminati-tls-rolling", "spoleto-caio-tls-rolling",
+                "todi-comunale-tls-rolling"]
+        checks = [{"key": k, "status": "unavailable_or_invalid",
+                   "diagnostic": "future_official_programme_unverified",
+                   "http_status": 404} for k in keys]
+        report = build(json.loads(DIRECTORY.read_text()), json.loads(DAILY.read_text()),
+                       {"sources": []}, json.loads(INDEX.read_text()), {"sources": checks})
+        for row in report["venues"]:
+            if any(source["source_key"] in keys for source in row["sources"]):
+                self.assertEqual(row["source_attention"], "awaiting_official_programme")
+                self.assertFalse(row["requires_technical_attention"])
+                self.assertEqual(row["status"], "configured_not_operational")
+
 if __name__=="__main__":
     unittest.main()
