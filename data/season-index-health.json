@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T20:56:56+00:00",
+  "checked_at": "2026-12-20T21:22:49+00:00",
   "sources": [
     {
       "key": "scala-season-2026-27",
@@ -1711,6 +1711,34 @@
       "first_failure_at": null,
       "consecutive_failures": 0,
       "last_success_at": "2026-12-20T20:56:56+00:00",
+      "last_successful_links": 0,
+      "current_scan_verified": true
+    },
+    {
+      "key": "arezzo-camu-rolling-opera",
+      "status": "success",
+      "links": 0,
+      "empty_official_opera_calendar": false,
+      "required_links": 1,
+      "new_review_candidates": 0,
+      "last_attempt_at": "2026-12-20T21:22:49+00:00",
+      "first_failure_at": null,
+      "consecutive_failures": 0,
+      "last_success_at": "2026-12-20T21:22:49+00:00",
+      "last_successful_links": 0,
+      "current_scan_verified": true
+    },
+    {
+      "key": "matera-guerrieri-rolling-opera",
+      "status": "success",
+      "links": 0,
+      "empty_official_opera_calendar": false,
+      "required_links": 1,
+      "new_review_candidates": 0,
+      "last_attempt_at": "2026-12-20T21:22:49+00:00",
+      "first_failure_at": null,
+      "consecutive_failures": 0,
+      "last_success_at": "2026-12-20T21:22:49+00:00",
       "last_successful_links": 0,
       "current_scan_verified": true
     }

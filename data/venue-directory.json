@@ -2026,10 +2026,15 @@
       "address": "Piazza Vittorio Veneto 23",
       "description": "Il cineteatro comunale ospita spettacoli teatrali, proiezioni e appuntamenti musicali nel centro di Matera.",
       "history": "Situato nel Palazzo dell’Annunziata, lo spazio fu conosciuto come Cine-Teatro Impero e poi come Comunale. Nel 2019 è stato intitolato al drammaturgo e regista materano Gerardo Guerrieri.",
-      "photo_status": "review_pending",
+      "photo_status": "verified",
       "calendar_status": "acquired",
       "monitoring_status": "programma_censito",
-      "profile_key": "Matera|Cineteatro Comunale Gerardo Guerrieri"
+      "profile_key": "Matera|Cineteatro Comunale Gerardo Guerrieri",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Palazzo_dell%27Annunziata_%28Matera%29.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Palazzo_dell%27Annunziata_(Matera).jpg",
+      "photo_credit": "Miricasi / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Facciata del Palazzo dell’Annunziata, sede del Cineteatro Guerrieri, Matera"
     },
     {
       "id": "oa-vd-000103",
@@ -2065,10 +2070,15 @@
       "address": "Palazzo della Fraternita dei Laici, Piazza Grande",
       "description": "La Casa della Musica di Arezzo ospita attività musicali e rappresentazioni dell’Opera Seme Festival.",
       "history": "Il Comune di Arezzo ha promosso la Casa della Musica nel Palazzo della Fraternita dei Laici. CaMu ha aperto nel 2017 con la collaborazione della Scuola di Musica di Fiesole.",
-      "photo_status": "review_pending",
+      "photo_status": "verified",
       "calendar_status": "acquired",
       "monitoring_status": "programma_censito",
-      "profile_key": "Arezzo|Casa della Musica"
+      "profile_key": "Arezzo|Casa della Musica",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Palazzo_della_Fraternita_dei_Laici%2C_Arezzo.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Palazzo_della_Fraternita_dei_Laici,_Arezzo.jpg",
+      "photo_credit": "Fabio Meliciani / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Palazzo della Fraternita dei Laici, sede della Casa della Musica, Arezzo"
     }
   ],
   "related_organizations": [

@@ -311,6 +311,16 @@
       "source_key": "luni-anfiteatro-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Year-independent official venue or municipal calendar. Mixed event metadata requires explicit opera and composer credits, venue and a dated local showtime. Parser tested with synthetic future titles; live future opera coverage remains unverified."
+    },
+    {
+      "source_key": "arezzo-camu-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-independent institutional venue calendar. Each detail must confirm venue, opera, composer and single timed performance. Future opera publication remains unverified."
+    },
+    {
+      "source_key": "matera-guerrieri-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-independent institutional venue calendar. Each detail must confirm venue, opera, composer and single timed performance. Future opera publication remains unverified."
     }
   ]
 }
