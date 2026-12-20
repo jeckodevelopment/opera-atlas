@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:01:00+00:00",
+  "checked_at": "2026-12-20T17:55:12+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-1d6d7d45ba13aabeac8d",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/m-t-moby-prince-3-0/",
+      "title_hint": "m t moby prince 3 0"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
