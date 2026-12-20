@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-19",
+  "catalog_reviewed_on": "2026-12-20",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -12508,6 +12508,108 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000426",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Così fan tutte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/cosi-fan-tutte/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000427",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Così fan tutte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000428",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Così fan tutte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
+      "work_ids": [
+        "oa-w-000138"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000429",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000430",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/rigoletto-giuseppe-verdi-opera-rigoletto-3/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000431",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Camogli",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/rigoletto-giuseppe-verdi-opera-rigoletto/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13467,6 +13569,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000091",
+      "image": null,
+      "subtitle": "Camogli",
+      "title": "Teatro Sociale di Camogli",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13484,17 +13597,6 @@
       "title": "Teatro PIME",
       "type": "theatre",
       "url": "https://opera.plus/atlas/milano/teatro-pime/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [],
-      "fallback_image": null,
-      "id": "oa-vd-000091",
-      "image": null,
-      "subtitle": "Camogli",
-      "title": "Teatro Sociale di Camogli",
-      "type": "theatre",
-      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/"
     },
     {
       "aliases": [],
@@ -13520,5 +13622,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "1eb8f8e58bbb4b7892b54c3d8abf76104ab4dc8e"
+  "source_revision": "5f45cbd35ab07766814d2a5bea68ea823c1a4d92"
 }
