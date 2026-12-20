@@ -1,6 +1,7 @@
 """Stage only reviewed content-addressed composer images from the local archive."""
 import hashlib
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -14,6 +15,9 @@ def stage(destination, archive):
         if not re.fullmatch(r"oa-c-\d{6}", cid) or not re.fullmatch(r"assets/images/media/[0-9a-f]{64}\.(webp|jpg|png)", relative):
             raise ValueError("Unsafe composer media entry")
         source = archive / relative
+        # New reviewed assets may live in the validated Atlas media archive.
+        if not source.exists() and os.environ.get("ATLAS_MEDIA_ARCHIVE"):
+            source = Path(os.environ["ATLAS_MEDIA_ARCHIVE"]) / relative
         if not source.is_file() or source.is_symlink() or any(p.is_symlink() for p in source.parents):
             raise ValueError("Missing or unsafe reviewed composer image")
         if hashlib.sha256(source.read_bytes()).hexdigest() != Path(relative).stem:
