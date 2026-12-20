@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-19",
+  "reviewed_on": "2026-12-20",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -10623,6 +10623,96 @@
         [
           "2026-11-05",
           "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-9149442fb61dcc92",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/",
+      "dates": [
+        [
+          "2026-08-01",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-9f22675263cb98b6",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/",
+      "dates": [
+        [
+          "2026-07-31",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-a341b3d389db497a",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
+      "dates": [
+        [
+          "2026-07-30",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-d57bc48906ae6fab",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/",
+      "dates": [
+        [
+          "2026-08-28",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-e3ca969c8fb130ee",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/",
+      "dates": [
+        [
+          "2026-08-29",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-f63247cb1b3b0c95",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/",
+      "dates": [
+        [
+          "2026-08-27",
+          "20:00"
         ]
       ]
     }

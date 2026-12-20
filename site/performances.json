@@ -6365,6 +6365,24 @@
       ]
     },
     {
+      "id": "curated:auto-a341b3d389db497a:2026-07-30",
+      "starts_at": "2026-07-30T20:00:00+02:00",
+      "local_date": "2026-07-30",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
+      ]
+    },
+    {
       "id": "curated:auto-8115e400ae8706fd:2026-07-30",
       "starts_at": "2026-07-30T21:00:00+02:00",
       "local_date": "2026-07-30",
@@ -6398,6 +6416,24 @@
       "longitude": null,
       "sources": [
         "https://www.festivaldellavalleditria.it/spettacolo/il-schiavo-di-sua-moglie/2026-07-24"
+      ]
+    },
+    {
+      "id": "curated:auto-9f22675263cb98b6:2026-07-31",
+      "starts_at": "2026-07-31T20:00:00+02:00",
+      "local_date": "2026-07-31",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
       ]
     },
     {
@@ -6452,6 +6488,24 @@
       "longitude": null,
       "sources": [
         "https://www.comune.viareggio.lu.it/eventi/CLT-Puccini-Festival-2031.html"
+      ]
+    },
+    {
+      "id": "curated:auto-9149442fb61dcc92:2026-08-01",
+      "starts_at": "2026-08-01T20:00:00+02:00",
+      "local_date": "2026-08-01",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Così fan tutte",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/"
       ]
     },
     {
@@ -7013,6 +7067,42 @@
       ]
     },
     {
+      "id": "curated:auto-f63247cb1b3b0c95:2026-08-27",
+      "starts_at": "2026-08-27T20:00:00+02:00",
+      "local_date": "2026-08-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
+      ]
+    },
+    {
+      "id": "curated:auto-d57bc48906ae6fab:2026-08-28",
+      "starts_at": "2026-08-28T20:00:00+02:00",
+      "local_date": "2026-08-28",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-torre-del-lago-puccini-la-boheme:2026-08-28",
       "starts_at": "2026-08-28T21:15:00+02:00",
       "local_date": "2026-08-28",
@@ -7028,6 +7118,24 @@
       "longitude": null,
       "sources": [
         "https://www.comune.viareggio.lu.it/eventi/CLT-Puccini-Festival-2031.html"
+      ]
+    },
+    {
+      "id": "curated:auto-e3ca969c8fb130ee:2026-08-29",
+      "starts_at": "2026-08-29T20:00:00+02:00",
+      "local_date": "2026-08-29",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale di Camogli",
+      "municipality": "Camogli",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
       ]
     },
     {
