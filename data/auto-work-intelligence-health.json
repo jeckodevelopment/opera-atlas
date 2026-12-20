@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:55:12+00:00",
+  "checked_at": "2026-12-20T18:28:29+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-1d6d7d45ba13aabeac8d",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/m-t-moby-prince-3-0/",
-      "title_hint": "m t moby prince 3 0"
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -232,6 +225,12 @@
       "work_id": "oa-w-000025",
       "source_key": "bellini-catania-opera-2026-27",
       "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-1d6d7d45ba13aabeac8d",
+      "status": "excluded_nonopera",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/m-t-moby-prince-3-0/"
     },
     {
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
