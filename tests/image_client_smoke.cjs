@@ -41,6 +41,26 @@ for(const [city,venue,id] of [
   assert.equal(bytes.toString("ascii",8,12),"WEBP",city);
 }
 
+// Each stored venue must survive both image selection and element localization.
+for(const [city,venue,id] of [
+  ["Spoleto","Teatro Caio Melisso","095"],
+  ["Assisi","Teatro Lyrick","096"],
+  ["Perugia","Teatro Morlacchi","097"],
+  ["Città di Castello","Teatro degli Illuminati","098"],
+  ["Todi","Teatro Comunale","099"],
+  ["Reggio Calabria","Teatro Francesco Cilea","100"],
+  ["Matera","Cineteatro Comunale Gerardo Guerrieri","102"],
+  ["Arezzo","Casa della Musica","104"]
+]){
+  const expected="/atlas/assets/images/venues/oa-vd-000"+id+".webp";
+  const item=lib.venue({municipality:city,venue});
+  assert.equal(item.src,expected,venue);
+  assert.equal(lib.element(item).src,expected,venue);
+  const bytes=fs.readFileSync(path.join(root,"site",expected.replace("/atlas/","")));
+  assert.equal(bytes.toString("ascii",0,4),"RIFF",venue);
+  assert.equal(bytes.toString("ascii",8,12),"WEBP",venue);
+}
+
 for(const name of [...Object.values(lib.FILES),...Object.values(lib.WORKS)])manifest.commons[name]=asset(name);
 (async()=>{
 await lib.load();
