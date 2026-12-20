@@ -60,3 +60,60 @@ class UmbriaCileaTests(unittest.TestCase):
                          "https://www.catonateatro.it/edizione/teatro-cilea-2027/")
 
 if __name__=="__main__":unittest.main()
+
+class RollingFutureRegressionTests(unittest.TestCase):
+    def test_multiple_unknown_works_at_same_venue(self):
+        html = """<h2>Nuova opera</h2><p>musica di Ada Rossi</p>
+        <h2>STAGIONE REGIONALE</h2>
+        <p>ASSISI Teatro Lyrick martedì 21 settembre, ore 20.30</p>
+        <h2>Il viaggio</h2><p>musica di Bruno Verdi</p>
+        <p>ASSISI Teatro Lyrick giovedì 23 settembre, ore 19.00</p>
+        <p>PERUGIA Teatro Morlacchi venerdì 24 settembre, ore 18.00</p>"""
+        rows = umbria.parse(html, key="assisi-lyrick-tls-rolling", url=umbria.INDEX,
+                            registry={"works": {}})
+        self.assertEqual([(r["event_title"], r["composer"], r["date"]) for r in rows],
+                         [("Nuova opera", "Ada Rossi", "2027-09-21"),
+                          ("Il viaggio", "Bruno Verdi", "2027-09-23")])
+
+    def test_cilea_discovers_unknown_titles_but_requires_credit(self):
+        url = "https://www.catonateatro.it/edizione/teatro-cilea-2027/"
+        html = '<a href="/spettacolo/il-viaggio/">Il viaggio</a>'
+        self.assertIn("https://www.catonateatro.it/spettacolo/il-viaggio/",
+                      cilea.index(html, url, {"works": {}}))
+        detail = """<h1>Il viaggio</h1><h3>27 marzo 2027</h3>
+        <h2>Teatro Cilea</h2><div class="descrizione"><p>27 marzo ore 21.00</p>
+        <p>Melodramma in tre atti di Ada Rossi</p></div>"""
+        rows = cilea.parse(detail, "https://www.catonateatro.it/spettacolo/il-viaggio/",
+                           {"works": {}})
+        self.assertEqual((rows[0]["event_title"], rows[0]["composer"]), ("Il viaggio", "Ada Rossi"))
+        with self.assertRaises(ValueError):
+            cilea.parse(detail.replace("Melodramma in tre atti di Ada Rossi", "Spettacolo teatrale"),
+                        "https://www.catonateatro.it/spettacolo/il-viaggio/", {"works": {}})
+
+    def test_published_shared_index_remains_live(self):
+        from scripts.discover_season_indexes import classify
+        self.assertEqual(classify("assisi-lyrick-tls-rolling", umbria.INDEX, {umbria.INDEX}),
+                         "needs_review")
+        url = "https://www.catonateatro.it/spettacolo/tosca/"
+        self.assertEqual(classify(cilea.KEY, url, {url}), "needs_review")
+
+    def test_cilea_rollover_requires_verified_opera_detail(self):
+        from opera_atlas.controlled_fetch import FetchResult
+        from scripts.rollover_season_indexes import roll
+        config = CONFIG
+        index = '<a href="/spettacolo/il-viaggio/">Il viaggio</a>'
+        detail = """<h1>Il viaggio</h1><h3>27 marzo 2027</h3><h2>Teatro Cilea</h2>
+        <div class="descrizione"><p>27 marzo ore 21.00</p>
+        <p>Melodramma in tre atti di Ada Rossi</p></div>"""
+        def fetch(db, *, source_id, url, network_enabled):
+            if "catonateatro.it" not in url:
+                from opera_atlas.controlled_fetch import FetchUnavailable
+                raise FetchUnavailable("not part of fixture")
+            html = index if "/edizione/" in url else detail
+            return FetchResult(url, html, "a" * 64, len(html))
+        updated, outcomes = roll(config, today=date(2026, 12, 20),
+                                 network_enabled=True, fetcher=fetch)
+        outcome = next(x for x in outcomes if x["key"] == cilea.KEY)
+        source = next(x for x in updated["sources"] if x["key"] == cilea.KEY)
+        self.assertEqual(outcome["status"], "rolled")
+        self.assertIn("teatro-cilea-2027", source["url"])

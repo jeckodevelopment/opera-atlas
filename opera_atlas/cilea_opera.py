@@ -4,7 +4,7 @@ import re
 from urllib.parse import urlsplit, urljoin
 from opera_atlas.national_detail_parser import clean, MONTHS
 from opera_atlas.national_rolling_venues import Page
-from opera_atlas.credited_work import identity
+from opera_atlas.credited_work import identity, name_after
 
 KEY = "cilea-reggio-rolling-opera"
 HOST = "www.catonateatro.it"
@@ -22,21 +22,15 @@ def eligible(url):
             and bool(re.fullmatch(r"/spettacolo/[a-z0-9-]+/", p.path)))
 
 def index(html, url, registry):
-    y = year(url)
+    year(url)
     page = Page()
     page.feed(html)
-    def norm(s): return s.casefold().replace("’", "'").replace("æ", "ae").strip()
-    titles = {norm(w["title"]) for w in registry["works"].values()}
-    links = set()
-    for href, label in zip(page.links, page.labels):
-        target = urljoin(url, href)
-        # Index tiles mix prose, dance and opera. Only known work titles are
-        # followed automatically; details must still prove composer and venue.
-        title = norm(label)
-        if (eligible(target) and urlsplit(target).path != "/spettacolo/la-vedova-allegra/"
-                and any(title == t or title.startswith(t+" ") for t in titles)):
-            links.add(target)
-    return sorted(links)
+    # The programme mixes genres. Follow official event links even for titles
+    # not yet in Atlas; only the individual detail can establish opera identity.
+    from scripts.discover_season_indexes import excluded_nonopera
+    return sorted({urljoin(url, href) for href in page.links
+                   if eligible(urljoin(url, href))
+                   and not excluded_nonopera(KEY, urljoin(url, href))})
 
 def parse(html, url, registry):
     if not eligible(url): raise ValueError("unapproved Cilea detail")
@@ -48,12 +42,20 @@ def parse(html, url, registry):
         raise ValueError("Cilea venue missing")
     if not re.search(r"(?i)\b(?:melodramma|opera|tragedia|commedia|dramma)\b", text):
         raise ValueError("Cilea opera genre missing")
-    matches = [w for w in registry["works"].values()
-               if w["title"].casefold().replace("’","'")==heading.casefold().replace("’","'")
-               and re.search(r"(?i)\b(?:musica e libretto di|musica di|di)\s+"
-                             + re.escape(w["composer"]) + r"\b", text)]
-    if len(matches) != 1: raise ValueError("Cilea opera credit missing or ambiguous")
-    title, composer = matches[0]["title"], matches[0]["composer"]
+    description = re.search(r'(?is)<div[^>]*class="descrizione"[^>]*>(.*?)</div>', html)
+    if not description:
+        raise ValueError("Cilea opera description missing")
+    detail = " ".join(clean(description[1]).split())
+    # Require an explicit music credit or a genre followed by the composer.
+    # A title alone, a performer or a URL slug cannot establish identity.
+    credits = list(re.finditer(
+        r"(?i)\b(?:musica(?:\s+e\s+libretto)?\s+di|"
+        r"(?:melodramma|tragedia lirica|dramma lirico|commedia lirica|opera lirica)"
+        r"[^.!?]{0,80}?\s+di)\s+", detail))
+    names = {name_after(detail, match.end()) for match in credits}
+    if len(names) != 1:
+        raise ValueError("Cilea opera credit missing or ambiguous")
+    title, composer = identity(heading, names.pop(), registry)
     # The detail header explicitly lists the year for each date. Restrict
     # showtimes to the immediately following description, before the credits.
     date_pattern = r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(20\d{2})"
