@@ -46,7 +46,7 @@ def main():
         times["times"].pop(REDUCTION_KEY + "|2026-11-14", None)
     validate_auto_sources(urls)
     validate_time_evidence(after, times)
-    assemble(after, ids, approved_extra=set(urls))
+    assemble(after, ids, approved_extra=set(urls), time_evidence=times)
     _write_atomic(MANIFEST, after)
     _write_atomic(REGISTRY, ids)
     _write_atomic(SOURCE_ALLOWLIST, {"schema_version": 1, "urls": urls})
