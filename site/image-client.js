@@ -162,7 +162,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
-    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-0000(?:71|84|85|86|87|88|89|90)\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-0000(?:71|8[4-9]|9[0-4])\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
       try{
@@ -274,12 +274,13 @@ window.OperaAtlasImages=Object.freeze((()=>{
     Object.assign(storedVenuePhotos,{
       "camogli|Teatro Sociale di Camogli":{id:"oa-vd-000091",sourceUrl:"https://commons.wikimedia.org/wiki/File:Camogli-teatro_sociale-complesso_(2026).jpg",credit:"Dapa19 / Wikimedia Commons",license:"CC BY-SA 4.0",alt:"Teatro Sociale di Camogli"},
       "pordenone|Teatro comunale Giuseppe Verdi":{id:"oa-vd-000094",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pordenone_silent_film_festival.jpg",credit:"Luke McKernan / Wikimedia Commons",license:"CC BY-SA 2.0",alt:"Platea del Teatro Verdi di Pordenone durante le Giornate del Cinema Muto"},
+      "roma|Terme di Caracalla":{id:"oa-vd-000093",sourceUrl:"https://commons.wikimedia.org/wiki/File:Terme_di_Caracalla.jpg",credit:"СССР / Wikimedia Commons",license:"CC BY-SA 2.5 Canada",alt:"Complesso archeologico delle Terme di Caracalla"},
       "parma|Teatro Farnese":{id:"oa-vd-000092",sourceUrl:"https://commons.wikimedia.org/wiki/File:Teatro_Farnese_Parma_01.jpg",credit:"FrDr / Wikimedia Commons",license:"CC BY-SA 4.0",alt:"Interno del Teatro Farnese a Parma"}
     });
     const storedPhoto=storedVenuePhotos[city+"|"+title];
     if(storedPhoto) return {src:"/atlas/assets/images/venues/"+storedPhoto.id+".webp",
       alt:storedPhoto.alt,sourceUrl:storedPhoto.sourceUrl,credit:storedPhoto.credit,
-      license:storedPhoto.license,licenseUrl:storedPhoto.license==="CC BY-SA 2.0"?"https://creativecommons.org/licenses/by-sa/2.0/":"https://creativecommons.org/licenses/by-sa/4.0/",
+      license:storedPhoto.license,licenseUrl:storedPhoto.license==="CC BY-SA 2.5 Canada"?"https://creativecommons.org/licenses/by-sa/2.5/ca/":storedPhoto.license==="CC BY-SA 2.0"?"https://creativecommons.org/licenses/by-sa/2.0/":"https://creativecommons.org/licenses/by-sa/4.0/",
       modifications:"Ridimensionamento e conversione WebP",kind:"verified_local_venue"};
     const knownVenueFile=city==="genova" && title==="Teatro Carlo Felice"
       ? "Genova - Teatro Carlo Felice.jpg" : null;
