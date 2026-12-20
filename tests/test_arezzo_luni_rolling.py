@@ -7,6 +7,13 @@ def page(*events):
     return '<script type="application/ld+json">'+json.dumps({"@graph":events})+'</script>'
 
 class LocalRollingTests(unittest.TestCase):
+    def test_luni_explicit_empty_calendar_is_valid(self):
+        key="luni-anfiteatro-rolling-opera"
+        html='<meta name="description" content="Eventi Citt&#224; di Luni">'+page()+'<div>Nessun evento in programma</div>'
+        self.assertEqual(extract_index(html,key=key,url=SOURCES[key][0]),[])
+        with self.assertRaises(ValueError):
+            extract_index(page(),key=key,url=SOURCES[key][0])
+
     def test_petrarca_new_work_and_venue_scope(self):
         key="arezzo-petrarca-rolling-opera"
         index=SOURCES[key][0]
