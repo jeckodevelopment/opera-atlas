@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "generated_at": "2026-12-20T02:00:22+00:00",
+  "generated_at": "2026-12-20T14:26:32+00:00",
   "read_only": true,
   "catalog_updated": false,
   "venue_count": 93,
@@ -10,8 +10,8 @@
   "complete_venue_months": 0,
   "complete_annual_venues": 0,
   "status_counts": {
-    "coverage_not_established": 926,
-    "published_dates_not_exhaustively_verified": 190
+    "coverage_not_established": 927,
+    "published_dates_not_exhaustively_verified": 189
   },
   "zero_published_venue_count": 11,
   "zero_published_by_calendar_status": {
@@ -1382,9 +1382,9 @@
       "region": "Lombardia",
       "calendar_status": "not_acquired",
       "monitoring_status": "anagrafica_censita",
-      "published_2026_showtimes": 2,
-      "published_months": 2,
-      "official_verified_opera_lead_count": 2,
+      "published_2026_showtimes": 1,
+      "published_months": 1,
+      "official_verified_opera_lead_count": 1,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
       "historical_source_seed_count": 0,
@@ -1617,10 +1617,10 @@
     }
   ],
   "official_2026_opera_lead_venue_count": 21,
-  "official_2026_opera_lead_count": 109,
+  "official_2026_opera_lead_count": 108,
   "official_unpublished_opera_lead_count": 0,
   "official_lead_reconciliation_counts": {
-    "exact_match": 109
+    "exact_match": 108
   },
   "official_lead_reconciliation": [
     {
@@ -2752,18 +2752,6 @@
       "reconciliation_status": "exact_match"
     },
     {
-      "date": "2026-11-14",
-      "time": "20:30",
-      "title": "Il barbiere di Siviglia",
-      "composer": "Gioachino Rossini",
-      "official_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-      "publication_review_required": false,
-      "official_source_verified": true,
-      "complete_month_verified": false,
-      "venue_id": "oa-vd-000060",
-      "reconciliation_status": "exact_match"
-    },
-    {
       "date": "2026-11-13",
       "time": "20:30",
       "title": "Pagliacci",
@@ -2933,7 +2921,7 @@
     }
   ],
   "official_lead_venues_with_zero_published": 0,
-  "published_2026_showtimes": 699,
+  "published_2026_showtimes": 698,
   "observed_2026_opera_showtimes": 142,
   "unmatched_source_showtimes": 0,
   "h1_scope_review": [
@@ -17288,7 +17276,7 @@
       "city": "Sabbioneta",
       "region": "Lombardia",
       "month": "2026-11",
-      "published_showtimes": 1,
+      "published_showtimes": 0,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -17298,7 +17286,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "published_dates_not_exhaustively_verified"
+      "status": "coverage_not_established"
     },
     {
       "venue_id": "oa-vd-000060",
