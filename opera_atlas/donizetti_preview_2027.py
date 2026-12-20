@@ -29,7 +29,7 @@ RX=re.compile(r"(?i)\b("+"|".join(WEEKDAYS)+r")\s+(\d{1,2})\s+novembre\s+ore\s+(
 def parse_preview(html:str,*,url:str):
     if url!=URL:raise ValueError("unapproved Donizetti preview URL")
     body=clean(html)
-    start=re.search(r"(?i)\bOpere 2027\s+Festival internazionale dedicato al celebre compositore bergamasco\s+che anima i teatri della [“\"']?Città di Gaetano Donizetti[”\"']? dal 12 al 29 novembre 2027\b",body)
+    start=re.search(r"(?i)\b(?:Opere 2027|Anteprima Festival 2027)\s+Festival internazionale dedicato al celebre compositore bergamasco\s+che anima i teatri della [“\"']?Città di Gaetano Donizetti[”\"']? dal 12 al 29 novembre 2027\b",body)
     if not start:raise ValueError("Donizetti 2027 edition and composer unverified")
     # The cards put the venue and dates BEFORE each opera heading.
     result={}
