@@ -398,6 +398,21 @@ def reviewed_source_urls()->set[str]:
                 from scripts.reviewed_double_bills import REGIO, PAVIA
                 reviewed.update(u for u in item.get("source_urls", [])
                                 if u in (REGIO + "pagliacci", REGIO + "cavalleria-rusticana", PAVIA))
+    # Ticket details for the Gregorianum programme refer to the same
+    # published productions as the festival landing page. Require the exact
+    # canonical venue, public showtime and programme source before closing.
+    for key, url, date in (
+        ("gregorianum-2027-vedova-allegra",
+         "https://www.mailticket.it/evento/54728/la-vedova-allegra", "2027-02-28"),
+        ("gregorianum-2027-flauto-magico",
+         "https://www.mailticket.it/evento/54729/il-flauto-magico", "2027-04-18"),
+    ):
+        if any(p.get("key") == key and p.get("municipality") == "Milano"
+               and p.get("venue") == "Teatro Gregorianum"
+               and p.get("source_url") == "https://mailticket.it/rassegna-custom/135/invito-all-opera-2026-2027"
+               and [date, "16:00"] in p.get("dates", [])
+               for p in document["productions"]):
+            reviewed.add(url)
     return reviewed
 
 # Individually reviewed first-party event URLs for editions before the
