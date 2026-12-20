@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T21:00:54+00:00",
+  "checked_at": "2026-12-20T21:02:42+00:00",
   "network_enabled": true,
-  "last_network_run_at": "2026-12-20T21:00:54+00:00",
-  "last_network_checked_pages": 1,
+  "last_network_run_at": "2026-12-20T21:02:42+00:00",
+  "last_network_checked_pages": 0,
   "total_works": 167,
   "covered_works": 164,
   "images_by_kind": {
@@ -46,7 +46,7 @@
       "status": "pending_source_review"
     }
   ],
-  "checked_pages": 1,
+  "checked_pages": 0,
   "official_images": 15,
   "archival_images": 123,
   "editorial_fallbacks": 0,
@@ -73,12 +73,5 @@
       "composer": "Leonardo Vinci"
     }
   ],
-  "outcomes": [
-    {
-      "slug": "ammalato-immaginario",
-      "work_id": "oa-w-000167",
-      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
-      "status": "no_suitable_official_poster"
-    }
-  ]
+  "outcomes": []
 }
