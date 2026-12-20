@@ -78,3 +78,36 @@ class RegionalOperaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CsaIndividualEventTests(unittest.TestCase):
+    def test_suffixed_event_and_explicit_iso_date(self):
+        from opera_atlas.new_regional_opera import extract_index, parse_detail
+        key = "csa-music-rolling-opera"
+        index = "https://visitcittasantangelo.it/eventi/"
+        url = ("https://visitcittasantangelo.it/evento/"
+               "citta-santangelo-music-festival-2026-2027-6/")
+        self.assertEqual(extract_index(key, f'<a href="{url}">Evento</a>', url=index), [url])
+        html = """<span title="2027-05-23">data</span>
+        <p>Stagione 2026/2027</p>
+        <p>Domenica 23 maggio // 18:00<br>Al Teatro Comunale<br>
+        Opera lirica<br>Così fan tutte<br>Wolfgang Amadeus Mozart</p>"""
+        self.assertEqual(parse_detail(key, url, html, {})[0][3:], ("2027-05-23", "18:00"))
+        with self.assertRaises(ValueError):
+            parse_detail(key, url, html.replace("2027-05-23", "2027-05-24"), {})
+
+    def test_explicit_nonopera_never_becomes_candidate(self):
+        from opera_atlas.new_regional_opera import csa_is_public_opera
+        concert = """<p>Stagione 2026/2027</p>
+        <p>Domenica 14 marzo // 18:00<br>Al Teatro Comunale<br>
+        Concerto sinfonico<br>Parsifal Fantasy</p>"""
+        self.assertFalse(csa_is_public_opera(concert))
+        with self.assertRaises(ValueError):
+            csa_is_public_opera("<p>Pagina non riconosciuta</p>")
+
+    def test_repeated_season_pages_do_not_create_duplicate_candidates(self):
+        from opera_atlas.new_regional_opera import select_csa_programmes
+        html = """<p>Stagione 2026/2027</p><meta content="2026-12-20">
+        <p>Venerdì 21 maggio // 20:00<br>Al Teatro Comunale<br>
+        Opera lirica<br>Così fan tutte<br>Wolfgang Amadeus Mozart</p>"""
+        self.assertEqual(select_csa_programmes([("long-2", html), ("short", html)]), ["short"])

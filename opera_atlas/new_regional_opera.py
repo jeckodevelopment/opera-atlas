@@ -46,7 +46,7 @@ def eligible_detail(key, url):
         "fidenza-magnani-rolling-opera": r"/event/[a-z0-9-]+/",
         "rovereto-zandonai-rolling-opera": r"/(?:pro[0-9]{2}_[a-z0-9_]+|[0-9]+(?:-[0-9]+)?)/",
         "rovereto-rosmini-rolling-opera": r"/(?:pro[0-9]{2}_[a-z0-9_]+|[0-9]+(?:-[0-9]+)?)/",
-        "csa-music-rolling-opera": r"/evento/citta-santangelo-music-festival-20[0-9]{2}-20[0-9]{2}/",
+        "csa-music-rolling-opera": r"/evento/citta-santangelo-music-festival-20[0-9]{2}-20[0-9]{2}(?:-(?:[2-9]|[1-9][0-9]+))?/",
     }[key]
     return bool(re.fullmatch(pattern, u.path))
 
@@ -127,10 +127,15 @@ def parse_csa(html):
             anchor = re.search(r"\b\d{1,2}\s+dicembre\s*\(" + season[1] + r"\)", text, re.I)
             # Some tourism cards carry the year in their event metadata.
             # The first full ISO date anchors the printed season.
-            if not anchor and not re.search(r"\b" + season[1] + r"-12-\d\d\b", html):
-                raise ValueError("unanchored CSA season dates")
             year = season[1] if MONTHS[m[2].casefold()] >= 9 else season[2]
             day, clock = stamp(m[1], m[2], year, m[3], m[4])
+            # Individual WordPress event pages carry their own ISO start
+            # date instead of the December season-opening event metadata.
+            # Accept that date only when it corroborates the printed slot.
+            if (not anchor and not re.search(r"\b" + season[1] + r"-12-\d\d\b", html)
+                    and not re.search(r"(?:title|content|datetime)=[\x22']" +
+                                      re.escape(day) + r"(?:[\x22']|T)", html)):
+                raise ValueError("unanchored CSA season dates")
             rows.append((title, composer, "Teatro Comunale", day, clock))
     return sorted(set(rows))
 
@@ -170,6 +175,35 @@ def parse_rovereto(html):
         day, clock = stamp(m[1], m[2], m[3], m[4], m[5])
         rows.append((title, composer, venue[1].split(" di Rovereto")[0], day, clock))
     return sorted(set(rows))
+
+
+def csa_is_public_opera(html):
+    """Distinguish explicitly non-operatic cards from an unverified programme."""
+    rows = parse_csa(html)
+    if rows:
+        return True
+    parser = Paragraphs()
+    parser.feed(html)
+    labels = {line.casefold() for paragraph in parser.paragraphs for line in paragraph}
+    if labels.intersection({"concerto sinfonico", "concerto da camera",
+                            "opera in forma di concerto", "teatro musicale",
+                            "conversazioni musicali"}):
+        return False
+    raise ValueError("CSA event genre or public venue unverified")
+
+
+def select_csa_programmes(pages):
+    """Several ticket entries repeat the same season text. Keep unique coverage."""
+    programmes = []
+    for url, html in pages:
+        if csa_is_public_opera(html):
+            programmes.append((url, set(parse_csa(html))))
+    covered, selected = set(), []
+    for url, rows in sorted(programmes, key=lambda p: (-len(p[1]), len(p[0]), p[0])):
+        if rows - covered:
+            selected.append(url)
+            covered.update(rows)
+    return sorted(selected)
 
 
 def rovereto_composite(html):
