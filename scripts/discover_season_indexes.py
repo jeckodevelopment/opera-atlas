@@ -1801,6 +1801,14 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     urls=([item["url"]] if ferrara_fallback else preverified_urls if municipal_fallback and
                           item["key"]=="rovigo-sociale-opera-2026-27"
                           else extract(item["key"],index_url,page.html,min_links))
+                    if item["key"] == "csa-music-rolling-opera":
+                        from opera_atlas.new_regional_opera import select_csa_programmes
+                        pages = []
+                        for target in urls:
+                            detail = fetcher(db, source_id=row["id"], url=target,
+                                             network_enabled=True)
+                            pages.append((target, detail.html))
+                        urls = select_csa_programmes(pages)
                 except ValueError as exc:
                     # TCBO's current-season opera filter explicitly reports
                     # zero results when its programme has no remaining operas.
