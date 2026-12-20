@@ -18,6 +18,9 @@ on:
     paths:
       - 'site/*.html'
       - 'site/*.js'
+      - 'site/assets/images/venues/*.webp'
+      - 'data/venue-directory.json'
+      - 'data/venue-photo-sources.json'
       - 'site/composer-profiles.json'
       - 'data/composer-local-media.json'
       - 'scripts/stage_composer_media.py'
