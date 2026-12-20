@@ -93,6 +93,7 @@ VENUE_BY_SOURCE={
     # directory; they are not Arena di Verona or another city's Teatro Verdi.
     "filarmonico-verona-opera-2027":("Verona","Teatro Filarmonico"),
     "pisa-verdi-opera-2026-27":("Pisa","Teatro Verdi"),
+    "pisa-future-calendar":("Pisa","Teatro Verdi"),
     "salerno-verdi-opera-2026":("Salerno","Teatro Municipale Giuseppe Verdi"),
     "festival-verdi-rolling":("Parma","Teatro Regio di Parma"),
     "macerata-festival-2027":("Macerata","Arena Sferisterio"),
