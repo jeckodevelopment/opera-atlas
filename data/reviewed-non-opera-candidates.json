@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-20",
-  "policy": "Esclusioni editoriali su pagine ufficiali specifiche. I casi incerti restano in verifica.",
+  "policy": "Atlas cataloga opere liriche integrali. Opere Brevi, riduzioni e selezioni sono escluse. Le decisioni riguardano pagine ufficiali specifiche; i casi incerti restano in verifica.",
   "decisions": [
     {
       "source_key": "arena-festival-2027",
