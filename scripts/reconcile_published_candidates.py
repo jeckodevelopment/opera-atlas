@@ -574,12 +574,61 @@ def verified_rovereto_venues(candidates:dict, detail:dict, manifest:dict,
     return resolved,other
 
 
+def verified_udine_published(candidates:dict, detail:dict, manifest:dict)->set[tuple[str,str]]:
+    """Udine links individual morning and evening dates to the same opera page.
+
+    Close a candidate only when its verified public slots match the canonical
+    staging for that exact event family, work, venue and local clock.
+    """
+    from datetime import datetime
+    from urllib.parse import urlsplit
+    from scripts.publish_catalog_v2 import normalized
+    key="udine-nuovo-rolling"
+    def event_family(url):
+        u=urlsplit(url)
+        import re
+        m=re.fullmatch(r"/evento/([a-z0-9-]+)/(20\d{2}-\d{2}-\d{2})/",u.path)
+        return m[1] if u.scheme=="https" and u.hostname=="www.teatroudine.it" and m else None
+    def norm(x):
+        return normalized(str(x or "")).replace("’","'")
+    verified=set()
+    for e in detail.get("evidence",[]):
+        url=e.get("source_url","")
+        family=event_family(url)
+        if e.get("source_key")!=key or e.get("status")!="needs_editorial_review" or not family:
+            continue
+        facts=e.get("event_facts") or []
+        if not facts:
+            continue
+        for p in manifest.get("productions",[]):
+            if (p.get("municipality")!="Udine" or
+                p.get("venue")!="Teatro Nuovo Giovanni da Udine" or
+                event_family(p.get("source_url",""))!=family):
+                continue
+            slots={tuple(x) for x in p.get("dates",[])}
+            try:
+                matches=all(norm(f["event_title"])==norm(p["title"]) and
+                    norm(f["composer"])==norm(p["composer"]) and f["venue"]==p["venue"]
+                    and datetime.fromisoformat(f["starts_at"]).tzinfo is not None
+                    and datetime.fromisoformat(f["starts_at"]).date().isoformat()==f["date"]
+                    and (f["date"],datetime.fromisoformat(f["starts_at"]).strftime("%H:%M")) in slots
+                    for f in facts)
+            except (KeyError,TypeError,ValueError):
+                matches=False
+            if matches:
+                verified.add((key,url))
+                break
+    return verified & {(c.get("source_key"),c.get("official_url"))
+                       for c in candidates.get("candidates",[])}
+
+
 def reconcile(candidates:dict,verified_urls:set[str],*,
               other_season_urls:set[tuple[str,str]]|None=None,
               cagliari_season_urls:set[str]|None=None,
               ambiguous_urls:set[str]|None=None,
               identity_verified:set[tuple[str,str]]|None=None,
-              other_venue_urls:set[tuple[str,str]]|None=None)->tuple[dict,dict]:
+              other_venue_urls:set[tuple[str,str]]|None=None,
+              published_event_aliases:set[tuple[str,str]]|None=None)->tuple[dict,dict]:
     if candidates.get("schema_version")!=1 or not isinstance(candidates.get("candidates"),list):
         raise ValueError("invalid season index candidate registry")
     updated={"schema_version":1,"candidates":[]}
@@ -590,6 +639,8 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
             key=(entry["source_key"],entry["official_url"])
             if excluded_nonopera(entry["source_key"],entry["official_url"]):
                 now="excluded_nonopera"
+            elif key in (published_event_aliases or set()):
+                now="already_catalogued"
             elif key in (other_venue_urls or set()):
                 now="not_at_venue"
             elif (key[0] in ("rovereto-zandonai-rolling-opera",
@@ -697,7 +748,8 @@ def run(*,check:bool=False):
                              cagliari_season_urls=cagliari_2027,
                              ambiguous_urls=ambiguous,
                              identity_verified=identity_verified,
-                             other_venue_urls=rovereto_other)
+                             other_venue_urls=rovereto_other,
+                             published_event_aliases=verified_udine_published(original,detail,manifest))
     if check:
         if updated!=original:
             raise ValueError("discovery queue out of sync with canonical catalog")

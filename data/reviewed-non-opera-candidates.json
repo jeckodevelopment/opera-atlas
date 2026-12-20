@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-20",
+  "policy": "Esclusioni editoriali su pagine ufficiali specifiche. I casi incerti restano in verifica.",
+  "decisions": [
+    {
+      "source_key": "arena-festival-2027",
+      "source_url": "https://www.arena.it/arena-opera-festival/ix-sinfonia/",
+      "title": "Riccardo Muti | Ludwig van Beethoven | Sinfonia n. 9",
+      "reason": "sinfonia",
+      "evidence_url": "https://www.arena.it/arena-opera-festival/ix-sinfonia/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-2/",
+      "title": "A come Alice",
+      "reason": "teatro ragazzi",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-2/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-3/",
+      "title": "A come Alice (Teatro delle Clarisse – Rapallo)",
+      "reason": "teatro ragazzi",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-3/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice/",
+      "title": "A come Alice",
+      "reason": "teatro ragazzi",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/armando-lettere-resistenti/",
+      "title": "Armando, lettere resistenti",
+      "reason": "prosa",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/armando-lettere-resistenti/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giardiniere-dei-sogni/",
+      "title": "Giardiniere dei sogni",
+      "reason": "prosa",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/giardiniere-dei-sogni/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/il-cerchio-della-vita/",
+      "title": "Il cerchio della vita",
+      "reason": "musical",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/il-cerchio-della-vita/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/into-the-magic-campani-canta-disney/",
+      "title": "Into the magic “Campani canta Disney”",
+      "reason": "spettacolo Disney",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/into-the-magic-campani-canta-disney/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/la-camoglida/",
+      "title": "La Camoglida",
+      "reason": "concorso",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/la-camoglida/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/la-scommessa/",
+      "title": "La Scommessa",
+      "reason": "prosa",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/la-scommessa/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/la-sera-dei-miracoli-omaggio-a-lucio-dalla/",
+      "title": "La sera dei miracoli – Omaggio a Lucio Dalla",
+      "reason": "omaggio musicale",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/la-sera-dei-miracoli-omaggio-a-lucio-dalla/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/millemila-baci-teatro-delle-clarisse-rapallo/",
+      "title": "Millemila baci (Teatro delle Clarisse – Rapallo)",
+      "reason": "teatro ragazzi",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/millemila-baci-teatro-delle-clarisse-rapallo/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/reminiscences/",
+      "title": "Reminiscences",
+      "reason": "concerto da camera",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/reminiscences/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/speciale-pacchiani-alessandro-gori-lo-sgargabonzi/",
+      "title": "Speciale Pacchiani – Alessandro Gori | Lo Sgargabonzi",
+      "reason": "comica",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/speciale-pacchiani-alessandro-gori-lo-sgargabonzi/"
+    },
+    {
+      "source_key": "fidenza-magnani-rolling-opera",
+      "source_url": "https://visitfidenza.it/event/la-bajadera-al-teatro-magnani-di-fidenza/",
+      "title": "“La Bajadera” al Teatro Magnani di Fidenza",
+      "reason": "operetta",
+      "evidence_url": "https://visitfidenza.it/event/la-bajadera-al-teatro-magnani-di-fidenza/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-3/",
+      "title": "A Christmas Carol – Il Canto di Natale",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-3/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-capodanno-a-teatro/",
+      "title": "A Christmas Carol – Il Canto di Natale – Capodanno a teatro!",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/a-christmas-carol-il-canto-di-natale-capodanno-a-teatro/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/adamo-romano-maledizioni-live-a-teatro/",
+      "title": "Adamo Romano – Maledizioni live a teatro",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/adamo-romano-maledizioni-live-a-teatro/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ale-e-franz-capitolho/",
+      "title": "Ale e Franz – Capitol’ho",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ale-e-franz-capitolho/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/alessandro-cattelan-benvenuto-nellai/",
+      "title": "Alessandro Cattelan – Benvenuto nell’AI",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/alessandro-cattelan-benvenuto-nellai/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-fra-le-voci/",
+      "title": "ANNULLATO – Arianna fra le voci",
+      "reason": "annullato",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-fra-le-voci/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-porcelli-safonov-in-odiario/",
+      "title": "Arianna Porcelli Safonov in Odiario",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/arianna-porcelli-safonov-in-odiario/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/arisa-live-premiere-2/",
+      "title": "Arisa – Live Première",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/arisa-live-premiere-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/bancal-di-virginia-raffaele/",
+      "title": "Bancàl di Virginia Raffaele",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/bancal-di-virginia-raffaele/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/barbara-durso-barbaramente/",
+      "title": "Barbara D’Urso – “Barbaramente”",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/barbara-durso-barbaramente/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/carmen-balletto-di-milano-3/",
+      "title": "Carmen | Balletto di Milano",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/carmen-balletto-di-milano-3/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/carolina-un-magico-natale-con-carolina/",
+      "title": "Carolina – Un magico Natale con Carolina",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/carolina-un-magico-natale-con-carolina/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/correspondences-live-by-soundwalk-collective-patti-smith/",
+      "title": "Correspondences Live by Soundwalk Collective & Patti Smith",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/correspondences-live-by-soundwalk-collective-patti-smith/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/daniele-silvestri-teatri-a-sdraio/",
+      "title": "Daniele Silvestri – Teatri a sdraio",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/daniele-silvestri-teatri-a-sdraio/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/davide-van-de-sfroos-folkestra/",
+      "title": "Davide Van De Sfroos & Folkestra",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/davide-van-de-sfroos-folkestra/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ed-obrien/",
+      "title": "Ed O’Brien",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ed-obrien/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/edimaker/",
+      "title": "Advanced TV Conference 2026",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/edimaker/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/edoardo-leo-ti-racconto-una-storia-5/",
+      "title": "Edoardo Leo – Ti racconto una storia",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/edoardo-leo-ti-racconto-una-storia-5/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/enrico-bertolino-una-serata-di-ordinaria-ironia/",
+      "title": "Enrico Bertolino – Una serata di ordinaria ironia",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/enrico-bertolino-una-serata-di-ordinaria-ironia/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/fabio-de-luigi-biol-in-carne-e-ossa-tour/",
+      "title": "Fabio De Luigi: BIOL – In Carne e Ossa Tour",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/fabio-de-luigi-biol-in-carne-e-ossa-tour/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/federica-camba-e-gianluca-scintilla-fubelli-io-marte-tu-mercole/",
+      "title": "Federica Camba e Gianluca Scintilla Fubelli | Io Marte tu Mercole",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/federica-camba-e-gianluca-scintilla-fubelli-io-marte-tu-mercole/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/geppi-cucciari-perfetta-3/",
+      "title": "Geppi Cucciari – Perfetta",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/geppi-cucciari-perfetta-3/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ghemon-la-prima-volta-lultima-voltalunica-volta/",
+      "title": "Riprogrammato – Ghemon – La prima volta, l’ultima volta, l’unica volta",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ghemon-la-prima-volta-lultima-voltalunica-volta/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/giovanni-storti-e-stefano-mancuso-lunga-vita-agli-alberi/",
+      "title": "Giovanni Storti e Stefano Mancuso – Lunga vita agli alberi",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/giovanni-storti-e-stefano-mancuso-lunga-vita-agli-alberi/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/giuseppe-ninno-citofonare-casa-imbarazzi/",
+      "title": "Giuseppe Ninno – Citofonare Casa Imbarazzi",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/giuseppe-ninno-citofonare-casa-imbarazzi/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/haevn/",
+      "title": "HAEVN – 2027 Anima Tour",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/haevn/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/il-grande-gatsby-the-show/",
+      "title": "Il Grande Gatsby – The Show",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/il-grande-gatsby-the-show/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-2/",
+      "title": "Il Lago dei Cigni",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-balletto-kiev/",
+      "title": "Il Lago Dei Cigni – Balletto di Kiev",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/il-lago-dei-cigni-balletto-kiev/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/immanuel-casto-non-ha-senso-ma-mi-adeguo-monologo-di-pragmatismo-comico/",
+      "title": "Immanuel Casto – Non ha senso ma mi adeguo – Monologo di Pragmatismo Comico",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/immanuel-casto-non-ha-senso-ma-mi-adeguo-monologo-di-pragmatismo-comico/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/incanti-2/",
+      "title": "Incanti",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/incanti-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/jannacci-e-dintorni-una-storia-raccontata-e-cantata/",
+      "title": "Jannacci e dintorni – Una storia raccontata e cantata",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/jannacci-e-dintorni-una-storia-raccontata-e-cantata/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/joe-jackson-band-hope-and-fury-tour-2026/",
+      "title": "Joe Jackson + Band – Hope and Fury Tour 2026",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/joe-jackson-band-hope-and-fury-tour-2026/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/la-vie-en-rose-bolero-balletto-di-milano/",
+      "title": "La vie en rose – Bolero | Balletto di Milano",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/la-vie-en-rose-bolero-balletto-di-milano/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/le-coliche-10-anni-di-coliche-e-siamo-ancora-vivi/",
+      "title": "Le Coliche – 10 anni di Coliche e siamo ancora vivi",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/le-coliche-10-anni-di-coliche-e-siamo-ancora-vivi/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/lelisir-damore/",
+      "title": "L’Elisir d’amore",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/lelisir-damore/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/lo-schiaccianoci-balletto-di-milano-5/",
+      "title": "Lo Schiaccianoci | Balletto di Milano",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/lo-schiaccianoci-balletto-di-milano-5/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/luca-bono-lillusionista-2/",
+      "title": "Luca Bono – L’Illusionista",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/luca-bono-lillusionista-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live-2/",
+      "title": "Luca Casadei – One More Time Live",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live/",
+      "title": "Luca Casadei – One More Time Live",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/luca-casadei-one-more-time-live/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/mario-calabresi-in-anni-settanta-terrore-e-diritti-5/",
+      "title": "Mario Calabresi in “Anni Settanta Terrore e Diritti”",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/mario-calabresi-in-anni-settanta-terrore-e-diritti-5/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/maurizio-battista-uno-nessuno-e-centomila/",
+      "title": "Maurizio Battista – Uno, Nessuno e Centomila",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/maurizio-battista-uno-nessuno-e-centomila/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/me-la-canto-e-me-la-sogno/",
+      "title": "Me la canto e me la sogno…ancora!",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/me-la-canto-e-me-la-sogno/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/michele-bravi-commedia-musicale-tour/",
+      "title": "POSTICIPATO | Michele Bravi – Commedia Musicale Tour",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/michele-bravi-commedia-musicale-tour/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/miguel-angel-zotto-tango-historias-de-astor/",
+      "title": "Miguel Angel Zotto – Tango. Historias de Astor",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/miguel-angel-zotto-tango-historias-de-astor/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/momix-botanica-season-2/",
+      "title": "Momix – Botanica season 2",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/momix-botanica-season-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/movies-the-show/",
+      "title": "Movies The Show",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/movies-the-show/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/non-aprite-quel-teatro-2/",
+      "title": "NON APRITE QUEL TEATRO",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/non-aprite-quel-teatro-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/notre-dame-de-paris-balletto-di-milano-4/",
+      "title": "Notre-Dame de Paris | Balletto di Milano",
+      "reason": "balletto o danza",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/notre-dame-de-paris-balletto-di-milano-4/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/oblivion-win-for-love/",
+      "title": "Oblivion – Win for life",
+      "reason": "musical o selezione",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/oblivion-win-for-love/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/off-vanity/",
+      "title": "Off Vanity",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/off-vanity/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/oltre-il-sipario-riscriviamo-il-copione/",
+      "title": "Oltre il sipario – Riscriviamo il copione",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/oltre-il-sipario-riscriviamo-il-copione/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/omaggio-a-morricone-musiche-da-oscar-2/",
+      "title": "Omaggio a Morricone – Musiche da Oscar",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/omaggio-a-morricone-musiche-da-oscar-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-fresu-quintet/",
+      "title": "Paolo Fresu Quintet",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-fresu-quintet/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-kessisoglu-sfidati-di-me/",
+      "title": "Paolo Kessisoglu – Sfidati di me",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-kessisoglu-sfidati-di-me/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-nori-racconta-il-maestro-e-margherita-sympathy-for-the-devil/",
+      "title": "Paolo Nori racconta Il maestro e Margherita – Sympathy for the Devil",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/paolo-nori-racconta-il-maestro-e-margherita-sympathy-for-the-devil/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/pfm-on-the-road-again/",
+      "title": "PFM – On the road again",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/pfm-on-the-road-again/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/pierluca-mariti-abbi-pazienza/",
+      "title": "Pierluca Mariti – Abbi Pazienza",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/pierluca-mariti-abbi-pazienza/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/pietro-morello-fatti-di-musica/",
+      "title": "Pietro Morello – Fatti di Musica",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/pietro-morello-fatti-di-musica/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/raffaella-sognando-la-carra/",
+      "title": "Raffaella! Sognando la Carrà",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/raffaella-sognando-la-carra/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ryx/",
+      "title": "RY X",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ryx/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/sergio-caputo-in-effetti-personali/",
+      "title": "Sergio Caputo in Effetti Personali",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/sergio-caputo-in-effetti-personali/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-2/",
+      "title": "STEFANIA ANDREOLI – LA MENTE IN SCENA",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-2/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-3/",
+      "title": "Stefania Andreoli – La mente in scena",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/stefania-andreoli-la-mente-in-scena-3/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/stray-kids-tribute-live-show/",
+      "title": "Stray Kids Tribute Live Show",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/stray-kids-tribute-live-show/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/tess-masazza-sorridi-stupida/",
+      "title": "Tess Masazza – Sorridi, stupida",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/tess-masazza-sorridi-stupida/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/the-musical-box-and-then-there-was-phil/",
+      "title": "The Musical Box …and then there was PHIL",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/the-musical-box-and-then-there-was-phil/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ti-dico-una-cosa-che-non-ho-mai-detto-a-nessuno/",
+      "title": "Ti Dico Una Cosa Che Non Ho Mai Detto A Nessuno",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ti-dico-una-cosa-che-non-ho-mai-detto-a-nessuno/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/ti-lascio-andare-un-viaggio-interiore-a-teatro/",
+      "title": "Ti lascio andare – un viaggio interiore a teatro",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/ti-lascio-andare-un-viaggio-interiore-a-teatro/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/una-notte-per-faber/",
+      "title": "Una Notte Per Faber",
+      "reason": "concerto o spettacolo musicale",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/una-notte-per-faber/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/uno-nessuno-e-centomila-luigi-pirandello/",
+      "title": "Uno, nessuno e centomila – Luigi Pirandello",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/uno-nessuno-e-centomila-luigi-pirandello/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/valentina-persia-nata-con-la-guepiere/",
+      "title": "VALENTINA PERSIA – Nata con la Guêpière",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/valentina-persia-nata-con-la-guepiere/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/vincenzo-schettini-viaggio-al-centro-della-fisica/",
+      "title": "Vincenzo Schettini – Viaggio al centro della fisica – Lo spettacolo della conoscenza",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/vincenzo-schettini-viaggio-al-centro-della-fisica/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/vinicio-capossela-e-morte-non-avra-dominio-ballad-opera-con-vinicio-capossela-e-pierpaolo-capovilla/",
+      "title": "E Morte non avrà dominio",
+      "reason": "ballad opera basata su canzoni e parola",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/vinicio-capossela-e-morte-non-avra-dominio-ballad-opera-con-vinicio-capossela-e-pierpaolo-capovilla/",
+      "corroborating_url": "https://www.viniciocapossela.it/e-morte-non-avra-dominio/"
+    },
+    {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/zitte-mai-4/",
+      "title": "Zitte mai! 4",
+      "reason": "prosa, intrattenimento o incontro",
+      "evidence_url": "https://teatroliricogiorgiogaber.it/produzione/zitte-mai-4/"
+    },
+    {
+      "source_key": "sabbioneta-antica-rolling-opera",
+      "source_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
+      "title": "“Il barbiere di Siviglia” di G. Rossini “Il barbiere di Siviglia” di G. Rossini",
+      "reason": "riduzione pianistica",
+      "evidence_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/"
+    },
+    {
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
+      "title": "Babbo Natale e l’amuleto magico",
+      "reason": "musical per bambini",
+      "evidence_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/babbo-natale-e-l-amuleto-magico/",
+      "corroborating_url": "https://www.lugliomusicale.it/it/teatro-news/natale-2026-sei-appuntamenti-dell-ente-luglio-musicale-trapanese/"
+    },
+    {
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
+      "title": "Christmas vibes",
+      "reason": "concerto",
+      "evidence_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/"
+    },
+    {
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/",
+      "title": "La lirica sotto l'albero",
+      "reason": "concerto vocale con pianoforte",
+      "evidence_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/la-lirica-sotto-l-albero/"
+    },
+    {
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/",
+      "title": "Merry Christmas and Happy New Swing",
+      "reason": "concerto",
+      "evidence_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/merry-christmas-and-happy-new-swing/"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ only exact-origin candidate URLs, never follow them or infer performance data.
 from __future__ import annotations
 import argparse
 import hashlib
+from functools import lru_cache
 import json
 import re
 from datetime import datetime,timezone
@@ -291,7 +292,29 @@ EXCLUDED_PATHS={
     }),
 }
 
+@lru_cache(maxsize=1)
+def reviewed_nonopera_candidates()->frozenset[tuple[str,str]]:
+    """Exact official pages reviewed for genre. Unknown future pages stay live."""
+    path=ROOT/"data"/"reviewed-non-opera-candidates.json"
+    if not path.exists():
+        return frozenset()
+    doc=json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("schema_version")!=1:
+        raise ValueError("invalid reviewed non-opera decisions")
+    result=set()
+    for row in doc.get("decisions",[]):
+        key,url=row.get("source_key"),row.get("source_url")
+        if (not key or not isinstance(url,str) or not url.startswith("https://")
+            or row.get("evidence_url")!=url or not row.get("title") or not row.get("reason")
+            or (key,url) in result):
+            raise ValueError("invalid reviewed non-opera decision")
+        result.add((key,url))
+    return frozenset(result)
+
+
 def excluded_nonopera(key:str,url:str)->bool:
+    if (key,url) in reviewed_nonopera_candidates():
+        return True
     # Exact editorial exclusion: this 90-minute 2026 academy adaptation is
     # not a full opera production. Never exclude the complete Mozart opera.
     if url.rstrip("/") == "https://www.tcbo.it/evento/accademia/il-flauto-magico-short-edition-2026":
