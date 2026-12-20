@@ -99,7 +99,9 @@ def parse_roma_detail(html:str,*,url:str,title:str,composer:str)->tuple[str,list
     # substitute the Teatro Costanzi for another approved Rome venue.
     official_venues={"Teatro Costanzi":"Teatro dell'Opera di Roma",
                      "Teatro Valle Franca Valeri":"Teatro Valle Franca Valeri",
-                     "Teatro Nazionale":"Teatro Nazionale"}
+                     "Teatro Nazionale":"Teatro Nazionale",
+                     "Terme di Caracalla":"Terme di Caracalla",
+                     "Caracalla":"Terme di Caracalla"}
     if url.endswith("/aida-6/"):
         official_venues["Circo Massimo"]="Circo Massimo"
     venues=re.findall(
