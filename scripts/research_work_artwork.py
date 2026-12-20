@@ -19,6 +19,14 @@ def research(missing, previous, *, lookup=api, limit=MAX_WORKS):
     for index, work in enumerate(ordered):
         wid = work["work_id"]
         row = dict(work)
+        prior = old.get(wid, {})
+        # Preserve explicit editorial decisions across automated searches.
+        if (prior.get("publication_without_artwork") is True
+                and prior.get("status") == "no_commons_match"
+                and prior.get("source_url", "").startswith("https://")
+                and all(prior.get(k) == work.get(k) for k in ("title", "composer"))):
+            rows.append(prior)
+            continue
         if index >= limit:
             rows.append(old.get(wid, {**row, "status": "queued"}))
             continue

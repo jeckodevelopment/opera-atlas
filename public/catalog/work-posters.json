@@ -1451,6 +1451,15 @@
       "credit": "Libretto di Arturo Rossato, Milano 1925, scansione Corago (Università di Bologna) via Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     },
+    "oa-w-000165": {
+      "work_id": "oa-w-000165",
+      "image_url": "https://teatroliricogiorgiogaber.it/wp-content/uploads/2026/04/CARUSO_250x300-2.jpg",
+      "source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+      "original_source_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/",
+      "credit": "Grafica ufficiale Teatro Lirico Giorgio Gaber",
+      "alt": "Grafica ufficiale di Caruso & the Girl di Paolo Coggiola",
+      "kind": "official_original_work_artwork"
+    },
     "oa-w-000166": {
       "work_id": "oa-w-000166",
       "image_url": "https://reggioparmafestival.it/wp-content/uploads/2026/08/zenobia.jpg",
@@ -1463,7 +1472,6 @@
   },
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164",
-    "oa-w-000165"
+    "oa-w-000164"
   ]
 }

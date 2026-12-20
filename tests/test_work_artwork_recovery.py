@@ -31,6 +31,14 @@ class WorkArtworkRecoveryTests(unittest.TestCase):
         self.assertNotIn("image_url", rows[0])
         self.assertEqual(rows[1]["status"], "queued")
 
+    def test_explicit_unillustrated_decision_survives_search(self):
+        work = {"work_id": "id1", "title": "La serva ladrona", "composer": "Alessandro Meacci"}
+        old = {**work, "status": "no_commons_match", "publication_without_artwork": True,
+               "source_url": "https://example.org/work", "checked_at": "2026-12-20"}
+        def lookup(*args, **kwargs):
+            self.fail("An approved editorial decision must be preserved")
+        self.assertEqual(research([work], [old], lookup=lookup), [old])
+
     def test_failed_search_keeps_previous_leads(self):
         work = {"work_id": "id1", "title": "Pimpinone", "composer": "Tomaso Albinoni"}
         old = {**work, "candidates": [{"file": "File:Possible.jpg", "page_id": 1}]}

@@ -36,7 +36,10 @@
       "composer": "Alessandro Meacci",
       "status": "no_commons_match",
       "title": "La serva ladrona",
-      "work_id": "oa-w-000164"
+      "work_id": "oa-w-000164",
+      "publication_without_artwork": true,
+      "source_url": "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/",
+      "reason": "Nessuna copertina autonoma verificata. Pubblicazione senza immagine approvata editorialmente."
     },
     {
       "candidates": [],
