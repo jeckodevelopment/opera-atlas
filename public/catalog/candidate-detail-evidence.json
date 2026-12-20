@@ -392,6 +392,23 @@
       ]
     },
     {
+      "candidate_id": "oa-index-07813209b8d6a404a717",
+      "source_key": "pordenone-verdi-rolling",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/norma/",
+      "content_sha256": "40445c63fe6468ecf3b9edbf18e04f24348e0944ef8f1ba1fab07a3054558c1b",
+      "checked_at": "2026-12-20T02:36:55+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro comunale Giuseppe Verdi",
+          "date": "2027-06-25",
+          "starts_at": "2027-06-25T20:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-08102433798cc6aa1215",
       "source_key": "reggio-valli-opera-2026-27",
       "source_url": "https://www.iteatri.re.it/spettacolo/simon-boccanegra-2/",
@@ -3639,8 +3656,8 @@
       "candidate_id": "oa-index-6131d194c478da9d5862",
       "source_key": "pinerolo-incontro-rolling",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma",
-      "content_sha256": "b73453f0d26b6aff2308ac0075112cd1e2852d25c0e0ad0d39e00521398b9f54",
-      "checked_at": "2026-12-20T02:27:01+00:00",
+      "content_sha256": "e2e1558dd5842e84bcc82ccbee326cdd50d1cd076e86a662091c21cb3753c4c3",
+      "checked_at": "2026-12-20T02:36:04+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9482,7 +9499,7 @@
       "source_key": "pordenone-verdi-rolling",
       "source_url": "https://teatroverdipordenone.it/spettacolo/aida/",
       "content_sha256": "636df5f86d81844bf88f2127168f3450f72c5439625bbb45ce963e418949e481",
-      "checked_at": "2026-12-20T02:27:06+00:00",
+      "checked_at": "2026-12-20T02:36:06+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
