@@ -4,6 +4,12 @@ from scripts.source_automation import build
 
 
 class SourceAutomationTests(unittest.TestCase):
+    def test_milan_gaber_is_linked_without_pime(self):
+        from scripts.source_automation import INDEX_VENUES
+        self.assertEqual(INDEX_VENUES["lirico-gaber-milano-rolling-opera"],
+                         ("Milano|Teatro Lirico Giorgio Gaber",))
+        self.assertNotIn("pime-milano-rolling-opera", INDEX_VENUES)
+
     def test_haydn_and_vicenza_secondary_venues(self):
         import json
         from scripts.source_automation import DIRECTORY, DAILY, INDEX
