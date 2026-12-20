@@ -475,6 +475,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         })
     rows.sort(key=lambda v: (v["region"], v["city"], v["venue"]))
     counts = Counter(row["status"] for row in rows)
+    awaiting = sum(row["source_attention"] == "awaiting_official_programme" for row in rows)
     return {
         "schema_version": 1,
         "reviewed_on": directory.get("reviewed_on"),
@@ -484,7 +485,10 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         "operational": counts["operational"],
         "configured_not_operational": counts["configured_not_operational"],
         "not_automated": counts["not_automated"],
-        "automation_remaining": counts["configured_not_operational"] + counts["not_automated"],
+        "automated": len(rows) - counts["not_automated"],
+        "awaiting_official_programme": awaiting,
+        "configured_without_verified_scan": counts["configured_not_operational"] - awaiting,
+        "automation_remaining": counts["not_automated"],
         "failure_grace_hours": GRACE_HOURS,
         "venues_with_persistent_failures": sum(r["requires_technical_attention"] for r in rows),
         "venues_with_transient_failures": sum(r["outage_state"]=="transient" for r in rows),
@@ -526,7 +530,8 @@ def main() -> None:
     result = publish(check=args.check)
     print(json.dumps({k: result[k] for k in (
         "total_venues", "operational", "configured_not_operational",
-        "not_automated", "automation_remaining")}))
+        "not_automated", "automated", "awaiting_official_programme",
+        "configured_without_verified_scan", "automation_remaining")}))
 
 
 if __name__ == "__main__":
