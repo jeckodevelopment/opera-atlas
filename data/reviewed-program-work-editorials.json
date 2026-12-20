@@ -239,6 +239,21 @@
           "https://oooh.events/evento/la-serva-padrona-la-serva-ladrona-biglietti/"
         ]
       }
+    },
+    {
+      "title": "L’ammalato immaginario",
+      "composer": "Leonardo Vinci",
+      "synopsis": "La vedova Erighetta approfitta delle paure del ricco ipocondriaco Don Chilone. Travestita da medico, gli prescrive il matrimonio con lei come cura per i suoi mali.",
+      "history": {
+        "librettist": "Anonimo",
+        "premiere_year": 1726,
+        "premiere_venue": "Teatro San Bartolomeo",
+        "premiere_city": "Napoli",
+        "sources": [
+          "https://www.edizioniets.com/scheda.asp?n=9788846740724",
+          "https://corago.unibo.it/evento/0000360055"
+        ]
+      }
     }
   ]
 }

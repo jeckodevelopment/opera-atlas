@@ -301,6 +301,16 @@
       "source_key": "pinerolo-incontro-rolling",
       "scope": "dynamic_category",
       "evidence": "The year-independent calendar links events. Opera credits and public times are required, with separately credited double bills kept as one programme. Future editions remain unverified."
+    },
+    {
+      "source_key": "arezzo-petrarca-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-independent official venue or municipal calendar. Mixed event metadata requires explicit opera and composer credits, venue and a dated local showtime. Parser tested with synthetic future titles; live future opera coverage remains unverified."
+    },
+    {
+      "source_key": "luni-anfiteatro-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Year-independent official venue or municipal calendar. Mixed event metadata requires explicit opera and composer credits, venue and a dated local showtime. Parser tested with synthetic future titles; live future opera coverage remains unverified."
     }
   ]
 }

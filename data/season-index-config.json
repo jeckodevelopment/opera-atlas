@@ -785,6 +785,20 @@
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "arezzo-petrarca-rolling-opera",
+      "url": "https://www.fondazioneguidodarezzo.com/luogo/teatro-petrarca/",
+      "official_url": "https://www.fondazioneguidodarezzo.com/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "luni-anfiteatro-rolling-opera",
+      "url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi",
+      "official_url": "https://www.comune.luni.sp.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

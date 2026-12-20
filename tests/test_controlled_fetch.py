@@ -67,6 +67,19 @@ class FetchTests(unittest.TestCase):
             fetch_official_html(self.conn, source_id=source_id, url=index,
                                 network_enabled=True, opener=FakeOpener(html=b"x" * 3_000_001))
 
+    def test_luni_uses_verified_same_origin_robots_location(self):
+        origin="https://www.comune.luni.sp.it/"
+        self.conn.execute("INSERT INTO sources(official_url,access_status) VALUES (?, 'approved')",(origin,))
+        sid=self.conn.execute("SELECT id FROM sources WHERE official_url=?",(origin,)).fetchone()[0]
+        opener=FakeOpener()
+        url=origin+"it-it/vivere-il-comune/eventi"
+        fetch_official_html(self.conn,source_id=sid,url=url,network_enabled=True,opener=opener)
+        self.assertEqual(opener.calls,[origin+"it-it/robots.txt",url])
+        denied=FakeOpener(robots=b"User-agent: *\nDisallow: /it-it/vivere-il-comune/")
+        with self.assertRaises(AccessDenied):
+            fetch_official_html(self.conn,source_id=sid,url=url,network_enabled=True,opener=denied)
+        self.assertEqual(denied.calls,[origin+"it-it/robots.txt"])
+
     def test_network_disabled_by_default(self):
         with self.assertRaises(AccessDenied):
             fetch_official_html(self.conn, source_id=1,url=URL)

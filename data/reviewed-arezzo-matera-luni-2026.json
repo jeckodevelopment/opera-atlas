@@ -64,6 +64,21 @@
           "21:00"
         ]
       ]
+    },
+    {
+      "key": "reviewed-2026-luni-ammalato-immaginario",
+      "title": "L’ammalato immaginario",
+      "composer": "Leonardo Vinci",
+      "venue": "Anfiteatro Romano di Luni",
+      "municipality": "Luni",
+      "region": "Liguria",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+      "dates": [
+        [
+          "2026-07-09",
+          "21:00"
+        ]
+      ]
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T20:56:31+00:00",
+  "checked_at": "2026-12-20T20:58:13+00:00",
   "network_enabled": false,
   "last_network_run_at": "2026-12-20T20:53:18+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 166,
+  "total_works": 167,
   "covered_works": 164,
   "images_by_kind": {
     "archival_work_image": 123,
@@ -27,16 +27,25 @@
       "candidate_urls": [],
       "attempts": [],
       "status": "review_required"
+    },
+    {
+      "work_id": "oa-w-000167",
+      "candidate_urls": [
+        "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1"
+      ],
+      "attempts": [],
+      "status": "pending_source_review"
     }
   ],
   "checked_pages": 0,
   "official_images": 15,
   "archival_images": 123,
   "editorial_fallbacks": 0,
-  "missing_images": 2,
+  "missing_images": 3,
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164"
+    "oa-w-000164",
+    "oa-w-000167"
   ],
   "missing_works": [
     {
@@ -48,6 +57,11 @@
       "work_id": "oa-w-000164",
       "title": "La serva ladrona",
       "composer": "Alessandro Meacci"
+    },
+    {
+      "work_id": "oa-w-000167",
+      "title": "L’ammalato immaginario",
+      "composer": "Leonardo Vinci"
     }
   ],
   "outcomes": []
