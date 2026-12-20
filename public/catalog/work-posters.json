@@ -1450,12 +1450,20 @@
       "alt": "Copertina storica del libretto di I cavalieri di Ekebù, Riccardo Zandonai, Milano 1925",
       "credit": "Libretto di Arturo Rossato, Milano 1925, scansione Corago (Università di Bologna) via Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000166": {
+      "work_id": "oa-w-000166",
+      "image_url": "https://reggioparmafestival.it/wp-content/uploads/2026/08/zenobia.jpg",
+      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+      "original_source_url": "https://reggioparmafestival.it/zenobia-regina/",
+      "credit": "Grafica ufficiale Reggio Parma Festival 2026",
+      "alt": "Grafica ufficiale di Zenobia Regina di Lucia Ronchetti, Teatro Farnese, 15 ottobre 2026",
+      "kind": "official_original_work_artwork"
     }
   },
   "missing_work_ids": [
     "oa-w-000162",
     "oa-w-000164",
-    "oa-w-000165",
-    "oa-w-000166"
+    "oa-w-000165"
   ]
 }
