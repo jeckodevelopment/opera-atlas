@@ -342,7 +342,7 @@
       if(regions.length)facts.push(regions[0][0]+" registra "+num(regions[0][1].n)+" recite rilevate.");
       if(works.length)facts.push(works[0].title+" è l'opera con più recite rilevate: "+num(works[0].n)+".");
       if(s.counts.recite&&works.length)facts.push("Su "+num(s.counts.recite)+" recite rilevate, "+num(topN)+
-        " comprendono almeno una delle "+num(Math.min(10,works.length))+" opere più rappresentate nella selezione.");
+        " presentano almeno una delle "+num(Math.min(10,works.length))+" opere con più recite nella selezione.");
       if(s.premieres!==null)facts.push(num(s.premieres.length)+" opere della selezione hanno una prima assoluta attribuita al "+s.year+".");
       if(!facts.length)facts.push("Nessuna recita disponibile per i filtri selezionati.");
       let y=465;
@@ -402,8 +402,10 @@
       p.section("10 / REPERTORIO","Diversità e concentrazione",selectionLabel);
       p.text(s.counts.recite?percent(100*topN/s.counts.recite):"-",L,204,36,"display",BURGUNDY);
       p.paragraph(s.counts.recite&&works.length
-        ? "Ogni 100 recite rilevate, circa "+num(Math.round(100*topN/s.counts.recite))+
-          " comprendono almeno una delle "+num(Math.min(10,works.length))+" opere più rappresentate nella selezione."
+        ? "Delle "+num(s.counts.recite)+" recite rilevate, "+num(topN)+
+          " presentano almeno una delle "+num(Math.min(10,works.length))+
+          " opere con più recite nella selezione. Le altre "+num(s.counts.recite-topN)+
+          " non ne presentano nessuna."
         : "Nessuna recita con opere identificate nella selezione.",L,257,CW,12,18,INK,4);
       p.text("OPERE CON POCHE RECITE",L,340,11,"bold",BURGUNDY);
       p.bars([["1 recita",works.filter(w=>w.n===1).length],["2 recite",works.filter(w=>w.n===2).length],
@@ -466,7 +468,7 @@
         ["Riprodurre le analisi","Scegliere il raggruppamento per mese, regione, città, teatro, opera o compositore. Per la circolazione confrontare il numero di sedi distinte per opera."],
         ["Prime assolute","Nella panoramica selezionare un singolo anno solare. L'anno storico proviene dalla scheda editoriale dell'opera."],
         ["Data del rapporto","Catalogo revisionato il "+italianDate(s.reviewedOn)+". Esplora interroga il catalogo aggiornato e i risultati possono cambiare."],
-        ["Come si calcola la concentrazione","Si contano le recite che includono almeno una delle 10 opere più rappresentate nella selezione. Una recita con due di queste opere conta una sola volta. Il conteggio è diviso per il totale delle recite e moltiplicato per 100."]
+        ["Come si calcola la concentrazione","Si individuano le 10 opere con più recite nella selezione (o tutte, se sono meno di 10). Si divide il numero di recite che presentano almeno una di queste opere per il totale delle recite selezionate e si moltiplica per 100. Una recita con due di queste opere conta una sola volta."]
       ]){p.text(h,L,y,12,"bold",BURGUNDY);y=p.paragraph(b,L,y+21,CW,10,15,INK,6)+19;}
     });
     function table(label,tag,title,sub,headers,data,draw,step=32,per=16){

@@ -76,7 +76,7 @@ class VenueMonthMatrixTests(unittest.TestCase):
 
     def test_primary_source_leads_are_never_auto_published(self):
         r=self.report
-        self.assertEqual(109,r["official_2026_opera_lead_count"])
+        self.assertEqual(108,r["official_2026_opera_lead_count"])
         self.assertEqual(21,r["official_2026_opera_lead_venue_count"])
         self.assertEqual(0,r["official_unpublished_opera_lead_count"])
         self.assertEqual(0,r["official_lead_venues_with_zero_published"])
@@ -103,7 +103,7 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual(0,sources["Gran Teatro Giacomo Puccini"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Vittorio Emanuele"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Lirico di Cagliari"]["official_unpublished_opera_lead_count"])
-        self.assertEqual(109,r["official_lead_reconciliation_counts"]["exact_match"])
+        self.assertEqual(108,r["official_lead_reconciliation_counts"]["exact_match"])
         self.assertEqual(0,sources["Teatro Ponchielli"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Coccia"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro del Giglio Giacomo Puccini"]["official_unpublished_opera_lead_count"])
@@ -249,8 +249,8 @@ class IdentityAwareLeadTests(unittest.TestCase):
 
     def test_all_evidence_classified(self):
         report=VenueMonthMatrixTests.report if hasattr(VenueMonthMatrixTests,"report") else build_matrix(*docs(),json.loads(OFFICIAL_ZERO_VENUE_LEADS.read_text(encoding="utf-8")))
-        self.assertEqual(109,sum(report["official_lead_reconciliation_counts"].values()))
-        self.assertEqual(109,len(report["official_lead_reconciliation"]))
+        self.assertEqual(108,sum(report["official_lead_reconciliation_counts"].values()))
+        self.assertEqual(108,len(report["official_lead_reconciliation"]))
 
 
 class CagliariReconciliationTests(unittest.TestCase):

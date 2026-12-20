@@ -84,25 +84,15 @@ class VerifiedCatalogTests(unittest.TestCase):
                 "https://teatrosocialecomo.it/", "https://www.teatroponchielli.it/",
                 "https://www.comune.cremona.it/")))
 
-    def test_sabbioneta_barbiere_secondary_source_preserves_recital_identity(self):
-        from scripts.build_verified_catalog import TIME_EVIDENCE
-        from scripts.reconcile_published_candidates import verified_secondary_source_urls
-        from scripts.publish_catalog_v2 import assemble
+    def test_sabbioneta_piano_reduction_is_retired(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        evidence = json.loads(TIME_EVIDENCE.read_text(encoding="utf-8"))
         registry = json.loads((ROOT / "data/identity-registry.json").read_text(encoding="utf-8"))
-        url = "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/"
-        self.assertIn(url, verified_secondary_source_urls(manifest, evidence))
-        catalog = assemble(manifest, registry)
-        rows = [r for r in catalog["performances"]
-                if r["staging_id"] == "oa-s-000349"]
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["id"], "oa-r-001359")
-        self.assertEqual(rows[0]["starts_at"], "2026-11-14T20:30:00+01:00")
-        self.assertEqual(rows[0]["sources"], [
-            "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-            url,
-        ])
+        key = "historical-2026-sabbioneta-il-barbiere-di-siviglia"
+        self.assertFalse(any(p["key"] == key for p in manifest["productions"]))
+        self.assertEqual(registry["retired_stagings"]["oa-s-000349"]["reason"],
+                         "excluded_piano_reduction")
+        self.assertEqual(registry["retired_performances"]["oa-r-001359"]["reason"],
+                         "excluded_piano_reduction")
 
     def test_published_catalog_is_reproducible(self):
         manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
