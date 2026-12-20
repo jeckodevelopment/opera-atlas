@@ -6365,7 +6365,7 @@
       ]
     },
     {
-      "id": "curated:auto-a341b3d389db497a:2026-07-30",
+      "id": "curated:auto-9149442fb61dcc92:2026-07-30",
       "starts_at": "2026-07-30T20:00:00+02:00",
       "local_date": "2026-07-30",
       "time_known": true,
@@ -6379,7 +6379,7 @@
       "latitude": null,
       "longitude": null,
       "sources": [
-        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
+        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/"
       ]
     },
     {
@@ -6419,7 +6419,7 @@
       ]
     },
     {
-      "id": "curated:auto-9f22675263cb98b6:2026-07-31",
+      "id": "curated:auto-9149442fb61dcc92:2026-07-31",
       "starts_at": "2026-07-31T20:00:00+02:00",
       "local_date": "2026-07-31",
       "time_known": true,
@@ -6433,7 +6433,7 @@
       "latitude": null,
       "longitude": null,
       "sources": [
-        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
+        "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/"
       ]
     },
     {
@@ -7067,7 +7067,7 @@
       ]
     },
     {
-      "id": "curated:auto-f63247cb1b3b0c95:2026-08-27",
+      "id": "curated:auto-d57bc48906ae6fab:2026-08-27",
       "starts_at": "2026-08-27T20:00:00+02:00",
       "local_date": "2026-08-27",
       "time_known": true,
@@ -7081,7 +7081,7 @@
       "latitude": null,
       "longitude": null,
       "sources": [
-        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
+        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/"
       ]
     },
     {
@@ -7121,7 +7121,7 @@
       ]
     },
     {
-      "id": "curated:auto-e3ca969c8fb130ee:2026-08-29",
+      "id": "curated:auto-d57bc48906ae6fab:2026-08-29",
       "starts_at": "2026-08-29T20:00:00+02:00",
       "local_date": "2026-08-29",
       "time_known": true,
@@ -7135,7 +7135,7 @@
       "latitude": null,
       "longitude": null,
       "sources": [
-        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
+        "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/"
       ]
     },
     {
@@ -8290,6 +8290,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/falstaff/"
+      ]
+    },
+    {
+      "id": "curated:auto-c203c8506bfca77a:2026-10-15",
+      "starts_at": "2026-10-15T21:00:00+02:00",
+      "local_date": "2026-10-15",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Zenobia Regina",
+      "composer": "Lucia Ronchetti",
+      "venue": "Teatro Farnese",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/zenobia-regina/"
       ]
     },
     {

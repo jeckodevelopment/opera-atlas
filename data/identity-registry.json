@@ -1045,6 +1045,13 @@
       "title": "Caruso & the Girl",
       "composer": "Paolo Coggiola",
       "authority_url": "https://teatroliricogiorgiogaber.it/produzione/caruso-the-girl/"
+    },
+    "zenobia regina|lucia ronchetti": {
+      "id": "oa-w-000166",
+      "slug": "zenobia-regina",
+      "title": "Zenobia Regina",
+      "composer": "Lucia Ronchetti",
+      "authority_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
     }
   },
   "venues": {
@@ -1752,6 +1759,14 @@
       "name": "Teatro Sociale di Camogli",
       "city": "Camogli",
       "region": "Liguria"
+    },
+    "Parma|Teatro Farnese": {
+      "id": "oa-v-000092",
+      "slug": "teatro-farnese",
+      "city_slug": "parma",
+      "name": "Teatro Farnese",
+      "city": "Parma",
+      "region": "Emilia-Romagna"
     }
   },
   "stagings": {
@@ -5061,24 +5076,6 @@
       "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/",
       "season": "2026"
     },
-    "auto-9f22675263cb98b6": {
-      "id": "oa-s-000427",
-      "work_id": "oa-w-000138",
-      "venue_id": "oa-v-000091",
-      "slug": "cosi-fan-tutte",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/",
-      "season": "2026",
-      "route_slug": "cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2"
-    },
-    "auto-a341b3d389db497a": {
-      "id": "oa-s-000428",
-      "work_id": "oa-w-000138",
-      "venue_id": "oa-v-000091",
-      "slug": "cosi-fan-tutte",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
-      "season": "2026",
-      "route_slug": "cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte"
-    },
     "auto-d57bc48906ae6fab": {
       "id": "oa-s-000429",
       "work_id": "oa-w-000026",
@@ -5087,23 +5084,13 @@
       "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/",
       "season": "2026"
     },
-    "auto-e3ca969c8fb130ee": {
+    "auto-c203c8506bfca77a": {
       "id": "oa-s-000430",
-      "work_id": "oa-w-000026",
-      "venue_id": "oa-v-000091",
-      "slug": "rigoletto",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/",
-      "season": "2026",
-      "route_slug": "rigoletto-giuseppe-verdi-opera-rigoletto-3"
-    },
-    "auto-f63247cb1b3b0c95": {
-      "id": "oa-s-000431",
-      "work_id": "oa-w-000026",
-      "venue_id": "oa-v-000091",
-      "slug": "rigoletto",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/",
-      "season": "2026",
-      "route_slug": "rigoletto-giuseppe-verdi-opera-rigoletto"
+      "work_id": "oa-w-000166",
+      "venue_id": "oa-v-000092",
+      "slug": "zenobia-regina",
+      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -14320,35 +14307,45 @@
       "original_date": "2026-08-01",
       "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/"
     },
-    "auto-9f22675263cb98b6|2026-07-31": {
-      "id": "oa-r-001598",
-      "staging_id": "oa-s-000427",
-      "original_date": "2026-07-31",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
-    },
-    "auto-a341b3d389db497a|2026-07-30": {
-      "id": "oa-r-001599",
-      "staging_id": "oa-s-000428",
-      "original_date": "2026-07-30",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
-    },
     "auto-d57bc48906ae6fab|2026-08-28": {
       "id": "oa-r-001600",
       "staging_id": "oa-s-000429",
       "original_date": "2026-08-28",
       "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/"
     },
-    "auto-e3ca969c8fb130ee|2026-08-29": {
-      "id": "oa-r-001601",
-      "staging_id": "oa-s-000430",
-      "original_date": "2026-08-29",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
+    "auto-9149442fb61dcc92|2026-07-30": {
+      "id": "oa-r-001599",
+      "staging_id": "oa-s-000426",
+      "original_date": "2026-07-30",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/",
+      "original_ticket_source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
     },
-    "auto-f63247cb1b3b0c95|2026-08-27": {
+    "auto-9149442fb61dcc92|2026-07-31": {
+      "id": "oa-r-001598",
+      "staging_id": "oa-s-000426",
+      "original_date": "2026-07-31",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-3/",
+      "original_ticket_source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
+    },
+    "auto-d57bc48906ae6fab|2026-08-27": {
       "id": "oa-r-001602",
-      "staging_id": "oa-s-000431",
+      "staging_id": "oa-s-000429",
       "original_date": "2026-08-27",
-      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/",
+      "original_ticket_source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
+    },
+    "auto-d57bc48906ae6fab|2026-08-29": {
+      "id": "oa-r-001601",
+      "staging_id": "oa-s-000429",
+      "original_date": "2026-08-29",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-2/",
+      "original_ticket_source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
+    },
+    "auto-c203c8506bfca77a|2026-10-15": {
+      "id": "oa-r-001603",
+      "staging_id": "oa-s-000430",
+      "original_date": "2026-10-15",
+      "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
     }
   },
   "reserved_works": {
