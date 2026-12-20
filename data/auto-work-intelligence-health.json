@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:57:57+00:00",
+  "checked_at": "2026-12-20T01:16:11+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-f80f2addaa6d1d07f36a",
@@ -99,6 +99,34 @@
       "source_key": "rovereto-zandonai-rolling-opera",
       "official_url": "https://www.euritmus.com/2756-2/",
       "title_hint": "2756 2"
+    },
+    {
+      "candidate_id": "oa-index-9f22675263cb98b60933",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000138",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
+    },
+    {
+      "candidate_id": "oa-index-a341b3d389db497a838d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000138",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
+    },
+    {
+      "candidate_id": "oa-index-e3ca969c8fb130ee4c4c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
+    },
+    {
+      "candidate_id": "oa-index-f63247cb1b3b0c9550b9",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1242,13 +1270,6 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-simon-boccanegra/"
     },
     {
-      "candidate_id": "oa-index-9f22675263cb98b60933",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000138",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/"
-    },
-    {
       "candidate_id": "oa-index-9f61560762c466080073",
       "status": "already_catalogued",
       "work_id": "oa-w-000055",
@@ -1282,13 +1303,6 @@
       "work_id": "oa-w-000048",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/"
-    },
-    {
-      "candidate_id": "oa-index-a341b3d389db497a838d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000138",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/"
     },
     {
       "candidate_id": "oa-index-a50d4128ef4b9605dc15",
@@ -1520,6 +1534,13 @@
       "work_id": "oa-w-000151",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
+    },
+    {
+      "candidate_id": "oa-index-c203c8506bfca77a049b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000166",
+      "source_key": "festival-verdi-rolling",
+      "official_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
     },
     {
       "candidate_id": "oa-index-c4ed514ec35929314578",
@@ -1795,13 +1816,6 @@
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
     },
     {
-      "candidate_id": "oa-index-e3ca969c8fb130ee4c4c",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000026",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/"
-    },
-    {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
       "status": "already_catalogued",
       "work_id": "oa-w-000019",
@@ -1905,13 +1919,6 @@
       "work_id": "oa-w-000111",
       "source_key": "napoli-san-carlo-rolling-opera",
       "official_url": "https://www.teatrosancarlo.it/spettacoli/la-damnation-de-faust/"
-    },
-    {
-      "candidate_id": "oa-index-f63247cb1b3b0c9550b9",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000026",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/"
     },
     {
       "candidate_id": "oa-index-f7e2bc909527aff17c03",
