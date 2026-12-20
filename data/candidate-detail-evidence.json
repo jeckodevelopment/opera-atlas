@@ -1810,7 +1810,7 @@
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
       "content_sha256": "38f1f4c6f35beccf4369177e692a7d36b58d941fe4575b6cc934cd90a20512ed",
-      "checked_at": "2026-12-20T12:50:50+00:00",
+      "checked_at": "2026-12-20T15:42:23+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2338,7 +2338,7 @@
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
       "content_sha256": "5b79a105fe4a31b08a4769c7c4a133bc6b5a19067a66ea044d667a9e9884ad5c",
-      "checked_at": "2026-12-20T05:37:55+00:00",
+      "checked_at": "2026-12-20T15:43:32+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8875,8 +8875,8 @@
       "candidate_id": "oa-index-d0724b9f69ef63abf375",
       "source_key": "sabbioneta-antica-rolling-opera",
       "source_url": "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-      "content_sha256": "2a38223c2e28f07f921a7db8488434e2f3f6fca83fb98ba5fbe194cf2eacfd4d",
-      "checked_at": "2026-12-20T12:50:35+00:00",
+      "content_sha256": "92be09c811be567deba1cad982d990632349e8edf695852f802b6e2bc59be863",
+      "checked_at": "2026-12-20T15:42:18+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
