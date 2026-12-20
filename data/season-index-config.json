@@ -813,6 +813,13 @@
       "official_url": "https://www.basilicataturistica.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "gregorianum-milano-rolling-opera",
+      "url": "https://www.mailticket.it/location/0131450573509/sala-gregorianum",
+      "official_url": "https://www.mailticket.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

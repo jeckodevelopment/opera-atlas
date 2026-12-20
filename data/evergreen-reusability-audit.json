@@ -321,6 +321,11 @@
       "source_key": "matera-guerrieri-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Year-independent institutional venue calendar. Each detail must confirm venue, opera, composer and single timed performance. Future opera publication remains unverified."
+    },
+    {
+      "source_key": "gregorianum-milano-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "The authorized ticket seller maintains a location index for Sala Gregorianum. New event links are discovered dynamically; details require the exact venue, start time and a canonical work/composer match. Future programmes are not verified live."
     }
   ]
 }
