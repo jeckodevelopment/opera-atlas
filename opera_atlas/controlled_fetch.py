@@ -19,6 +19,11 @@ MAX_BYTES = 2_000_000
 LARGE_INDEX_LIMITS = {
     "https://www.teatrosocialecamogli.it/programma-stagione/": 3_000_000,
 }
+# The municipality redirects /robots.txt to its language-scoped file.
+# Fetch that exact, same-origin REP document directly. Other redirects stay blocked.
+ROBOTS_LOCATIONS = {
+    "https://www.comune.luni.sp.it/": "https://www.comune.luni.sp.it/it-it/robots.txt",
+}
 USER_AGENT = "OperaAtlasResearch/0.1 (+https://github.com/jeckodevelopment/opera-atlas)"
 TIMEOUT = 12
 
@@ -91,7 +96,9 @@ def fetch_official_html(
         raise AccessDenied("source must be approved in SQLite")
     _official_target(url, source["official_url"])
     client = opener or build_opener(_NoRedirects())
-    robots_url = urljoin(source["official_url"].rstrip("/") + "/", "robots.txt")
+    origin = source["official_url"].rstrip("/") + "/"
+    robots_url = ROBOTS_LOCATIONS.get(origin, urljoin(origin, "robots.txt"))
+    _official_target(robots_url, origin)
     # Atlas policy: only an *explicit applicable* robots.txt Disallow stops
     # acquisition. A missing/unreachable file is not such a directive.
     # Never override a destination's HTTP denial or follow redirects.

@@ -1052,6 +1052,13 @@
       "title": "Zenobia Regina",
       "composer": "Lucia Ronchetti",
       "authority_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
+    },
+    "l’ammalato immaginario|leonardo vinci": {
+      "id": "oa-w-000167",
+      "slug": "ammalato-immaginario",
+      "title": "L’ammalato immaginario",
+      "composer": "Leonardo Vinci",
+      "authority_url": "https://www.edizioniets.com/scheda.asp?n=9788846740724"
     }
   },
   "venues": {
@@ -5286,6 +5293,14 @@
       "venue_id": "oa-v-000103",
       "slug": "rigoletto",
       "source_url": "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/",
+      "season": "2026"
+    },
+    "reviewed-2026-luni-ammalato-immaginario": {
+      "id": "oa-s-000446",
+      "work_id": "oa-w-000167",
+      "venue_id": "oa-v-000103",
+      "slug": "ammalato-immaginario",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
       "season": "2026"
     }
   },
@@ -14662,6 +14677,12 @@
       "staging_id": "oa-s-000445",
       "original_date": "2026-07-02",
       "source_url": "https://oooh.events/evento/rigoletto-di-g-verdi-biglietti/"
+    },
+    "reviewed-2026-luni-ammalato-immaginario|2026-07-09": {
+      "id": "oa-r-001625",
+      "staging_id": "oa-s-000446",
+      "original_date": "2026-07-09",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1"
     }
   },
   "reserved_works": {

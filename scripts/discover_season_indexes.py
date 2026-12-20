@@ -674,6 +674,8 @@ def _cilea_season(url):
     except ValueError:return False
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, eligible_detail as local_detail
+    if key in LOCAL:return local_detail(key,url)
     from opera_atlas import cilea_opera as cilea
     if key==cilea.KEY:return cilea.eligible(url) or _cilea_season(url)
     from opera_atlas.umbria_tour import VENUES, season_year
@@ -1047,6 +1049,8 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, extract_index as local_index
+    if key in LOCAL:return local_index(html,key=key,url=index_url,min_links=min_links)
     from opera_atlas import cilea_opera as cilea
     if key==cilea.KEY:
         from scripts.publish_catalog_v2 import REGISTRY
@@ -1275,7 +1279,10 @@ def validate_config(config:dict)->list[dict]:
     from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
     from opera_atlas.national_rolling_venues import SOURCES as national
     from opera_atlas.umbria_tour import VENUES, HOST, season_year
+    from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL
     allowed={
+        **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
+           for key,info in LOCAL.items()},
         **{key:(HOST,"/stagione-lirica-2027/") for key in VENUES},
         "cilea-reggio-rolling-opera":("www.catonateatro.it","/edizione/teatro-cilea-2026/"),
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)

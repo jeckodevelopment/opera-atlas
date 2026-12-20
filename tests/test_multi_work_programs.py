@@ -122,6 +122,7 @@ class MultiWorkProgramTests(unittest.TestCase):
         entries=json.loads(file.read_text(encoding="utf-8"))
         reviewed=load_reviewed_work_editorials(entries)
         expected={
+            ("l’ammalato immaginario","leonardo vinci"),
             ("don pasquale","gaetano donizetti"),
             ("il tabarro","giacomo puccini"),
             ("suor angelica","giacomo puccini"),

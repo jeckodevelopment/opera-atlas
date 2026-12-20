@@ -449,6 +449,14 @@
     "cilea-reggio-rolling-opera": {
       "strategy": "verified_rollover",
       "verification": "test_verified"
+    },
+    "arezzo-petrarca-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "luni-anfiteatro-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
