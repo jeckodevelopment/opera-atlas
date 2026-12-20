@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:00:34+00:00",
+  "checked_at": "2026-12-20T00:32:41+00:00",
   "scope": "national",
   "attempted": 41,
   "outcomes": [
     {
-      "candidate_id": "oa-index-1dfe9962a190cd9ae85b",
+      "candidate_id": "oa-index-25996f04c5f39240d2d6",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -40,15 +40,6 @@
       "reason": "no_verified_showtimes",
       "diagnostic": [
         "official_composer_credit:Trapani first-party composer missing"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-25996f04c5f39240d2d6",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "official_composer_credit:Milan event is reduced or not a verified opera"
       ],
       "rows": 0
     },
@@ -273,6 +264,15 @@
     },
     {
       "candidate_id": "oa-index-7cea57bf779976b6f246",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Milan event is reduced or not a verified opera"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-7e5baa44e3614122d099",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
