@@ -1468,11 +1468,19 @@
       "credit": "Grafica ufficiale Reggio Parma Festival 2026",
       "alt": "Grafica ufficiale di Zenobia Regina di Lucia Ronchetti, Teatro Farnese, 15 ottobre 2026",
       "kind": "official_original_work_artwork"
+    },
+    "oa-w-000167": {
+      "work_id": "oa-w-000167",
+      "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+      "original_source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
+      "image_url": "https://www.comune.luni.sp.it/it-it/immagine/img-129050-O-28-1312-0-0-31cc029ce22514f53270467144444f02",
+      "kind": "official_original_work_artwork",
+      "credit": "Comune di Luni / Luni Opera Festival 2026",
+      "alt": "Locandina ufficiale di L’ammalato immaginario di Leonardo Vinci, Anfiteatro Romano di Luni, 9 luglio 2026"
     }
   },
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164",
-    "oa-w-000167"
+    "oa-w-000164"
   ]
 }
