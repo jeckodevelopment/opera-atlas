@@ -1588,7 +1588,7 @@ def validate_config(config:dict)->list[dict]:
         if (index.scheme!="https" or index.hostname!=host or not valid_season
             or (index.query and key not in ("lecce-politeama-opera-2026","mantova-sociale-rolling-opera","bologna-comunale-opera-2026","bologna-comunale-opera-2027","verdi-trieste-season-2026-27","chieti-marrucino-season-2027","lecce-provincia-season-2027")) or index.fragment or index.port is not None
             or item["official_url"]!="https://"+host+"/"):
-            raise ValueError("index URL outside exact official allowlist")
+            raise ValueError(f"index URL outside exact official allowlist: {key}")
         if item["access_status"] not in {"approved","pending","blocked"}:
             raise ValueError("invalid access status")
         if not isinstance(item["min_links"],int) or not 1<=item["min_links"]<=30:

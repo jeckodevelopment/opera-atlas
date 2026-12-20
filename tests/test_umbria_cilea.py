@@ -55,7 +55,7 @@ class UmbriaCileaTests(unittest.TestCase):
         sources={s["key"]:s for s in validate_config(CONFIG)}
         for key in (*umbria.VENUES,cilea.KEY): self.assertIn(key,sources)
         self.assertEqual(next_index(sources["assisi-lyrick-tls-rolling"],today=date(2027,10,1)),
-                         "https://www.tls-belli.it/stagione-lirica-2028/")
+                         "https://tls-belli.it/stagione-lirica-2028/")
         self.assertEqual(next_index(sources[cilea.KEY],today=date(2026,12,20)),
                          "https://www.catonateatro.it/edizione/teatro-cilea-2027/")
 
