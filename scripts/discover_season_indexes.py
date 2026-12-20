@@ -621,6 +621,9 @@ class ScopedSeasonAnchors(HTMLParser):
             self.heading_text=[]
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas.national_rolling_venues import SOURCES as national, eligible_detail
+    if key in national:
+        return eligible_detail(key,url)
     from opera_atlas.milano_lirica import SOURCES, eligible_detail as milano_eligible
     if key in SOURCES:
         return milano_eligible(key,url)
@@ -984,6 +987,9 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas.national_rolling_venues import SOURCES as national, extract_index
+    if key in national:
+        return extract_index(html,key=key,url=index_url,min_links=min_links)
     from opera_atlas.milano_lirica import SOURCES, extract_index as milano_index
     if key in SOURCES:
         return milano_index(key,html,url=index_url,min_links=min_links)
@@ -1196,7 +1202,10 @@ def validate_config(config:dict)->list[dict]:
         raise ValueError("invalid season index configuration")
     from opera_atlas.new_regional_opera import SOURCES
     from opera_atlas.milano_lirica import SOURCES as MILANO_SOURCES
+    from opera_atlas.national_rolling_venues import SOURCES as national
     allowed={
+        **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
+           for key,info in national.items()},
         **{key:(urlsplit(info["index"]).hostname,urlsplit(info["index"]).path)
            for key,info in MILANO_SOURCES.items()},
         **{key:(urlsplit(value[0]).hostname,urlsplit(value[0]).path)
@@ -1307,7 +1316,9 @@ def validate_config(config:dict)->list[dict]:
         seen.add(key)
         index=urlsplit(item["url"])
         host,path=allowed[key]
-        if key=="lirico-gaber-milano-rolling-opera":
+        if key in national:
+            valid_season=item["url"]==national[key][0]
+        elif key=="lirico-gaber-milano-rolling-opera":
             from opera_atlas.milano_lirica import valid_index
             valid_season=valid_index(key,item["url"])
         elif key.startswith("rete-marche-rolling-"):
@@ -1428,7 +1439,7 @@ def validate_config(config:dict)->list[dict]:
         elif key=="salerno-verdi-opera-2026":
             valid_season=index.path=="/teatro-verdi/la-stagione/" and not index.query
         elif key=="camogli-spazio-musica-rolling":
-            valid_season=index.path=="/programma-stagione/spazio-musica/" and not index.query
+            valid_season=index.path in ("/programma-stagione/", "/programma-stagione/spazio-musica/") and not index.query
         elif key=="festival-verdi-rolling":
             from opera_atlas.festival_verdi_future import edition_year
             try:

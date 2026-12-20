@@ -1144,6 +1144,15 @@
       "photo_license": "CC BY-SA 2.5 Canada",
       "photo_alt": "Complesso archeologico delle Terme di Caracalla",
       "photo_status": "verified"
+    },
+    "Pordenone|Teatro comunale Giuseppe Verdi": {
+      "city": "Pordenone",
+      "name": "Teatro comunale Giuseppe Verdi",
+      "address": "Viale Franco Martelli 2, Pordenone",
+      "description": "Il Teatro comunale Giuseppe Verdi ospita la stagione lirica di Pordenone, insieme a prosa, musica e danza.",
+      "website": "https://teatroverdipordenone.it/",
+      "history": "Il teatro attuale, inaugurato nel maggio 2005, sorse dopo la demolizione del precedente Cinema Teatro Verdi. La storia teatrale cittadina comprende il Teatro Sociale ottocentesco e il Teatro Licinio.",
+      "source": "https://teatroverdipordenone.it/"
     }
   }
 }

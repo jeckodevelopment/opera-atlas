@@ -29,6 +29,11 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "pordenone-verdi-rolling": ("Pordenone|Teatro comunale Giuseppe Verdi",),
+    "udine-nuovo-rolling": ("Udine|Teatro Nuovo Giovanni da Udine",),
+    "taranto-opera-rolling": ("Taranto|Teatro Orfeo",),
+    "pinerolo-incontro-rolling": ("Pinerolo|Teatro Incontro",),
+    "camogli-spazio-musica-rolling": ("Camogli|Teatro Sociale di Camogli",),
     "fidenza-magnani-rolling-opera": ("Fidenza|Teatro Girolamo Magnani",),
     "rovereto-zandonai-rolling-opera": ("Rovereto|Teatro Zandonai",),
     "rovereto-rosmini-rolling-opera": ("Rovereto|Teatro Rosmini",),
@@ -80,7 +85,8 @@ INDEX_VENUES = {
     "pisa-verdi-opera-2026-27": ("Pisa|Teatro Verdi",),
     "pisa-future-calendar": ("Pisa|Teatro Verdi",),
     "salerno-verdi-opera-2026": ("Salerno|Teatro Municipale Giuseppe Verdi",),
-    "festival-verdi-rolling": ("Parma|Teatro Regio di Parma", "Busseto|Teatro Giuseppe Verdi"),
+    "festival-verdi-rolling": ("Parma|Teatro Regio di Parma", "Busseto|Teatro Giuseppe Verdi",
+                               "Parma|Teatro Farnese"),
     # The 2027 MOF season is explicitly hosted at the Arena Sferisterio on the official festival site.
     # This is a diagnostic source association, not a claim of season completeness.
     "macerata-festival-rolling": ("Macerata|Arena Sferisterio",),
@@ -135,7 +141,8 @@ INDEX_VENUES = {
     "opera-roma-season-2026-27": ("Roma|Teatro dell'Opera di Roma",
                                    "Roma|Teatro Nazionale",
                                    "Roma|Teatro Valle Franca Valeri",
-                                   "Roma|Circo Massimo"),
+                                   "Roma|Circo Massimo",
+                                   "Roma|Terme di Caracalla"),
     "petruzzelli-opera-2026": ("Bari|Teatro Petruzzelli",),
     "petruzzelli-opera-2027": ("Bari|Teatro Petruzzelli",),
     "bologna-comunale-opera-2026": ("Bologna|Teatro Comunale di Bologna", "Bologna|Teatro Auditorium Manzoni"),

@@ -280,7 +280,27 @@
     {
       "source_key": "camogli-spazio-musica-rolling",
       "scope": "dynamic_category",
-      "evidence": "Year-independent Spazio Musica category links explicitly credited opera tickets. Each detail requires an explicit date, time and Camogli venue. Three official 2026 archive tickets are separately reviewed; live runner availability and future editions remain unverified."
+      "evidence": "The year-independent season index discovers mixed event pages, including plain titles. Each detail requires explicit opera and composer credits, venue, date and time. Future editions remain unverified."
+    },
+    {
+      "source_key": "pordenone-verdi-rolling",
+      "scope": "dynamic_category",
+      "evidence": "The year-independent lyric category links current productions. Each detail requires the theatre, composer and public ticket date. Future editions remain unverified."
+    },
+    {
+      "source_key": "udine-nuovo-rolling",
+      "scope": "dynamic_category",
+      "evidence": "The official opera calendar links dated event pages. The parser verifies opera, venue and public evening times. Future editions remain unverified."
+    },
+    {
+      "source_key": "taranto-opera-rolling",
+      "scope": "dynamic_category",
+      "evidence": "The festival homepage links productions. Each detail requires the Orfeo venue, independent composer credit and dated performances. Future editions remain unverified."
+    },
+    {
+      "source_key": "pinerolo-incontro-rolling",
+      "scope": "dynamic_category",
+      "evidence": "The year-independent calendar links events. Opera credits and public times are required, with separately credited double bills kept as one programme. Future editions remain unverified."
     }
   ]
 }
