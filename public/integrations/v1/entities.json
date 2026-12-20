@@ -12615,6 +12615,142 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000043"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000434",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Caio Melisso",
+      "title": "Dido and Æneas",
+      "type": "production",
+      "url": "https://opera.plus/atlas/spoleto/teatro-caio-melisso/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000043"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000435",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale",
+      "title": "Dido and Æneas",
+      "type": "production",
+      "url": "https://opera.plus/atlas/todi/teatro-comunale/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000436",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale",
+      "title": "L’elisir d’amore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/todi/teatro-comunale/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000437",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Lyrick",
+      "title": "L’elisir d’amore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/assisi/teatro-lyrick/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000438",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Morlacchi",
+      "title": "L’elisir d’amore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/perugia/teatro-morlacchi/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000439",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro degli Illuminati",
+      "title": "L’elisir d’amore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/citta-di-castello/teatro-degli-illuminati/elisir-d-amore/",
+      "work_ids": [
+        "oa-w-000073"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000440",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Francesco Cilea",
+      "title": "Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-calabria/teatro-francesco-cilea/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000441",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Francesco Cilea",
+      "title": "Tosca",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-calabria/teatro-francesco-cilea/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13607,6 +13743,72 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000094",
+      "image": null,
+      "subtitle": "Spoleto",
+      "title": "Teatro Caio Melisso",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/spoleto/teatro-caio-melisso/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000095",
+      "image": null,
+      "subtitle": "Assisi",
+      "title": "Teatro Lyrick",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/assisi/teatro-lyrick/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000096",
+      "image": null,
+      "subtitle": "Perugia",
+      "title": "Teatro Morlacchi",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/perugia/teatro-morlacchi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000097",
+      "image": null,
+      "subtitle": "Città di Castello",
+      "title": "Teatro degli Illuminati",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/citta-di-castello/teatro-degli-illuminati/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000098",
+      "image": null,
+      "subtitle": "Todi",
+      "title": "Teatro Comunale",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/todi/teatro-comunale/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000099",
+      "image": null,
+      "subtitle": "Reggio Calabria",
+      "title": "Teatro Francesco Cilea",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/reggio-calabria/teatro-francesco-cilea/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13638,5 +13840,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "2be3f71021c041a45f784d66744c91c4ea4818a3"
+  "source_revision": "be218eee25a2ca1c795df792edc26fad16fdf248"
 }
