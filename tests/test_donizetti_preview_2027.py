@@ -40,6 +40,13 @@ class DonizettiPreview(unittest.TestCase):
                     HTML.replace("LA FILLE DU RÉGIMENT","GALA")):
             with self.assertRaises(ValueError):preview.parse_preview(bad,url=preview.URL)
 
+    def test_official_preview_heading(self):
+        official = HTML.replace("Opere 2027", "Anteprima Festival 2027")
+        self.assertEqual(preview.parse_preview(official, url=preview.URL),
+                         preview.parse_preview(HTML, url=preview.URL))
+        for key in preview.KEYS:
+            self.assertEqual(extract(key, preview.URL, official, 1), [preview.URL])
+
     def test_scoped_sources_cannot_lose_their_rolling_parent(self):
         from scripts.season_lifecycle_health import build,POLICY,SUCCESSORS
         from scripts.rollover_season_indexes import next_index
