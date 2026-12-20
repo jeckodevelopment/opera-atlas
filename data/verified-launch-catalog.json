@@ -8832,21 +8832,6 @@
       ]
     },
     {
-      "key": "historical-2026-sabbioneta-il-barbiere-di-siviglia",
-      "title": "Il barbiere di Siviglia",
-      "composer": "Gioachino Rossini",
-      "venue": "Teatro all'Antica",
-      "municipality": "Sabbioneta",
-      "region": "Lombardia",
-      "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-      "dates": [
-        [
-          "2026-11-14",
-          "20:30"
-        ]
-      ]
-    },
-    {
       "key": "historical-2026-rovigo-pagliacci",
       "title": "Pagliacci",
       "composer": "Ruggero Leoncavallo",
@@ -10684,6 +10669,36 @@
         [
           "2026-10-15",
           "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-07813209b8d6a404",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro comunale Giuseppe Verdi",
+      "municipality": "Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/norma/",
+      "dates": [
+        [
+          "2027-06-25",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-db8eddac5919252b",
+      "title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro comunale Giuseppe Verdi",
+      "municipality": "Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/aida/",
+      "dates": [
+        [
+          "2027-05-27",
+          "20:00"
         ]
       ]
     }

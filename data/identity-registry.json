@@ -1767,6 +1767,14 @@
       "name": "Teatro Farnese",
       "city": "Parma",
       "region": "Emilia-Romagna"
+    },
+    "Pordenone|Teatro comunale Giuseppe Verdi": {
+      "id": "oa-v-000093",
+      "slug": "teatro-comunale-giuseppe-verdi",
+      "city_slug": "pordenone",
+      "name": "Teatro comunale Giuseppe Verdi",
+      "city": "Pordenone",
+      "region": "Friuli-Venezia Giulia"
     }
   },
   "stagings": {
@@ -4479,18 +4487,6 @@
       "source_url": "https://www.comune.sabbioneta.mn.it/index.php/it/news/2043432",
       "season": "2026"
     },
-    "historical-2026-sabbioneta-il-barbiere-di-siviglia": {
-      "id": "oa-s-000349",
-      "work_id": "oa-w-000038",
-      "venue_id": "oa-v-000070",
-      "slug": "il-barbiere-di-siviglia",
-      "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-      "season": "2026",
-      "supporting_source_urls": [
-        "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
-        "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
-      ]
-    },
     "historical-2026-rovigo-pagliacci": {
       "id": "oa-s-000350",
       "work_id": "oa-w-000006",
@@ -5091,6 +5087,22 @@
       "slug": "zenobia-regina",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
       "season": "2026"
+    },
+    "auto-07813209b8d6a404": {
+      "id": "oa-s-000431",
+      "work_id": "oa-w-000031",
+      "venue_id": "oa-v-000093",
+      "slug": "norma",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/norma/",
+      "season": "2027"
+    },
+    "auto-db8eddac5919252b": {
+      "id": "oa-s-000432",
+      "work_id": "oa-w-000015",
+      "venue_id": "oa-v-000093",
+      "slug": "aida",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/aida/",
+      "season": "2027"
     }
   },
   "performances": {
@@ -12919,12 +12931,6 @@
       "original_date": "2026-09-19",
       "source_url": "https://www.comune.sabbioneta.mn.it/index.php/it/news/2043432"
     },
-    "historical-2026-sabbioneta-il-barbiere-di-siviglia|2026-11-14": {
-      "id": "oa-r-001359",
-      "staging_id": "oa-s-000349",
-      "original_date": "2026-11-14",
-      "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
-    },
     "historical-2026-rovigo-pagliacci|2026-11-13": {
       "id": "oa-r-001360",
       "staging_id": "oa-s-000350",
@@ -14346,6 +14352,18 @@
       "staging_id": "oa-s-000430",
       "original_date": "2026-10-15",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
+    },
+    "auto-07813209b8d6a404|2027-06-25": {
+      "id": "oa-r-001604",
+      "staging_id": "oa-s-000431",
+      "original_date": "2027-06-25",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/norma/"
+    },
+    "auto-db8eddac5919252b|2027-05-27": {
+      "id": "oa-r-001605",
+      "staging_id": "oa-s-000432",
+      "original_date": "2027-05-27",
+      "source_url": "https://teatroverdipordenone.it/spettacolo/aida/"
     }
   },
   "reserved_works": {
@@ -14511,6 +14529,13 @@
       "work_id": "oa-w-000093",
       "venue_id": "oa-v-000080",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "oa-s-000349": {
+      "reason": "excluded_piano_reduction",
+      "legacy_key": "historical-2026-sabbioneta-il-barbiere-di-siviglia",
+      "work_id": "oa-w-000038",
+      "venue_id": "oa-v-000070",
+      "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
     }
   },
   "retired_performances": {
@@ -14785,6 +14810,13 @@
       "legacy_id": "curated:pinerolo-2027-gianni-schicchi:2027-04-10",
       "original_date": "2027-04-10",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2027-04-10-la-serva-padrona-e-gianni-schicchi"
+    },
+    "oa-r-001359": {
+      "reason": "excluded_piano_reduction",
+      "staging_id": "oa-s-000349",
+      "legacy_id": "historical-2026-sabbioneta-il-barbiere-di-siviglia:2026-11-14",
+      "original_date": "2026-11-14",
+      "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
     }
   },
   "retired_venues": {

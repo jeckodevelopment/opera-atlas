@@ -9790,25 +9790,6 @@
       ]
     },
     {
-      "id": "curated:historical-2026-sabbioneta-il-barbiere-di-siviglia:2026-11-14",
-      "starts_at": "2026-11-14T20:30:00+01:00",
-      "local_date": "2026-11-14",
-      "time_known": true,
-      "time_label": "20:30",
-      "status": "announced",
-      "title": "Il barbiere di Siviglia",
-      "composer": "Gioachino Rossini",
-      "venue": "Teatro all'Antica",
-      "municipality": "Sabbioneta",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica",
-        "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/"
-      ]
-    },
-    {
       "id": "curated:rete-marche-2026-don-giovanni-fano:2026-11-14",
       "starts_at": "2026-11-14T20:30:00+01:00",
       "local_date": "2026-11-14",
@@ -21867,6 +21848,24 @@
       ]
     },
     {
+      "id": "curated:auto-db8eddac5919252b:2027-05-27",
+      "starts_at": "2027-05-27T20:00:00+02:00",
+      "local_date": "2027-05-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro comunale Giuseppe Verdi",
+      "municipality": "Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroverdipordenone.it/spettacolo/aida/"
+      ]
+    },
+    {
       "id": "curated:auto-f2e706992e9fbbf8:2027-05-28",
       "starts_at": "2027-05-28T19:00:00+02:00",
       "local_date": "2027-05-28",
@@ -22980,6 +22979,24 @@
       "longitude": null,
       "sources": [
         "https://www.arena.it/arena-opera-festival/aida-ed-gianfranco-de-bosio/"
+      ]
+    },
+    {
+      "id": "curated:auto-07813209b8d6a404:2027-06-25",
+      "starts_at": "2027-06-25T20:00:00+02:00",
+      "local_date": "2027-06-25",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro comunale Giuseppe Verdi",
+      "municipality": "Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroverdipordenone.it/spettacolo/norma/"
       ]
     },
     {
