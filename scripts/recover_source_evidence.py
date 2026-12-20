@@ -75,7 +75,7 @@ def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
     if bundle.get("schema_version")!=1:
         raise ValueError("invalid evidence handoff")
     current={x["key"]:x for x in validate_config(config)}
-    original={x["key"]:x for x in validate_config(bundle["config"])}
+    original={x["key"]:x for x in validate_config(bundle["config"], require_complete=False)}
     c=indexed(candidates,"candidates","id")
     e=indexed(evidence,"evidence","candidate_id")
     report={"imported_candidates":0,"imported_evidence":0,"withheld":0}

@@ -50,6 +50,17 @@ class RecoverSourceEvidenceTests(unittest.TestCase):
             self.assertEqual((c,e),(self.empty_c,self.empty_e))
             self.assertEqual(r["withheld"],4)
 
+    def test_historical_config_may_precede_new_source(self):
+        historical=copy.deepcopy(self.config)
+        removed=next(x for x in historical["sources"] if x["key"]!=self.key)
+        historical["sources"].remove(removed)
+        self.bundle["config"]=historical
+        c,e,r=recovery.recover(self.bundle,self.config,self.empty_c,self.empty_e,reviewed=set())
+        self.assertEqual(r["imported_candidates"],2)
+        self.assertEqual(r["imported_evidence"],2)
+        with self.assertRaises(ValueError):
+            recovery.validate_config(historical)
+
     def test_deletions_not_replayed(self):
         before={"schema_version":1,"candidates":self.rows}
         self.assertEqual(recovery.delta(before,self.empty_c,"candidates","id"),[])

@@ -1272,7 +1272,7 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
         raise ValueError("season index incomplete or structure changed")
     return sorted(result)
 
-def validate_config(config:dict)->list[dict]:
+def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
     if config.get("schema_version")!=1 or not isinstance(config.get("sources"),list):
         raise ValueError("invalid season index configuration")
     from opera_atlas.new_regional_opera import SOURCES
@@ -1609,7 +1609,7 @@ def validate_config(config:dict)->list[dict]:
             raise ValueError("invalid access status")
         if not isinstance(item["min_links"],int) or not 1<=item["min_links"]<=30:
             raise ValueError("invalid index completeness threshold")
-    if seen!=set(allowed):raise ValueError("missing national index source")
+    if require_complete and seen!=set(allowed):raise ValueError("missing national index source")
     return config["sources"]
 
 def reconcile_season_absences(seen:dict,source_key:str,verified_urls:list[str])->None:
