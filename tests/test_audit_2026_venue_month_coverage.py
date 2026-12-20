@@ -81,11 +81,11 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual(0,r["official_unpublished_opera_lead_count"])
         self.assertEqual(0,r["official_lead_venues_with_zero_published"])
         self.assertEqual(r["zero_published_venue_count"],sum(v["published_2026_showtimes"] == 0 for v in r["venue_audit_priorities"]))
-        # These newly profiled theatres have verified 2027 dates only.
-        zero={v["venue"] for v in r["venue_audit_priorities"]
-              if v["audit_priority"]=="zero_published_acquired_calendar"}
-        self.assertTrue({"Teatro Incontro"}.issubset(zero))
+        # Pinerolo has a verified 2026 Norma performance. A published date
+        # does not certify the completeness of the annual programme.
         rows={v["venue"]:v for v in r["venue_audit_priorities"]}
+        self.assertGreaterEqual(rows["Teatro Incontro"]["published_2026_showtimes"],1)
+        self.assertFalse(rows["Teatro Incontro"]["missing_recite_certified"])
         for venue in ("Auditorium Parco della Musica Ennio Morricone", "Teatro Nuovo Giovanni da Udine"):
             self.assertEqual(0,rows[venue]["official_verified_opera_lead_count"])
         sources={x["venue"]:x for x in r["venue_audit_priorities"]

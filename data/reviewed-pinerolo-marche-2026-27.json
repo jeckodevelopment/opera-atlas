@@ -3,6 +3,21 @@
   "reviewed_on": "2026-12-17",
   "productions": [
     {
+      "key": "pinerolo-2026-norma",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma",
+      "dates": [
+        [
+          "2026-11-20",
+          "20:45"
+        ]
+      ]
+    },
+    {
       "key": "pinerolo-2027-elisir",
       "title": "L’elisir d’amore",
       "composer": "Gaetano Donizetti",

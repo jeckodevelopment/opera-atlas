@@ -10296,6 +10296,24 @@
       ]
     },
     {
+      "id": "curated:pinerolo-2026-norma:2026-11-20",
+      "starts_at": "2026-11-20T20:45:00+01:00",
+      "local_date": "2026-11-20",
+      "time_known": true,
+      "time_label": "20:45",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Incontro",
+      "municipality": "Pinerolo",
+      "region": "Piemonte",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma"
+      ]
+    },
+    {
       "id": "curated:auto-6d3d1cab3d4ed61b:2026-11-21",
       "starts_at": "2026-11-21T17:00:00+01:00",
       "local_date": "2026-11-21",

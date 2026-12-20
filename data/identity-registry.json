@@ -5103,6 +5103,14 @@
       "slug": "aida",
       "source_url": "https://teatroverdipordenone.it/spettacolo/aida/",
       "season": "2027"
+    },
+    "pinerolo-2026-norma": {
+      "id": "oa-s-000433",
+      "work_id": "oa-w-000031",
+      "venue_id": "oa-v-000080",
+      "slug": "norma",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma",
+      "season": "2026/27"
     }
   },
   "performances": {
@@ -14364,6 +14372,12 @@
       "staging_id": "oa-s-000432",
       "original_date": "2027-05-27",
       "source_url": "https://teatroverdipordenone.it/spettacolo/aida/"
+    },
+    "pinerolo-2026-norma|2026-11-20": {
+      "id": "oa-r-001606",
+      "staging_id": "oa-s-000433",
+      "original_date": "2026-11-20",
+      "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma"
     }
   },
   "reserved_works": {
