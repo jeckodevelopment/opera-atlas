@@ -1794,6 +1794,30 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                             urls=[]
                         else:
                             raise
+                    elif (item["key"].startswith("ferrara-")
+                          and item["key"].endswith("-opera-2026-27")
+                          and str(exc) in (
+                              "official region does not uniquely corroborate work",
+                              "no work-specific Ferrara venue",
+                              "regional performance date disagrees with official brochure",
+                              "official Ferrara regional season heading missing")):
+                        # A reachable regional page can omit past events or
+                        # change its markup. Require independent, exact
+                        # institutional corroboration before retaining a
+                        # previously catalogued production.
+                        from opera_atlas.ferrara_regional_parser import (
+                            TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar)
+                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
+                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
+                        try:
+                            alternate=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
+                            verify_tourism_calendar(alternate.html,url=TOURISM_URL,source_key=item["key"])
+                            if classify(item["key"],item["url"],reviewed)!="already_catalogued":
+                                raise ValueError("Ferrara fallback requires existing canonical production")
+                        except (AccessDenied, FetchUnavailable, ValueError):
+                            raise exc
+                        ferrara_fallback=True
+                        urls=[item["url"]]
                     elif item["key"]=="rovigo-sociale-opera-2026-27":
                         # The legacy slider can lose its theatre identity.
                         # A separate exact first-party event document provides
