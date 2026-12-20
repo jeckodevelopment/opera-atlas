@@ -5331,6 +5331,28 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000078"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000166",
+      "image": {
+        "alt": "Ritratto di Lucia Ronchetti",
+        "author": "Stefano Corso",
+        "credit": "Stefano Corso — Wikimedia Commons — CC-BY-SA-3.0",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lucia_Ronchetti_Reading.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Lucia_Ronchetti_Reading.jpg/960px-Lucia_Ronchetti_Reading.jpg"
+      },
+      "subtitle": "Lucia Ronchetti",
+      "title": "Zenobia Regina",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/zenobia-regina/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -12526,40 +12548,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000070"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000427",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale di Camogli",
-      "title": "Così fan tutte",
-      "type": "production",
-      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte-2/",
-      "work_ids": [
-        "oa-w-000138"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000070"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000428",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale di Camogli",
-      "title": "Così fan tutte",
-      "type": "production",
-      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/cosi-fan-tutte-wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
-      "work_ids": [
-        "oa-w-000138"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -12577,35 +12565,18 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000041"
+        "oa-c-000078"
       ],
       "fallback_image": null,
       "id": "oa-s-000430",
       "image": null,
       "production_kind": "staging",
-      "subtitle": "Teatro Sociale di Camogli",
-      "title": "Rigoletto",
+      "subtitle": "Teatro Farnese",
+      "title": "Zenobia Regina",
       "type": "production",
-      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/rigoletto-giuseppe-verdi-opera-rigoletto-3/",
+      "url": "https://opera.plus/atlas/parma/teatro-farnese/zenobia-regina/",
       "work_ids": [
-        "oa-w-000026"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
-        "oa-c-000041"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000431",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale di Camogli",
-      "title": "Rigoletto",
-      "type": "production",
-      "url": "https://opera.plus/atlas/camogli/teatro-sociale-di-camogli/rigoletto-giuseppe-verdi-opera-rigoletto/",
-      "work_ids": [
-        "oa-w-000026"
+        "oa-w-000166"
       ]
     },
     {
@@ -13580,6 +13551,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000092",
+      "image": null,
+      "subtitle": "Parma",
+      "title": "Teatro Farnese",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/parma/teatro-farnese/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -13602,17 +13584,6 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
-      "id": "oa-vd-000092",
-      "image": null,
-      "subtitle": "Parma",
-      "title": "Teatro Farnese",
-      "type": "theatre",
-      "url": "https://opera.plus/atlas/parma/teatro-farnese/"
-    },
-    {
-      "aliases": [],
-      "composer_ids": [],
-      "fallback_image": null,
       "id": "oa-vd-000093",
       "image": null,
       "subtitle": "Roma",
@@ -13622,5 +13593,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "3080f131f8dafdb15b3377c4e2fa9bdff3236572"
+  "source_revision": "e568d9762ae3a9e37c78ccef257ffe8b9d85d80e"
 }
