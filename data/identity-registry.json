@@ -5302,6 +5302,14 @@
       "slug": "ammalato-immaginario",
       "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1",
       "season": "2026"
+    },
+    "reviewed-2026-santa-cecilia-siegfried": {
+      "id": "oa-s-000447",
+      "work_id": "oa-w-000129",
+      "venue_id": "oa-v-000077",
+      "slug": "siegfried",
+      "source_url": "https://santacecilia.it/concerto/siegfried-harding/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -14683,6 +14691,24 @@
       "staging_id": "oa-s-000446",
       "original_date": "2026-07-09",
       "source_url": "https://www.comune.luni.sp.it/it-it/vivere-il-comune/eventi/l-ammalato-immaginario-129050-1-fff2f35083f4b109efbba23c36f8a4f1"
+    },
+    "reviewed-2026-santa-cecilia-siegfried|2026-10-21": {
+      "id": "oa-r-001626",
+      "staging_id": "oa-s-000447",
+      "original_date": "2026-10-21",
+      "source_url": "https://santacecilia.it/concerto/siegfried-harding/"
+    },
+    "reviewed-2026-santa-cecilia-siegfried|2026-10-24": {
+      "id": "oa-r-001627",
+      "staging_id": "oa-s-000447",
+      "original_date": "2026-10-24",
+      "source_url": "https://santacecilia.it/concerto/siegfried-harding/"
+    },
+    "reviewed-2026-santa-cecilia-siegfried|2026-10-27": {
+      "id": "oa-r-001628",
+      "staging_id": "oa-s-000447",
+      "original_date": "2026-10-27",
+      "source_url": "https://santacecilia.it/concerto/siegfried-harding/"
     }
   },
   "reserved_works": {

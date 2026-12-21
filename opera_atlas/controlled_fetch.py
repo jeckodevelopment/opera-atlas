@@ -19,6 +19,8 @@ from urllib.robotparser import RobotFileParser
 MAX_BYTES = 2_000_000
 # The official Camogli season page embeds a large event calendar.
 LARGE_INDEX_LIMITS = {
+    **{"https://santacecilia.it/concerti/calendario-concerti/?more=1&pg=" + str(page): 8_000_000
+       for page in range(2, 17)},
     "https://www.teatrosocialecamogli.it/programma-stagione/": 3_000_000,
 }
 # The municipality redirects /robots.txt to its language-scoped file.

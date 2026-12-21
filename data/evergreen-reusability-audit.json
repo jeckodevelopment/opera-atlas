@@ -326,6 +326,11 @@
       "source_key": "gregorianum-milano-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "The authorized ticket seller maintains a location index for Sala Gregorianum. New event links are discovered dynamically; details require the exact venue, start time and a canonical work/composer match. Future programmes are not verified live."
+    },
+    {
+      "source_key": "roma-santa-cecilia-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "The official concert archive expands cumulatively without a year-specific URL. Production details must establish the Santa Cecilia venue, full opera credit and individual local showtimes. Future programme publication remains unverified."
     }
   ]
 }

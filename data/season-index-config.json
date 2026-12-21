@@ -820,6 +820,13 @@
       "official_url": "https://www.mailticket.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "roma-santa-cecilia-rolling-opera",
+      "url": "https://santacecilia.it/concerti/calendario-concerti/",
+      "official_url": "https://santacecilia.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

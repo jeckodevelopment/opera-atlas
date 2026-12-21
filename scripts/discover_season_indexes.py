@@ -701,6 +701,8 @@ def _cilea_season(url):
     except ValueError:return False
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas import santa_cecilia_opera as santa
+    if key == santa.KEY:return santa.eligible_detail(url)
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, eligible_detail as new_detail
     if key in NEW:return new_detail(key,url)
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, eligible_detail as local_detail
@@ -1078,6 +1080,10 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas import santa_cecilia_opera as santa
+    if key == santa.KEY:
+        if index_url != santa.INDEX:raise ValueError("unapproved Santa Cecilia index")
+        return santa.extract_index(html)[0]
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, extract_index as new_index
     if key in NEW:return new_index(html,key=key,url=index_url,min_links=min_links)
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, extract_index as local_index
@@ -1312,7 +1318,9 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
     from opera_atlas.umbria_tour import VENUES, HOST, season_year
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL
     from opera_atlas.matera_camu_rolling import SOURCES as NEW
+    from opera_atlas import santa_cecilia_opera as santa
     allowed={
+        santa.KEY:(urlsplit(santa.INDEX).hostname,urlsplit(santa.INDEX).path),
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path) for key,info in NEW.items()},
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
            for key,info in LOCAL.items()},
@@ -1827,6 +1835,24 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     urls=([item["url"]] if ferrara_fallback else preverified_urls if municipal_fallback and
                           item["key"]=="rovigo-sociale-opera-2026-27"
                           else extract(item["key"],index_url,page.html,min_links))
+                    from opera_atlas import santa_cecilia_opera as santa
+                    if item["key"] == santa.KEY:
+                        # The archive expands cumulatively. Request the
+                        # bounded final page once and reject a full limit.
+                        extra = fetcher(db, source_id=row["id"],
+                                        url=santa.calendar_page(santa.MAX_PAGES),
+                                        network_enabled=True)
+                        links, count = santa.extract_index(extra.html)
+                        if count >= santa.MAX_PAGES * 18:
+                            raise ValueError("season index incomplete or structure changed")
+                        urls = []
+                        for target in links:
+                            detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
+                            try:
+                                santa.parse_detail(detail.html, url=target)
+                            except santa.NotOpera:
+                                continue
+                            urls.append(target)
                     if item["key"] == "csa-music-rolling-opera":
                         from opera_atlas.new_regional_opera import select_csa_programmes
                         pages = []

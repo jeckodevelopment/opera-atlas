@@ -1211,6 +1211,15 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
             ]
         }
     })
+    # Santa Cecilia's official scenic Siegfried, with the three public
+    # performances listed on the production page. The venue is the complex.
+    reconciled_2026["reviewed-2026-santa-cecilia-siegfried"] = {
+        "title": "Siegfried", "composer": "Richard Wagner",
+        "venue": "Auditorium Parco della Musica Ennio Morricone",
+        "municipality": "Roma", "region": "Lazio",
+        "source_url": "https://santacecilia.it/concerto/siegfried-harding/",
+        "dates": [["2026-10-21","18:00"],["2026-10-24","15:00"],["2026-10-27","18:00"]],
+    }
     reconciled_urls = {row["source_url"] for row in reconciled_2026.values()}
     permitted.update(reconciled_urls)
     reviewed_2027 = reviewed_2027_reconciliation()
