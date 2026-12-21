@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-21T01:22:48+00:00",
+  "checked_at": "2026-12-21T05:39:08+00:00",
   "groups": [],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 1,
+    "candidates_checked": 20,
     "candidates_without_facts": 0,
-    "facts_examined": 3,
-    "facts_resolved": 3,
+    "facts_examined": 58,
+    "facts_resolved": 58,
     "translated_facts_resolved": 0,
     "unmatched_facts": 0,
     "unmatched_groups": 0
