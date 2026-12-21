@@ -75,7 +75,7 @@ class FetchTests(unittest.TestCase):
         opener=FakeOpener()
         fetch_official_html(self.conn,source_id=sid,url=url,network_enabled=True,opener=opener)
         self.assertEqual(opener.calls,[origin+"it-it/robots.txt",url])
-        denied=FakeOpener(robots=b"User-agent: *\\nDisallow: /en-us/") 
+        denied=FakeOpener(robots=b"User-agent: *\nDisallow: /en-us/") 
         with self.assertRaises(AccessDenied):
             fetch_official_html(self.conn,source_id=sid,url=url,network_enabled=True,opener=denied)
         self.assertEqual(denied.calls,[origin+"it-it/robots.txt"])
