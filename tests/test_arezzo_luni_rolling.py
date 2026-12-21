@@ -14,6 +14,17 @@ class LocalRollingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract_index(page(),key=key,url=SOURCES[key][0])
 
+    def test_luni_empty_calendar_without_structured_data(self):
+        key="luni-anfiteatro-rolling-opera"
+        html=("<h1>Eventi</h1><p>Eventi di interesse pubblico in programma nel comune</p>"
+              "<div>Nessun evento in programma</div>")
+        self.assertEqual(extract_index(html,key=key,url=SOURCES[key][0]),[])
+        with self.assertRaises(ValueError):
+            extract_index("<div>Nessun evento in programma</div>",key=key,url=SOURCES[key][0])
+        with self.assertRaises(ValueError):
+            extract_index(html+'<a href="/it-it/vivere-il-comune/eventi/test-123-1-'+'a'*32+'">Evento</a>',
+                          key=key,url=SOURCES[key][0])
+
     def test_petrarca_new_work_and_venue_scope(self):
         key="arezzo-petrarca-rolling-opera"
         index=SOURCES[key][0]
