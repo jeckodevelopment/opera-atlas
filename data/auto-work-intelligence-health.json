@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T19:15:58+00:00",
+  "checked_at": "2026-12-21T01:23:00+00:00",
   "outcomes": [
     {
-      "candidate_id": "oa-index-59b4a6e5b8f0087fd73d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000073",
-      "source_key": "spoleto-tls-lirica-2026",
-      "official_url": "https://www.comune.spoleto.pg.it/it/news/2022369"
+      "candidate_id": "oa-index-356b4d6cccfdb328296a",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000006",
+      "source_key": "roma-santa-cecilia-rolling-opera",
+      "official_url": "https://santacecilia.it/concerto/daniel-harding-leoncavallo-pagliacci/",
+      "title_hint": "Pagliacci"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -232,12 +233,6 @@
       "work_id": "oa-w-000025",
       "source_key": "bellini-catania-opera-2026-27",
       "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/"
-    },
-    {
-      "candidate_id": "oa-index-1d6d7d45ba13aabeac8d",
-      "status": "excluded_nonopera",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/m-t-moby-prince-3-0/"
     },
     {
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
