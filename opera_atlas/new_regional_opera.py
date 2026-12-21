@@ -110,6 +110,19 @@ def parse_csa(html):
     parser.feed(html)
     rows = []
     slot = re.compile(r"(?i)" + DAY + r"\s+(\d{1,2})\s+(" + MONTH + r")\s*//\s*" + CLOCK)
+    # A detail page may describe the whole season while its structured
+    # metadata dates the individual event in January, rather than December.
+    # Require that metadata to match a date printed in the same programme.
+    metadata_dates = set(re.findall(
+        r'(?:title|content|datetime)=["\'](20\d\d-\d\d-\d\d)(?:["\']|T)', html))
+    metadata_dates.update(re.findall(
+        r'"startDate"\s*:\s*"(20\d\d-\d\d-\d\d)(?:T|")', html))
+    printed_dates = set()
+    for paragraph in parser.paragraphs:
+        for m in slot.finditer(" ".join(paragraph)):
+            year = season[1] if MONTHS[m[2].casefold()] >= 9 else season[2]
+            printed_dates.add(stamp(m[1], m[2], year, m[3], m[4])[0])
+    has_dated_slot = bool(metadata_dates & printed_dates)
     for lines in parser.paragraphs:
         if "Opera lirica" not in lines or "Al Teatro Comunale" not in lines:
             continue
@@ -132,7 +145,8 @@ def parse_csa(html):
             # Individual WordPress event pages carry their own ISO start
             # date instead of the December season-opening event metadata.
             # Accept that date only when it corroborates the printed slot.
-            if (not anchor and not re.search(r"\b" + season[1] + r"-12-\d\d\b", html)
+            if (not anchor and not has_dated_slot
+                    and not re.search(r"\b" + season[1] + r"-12-\d\d\b", html)
                     and not re.search(r"(?:title|content|datetime)=[\x22']" +
                                       re.escape(day) + r"(?:[\x22']|T)", html)):
                 raise ValueError("unanchored CSA season dates")
