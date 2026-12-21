@@ -165,6 +165,12 @@ def known_arena_edition_work(slug:str,registry:dict)->dict|None:
     return matches[0] if len(matches)==1 else None
 
 def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->list[dict]:
+    from opera_atlas import santa_cecilia_opera as santa
+    if source_key == santa.KEY:
+        title, composer, venue, dates = santa.parse_detail(html, url=url, registry=registry)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in dates]
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, parse_detail as new_detail
     if source_key in NEW:
         title,composer,venue,day,clock=new_detail(html,key=source_key,url=url,registry=registry)

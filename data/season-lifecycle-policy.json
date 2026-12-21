@@ -469,6 +469,10 @@
     "gregorianum-milano-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "roma-santa-cecilia-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-20",
+  "reviewed_on": "2026-12-21",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -10933,6 +10933,29 @@
         [
           "2026-07-09",
           "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-2026-santa-cecilia-siegfried",
+      "title": "Siegfried",
+      "composer": "Richard Wagner",
+      "venue": "Auditorium Parco della Musica Ennio Morricone",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "source_url": "https://santacecilia.it/concerto/siegfried-harding/",
+      "dates": [
+        [
+          "2026-10-21",
+          "18:00"
+        ],
+        [
+          "2026-10-24",
+          "15:00"
+        ],
+        [
+          "2026-10-27",
+          "18:00"
         ]
       ]
     }

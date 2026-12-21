@@ -14,6 +14,7 @@ on:
       - 'scripts/discover_season_indexes.py'
       # Changes to shared robots/HTTP policy must recheck all source statuses.
       - 'opera_atlas/controlled_fetch.py'
+      - 'opera_atlas/santa_cecilia_opera.py'
       # Source-specific adapters must also retrigger their health scans.
       - 'opera_atlas/rovigo_opera_parser.py'
       - 'opera_atlas/modena_opera_parser.py'
