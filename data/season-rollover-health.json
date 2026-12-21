@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:51:00+00:00",
+  "checked_at": "2026-12-21T01:19:04+00:00",
   "outcomes": [
     {
       "key": "spoleto-tls-lirica-2026",
@@ -21,6 +21,11 @@
       "key": "pesaro-rof-2026",
       "status": "kept_last_known_good",
       "reason": "FetchUnavailable"
+    },
+    {
+      "key": "cilea-reggio-rolling-opera",
+      "status": "kept_last_known_good",
+      "reason": "ValueError"
     }
   ]
 }
