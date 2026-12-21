@@ -413,6 +413,17 @@ def reviewed_source_urls()->set[str]:
                and [date, "16:00"] in p.get("dates", [])
                for p in document["productions"]):
             reviewed.add(url)
+    # The tourism calendar repeats the festival's published production.
+    if any(p.get("key") == "csa-2027-cosi"
+           and p.get("title") == "Così fan tutte"
+           and p.get("composer") == "Wolfgang Amadeus Mozart"
+           and p.get("municipality") == "Città Sant’Angelo"
+           and p.get("venue") == "Teatro Comunale"
+           and p.get("source_url") == "https://www.csamusicfestival.it/stagione2022/"
+           and all(d in p.get("dates", []) for d in
+                   (["2027-05-21", "20:00"], ["2027-05-23", "18:00"]))
+           for p in document["productions"]):
+        reviewed.add("https://visitcittasantangelo.it/evento/citta-santangelo-music-festival-2026-2027-2/")
     return reviewed
 
 # Individually reviewed first-party event URLs for editions before the
