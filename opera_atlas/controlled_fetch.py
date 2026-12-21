@@ -105,10 +105,19 @@ def _system_tls_fetch(url, limit):
     try:
         result = subprocess.run(command, capture_output=True, timeout=TIMEOUT + 3,
                                 check=False)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        raise FetchUnavailable("page unavailable", category="tls_error") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise FetchUnavailable("page unavailable", category="timeout") from exc
+    except OSError as exc:
+        raise FetchUnavailable("page unavailable", category="connection_error") from exc
     if result.returncode:
-        raise FetchUnavailable("page unavailable", category="tls_error")
+        # curl uses distinct exit codes for timeouts, DNS and TLS failures.
+        category = {28: "timeout", 5: "connection_error", 6: "connection_error",
+                    7: "connection_error", 18: "connection_error",
+                    52: "connection_error", 55: "connection_error",
+                    56: "connection_error", 35: "tls_error",
+                    51: "tls_error", 60: "tls_error"}.get(
+                        result.returncode, "connection_error")
+        raise FetchUnavailable("page unavailable", category=category)
     metadata = result.stderr.decode("utf-8", errors="replace").split("\n", 1)
     if len(metadata) != 2 or not metadata[0].isdigit():
         raise FetchUnavailable("page unavailable", category="http_status")
