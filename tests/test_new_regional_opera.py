@@ -96,6 +96,22 @@ class CsaIndividualEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_detail(key, url, html.replace("2027-05-23", "2027-05-24"), {})
 
+    def test_season_anchored_by_another_printed_slot(self):
+        from opera_atlas.new_regional_opera import parse_csa
+        html = """<time datetime="2027-01-31T18:00:00+01:00"></time>
+        <p>Stagione 2026/2027</p>
+        <p>Domenica 31 gennaio // 18:00<br>Al Teatro Comunale<br>
+        Teatro musicale<br>Altro programma</p>
+        <p>Venerdì 21 maggio // 20:00<br>Domenica 23 maggio // 18:00<br>
+        Al Teatro Comunale<br>Opera lirica<br>Così fan tutte<br>Wolfgang Amadeus Mozart</p>"""
+        self.assertEqual([r[3:] for r in parse_csa(html)],
+                         [("2027-05-21","20:00"),("2027-05-23","18:00")])
+        self.assertEqual(len(parse_csa(html.replace(
+            'datetime="2027-01-31T18:00:00+01:00"',
+            '"startDate":"2027-01-31T18:00:00+01:00"'))), 2)
+        with self.assertRaises(ValueError):
+            parse_csa(html.replace("2027-01-31T", "2027-02-01T"))
+
     def test_explicit_nonopera_never_becomes_candidate(self):
         from opera_atlas.new_regional_opera import csa_is_public_opera
         concert = """<p>Stagione 2026/2027</p>
