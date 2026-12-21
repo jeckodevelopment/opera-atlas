@@ -448,17 +448,16 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
             status = "configured_not_operational"
         else:
             status = "not_automated"
-        # An independently successful approved source keeps the venue
-        # operational. If no source succeeds, a still-transient alternative
-        # prevents a venue-wide outage alert.
+        # A successful alternative keeps the venue operational. Otherwise
+        # a persistent failure remains visible even alongside fresh failures.
         transient=any(s.get("failure_state")=="transient" for s in approved)
         persistent=any(s.get("failure_state")=="persistent" for s in approved)
-        alert=bool(not successful and persistent and not transient)
+        alert=bool(not successful and persistent)
         rows.append({
             "venue_id": venue["id"],
             "requires_technical_attention":alert,
-            "outage_state":("none" if successful else "transient" if transient else
-                            "persistent" if alert else "not_verified"),
+            "outage_state":("none" if successful else "persistent" if alert else
+                            "transient" if transient else "not_verified"),
             "venue": venue["name"],
             "city": venue["city"],
             "region": venue["region"],
