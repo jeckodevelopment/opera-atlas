@@ -1341,6 +1341,10 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
             try:
                 if not network_enabled:raise AccessDenied("network disabled")
                 source_origin=source["official_url"]
+                if item["source_key"]=="matera-guerrieri-rolling-opera":
+                    from opera_atlas.matera_camu_rolling import GUERRIERI_ORIGIN, guerrieri_detail_url
+                    if guerrieri_detail_url(item["official_url"]):
+                        source_origin=GUERRIERI_ORIGIN
                 if item["source_key"]=="spoleto-tls-lirica-2026":
                     from opera_atlas.spoleto_municipal_parser import URL,ORIGIN
                     if item["official_url"]==URL:
