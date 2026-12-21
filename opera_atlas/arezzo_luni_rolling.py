@@ -87,8 +87,15 @@ def extract_index(html, *, key, url, min_links=1):
             target=event.get("url","")
             if eligible_detail(key,target):result.add(target)
     if not observed:
-        # The municipality emits an empty JSON-LD graph when there are no
-        # upcoming events. Require its explicit calendar message as well.
+        # The municipal calendar can omit JSON-LD entirely when empty.
+        # Require both its explicit public-events description and empty state.
+        from html import unescape
+        visible = " ".join(unescape(re.sub(r"<[^>]*>", " ", html)).split())
+        if (key == "luni-anfiteatro-rolling-opera"
+                and "Nessun evento in programma" in visible
+                and "Eventi di interesse pubblico in programma nel comune" in visible
+                and not any(eligible_detail(key, urljoin(url, link)) for link in p.links)):
+            return []
         if (key == "luni-anfiteatro-rolling-opera"
                 and any(isinstance(d, dict) and d.get("@graph") == [] for d in p.documents)
                 and "Nessun evento in programma" in html
