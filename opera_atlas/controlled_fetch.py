@@ -27,6 +27,7 @@ LARGE_INDEX_LIMITS = {
 # Fetch that exact, same-origin REP document directly. Other redirects stay blocked.
 ROBOTS_LOCATIONS = {
     "https://www.comune.luni.sp.it/": "https://www.comune.luni.sp.it/it-it/robots.txt",
+    "https://www.comune.rho.mi.it/": "https://www.comune.rho.mi.it/it-it/robots.txt",
 }
 USER_AGENT = "OperaAtlasResearch/0.1 (+https://github.com/jeckodevelopment/opera-atlas)"
 TIMEOUT = 12
