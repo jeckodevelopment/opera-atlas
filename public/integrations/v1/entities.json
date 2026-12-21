@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-20",
+  "catalog_reviewed_on": "2026-12-21",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -12849,6 +12849,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000063"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000447",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Auditorium Parco della Musica Ennio Morricone",
+      "title": "Siegfried",
+      "type": "production",
+      "url": "https://opera.plus/atlas/roma/auditorium-parco-della-musica-ennio-morricone/siegfried/",
+      "work_ids": [
+        "oa-w-000129"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13982,5 +13999,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "6b074a678c04e516ec926c9e3ac95aa2d382e54a"
+  "source_revision": "b0828240fe1a0ea595824dda7baaaab4591be7fb"
 }
