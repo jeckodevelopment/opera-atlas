@@ -1784,6 +1784,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 primary_unavailable=False
                 municipal_fallback=False
                 ferrara_fallback=False
+                guerrieri_fallback=False
                 index_url=item["url"]
                 min_links=item["min_links"]
                 try:
@@ -1791,7 +1792,19 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 except (FetchUnavailable, AccessDenied) as original:
                     if isinstance(original, AccessDenied) and item["key"]!="spoleto-tls-lirica-2026":
                         raise
-                    if item["key"].startswith("ferrara-") and item["key"].endswith("-opera-2026-27"):
+                    if (item["key"]=="matera-guerrieri-rolling-opera"
+                            and isinstance(original, FetchUnavailable)
+                            and original.category in ("tls_error", "timeout", "connection_error")):
+                        # Independent first-party theatre calendar. The usual
+                        # HTTPS and robots checks still apply to this origin.
+                        from opera_atlas.matera_camu_rolling import (
+                            GUERRIERI_ORIGIN, GUERRIERI_CALENDAR)
+                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(GUERRIERI_ORIGIN,))
+                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(GUERRIERI_ORIGIN,)).fetchone()["id"]
+                        index_url=GUERRIERI_CALENDAR
+                        page=fetcher(db,source_id=alternate_id,url=index_url,network_enabled=True)
+                        guerrieri_fallback=True
+                    elif item["key"].startswith("ferrara-") and item["key"].endswith("-opera-2026-27"):
                         from opera_atlas.ferrara_regional_parser import TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar
                         db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
                         alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
@@ -1832,7 +1845,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         min_links=1
                         primary_unavailable=True
                 try:
-                    urls=([item["url"]] if ferrara_fallback else preverified_urls if municipal_fallback and
+                    if guerrieri_fallback:
+                        from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
+                        urls=guerrieri_calendar_links(page.html,index_url)
+                    else:
+                        urls=([item["url"]] if ferrara_fallback else preverified_urls if municipal_fallback and
                           item["key"]=="rovigo-sociale-opera-2026-27"
                           else extract(item["key"],index_url,page.html,min_links))
                     from opera_atlas import santa_cecilia_opera as santa
@@ -2023,7 +2040,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                                  **future_health})
                 continue
             page_health={}
-            if ferrara_fallback:
+            if guerrieri_fallback:
+                page_health={"pages_checked":1,
+                             "fallback_official_source":"cineteatroguerrieri.it",
+                             "fallback_role":"official_venue_calendar"}
+            elif ferrara_fallback:
                 page_health={"pages_checked":1,"pagination_complete":True,
                              "fallback_official_source":"www.ferrarainfo.com",
                              "fallback_role":"existing_recite_corroboration"}

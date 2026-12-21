@@ -19,6 +19,30 @@ class MateraCamuTests(unittest.TestCase):
                 "startDate":"2027-03-02T20:30:00+01:00",
                 "endDate":"2027-03-02T22:30:00+01:00"}
 
+    def test_official_guerrieri_calendar_fallback(self):
+        from opera_atlas.matera_camu_rolling import (
+            GUERRIERI_CALENDAR, guerrieri_calendar_links, guerrieri_detail_url)
+        url="https://cineteatroguerrieri.it/?p=123"
+        html=("<h1>EVENTI TEATRALI IN PROGRAMMAZIONE</h1>"
+              "<p>Piazza Vittorio Veneto 23, Matera</p>"
+              '<a href="'+url+'">Opera</a>'
+              '<a href="https://example.org/?p=123">Other</a>')
+        self.assertEqual(guerrieri_calendar_links(html,GUERRIERI_CALENDAR),[url])
+        self.assertEqual(guerrieri_calendar_links(
+            html.split("<a")[0],GUERRIERI_CALENDAR),[])
+        for bad in ("http://cineteatroguerrieri.it/?p=123",
+                    "https://cineteatroguerrieri.it/?page_id=763",
+                    "https://cineteatroguerrieri.it.evil.org/?p=123"):
+            self.assertFalse(guerrieri_detail_url(bad))
+        with self.assertRaises(ValueError):
+            guerrieri_calendar_links("<h1>Access denied</h1>",GUERRIERI_CALENDAR)
+        with self.assertRaises(ValueError):
+            guerrieri_calendar_links(html,"https://example.org/")
+        key="matera-guerrieri-rolling-opera"
+        event={**self.event(key),"url":url}
+        self.assertEqual(parse_detail(page(event),key=key,url=url)[-2:],
+                         ("2027-03-02","20:30"))
+
     def test_new_titles_and_venue_scope(self):
         for key in SOURCES:
             e=self.event(key)

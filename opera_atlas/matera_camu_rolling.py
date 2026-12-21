@@ -26,10 +26,40 @@ VENUE_NAMES = {
         "cineteatro gerardo guerrieri", "teatro guerrieri"},
 }
 
+# Independent first-party calendar, linked from the theatre's own homepage.
+GUERRIERI_ORIGIN = "https://cineteatroguerrieri.it/"
+GUERRIERI_CALENDAR = GUERRIERI_ORIGIN + "?page_id=763"
+GUERRIERI_KEY = "matera-guerrieri-rolling-opera"
+
+def guerrieri_detail_url(url):
+    p = urlsplit(url)
+    return (p.scheme == "https" and p.netloc == "cineteatroguerrieri.it"
+            and not p.fragment and
+            ((p.path == "/" and bool(re.fullmatch(r"p=[1-9]\d*", p.query)))
+             or (not p.query and bool(re.fullmatch(r"/eventi?/[a-z0-9-]+/", p.path)))))
+
+def guerrieri_calendar_links(html, url):
+    if url != GUERRIERI_CALENDAR:
+        raise ValueError("unapproved Guerrieri calendar")
+    visible = " ".join(re.sub(r"<[^>]*>", " ", unescape(html)).split()).casefold()
+    if ("eventi teatrali in programmazione" not in visible
+            or "piazza vittorio veneto 23" not in visible):
+        raise ValueError("Guerrieri official calendar structure missing")
+    parser = StructuredEvents()
+    parser.feed(html)
+    links = {urljoin(url, link) for link in parser.links}
+    for doc in parser.documents:
+        links.update(e.get("url", "") for e in events(doc))
+    # A readable, identified calendar may have no linked productions yet.
+    # This certifies the page scan only, never completeness of a season.
+    return sorted(link for link in links if guerrieri_detail_url(link))
+
 class NotOpera(ValueError):
     """A valid mixed-calendar event lacks the evidence required for opera."""
 
 def eligible_detail(key, url):
+    if key == GUERRIERI_KEY and guerrieri_detail_url(url):
+        return True
     if key not in SOURCES:
         return False
     p = urlsplit(url)
