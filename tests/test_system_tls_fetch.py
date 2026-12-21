@@ -45,6 +45,17 @@ class SystemTlsTests(unittest.TestCase):
         with self.assertRaises(FetchUnavailable):
             _system_tls_fetch(URL, 1024)
 
+    @patch("opera_atlas.controlled_fetch.shutil.which", return_value="/usr/bin/curl")
+    @patch("opera_atlas.controlled_fetch.subprocess.run")
+    def test_curl_failure_categories(self, run, which):
+        for code, category in ((28, "timeout"), (7, "connection_error"),
+                               (60, "tls_error"), (35, "tls_error")):
+            with self.subTest(code=code):
+                run.return_value = SimpleNamespace(returncode=code, stdout=b"", stderr=b"")
+                with self.assertRaises(FetchUnavailable) as caught:
+                    _system_tls_fetch(URL, 1024)
+                self.assertEqual(caught.exception.category, category)
+
     @patch("opera_atlas.controlled_fetch.build_opener")
     @patch("opera_atlas.controlled_fetch._system_tls_fetch")
     def test_robots_denial_survives_fallback(self, fallback, opener):
