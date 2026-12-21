@@ -270,3 +270,34 @@ def parse_detail(key, url, html, registry):
     if not rows or any(row[2] not in SOURCES[key][2] for row in rows):
         raise ValueError("no verified public regional opera performances")
     return rows
+
+# First-party calendars remain independently readable when Euritmus is down.
+# Their scope is the published homepage, not the complete season archive.
+ROVERETO_CALENDARS = {
+    "rovereto-rosmini-rolling-opera": (
+        "https://www.teatrorosminirovereto.it/", "teatrorosminirovereto.it"),
+    "rovereto-zandonai-rolling-opera": (
+        "https://www.teatro-zandonai.it/", "teatro-zandonai.it"),
+}
+
+def rovereto_homepage(html, *, key, url):
+    if key not in ROVERETO_CALENDARS or url != ROVERETO_CALENDARS[key][0]:
+        raise ValueError("unapproved Rovereto calendar")
+    body = clean(html).casefold()
+    if "rosmini" in key:
+        if not all(x in body for x in ("eventi 2026/27", "prossimi eventi",
+                                        "via paganini 14", "rovereto")):
+            raise ValueError("Rosmini official calendar unverified")
+    else:
+        if not all(x in body for x in ("programmazione", "teatro zandonai",
+                                        "corso bettini", "rovereto")):
+            raise ValueError("Zandonai official calendar unverified")
+        if not re.search(r"\b\d{1,2}\s+" + MONTH + r"\s+20\d{2}\b", body):
+            raise ValueError("Zandonai dated calendar unverified")
+    reader = Links()
+    reader.feed(html)
+    # Only the existing approved Euritmus event URLs can enter discovery.
+    # Generic agency links and the season overview are excluded.
+    return sorted({target for href in reader.links
+                   if eligible_detail(key, target := urljoin(url, href))
+                   and urlsplit(target).path != "/2454-2/"})

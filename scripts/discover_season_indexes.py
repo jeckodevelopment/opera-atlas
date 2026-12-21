@@ -1784,13 +1784,15 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 primary_unavailable=False
                 municipal_fallback=False
                 ferrara_fallback=False
+                rho_fallback=False
+                rovereto_fallback=False
                 guerrieri_fallback=False
                 index_url=item["url"]
                 min_links=item["min_links"]
                 try:
                     page=fetcher(db,source_id=row["id"],url=index_url,network_enabled=True)
                 except (FetchUnavailable, AccessDenied) as original:
-                    if isinstance(original, AccessDenied) and item["key"]!="spoleto-tls-lirica-2026":
+                    if isinstance(original, AccessDenied) and item["key"] not in ("spoleto-tls-lirica-2026","rho-rolling-opera"):
                         raise
                     if (item["key"]=="matera-guerrieri-rolling-opera"
                             and isinstance(original, FetchUnavailable)
@@ -1813,6 +1815,25 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         if classify(item["key"],item["url"],reviewed)!="already_catalogued":
                             raise ValueError("Ferrara fallback requires existing canonical production")
                         ferrara_fallback=True
+                    elif item["key"]=="rho-rolling-opera":
+                        from opera_atlas.rho_lirica import MUNICIPAL_ORIGIN, MUNICIPAL_URL, verify_municipal
+                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(MUNICIPAL_ORIGIN,))
+                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(MUNICIPAL_ORIGIN,)).fetchone()["id"]
+                        page=fetcher(db,source_id=alternate_id,url=MUNICIPAL_URL,network_enabled=True)
+                        verify_municipal(page.html,url=MUNICIPAL_URL)
+                        if classify(item["key"],item["url"],reviewed)!="already_catalogued":
+                            raise ValueError("Rho fallback requires existing canonical production")
+                        rho_fallback=True
+                    elif (item["key"] in ("rovereto-rosmini-rolling-opera","rovereto-zandonai-rolling-opera")
+                          and isinstance(original,FetchUnavailable)
+                          and original.category in ("connection_error","timeout","tls_error","dns_error")):
+                        from opera_atlas.new_regional_opera import ROVERETO_CALENDARS, rovereto_homepage
+                        home=ROVERETO_CALENDARS[item["key"]][0]
+                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(home,))
+                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(home,)).fetchone()["id"]
+                        page=fetcher(db,source_id=alternate_id,url=home,network_enabled=True)
+                        preverified_urls=rovereto_homepage(page.html,key=item["key"],url=home)
+                        rovereto_fallback=True
                     elif item["key"]=="rovigo-sociale-opera-2026-27":
                         page,index_url,preverified_urls=_rovigo_verified_detail_fallback(
                             db,row["id"],fetcher)
@@ -1849,7 +1870,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
                         urls=guerrieri_calendar_links(page.html,index_url)
                     else:
-                        urls=([item["url"]] if ferrara_fallback else preverified_urls if municipal_fallback and
+                        urls=([item["url"]] if ferrara_fallback or rho_fallback else preverified_urls if rovereto_fallback else preverified_urls if municipal_fallback and
                           item["key"]=="rovigo-sociale-opera-2026-27"
                           else extract(item["key"],index_url,page.html,min_links))
                     from opera_atlas import santa_cecilia_opera as santa
@@ -1911,7 +1932,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
                         try:
                             alternate=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
-                            verify_tourism_calendar(alternate.html,url=TOURISM_URL,source_key=item["key"])
+                            verify_tourism_calendar(alternate.html,url=TOURISM_URL,source_key=item["key"],season_html=page.html)
                             if classify(item["key"],item["url"],reviewed)!="already_catalogued":
                                 raise ValueError("Ferrara fallback requires existing canonical production")
                         except (AccessDenied, FetchUnavailable, ValueError):
@@ -2040,7 +2061,16 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                                  **future_health})
                 continue
             page_health={}
-            if guerrieri_fallback:
+            if rovereto_fallback:
+                page_health={"pages_checked":1,"pagination_complete":True,
+                             "fallback_official_source":ROVERETO_CALENDARS[item["key"]][1],
+                             "fallback_role":"official_homepage_calendar",
+                             "coverage_scope":"homepage_only"}
+            elif rho_fallback:
+                page_health={"pages_checked":1,"pagination_complete":True,
+                             "fallback_official_source":"comune.rho.mi.it",
+                             "fallback_role":"existing_recite_corroboration"}
+            elif guerrieri_fallback:
                 page_health={"pages_checked":1,
                              "fallback_official_source":"cineteatroguerrieri.it",
                              "fallback_role":"official_venue_calendar"}

@@ -142,19 +142,25 @@ def verified_index_candidate(html:str,*,source_key:str,url:str)->bool:
 TOURISM_ORIGIN = "https://www.ferrarainfo.com/"
 TOURISM_URL = TOURISM_ORIGIN + "it/vivi-gli-eventi/tutti-gli-eventi/musica-teatro-danza/stagione-opera-danza"
 
-def verify_tourism_calendar(html: str, *, url: str, source_key: str) -> None:
+def verify_tourism_calendar(html: str, *, url: str, source_key: str, season_html: str = "") -> None:
     """Corroborate exact existing dates from an independent institutional page."""
     if url != TOURISM_URL:
         raise ValueError("unapproved Ferrara tourism source")
     from opera_atlas.national_detail_parser import clean
     body = fold(clean(html))
     if not (re.search(r"stagione opera\s*(?:&|e)\s*danza", body)
-            and "teatro comunale" in body and "ferrara" in body
-            and "2026" in body and "2027" in body):
+            and "teatro comunale" in body and "ferrara" in body):
         raise ValueError("Ferrara tourism season or venue unverified")
     source = records().get(source_key)
     if source is None:
         raise ValueError("unknown Ferrara tourism work")
+    # The tourism page omits years in its rolling cards. Anchor them to the
+    # exact regional season, or require an explicit season on the tourism page.
+    season = fold(clean(season_html)) if season_html else body
+    if not ((re.search(r"2026\s*[/–-]\s*2027", season)
+             or (not season_html and "2026" in season and "2027" in season))
+            and "teatro comunale" in season and "ferrara" in season):
+        raise ValueError("Ferrara tourism season unverified")
     months = {11:"novembre", 1:"gennaio", 2:"febbraio", 3:"marzo", 4:"aprile"}
     dates = []
     for day, clock in source["dates"]:
@@ -164,6 +170,12 @@ def verify_tourism_calendar(html: str, *, url: str, source_key: str) -> None:
     title_pattern = r"dido\s*(?:&|and)\s*(?:aeneas|æneas)" if title=="dido and aeneas" else re.escape(title)
     pattern = r"[\s,;–-]+".join(dates)+r"[\s,;–-]+"+title_pattern+r"\s+musica di\s+"+re.escape(fold(source["composer"]))+r"\b"
     if len(re.findall(pattern, body)) != 1:
-        raise ValueError("Ferrara tourism work, composer or recite conflict")
+        # Past productions may be absent from rolling cards. Retain the
+        # reviewed producer record only when the season introduction names
+        # it and there is no conflicting dated card.
+        historical = all(date.fromisoformat(day) < date.today() for day, _ in source["dates"])
+        if not (historical and re.search(r"\b" + title_pattern + r"\b", body)
+                and not re.search(r"\b0?"+str(date.fromisoformat(source["dates"][0][0]).day)+r"\s+"+months[date.fromisoformat(source["dates"][0][0]).month]+r"\b", body)):
+            raise ValueError("Ferrara tourism work, composer or recite conflict")
     if re.search(r"\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b", body):
         raise ValueError("Ferrara tourism cancellation requires review")

@@ -541,3 +541,56 @@ class FutureProgrammeAttentionTest(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class MixedFailureTests(unittest.TestCase):
+    def test_persistent_source_not_hidden_by_transient_siblings(self):
+        import json
+        from scripts.source_automation import DIRECTORY, DAILY, INDEX
+        keys = [x["key"] for x in json.loads(INDEX.read_text())["sources"]
+                if x["key"].startswith("ferrara-") and x["key"].endswith("-opera-2026-27")]
+        checks = [{"key": k, "status": "unavailable_or_invalid",
+                   "first_failure_at": "2026-12-19T00:00:00+00:00" if i == 0 else "2026-12-21T00:00:00+00:00",
+                   "last_attempt_at": "2026-12-21T01:00:00+00:00",
+                   "consecutive_failures": 3 if i == 0 else 1}
+                  for i, k in enumerate(keys)]
+        report = build(json.loads(DIRECTORY.read_text()), json.loads(DAILY.read_text()),
+                       {"sources": []}, json.loads(INDEX.read_text()), {"sources": checks})
+        ferrara = next(v for v in report["venues"] if v["city"] == "Ferrara"
+                       and "Comunale" in v["venue"])
+        self.assertTrue(ferrara["requires_technical_attention"])
+        self.assertEqual(ferrara["outage_state"], "persistent")
+
+class OfficialFallbackTests(unittest.TestCase):
+    def test_rho_requires_exact_municipal_dates(self):
+        from opera_atlas.rho_lirica import MUNICIPAL_URL, verify_municipal
+        html = ("Teatro Civico di Rho, piazza Jannacci 1. Rho, 1 ottobre 2026. "
+                "La Bohème” di Giacomo Puccini, il 28 novembre alle 20.30 e il 29 novembre alle 15.30. "
+                "La Traviata” di Giuseppe Verdi, l’11 dicembre alle ore 20.30 e il 13 dicembre alle 15.30.")
+        self.assertTrue(verify_municipal(html, url=MUNICIPAL_URL))
+        with self.assertRaises(ValueError):
+            verify_municipal(html.replace("15.30", "16.30"), url=MUNICIPAL_URL)
+        with self.assertRaises(ValueError):
+            verify_municipal(html, url="https://example.org/")
+
+    def test_rovereto_homepages_require_venue_and_calendar(self):
+        from opera_atlas.new_regional_opera import ROVERETO_CALENDARS, rovereto_homepage
+        key = "rovereto-rosmini-rolling-opera"
+        url = ROVERETO_CALENDARS[key][0]
+        self.assertEqual(rovereto_homepage("EVENTI 2026/27 PROSSIMI EVENTI via Paganini 14 Rovereto",
+                                           key=key, url=url), [])
+        with self.assertRaises(ValueError):
+            rovereto_homepage("EVENTI 2026/27 PROSSIMI EVENTI", key=key, url=url)
+        key = "rovereto-zandonai-rolling-opera"
+        self.assertEqual(rovereto_homepage("Programmazione Teatro Zandonai Corso Bettini Rovereto 3 Gennaio 2027",
+                                           key=key, url=ROVERETO_CALENDARS[key][0]), [])
+
+    def test_ferrara_rolling_calendar_needs_season_anchor(self):
+        from opera_atlas.ferrara_regional_parser import TOURISM_URL, verify_tourism_calendar
+        html = ("Ferrara Stagione Opera & Danza Teatro Comunale "
+                "15 gennaio, ore 20.00 17 gennaio, ore 16.00 Il barbiere di Siviglia musica di Gioachino Rossini")
+        key = "ferrara-barbiere-opera-2026-27"
+        verify_tourism_calendar(html, url=TOURISM_URL, source_key=key,
+                                season_html="Teatro Comunale Ferrara Opera &amp; Danza 2026/2027")
+        with self.assertRaises(ValueError):
+            verify_tourism_calendar(html, url=TOURISM_URL, source_key=key,
+                                   season_html="Teatro Comunale Ferrara 2025/2026")

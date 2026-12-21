@@ -44,3 +44,32 @@ def parse(html, url, works):
             stamp = datetime(int(year), MONTHS[month.upper()], int(day), int(hour), int(minute))
             result.append((title, composer, VENUE, stamp.date().isoformat(), stamp.strftime("%H:%M")))
     return list(dict.fromkeys(result))
+
+# The theatre blocks automated requests. The municipality independently
+# publishes the exact 2026 performances. This corroborates existing records
+# only and is never treated as a rolling theatre programme.
+MUNICIPAL_ORIGIN = "https://www.comune.rho.mi.it/"
+MUNICIPAL_URL = (MUNICIPAL_ORIGIN + "en-us/novita/avvisi/2026/comunicati-stampa/"
+                 "terza-stagione-lirica-al-teatro-civico-in-scena-boheme-e-traviata-403267-1-8635b2e557294a547528637cf83bc1de")
+RHO_EVIDENCE = {
+    "rho-2026-boheme": ("la bohème", "giacomo puccini",
+                        (("2026-11-28","20:30"),("2026-11-29","15:30"))),
+    "rho-2026-traviata": ("la traviata", "giuseppe verdi",
+                          (("2026-12-11","20:30"),("2026-12-13","15:30"))),
+}
+
+def verify_municipal(html, *, url):
+    from opera_atlas.national_detail_parser import clean
+    if url != MUNICIPAL_URL:
+        raise ValueError("unapproved Rho municipal source")
+    text = clean(html).casefold().replace("’", "'")
+    if not ("teatro civico di rho" in text and "piazza jannacci 1" in text
+            and "ottobre 2026" in text):
+        raise ValueError("Rho municipal venue or year unverified")
+    patterns = (
+        r"la boh[èe]me[^\w]{0,4}\s+di giacomo puccini.{0,30}28 novembre alle(?: ore)? 20[.:]30\s+e il 29 novembre alle(?: ore)? 15[.:]30",
+        r"la traviata[^\w]{0,4}\s+di giuseppe verdi.{0,40}11 dicembre alle(?: ore)? 20[.:]30\s+e il 13 dicembre alle(?: ore)? 15[.:]30",
+    )
+    if not all(re.search(pattern, text) for pattern in patterns):
+        raise ValueError("Rho municipal performances unverified")
+    return True
