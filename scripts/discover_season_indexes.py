@@ -346,6 +346,13 @@ def reviewed_source_urls()->set[str]:
     from scripts.build_verified_catalog import MANIFEST
     document=json.loads(MANIFEST.read_text(encoding="utf-8"))
     reviewed={row["source_url"] for row in document["productions"]}
+    # Santa Cecilia's English detail and Italian calendar detail identify the
+    # same published production. The calendar exposes the Italian URL.
+    from opera_atlas.santa_cecilia_opera import published_detail_alias
+    for production in document["productions"]:
+        alias = published_detail_alias(production)
+        if alias:
+            reviewed.add(alias)
     # Retain the individual official ticket sources of consolidated Camogli recite.
     from scripts.publish_catalog_v2 import REGISTRY
     from scripts.consolidate_camogli_2026 import GROUPS
