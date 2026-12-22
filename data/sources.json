@@ -63,8 +63,8 @@
       "city": "Venezia",
       "kind": "theatre",
       "access_status": "approved",
-      "monitoring_status": "index_verified",
-      "automated_index": true,
+      "monitoring_status": "configured_unverified",
+      "automated_index": false,
       "autonomous_publication_verified": false
     },
     {
