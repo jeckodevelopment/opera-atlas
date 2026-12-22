@@ -1810,7 +1810,7 @@
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
       "content_sha256": "e0321722321025f9b4da2f883e3ae3e78d7a5af273103fd44a9db79f9a145901",
-      "checked_at": "2026-12-21T22:49:59+00:00",
+      "checked_at": "2026-12-22T07:06:57+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2234,8 +2234,8 @@
       "candidate_id": "oa-index-356b4d6cccfdb328296a",
       "source_key": "roma-santa-cecilia-rolling-opera",
       "source_url": "https://santacecilia.it/concerto/daniel-harding-leoncavallo-pagliacci/",
-      "content_sha256": "0bb0763882d8738c6b1196b03edc9a718a6d570edd49cfc332f11a15c383c795",
-      "checked_at": "2026-12-22T02:51:02+00:00",
+      "content_sha256": "8d3924450c746cb41a4bf4227be7296cb555b79ec7a2e3a083ef6f36d96dc2ef",
+      "checked_at": "2026-12-22T07:06:49+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2369,7 +2369,7 @@
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
       "content_sha256": "51ff94351880a589520d2d74f8461507f3b46f996c2f0ece050ed51470db92e2",
-      "checked_at": "2026-12-21T22:50:06+00:00",
+      "checked_at": "2026-12-22T07:07:35+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2492,8 +2492,8 @@
       "candidate_id": "oa-index-3dd311e249392dc4b1e5",
       "source_key": "rete-marche-rolling-fano",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "content_sha256": "f994dc2f7cb029537aa5d5361b8175d7578be8d958bce7db49260033d1f1f38b",
-      "checked_at": "2026-12-21T22:49:42+00:00",
+      "content_sha256": "16a7bc36c684e24d3df64393ac1add95bc469cb2f376fbd9d9b64dcc15c79dfe",
+      "checked_at": "2026-12-22T07:06:44+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3231,8 +3231,8 @@
       "candidate_id": "oa-index-5792e49e85af54417734",
       "source_key": "rete-marche-rolling-ascoli",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "content_sha256": "6182e293d5befeca17206e735549f0ae3a114fa313526f205ab7bebe0ea45220",
-      "checked_at": "2026-12-21T22:49:40+00:00",
+      "content_sha256": "35804bf2803765f6a10ba594e5986be0c46d036f93440b5f8b8428b81b6ad60f",
+      "checked_at": "2026-12-22T07:06:42+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3370,8 +3370,8 @@
       "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
-      "content_sha256": "e33f10e15de6f3eebb66f7d1797f1bc4e8fffdd10210cc313da5d35bb8584fc5",
-      "checked_at": "2026-12-21T22:50:12+00:00",
+      "content_sha256": "f33e73725cae5c0d0de5647917f4cc91854ab1b6c61ea1a3672fa551959b919d",
+      "checked_at": "2026-12-22T07:05:24+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3394,8 +3394,8 @@
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "source_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "content_sha256": "a331422e41ebf9a2a9bb6f153bd76b2ca25b95733123fc607dac9d862a15da48",
-      "checked_at": "2026-12-21T22:49:21+00:00",
+      "content_sha256": "40cd84b7db8ef206a3a299f3333745daafe78ef4f972fe6886d372e42fda6d3a",
+      "checked_at": "2026-12-22T07:05:21+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3608,8 +3608,8 @@
       "candidate_id": "oa-index-5d1a527520f2e599f5b0",
       "source_key": "rete-marche-rolling-fermo",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "content_sha256": "6182e293d5befeca17206e735549f0ae3a114fa313526f205ab7bebe0ea45220",
-      "checked_at": "2026-12-21T22:49:42+00:00",
+      "content_sha256": "35804bf2803765f6a10ba594e5986be0c46d036f93440b5f8b8428b81b6ad60f",
+      "checked_at": "2026-12-22T07:06:44+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5053,7 +5053,7 @@
       "source_key": "teatro-grande-opera-2026",
       "source_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
       "content_sha256": "4a77a28f3d93d3642ee3cea031d418da0420f137afe5ac582a79b9925db2cc98",
-      "checked_at": "2026-12-21T22:49:56+00:00",
+      "checked_at": "2026-12-22T07:06:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5138,8 +5138,8 @@
       "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
-      "content_sha256": "1814f61822010527c48644fc217c840d9e08a5dfeb80841d2ea332d517a2a9f6",
-      "checked_at": "2026-12-21T22:50:18+00:00",
+      "content_sha256": "b1cbf6a88a1a8840fed697f8827951fc21dd1db1e60c1ae81d42121b09ea73e3",
+      "checked_at": "2026-12-22T07:07:40+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5568,8 +5568,8 @@
       "candidate_id": "oa-index-8363522db558a0faf2d0",
       "source_key": "rete-marche-rolling-fermo",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "content_sha256": "f994dc2f7cb029537aa5d5361b8175d7578be8d958bce7db49260033d1f1f38b",
-      "checked_at": "2026-12-21T22:50:48+00:00",
+      "content_sha256": "16a7bc36c684e24d3df64393ac1add95bc469cb2f376fbd9d9b64dcc15c79dfe",
+      "checked_at": "2026-12-22T07:09:42+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5894,8 +5894,8 @@
       "candidate_id": "oa-index-8b365c1813cc387d9297",
       "source_key": "rete-marche-rolling-fano",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "content_sha256": "6182e293d5befeca17206e735549f0ae3a114fa313526f205ab7bebe0ea45220",
-      "checked_at": "2026-12-21T22:50:48+00:00",
+      "content_sha256": "35804bf2803765f6a10ba594e5986be0c46d036f93440b5f8b8428b81b6ad60f",
+      "checked_at": "2026-12-22T07:09:42+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7211,7 +7211,7 @@
       "source_key": "savona-giocosa-rolling-opera",
       "source_url": "https://operagiocosa.it/",
       "content_sha256": "5ebd0e480c68521ed4c3f81176e97887afc4b2b29a090144843e862c0c704074",
-      "checked_at": "2026-12-21T22:49:52+00:00",
+      "checked_at": "2026-12-22T07:06:52+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8407,8 +8407,8 @@
       "candidate_id": "oa-index-c7550cc03f6919a29281",
       "source_key": "cilea-reggio-rolling-opera",
       "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
-      "content_sha256": "590cc61ac207f64f53bc8a697669d0dad4696d88a0a3162f151a19a277fd884c",
-      "checked_at": "2026-12-21T22:49:18+00:00",
+      "content_sha256": "2a6c531341441cc6c53ef20910424eddb22588fdade13bae8ec67273a744691d",
+      "checked_at": "2026-12-22T07:05:18+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8603,8 +8603,8 @@
       "candidate_id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
-      "content_sha256": "35bee60d0ba6103346882fd5217b739eca7ccea185e660fd351d6f4637352f97",
-      "checked_at": "2026-12-21T22:50:24+00:00",
+      "content_sha256": "26ae6dfebf223d8250d67ddf3e31b4fb412e258ecb391288724d9995e2172851",
+      "checked_at": "2026-12-22T07:07:43+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10072,8 +10072,8 @@
       "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
-      "content_sha256": "e8b86c3bd2e820e0a29760af29fa4cfa47b10ad186908c5219271760da9d8aa9",
-      "checked_at": "2026-12-21T22:50:29+00:00",
+      "content_sha256": "9c52dd6aca634ae91540fe01607df6263666ef81a26c3be50e63f29705f09a7a",
+      "checked_at": "2026-12-22T07:07:46+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10202,8 +10202,8 @@
       "candidate_id": "oa-index-e44f89c2a6d468342e8a",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
-      "content_sha256": "56a67745ac3a11dc4177f778b66d11d43916d49ba591535c4c7378784f05891d",
-      "checked_at": "2026-12-21T22:51:04+00:00",
+      "content_sha256": "5a44a6f3ce04ae99a0e84720864bb92fad564f0d6a63f529d82d7e5510668b30",
+      "checked_at": "2026-12-22T07:11:01+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10226,8 +10226,8 @@
       "candidate_id": "oa-index-e4861bd6c2c3952207f8",
       "source_key": "cilea-reggio-rolling-opera",
       "source_url": "https://www.catonateatro.it/spettacolo/tosca/",
-      "content_sha256": "d5103e8f50c03e8e166247d3bd1955557bfc667c980f33809b5f8be109f7667c",
-      "checked_at": "2026-12-21T22:51:07+00:00",
+      "content_sha256": "af82a5334ca1f3e6188701756b9e6da2c5da84f463e5d7f2a76fdcbdc5f62056",
+      "checked_at": "2026-12-22T07:11:04+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10266,8 +10266,8 @@
       "candidate_id": "oa-index-e53411d24e7f725d8bb9",
       "source_key": "rete-marche-rolling-ascoli",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "content_sha256": "f994dc2f7cb029537aa5d5361b8175d7578be8d958bce7db49260033d1f1f38b",
-      "checked_at": "2026-12-21T22:51:07+00:00",
+      "content_sha256": "16a7bc36c684e24d3df64393ac1add95bc469cb2f376fbd9d9b64dcc15c79dfe",
+      "checked_at": "2026-12-22T07:11:04+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10358,8 +10358,8 @@
       "candidate_id": "oa-index-e831cbf742e2f848f44b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
-      "content_sha256": "ac9d64a93432306aa8ca7e3a9c94f24ef61dd7f710ee3bcfba5af83c4dc5810d",
-      "checked_at": "2026-12-21T22:50:33+00:00",
+      "content_sha256": "a75f179a77fff1183ed4498525996a9a3aa4fb8637c49600649073896d18cea8",
+      "checked_at": "2026-12-22T07:07:49+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11003,8 +11003,8 @@
       "candidate_id": "oa-index-f4226333be6c3f44d995",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
-      "content_sha256": "bf47733166421d7cbe174350db3c7ae13a880e32d68b5d65d57d52b8391c6759",
-      "checked_at": "2026-12-21T22:49:25+00:00",
+      "content_sha256": "184af84262fa2f16b1b0d40f1464b23355b86a6fdfb89b454bdb464e8c67c19b",
+      "checked_at": "2026-12-22T07:07:51+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
