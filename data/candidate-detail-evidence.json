@@ -2234,8 +2234,8 @@
       "candidate_id": "oa-index-356b4d6cccfdb328296a",
       "source_key": "roma-santa-cecilia-rolling-opera",
       "source_url": "https://santacecilia.it/concerto/daniel-harding-leoncavallo-pagliacci/",
-      "content_sha256": "bbfbd47740b8f3109b3b1b67e09873bbd8e9d1265f0ec16c90103a27d9d8e9d6",
-      "checked_at": "2026-12-22T17:02:33+00:00",
+      "content_sha256": "d6ad10e40e03a039cdf2b97307027b7620e8851ccc39fe8afb82b678a221c937",
+      "checked_at": "2026-12-22T17:04:16+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
