@@ -160,3 +160,15 @@ def parse_detail(html, *, url, registry=None):
     if not dates:
         raise ValueError("Santa Cecilia showtimes missing")
     return title, composer, VENUE, sorted(dates)
+
+
+def published_detail_alias(production):
+    """Return the Italian calendar URL for a published English detail page."""
+    url = production.get("source_url", "")
+    if (production.get("venue") != VENUE or production.get("municipality") != "Roma"
+            or not production.get("title") or not production.get("composer")
+            or not production.get("dates") or not isinstance(url, str)
+            or not url.startswith(ORIGIN + "en/")):
+        return None
+    alias = ORIGIN + url[len(ORIGIN + "en/"):]
+    return alias if eligible_detail(alias) else None
