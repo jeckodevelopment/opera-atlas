@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T15:12:25+00:00",
+  "checked_at": "2026-12-23T19:16:52+00:00",
   "scope": "national",
   "attempted": 1,
   "outcomes": [
@@ -13,6 +13,5 @@
       ],
       "rows": 0
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
