@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-22T15:26:26+00:00",
+  "checked_at": "2026-12-23T15:12:41+00:00",
   "outcomes": [
     {
-      "candidate_id": "oa-index-356b4d6cccfdb328296a",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000006",
-      "source_key": "roma-santa-cecilia-rolling-opera",
-      "official_url": "https://santacecilia.it/concerto/daniel-harding-leoncavallo-pagliacci/",
-      "title_hint": "Pagliacci"
+      "candidate_id": "oa-index-547b4bf83757279c8c49",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/",
+      "title_hint": "maurizio lastrico sul lastrico"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
