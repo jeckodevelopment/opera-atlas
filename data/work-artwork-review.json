@@ -24,9 +24,10 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-23T22:09:04+00:00",
+      "checked_at": "2026-12-24T12:46:25+00:00",
       "composer": "Cristian Carrara",
-      "status": "review_required",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
