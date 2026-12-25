@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-25T15:05:28+00:00",
+  "checked_at": "2026-12-25T18:58:34+00:00",
   "scope": "national",
   "attempted": 4,
   "outcomes": [
@@ -20,7 +20,7 @@
       "diagnostic": [
         "canonical_work:no_evidence",
         "authority_work:no_evidence",
-        "official_composer_credit:missing official composer credit",
+        "official_composer_credit:Trieste production must have exactly one heading",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -43,6 +43,5 @@
       ],
       "rows": 0
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
