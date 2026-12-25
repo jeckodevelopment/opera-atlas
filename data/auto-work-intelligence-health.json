@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-24T15:11:59+00:00",
+  "checked_at": "2026-12-25T15:05:53+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-83b31907cd0a2be2de4f",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/",
-      "title_hint": "a come alice 4"
-    },
     {
       "candidate_id": "oa-index-f36e6c615b57c9f21474",
       "status": "awaiting_official_identity_evidence",
@@ -29,6 +22,13 @@
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/",
       "title_hint": "maurizio lastrico sul lastrico"
+    },
+    {
+      "candidate_id": "oa-index-83b31907cd0a2be2de4f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/",
+      "title_hint": "a come alice 4"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
