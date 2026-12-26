@@ -5310,6 +5310,14 @@
       "slug": "siegfried",
       "source_url": "https://santacecilia.it/concerto/siegfried-harding/",
       "season": "2026"
+    },
+    "auto-mantova-traviata-2027": {
+      "id": "oa-s-000448",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000069",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
+      "season": "2027"
     }
   },
   "performances": {
