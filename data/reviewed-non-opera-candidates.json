@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-20",
+  "reviewed_on": "2026-12-26",
   "policy": "Esclusioni editoriali su pagine ufficiali specifiche. I casi incerti restano in verifica.",
   "decisions": [
     {
@@ -900,6 +900,34 @@
       "title": "A Decade of Swing",
       "reason": "concerto swing",
       "evidence_url": "https://teatropime.it/spettacolo/a-decade-of-swing"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/l-ultima-macchia-gaia-banfi-live-piano-e-voce/",
+      "title": "L’ ultima macchia – Gaia Banfi – Live Piano e Voce",
+      "reason": "concerto / spettacolo musicale",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/l-ultima-macchia-gaia-banfi-live-piano-e-voce/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/",
+      "title": "Maurizio Lastrico – Sul Lastrico",
+      "reason": "prosa / comicità",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/"
+    },
+    {
+      "source_key": "camogli-spazio-musica-rolling",
+      "source_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/",
+      "title": "A come Alice",
+      "reason": "teatro ragazzi",
+      "evidence_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/"
+    },
+    {
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/",
+      "title": "Don Pasquale, ovvero Peggior matrimonio di questo non c’è",
+      "reason": "adattamento in un atto / opera breve",
+      "evidence_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/"
     }
   ]
 }
