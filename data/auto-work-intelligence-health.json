@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-25T15:05:53+00:00",
+  "checked_at": "2026-12-26T14:31:06+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-f36e6c615b57c9f21474",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "verdi-trieste-season-2026-27",
-      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/",
-      "title_hint": "don pasquale ovvero peggior matrimonio di questo non ce"
-    },
     {
       "candidate_id": "oa-index-510368dd00790f434dbd",
       "status": "awaiting_official_identity_evidence",
@@ -29,6 +22,13 @@
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/",
       "title_hint": "a come alice 4"
+    },
+    {
+      "candidate_id": "oa-index-f36e6c615b57c9f21474",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/",
+      "title_hint": "don pasquale ovvero peggior matrimonio di questo non ce"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
