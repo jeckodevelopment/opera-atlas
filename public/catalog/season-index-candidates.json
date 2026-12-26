@@ -1653,7 +1653,7 @@
       "id": "oa-index-510368dd00790f434dbd",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/l-ultima-macchia-gaia-banfi-live-piano-e-voce/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-23T20:37:47+00:00",
       "last_seen": "2026-12-26T17:55:44+00:00"
     },
@@ -1717,7 +1717,7 @@
       "id": "oa-index-547b4bf83757279c8c49",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-23T13:37:12+00:00",
       "last_seen": "2026-12-23T14:54:58+00:00"
     },
@@ -2461,7 +2461,7 @@
       "id": "oa-index-7ab5330e38ed48b21f34",
       "source_key": "mantova-sociale-rolling-opera",
       "official_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-26T09:47:24+00:00",
       "last_seen": "2026-12-26T17:55:44+00:00"
     },
@@ -2677,7 +2677,7 @@
       "id": "oa-index-83b31907cd0a2be2de4f",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-23T20:37:47+00:00",
       "last_seen": "2026-12-26T17:55:44+00:00"
     },
@@ -5197,7 +5197,7 @@
       "id": "oa-index-f36e6c615b57c9f21474",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-24T14:53:01+00:00",
       "last_seen": "2026-12-26T17:55:44+00:00"
     },

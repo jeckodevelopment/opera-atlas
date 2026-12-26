@@ -1,13 +1,38 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T18:26:46+00:00",
+  "checked_at": "2026-12-26T20:35:59+00:00",
   "total": 691,
   "states": {
-    "already_catalogued": 356,
+    "already_catalogued": 357,
     "not_in_official_season": 12,
-    "excluded_nonopera": 314,
-    "not_at_venue": 4,
-    "needs_review": 5
+    "excluded_nonopera": 318,
+    "not_at_venue": 4
   },
-  "changes": []
+  "changes": [
+    {
+      "candidate_id": "oa-index-510368dd00790f434dbd",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-547b4bf83757279c8c49",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-7ab5330e38ed48b21f34",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-83b31907cd0a2be2de4f",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    },
+    {
+      "candidate_id": "oa-index-f36e6c615b57c9f21474",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    }
+  ]
 }
