@@ -10958,6 +10958,21 @@
           "18:00"
         ]
       ]
+    },
+    {
+      "key": "auto-mantova-traviata-2027",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale",
+      "municipality": "Mantova",
+      "region": "Lombardia",
+      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
+      "dates": [
+        [
+          "2027-02-06",
+          "20:00"
+        ]
+      ]
     }
   ]
 }
