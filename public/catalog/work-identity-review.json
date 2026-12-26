@@ -1,17 +1,35 @@
 {
-  "checked_at": "2026-12-26T01:51:04+00:00",
-  "groups": [],
+  "checked_at": "2026-12-26T10:13:13+00:00",
+  "groups": [
+    {
+      "candidate_ids": [
+        "oa-index-7ab5330e38ed48b21f34"
+      ],
+      "category": "new_work_candidate",
+      "composer": "Giuseppe Verdi",
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 1,
+      "sources": [
+        {
+          "source_key": "mantova-sociale-rolling-opera",
+          "url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx"
+        }
+      ],
+      "title": "La traviata - spostato da domenica 20 dicembre 2027"
+    }
+  ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 0,
+    "candidates_checked": 20,
     "candidates_without_facts": 0,
-    "facts_examined": 0,
-    "facts_resolved": 0,
+    "facts_examined": 56,
+    "facts_resolved": 55,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 0,
-    "unmatched_groups": 0
+    "unmatched_facts": 1,
+    "unmatched_groups": 1
   },
   "truncated": false
 }
