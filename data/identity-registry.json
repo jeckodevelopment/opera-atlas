@@ -5317,7 +5317,8 @@
       "venue_id": "oa-v-000069",
       "slug": "la-traviata",
       "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
-      "season": "2027"
+      "season": "2027",
+      "route_slug": "la-traviata-2027"
     }
   },
   "performances": {
