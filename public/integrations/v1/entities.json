@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-21",
+  "catalog_reviewed_on": "2026-12-26",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -12866,6 +12866,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000448",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale di Mantova",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/mantova/teatro-sociale-di-mantova/la-traviata-2027/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13999,5 +14016,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "4b92c1483d7609c8283d1a5c44e84ba71a03bb87"
+  "source_revision": "fa6ae2805beb397c803e2bc7218756e0ab3e8788"
 }
