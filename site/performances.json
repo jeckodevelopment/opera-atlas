@@ -12950,6 +12950,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-voghera-la-traviata:2026-12-30",
+      "starts_at": "2026-12-30T20:30:00+01:00",
+      "local_date": "2026-12-30",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Valentino Garavani",
+      "municipality": "Voghera",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrovalentinogaravani.it/evento/la-traviata/"
+      ]
+    },
+    {
       "id": "curated:auto-943d04f25da8e27e:2026-12-30",
       "starts_at": "2026-12-30T20:45:00+01:00",
       "local_date": "2026-12-30",
