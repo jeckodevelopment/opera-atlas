@@ -181,8 +181,11 @@ def approved_historical_h1() -> dict[str, dict]:
         }
         if (title != original and
                 (title, original, composer) not in exact_ring_aliases
-                and (title, original, composer) !=
-                ("Nabucco", "Nabucodonosor", "Giuseppe Verdi")):
+                and (title, original, composer) not in {
+                    ("Nabucco", "Nabucodonosor", "Giuseppe Verdi"),
+                    ("Le convenienze ed inconvenienze teatrali",
+                     "Le convenienze e inconvenienze teatrali",
+                     "Gaetano Donizetti")}):
             raise ValueError("unapproved historical work alias")
         dates = record.get("dates")
         if not isinstance(dates,list) or not dates or len(dates)>40:
