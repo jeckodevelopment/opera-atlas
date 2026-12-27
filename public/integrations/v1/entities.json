@@ -12973,6 +12973,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000453",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro di San Carlo",
+      "title": "Nabucco",
+      "type": "production",
+      "url": "https://opera.plus/atlas/napoli/teatro-di-san-carlo/nabucco-2026/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14117,5 +14134,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "4e4a7a369d63efbdffbda90e0e2bfc8bce66a2aa"
+  "source_revision": "faeb7d119463efb37d07a56d924f8f6ef600972e"
 }
