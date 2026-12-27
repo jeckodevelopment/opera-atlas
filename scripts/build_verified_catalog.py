@@ -1265,6 +1265,26 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
             ]
         }
     })
+    reconciled_2026["historical-2026-napoli-san-carlo-nabucco"] = {
+        "title": "Nabucco", "composer": "Giuseppe Verdi",
+        "venue": "Teatro di San Carlo",
+        "municipality": "Napoli", "region": "Campania",
+        "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/",
+        "dates": [["2026-01-18", "17:00"], ["2026-01-22", "19:00"],
+                  ["2026-01-25", "17:00"], ["2026-01-28", "20:00"],
+                  ["2026-01-31", "20:00"]],
+    }
+    reconciled_2026["historical-2026-verona-arena-di-verona-nabucco"] = {
+        "title": "Nabucco", "composer": "Giuseppe Verdi",
+        "venue": "Arena di Verona",
+        "municipality": "Verona", "region": "Veneto",
+        "source_url": "https://www.arena.it/en/arena-verona-opera-festival/2026/nabucco/",
+        "dates": [["2026-06-26", None], ["2026-07-04", None],
+                  ["2026-07-12", None], ["2026-07-18", None],
+                  ["2026-07-23", None], ["2026-08-01", None],
+                  ["2026-08-08", None], ["2026-08-20", None],
+                  ["2026-08-28", None], ["2026-09-09", None]],
+    }
     # Santa Cecilia's official scenic Siegfried, with the three public
     # performances listed on the production page. The venue is the complex.
     reconciled_2026["reviewed-2026-santa-cecilia-siegfried"] = {
