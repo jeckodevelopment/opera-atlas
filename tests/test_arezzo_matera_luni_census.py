@@ -17,7 +17,7 @@ class NewCensusTests(unittest.TestCase):
         self.assertEqual(by_id["oa-vd-000102"]["city"], "Matera")
         self.assertEqual(by_id["oa-vd-000103"]["city"], "Luni")
         self.assertNotEqual(by_id["oa-vd-000101"]["id"], by_id["oa-vd-000104"]["id"])
-        for n in range(101,105):
+        for n in range(101,106):
             self.assertEqual(by_id[f"oa-vd-{n:06d}"]["calendar_status"], "acquired")
 
     def test_reviewed_dates_cannot_be_extended(self):

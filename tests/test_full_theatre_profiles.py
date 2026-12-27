@@ -56,7 +56,7 @@ class FullTheatreProfileTests(unittest.TestCase):
         external=[v for v in self.directory if v.get("photo_url")]
         self.assertEqual({v["name"] for v in external},{"Teatro Petrarca","Anfiteatro Romano di Luni","Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
-                          "Teatro Rosmini","Teatro Gregorianum","Teatro PIME","Teatro Caio Melisso","Teatro Lyrick","Teatro Morlacchi","Teatro degli Illuminati","Teatro Comunale","Teatro Francesco Cilea"})
+                          "Teatro Rosmini","Teatro Gregorianum","Teatro PIME","Teatro Valentino Garavani","Teatro Caio Melisso","Teatro Lyrick","Teatro Morlacchi","Teatro degli Illuminati","Teatro Comunale","Teatro Francesco Cilea"})
         self.assertEqual(next(v for v in external if v["name"]=="Teatro Politeama Greco")["photo_license"],"CC BY 4.0")
         municipal=next(v for v in photos if v["name"]=="Teatro Nazionale")
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
@@ -66,7 +66,7 @@ class FullTheatreProfileTests(unittest.TestCase):
                 "https://commons.wikimedia.org/wiki/File:"),venue["id"])
             self.assertTrue(venue.get("photo_credit"),venue["id"])
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"
-                 and v["id"] not in {"oa-vd-000101","oa-vd-000102","oa-vd-000103","oa-vd-000104"}]
+                 and v["id"] not in {"oa-vd-000101","oa-vd-000102","oa-vd-000103","oa-vd-000104","oa-vd-000105"}]
         self.assertEqual({v["name"] for v in without},
                          {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
