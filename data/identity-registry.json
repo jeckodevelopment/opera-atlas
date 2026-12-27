@@ -1059,6 +1059,12 @@
       "title": "L’ammalato immaginario",
       "composer": "Leonardo Vinci",
       "authority_url": "https://www.edizioniets.com/scheda.asp?n=9788846740724"
+    },
+    "napoli milionaria|nino rota": {
+      "id": "oa-w-000168",
+      "slug": "napoli-milionaria",
+      "title": "Napoli milionaria",
+      "composer": "Nino Rota"
     }
   },
   "venues": {
@@ -5335,6 +5341,31 @@
       "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
       "season": "2027",
       "route_slug": "la-traviata-2027"
+    },
+    "historical-2026-scala-la-traviata": {
+      "id": "oa-s-000450",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000006",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html",
+      "season": "2025-2026",
+      "route_slug": "la-traviata"
+    },
+    "historical-2026-palermo-le-convenienze": {
+      "id": "oa-s-000451",
+      "work_id": "oa-w-000083",
+      "venue_id": "oa-v-000009",
+      "slug": "le-convenienze-ed-inconvenienze-teatrali",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/",
+      "season": "2025-2026"
+    },
+    "historical-2026-bologna-napoli-milionaria": {
+      "id": "oa-s-000452",
+      "work_id": "oa-w-000168",
+      "venue_id": "oa-v-000019",
+      "slug": "napoli-milionaria",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -14746,6 +14777,138 @@
       "staging_id": "oa-s-000448",
       "original_date": "2027-02-06",
       "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx"
+    },
+    "historical-2026-scala-la-traviata|2026-09-19": {
+      "id": "oa-r-001631",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-09-19",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-09-23": {
+      "id": "oa-r-001632",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-09-23",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-09-26": {
+      "id": "oa-r-001633",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-09-26",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-09-28": {
+      "id": "oa-r-001634",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-09-28",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-09-30": {
+      "id": "oa-r-001635",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-09-30",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-02": {
+      "id": "oa-r-001636",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-02",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-03": {
+      "id": "oa-r-001637",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-03",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-06": {
+      "id": "oa-r-001638",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-06",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-08": {
+      "id": "oa-r-001639",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-08",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-10": {
+      "id": "oa-r-001640",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-10",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-12": {
+      "id": "oa-r-001641",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-12",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-scala-la-traviata|2026-10-15": {
+      "id": "oa-r-001642",
+      "staging_id": "oa-s-000450",
+      "original_date": "2026-10-15",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html"
+    },
+    "historical-2026-palermo-le-convenienze|2026-04-26": {
+      "id": "oa-r-001643",
+      "staging_id": "oa-s-000451",
+      "original_date": "2026-04-26",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/"
+    },
+    "historical-2026-palermo-le-convenienze|2026-04-28": {
+      "id": "oa-r-001644",
+      "staging_id": "oa-s-000451",
+      "original_date": "2026-04-28",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/"
+    },
+    "historical-2026-palermo-le-convenienze|2026-04-30": {
+      "id": "oa-r-001645",
+      "staging_id": "oa-s-000451",
+      "original_date": "2026-04-30",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/"
+    },
+    "historical-2026-palermo-le-convenienze|2026-05-02": {
+      "id": "oa-r-001646",
+      "staging_id": "oa-s-000451",
+      "original_date": "2026-05-02",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/"
+    },
+    "historical-2026-palermo-le-convenienze|2026-05-03": {
+      "id": "oa-r-001647",
+      "staging_id": "oa-s-000451",
+      "original_date": "2026-05-03",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/"
+    },
+    "historical-2026-bologna-napoli-milionaria|2026-06-12": {
+      "id": "oa-r-001648",
+      "staging_id": "oa-s-000452",
+      "original_date": "2026-06-12",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+    },
+    "historical-2026-bologna-napoli-milionaria|2026-06-13": {
+      "id": "oa-r-001649",
+      "staging_id": "oa-s-000452",
+      "original_date": "2026-06-13",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+    },
+    "historical-2026-bologna-napoli-milionaria|2026-06-14": {
+      "id": "oa-r-001650",
+      "staging_id": "oa-s-000452",
+      "original_date": "2026-06-14",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+    },
+    "historical-2026-bologna-napoli-milionaria|2026-06-16": {
+      "id": "oa-r-001651",
+      "staging_id": "oa-s-000452",
+      "original_date": "2026-06-16",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+    },
+    "historical-2026-bologna-napoli-milionaria|2026-06-17": {
+      "id": "oa-r-001652",
+      "staging_id": "oa-s-000452",
+      "original_date": "2026-06-17",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
     }
   },
   "reserved_works": {
