@@ -362,6 +362,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-napoli-san-carlo-nabucco:2026-01-18",
+      "starts_at": "2026-01-18T17:00:00+01:00",
+      "local_date": "2026-01-18",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro di San Carlo",
+      "municipality": "Napoli",
+      "region": "Campania",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+      ]
+    },
+    {
       "id": "curated:auto-97eff96f73c9d064:2026-01-20",
       "starts_at": "2026-01-20T20:00:00+01:00",
       "local_date": "2026-01-20",
@@ -521,6 +539,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatromassimobellini.it/eventi/aida-2026/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-napoli-san-carlo-nabucco:2026-01-22",
+      "starts_at": "2026-01-22T19:00:00+01:00",
+      "local_date": "2026-01-22",
+      "time_known": true,
+      "time_label": "19:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro di San Carlo",
+      "municipality": "Napoli",
+      "region": "Campania",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosancarlo.it/spettacoli/nabucco/"
       ]
     },
     {
@@ -812,6 +848,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-napoli-san-carlo-nabucco:2026-01-25",
+      "starts_at": "2026-01-25T17:00:00+01:00",
+      "local_date": "2026-01-25",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro di San Carlo",
+      "municipality": "Napoli",
+      "region": "Campania",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-catania-bellini-aida:2026-01-25",
       "starts_at": "2026-01-25T17:30:00+01:00",
       "local_date": "2026-01-25",
@@ -938,6 +992,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-napoli-san-carlo-nabucco:2026-01-28",
+      "starts_at": "2026-01-28T20:00:00+01:00",
+      "local_date": "2026-01-28",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro di San Carlo",
+      "municipality": "Napoli",
+      "region": "Campania",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-catania-bellini-aida:2026-01-28",
       "starts_at": "2026-01-28T20:30:00+01:00",
       "local_date": "2026-01-28",
@@ -1061,6 +1133,24 @@
       "longitude": null,
       "sources": [
         "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-napoli-san-carlo-nabucco:2026-01-31",
+      "starts_at": "2026-01-31T20:00:00+01:00",
+      "local_date": "2026-01-31",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro di San Carlo",
+      "municipality": "Napoli",
+      "region": "Campania",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrosancarlo.it/spettacoli/nabucco/"
       ]
     },
     {
@@ -6138,6 +6228,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-07-04",
+      "starts_at": "2026-07-04T21:15:00+02:00",
+      "local_date": "2026-07-04",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+      ]
+    },
+    {
       "id": "curated:auto-fecbb06d8dc649b6:2026-07-05",
       "starts_at": "2026-07-05T22:00:00+02:00",
       "local_date": "2026-07-05",
@@ -6207,6 +6315,24 @@
       "longitude": null,
       "sources": [
         "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/nabucco/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-07-12",
+      "starts_at": "2026-07-12T21:15:00+02:00",
+      "local_date": "2026-07-12",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
       ]
     },
     {
@@ -6372,6 +6498,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-07-18",
+      "starts_at": "2026-07-18T21:15:00+02:00",
+      "local_date": "2026-07-18",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-macerata-il-trovatore:2026-07-19",
       "starts_at": "2026-07-19T21:00:00+02:00",
       "local_date": "2026-07-19",
@@ -6477,6 +6621,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaseme.org/it/festival/2026"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-07-23",
+      "starts_at": "2026-07-23T21:15:00+02:00",
+      "local_date": "2026-07-23",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
       ]
     },
     {
@@ -6930,6 +7092,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-08-01",
+      "starts_at": "2026-08-01T21:00:00+02:00",
+      "local_date": "2026-08-01",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-torre-del-lago-puccini-turandot:2026-08-01",
       "starts_at": "2026-08-01T21:15:00+02:00",
       "local_date": "2026-08-01",
@@ -7089,6 +7269,24 @@
       "longitude": null,
       "sources": [
         "https://www.sferisterio.it/macerata-opera-festival/il-barbiere-di-siviglia-2026"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-08-08",
+      "starts_at": "2026-08-08T21:00:00+02:00",
+      "local_date": "2026-08-08",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
       ]
     },
     {
@@ -7398,6 +7596,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-08-20",
+      "starts_at": "2026-08-20T21:00:00+02:00",
+      "local_date": "2026-08-20",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+      ]
+    },
+    {
       "id": "curated:auto-4d1f34e8ade7fc6e:2026-08-20",
       "starts_at": "2026-08-20T21:30:00+02:00",
       "local_date": "2026-08-20",
@@ -7524,6 +7740,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-08-28",
+      "starts_at": "2026-08-28T21:00:00+02:00",
+      "local_date": "2026-08-28",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-torre-del-lago-puccini-la-boheme:2026-08-28",
       "starts_at": "2026-08-28T21:15:00+02:00",
       "local_date": "2026-08-28",
@@ -7611,6 +7845,24 @@
       "longitude": null,
       "sources": [
         "https://www.comune.viareggio.lu.it/eventi/CLT-Puccini-Festival-2031.html"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-verona-arena-di-verona-nabucco:2026-09-09",
+      "starts_at": "2026-09-09T21:00:00+02:00",
+      "local_date": "2026-09-09",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Arena di Verona",
+      "municipality": "Verona",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
       ]
     },
     {
