@@ -12,17 +12,17 @@ class ItinerantProductionTests(unittest.TestCase):
         registry=json.loads((ROOT/"data/identity-registry.json").read_text())
         f,r,added,count=promote(facts,registry,today=date(2026,11,26),allocate=next_id)
         key="roma-operacamion-barbiere-2026"
-        self.assertIn((added,count),((1,15),(0,0)))
+        self.assertIn((added,count),((1,16),(0,0)))
         self.assertEqual(registry["venues"],r["venues"])
         staging=r["stagings"][key]
         graph=assemble(f,r)
         stage=next(s for s in graph["stagings"] if s["id"]==staging["id"])
         self.assertEqual(stage["project_name"],"OperaCamion")
         shows=[s for s in graph["performances"] if s["staging_id"]==staging["id"]]
-        self.assertEqual(len(shows),15)
+        self.assertEqual(len(shows),16)
         self.assertEqual({s["actual_location"]["municipality"] for s in shows},{"Roma","Bracciano","Valmontone"})
-        self.assertNotIn("2026-05-31",{s["local_date"] for s in shows})
-        self.assertEqual(len({s["id"] for s in shows}),15)
+        self.assertIn("2026-05-31",{s["local_date"] for s in shows})
+        self.assertEqual(len({s["id"] for s in shows}),16)
         self.assertTrue(all(s["actual_location"]["source_url"] in s["sources"] for s in shows))
         self.assertEqual(promote(f,r,today=date(2026,11,26),allocate=next_id),(f,r,0,0))
         changed=copy.deepcopy(next(p for p in f["productions"] if p["key"]==key))

@@ -16,6 +16,10 @@
         "performance_format": "itinerante",
         "dates": [
           [
+            "2026-05-31",
+            "21:15"
+          ],
+          [
             "2026-06-03",
             "21:15"
           ],
@@ -77,6 +81,12 @@
           ]
         ],
         "performance_locations": {
+          "2026-05-31": {
+            "venue": "Magazzini del Teatro dell’Opera, via dei Larici 4, Quarticciolo",
+            "municipality": "Roma",
+            "region": "Lazio",
+            "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/"
+          },
           "2026-06-03": {
             "venue": "Cortile parrocchiale del Corpus Domini, Massimina",
             "municipality": "Roma",
