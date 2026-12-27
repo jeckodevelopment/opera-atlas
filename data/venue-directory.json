@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-20",
+  "reviewed_on": "2026-12-27",
   "notes": "Anagrafica di sedi fisiche indipendente dagli spettacoli. Lo stato di acquisizione del calendario è distinto dalla presenza di prossime date. Le fonti ufficiali e le foto sono tracciate separatamente.",
   "venues": [
     {
@@ -2079,6 +2079,29 @@
       "photo_license": "CC BY-SA 4.0",
       "photo_alt": "Facciata del Palazzo della Fraternita dei Laici ad Arezzo, sede della Casa della Musica",
       "photo_file": "Palazzo della Fraternita dei Laici, Arezzo.jpg"
+    },
+    {
+      "id": "oa-vd-000105",
+      "name": "Teatro Valentino Garavani",
+      "city": "Voghera",
+      "region": "Lombardia",
+      "slug": "teatro-valentino-garavani",
+      "city_slug": "voghera",
+      "website": "https://www.teatrovalentinogaravani.it/",
+      "source_url": "https://www.comune.voghera.pv.it/it/vivere/teatro-sociale-2461",
+      "description": "Nel centro di Voghera, il Teatro Valentino Garavani, già Teatro Sociale, ospita la programmazione della Fondazione Teatro Sociale, con opera, musica, prosa e danza.",
+      "canonical_venue_id": "oa-v-000104",
+      "profile_key": "Voghera|Teatro Valentino Garavani",
+      "monitoring_status": "programma_censito",
+      "calendar_status": "acquired",
+      "address": "Via Emilia 75, 27058 Voghera PV",
+      "history": "Progettato nel 1836 da Giacomo Moraglia, il teatro fu costruito tra il 1842 e il 1845 sotto la supervisione di Gioacchino Dell’Isola del Borghetto. Inaugurato il 18 aprile 1845 con I Lombardi alla prima crociata di Giuseppe Verdi, conserva una sala con tre ordini di palchi. Nel 2025, dopo un importante restauro, è stato intitolato a Valentino Garavani; oggi è gestito dalla Fondazione Teatro Sociale di Voghera.",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Teatro_Voghera.JPG",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Voghera.JPG",
+      "photo_credit": "Daniele Mancin / Wikimedia Commons",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_alt": "Facciata del Teatro Sociale di Voghera, oggi Teatro Valentino Garavani",
+      "photo_status": "verified"
     }
   ],
   "related_organizations": [
