@@ -359,6 +359,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
       "ascoli piceno|Teatro Ventidio Basso": ["473AscoliPTeatroVentidioBasso.JPG", "eb9d5614d257f7d1c50464a5e3fca0ccd533656b4d1d10ca110d7720f6556302"],
       "fermo|Teatro dell’Aquila": ["Fermo - Teatro dell'Aquila.JPG", "acdf14c4cdbed6f039ca7bd0dd2edd8527179f6ebe13e986cfd10013f82be8cc"],
       "fano|Teatro della Fortuna": ["Teatro della Fortuna (78581).jpg", "db2497dbafbcd957c0f338fa294d23be763c53d110006a8ecaff5d88b29490eb"],
+      "voghera|Teatro Valentino Garavani": ["Teatro Voghera.JPG", "cd51b7bd5eb3ea681568bf96fe3f0611fe1611413b431fa6b32d02793b1500b4"],
     }[city+"|"+title];
     if(reviewedCommons && verified===reviewedCommons[0] &&
        event?.photo_source_url && event?.photo_credit){
