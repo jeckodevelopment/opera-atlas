@@ -70,9 +70,11 @@ class VenueMonthMatrixTests(unittest.TestCase):
             {"zero_published_acquired_calendar","zero_published_with_official_opera_leads"}
             for x in acquired))
         self.assertFalse(any(x["venue"]=="Arena di Verona" for x in acquired))
-        bologna=next(x for x in zero if x["venue"]=="Teatro Comunale di Bologna")
+        bologna=next(x for x in priorities if x["venue"]=="Teatro Comunale di Bologna")
         self.assertGreater(bologna["historical_source_seed_count"],0)
+        self.assertEqual(5,bologna["published_2026_showtimes"])
         self.assertFalse(bologna["missing_recite_certified"])
+        self.assertNotIn(bologna,zero)
 
     def test_primary_source_leads_are_never_auto_published(self):
         r=self.report
