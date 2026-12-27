@@ -5368,6 +5368,28 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000074"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000168",
+      "image": {
+        "alt": "Ritratto di Nino Rota",
+        "author": "Agence de presse Meurisse",
+        "credit": "Agence de presse Meurisse — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota_1923.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nino_Rota_1923.jpg"
+      },
+      "subtitle": "Nino Rota",
+      "title": "Napoli milionaria",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/napoli-milionaria/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -12900,6 +12922,57 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000450",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro alla Scala",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/milano/teatro-alla-scala/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000451",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Massimo",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "type": "production",
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000074"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000452",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "Napoli milionaria",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/napoli-milionaria/",
+      "work_ids": [
+        "oa-w-000168"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14044,5 +14117,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "54492a65f0e129ee1507e50db3faacd7e26c3248"
+  "source_revision": "9b242ac3294bf8b38498f0dc160f8f77f889924b"
 }
