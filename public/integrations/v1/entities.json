@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-26",
+  "catalog_reviewed_on": "2026-12-27",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -12883,6 +12883,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000449",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Valentino Garavani",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/voghera/teatro-valentino-garavani/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -13985,6 +14002,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000104",
+      "image": null,
+      "subtitle": "Voghera",
+      "title": "Teatro Valentino Garavani",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/voghera/teatro-valentino-garavani/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14016,5 +14044,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "3f432412e8deed589e4543b40d67e4e4b6d67b25"
+  "source_revision": "a7d3a3a1914d542af9ffb2ddf7783499426d9e18"
 }
