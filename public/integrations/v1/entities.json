@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-27",
+  "catalog_reviewed_on": "2026-12-28",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -14117,5 +14117,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "9b242ac3294bf8b38498f0dc160f8f77f889924b"
+  "source_revision": "27ce6e776726ffd719f17be556c31b3a54c2260b"
 }
