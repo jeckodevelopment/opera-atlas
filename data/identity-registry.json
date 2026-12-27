@@ -1062,6 +1062,14 @@
     }
   },
   "venues": {
+    "Voghera|Teatro Valentino Garavani": {
+      "id": "oa-v-000104",
+      "slug": "teatro-valentino-garavani",
+      "city_slug": "voghera",
+      "name": "Teatro Valentino Garavani",
+      "city": "Voghera",
+      "region": "Lombardia"
+    },
     "Rho|Teatro Civico Roberto de Silva": {
       "id": "oa-v-000084",
       "name": "Teatro Civico Roberto de Silva",
@@ -1865,6 +1873,14 @@
     }
   },
   "stagings": {
+    "reviewed-2026-voghera-la-traviata": {
+      "id": "oa-s-000449",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000104",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatrovalentinogaravani.it/evento/la-traviata/",
+      "season": "2026"
+    },
     "rho-2026-boheme": {
       "id": "oa-s-000412",
       "work_id": "oa-w-000024",
@@ -5322,6 +5338,12 @@
     }
   },
   "performances": {
+    "reviewed-2026-voghera-la-traviata|2026-12-30": {
+      "id": "oa-r-001630",
+      "staging_id": "oa-s-000449",
+      "original_date": "2026-12-30",
+      "source_url": "https://www.teatrovalentinogaravani.it/evento/la-traviata/"
+    },
     "rho-2026-boheme|2026-11-28": {
       "id": "oa-r-001578",
       "staging_id": "oa-s-000412",
