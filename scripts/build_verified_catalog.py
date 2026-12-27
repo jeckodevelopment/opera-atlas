@@ -1220,6 +1220,13 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
         "source_url": "https://santacecilia.it/concerto/siegfried-harding/",
         "dates": [["2026-10-21","18:00"],["2026-10-24","15:00"],["2026-10-27","18:00"]],
     }
+    reconciled_2026["reviewed-2026-voghera-la-traviata"] = {
+        "title": "La traviata", "composer": "Giuseppe Verdi",
+        "venue": "Teatro Valentino Garavani",
+        "municipality": "Voghera", "region": "Lombardia",
+        "source_url": "https://www.teatrovalentinogaravani.it/evento/la-traviata/",
+        "dates": [["2026-12-30", "20:30"]],
+    }
     reconciled_urls = {row["source_url"] for row in reconciled_2026.values()}
     permitted.update(reconciled_urls)
     reviewed_2027 = reviewed_2027_reconciliation()
