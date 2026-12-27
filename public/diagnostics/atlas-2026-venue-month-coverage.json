@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "generated_at": "2026-12-27T23:16:49+00:00",
+  "generated_at": "2026-12-27T23:35:16+00:00",
   "read_only": true,
   "catalog_updated": false,
   "venue_count": 104,
@@ -10,8 +10,8 @@
   "complete_venue_months": 0,
   "complete_annual_venues": 0,
   "status_counts": {
-    "coverage_not_established": 1040,
-    "published_dates_not_exhaustively_verified": 208
+    "coverage_not_established": 1036,
+    "published_dates_not_exhaustively_verified": 212
   },
   "zero_published_venue_count": 8,
   "zero_published_by_calendar_status": {
@@ -918,8 +918,8 @@
       "region": "Veneto",
       "calendar_status": "acquired",
       "monitoring_status": "programma_censito",
-      "published_2026_showtimes": 3,
-      "published_months": 1,
+      "published_2026_showtimes": 12,
+      "published_months": 4,
       "official_verified_opera_lead_count": 3,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -1365,8 +1365,8 @@
       "region": "Campania",
       "calendar_status": "not_acquired",
       "monitoring_status": "anagrafica_censita",
-      "published_2026_showtimes": 7,
-      "published_months": 1,
+      "published_2026_showtimes": 12,
+      "published_months": 2,
       "official_verified_opera_lead_count": 0,
       "official_unpublished_opera_lead_count": 0,
       "official_opera_lead_review_required": false,
@@ -3108,7 +3108,7 @@
     }
   ],
   "official_lead_venues_with_zero_published": 0,
-  "published_2026_showtimes": 745,
+  "published_2026_showtimes": 759,
   "observed_2026_opera_showtimes": 142,
   "unmatched_source_showtimes": 0,
   "h1_scope_review": [
@@ -4905,7 +4905,7 @@
       "city": "Verona",
       "region": "Veneto",
       "month": "2026-07",
-      "published_showtimes": 0,
+      "published_showtimes": 4,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -4915,7 +4915,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-v-000007",
@@ -4923,7 +4923,7 @@
       "city": "Verona",
       "region": "Veneto",
       "month": "2026-08",
-      "published_showtimes": 0,
+      "published_showtimes": 4,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -4933,7 +4933,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-v-000007",
@@ -4941,7 +4941,7 @@
       "city": "Verona",
       "region": "Veneto",
       "month": "2026-09",
-      "published_showtimes": 0,
+      "published_showtimes": 1,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -4951,7 +4951,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-v-000007",
@@ -12249,7 +12249,7 @@
       "city": "Napoli",
       "region": "Campania",
       "month": "2026-01",
-      "published_showtimes": 0,
+      "published_showtimes": 5,
       "source_observed_opera_showtimes": 0,
       "observed_already_published": 0,
       "observed_not_in_publication": 0,
@@ -12259,7 +12259,7 @@
       "historical_sources_checked": [],
       "source_exhaustiveness_verified": false,
       "complete_month_verified": false,
-      "status": "coverage_not_established"
+      "status": "published_dates_not_exhaustively_verified"
     },
     {
       "venue_id": "oa-vd-000041",
