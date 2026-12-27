@@ -5366,6 +5366,15 @@
       "slug": "napoli-milionaria",
       "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
       "season": "2026"
+    },
+    "historical-2026-napoli-san-carlo-nabucco": {
+      "id": "oa-s-000453",
+      "work_id": "oa-w-000025",
+      "venue_id": "oa-v-000060",
+      "slug": "nabucco",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/",
+      "season": "2025-2026",
+      "route_slug": "nabucco-2026"
     }
   },
   "performances": {
@@ -14915,6 +14924,90 @@
       "staging_id": "oa-s-000370",
       "original_date": "2026-05-31",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/"
+    },
+    "historical-2026-napoli-san-carlo-nabucco|2026-01-18": {
+      "id": "oa-r-001654",
+      "staging_id": "oa-s-000453",
+      "original_date": "2026-01-18",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+    },
+    "historical-2026-napoli-san-carlo-nabucco|2026-01-22": {
+      "id": "oa-r-001655",
+      "staging_id": "oa-s-000453",
+      "original_date": "2026-01-22",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+    },
+    "historical-2026-napoli-san-carlo-nabucco|2026-01-25": {
+      "id": "oa-r-001656",
+      "staging_id": "oa-s-000453",
+      "original_date": "2026-01-25",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+    },
+    "historical-2026-napoli-san-carlo-nabucco|2026-01-28": {
+      "id": "oa-r-001657",
+      "staging_id": "oa-s-000453",
+      "original_date": "2026-01-28",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+    },
+    "historical-2026-napoli-san-carlo-nabucco|2026-01-31": {
+      "id": "oa-r-001658",
+      "staging_id": "oa-s-000453",
+      "original_date": "2026-01-31",
+      "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-07-04": {
+      "id": "oa-r-001659",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-07-04",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-07-12": {
+      "id": "oa-r-001660",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-07-12",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-07-18": {
+      "id": "oa-r-001661",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-07-18",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-07-23": {
+      "id": "oa-r-001662",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-07-23",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-08-01": {
+      "id": "oa-r-001663",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-08-01",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-08-08": {
+      "id": "oa-r-001664",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-08-08",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-08-20": {
+      "id": "oa-r-001665",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-08-20",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-08-28": {
+      "id": "oa-r-001666",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-08-28",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-verona-arena-di-verona-nabucco|2026-09-09": {
+      "id": "oa-r-001667",
+      "staging_id": "oa-s-000325",
+      "original_date": "2026-09-09",
+      "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
     }
   },
   "reserved_works": {
