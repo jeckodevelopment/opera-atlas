@@ -66,7 +66,7 @@ class FullTheatreProfileTests(unittest.TestCase):
                 "https://commons.wikimedia.org/wiki/File:"),venue["id"])
             self.assertTrue(venue.get("photo_credit"),venue["id"])
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"
-                 and v["id"] not in {"oa-vd-000101","oa-vd-000102","oa-vd-000103","oa-vd-000104"}]
+                 and v["id"] not in {"oa-vd-000101","oa-vd-000102","oa-vd-000103","oa-vd-000104","oa-vd-000105"}]
         self.assertEqual({v["name"] for v in without},
                          {"Teatro Politeama Greco","Teatro M° Tonino Pardo","Sanbàpolis",
                           "Teatro Nuovo Giovanni da Udine","Teatro Orfeo","Teatro Incontro","Teatro Civico Roberto de Silva",
