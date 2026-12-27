@@ -154,18 +154,9 @@ def approved_historical_h1() -> dict[str, dict]:
                     or record.get("composer") != pisa_composer
                     or sorted(record.get("dates",[])) != sorted(map(list,pisa_dates))):
                 raise ValueError("unverified Pisa 2026 H1 production or showtimes")
-        palermo = (parsed.hostname == "www.teatromassimo.it"
-                  and parsed.path == "/event/le-convenienze-e-inconvenienze-teatrali/"
-                  and record.get("city") == "Palermo"
-                  and record.get("venue") == "Teatro Massimo")
-        bologna = (parsed.hostname == "www.tcbo.it"
-                   and parsed.path == "/eventi/opera-2026-napoli-milionaria/"
-                   and record.get("city") == "Bologna"
-                   and record.get("venue") == "Teatro Comunale di Bologna"
-                   and record.get("source_venue") == "Comunale Nouveau (sede temporanea)")
         if (parsed.scheme != "https" or parsed.query or parsed.fragment
                 or parsed.port is not None or parsed.username or parsed.password
-                or not (scala or fenice or regio or pisa or palermo or bologna) or url in result):
+                or not (scala or fenice or regio or pisa) or url in result):
             raise ValueError("unapproved historical opera source")
         title, original, composer = (record.get(k) for k in
                                      ("canonical_title", "official_source_title", "composer"))
@@ -181,11 +172,8 @@ def approved_historical_h1() -> dict[str, dict]:
         }
         if (title != original and
                 (title, original, composer) not in exact_ring_aliases
-                and (title, original, composer) not in {
-                    ("Nabucco", "Nabucodonosor", "Giuseppe Verdi"),
-                    ("Le convenienze ed inconvenienze teatrali",
-                     "Le convenienze e inconvenienze teatrali",
-                     "Gaetano Donizetti")}):
+                and (title, original, composer) !=
+                ("Nabucco", "Nabucodonosor", "Giuseppe Verdi")):
             raise ValueError("unapproved historical work alias")
         dates = record.get("dates")
         if not isinstance(dates,list) or not dates or len(dates)>40:
@@ -195,7 +183,7 @@ def approved_historical_h1() -> dict[str, dict]:
             if not isinstance(row,list) or len(row)!=2:
                 raise ValueError("invalid historical date/time")
             day,hour=row
-            if (not isinstance(day,str) or not ("2026-01-01" <= day <= "2026-12-31")
+            if (not isinstance(day,str) or not ("2026-01-01" <= day <= "2026-06-30")
                     or date.fromisoformat(day).isoformat()!=day
                     or not isinstance(hour,str)
                     or datetime.strptime(hour,"%H:%M").strftime("%H:%M")!=hour
@@ -253,23 +241,60 @@ def approved_historical_h1() -> dict[str, dict]:
             verified = [[x["date"], x["time"]] for x in evidence[0]["dates"] + previews]
             if sorted(verified) != sorted(dates):
                 raise ValueError("Torino date/time differs from reviewed official evidence")
-        if palermo and (title != "Le convenienze ed inconvenienze teatrali"
-                        or original != "Le convenienze e inconvenienze teatrali"
-                        or composer != "Gaetano Donizetti"
-                        or sorted(dates) != sorted([
-                            ["2026-04-26","20:00"],["2026-04-28","18:30"],
-                            ["2026-04-30","18:30"],["2026-05-02","18:30"],
-                            ["2026-05-03","17:30"]])):
-            raise ValueError("unverified Palermo historical production")
-        if bologna and (title != "Napoli milionaria"
-                        or original != "Napoli milionaria"
-                        or composer != "Nino Rota"
-                        or sorted(dates) != sorted([
-                            ["2026-06-12","20:00"],["2026-06-13","18:00"],
-                            ["2026-06-14","16:00"],["2026-06-16","18:00"],
-                            ["2026-06-17","20:00"]])):
-            raise ValueError("unverified Bologna temporary-venue production")
         result[url]=record
+    return result
+
+
+HISTORICAL_RETROSPECTIVE_APPROVAL = ROOT / "data" / "approved-2026-retrospective-opera-recitals.json"
+
+
+def approved_historical_reconciliation() -> dict[str, dict]:
+    """Exact source-scoped records from the one-off 2026 retrospective audit."""
+    document=json.loads(HISTORICAL_RETROSPECTIVE_APPROVAL.read_text(encoding="utf-8"))
+    if (document.get("schema_version") != 1 or document.get("year") != 2026
+            or not isinstance(document.get("records"),list)):
+        raise ValueError("invalid retrospective historical approval")
+    expected = {
+        "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html": (
+            "Milano","Teatro alla Scala","La traviata","La traviata","Giuseppe Verdi",
+            [["2026-09-19","20:00"],["2026-09-23","20:00"],["2026-09-26","20:00"],
+             ["2026-09-28","20:00"],["2026-09-30","20:00"],["2026-10-02","20:00"],
+             ["2026-10-03","20:00"],["2026-10-06","20:00"],["2026-10-08","20:00"],
+             ["2026-10-10","20:00"],["2026-10-12","20:00"],["2026-10-15","20:00"]]),
+        "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/": (
+            "Palermo","Teatro Massimo","Le convenienze ed inconvenienze teatrali",
+            "Le convenienze e inconvenienze teatrali","Gaetano Donizetti",
+            [["2026-04-26","20:00"],["2026-04-28","18:30"],["2026-04-30","18:30"],
+             ["2026-05-02","18:30"],["2026-05-03","17:30"]]),
+        "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/": (
+            "Bologna","Teatro Comunale di Bologna","Napoli milionaria","Napoli milionaria",
+            "Nino Rota",[["2026-06-12","20:00"],["2026-06-13","18:00"],
+                         ["2026-06-14","16:00"],["2026-06-16","18:00"],
+                         ["2026-06-17","20:00"]]),
+    }
+    records=document["records"]
+    if len(records)!=len(expected):
+        raise ValueError("retrospective approval must contain exactly three productions")
+    result={}
+    for record in records:
+        url=record.get("source_url")
+        if url not in expected or url in result:
+            raise ValueError("unreviewed or duplicate retrospective source")
+        city,venue,title,official,composer,dates=expected[url]
+        parsed=urlsplit(url)
+        if (parsed.scheme!="https" or parsed.query or parsed.fragment
+                or parsed.port is not None or parsed.username or parsed.password
+                or record.get("city")!=city or record.get("venue")!=venue
+                or record.get("canonical_title")!=title
+                or record.get("official_source_title")!=official
+                or record.get("composer")!=composer
+                or sorted(record.get("dates",[]))!=sorted(dates)):
+            raise ValueError("retrospective approval differs from exact reviewed facts")
+        if url.endswith("/napoli-milionaria/") and record.get("source_venue")!="Comunale Nouveau (sede temporanea)":
+            raise ValueError("Bologna physical temporary venue must remain documented")
+        result[url]=record
+    if set(result)!=set(expected):
+        raise ValueError("missing retrospective source approval")
     return result
 
 
@@ -410,6 +435,7 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     # already-persisted approved URLs: after a successful import tests rebuild
     # the expanded canonical catalog, not the original static launch seed.
     historical_approved = approved_historical_h1()
+    historical_approved.update(approved_historical_reconciliation())
     milano_document = json.loads((ROOT / "data/reviewed-milano-opera.json").read_text(encoding="utf-8"))
     if milano_document.get("schema_version") != 1:
         raise ValueError("invalid reviewed Milan programme")
