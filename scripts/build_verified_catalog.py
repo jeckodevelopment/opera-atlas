@@ -1278,7 +1278,7 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
         "title": "Nabucco", "composer": "Giuseppe Verdi",
         "venue": "Arena di Verona",
         "municipality": "Verona", "region": "Veneto",
-        "source_url": "https://www.arena.it/en/magazine/news/debutto-stagionale-per-il-visionario-spettacolo-firmato-da-stefano-poda-nabucco-e-atomico-in-arena-dal-26-giugno/",
+        "source_url": "https://www.arena.it/en/arena-verona-opera-festival/2026/nabucco/",
         "dates": [["2026-06-26","21:15"],["2026-07-04","21:15"],["2026-07-12","21:15"],["2026-07-18","21:15"],["2026-07-23","21:15"],["2026-08-01","21:00"],["2026-08-08","21:00"],["2026-08-20","21:00"],["2026-08-28","21:00"],["2026-09-09","21:00"]],
     }
     # Santa Cecilia's official scenic Siegfried, with the three public
