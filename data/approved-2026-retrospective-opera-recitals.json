@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "scope": "One-off 2026 retrospective reconciliation; exact first-party source, identity, venue and public showtimes.",
+  "records": [
+    {
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Milano",
+      "venue": "Teatro alla Scala",
+      "dates": [
+        [
+          "2026-09-19",
+          "20:00"
+        ],
+        [
+          "2026-09-23",
+          "20:00"
+        ],
+        [
+          "2026-09-26",
+          "20:00"
+        ],
+        [
+          "2026-09-28",
+          "20:00"
+        ],
+        [
+          "2026-09-30",
+          "20:00"
+        ],
+        [
+          "2026-10-02",
+          "20:00"
+        ],
+        [
+          "2026-10-03",
+          "20:00"
+        ],
+        [
+          "2026-10-06",
+          "20:00"
+        ],
+        [
+          "2026-10-08",
+          "20:00"
+        ],
+        [
+          "2026-10-10",
+          "20:00"
+        ],
+        [
+          "2026-10-12",
+          "20:00"
+        ],
+        [
+          "2026-10-15",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/",
+      "official_source_title": "Le convenienze e inconvenienze teatrali",
+      "canonical_title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "city": "Palermo",
+      "venue": "Teatro Massimo",
+      "dates": [
+        [
+          "2026-04-26",
+          "20:00"
+        ],
+        [
+          "2026-04-28",
+          "18:30"
+        ],
+        [
+          "2026-04-30",
+          "18:30"
+        ],
+        [
+          "2026-05-02",
+          "18:30"
+        ],
+        [
+          "2026-05-03",
+          "17:30"
+        ]
+      ]
+    },
+    {
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+      "official_source_title": "Napoli milionaria",
+      "canonical_title": "Napoli milionaria",
+      "composer": "Nino Rota",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "source_venue": "Comunale Nouveau (sede temporanea)",
+      "dates": [
+        [
+          "2026-06-12",
+          "20:00"
+        ],
+        [
+          "2026-06-13",
+          "18:00"
+        ],
+        [
+          "2026-06-14",
+          "16:00"
+        ],
+        [
+          "2026-06-16",
+          "18:00"
+        ],
+        [
+          "2026-06-17",
+          "20:00"
+        ]
+      ]
+    }
+  ]
+}

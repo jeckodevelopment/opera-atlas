@@ -1588,6 +1588,15 @@
         "https://www.edizioniets.com/scheda.asp?n=9788846740724",
         "https://corago.unibo.it/evento/0000360055"
       ]
+    },
+    "napoli-milionaria": {
+      "librettist": "Eduardo De Filippo",
+      "premiere_year": 1977,
+      "premiere_venue": "Festival dei Due Mondi",
+      "premiere_city": "Spoleto",
+      "sources": [
+        "https://www.teche.rai.it/2019/01/napoli-milionaria/"
+      ]
     }
   },
   "works_by_id": {

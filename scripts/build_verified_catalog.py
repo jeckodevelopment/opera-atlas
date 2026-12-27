@@ -245,6 +245,59 @@ def approved_historical_h1() -> dict[str, dict]:
     return result
 
 
+HISTORICAL_RETROSPECTIVE_APPROVAL = ROOT / "data" / "approved-2026-retrospective-opera-recitals.json"
+
+
+def approved_historical_reconciliation() -> dict[str, dict]:
+    """Exact source-scoped records from the one-off 2026 retrospective audit."""
+    document=json.loads(HISTORICAL_RETROSPECTIVE_APPROVAL.read_text(encoding="utf-8"))
+    if (document.get("schema_version") != 1 or document.get("year") != 2026
+            or not isinstance(document.get("records"),list)):
+        raise ValueError("invalid retrospective historical approval")
+    expected = {
+        "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html": (
+            "Milano","Teatro alla Scala","La traviata","La traviata","Giuseppe Verdi",
+            [["2026-09-19","20:00"],["2026-09-23","20:00"],["2026-09-26","20:00"],
+             ["2026-09-28","20:00"],["2026-09-30","20:00"],["2026-10-02","20:00"],
+             ["2026-10-03","20:00"],["2026-10-06","20:00"],["2026-10-08","20:00"],
+             ["2026-10-10","20:00"],["2026-10-12","20:00"],["2026-10-15","20:00"]]),
+        "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/": (
+            "Palermo","Teatro Massimo","Le convenienze ed inconvenienze teatrali",
+            "Le convenienze e inconvenienze teatrali","Gaetano Donizetti",
+            [["2026-04-26","20:00"],["2026-04-28","18:30"],["2026-04-30","18:30"],
+             ["2026-05-02","18:30"],["2026-05-03","17:30"]]),
+        "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/": (
+            "Bologna","Teatro Comunale di Bologna","Napoli milionaria","Napoli milionaria",
+            "Nino Rota",[["2026-06-12","20:00"],["2026-06-13","18:00"],
+                         ["2026-06-14","16:00"],["2026-06-16","18:00"],
+                         ["2026-06-17","20:00"]]),
+    }
+    records=document["records"]
+    if len(records)!=len(expected):
+        raise ValueError("retrospective approval must contain exactly three productions")
+    result={}
+    for record in records:
+        url=record.get("source_url")
+        if url not in expected or url in result:
+            raise ValueError("unreviewed or duplicate retrospective source")
+        city,venue,title,official,composer,dates=expected[url]
+        parsed=urlsplit(url)
+        if (parsed.scheme!="https" or parsed.query or parsed.fragment
+                or parsed.port is not None or parsed.username or parsed.password
+                or record.get("city")!=city or record.get("venue")!=venue
+                or record.get("canonical_title")!=title
+                or record.get("official_source_title")!=official
+                or record.get("composer")!=composer
+                or sorted(record.get("dates",[]))!=sorted(dates)):
+            raise ValueError("retrospective approval differs from exact reviewed facts")
+        if url.endswith("/napoli-milionaria/") and record.get("source_venue")!="Comunale Nouveau (sede temporanea)":
+            raise ValueError("Bologna physical temporary venue must remain documented")
+        result[url]=record
+    if set(result)!=set(expected):
+        raise ValueError("missing retrospective source approval")
+    return result
+
+
 AUTO_SOURCE_URLS = ROOT / "data" / "auto-source-urls.json"
 
 def validate_auto_sources(urls: list[str]) -> set[str]:
@@ -382,6 +435,7 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     # already-persisted approved URLs: after a successful import tests rebuild
     # the expanded canonical catalog, not the original static launch seed.
     historical_approved = approved_historical_h1()
+    historical_approved.update(approved_historical_reconciliation())
     milano_document = json.loads((ROOT / "data/reviewed-milano-opera.json").read_text(encoding="utf-8"))
     if milano_document.get("schema_version") != 1:
         raise ValueError("invalid reviewed Milan programme")

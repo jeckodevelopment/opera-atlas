@@ -2,7 +2,7 @@
 import copy
 import json
 import unittest
-from scripts.build_verified_catalog import MANIFEST, approved_historical_h1, build
+from scripts.build_verified_catalog import MANIFEST, approved_historical_h1, approved_historical_reconciliation, build
 from scripts.publish_catalog_v2 import REGISTRY, assemble
 
 
@@ -26,6 +26,20 @@ class HistoricalH1PublicationTests(unittest.TestCase):
         self.assertEqual(130,len({p["id"] for p in published}))
         self.assertTrue(all(p["time_known"] and p["starts_at"]
                             for p in published))
+
+    def test_exact_retrospective_2026_sources_and_showtimes(self):
+        approved=approved_historical_reconciliation()
+        self.assertEqual(3,len(approved))
+        self.assertEqual(22,sum(len(x["dates"]) for x in approved.values()))
+        records=[p for p in self.manifest["productions"] if p["source_url"] in approved]
+        self.assertEqual(3,len(records))
+        published=[p for p in assemble(self.manifest,self.registry)["performances"]
+                   if p["source_url"] in approved]
+        self.assertEqual(22,len(published))
+        bologna=next(x for x in approved.values() if x["city"]=="Bologna")
+        self.assertEqual("Comunale Nouveau (sede temporanea)",bologna["source_venue"])
+        self.assertEqual("Teatro Comunale di Bologna",next(
+            p["venue"] for p in records if p["source_url"]==bologna["source_url"]))
 
     def test_reject_changed_venue_title_or_time(self):
         for field,replacement in (("title","La traviata"),("venue","Teatro Inventato")):

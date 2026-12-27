@@ -10988,6 +10988,127 @@
           "20:30"
         ]
       ]
+    },
+    {
+      "key": "historical-2026-scala-la-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro alla Scala",
+      "municipality": "Milano",
+      "region": "Lombardia",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2025-2026/opera/la-traviata.html",
+      "dates": [
+        [
+          "2026-09-19",
+          "20:00"
+        ],
+        [
+          "2026-09-23",
+          "20:00"
+        ],
+        [
+          "2026-09-26",
+          "20:00"
+        ],
+        [
+          "2026-09-28",
+          "20:00"
+        ],
+        [
+          "2026-09-30",
+          "20:00"
+        ],
+        [
+          "2026-10-02",
+          "20:00"
+        ],
+        [
+          "2026-10-03",
+          "20:00"
+        ],
+        [
+          "2026-10-06",
+          "20:00"
+        ],
+        [
+          "2026-10-08",
+          "20:00"
+        ],
+        [
+          "2026-10-10",
+          "20:00"
+        ],
+        [
+          "2026-10-12",
+          "20:00"
+        ],
+        [
+          "2026-10-15",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-palermo-le-convenienze",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "source_url": "https://www.teatromassimo.it/event/le-convenienze-e-inconvenienze-teatrali/",
+      "dates": [
+        [
+          "2026-04-26",
+          "20:00"
+        ],
+        [
+          "2026-04-28",
+          "18:30"
+        ],
+        [
+          "2026-04-30",
+          "18:30"
+        ],
+        [
+          "2026-05-02",
+          "18:30"
+        ],
+        [
+          "2026-05-03",
+          "17:30"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-bologna-napoli-milionaria",
+      "title": "Napoli milionaria",
+      "composer": "Nino Rota",
+      "venue": "Teatro Comunale di Bologna",
+      "municipality": "Bologna",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+      "dates": [
+        [
+          "2026-06-12",
+          "20:00"
+        ],
+        [
+          "2026-06-13",
+          "18:00"
+        ],
+        [
+          "2026-06-14",
+          "16:00"
+        ],
+        [
+          "2026-06-16",
+          "18:00"
+        ],
+        [
+          "2026-06-17",
+          "20:00"
+        ]
+      ]
     }
   ]
 }
