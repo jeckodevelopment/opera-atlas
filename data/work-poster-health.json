@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T21:34:57+00:00",
-  "network_enabled": true,
+  "checked_at": "2026-12-27T22:56:55+00:00",
+  "network_enabled": false,
   "last_network_run_at": "2026-12-27T21:34:57+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 167,
+  "total_works": 168,
   "covered_works": 165,
   "images_by_kind": {
     "archival_work_image": 123,
@@ -27,16 +27,25 @@
       "candidate_urls": [],
       "attempts": [],
       "status": "review_required"
+    },
+    {
+      "work_id": "oa-w-000168",
+      "candidate_urls": [
+        "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+      ],
+      "attempts": [],
+      "status": "pending_source_review"
     }
   ],
   "checked_pages": 0,
   "official_images": 15,
   "archival_images": 123,
   "editorial_fallbacks": 0,
-  "missing_images": 2,
+  "missing_images": 3,
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164"
+    "oa-w-000164",
+    "oa-w-000168"
   ],
   "missing_works": [
     {
@@ -48,6 +57,11 @@
       "work_id": "oa-w-000164",
       "title": "La serva ladrona",
       "composer": "Alessandro Meacci"
+    },
+    {
+      "work_id": "oa-w-000168",
+      "title": "Napoli milionaria",
+      "composer": "Nino Rota"
     }
   ],
   "outcomes": []
