@@ -354,6 +354,15 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const verified=event?.photo_file || knownVenueFile;
     // Never infer a photographed building from its city. A city can host
     // multiple theatres, including distinct historic and temporary venues.
+    if(city==="voghera" && title==="Teatro Valentino Garavani" &&
+       verified==="Teatro Voghera.JPG" &&
+       event?.photo_source_url==="https://commons.wikimedia.org/wiki/File:Teatro_Voghera.JPG" &&
+       event?.photo_credit){
+      return {src:"/atlas/assets/images/media/cd51b7bd5eb3ea681568bf96fe3f0611fe1611413b431fa6b32d02793b1500b4.webp",
+        alt:event.photo_alt||"Facciata del Teatro Valentino Garavani a Voghera",
+        sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"CC BY-SA 4.0",
+        kind:"verified_local_venue"};
+    }
     const reviewedCommons={
       "roma|Auditorium Parco della Musica Ennio Morricone": ["Parco della Musica di Roma 4.jpg", "6b37dacdecfbbd59231c3d41e54e0e59d3f0656c5f0a3aff2135eb4a82ea65e9"],
       "ascoli piceno|Teatro Ventidio Basso": ["473AscoliPTeatroVentidioBasso.JPG", "eb9d5614d257f7d1c50464a5e3fca0ccd533656b4d1d10ca110d7720f6556302"],
