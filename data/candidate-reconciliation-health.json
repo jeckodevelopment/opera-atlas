@@ -1,13 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T15:28:34+00:00",
+  "checked_at": "2026-12-28T15:36:21+00:00",
   "total": 692,
   "states": {
     "already_catalogued": 357,
     "not_in_official_season": 12,
-    "excluded_nonopera": 318,
-    "needs_review": 1,
+    "excluded_nonopera": 319,
     "not_at_venue": 4
   },
-  "changes": []
+  "changes": [
+    {
+      "candidate_id": "oa-index-0b4b243e9cf7245769f3",
+      "before": "needs_review",
+      "after": "excluded_nonopera"
+    }
+  ]
 }
