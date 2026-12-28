@@ -153,7 +153,7 @@ main{width:calc(100% - 228px);max-width:1710px;margin-left:228px;padding:30px 32
 </section>
 <section class="view" id="view-tech" hidden aria-label="Diagnostica tecnica">
 <p class="muted">Esiti delle automazioni, collegamenti ai log e controlli indipendenti. Un job riuscito non certifica la completezza del catalogo.</p>
-<div class="section"><h2>Workflow</h2><div class="panel table-scroll"><table><thead><tr><th>Workflow</th><th>Ultimo esito</th><th>Ultimo successo</th><th>Errori 24 ore</th><th>Annullati 24 ore</th><th>Log</th></tr></thead><tbody id="workflow-rows"></tbody></table></div></div>
+<div class="section"><h2>Workflow</h2><p class="muted" id="workflow-freshness" aria-live="polite">Caricamento degli esiti GitHub…</p><div class="panel table-scroll"><table><thead><tr><th>Workflow</th><th>Ultima esecuzione</th><th>Ultimo successo rilevato</th><th>Errori 24 ore*</th><th>Annullati 24 ore*</th><th>Log</th></tr></thead><tbody id="workflow-rows"></tbody></table></div><p class="muted small" id="workflow-history-note"></p></div>
 
 <div class="section"><h2>Verifica della pubblicazione online</h2><div class="panel" id="live-audit"></div></div>
 <div class="section"><h2>Scansione degli indici stagionali</h2><div class="panel" id="source-classifications"></div></div>
@@ -188,7 +188,7 @@ const line=(a,b)=>{const x=el("div",undefined,"line");x.append(el("span",a),el("
 const cell=(row,text)=>row.append(el("td",text===null?"—":text));
 const link=(url,label)=>{const a=el("a",label);try{const u=new URL(url,location.href);if(u.protocol==="https:"||u.protocol==="http:")a.href=u.href}catch{}a.target="_blank";a.rel="noopener noreferrer";return a};
 const joinKey=x=>norm(x.city)+"|"+norm(x.venue);
-let data={},venues=[],activities=[],portraitSummary=null;
+let data={},venues=[],activities=[],portraitSummary=null,liveWorkflowState=null;
 const viewInfo={
  overview:["Situazione operativa","Cosa funziona, cosa manca e dove intervenire."],
  venues:["Teatri e fonti","Verifica quali sedi sono operative e cosa impedisce una scansione."],
@@ -329,7 +329,7 @@ function buildActivities(){
  if(unregistered.length)activities.push({type:"technical",priority:1,title:"Sedi pubblicate assenti dall’inventario tecnico",detail:unregistered.length+" sedi presenti nelle recite; stato di automazione non determinabile.",target:"venues",options:{filter:"not_in_inventory"},tone:"neutral"});
  const missing=venues.filter(x=>num(x.rec?.missing)>0);
  if(missing.length)activities.push({type:"publication",priority:3,title:"Recite individuate non ancora pubblicate",detail:nf(missing.reduce((s,x)=>s+num(x.rec.missing),0))+" recite in "+missing.length+" sedi; non misura l'intera stagione.",target:"venues",options:{filter:"missing"},tone:"bad"});
- if(num(data.ops.workflow_alerts)>0)activities.push({type:"technical",priority:1,title:"Workflow che richiedono attenzione",detail:num(data.ops.workflow_alerts)+" processi segnalati: controlla l’ultimo esito e i log.",target:"tech",tone:"warn"});
+ if(workflowAlertCount()>0)activities.push({type:"technical",priority:1,title:"Workflow che richiedono attenzione",detail:workflowAlertCount()+" processi segnalati: controlla l’ultimo esito e i log.",target:"tech",tone:"warn"});
  const auditStatus=auditSummary();
  if(!auditStatus.same||!auditStatus.valid||auditStatus.verified!==auditStatus.total)activities.push({type:"publication",priority:2,title:"Verifica online da controllare",detail:!auditStatus.same?"Il controllo si riferisce a una versione diversa da quella corrente.":!auditStatus.valid?"Esito del controllo non disponibile.":"Non tutte le schede controllate risultano disponibili online.",target:"tech",tone:"warn"});
  if(!auditStatus.editorialCurrent)activities.push({type:"editorial",priority:1,title:"Evidenze editoriali da aggiornare",detail:"Il collegamento delle segnalazioni si riferisce a una versione precedente.",target:"catalog",tone:"editorial"});
@@ -420,7 +420,7 @@ function overview(){
  const highlights=(urgent.length?urgent:activities).slice(0,5);
  if(!highlights.length)$("overview-attention").append(el("p","Nessuna attività aperta nei feed disponibili.","muted"));
  for(const a of highlights){const b=el("button",undefined,"priority-row");b.type="button";const content=el("span");content.append(el("strong",a.title),el("span",a.detail,"muted"));const arrow=el("span","›","arrow");arrow.setAttribute("aria-hidden","true");b.append(el("span",undefined,"dot "+a.tone),content,arrow);b.addEventListener("click",()=>goto(a.target,a.options));$("overview-attention").append(b)}
- $("overview-note").textContent="I programmi non ancora pubblicati non sono errori. "+(num(data.ops.workflow_alerts)>0?"Sistema: "+nf(num(data.ops.workflow_alerts))+" workflow con segnalazioni.":"Nessun workflow segnalato dal monitoraggio.");
+ $("overview-note").textContent="I programmi non ancora pubblicati non sono errori. "+(workflowAlertCount()>0?"Sistema: "+nf(workflowAlertCount())+" workflow con segnalazioni.":(liveWorkflowState?.rows.every(w=>w.live)?"Nessun workflow segnalato dal monitoraggio.":"Stato workflow in verifica; consultare Sistema e log."));
  renderQuality();
  const timeline=$("overview-timeline");timeline.replaceChildren(line("Ultima catalogazione",fmt(data.cat.checked_at)),line("Ultima diagnostica workflow",fmt(data.ops.checked_at)),line("Ultimo controllo sito pubblico",fmt(data.live.checked_at)),line("Riferimento copertura recite",data.rec.reviewed_on||"Non disponibile"));
 }
@@ -548,9 +548,58 @@ function renderMediaHealth(){
   details.append(list);box.append(details)
  }
 }
+// Public read-only GitHub Actions API. The canonical snapshot supplies
+// historical totals; direct reads verify the latest run and its exact link.
+const WORKFLOW_FILES={"Scansione delle fonti":"refresh-source-health.yml","Acquisizione dettagli":"collect-candidate-details-fast.yml","Catalogazione completa":"refresh-catalog.yml","Pubblicazione accelerata":"publish-cached-catalog.yml","Acquisizione immagini locali":"prepare-atlas-media.yml","Ricerca ritratti":"refresh-composer-portraits.yml","Indice integrazioni":"publish-integration-index.yml","Pubblicazione Atlas e immagini":"deploy-atlas.yml"};
+const WORKFLOW_API="https://api.github.com/repos/jeckodevelopment/opera-atlas/actions/workflows/";
+const RUN_URL=/^https:\/\/github\.com\/jeckodevelopment\/opera-atlas\/actions\/runs\/[0-9]+$/;
+const ACTIVE_RUNS=new Set(["queued","in_progress","pending","waiting","requested"]);
+function observedWorkflow(row,runs,checked){
+ if(!Array.isArray(runs)||!runs.length)throw Error("Nessuna esecuzione disponibile");
+ const r=runs[0];if(!r||!RUN_URL.test(r.html_url)||!(ACTIVE_RUNS.has(r.status)||r.status==="completed")||!Number.isFinite(Date.parse(r.updated_at)))throw Error("Esecuzione non valida");
+ const success=runs.find(x=>x.status==="completed"&&x.conclusion==="success"&&Number.isFinite(Date.parse(x.updated_at)));
+ const knownSuccess=[row.last_success_at,success?.updated_at].filter(x=>Number.isFinite(Date.parse(x))).sort((a,b)=>Date.parse(b)-Date.parse(a))[0]||null;
+ const active=ACTIVE_RUNS.has(r.status),conclusion=r.status==="completed"?r.conclusion:null;
+ return {...row,last_run_status:r.status,last_run_conclusion:conclusion,last_run_url:r.html_url,last_run_updated_at:r.updated_at,
+  last_success_at:knownSuccess,observed_at:checked,live:true,status:active?"running":conclusion==="success"?"ok":conclusion?"attention":"unknown"};
+}
+function snapshotWorkflow(row,checked){
+ // Legacy snapshots did not record the status of the linked run. Never
+ // attach an older completed result to its unrelated latest-run URL.
+ const explicit=typeof row.last_run_status==="string";
+ return {...row,last_run_status:explicit?row.last_run_status:null,last_run_conclusion:explicit?row.last_run_conclusion:null,
+  last_run_url:explicit?row.last_run_url:null,observed_at:checked,live:false,status:Date.now()-Date.parse(checked)>90*60000||!explicit?"unknown":row.status};
+}
+function effectiveWorkflows(){return liveWorkflowState?.rows||((data.ops?.workflows||[]).map(w=>snapshotWorkflow(w,data.ops?.checked_at)))}
+function workflowAlertCount(){return effectiveWorkflows().filter(w=>w.status==="attention").length}
+function workflowResultLabel(w){
+ if(ACTIVE_RUNS.has(w.last_run_status))return w.last_run_status==="in_progress"?"In corso":"In attesa";
+ if(w.last_run_status==="completed")return outcomes[w.last_run_conclusion]||"Esito non disponibile";
+ return "Ultimo esito non verificato";
+}
+async function refreshWorkflowRuns(snapshot){
+ const rows=await Promise.all((snapshot.workflows||[]).map(async w=>{
+  const file=WORKFLOW_FILES[w.workflow];if(!file)return snapshotWorkflow(w,snapshot.checked_at);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
+  try{
+   const response=await fetch(WORKFLOW_API+file+"/runs?per_page=10",{cache:"default",signal:controller.signal,credentials:"omit"});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   const body=await response.json();return observedWorkflow(w,body.workflow_runs,new Date().toISOString());
+  }catch{return snapshotWorkflow(w,snapshot.checked_at)}finally{clearTimeout(timeout)}
+ }));
+ if(data.ops!==snapshot)return;
+ liveWorkflowState={rows};buildActivities();overview();renderActivity();renderWorkflowRows();
+}
+function renderWorkflowRows(){
+ const rows=effectiveWorkflows(),verified=rows.filter(w=>w.live).length,latest=rows.filter(w=>w.live).map(w=>w.observed_at).sort().at(-1);
+ $("workflow-freshness").textContent=liveWorkflowState?(verified?nf(verified)+" / "+nf(rows.length)+" esecuzioni verificate direttamente su GitHub · "+fmt(latest):"Verifica live GitHub non disponibile; ultimi dati del registro, non esiti attuali."):"Verifica dell’ultima esecuzione su GitHub in corso…";
+ $("workflow-history-note").textContent="* Conteggi delle 24 ore dal riepilogo del "+fmt(data.ops.checked_at)+"; non sono ricalcolati in tempo reale.";
+ clear("workflow-rows");for(const w of rows){const tr=el("tr");cell(tr,w.workflow);const state=el("td"),label=workflowResultLabel(w),tone=w.status==="unknown"?"neutral":w.status==="attention"?"warn":w.last_run_conclusion==="success"?"good":"neutral";
+ state.append(pill(label,tone),el("div",(w.live?"Github · ":"Snapshot · ")+fmt(w.observed_at),"muted small"));tr.append(state);cell(tr,fmt(w.last_success_at));cell(tr,nf(num(w.failures_24h)));cell(tr,nf(num(w.cancelled_24h)));const td=el("td");if(w.last_run_url&&RUN_URL.test(w.last_run_url))td.append(link(w.last_run_url,"Apri esecuzione"));else if(w.last_terminal_url&&RUN_URL.test(w.last_terminal_url))td.append(link(w.last_terminal_url,"Ultima conclusa (storico)"));else td.append(el("span","—"));tr.append(td);$("workflow-rows").append(tr)}
+}
 function renderTech(){
  renderMediaHealth();
- clear("workflow-rows");for(const w of data.ops.workflows||[]){const tr=el("tr");cell(tr,w.workflow);const state=el("td");state.append(pill(w.status==="running"?"In corso":outcomes[w.last_conclusion]||"Non disponibile",w.status==="attention"?"warn":w.status==="running"?"neutral":w.last_conclusion==="success"?"good":w.last_conclusion==="failure"?"bad":"neutral"));tr.append(state);cell(tr,fmt(w.last_success_at));cell(tr,nf(num(w.failures_24h)));cell(tr,nf(num(w.cancelled_24h)));const td=el("td");if(w.last_run_url)td.append(link(w.last_run_url,"Apri esecuzione"));tr.append(td);$("workflow-rows").append(tr)}
+ renderWorkflowRows();
  const audit=$("live-audit");audit.replaceChildren();const snap=auditSummary();audit.append(pill(snap.same?"Release del controllo corrispondente":"Audit riferito a release diversa",snap.same?"good":"warn"),el("p","Controllo del "+fmt(snap.date)+". "+(snap.valid?nf(snap.total)+" schede controllate; "+nf(snap.verified)+" verificate online.":"Riepilogo delle verifiche non valido.")+" "+(snap.same?"Il campione si riferisce alla release confrontata.":"Non usare questi risultati come prova di pubblicazione della release corrente.")+" Il controllo non certifica la completezza della stagione.","muted"));
  const classes=data.auto.index_scan_attention?.classifications||{};const box=$("source-classifications");box.replaceChildren();for(const [k,v] of Object.entries(classes))box.append(line(reasonText(k)||k,nf(num(v))));
  const flagged=(data.auto.index_scan_attention?.sources||[]).filter(s=>s.requires_technical_attention||s.failure_state==="transient");
@@ -611,7 +660,8 @@ async function load(){
   for(const key of Object.keys(FEEDS))if(!next[key]||typeof next[key]!=="object")throw Error("Feed non valido: "+key);
   if(!["total_venues","automated","operational","awaiting_official_programme","venues_with_transient_failures","venues_with_persistent_failures","not_automated"].every(key=>Number.isInteger(next.auto[key])&&next.auto[key]>=0))throw Error("Conteggi delle sedi non validi");
   if(!Array.isArray(next.auto.venues)||!Array.isArray(next.rec.venues)||!Array.isArray(next.cat.venues)||!Array.isArray(next.ops.workflows)||!next.manifest.files?.stagings||!next.auto.index_scan_attention)throw Error("Struttura dei dati non valida");
-  data=next;
+  data=next;liveWorkflowState=null;
+  void refreshWorkflowRuns(data.ops);
   buildVenues();buildActivities();overview();renderVenues();renderCatalog();renderActivity();renderTech();
   $("freshness").textContent="Dati disponibili";
   $("freshness").className="pill good";
