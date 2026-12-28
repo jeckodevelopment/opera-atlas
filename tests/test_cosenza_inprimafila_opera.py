@@ -208,5 +208,36 @@ class CosenzaTicketFallback(unittest.TestCase):
             with self.subTest(url=url,html=html[:90]),self.assertRaises(ValueError):
                 parse_detail(html,url=url)
 
+
+class CosenzaLiveProbeTests(unittest.TestCase):
+    def test_retired_historical_event_links_not_required(self):
+        from scripts.probe_cosenza_inprimafila import probe
+        excluded="https://www.inprimafila.net/index.php/eventi/moda-cosenza"
+        pages={INDEX:f'<a href="{NOZZE}">Opera</a><a href="{excluded}">Concerto</a>',NOZZE:mozart()}
+        r=probe(pages.__getitem__,lambda u:"excluded_nonopera" if u==excluded else "already_catalogued")
+        self.assertEqual((r['eligible_links'],r['verified_opera_sources'],r['excluded_nonopera']),(2,1,1))
+        self.assertEqual(next(x for x in r['sources'] if x['url']==NOZZE)['recite'],2)
+    def test_no_current_opera_is_not_a_failure(self):
+        from scripts.probe_cosenza_inprimafila import probe
+        excluded="https://www.inprimafila.net/index.php/eventi/moda-cosenza"
+        r=probe({INDEX:f'<a href="{excluded}">Concerto</a>'}.__getitem__,lambda u:"excluded_nonopera")
+        self.assertEqual(r['verified_opera_sources'],0)
+        self.assertTrue(r['index_verified'])
+    def test_unclassified_and_broken_catalogued_detail_are_distinct(self):
+        from scripts.probe_cosenza_inprimafila import probe
+        pages={INDEX:f'<a href="{NOZZE}">Opera</a>',NOZZE:'<h1>Concert</h1>'}
+        self.assertEqual(probe(pages.__getitem__,lambda u:"needs_review")['review_required'],1)
+        with self.assertRaises(ValueError):probe(pages.__getitem__,lambda u:"already_catalogued")
+
+    def test_conflicting_shared_dates_fail_closed(self):
+        from unittest.mock import patch
+        from scripts.probe_cosenza_inprimafila import probe
+        summary="https://www.inprimafila.net/index.php/eventi/stagione-lirica-2027-cosenza"
+        pages={INDEX:f'<a href="{NOZZE}">Opera</a><a href="{summary}">Stagione</a>',NOZZE:'detail',summary:'summary'}
+        identity=('Le nozze di Figaro','Wolfgang Amadeus Mozart','Teatro Alfonso Rendano')
+        with patch('scripts.probe_cosenza_inprimafila.parse_detail',return_value=(*identity,[('2027-12-11','20:30')])), patch('scripts.probe_cosenza_inprimafila.parse_season_summary',return_value=[(*identity,[('2027-12-11','19:30')])]):
+            with self.assertRaisesRegex(ValueError,'Conflicting official recital times'):
+                probe(pages.__getitem__,lambda u:"already_catalogued")
+
 if __name__=="__main__":
     unittest.main()
