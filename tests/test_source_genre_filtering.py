@@ -126,6 +126,16 @@ class SourceGenreFilteringTests(unittest.TestCase):
             "vicenza-olimpico-rolling-opera",
             "https://www.vicenzainlirica.it/lisistrata-cosenza/"))
 
+    def test_gaber_dream_musical_is_excluded_by_exact_slug(self):
+        source="lirico-gaber-milano-rolling-opera"
+        url=("https://teatroliricogiorgiogaber.it/produzione/"
+             "dream-viaggio-nel-cuore-dellafrica-2/")
+        self.assertTrue(excluded_nonopera(source,url))
+        self.assertEqual(classify(source,url,set()),"excluded_nonopera")
+        # A nearby page remains reviewable; the exclusion is exact.
+        self.assertFalse(excluded_nonopera(
+            source,"https://teatroliricogiorgiogaber.it/produzione/nuova-opera/"))
+
     def test_verified_canonical_source_is_never_lost_for_opera(self):
         key="massimo-season-2026-27"
         url="https://www.teatromassimo.it/event/carmen-3/"
