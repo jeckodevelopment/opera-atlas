@@ -597,7 +597,7 @@ class TeatroGrandeSeasonCards(HTMLParser):
             category=" ".join(" ".join(self.card["category"]).split()).casefold()
             if category and self.card["links"]:
                 self.observed_categories.append(category)
-            if category=="opera":self.cards.extend(self.card["links"])
+            if category in {"opera","opera e balletto"}:self.cards.extend(self.card["links"])
             self.card=None
             self.category_depth=None
         self.depth=max(0,self.depth-1)
@@ -623,7 +623,7 @@ def _teatro_grande_links(index_url:str,html:str,min_links:int)->list[str]:
     if len(results)<min_links:
         # Only an intact listing of explicitly non-opera cards can be empty.
         # Unknown or mixed categories still require investigation.
-        non_opera={"concerti","danza","conferenze","i progetti","educational"}
+        non_opera={"concerti","danza","conferenze","i progetti","progetti","educational"}
         if (not results and len(parser.observed_categories)>=3
                 and set(parser.observed_categories)<=non_opera):
             return []
