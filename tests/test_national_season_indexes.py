@@ -263,6 +263,15 @@ class NationalIndexTests(unittest.TestCase):
             self.assertEqual(classify("fenice-opera-2026-27",url,set()),
                              "excluded_nonopera")
 
+    def test_camogli_gala_lirico_is_excluded_from_opera_candidates(self):
+        url="https://www.teatrosocialecamogli.it/evento/gala-lirico/"
+        self.assertEqual(classify("camogli-spazio-musica-rolling",url,set()),
+                         "excluded_nonopera")
+        # A nearby opera event must remain reviewable.
+        opera="https://www.teatrosocialecamogli.it/evento/la-traviata/"
+        self.assertEqual(classify("camogli-spazio-musica-rolling",opera,set()),
+                         "needs_review")
+
     def test_verified_production_is_not_a_new_candidate(self):
         known=reviewed_source_urls()
         url="https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html"
