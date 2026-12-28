@@ -453,11 +453,12 @@
     },
     "oa-w-000168": {
       "work_id": "oa-w-000168",
+      "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+      "provenance_url": "https://www.culturabologna.it/lang/ita/events/napoli-milionaria_opera-2026-tcbo",
       "image_url": "https://assets.culturabologna.it/1a99ec03-2842-473b-8f9f-7e79defd7572-tcbo-2026-06-05-napoli-milionaria-antepiano-d4-3288-c-andrea-ranzi.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg",
-      "source_url": "https://www.culturabologna.it/lang/ita/events/napoli-milionaria_opera-2026-tcbo",
       "credit": "Fotografia di scena di Andrea Ranzi, pubblicata da Cultura Bologna per il Teatro Comunale di Bologna; © Andrea Ranzi, diritti riservati.",
       "alt": "Fotografia di scena della produzione di Napoli milionaria del Teatro Comunale di Bologna, con un uomo e una donna in un interno del dopoguerra.",
-      "kind": "official_production_image"
+      "kind": "official_civic_production_image"
     }
   },
   "checks": {
