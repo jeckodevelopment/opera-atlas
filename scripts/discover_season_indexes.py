@@ -27,6 +27,8 @@ EXCLUDED_HAYDN_ANCILLARY=re.compile(
     r"dai-libri-allopera(?:-[0-9]+)?)$"
 )
 EXCLUDED_PATHS={
+    # Camogli's Gala lirico is a standalone gala/concert, not a staged opera.
+    "camogli-spazio-musica-rolling": frozenset({"gala-lirico"}),
     # The Regio 2026/27 index mixes opera with dance, a concert oratorio
     # and two shortened adaptations. These exact pages were
     # reviewed against the theatre's own descriptions.
