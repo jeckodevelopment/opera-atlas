@@ -696,6 +696,13 @@
       "min_links": 1
     },
     {
+      "key": "voghera-valentino-rolling-opera",
+      "official_url": "https://www.teatrovalentinogaravani.it/",
+      "url": "https://www.teatrovalentinogaravani.it/eventi/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
       "key": "pime-milano-rolling-opera",
       "official_url": "https://teatropime.it/",
       "url": "https://teatropime.it/stagione-pime",

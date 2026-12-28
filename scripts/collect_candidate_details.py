@@ -1944,6 +1944,9 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     # parser. Generic event metadata cannot establish opera.
                     parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
+                elif item["source_key"] == "voghera-valentino-rolling-opera":
+                    parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
+                        item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"] in MILANO_SOURCES:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]

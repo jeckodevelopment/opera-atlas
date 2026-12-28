@@ -31,6 +31,8 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 INDEX_VENUES = {
     "roma-santa-cecilia-rolling-opera": ("Roma|Auditorium Parco della Musica Ennio Morricone",),
     "gregorianum-milano-rolling-opera": ("Milano|Teatro Gregorianum",),
+    "pime-milano-rolling-opera": ("Milano|Teatro PIME",),
+    "voghera-valentino-rolling-opera": ("Voghera|Teatro Valentino Garavani",),
     "lirico-gaber-milano-rolling-opera": ("Milano|Teatro Lirico Giorgio Gaber",),
     "arezzo-camu-rolling-opera": ("Arezzo|Casa della Musica",),
     "matera-guerrieri-rolling-opera": ("Matera|Cineteatro Comunale Gerardo Guerrieri",),
