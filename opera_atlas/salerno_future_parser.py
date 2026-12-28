@@ -16,8 +16,10 @@ from opera_atlas.national_detail_parser import MONTHS, clean
 from opera_atlas.salerno_opera_parser import WEEKDAYS, VENUE
 
 HOST = "cultura.comune.salerno.it"
-INDEX = f"https://{HOST}/teatro-verdi/la-stagione/"
-EVENT = re.compile(r"/eventi/([a-z0-9-]+)-(20\d{2})/?")
+INDEX = f"https://{HOST}/eventi/?filtro_cat=opera"
+ARCHIVE = f"https://{HOST}/categoria-evento/rassegne/stagione-lirica-teatro-verdi/"
+EVENT = re.compile(r"/eventi/([a-z0-9-]+)/?")
+SLUG_YEAR = re.compile(r"-(20\d{2})$")
 RECITE = re.compile(
     r"(?i)\b(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|"
     r"venerd[iì]|sabato|domenica)\s+(\d{1,2})\s+"
@@ -40,7 +42,7 @@ CANCEL = re.compile(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b")
 
 
 class FutureSalernoSeasonNotYetVerified(ValueError):
-    """Exact official season year is earlier than all eligible rolling dates."""
+    """Verified official filtered calendar has no new Teatro Verdi events."""
 
 
 
@@ -48,101 +50,86 @@ def eligible_detail(url: str) -> bool:
     p = urlsplit(url)
     m = EVENT.fullmatch(p.path)
     return bool(p.scheme == "https" and p.hostname == HOST and m
-                and 2027 <= int(m[2]) <= 2099
+                and (not (year := SLUG_YEAR.search(m[1])) or 2027 <= int(year[1]) <= 2099)
                 and not p.query and not p.fragment
                 and not p.username and not p.password and p.port is None)
 
 
-class _OfficialLinks(HTMLParser):
+class _OfficialCards(HTMLParser):
+    """The municipal event archive uses article.guten-post and title links."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.hidden = 0
-        self.links = []
-        self.href = None
-        self.parts = []
-        self.headings = []
-        self.h3 = None
+        self.card = None
+        self.in_title = False
+        self.cards = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("nav", "footer", "script", "style"):
-            self.hidden += 1
-        if self.hidden:
-            return
-        if tag == "h3":
-            self.h3 = []
-        if tag == "a":
-            self.href = dict(attrs).get("href")
-            self.parts = []
+        attr = dict(attrs)
+        classes = attr.get("class", "").split()
+        if tag == "article" and "type-evento" in classes:
+            self.card = {"href": None, "text": []}
+        if self.card is not None and tag == "h3" and "guten-post-title" in classes:
+            self.in_title = True
+        if self.card is not None and self.in_title and tag == "a":
+            self.card["href"] = attr.get("href")
 
     def handle_data(self, data):
-        if self.hidden:
-            return
-        if self.href is not None:
-            self.parts.append(data)
-        if self.h3 is not None:
-            self.h3.append(data)
+        if self.card is not None:
+            self.card["text"].append(data)
 
     def handle_endtag(self, tag):
-        if tag == "h3" and self.h3 is not None:
-            title = " ".join(" ".join(self.h3).split())
-            if title:
-                self.headings.append(title)
-            self.h3 = None
-        if tag == "a" and self.href:
-            label = " ".join(" ".join(self.parts).split())
-            if label:
-                self.links.append((self.href, label))
-            self.href = None
-        if tag in ("nav", "footer", "script", "style"):
-            self.hidden = max(0, self.hidden - 1)
+        if tag == "h3":
+            self.in_title = False
+        if tag == "article" and self.card is not None:
+            self.cards.append(self.card)
+            self.card = None
 
 
 def extract_index(html: str, *, url: str, min_links: int) -> list[str]:
     if url != INDEX:
-        raise ValueError("unapproved municipal Salerno season index")
-    visible = _OfficialLinks()
-    visible.feed(html)
-    # Page must have the municipal theatre's season identity. A generic
-    # listing or an archived navigation link is not enough.
+        raise ValueError("unapproved municipal Salerno opera index")
     text = clean(html)
-    if not re.search(r"(?i)\bTeatro Verdi\s*[\u2013-]\s*Stagione Lirica e di Balletto\s+20\d{2}\b", text):
-        raise ValueError("official Teatro Verdi opera season identity missing")
+    if ("Filtra eventi" not in text or "Tipo di evento:" not in text
+            or "Comune di Salerno" not in text):
+        raise ValueError("official Salerno event-filter identity missing")
+    cards = _OfficialCards()
+    cards.feed(html)
     out = set()
-    for href, label in visible.links:
-        target = urljoin(url, href)
-        if not eligible_detail(target):
-            continue
-        year = int(EVENT.fullmatch(urlsplit(target).path)[2])
-        # Historic mixed cards are *not* promoted as future; even if the
-        # municipality erroneously tags a ballet as Opera, the detail
-        # authority check remains mandatory.
-        if re.search(rf"(?<!\d){year}(?!\d)", label):
+    valid_cards = 0
+    for card in cards.cards:
+        if not card["href"]:
+            raise ValueError("municipal Salerno event card title link missing")
+        target = urljoin(url, card["href"])
+        parsed = urlsplit(target)
+        if parsed.scheme != "https" or parsed.hostname != HOST or not EVENT.fullmatch(parsed.path):
+            raise ValueError("invalid municipal Salerno event card")
+        valid_cards += 1
+        if eligible_detail(target) and VENUE.casefold() in " ".join(card["text"]).casefold():
             out.add(target)
-    if len(out) < min_links:
-        # The official page can legitimately still advertise the preceding
-        # edition. Distinguish this from malformed HTML, unapproved URLs and
-        # a genuine source parser failure, without inferring a 2027 program.
-        year_match = re.search(
-            r"(?i)\bTeatro Verdi\s*[\u2013-]\s*Stagione Lirica e di Balletto\s+(20\d{2})\b",
-            text)
-        if year_match and int(year_match[1]) < 2027 and not out:
-            raise FutureSalernoSeasonNotYetVerified(
-                "future_salerno_season_not_yet_verified")
-        raise ValueError("no future Salerno opera-season production candidates")
-    return sorted(out)
+    if len(out) >= min_links:
+        return sorted(out)
+    # The public, filtered calendar explicitly displays an empty state once
+    # the current programme ends. A valid list with no Teatro Verdi events
+    # is also not a parser error. Missing layout without either is an error.
+    empty = re.search(r'(?is)<div\b[^>]*class=["\'][^"\']*\bguten-empty\b[^"\']*["\'][^>]*>\s*Nessun evento in programma\.\s*</div>', html)
+    if not out and (valid_cards or empty):
+        raise FutureSalernoSeasonNotYetVerified("future_salerno_season_not_yet_verified")
+    raise ValueError("municipal Salerno opera calendar not validated")
 
 
 def parse_detail(html: str, *, url: str):
     if not eligible_detail(url):
         raise ValueError("unapproved future Salerno event")
-    year = int(EVENT.fullmatch(urlsplit(url).path)[2])
+    slug = EVENT.fullmatch(urlsplit(url).path)[1]
+    suffix_year = SLUG_YEAR.search(slug)
     heading = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", html)
     if not heading:
         raise ValueError("official Salerno title missing")
     heading_text = clean(heading[1])
     match = re.fullmatch(r"(.+?)\s*[|\u2013-]\s*(20\d{2})", heading_text)
-    if not match or int(match[2]) != year:
+    if not match or (suffix_year and match[2] != suffix_year[1]) or int(match[2]) < 2027:
         raise ValueError("Salerno event heading/year mismatch")
+    year = int(match[2])
     title = match[1].strip()
     if not title or len(title) > 160 or NONOPERA.search(title):
         raise ValueError("Salerno event not a credible opera title")

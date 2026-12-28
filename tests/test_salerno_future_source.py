@@ -1,7 +1,7 @@
 """Regression tests for future Salerno source and mislabelled municipal ballets."""
 import json
 import unittest
-from opera_atlas.salerno_future_parser import INDEX,extract_index,eligible_detail,parse_detail,FutureSalernoSeasonNotYetVerified
+from opera_atlas.salerno_future_parser import INDEX,ARCHIVE,extract_index,eligible_detail,parse_detail,FutureSalernoSeasonNotYetVerified
 from scripts.discover_season_indexes import eligible,extract,CONFIG,validate_config
 from scripts.collect_candidate_details import parse_known_opera_detail,parse_source_credited_opera_detail
 
@@ -11,17 +11,22 @@ BALLET=ROOT+"/eventi/la-vie-en-rose-bolero-2027/"
 DATES=(("Venerdì 5 marzo","20.00"),("Domenica 7 marzo","18.00"))
 REGISTRY={"works":{"traviata":{"title":"La traviata","composer":"Giuseppe Verdi"}}}
 
+def card(url, title, venue="Teatro Municipale Giuseppe Verdi"):
+    return (f'<article class="guten-post type-evento"><h3 class="guten-post-title">'
+            f'<a href="{url}">{title}</a></h3><span>{venue}</span></article>')
+
+
+def filtered_page(cards):
+    return '<h1>Eventi</h1><p>Filtra eventi Tipo di evento:</p>' + cards + '<p>Comune di Salerno</p>'
+
+
 def index_html():
-    return (
+    return filtered_page(
         '<nav><a href="/eventi/archivio-2027/">Archivio</a></nav>'
-        '<h3>Teatro Verdi – Stagione Lirica e di Balletto 2027</h3>'
-        '<a href="/eventi/nuova-traviata-2027/">Opera Stagione Lirica Teatro Verdi '
-        'La traviata | 2027</a>'
-        '<a href="/eventi/la-vie-en-rose-bolero-2027/">Opera Stagione Lirica Teatro Verdi '
-        'La vie en rose Bolero | 2027</a>'
-        '<a href="/eventi/turandot-2026/">Turandot | 2026</a>'
-        '<a href="https://other.example/eventi/opera-2027/">Opera 2027 esterna</a>'
-        '<footer><a href="/eventi/ritorno-2027/">Opera 2027</a></footer>')
+        + card(OPERA, "La traviata | 2027") + card(BALLET, "La vie en rose | 2027")
+        + card(ROOT+"/eventi/turandot-2026/", "Turandot | 2026")
+        + card(ROOT+"/eventi/altra-opera-2027/", "Opera | 2027", "Altro teatro")
+        + '<footer><a href="/eventi/ritorno-2027/">Opera 2027</a></footer>')
 
 def detail(*,title="La traviata",description="Opera in tre atti di Giuseppe Verdi Libretto di Francesco Maria Piave",year=2027,rows=DATES,venue="Teatro Municipale Giuseppe Verdi"):
     recite="".join(f"<p>{day}, ore {hour} TURNO</p>" for day,hour in rows)
@@ -51,28 +56,23 @@ class SalernoFutureTests(unittest.TestCase):
                       "https://evil.example/eventi/nuova-traviata-2027/"):
             self.assertFalse(eligible_detail(wrong))
         with self.assertRaises(ValueError):
-            extract_index(index_html().replace("Stagione Lirica e di Balletto 2027",
-                                               "Stagione di Prosa 2027"),url=INDEX,min_links=1)
+            extract_index(index_html().replace("Filtra eventi", "Pagina non valida"),url=INDEX,min_links=1)
+        with self.assertRaises(ValueError):
+            extract_index(filtered_page(card("https://other.example/eventi/opera-2027/", "Opera")), url=INDEX, min_links=1)
+        generic = ROOT + "/eventi/nuova-traviata/"
+        self.assertEqual(extract_index(filtered_page(card(generic, "La traviata")), url=INDEX, min_links=1), [generic])
 
-    def test_real_2026_only_listing_means_future_year_unverified(self):
-        # The live municipal page still explicitly announces 2026.
-        # Future monitoring must not invent 2027 productions or fail as
-        # malformed when the known-current edition is internally coherent.
-        official_2026 = (
-            '<h3>Teatro Verdi – Stagione Lirica e di Balletto 2026</h3>'
-            '<a href="/eventi/turandot-2026/">Opera Stagione Lirica '
-            'Teatro Verdi Turandot | 2026</a>'
-            '<a href="/eventi/il-barbiere-di-siviglia-2026/">'
-            'Opera Stagione Lirica Teatro Verdi Il barbiere di Siviglia | 2026</a>')
+    def test_real_empty_filtered_calendar_means_future_programme_unverified(self):
+        empty = filtered_page('<div class="guten-empty">Nessun evento in programma.</div>')
         with self.assertRaises(FutureSalernoSeasonNotYetVerified):
-            extract_index(official_2026,url=INDEX,min_links=1)
-        with self.assertRaisesRegex(ValueError,
-                                   "official Teatro Verdi opera season identity missing"):
-            extract_index(official_2026.replace(
-                "Stagione Lirica e di Balletto 2026","Stagione di Prosa 2026"),
-                url=INDEX,min_links=1)
-        self.assertEqual(extract_index(index_html(),url=INDEX,min_links=1),
-                         [BALLET,OPERA])
+            extract_index(empty, url=INDEX, min_links=1)
+        with self.assertRaises(FutureSalernoSeasonNotYetVerified):
+            extract_index(filtered_page(card(ROOT+"/eventi/altra-opera-2027/", "Opera", "Altro teatro")), url=INDEX, min_links=1)
+        with self.assertRaisesRegex(ValueError, "calendar not validated"):
+            extract_index(filtered_page(""), url=INDEX, min_links=1)
+        with self.assertRaises(ValueError):
+            extract_index(empty.replace("Tipo di evento:", ""), url=INDEX, min_links=1)
+        self.assertEqual(extract_index(index_html(),url=INDEX,min_links=1),[BALLET,OPERA])
 
     def test_credited_future_opera_dates_are_canonical_and_year_consistent(self):
         self.assertEqual(parse_detail(detail(),url=OPERA),
@@ -109,11 +109,22 @@ class SalernoFutureTests(unittest.TestCase):
             with self.subTest(case=case[-100:]),self.assertRaises(ValueError):
                 parse_detail(case,url=OPERA)
 
+    def test_future_source_uses_existing_canonical_venue_only(self):
+        from scripts.auto_catalogue import VENUE_BY_SOURCE, verified_venue
+        from scripts.publish_catalog_v2 import REGISTRY as CANONICAL
+        key = "salerno-verdi-rolling-opera"
+        expected = ("Salerno", "Teatro Municipale Giuseppe Verdi")
+        self.assertEqual(VENUE_BY_SOURCE[key], expected)
+        rows = parse_source_credited_opera_detail(key, OPERA, detail())
+        catalog = json.loads(CANONICAL.read_text())
+        self.assertEqual(verified_venue(key, rows, catalog)[:2], expected)
+        self.assertIsNone(verified_venue(key, [{**rows[0], "venue": "Altro teatro"}], catalog))
+
     def test_historic_2026_title_allowlist_remains_unchanged(self):
         validate_config(self.config)
         sources={x["key"]:x for x in self.config["sources"]}
         self.assertIn("salerno-verdi-rolling-opera",sources)
-        self.assertEqual(sources["salerno-verdi-opera-2026"]["url"],INDEX)
+        self.assertEqual(sources["salerno-verdi-opera-2026"]["url"],ARCHIVE)
         self.assertEqual(sources["salerno-verdi-rolling-opera"]["url"],INDEX)
         self.assertTrue(eligible("salerno-verdi-opera-2026",ROOT+"/eventi/turandot-2026/"))
         self.assertFalse(eligible("salerno-verdi-opera-2026",BALLET))

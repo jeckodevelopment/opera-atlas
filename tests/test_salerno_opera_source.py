@@ -21,7 +21,7 @@ class SalernoOperaTests(unittest.TestCase):
                "macbeth-2026","la-vedova-allegra-2026","turandot-2026")
         html="".join(f'<a href="/eventi/{slug}/">opera</a>' for slug in slugs)
         html+='<a href="/eventi/carmen-2026/">balletto</a>'
-        self.assertEqual(len(extract("salerno-verdi-opera-2026",BASE+"/teatro-verdi/la-stagione/",html,6)),6)
+        self.assertEqual(len(extract("salerno-verdi-opera-2026",BASE+"/categoria-evento/rassegne/stagione-lirica-teatro-verdi/",html,6)),6)
     def test_verified_turandot(self):
         title,composer,venue,dates=parse_detail(HTML,url=URL)
         self.assertEqual((title,composer,venue),("Turandot","Giacomo Puccini","Teatro Municipale Giuseppe Verdi"))
