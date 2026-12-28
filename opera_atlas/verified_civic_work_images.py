@@ -23,6 +23,11 @@ PISA_PROVENANCE="https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-
 PISA_IMAGE="https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/pisa/storage/images/media/images/teatro-verdi-davide-livermore/662059-1-ita-IT/Teatro-verdi-Davide-Livermore_reference.jpg"
 PISA_TITLE="The Turn of the Screw"
 PISA_COMPOSER="Benjamin Britten"
+NAPOLI_SOURCE="https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/"
+NAPOLI_PROVENANCE="https://www.culturabologna.it/lang/ita/events/napoli-milionaria_opera-2026-tcbo"
+NAPOLI_IMAGE="https://assets.culturabologna.it/1a99ec03-2842-473b-8f9f-7e79defd7572-tcbo-2026-06-05-napoli-milionaria-antepiano-d4-3288-c-andrea-ranzi.jpg/658e92357ddaf83a37526e47323880e7e339b4c0.jpg"
+NAPOLI_TITLE="Napoli milionaria"
+NAPOLI_COMPOSER="Nino Rota"
 FIELDS=("source_url","provenance_url","image_url","credit","alt","kind")
 
 
@@ -34,6 +39,9 @@ def verified_civic_image(*,source_url:str,title:str,composer:str)->dict|None:
         (PISA_SOURCE,PISA_TITLE.casefold(),PISA_COMPOSER.casefold()):
             (PISA_PROVENANCE,PISA_IMAGE,"teatrodipisa.it",
              "www.comune.pisa.it","s3-eu-west-1.amazonaws.com"),
+        (NAPOLI_SOURCE,NAPOLI_TITLE.casefold(),NAPOLI_COMPOSER.casefold()):
+            (NAPOLI_PROVENANCE,NAPOLI_IMAGE,"www.tcbo.it",
+             "www.culturabologna.it","assets.culturabologna.it"),
     }
     expected=approved.get((source_url,title.casefold(),composer.casefold()))
     if expected is None:
