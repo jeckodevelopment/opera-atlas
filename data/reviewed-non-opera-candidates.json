@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-26",
+  "reviewed_on": "2026-12-28",
   "policy": "Esclusioni editoriali su pagine ufficiali specifiche. I casi incerti restano in verifica.",
   "decisions": [
     {
@@ -928,6 +928,13 @@
       "title": "Don Pasquale, ovvero Peggior matrimonio di questo non c’è",
       "reason": "adattamento in un atto / opera breve",
       "evidence_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/"
+    },
+    {
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "source_url": "https://www.inprimafila.net/index.php/eventi/moda-cosenza",
+      "title": "Modà – Altalena Tour Estate 2027",
+      "reason": "concerto pop-rock",
+      "evidence_url": "https://www.tridentmusic.it/eventi-trident-music/altalena-summer-tour-2027/mod%C3%A0-24-luglio-2027-cosenza-piazza-xv-marzo-restartlivefest.html"
     }
   ]
 }
