@@ -147,8 +147,8 @@ main{width:calc(100% - 228px);max-width:1710px;margin-left:228px;padding:30px 32
 <div class="toolbar"><label class="sr-only" for="issue-filter">Tipo di attività</label><select id="issue-filter"><option value="all">Tutte le tipologie</option><option value="technical">Problemi tecnici</option><option value="editorial">Revisione editoriale</option><option value="publication">Pubblicazione</option></select></div><div class="stack" id="activity-list"></div>
 </section>
 <section class="view" id="view-media" hidden aria-label="Immagini e profili">
-<p class="muted">Ritratti verificati dei compositori e stato della libreria immagini. La disponibilità in archivio non prova la pubblicazione sul sito.</p>
-<div class="section"><h2>Ritratti dei compositori</h2><div class="panel" id="portrait-coverage" aria-live="polite">Caricamento del registro dei ritratti…</div></div>
+<p class="muted">Immagini associate alle schede dei compositori sul sito pubblico e stato della libreria. La disponibilità in archivio non prova la pubblicazione sul sito.</p>
+<div class="section"><h2>Immagini dei compositori</h2><div class="panel" id="portrait-coverage" aria-live="polite">Caricamento del registro pubblico…</div></div>
 <div class="section"><h2>Libreria immagini locali</h2><div class="panel" id="media-health"></div></div>
 </section>
 <section class="view" id="view-tech" hidden aria-label="Diagnostica tecnica">
@@ -194,7 +194,7 @@ const viewInfo={
  venues:["Teatri e fonti","Verifica quali sedi sono operative e cosa impedisce una scansione."],
  catalog:["Catalogo","Recite individuate, segnalazioni e controlli editoriali."],
  activity:["Da verificare","Attività aperte, ordinate per priorità."],
- media:["Immagini e profili","Ritratti, archivio immagini e verifiche da completare."],
+ media:["Immagini e profili","Immagini delle schede pubbliche, archivio e verifiche da completare."],
  tech:["Sistema e log","Stato delle automazioni, controlli online e fonti dei dati."]
 };
 const feedLabels={auto:"Stato dei teatri",rec:"Copertura delle recite",cat:"Segnalazioni editoriali",evidence:"Collegamento delle segnalazioni",live:"Verifica del sito",ops:"Automazioni",manifest:"Versione del catalogo"};
@@ -431,7 +431,7 @@ function renderQuality(){
  $("quality-metrics").append(
   metric(rec.length?published:null,"Recite pubblicate",rec.length?"Tra le date individuate: "+nf(missing)+" da pubblicare. Non equivale alla copertura dell’intera stagione.":"Feed senza conteggi verificabili.",{suffix:rec.length?"/ "+nf(found):"",action:()=>goto("catalog")}),
   metric(current?audit.verified:null,"Verifica online",current?"Controllo sul sito pubblico relativo alla versione attuale.":"Ultima verifica assente o riferita a una versione precedente.",{suffix:current?"/ "+nf(audit.total):"",tone:passed?"good":"",status:{label:passed?"Verifica superata":current?"Verifica parziale":"Da aggiornare",tone:passed?"good":"warn"},action:()=>goto("tech")}),
-  metric(portraitSummary?portraitSummary.covered:null,"Ritratti verificati",portraitSummary?nf(portraitSummary.total-portraitSummary.covered)+" compositori senza ritratto verificato.":"Registro non ancora disponibile.",{suffix:portraitSummary?"/ "+nf(portraitSummary.total):"",tone:"ruby",action:()=>goto("media")})
+  metric(portraitSummary?portraitSummary.covered:null,"Compositori con immagine",portraitSummary?nf(portraitSummary.total-portraitSummary.covered)+" senza immagine associata nell’ultima verifica del registro pubblico.":"Verifica del registro pubblico non disponibile.",{suffix:portraitSummary?"/ "+nf(portraitSummary.total):"",tone:portraitSummary&&portraitSummary.covered===portraitSummary.total?"good":"ruby",action:()=>goto("media")})
  )
 }
 function matchesVenue(v,filter){
@@ -557,30 +557,30 @@ function renderTech(){
  if(flagged.length){const details=el("details",undefined,"technical-details");details.append(el("summary","Dettaglio delle fonti segnalate ("+nf(flagged.length)+")"));for(const s of flagged){const r=el("div",undefined,"workitem");r.append(el("strong",s.source_key),el("p",(reasonText(s.diagnostic)||"Verifica da approfondire")+" · "+nf(num(s.consecutive_failures))+" tentativi falliti · "+fmt(s.last_attempt_at),"muted"),el("p",s.diagnostic||"","muted small"),el("p",s.has_healthy_alternative?"È disponibile una fonte alternativa operativa.":"Non risulta una fonte alternativa operativa.","muted"));details.append(r)}box.append(details)}
  const feeds=$("feed-details");feeds.replaceChildren();for(const [k,p] of Object.entries(FEEDS))feeds.append(line(feedLabels[k]||k,p+" · disponibile"));
 }
+function composerMediaSummary(composers,snapshot){
+ if(snapshot?.schema_version!==1||snapshot.scope!=="public_composer_manifest_associations"||snapshot.status!=="observed"||!snapshot.records||Array.isArray(snapshot.records))throw Error("Registro pubblico non verificato");
+ const counts={portrait:0,documentary_photo:0,archival_document:0,editorial_cover:0},missing=[];
+ for(const c of composers){const kind=snapshot.records[c.id];if(Object.hasOwn(counts,kind))counts[kind]++;else missing.push(c)}
+ return {covered:composers.length-missing.length,total:composers.length,counts,missing,checked:snapshot.checked_at};
+}
 async function renderPortraitCoverage(){
  const box=$("portrait-coverage");
  try{
-  const [registry,media,review]=await Promise.allSettled([
-   read("data/composer-registry.json"),read("data/composer-portraits.json"),read("data/composer-portrait-review.json")]);
+  const [registry,media]=await Promise.allSettled([
+   read("data/composer-registry.json"),read("public/catalog/composer-media-publication.json")]);
   if(registry.status!=="fulfilled"||media.status!=="fulfilled")throw Error("Registri non disponibili");
-  const composers=registry.value.composers, portraits=media.value.portraits;
-  if(!Array.isArray(composers)||!portraits||registry.value.schema_version!==1||media.value.schema_version!==1)throw Error("Registri non validi");
-  const covered=composers.filter(c=>{const p=portraits[c.id];return p&&p.verified===true&&["url","alt","source_url","author","license","license_url","credit"].every(k=>typeof p[k]==="string"&&p[k].trim())}).length;
-  const total=composers.length;portraitSummary={covered,total};if(data.rec)renderQuality();const percent=total?Math.round(100*covered/total):null;
-  box.replaceChildren(el("div",percent===null?"Non applicabile":percent+"%","metric"),el("p",nf(covered)+" ritratti verificati su "+nf(total)+" compositori censiti; "+nf(total-covered)+" senza ritratto.","muted"));
-  if(review.status==="fulfilled"&&review.value.schema_version===1){
-   const r=review.value, counts={};
-   const statuses={blocked:["Acquisizione bloccata dalle fonti","bad"],partial:["Acquisizione parziale","warn"],completed:["Scansione completata","good"]};
-   const state=statuses[r.status]||["Esito non disponibile","neutral"];
-   box.append(pill(state[0],state[1]));
-   box.append(el("p","Identità memorizzate: "+nf(Object.keys(r.identities||{}).length)+" · Errori API: "+nf(num(r.api_errors)),"muted"));
-   for(const item of Object.values(r.unresolved||{}))counts[item.reason]=(counts[item.reason]||0)+1;
-   box.append(el("p","Ultima acquisizione: "+fmt(r.updated_at)+" · "+nf(num(r.attempted))+" tentativi.","muted"));
-   for(const [reason,count] of Object.entries(counts).sort())box.append(line(reasonText(reason)||reason.replaceAll("_"," "),nf(count)));
-  }else box.append(el("p","Report di acquisizione non ancora disponibile.","muted"));
-  const missing=composers.filter(c=>{const p=portraits[c.id];return !(p&&p.verified===true&&["url","alt","source_url","author","license","license_url","credit"].every(k=>typeof p[k]==="string"&&p[k].trim()))});
-  if(missing.length){const detail=el("details",undefined,"technical-details");detail.append(el("summary","Compositori senza ritratto verificato ("+nf(missing.length)+")"));for(const c of missing)detail.append(el("p",c.name||c.display_name||c.id,"muted"));box.append(detail)}
- }catch(error){portraitSummary=null;if(data.rec)renderQuality();box.replaceChildren(el("p","Copertura non verificabile: registri non disponibili o non validi.","muted"))}
+  const composers=registry.value.composers;
+  if(!Array.isArray(composers)||registry.value.schema_version!==1)throw Error("Registro compositori non valido");
+  portraitSummary=composerMediaSummary(composers,media.value);if(data.rec)renderQuality();
+  const {covered,total,counts,missing,checked}=portraitSummary,percent=total?Math.round(100*covered/total):null;
+  box.replaceChildren(el("div",percent===null?"Non applicabile":percent+"%","metric"),el("p",nf(covered)+" su "+nf(total)+" schede con immagine associata nel registro pubblico.","muted"));
+  const checkedAt=Date.parse(checked),stale=!Number.isFinite(checkedAt)||Date.now()-checkedAt>24*3600000;
+  box.append(pill(stale?"Verifica da aggiornare":"Registro pubblico verificato",stale?"warn":"good"),el("p","Ultima verifica: "+fmt(checked)+". Il controllo riguarda le associazioni pubblicate, non la licenza d’uso né il caricamento di ogni singola immagine.","muted"));
+  for(const [kind,label] of [["portrait","Ritratti"],["documentary_photo","Fotografie documentarie"],["archival_document","Documenti storici"],["editorial_cover","Copertine editoriali"]])box.append(line(label,nf(counts[kind])));
+  box.append(line("Senza immagine associata",nf(missing.length)));
+  if(missing.length){const detail=el("details",undefined,"technical-details");detail.append(el("summary","Compositori senza associazione nell’ultimo registro pubblico ("+nf(missing.length)+")"));for(const c of missing)detail.append(el("p",c.name||c.display_name||c.id,"muted"));box.append(detail)}
+  box.append(link("https://opera.plus/atlas/composer-local-media.json","Apri il registro pubblico delle immagini"));
+ }catch(error){portraitSummary=null;if(data.rec)renderQuality();box.replaceChildren(el("p","Copertura non misurata: l’ultimo controllo del registro pubblico non è disponibile o non è valido.","muted"))}
 }
 let loading=false;
 async function load(){

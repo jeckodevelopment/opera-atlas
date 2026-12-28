@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,10 @@ BASE = "https://opera.plus/atlas/"
 CATALOG = ROOT / "public/catalog/v2"
 PROGRAMS = ROOT / "public/catalog/programs.json"
 OUTPUT = ROOT / "public/catalog/live-publication-health.json"
+COMPOSER_OUTPUT = ROOT / "public/catalog/composer-media-publication.json"
+COMPOSER_MANIFEST = BASE + "composer-local-media.json"
+COMPOSER_KINDS = {"portrait", "documentary_photo", "archival_document", "editorial_cover"}
+COMPOSER_PATH = re.compile(r"/atlas/assets/images/media/[0-9a-f]{64}\.(?:webp|jpg|png)")
 
 
 def targets(manifest: dict, works: dict, venues: dict, stagings: dict, performances: dict,
@@ -148,6 +153,48 @@ async def scan(browser, candidate: dict, semaphore: asyncio.Semaphore) -> dict:
         }
 
 
+def composer_media_snapshot(manifest: dict, checked_at: str) -> dict:
+    """Record actual public frontend associations, not reusable-image rights.
+
+    This is not a request for every image byte or proof a portrait depicts the
+    right person. A missing registry record is distinct from an access failure.
+    """
+    if manifest.get("schema_version") != 1 or not isinstance(manifest.get("portraits"), dict):
+        raise ValueError("Invalid public composer-media manifest")
+    records = {}
+    for cid, record in manifest["portraits"].items():
+        if not isinstance(cid, str) or not re.fullmatch(r"oa-c-[0-9]+", cid) or not isinstance(record, dict):
+            raise ValueError("Invalid composer association")
+        path = record.get("url")
+        kind = record.get("media_kind") or "portrait"
+        if (not isinstance(path, str) or not COMPOSER_PATH.fullmatch(path)
+                or record.get("path") != path or kind not in COMPOSER_KINDS):
+            records[cid] = "invalid_association"
+        else:
+            records[cid] = kind
+    return {"schema_version": 1, "scope": "public_composer_manifest_associations",
+            "source_url": COMPOSER_MANIFEST, "checked_at": checked_at,
+            "status": "observed", "archive_commit": manifest.get("archive_commit"),
+            "records": records}
+
+
+async def scan_composer_media(browser) -> dict:
+    checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    context = await browser.new_context(locale="it-IT", ignore_https_errors=False)
+    try:
+        page = await context.new_page()
+        response = await page.goto(COMPOSER_MANIFEST, wait_until="domcontentloaded", timeout=15000)
+        if not response or response.status != 200 or response.url != COMPOSER_MANIFEST:
+            raise ValueError("Public composer manifest not available")
+        return composer_media_snapshot(await response.json(), checked)
+    except Exception as exc:
+        return {"schema_version": 1, "scope": "public_composer_manifest_associations",
+                "source_url": COMPOSER_MANIFEST, "checked_at": checked,
+                "status": "unverified", "error_type": type(exc).__name__}
+    finally:
+        await context.close()
+
+
 async def execute(limit: int = 0) -> dict:
     from playwright.async_api import async_playwright
     items, catalog_sha = read_targets()
@@ -157,6 +204,9 @@ async def execute(limit: int = 0) -> dict:
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
         try:
+            composer_snapshot = await scan_composer_media(browser)
+            if not limit:
+                COMPOSER_OUTPUT.write_bytes(payload(composer_snapshot))
             results = await asyncio.gather(*(scan(browser, x, with_limit) for x in items))
         finally:
             await browser.close()
