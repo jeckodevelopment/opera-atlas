@@ -12990,6 +12990,40 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000454",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale",
+      "title": "Macbeth",
+      "type": "production",
+      "url": "https://opera.plus/atlas/como/teatro-sociale/macbeth-2026/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000455",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Massimo",
+      "title": "Rigoletto",
+      "type": "production",
+      "url": "https://opera.plus/atlas/palermo/teatro-massimo/rigoletto-2026/",
+      "work_ids": [
+        "oa-w-000026"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14134,5 +14168,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "26c7668e23634a22754b5bd34a0c39939001942f"
+  "source_revision": "365155bb530e4888f4c55755783a526508717348"
 }
