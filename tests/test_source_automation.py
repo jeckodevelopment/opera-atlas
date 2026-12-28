@@ -232,6 +232,23 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertIsNone(san_carlo_verified_fallback(
             secondary, bad, candidates, public, evidence))
 
+    def test_san_carlo_unrelated_historical_catalogue_does_not_invalidate_bridge(self):
+        from scripts.source_automation import san_carlo_verified_fallback
+        secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
+        historical = {**public["performances"][0], "title": "Nabucco",
+                      "local_date": "2026-01-18", "starts_at": "2026-01-18T20:00:00+01:00",
+                      "sources": ["https://www.teatrosancarlo.it/spettacoli/nabucco/"]}
+        public["performances"].append(historical)
+        fallback = san_carlo_verified_fallback(secondary, canonical, candidates, public, evidence)
+        self.assertIsNotNone(fallback)
+        self.assertEqual(fallback["published_performances"], 3)
+        # Never ignore an unexpected current/future recital or one bound to a bridge source.
+        public["performances"][-1] = {**historical, "local_date": "2027-01-18",
+                                      "starts_at": "2027-01-18T20:00:00+01:00"}
+        self.assertIsNone(san_carlo_verified_fallback(secondary, canonical, candidates, public, evidence))
+        public["performances"][-1] = {**historical, "sources": public["performances"][0]["sources"]}
+        self.assertIsNone(san_carlo_verified_fallback(secondary, canonical, candidates, public, evidence))
+
     def test_san_carlo_reviewed_rossini_spelling_variant(self):
         from scripts.source_automation import san_carlo_verified_fallback
         secondary, canonical, candidates, public, evidence = self.san_carlo_fixture()
