@@ -19,7 +19,6 @@ jobs:
       - name: Unit tests
         run: |
           python -m scripts.catalog_finalize --profile preflight-ci
-          python -m scripts.season_lifecycle_health
           python -m scripts.publish_integration_index --revision "$(git rev-parse HEAD)"
           python -m unittest discover -s tests -v
       - name: Validate checkpoint tests inside a deferred acquisition environment

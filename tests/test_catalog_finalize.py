@@ -86,6 +86,7 @@ EXPECTED = {
         "publish_work_editorial",
         "publish_programs",
         "publish_work_posters",
+        "season_lifecycle_health",
         "work_identity_review",
     ),
     "preflight-ci": (
@@ -94,6 +95,7 @@ EXPECTED = {
         "publish_work_editorial",
         "publish_programs",
         "publish_work_posters",
+        "season_lifecycle_health",
         "publish_venue_directory",
     ),
     "preflight-check-acquisition": (
@@ -123,6 +125,7 @@ EXPECTED = {
         "source_automation",
         "catalogation_diagnostics",
         "candidate_publication_evidence",
+        "season_lifecycle_health",
         "sync_source_registry --check",
         "source_coverage --check",
         "recite_coverage --check",
@@ -153,6 +156,7 @@ EXPECTED = {
         "discovery_queue",
         "editorial_review_queue",
         "venue_editorial_review_queue",
+        "season_lifecycle_health",
         "build_verified_catalog --check",
         "publish_catalog_v2 --check",
         "publish_work_editorial --check",
@@ -169,6 +173,7 @@ EXPECTED = {
         "source_coverage",
         "recite_coverage",
         "source_automation",
+        "season_lifecycle_health",
         "build_verified_catalog --check",
         "publish_catalog_v2 --check",
         "publish_work_editorial --check",
@@ -257,6 +262,26 @@ class CatalogFinalizeTests(unittest.TestCase):
                 else:
                     self.assertLess(start, workflow.index("python -m scripts.publish_integration_index"))
                     self.assertLess(workflow.index("python -m scripts.publish_integration_index"), suite)
+
+    def test_all_full_suite_workflows_prepare_lifecycle_snapshot(self):
+        # A new approved source is not reflected in the last published report
+        # until the acquisition workflow runs. Every full-suite entry point
+        # must regenerate the report in its isolated checkout, never patch it.
+        guard_profiles = {"preflight", "preflight-ci", "acquisition", "cached", "recovery"}
+        for profile in guard_profiles:
+            self.assertIn(("scripts.season_lifecycle_health",),commands_for(profile))
+        for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+            prepared = False
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.startswith("  ") and not line.startswith("   ") and line.strip().endswith(":"):
+                    prepared = False
+                if "python -m scripts.season_lifecycle_health" in line and "--check" not in line:
+                    prepared = True
+                for profile in guard_profiles:
+                    if line.strip() == f"python -m scripts.catalog_finalize --profile {profile}":
+                        prepared = True
+                if "python -m unittest discover -s tests" in line and " -p " not in line:
+                    self.assertTrue(prepared,f"{path.name}: full suite without lifecycle preparation")
 
     def test_intermediate_profiles_precede_their_validated_publication(self):
         workflows = ROOT / ".github" / "workflows"
