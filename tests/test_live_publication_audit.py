@@ -15,6 +15,22 @@ class LivePublicationAuditTests(unittest.TestCase):
         self.assertIn("git add public/catalog/live-publication-health.json",workflow)
         self.assertIn("python -m scripts.push_live_publication_audit",workflow)
 
+    def test_composer_media_manifest_distinguishes_portraits_alternatives_and_invalid(self):
+        from scripts.audit_public_atlas import composer_media_snapshot
+        path = '/atlas/assets/images/media/' + 'a' * 64 + '.webp'
+        manifest = {"schema_version": 1, "portraits": {
+            "oa-c-000001": {"url": path, "path": path, "media_kind": "portrait"},
+            "oa-c-000002": {"url": path, "path": path, "media_kind": "editorial_cover"},
+            "oa-c-000003": {"url": "https://example.invalid/photo.jpg"},
+            "oa-c-000004": {"url": path, "path": path, "media_kind": "documentary_photo"},
+            "oa-c-000005": {"url": path, "path": path, "media_kind": "archival_document"},
+        }}
+        snapshot = composer_media_snapshot(manifest, "2026-12-28T20:58:00+00:00")
+        self.assertEqual(snapshot["status"], "observed")
+        self.assertEqual(snapshot["records"], {"oa-c-000001": "portrait", "oa-c-000002": "editorial_cover", "oa-c-000003": "invalid_association", "oa-c-000004": "documentary_photo", "oa-c-000005": "archival_document"})
+        with self.assertRaises(ValueError):
+            composer_media_snapshot({"schema_version": 1}, "2026-12-28")
+
     def test_static_shell_is_not_verified(self):
         self.assertEqual(classify(200, None, None, "", "La traviata", "Produzione"), "unverified")
         self.assertEqual(classify(200, "Scheda non disponibile", "Scheda", "", "La traviata", "Produzione"), "unverified")

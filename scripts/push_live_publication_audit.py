@@ -9,6 +9,7 @@ WATCHED_FILES = {
     "public/catalog/venue-directory.json",
     "public/catalog/production-groups.json",
     "public/catalog/live-publication-health.json",
+    "public/catalog/composer-media-publication.json",
     "scripts/audit_public_atlas.py",
     ".github/workflows/audit-public-atlas.yml",
 }

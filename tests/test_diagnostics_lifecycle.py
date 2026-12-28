@@ -116,6 +116,15 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertIn("non immagini uniche né prova di pubblicazione online", self.source)
         self.assertIn("Non equivalgono a immagini mancanti sul sito", self.source)
 
+    def test_composer_coverage_uses_public_association_snapshot_not_reusable_portrait_registry(self):
+        self.assertIn('public/catalog/composer-media-publication.json', self.source)
+        self.assertIn('Compositori con immagine', self.source)
+        self.assertIn('public_composer_manifest_associations', self.source)
+        for label in ('Fotografie documentarie', 'Documenti storici', 'Copertine editoriali'):
+            self.assertIn(label, self.source)
+        self.assertNotIn('read("data/composer-portraits.json")', self.source)
+        self.assertIn('snapshot.status!=="observed"', self.source)
+
     def test_operational_home_and_drilldown_are_separate(self):
         for element_id in ("overview-metrics", "overview-attention", "coverage-overview",
                            "quality-metrics", "venue-chips", "venue-count", "activity-badge",
