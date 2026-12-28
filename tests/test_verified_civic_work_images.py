@@ -1,7 +1,8 @@
 """A work-specific municipal image must not be confused with invented poster art."""
 import unittest
 from opera_atlas.verified_civic_work_images import (
-    verified_civic_image,is_verified_civic_image,SOURCE,TITLE,COMPOSER,IMAGE,PROVENANCE)
+    verified_civic_image,is_verified_civic_image,SOURCE,TITLE,COMPOSER,IMAGE,PROVENANCE,
+    NAPOLI_SOURCE,NAPOLI_PROVENANCE,NAPOLI_IMAGE,NAPOLI_TITLE,NAPOLI_COMPOSER,KIND)
 from scripts.auto_catalogue import verified_candidate_image
 
 
@@ -15,6 +16,16 @@ class VerifiedCivicImageTests(unittest.TestCase):
         self.assertTrue(is_verified_civic_image(proof,title=TITLE,composer=COMPOSER))
         self.assertEqual(
             verified_candidate_image({},title=TITLE,composer=COMPOSER,url=SOURCE),proof)
+
+    def test_napoli_milionaria_photo_is_source_scoped_to_tcbo_and_cultura_bologna(self):
+        image = verified_civic_image(source_url=NAPOLI_SOURCE,
+                                     title=NAPOLI_TITLE, composer=NAPOLI_COMPOSER)
+        self.assertIsNotNone(image)
+        self.assertEqual(image["provenance_url"], NAPOLI_PROVENANCE)
+        self.assertEqual(image["image_url"], NAPOLI_IMAGE)
+        self.assertEqual(image["kind"], KIND)
+        self.assertTrue(is_verified_civic_image(image, title=NAPOLI_TITLE,
+                                                composer=NAPOLI_COMPOSER))
 
     def test_pisa_poster_photo_is_source_scoped_with_explicit_press_caption(self):
         from opera_atlas.verified_civic_work_images import (
