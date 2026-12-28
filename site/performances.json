@@ -6210,6 +6210,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-como-macbeth:2026-07-02",
+      "starts_at": "2026-07-02T21:30:00+02:00",
+      "local_date": "2026-07-02",
+      "time_known": true,
+      "time_label": "21:30",
+      "status": "announced",
+      "title": "Macbeth",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale",
+      "municipality": "Como",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatrosocialecomo.it/spettacoli/macbeth/"
+      ]
+    },
+    {
       "id": "curated:auto-fecbb06d8dc649b6:2026-07-03",
       "starts_at": "2026-07-03T22:00:00+02:00",
       "local_date": "2026-07-03",
@@ -6246,6 +6264,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-como-macbeth:2026-07-04",
+      "starts_at": "2026-07-04T21:30:00+02:00",
+      "local_date": "2026-07-04",
+      "time_known": true,
+      "time_label": "21:30",
+      "status": "announced",
+      "title": "Macbeth",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale",
+      "municipality": "Como",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatrosocialecomo.it/spettacoli/macbeth/"
+      ]
+    },
+    {
       "id": "curated:auto-fecbb06d8dc649b6:2026-07-05",
       "starts_at": "2026-07-05T22:00:00+02:00",
       "local_date": "2026-07-05",
@@ -6261,6 +6297,24 @@
       "longitude": null,
       "sources": [
         "https://www.marialisadecarolis.it/opera-lirica.aspx?id=370"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-como-macbeth:2026-07-06",
+      "starts_at": "2026-07-06T21:30:00+02:00",
+      "local_date": "2026-07-06",
+      "time_known": true,
+      "time_label": "21:30",
+      "status": "announced",
+      "title": "Macbeth",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Sociale",
+      "municipality": "Como",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatrosocialecomo.it/spettacoli/macbeth/"
       ]
     },
     {
@@ -9724,6 +9778,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-23",
+      "starts_at": "2026-10-23T20:00:00+02:00",
+      "local_date": "2026-10-23",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-roma-la-vita-nuda:2026-10-23",
       "starts_at": "2026-10-23T20:00:00+02:00",
       "local_date": "2026-10-23",
@@ -9901,6 +9973,24 @@
       "longitude": null,
       "sources": [
         "https://teatroregioparma.it/spettacolo/nabucodonosor/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-24",
+      "starts_at": "2026-10-24T20:00:00+02:00",
+      "local_date": "2026-10-24",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
       ]
     },
     {
@@ -10084,6 +10174,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-25",
+      "starts_at": "2026-10-25T17:30:00+01:00",
+      "local_date": "2026-10-25",
+      "time_known": true,
+      "time_label": "17:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
+      ]
+    },
+    {
       "id": "curated:auto-eedca6da108bd27e:2026-10-25",
       "starts_at": "2026-10-25T18:00:00+01:00",
       "local_date": "2026-10-25",
@@ -10138,6 +10246,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-27",
+      "starts_at": "2026-10-27T18:30:00+01:00",
+      "local_date": "2026-10-27",
+      "time_known": true,
+      "time_label": "18:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
+      ]
+    },
+    {
       "id": "curated:regio-boheme-leoncavallo-2026:2026-10-27",
       "starts_at": "2026-10-27T20:00:00+01:00",
       "local_date": "2026-10-27",
@@ -10156,6 +10282,42 @@
       ]
     },
     {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-28",
+      "starts_at": "2026-10-28T18:30:00+01:00",
+      "local_date": "2026-10-28",
+      "time_known": true,
+      "time_label": "18:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-29",
+      "starts_at": "2026-10-29T18:30:00+01:00",
+      "local_date": "2026-10-29",
+      "time_known": true,
+      "time_label": "18:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
+      ]
+    },
+    {
       "id": "curated:regio-iris-2026:2026-10-29",
       "starts_at": "2026-10-29T20:00:00+01:00",
       "local_date": "2026-10-29",
@@ -10171,6 +10333,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-30",
+      "starts_at": "2026-10-30T18:30:00+01:00",
+      "local_date": "2026-10-30",
+      "time_known": true,
+      "time_label": "18:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
       ]
     },
     {
@@ -10243,6 +10423,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-palermo-rigoletto:2026-10-31",
+      "starts_at": "2026-10-31T18:30:00+01:00",
+      "local_date": "2026-10-31",
+      "time_known": true,
+      "time_label": "18:30",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Massimo",
+      "municipality": "Palermo",
+      "region": "Sicilia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatromassimo.it/event/rigoletto-2/"
       ]
     },
     {
