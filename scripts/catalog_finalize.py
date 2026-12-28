@@ -34,7 +34,8 @@ MEDIA_CHECKS = ("publish_work_posters", "publish_programs")
 PROMOTE = ("auto_catalogue", "publish_work_posters", "publish_programs")
 # The source registry can be newer than the derived public feeds. Rebuild
 # those feeds before the full suite, not against a stale checkpoint.
-PREFLIGHT = CANONICAL + ("publish_work_editorial", "publish_programs", "publish_work_posters")
+PREFLIGHT = CANONICAL + ("publish_work_editorial", "publish_programs", "publish_work_posters",
+                         "season_lifecycle_health")
 PROFILES = (
     "acquisition", "cached", "recovery", "preflight", "preflight-ci",
     "preflight-check-acquisition", "preflight-check-cached",
@@ -85,13 +86,13 @@ def commands_for(profile: str) -> tuple[tuple[str, ...], ...]:
     elif profile == "recovery-prepare":
         generate, verify = RECONCILE + PROMOTE, ()
     elif profile == "acquisition":
-        generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS
+        generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS + ("season_lifecycle_health",)
         verify = ACQUISITION_CHECKS + CORE_CHECKS + ("publish_venue_directory",) + MEDIA_CHECKS
     elif profile == "recovery":
-        generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS + RECOVERY_QUEUES
+        generate = CANONICAL + RECONCILE + DERIVED + DIAGNOSTICS + RECOVERY_QUEUES + ("season_lifecycle_health",)
         verify = CORE_CHECKS + ("publish_venue_directory",) + MEDIA_CHECKS
     elif profile == "cached":
-        generate = CANONICAL + DERIVED
+        generate = CANONICAL + DERIVED + ("season_lifecycle_health",)
         verify = CORE_CHECKS + MEDIA_CHECKS
     else:
         raise ValueError(f"Unknown finalization profile: {profile}")
