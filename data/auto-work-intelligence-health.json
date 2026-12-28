@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T18:57:49+00:00",
+  "checked_at": "2026-12-28T21:11:43+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-26084ffa8bcfea405044",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/moda-cosenza",
-      "title_hint": "moda cosenza"
-    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -330,6 +323,12 @@
       "work_id": "oa-w-000019",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/madamabutterflycallegari/"
+    },
+    {
+      "candidate_id": "oa-index-26084ffa8bcfea405044",
+      "status": "excluded_nonopera",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/moda-cosenza"
     },
     {
       "candidate_id": "oa-index-268aa3f92f6c3dfaafaa",
