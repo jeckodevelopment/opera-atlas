@@ -42,7 +42,7 @@ CANCEL = re.compile(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b")
 
 
 class FutureSalernoSeasonNotYetVerified(ValueError):
-    """Exact official season year is earlier than all eligible rolling dates."""
+    """Verified official filtered calendar has no new Teatro Verdi events."""
 
 
 

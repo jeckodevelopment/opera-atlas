@@ -109,6 +109,17 @@ class SalernoFutureTests(unittest.TestCase):
             with self.subTest(case=case[-100:]),self.assertRaises(ValueError):
                 parse_detail(case,url=OPERA)
 
+    def test_future_source_uses_existing_canonical_venue_only(self):
+        from scripts.auto_catalogue import VENUE_BY_SOURCE, verified_venue
+        from scripts.publish_catalog_v2 import REGISTRY as CANONICAL
+        key = "salerno-verdi-rolling-opera"
+        expected = ("Salerno", "Teatro Municipale Giuseppe Verdi")
+        self.assertEqual(VENUE_BY_SOURCE[key], expected)
+        rows = parse_source_credited_opera_detail(key, OPERA, detail())
+        catalog = json.loads(CANONICAL.read_text())
+        self.assertEqual(verified_venue(key, rows, catalog)[:2], expected)
+        self.assertIsNone(verified_venue(key, [{**rows[0], "venue": "Altro teatro"}], catalog))
+
     def test_historic_2026_title_allowlist_remains_unchanged(self):
         validate_config(self.config)
         sources={x["key"]:x for x in self.config["sources"]}
