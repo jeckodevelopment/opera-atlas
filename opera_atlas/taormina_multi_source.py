@@ -1,4 +1,4 @@
-"""Conservative multi-publisher Teatro Antico di Taormina opera discovery.
+"""Conservative multi-publisher Taormina opera discovery.
 
 Three different first-party sites may announce the same opera; index links
 are candidates, not authoritative proof of genre, venue, composer or showtime.
@@ -40,7 +40,7 @@ FESTIVAL_NONPRODUCTION_SLUGS=frozenset({
     "amministrazione-trasparente",
     "enrico-castiglione-conquista-new-york-con-la-sua-carmen-standing-ovation-tra-i-grattacieli-di-manhattan",
 })
-VENUE=re.compile(r"\bTeatro\s+Antico\s+(?:di\s+)?Taormina\b",re.I)
+VENUES={"Teatro Antico di Taormina":re.compile(r"\bTeatro\s+Antico\s+(?:di\s+)?Taormina\b",re.I),"Teatro Nazarena":re.compile(r"\bTeatro\s+Nazarena(?:\s+Taormina)?\b",re.I)}
 DATE=re.compile(r"\b([0-3]?\d)[/.-]([01]?\d)[/.-](20\d{2})\s*"
                 r"(?:ore|alle|h\.?)\s*([01]?\d|2[0-3])[:.]([0-5]\d)\b",re.I)
 TEXTDATE=re.compile(r"\b([0-3]?\d)\s+("+"|".join(MONTHS)+r")\s+(20\d{2})"
@@ -116,8 +116,9 @@ def parse_detail(key:str,html:str,*,url:str)->tuple[str,str,str,list[tuple[str,s
     if not re.search(r"\b(?:opera\s+lirica|melodramma|opera\s+in\s+\d+\s+atti|"
                      r"rappresentazione\s+operistica)\b",primary,re.I):
         raise ValueError("Taormina detail does not independently verify opera genre")
-    if not VENUE.search(primary):
-        raise ValueError("Taormina event is not at the Teatro Antico")
+    matched_venues=[name for name,pattern in VENUES.items() if pattern.search(primary)]
+    if len(matched_venues)!=1:
+        raise ValueError("Taormina event venue missing or ambiguous")
     work,composer=title,_composer(reader.parts[offset:offset+75])
     # Composer must be independently credited, not inferred solely from title.
     if not re.search(r"\b(?:di|musica\s+di|compositore\s*:)\s+"+
@@ -131,5 +132,5 @@ def parse_detail(key:str,html:str,*,url:str)->tuple[str,str,str,list[tuple[str,s
         try:rows.add((date(int(y),MONTHS[m.casefold()],int(d)).isoformat(),f"{int(h):02d}:{minute}"))
         except ValueError as exc:raise ValueError("invalid Taormina official date") from exc
     if not rows or len(rows)>20:raise ValueError("Taormina official local recitals not verified")
-    return work,composer,"Teatro Antico di Taormina",sorted(rows)
+    return work,composer,matched_venues[0],sorted(rows)
 

@@ -90,12 +90,17 @@ class TaorminaMultiSourceTests(unittest.TestCase):
                        event(when="8 agosto 2027 ore 21:15"),url=ARTE)
         self.assertEqual(r[3],[("2027-08-08","21:15")])
 
+    def test_explicit_nazarena_venue_is_supported(self):
+        result=parse_detail("taormina-fondazione-rolling-opera",
+                            event(venue="Teatro Nazarena Taormina"),url=NABUCCO)
+        self.assertEqual(result[2],"Teatro Nazarena")
+
     def test_gala_other_venue_and_missing_facts_fail_closed(self):
         cases=(event(title="Bellini Opera Gala"),
                event(title="Nabucco concerto"),
                event(genre="Musica dal vivo"),
                event(credit="Direttore artistico: Mario Rossi"),
-               event(venue="Teatro Nazarena Taormina"),
+               event(venue="Teatro Garibaldi di Taormina"),
                event(venue="Palazzo dei Congressi"),
                event(when="7 agosto 2026"),
                event(when="38 agosto 2026 ore 21:00"),
