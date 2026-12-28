@@ -158,6 +158,16 @@ class NationalIndexTests(unittest.TestCase):
             "https://teatrogrande.it/it/stagioni/2026/cavalleria-rusticana-pagliacci",
             "https://teatrogrande.it/it/stagioni/2026/il-barbiere-di-siviglia",
         ])
+        # The current rolling index is a broad calendar whose category is
+        # named "Progetti" (not the older "I Progetti") and whose Opera e
+        # Balletto season may not yet be published.
+        empty="""<article class="card"><div class="card-category">concerti</div>
+                 <a class="card-link" href="/it/stagioni/2027/concerto"></a></article>
+                 <article class="card"><div class="card-category">danza</div>
+                 <a class="card-link" href="/it/stagioni/2027/danza"></a></article>
+                 <article class="card"><div class="card-category">progetti</div>
+                 <a class="card-link" href="/it/stagioni/2027/progetto"></a></article>"""
+        self.assertEqual(extract("teatro-grande-opera-2026",url,empty,1),[])
         with self.assertRaisesRegex(ValueError,"incomplete or structure changed"):
             extract("teatro-grande-opera-2026",url,
                     '<article class="card"><div class="card-category">educational</div>'
