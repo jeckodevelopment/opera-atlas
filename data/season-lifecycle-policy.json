@@ -427,23 +427,23 @@
       "verification": "test_verified"
     },
     "spoleto-caio-tls-rolling": {
-      "strategy": "verified_rollover",
+      "strategy": "evergreen_index",
       "verification": "test_verified"
     },
     "todi-comunale-tls-rolling": {
-      "strategy": "verified_rollover",
+      "strategy": "evergreen_index",
       "verification": "test_verified"
     },
     "assisi-lyrick-tls-rolling": {
-      "strategy": "verified_rollover",
+      "strategy": "evergreen_index",
       "verification": "test_verified"
     },
     "perugia-morlacchi-tls-rolling": {
-      "strategy": "verified_rollover",
+      "strategy": "evergreen_index",
       "verification": "test_verified"
     },
     "citta-castello-illuminati-tls-rolling": {
-      "strategy": "verified_rollover",
+      "strategy": "evergreen_index",
       "verification": "test_verified"
     },
     "cilea-reggio-rolling-opera": {

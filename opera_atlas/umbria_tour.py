@@ -29,6 +29,12 @@ def season_year(url):
     return int(m[1])
 
 def parse(html, *, key, url, registry):
+    from opera_atlas.umbria_rolling import announcement_url, parse_announcement
+    if announcement_url(url):
+        rows = parse_announcement(html, key=key, url=url, registry=registry)
+        if not rows:
+            raise ValueError("TLS annual article has no verified slots for venue")
+        return rows
     year = season_year(url)
     city, venue = VENUES[key]
     # Keep offsets in the same visible-text representation as the credit reader.

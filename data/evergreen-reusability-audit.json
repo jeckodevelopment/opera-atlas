@@ -331,6 +331,31 @@
       "source_key": "roma-santa-cecilia-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "The official concert archive expands cumulatively without a year-specific URL. Production details must establish the Santa Cecilia venue, full opera credit and individual local showtimes. Future programme publication remains unverified."
+    },
+    {
+      "source_key": "spoleto-caio-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
+    },
+    {
+      "source_key": "todi-comunale-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
+    },
+    {
+      "source_key": "assisi-lyrick-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
+    },
+    {
+      "source_key": "perugia-morlacchi-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
+    },
+    {
+      "source_key": "citta-castello-illuminati-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
     }
   ]
 }

@@ -522,6 +522,25 @@ class SourceAutomationTests(unittest.TestCase):
 
 
 class FutureProgrammeAttentionTest(unittest.TestCase):
+    def test_verified_empty_rolling_programme_is_operational_but_awaiting(self):
+        from scripts.source_automation import DIRECTORY, DAILY, INDEX
+        import json
+        keys = ["assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
+                "citta-castello-illuminati-tls-rolling", "spoleto-caio-tls-rolling",
+                "todi-comunale-tls-rolling", "salerno-verdi-rolling-opera"]
+        checks = [{"key": k, "status": "success", "current_scan_verified": True,
+                   "programme_state": "awaiting_official_programme", "links": 0} for k in keys]
+        report = build(json.loads(DIRECTORY.read_text()), json.loads(DAILY.read_text()),
+                       {"sources": []}, json.loads(INDEX.read_text()), {"sources": checks})
+        self.assertEqual(report["operational_awaiting_programme"], 6)
+        self.assertEqual(report["programmes_awaiting"], 6)
+        self.assertEqual(report["awaiting_official_programme"], 0)
+        for row in report["venues"]:
+            if any(source["source_key"] in keys for source in row["sources"]):
+                self.assertEqual(row["programme_state"], "awaiting_official_programme")
+                self.assertEqual(row["status"], "operational")
+                self.assertFalse(row["requires_technical_attention"])
+
     def test_future_programme_is_not_a_failed_scan(self):
         from scripts.source_automation import DIRECTORY, DAILY, INDEX
         import json
