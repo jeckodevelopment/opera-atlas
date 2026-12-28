@@ -232,7 +232,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -659,7 +659,7 @@
       "candidate_id": "oa-index-144db2827af86d96232c",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1282,7 +1282,7 @@
       "candidate_id": "oa-index-1f3de3e83ac863028cfc",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1539,7 +1539,7 @@
       "candidate_id": "oa-index-20f405e0ffdc62c59cf3",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1689,7 +1689,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello/",
       "content_sha256": "6057f191165754776cef8e2983c8a97239a32d7f9149d6f0b3c3d759bde3de67",
-      "checked_at": "2026-12-28T16:02:24+00:00",
+      "checked_at": "2026-12-28T17:05:39+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2385,7 +2385,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2686,7 +2686,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello-3/",
       "content_sha256": "ecc0afd7f39bef6f037e47cce24b81181b09a6df31900d2b4608be9097df58ca",
-      "checked_at": "2026-12-28T16:00:54+00:00",
+      "checked_at": "2026-12-28T17:04:55+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3104,8 +3104,8 @@
       "candidate_id": "oa-index-535b054411d3b3c9ea01",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia-2/",
-      "content_sha256": "7c18fbbe9f90fee71b138ec55a1a84b0dfeb8483b0d6301494376b06c8fbcb97",
-      "checked_at": "2026-12-28T16:01:15+00:00",
+      "content_sha256": "9e2c6b595ee68e296fefb9d7580a2504a4e9716713259193869a9e1d1f9b1bd3",
+      "checked_at": "2026-12-28T17:04:58+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4625,7 +4625,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
       "content_sha256": "6cd8daa88a14e1ac7babb2f97091395b4f7fecb59da735259491750a45b9675a",
-      "checked_at": "2026-12-28T16:01:17+00:00",
+      "checked_at": "2026-12-28T17:05:02+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5202,7 +5202,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6124,7 +6124,7 @@
       "candidate_id": "oa-index-8d838795bda310294dff",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/elektra",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6647,8 +6647,8 @@
       "candidate_id": "oa-index-9871aa4f1201e959bf0b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia/",
-      "content_sha256": "7babe26fe0b9c7ad162256f2d9f62524b8d9457cb09ddfa8aea2ca4ad2c3c253",
-      "checked_at": "2026-12-28T16:01:23+00:00",
+      "content_sha256": "f2e5a7dd87da89fc24a4242157442178f26709f6f76bdfb441f4f4874613f5a3",
+      "checked_at": "2026-12-28T17:04:17+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6808,7 +6808,7 @@
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8170,7 +8170,7 @@
       "candidate_id": "oa-index-b932c89149fad91c3518",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8524,7 +8524,7 @@
       "candidate_id": "oa-index-c81795993ba210d01bae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8693,7 +8693,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello-2/",
       "content_sha256": "c673ef1694577619df43b890161995321d5f6e2f4026ea0c119822169babbe3f",
-      "checked_at": "2026-12-28T16:01:28+00:00",
+      "checked_at": "2026-12-28T17:04:40+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9036,8 +9036,8 @@
       "candidate_id": "oa-index-d1c1b3127d4e683424be",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/aida/",
-      "content_sha256": "e78034b91ac53b5b4243854fccb8399c6ebd78bc1909d947a9e254636b98ef87",
-      "checked_at": "2026-12-28T16:01:53+00:00",
+      "content_sha256": "cb74892fc7fea9cc1be233396efc07ce6d61cdeb4a652dcc6c39bd39e1fbf211",
+      "checked_at": "2026-12-28T17:05:08+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9771,7 +9771,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9883,7 +9883,7 @@
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
       "content_sha256": "faae91e721091c5888255ea2fdbb82d2ce38bf2e43d28ed2f93c1191a08cb185",
-      "checked_at": "2026-12-28T16:01:55+00:00",
+      "checked_at": "2026-12-28T17:05:09+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10165,7 +10165,7 @@
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11558,7 +11558,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-28T11:51:50+00:00",
+      "checked_at": "2026-12-28T17:40:15+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
