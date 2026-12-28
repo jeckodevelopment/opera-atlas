@@ -1363,6 +1363,24 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     distinct_fetches+=1
                 else:
                     repeated_pages+=1
+                from opera_atlas.rovigo_public_calendar import KEYS as rovigo_keys, event_slug, parse_event
+                if item["source_key"] in rovigo_keys and event_slug(item["official_url"]) and page.html.lstrip().startswith("{"):
+                    components,venue,dates=parse_event(page.html,item["official_url"],registry,source_key=item["source_key"])
+                    facts=[{"event_title":title,"composer":composer,"venue":venue,
+                            "date":day,"starts_at":official_local_time(day,clock)}
+                           for title,composer in components for day,clock in dates]
+                    composite=len(components)>1
+                    retained[item["id"]]={
+                        "candidate_id":item["id"],"source_key":item["source_key"],
+                        "source_url":item["official_url"],"content_sha256":page.sha256,
+                        "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "status":"needs_program_review" if composite else "needs_editorial_review",
+                        "event_facts":facts,
+                        **({"program_heading":" / ".join(t+" di "+c for t,c in components),
+                            "program_heading_source_url":item["official_url"],
+                            "program_components":[{"title":t,"composer":c} for t,c in components]} if composite else {})}
+                    health.append({"candidate_id":item["id"],"outcome":"facts_found","rows":len(facts)})
+                    continue
                 if item["source_key"]=="puccini-torre-del-lago-2027":
                     from opera_atlas.puccini_festival_parser import (
                         TRITTICO_URL,TICKET_URL,parse_trittico)

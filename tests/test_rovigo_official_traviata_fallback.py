@@ -65,7 +65,7 @@ class RovigoTraviataFallbackTests(unittest.TestCase):
         candidates,status=scan(config,{"schema_version":1,"candidates":[]},
                                fetcher=fetcher,network_enabled=True)
         info=next(x for x in status if x["key"]==KEY)
-        self.assertEqual(info["status"],"success")
+        self.assertEqual(info["status"],"partial_pagination")
         self.assertEqual(info["fallback_official_source"],"comune.rovigo.it")
         self.assertEqual(info["links"],1)
         self.assertIn(URL,visited)
@@ -91,7 +91,7 @@ class RovigoTraviataFallbackTests(unittest.TestCase):
                                network_enabled=True,source_keys={KEY})
         self.assertEqual(len(status),1)
         self.assertEqual(status[0]["key"],KEY)
-        self.assertEqual(status[0]["status"],"success")
+        self.assertEqual(status[0]["status"],"partial_pagination")
         self.assertEqual(len(visited),2)
         self.assertEqual(visited[1],URL)
         self.assertEqual(len(candidates["candidates"]),2)
@@ -115,7 +115,7 @@ class RovigoTraviataFallbackTests(unittest.TestCase):
                        source_keys={KEY})
         self.assertEqual(seen[-1],URL)
         self.assertEqual(len(seen),2)
-        self.assertEqual(rows[0]["status"],"success")
+        self.assertEqual(rows[0]["status"],"partial_pagination")
         self.assertEqual(rows[0]["fallback_official_source"],"comune.rovigo.it")
         self.assertEqual(docs["candidates"][0]["official_url"],URL)
 
@@ -154,7 +154,7 @@ class RovigoTraviataFallbackTests(unittest.TestCase):
         candidates,status=scan(
             config,{"schema_version":1,"candidates":[]},
             fetcher=fetcher,network_enabled=True,source_keys={KEY})
-        self.assertEqual(status[0]["status"],"success")
+        self.assertEqual(status[0]["status"],"partial_pagination")
         self.assertEqual(status[0]["links"],1)
         self.assertEqual(candidates["candidates"][0]["official_url"],DETAIL_URL)
         self.assertEqual(visited[-1],DETAIL_URL)

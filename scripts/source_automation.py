@@ -85,6 +85,7 @@ INDEX_VENUES = {
     "lecce-provincia-politeama-2026": ("Lecce|Teatro Politeama Greco",),
     "rovigo-regione-programma-2026-27": ("Rovigo|Teatro Sociale",),
     "rovigo-sociale-opera-2026-27": ("Rovigo|Teatro Sociale",),
+    "rovigo-sociale-season-2027-28": ("Rovigo|Teatro Sociale",),
     "padova-verdi-opera-2026": ("Padova|Teatro Verdi",),
     "treviso-del-monaco-opera-2026-27": ("Treviso|Teatro Comunale Mario del Monaco",),
     "ravenna-alighieri-cherubini-2027": ("Ravenna|Teatro Dante Alighieri",),

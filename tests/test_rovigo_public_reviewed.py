@@ -27,7 +27,10 @@ class RovigoPublicReviewTests(unittest.TestCase):
         self.assertTrue(eligible(KEY, PIMPINONE_URL))
         self.assertTrue(eligible(KEY, PROGRAM_URL))
         self.assertFalse(eligible(KEY, PIMPINONE_URL + "?x=1"))
-        self.assertFalse(eligible(KEY, PIMPINONE_URL + "-other"))
+        # Rolling discovery accepts new slug paths only as candidates;
+        # the historical replay below still binds exact reviewed identities.
+        self.assertTrue(eligible(KEY, PIMPINONE_URL + "-other"))
+        self.assertFalse(eligible(KEY, PIMPINONE_URL + "/other"))
         self.assertEqual(apply(self.doc, self.c, self.e, now="2027-01-01T00:00:00+00:00"),
                          (self.c, self.e))
         self.assertEqual(len(self.c["candidates"]), 2)

@@ -151,6 +151,10 @@ def fetch_official_html(
     if source is None or source["access_status"] != "approved":
         raise AccessDenied("source must be approved in SQLite")
     _official_target(url, source["official_url"])
+    from opera_atlas.rovigo_public_calendar import transport_url
+    representation = transport_url(url)
+    target_url = representation or url
+    _official_target(target_url, source["official_url"])
     client = opener or build_opener(_NoRedirects())
     origin = source["official_url"].rstrip("/") + "/"
     robots_url = ROBOTS_LOCATIONS.get(origin, urljoin(origin, "robots.txt"))
@@ -183,7 +187,7 @@ def fetch_official_html(
         if any(line.strip().casefold().startswith("user-agent:") for line in rules):
             parser = RobotFileParser()
             parser.parse(rules)
-            if not parser.can_fetch(USER_AGENT, url):
+            if not parser.can_fetch(USER_AGENT, url) or not parser.can_fetch(USER_AGENT, target_url):
                 raise AccessDenied("robots.txt denies access")
     # A transient connection failure or server-side 5xx may be retried once.
     # Do not retry 401/403/429, redirects, robots denial, invalid content or
@@ -191,8 +195,8 @@ def fetch_official_html(
     max_bytes = LARGE_INDEX_LIMITS.get(url, MAX_BYTES)
     for attempt in range(2):
         try:
-            with client.open(Request(url, headers={
-                "User-Agent": USER_AGENT, "Accept": "text/html"
+            with client.open(Request(target_url, headers={
+                "User-Agent": USER_AGENT, "Accept": "application/json" if representation else "text/html"
             }), timeout=TIMEOUT) as response:
                 # Some approved official pages answer 202 while still
                 # returning their complete HTML representation. Let the
@@ -202,7 +206,7 @@ def fetch_official_html(
                     raise FetchUnavailable("unexpected HTTP status",
                                            status_code=response.status, category="http_status")
                 content_type = response.headers.get("Content-Type", "").lower()
-                if "text/html" not in content_type:
+                if ("application/json" if representation else "text/html") not in content_type:
                     raise FetchUnavailable("not an HTML page",
                                            status_code=(response.status
                                                         if response.status != 200
@@ -212,6 +216,8 @@ def fetch_official_html(
                     raise FetchUnavailable("HTML response too large", category="response_too_large")
             break
         except HTTPError as exc:
+            if representation and exc.code in (401,403,429):
+                raise AccessDenied("Rovigo public source access denied or rate limited") from exc
             if attempt == 0 and 500 <= exc.code <= 599:
                 continue
             raise FetchUnavailable("page unavailable", status_code=exc.code,
