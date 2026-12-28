@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T18:37:32+00:00",
+  "checked_at": "2026-12-28T18:57:49+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-26084ffa8bcfea405044",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/moda-cosenza",
+      "title_hint": "moda cosenza"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -521,12 +528,6 @@
       "official_url": "https://www.festivaldellavalleditria.it/spettacolo/carmen/2026-07-25"
     },
     {
-      "candidate_id": "oa-index-510368dd00790f434dbd",
-      "status": "excluded_nonopera",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/l-ultima-macchia-gaia-banfi-live-piano-e-voce/"
-    },
-    {
       "candidate_id": "oa-index-52b35f0089c3663c7ddb",
       "status": "already_catalogued",
       "work_id": "oa-w-000117",
@@ -546,12 +547,6 @@
       "work_id": "oa-w-000083",
       "source_key": "donizetti-opera-2026",
       "official_url": "https://www.donizettiopera.org/it/evento/le-convenienze-ed-inconvenienze-teatrali/"
-    },
-    {
-      "candidate_id": "oa-index-547b4bf83757279c8c49",
-      "status": "excluded_nonopera",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/maurizio-lastrico-sul-lastrico/"
     },
     {
       "candidate_id": "oa-index-559b2402d287d446c7b2",
@@ -909,12 +904,6 @@
       "work_id": "oa-w-000073",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-elisir-d-amore/"
-    },
-    {
-      "candidate_id": "oa-index-83b31907cd0a2be2de4f",
-      "status": "excluded_nonopera",
-      "source_key": "camogli-spazio-musica-rolling",
-      "official_url": "https://www.teatrosocialecamogli.it/evento/a-come-alice-4/"
     },
     {
       "candidate_id": "oa-index-84e8ac0695f45f81567d",
@@ -1853,12 +1842,6 @@
       "work_id": "oa-w-000038",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/"
-    },
-    {
-      "candidate_id": "oa-index-f36e6c615b57c9f21474",
-      "status": "excluded_nonopera",
-      "source_key": "verdi-trieste-season-2026-27",
-      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-pasquale-ovvero-peggior-matrimonio-di-questo-non-ce/"
     },
     {
       "candidate_id": "oa-index-f3ceb991bb50eebfea09",
