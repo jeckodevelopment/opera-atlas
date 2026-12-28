@@ -24,10 +24,9 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-28T14:48:30+00:00",
+      "checked_at": "2026-12-28T15:24:19+00:00",
       "composer": "Cristian Carrara",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "review_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
@@ -41,15 +40,6 @@
       "status": "no_commons_match",
       "title": "La serva ladrona",
       "work_id": "oa-w-000164"
-    },
-    {
-      "candidates": [],
-      "checked_at": "2026-12-28T14:48:37+00:00",
-      "composer": "Nino Rota",
-      "reason": "WikimediaError",
-      "status": "retry_required",
-      "title": "Napoli milionaria",
-      "work_id": "oa-w-000168"
     }
   ]
 }
