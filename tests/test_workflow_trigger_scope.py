@@ -138,6 +138,18 @@ class TriggerScopeTests(unittest.TestCase):
                 self.assertIn(preflight, job)
                 self.assertLess(job.index(install), job.index(preflight))
 
+    def test_every_full_suite_job_installs_image_dependency(self):
+        install = "python -m pip install 'Pillow==12.0.0'"
+        for path in ROOT.glob("*.yml"):
+            prepared = False
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.startswith("  ") and not line.startswith("   ") and line.strip().endswith(":"):
+                    prepared = False
+                if install in line:
+                    prepared = True
+                if "python -m unittest discover -s tests" in line and " -p " not in line:
+                    self.assertTrue(prepared,f"{path.name}: full suite without image dependency")
+
     def test_source_health_still_runs_when_scanner_changes(self):
         patterns = push_paths("refresh-source-health.yml")
         for path in ("scripts/discover_season_indexes.py",
