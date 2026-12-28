@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T20:35:59+00:00",
+  "checked_at": "2026-12-28T18:37:32+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -601,6 +601,13 @@
       "work_id": "oa-w-000052",
       "source_key": "pisa-verdi-opera-2026-27",
       "official_url": "https://teatrodipisa.it/spettacolo/dido-and-aeneas/"
+    },
+    {
+      "candidate_id": "oa-index-5bb34e349c63074283c4",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000006",
+      "source_key": "rovigo-sociale-opera-2026-27",
+      "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pagliacci"
     },
     {
       "candidate_id": "oa-index-5f6cb3b3600f1ce5cb67",
