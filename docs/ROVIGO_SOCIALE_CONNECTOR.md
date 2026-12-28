@@ -1,4 +1,49 @@
-# Rovigo — Teatro Sociale, stagione 2026/27
+# Rovigo: connettore del calendario lirico comunale
+
+## Acquisizione rolling (28 dicembre 2026)
+
+Il sito del Comune usa MyPortal: lo slider HTML può essere uno shell JavaScript,
+mentre il calendario pubblico degli eventi fornisce dati strutturati. Il
+connettore interroga l'endpoint pubblico del portale, nella cartella
+`/Eventi/TeatroSociale/<anno>-<anno successivo>/Lirica`, con il filtro dei soli
+contenuti visibili. Le schede vengono lette tramite il servizio pubblico per
+slug. Gli URL delle schede per il lettore restano le fonti canoniche.
+
+L'adapter `opera_atlas/rovigo_public_calendar.py` non contiene un elenco chiuso
+di opere né dipende dal nome, dall'identificativo o dal formato del libretto.
+Il calendario determina gli slug dinamicamente; il parser verifica ente,
+cartella stagionale, titolo, credito del compositore e date/orari nella sezione
+biglietteria. Un evento composto mantiene un unico programma; le presentazioni,
+le operette e le sessioni TeatroRagazzi sono escluse. Il Ridotto conserva il
+proprio nome nell'evidenza ed è riconciliato dalla normale mappatura interna.
+I titoli non riconosciuti restano soggetti alla normale riconciliazione editoriale.
+
+Il recupero condivide il controllo HTTPS/origine, robots, limite di risposta e
+assenza di redirect del fetcher esistente. Una lista incompleta non viene
+convalidata; un elenco vuoto per una stagione futura indica programma non
+ancora verificato. Il vecchio fallback della sola Traviata, se disponibile,
+non certifica più il cartellone completo. Le evidenze già pubblicate non vengono
+cancellate per assenza dal calendario.
+
+Le chiavi storica 2026/27 e successiva restano distinte. La chiave successiva usa
+il rollover esistente e la stessa acquisizione strutturata, senza conoscere
+preventivamente titoli o allegati. Le informazioni del libretto rimangono un
+riscontro editoriale, non una dipendenza automatica.
+
+Verifica live del 28 dicembre: 14 schede istituzionali; sei produzioni liriche
+ammissibili, sette presentazioni e un'operetta escluse. Undici appuntamenti
+pubblici nelle sei schede; il dittico Menotti/Bernstein vale un solo biglietto.
+La cartella 2027/28 non contiene ancora eventi verificati. La prova rolling
+sintetica usa una nuova opera nella stagione 2028/29 e verifica acquisizione e
+raccolta evidenza nella pipeline ordinaria.
+
+Comandi: `python -m unittest tests.test_rovigo_public_calendar -v` e
+`python -m scripts.discover_season_indexes --allow-network --source-key rovigo-sociale-opera-2026-27 --dry-run`.
+
+---
+
+## Storico delle verifiche precedenti al 28 dicembre
+
 
 Fonte istituzionale: https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/teatrosociale-info/stagione-slider-2026-2027
 

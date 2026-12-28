@@ -715,6 +715,9 @@ def _cilea_season(url):
     except ValueError:return False
 
 def eligible(key:str,url:str)->bool:
+    from opera_atlas.rovigo_public_calendar import KEYS as rovigo_keys, event_slug
+    if key in rovigo_keys and event_slug(url):
+        return True
     from opera_atlas import santa_cecilia_opera as santa
     if key == santa.KEY:return santa.eligible_detail(url)
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, eligible_detail as new_detail
@@ -1094,6 +1097,9 @@ def _donizetti_future_links(index_url:str,html:str,min_links:int)->list[str]:
 
 
 def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
+    from opera_atlas.rovigo_public_calendar import KEYS as rovigo_keys, index_links, season_year
+    if key in rovigo_keys and season_year(index_url) is not None and html.lstrip().startswith("{"):
+        return index_links(html,index_url,min_links)
     from opera_atlas import santa_cecilia_opera as santa
     if key == santa.KEY:
         if index_url != santa.INDEX:raise ValueError("unapproved Santa Cecilia index")
@@ -1953,7 +1959,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                             raise exc
                         ferrara_fallback=True
                         urls=[item["url"]]
-                    elif item["key"]=="rovigo-sociale-opera-2026-27":
+                    elif item["key"]=="rovigo-sociale-opera-2026-27" and not page.html.lstrip().startswith("{"):
                         # The legacy slider can lose its theatre identity.
                         # A separate exact first-party event document provides
                         # dated ticket evidence through the same robots gate.
@@ -2018,6 +2024,8 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         "TLS regional programme not published",
                         "TLS regional venue missing or ambiguous"):
                     diagnostic="future_official_programme_unverified"
+                elif item["key"]=="rovigo-sociale-season-2027-28" and str(exc).startswith("Rovigo ") and str(exc)!="Rovigo public lyric programme not yet verified":
+                    diagnostic="rovigo_index_structure_changed"
                 elif item["key"]=="rovigo-sociale-opera-2026-27":
                     # The official municipal page changes format regularly.
                     # Publish only stable parser-stage codes, never page HTML.
@@ -2093,7 +2101,8 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                              "fallback_official_source":"www.ferrarainfo.com",
                              "fallback_role":"existing_recite_corroboration"}
             elif municipal_fallback:
-                page_health={"pages_checked":1,"pagination_complete":True,
+                page_health={"pages_checked":1,"pagination_complete":item["key"]!="rovigo-sociale-opera-2026-27",
+                             **({"diagnostic":"rovigo_legacy_event_only","coverage_scope":"single_event"} if item["key"]=="rovigo-sociale-opera-2026-27" else {}),
                              "fallback_official_source":(
                                  "comune.rovigo.it" if item["key"]=="rovigo-sociale-opera-2026-27"
                                  else "comune.spoleto.pg.it")}

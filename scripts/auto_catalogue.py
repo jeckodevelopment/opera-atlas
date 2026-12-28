@@ -60,6 +60,7 @@ VENUE_BY_SOURCE={
     "lecce-provincia-politeama-2026":("Lecce","Teatro Politeama Greco"),
     "lecce-politeama-opera-2026":("Lecce","Teatro Politeama Greco"),
     "rovigo-sociale-opera-2026-27":("Rovigo","Teatro Sociale"),
+    "rovigo-sociale-season-2027-28":("Rovigo","Teatro Sociale"),
     "padova-verdi-opera-2026":("Padova","Teatro Verdi"),
     "treviso-del-monaco-opera-2026-27":("Treviso","Teatro Comunale Mario del Monaco"),
     "scala-season-2026-27":("Milano","Teatro alla Scala"),
@@ -370,6 +371,7 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
 INTERNAL_ROOMS = {
     ("verdi-trieste-season-2026-27", "Sala Victor de Sabata"): "Teatro Lirico Giuseppe Verdi",
     ("rovigo-sociale-opera-2026-27", "Ridotto del Teatro Sociale"): "Teatro Sociale",
+    ("rovigo-sociale-season-2027-28", "Ridotto del Teatro Sociale"): "Teatro Sociale",
 }
 
 
@@ -426,7 +428,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                if source_key=="coccia-novara-rolling-opera" else
                {"Teatro Comunale di Bolzano","Teatro Sociale"}
                if source_key=="haydn-rolling-opera" else {default_venue})
-    if source_key=="rovigo-sociale-opera-2026-27":
+    if source_key in ("rovigo-sociale-opera-2026-27","rovigo-sociale-season-2027-28"):
         permitted={"Teatro Sociale","Ridotto del Teatro Sociale"}
     if source_key=="verdi-trieste-season-2026-27":
         permitted={"Teatro Lirico Giuseppe Verdi","Sala Victor de Sabata"}
