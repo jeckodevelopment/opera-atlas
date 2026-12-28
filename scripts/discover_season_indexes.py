@@ -1906,6 +1906,10 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                             today=date.fromisoformat(timestamp[:10]),
                             fetch=lambda target:tls_fetch(target).html,
                             registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+                    elif item["key"] == "voghera-valentino-rolling-opera":
+                        from opera_atlas.voghera_opera import scan_calendar
+                        urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
+                            db,source_id=row["id"],url=target,network_enabled=True).html)
                     elif guerrieri_fallback:
                         from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
                         urls=guerrieri_calendar_links(page.html,index_url)
@@ -2188,7 +2192,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                              **next_season_health,
                              "links":len(urls),
                              "empty_official_opera_calendar":(
-                                 (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme") and len(urls)==0),
+                                 (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme" or rolling_health.get("empty_official_opera_calendar") is True) and len(urls)==0),
                              "required_links":item["min_links"],
                              "new_review_candidates":sum(
                                  x["source_key"]==item["key"] and x["status"]=="needs_review"

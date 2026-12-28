@@ -11,7 +11,10 @@ from urllib.parse import urljoin, urlsplit
 from opera_atlas.national_detail_parser import MONTHS, clean
 from opera_atlas.credited_work import identity
 
+from opera_atlas import voghera_opera as voghera
+
 SOURCES = {
+    voghera.KEY: (voghera.INDEX, "Voghera", voghera.VENUE, r"/evento/[a-z0-9-]+/"),
     "pordenone-verdi-rolling": (
         "https://teatroverdipordenone.it/la-stagione/lirica/",
         "Pordenone", "Teatro comunale Giuseppe Verdi", r"/spettacolo/[a-z0-9-]+/"),
@@ -82,6 +85,10 @@ def eligible_detail(key, url):
                 and not p.query and not p.fragment and re.fullmatch(pattern, p.path))
 
 def extract_index(html, *, key, url, min_links):
+    if key == voghera.KEY:
+        links, next_page, _ = voghera.read_page(html,url)
+        if next_page is not None: raise ValueError("Voghera calendar require pagination")
+        return links
     if url != SOURCES[key][0]:
         raise ValueError("unapproved official venue calendar")
     page = Page()
@@ -116,6 +123,7 @@ def _days(matches):
     return sorted(result)
 
 def parse_detail(html, *, key, url, registry):
+    if key == voghera.KEY: return voghera.parse_detail(html,url,registry)
     if not eligible_detail(key, url):
         raise ValueError("unapproved venue event")
     page = Page()

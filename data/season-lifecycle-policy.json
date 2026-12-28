@@ -398,6 +398,10 @@
       "strategy": "evergreen_index",
       "verification": "test_verified"
     },
+    "voghera-valentino-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
     "pime-milano-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
