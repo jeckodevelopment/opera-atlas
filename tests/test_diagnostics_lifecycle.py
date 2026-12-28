@@ -28,8 +28,8 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         cls.dom = Markup()
         cls.dom.feed(cls.source)
 
-    def test_five_focus_areas_are_navigable(self):
-        expected = {"overview", "venues", "catalog", "activity", "tech"}
+    def test_six_focus_areas_are_navigable(self):
+        expected = {"overview", "venues", "catalog", "activity", "media", "tech"}
         self.assertEqual(set(self.dom.tabs), expected)
         self.assertTrue({"view-" + x for x in expected}.issubset(self.dom.ids))
         self.assertTrue(set(self.dom.buttons).issubset(expected))
@@ -76,7 +76,8 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertIn('"savona|teatro chiabrera":"savona|teatro gabriello chiabrera"', self.source)
         self.assertIn("canonicalVenueKey", self.source)
         self.assertIn('status:"not_in_inventory"', self.source)
-        self.assertIn('v.status==="not_in_inventory"?"Da censire":"Senza connettore"', self.source)
+        self.assertIn('if(v.status==="not_in_inventory")return "Fuori inventario"', self.source)
+        self.assertIn('if(v.status==="not_automated")return "Senza connettore"', self.source)
         self.assertIn("Sedi pubblicate assenti dall’inventario tecnico", self.source)
 
     def test_unknown_city_observations_are_not_fake_venues(self):
@@ -90,7 +91,7 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
             "2 · Catalogazione", "3 · Pubblicazione sul sito",
             "function auditSummary()", "catalog_release_sha256",
             "Snapshot precedente o non confrontabile",
-            "Non sono opere distinte né verifiche online",
+            "Non sono conteggi di opere distinte.",
             "il campione non certifica la completezza",
         ):
             self.assertIn(label, self.source)
@@ -114,6 +115,23 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertIn("pending_rights", self.source)
         self.assertIn("non immagini uniche né prova di pubblicazione online", self.source)
         self.assertIn("Non equivalgono a immagini mancanti sul sito", self.source)
+
+    def test_operational_home_and_drilldown_are_separate(self):
+        for element_id in ("overview-metrics", "overview-attention", "coverage-overview",
+                           "quality-metrics", "venue-chips", "venue-count", "activity-badge",
+                           "snapshot-warning", "portrait-coverage", "media-health"):
+            self.assertIn(element_id, self.dom.ids)
+        self.assertIn("Situazione operativa", self.source)
+        self.assertIn("Priorità di oggi", self.source)
+        self.assertIn('source_attention==="awaiting_official_programme"', self.source)
+        self.assertIn('["persistent","transient"].includes(v.outage_state)', self.source)
+        self.assertIn("sources.map(s=>s.source_key).sort().join", self.source)
+        self.assertIn("I programmi non ancora pubblicati non sono errori", self.source)
+
+    def test_feed_failures_do_not_present_stale_values_as_current(self):
+        self.assertIn("Ultimi dati caricati ancora visibili", self.source)
+        self.assertIn("aggiornamento non è riuscito", self.source)
+        self.assertIn("verifiche da aggiornare", self.source)
 
     def test_no_false_global_completion_percentage(self):
         self.assertIn("non garantisce", self.source)
