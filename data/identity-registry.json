@@ -5375,6 +5375,24 @@
       "source_url": "https://www.teatrosancarlo.it/spettacoli/nabucco/",
       "season": "2025-2026",
       "route_slug": "nabucco-2026"
+    },
+    "historical-2026-como-macbeth": {
+      "id": "oa-s-000454",
+      "work_id": "oa-w-000018",
+      "venue_id": "oa-v-000002",
+      "slug": "macbeth",
+      "source_url": "https://teatrosocialecomo.it/spettacoli/macbeth/",
+      "season": "2026",
+      "route_slug": "macbeth-2026"
+    },
+    "historical-2026-palermo-rigoletto": {
+      "id": "oa-s-000455",
+      "work_id": "oa-w-000026",
+      "venue_id": "oa-v-000009",
+      "slug": "rigoletto",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/",
+      "season": "2026",
+      "route_slug": "rigoletto-2026"
     }
   },
   "performances": {
@@ -15008,6 +15026,72 @@
       "staging_id": "oa-s-000325",
       "original_date": "2026-09-09",
       "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/"
+    },
+    "historical-2026-como-macbeth|2026-07-02": {
+      "id": "oa-r-001668",
+      "staging_id": "oa-s-000454",
+      "original_date": "2026-07-02",
+      "source_url": "https://teatrosocialecomo.it/spettacoli/macbeth/"
+    },
+    "historical-2026-como-macbeth|2026-07-04": {
+      "id": "oa-r-001669",
+      "staging_id": "oa-s-000454",
+      "original_date": "2026-07-04",
+      "source_url": "https://teatrosocialecomo.it/spettacoli/macbeth/"
+    },
+    "historical-2026-como-macbeth|2026-07-06": {
+      "id": "oa-r-001670",
+      "staging_id": "oa-s-000454",
+      "original_date": "2026-07-06",
+      "source_url": "https://teatrosocialecomo.it/spettacoli/macbeth/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-23": {
+      "id": "oa-r-001671",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-23",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-24": {
+      "id": "oa-r-001672",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-24",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-25": {
+      "id": "oa-r-001673",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-27": {
+      "id": "oa-r-001674",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-27",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-28": {
+      "id": "oa-r-001675",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-28",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-29": {
+      "id": "oa-r-001676",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-29",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-30": {
+      "id": "oa-r-001677",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-30",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
+    },
+    "historical-2026-palermo-rigoletto|2026-10-31": {
+      "id": "oa-r-001678",
+      "staging_id": "oa-s-000455",
+      "original_date": "2026-10-31",
+      "source_url": "https://www.teatromassimo.it/event/rigoletto-2/"
     }
   },
   "reserved_works": {
