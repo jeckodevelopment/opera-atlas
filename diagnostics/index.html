@@ -219,6 +219,7 @@ const reasons={
  access_blocked:"Accesso limitato",
  parser_or_source_validation_failed:"Dati o struttura non validati",
  future_programme_not_verified:"Programma futuro non ancora verificato",
+ published_verified:"Recite pubblicate e verificate",
  verified_success:"Scansione riuscita"
 };
 const reasonText=code=>code?reasons[code]||"Verifica da approfondire":"";
@@ -290,7 +291,9 @@ function failedSources(v){
  return (v.sources||[]).filter(s=>!s.recent_success&&s.failure_state!=="none"&&s.consecutive_failures>0)
 }
 function programmeAwaiting(v){return v.programme_state==="awaiting_official_programme"||v.source_attention==="awaiting_official_programme"}
+function verifiedAlternative(v){return (v.sources||[]).find(s=>s.type==="secondary_cross_source_canonical"&&s.recent_success===true&&s.last_status==="published_verified")}
 function venueCause(v){
+ if(v.status==="operational"&&verifiedAlternative(v))return "Fonte alternativa verificata; accesso diretto al sito ufficiale non verificato";
  if(v.status==="operational"&&programmeAwaiting(v))return "Connettore operativo; in attesa di nuove recite ufficiali";
  if(v.status==="operational")return (v.sources||[]).some(s=>s.requires_technical_attention)?"Operativa; fonte secondaria da verificare":"Verifica disponibile";
  if(v.source_attention==="awaiting_official_programme")return "Programma ufficiale non ancora verificato";
@@ -490,7 +493,7 @@ function renderVenues(){
   if(!(v.sources||[]).length)td.append(el("p",v.status==="not_in_inventory"?"Sede pubblicata ma assente dall’inventario tecnico: automazione non verificabile.":"Sede censita senza connettore associato.","muted"));
   for(const s of v.sources||[]){
    const p=el("p");p.append(el("strong",s.source_key+" · "),el("span",(reasonText(s.last_status)||"Non verificato")+" · ultimo tentativo "+fmt(s.last_attempt_at)+(s.failure_reason?" · "+reasonText(s.failure_reason):"")+(s.http_status?" · HTTP "+s.http_status:"")+(s.first_failure_at?" · primo errore "+fmt(s.first_failure_at)+" · "+num(s.consecutive_failures)+" tentativi falliti":"")));
-   if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));td.append(p)
+   if(s.type==="secondary_cross_source_canonical"&&s.recent_success===true)p.append(el("span"," · Ultima scansione: "+nf(s.latest_scan_productions)+" produzioni, "+nf(s.latest_scan_performances)+" recite verificate nel catalogo"+(s.latest_scan_partial?" · copertura parziale dello storico":""),"muted small"));if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));td.append(p)
   }
   td.append(el("p","Recite mancanti tra quelle individuate: "+(v.rec?nf(num(v.rec.missing)):"non misurate")+". Copertura assoluta della stagione: non verificata.","muted"));
   if(v.cat?.pending?.length){td.append(el("strong","Candidate in revisione"));for(const p of v.cat.pending){const div=el("p");if(p.official_url)div.append(link(p.official_url,reasonText(p.detail_reason||p.detail_outcome)||"Apri fonte"));else div.append(el("span",reasonText(p.detail_reason||p.detail_outcome)||"Da approfondire"));div.append(el("span"," · "+p.candidate_id,"muted small"));td.append(div)}}

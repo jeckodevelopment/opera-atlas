@@ -58,6 +58,19 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertIn('type:"technical"', self.source)
         self.assertIn('type:"publication"', self.source)
 
+    def test_verified_alternative_does_not_claim_direct_official_access(self):
+        import subprocess
+        script = self.source[self.source.index("function verifiedAlternative(v)"):self.source.index("function venueFailures(v)")]
+        assertions = r"""
+const assert=require('node:assert/strict');
+const programmeAwaiting=()=>false;
+const v={status:'operational',sources:[{type:'season_index',requires_technical_attention:true},{type:'secondary_cross_source_canonical',recent_success:true,last_status:'published_verified'}]};
+assert.equal(venueCause(v),'Fonte alternativa verificata; accesso diretto al sito ufficiale non verificato');
+assert.equal(verifiedAlternative({...v,sources:[v.sources[0]]}),undefined);
+"""
+        subprocess.run(["node", "-e", script + assertions], check=True)
+        self.assertIn("recite verificate nel catalogo", self.source)
+
     def test_venue_details_and_filters_exist(self):
         for item in ("venue-search", "venue-filter", "venue-rows", "catalog-venues", "activity-list", "workflow-rows"):
             self.assertIn(item, self.dom.ids)

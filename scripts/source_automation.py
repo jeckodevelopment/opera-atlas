@@ -256,8 +256,20 @@ def san_carlo_verified_fallback(secondary: dict, canonical: dict,
     recite = [p for p in public["performances"]
               if p.get("venue") == venue and p.get("municipality") == "Napoli"]
     observed = set()
+    # The bridge covers the corroborated season, not unrelated historical
+    # performances added by a separate catalogue reconciliation. Exclude only
+    # earlier, already-past records with no source in this bridge. Unexpected
+    # records in the covered period still require review.
+    first_proven_day = min(key[2] for key in proven)
+    historical_cutoff = min(first_proven_day, acquisition.date().isoformat())
+    bridge_urls = set(proven.values())
     for p in recite:
-        key = (p.get("title"), composer_key(p.get("composer")), p.get("local_date"), p.get("starts_at"))
+        day = p.get("local_date")
+        if (isinstance(day, str) and day < historical_cutoff
+            and isinstance(p.get("sources"), list) and p["sources"]
+            and not bridge_urls.intersection(p["sources"])):
+            continue
+        key = (p.get("title"), composer_key(p.get("composer")), day, p.get("starts_at"))
         if (p.get("time_known") is not True or key not in proven
             or proven[key] not in p.get("sources", []) or key in observed):
             return None
