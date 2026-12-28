@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T21:11:43+00:00",
+  "checked_at": "2026-12-28T22:45:52+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1190,6 +1190,13 @@
       "work_id": "oa-w-000102",
       "source_key": "coccia-novara-rolling-opera",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html"
+    },
+    {
+      "candidate_id": "oa-index-a035abf63372760d4c15",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "voghera-valentino-rolling-opera",
+      "official_url": "https://www.teatrovalentinogaravani.it/evento/la-traviata/"
     },
     {
       "candidate_id": "oa-index-a07deab100a72ac50a39",
