@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T14:30:52+00:00",
+  "checked_at": "2026-12-28T18:57:00+00:00",
   "sources": [
     {
       "url": "https://www.maggiofiorentino.com/calendario/2026/12/opera",
       "status": "verified",
-      "known_recite": 2
+      "known_recite": 1
     },
     {
       "url": "https://www.maggiofiorentino.com/calendario/2027/01/opera",
@@ -68,7 +68,7 @@
       "known_recite": 5
     }
   ],
-  "observed_recite": 44,
-  "parsed_recite": 44,
+  "observed_recite": 43,
+  "parsed_recite": 43,
   "production_conflicts": []
 }
