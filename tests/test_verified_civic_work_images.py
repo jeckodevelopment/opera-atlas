@@ -16,6 +16,16 @@ class VerifiedCivicImageTests(unittest.TestCase):
         self.assertEqual(
             verified_candidate_image({},title=TITLE,composer=COMPOSER,url=SOURCE),proof)
 
+    def test_napoli_milionaria_photo_is_source_scoped_to_tcbo_and_cultura_bologna(self):
+        image = verified_civic_image(source_url=NAPOLI_SOURCE,
+                                     title=NAPOLI_TITLE, composer=NAPOLI_COMPOSER)
+        self.assertIsNotNone(image)
+        self.assertEqual(image["provenance_url"], NAPOLI_PROVENANCE)
+        self.assertEqual(image["image_url"], NAPOLI_IMAGE)
+        self.assertEqual(image["kind"], KIND)
+        self.assertTrue(is_verified_civic_image(image, title=NAPOLI_TITLE,
+                                                composer=NAPOLI_COMPOSER))
+
     def test_pisa_poster_photo_is_source_scoped_with_explicit_press_caption(self):
         from opera_atlas.verified_civic_work_images import (
             PISA_SOURCE,PISA_IMAGE,PISA_PROVENANCE,PISA_TITLE,PISA_COMPOSER)
