@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T21:44:43+00:00",
+  "checked_at": "2026-12-28T21:45:42+00:00",
   "sources": [
     {
       "key": "ancona-cavalleria-program-2026",
@@ -1771,18 +1771,17 @@
     },
     {
       "key": "vicenza-olimpico-rolling-opera",
-      "status": "unavailable_or_invalid",
-      "reason": "FetchUnavailable",
-      "diagnostic": "official_html_unavailable_or_invalid",
-      "failure_category": "timeout",
+      "status": "success",
+      "links": 14,
+      "empty_official_opera_calendar": false,
       "required_links": 1,
-      "links": 0,
-      "last_attempt_at": "2026-12-28T18:56:58+00:00",
-      "first_failure_at": "2026-12-28T17:22:08+00:00",
-      "consecutive_failures": 3,
-      "last_success_at": "2026-12-28T15:59:16+00:00",
+      "new_review_candidates": 0,
+      "last_attempt_at": "2026-12-28T21:45:42+00:00",
+      "first_failure_at": null,
+      "consecutive_failures": 0,
+      "last_success_at": "2026-12-28T21:45:42+00:00",
       "last_successful_links": 14,
-      "current_scan_verified": false
+      "current_scan_verified": true
     }
   ]
 }
