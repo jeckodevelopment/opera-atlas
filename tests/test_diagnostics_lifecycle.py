@@ -125,6 +125,29 @@ class DiagnosticsLifecycleTests(unittest.TestCase):
         self.assertNotIn('read("data/composer-portraits.json")', self.source)
         self.assertIn('snapshot.status!=="observed"', self.source)
 
+    def test_workflow_live_status_and_log_reference_the_same_run(self):
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("Node not installed")
+        script = self.source[self.source.index("const WORKFLOW_FILES="):self.source.index("async function refreshWorkflowRuns(")]
+        assertions = r"""
+const assert=require('node:assert/strict');
+const base='https://github.com/jeckodevelopment/opera-atlas/actions/runs/';
+const checked='2026-12-28T21:00:00Z';
+const row={last_conclusion:'cancelled',last_run_url:base+'42',last_success_at:'2026-12-28T17:44:00Z',status:'attention'};
+const done={html_url:base+'42',status:'completed',conclusion:'success',updated_at:'2026-12-28T17:54:58Z'};
+const live=observedWorkflow(row,[done],checked);
+assert.equal(live.last_run_status,'completed');assert.equal(live.last_run_conclusion,'success');assert.equal(live.last_run_url,done.html_url);assert.equal(live.status,'ok');assert.equal(live.last_success_at,done.updated_at);
+const running=observedWorkflow(row,[{...done,status:'in_progress',conclusion:null}],checked);
+assert.equal(running.status,'running');assert.equal(running.last_run_conclusion,null);assert.equal(workflowResultLabel(running),'In corso');
+const old=snapshotWorkflow(row,'2026-12-28T17:51:36Z');assert.equal(old.last_run_url,null);assert.equal(old.last_run_conclusion,null);assert.equal(old.status,'unknown');
+assert.throws(()=>observedWorkflow(row,[{...done,html_url:'https://example.invalid/'}],checked));
+"""
+        subprocess.run(["node", "-e", script + assertions], check=True)
+        self.assertIn('credentials:"omit"', self.source)
+        self.assertIn('Conteggi delle 24 ore dal riepilogo', self.source)
+
     def test_operational_home_and_drilldown_are_separate(self):
         for element_id in ("overview-metrics", "overview-attention", "coverage-overview",
                            "quality-metrics", "venue-chips", "venue-count", "activity-badge",

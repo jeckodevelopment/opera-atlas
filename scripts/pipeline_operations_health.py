@@ -79,7 +79,14 @@ def workflow_health(name: str, runs: list[dict], now: datetime, cadence_hours: i
         "cancelled_24h": cancelled,
         "cancelled_followed_by_success_24h": recovered_after_cancel,
         "cancellation_note": "A subsequent successful run does not prove that every deferred candidate was published.",
+        # Current run and latest completed run are separate objects. The
+        # dashboard must not render a terminal outcome beside a different URL.
         "last_run_url": ordered[0].get("html_url") if ordered else None,
+        "last_run_status": ordered[0].get("status") if ordered else None,
+        "last_run_conclusion": ordered[0].get("conclusion") if ordered else None,
+        "last_run_updated_at": ordered[0].get("updated_at") if ordered else None,
+        "last_terminal_url": last_terminal.get("html_url") if last_terminal else None,
+        "last_terminal_updated_at": last_terminal.get("updated_at") if last_terminal else None,
     }
 
 
@@ -172,7 +179,8 @@ def github_runs(workflow: str, *, token: str, repository: str,
 def build(candidates: dict, evidence: dict, previous: dict | None, runs: dict[str, list[dict]],
           now: datetime) -> tuple[dict, dict]:
     state, metrics = update_observations(candidates, evidence, previous, now)
-    workflow_rows = [workflow_health(label, runs.get(filename, []), now, cadence)
+    workflow_rows = [{**workflow_health(label, runs.get(filename, []), now, cadence),
+                      "workflow_file": filename}
                      for filename, label, cadence in WORKFLOWS]
     report = {
         "schema_version": 1,

@@ -71,6 +71,24 @@ class PipelineOperationsHealthTests(unittest.TestCase):
         ], NOW, 24)
         self.assertEqual(report2["status"], "attention")
 
+    def test_pending_run_never_inherits_cancelled_status_or_log_link(self):
+        previous = NOW - timedelta(minutes=5)
+        running = {"status": "in_progress", "conclusion": None, "created_at": NOW.isoformat(),
+                   "updated_at": NOW.isoformat(), "html_url": "https://github.com/example/runs/124"}
+        cancelled = {"status": "completed", "conclusion": "cancelled", "created_at": previous.isoformat(),
+                     "updated_at": previous.isoformat(), "html_url": "https://github.com/example/runs/123"}
+        row = workflow_health("Media", [running, cancelled], NOW, None)
+        self.assertEqual(row["last_conclusion"], "cancelled")
+        self.assertEqual(row["last_terminal_url"], cancelled["html_url"])
+        self.assertEqual(row["last_run_url"], running["html_url"])
+        self.assertEqual(row["last_run_status"], "in_progress")
+        self.assertIsNone(row["last_run_conclusion"])
+        done = {**running, "status": "completed", "conclusion": "success"}
+        row = workflow_health("Media", [done, cancelled], NOW, None)
+        self.assertEqual(row["last_run_conclusion"], "success")
+        self.assertEqual(row["last_terminal_url"], done["html_url"])
+        self.assertEqual(row["status"], "ok")
+
     def test_workflow_history_fetches_second_page_when_24h_has_over_100_runs(self):
         from unittest.mock import patch
         from scripts.pipeline_operations_health import github_runs
