@@ -100,6 +100,11 @@ EXCLUDED_PATHS={
         "sipario-allorgano-per-santa-cecilia",
         "edipo",
     }),
+    # Exact Teatro Lirico Giorgio Gaber page: the official description identifies
+    # Dream as a musical, not an opera production.
+    "lirico-gaber-milano-rolling-opera": frozenset({
+        "dream-viaggio-nel-cuore-dellafrica-2",
+    }),
     "cosenza-inprimafila-rolling-opera": frozenset({
         "stagione-l-altro-teatro-cosenza",
         "capodanno-2027-tributo-vasco-synphony-cosenza",
