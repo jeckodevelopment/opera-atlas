@@ -1280,6 +1280,24 @@
       ]
     },
     {
+      "id": "curated:reviewed-2026-arezzo-rigoletto:2026-02-08",
+      "starts_at": "2026-02-08T17:00:00+01:00",
+      "local_date": "2026-02-08",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Petrarca",
+      "municipality": "Arezzo",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-venezia-teatro-la-fenice-la-traviata:2026-02-08",
       "starts_at": "2026-02-08T19:00:00+01:00",
       "local_date": "2026-02-08",
