@@ -23,7 +23,7 @@ class NewCensusTests(unittest.TestCase):
     def test_reviewed_dates_cannot_be_extended(self):
         facts = read("data/verified-launch-catalog.json")
         row = next(p for p in facts["productions"] if p["key"] == "reviewed-2026-arezzo-rigoletto")
-        row["dates"].append(["2026-02-09", "17:00"])
+        row["dates"].append(["2026-02-09", "23:59"])
         with self.assertRaisesRegex(ValueError, "unreviewed local census"):
             build_legacy(facts)
 
