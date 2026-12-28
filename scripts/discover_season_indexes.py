@@ -727,7 +727,9 @@ def eligible(key:str,url:str)->bool:
     from opera_atlas import cilea_opera as cilea
     if key==cilea.KEY:return cilea.eligible(url) or _cilea_season(url)
     from opera_atlas.umbria_tour import VENUES, season_year
+    from opera_atlas.umbria_rolling import announcement_url
     if key in VENUES:
+        if announcement_url(url): return True
         try: season_year(url)
         except ValueError: return False
         return True
@@ -1344,7 +1346,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path) for key,info in NEW.items()},
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
            for key,info in LOCAL.items()},
-        **{key:(HOST,"/stagione-lirica-2027/") for key in VENUES},
+        **{key:(HOST,"/stagione-lirica/") for key in VENUES},
         "cilea-reggio-rolling-opera":("www.catonateatro.it","/edizione/teatro-cilea-2026/"),
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
            for key,info in national.items()},
@@ -1461,8 +1463,8 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         if key=="cilea-reggio-rolling-opera":
             valid_season=_cilea_season(item["url"])
         elif key in VENUES:
-            try: season_year(item["url"]); valid_season=True
-            except ValueError: valid_season=False
+            from opera_atlas.umbria_rolling import INDEX as TLS_INDEX
+            valid_season = item["url"] == TLS_INDEX
         elif key in national:
             valid_season=item["url"]==national[key][0]
         elif key=="lirico-gaber-milano-rolling-opera":
@@ -1785,6 +1787,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
         if candidate.get("status") in ("needs_review","excluded_nonopera","already_catalogued"):
             candidate["status"]=classify(candidate["source_key"],candidate["official_url"],reviewed)
     statuses=[]
+    # The five venue-scoped TLS connectors share the same official programme.
+    # Reuse only fresh, successful responses within this single scan.
+    tls_pages={}
     timestamp=now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     db=connect()
     try:
@@ -1809,8 +1814,15 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 guerrieri_fallback=False
                 index_url=item["url"]
                 min_links=item["min_links"]
+                rolling_health={}
+                from opera_atlas.umbria_tour import VENUES as TLS_VENUES
+                def tls_fetch(url):
+                    if url not in tls_pages:
+                        tls_pages[url]=fetcher(db,source_id=row["id"],url=url,network_enabled=True)
+                    return tls_pages[url]
                 try:
-                    page=fetcher(db,source_id=row["id"],url=index_url,network_enabled=True)
+                    page=(tls_fetch(index_url) if item["key"] in TLS_VENUES else
+                          fetcher(db,source_id=row["id"],url=index_url,network_enabled=True))
                 except (FetchUnavailable, AccessDenied) as original:
                     if isinstance(original, AccessDenied) and item["key"] not in ("spoleto-tls-lirica-2026","rho-rolling-opera"):
                         raise
@@ -1886,7 +1898,15 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         min_links=1
                         primary_unavailable=True
                 try:
-                    if guerrieri_fallback:
+                    if item["key"] in TLS_VENUES:
+                        from opera_atlas.umbria_rolling import scan_rolling
+                        from scripts.publish_catalog_v2 import REGISTRY
+                        from datetime import date
+                        urls,rolling_health=scan_rolling(page.html,key=item["key"],
+                            today=date.fromisoformat(timestamp[:10]),
+                            fetch=lambda target:tls_fetch(target).html,
+                            registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+                    elif guerrieri_fallback:
                         from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
                         urls=guerrieri_calendar_links(page.html,index_url)
                     else:
@@ -1935,6 +1955,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                             urls=[]
                         else:
                             raise
+                    elif (item["key"]=="salerno-verdi-rolling-opera"
+                          and str(exc)=="future_salerno_season_not_yet_verified"):
+                        # A verified official empty filter is operational.
+                        urls=[]
+                        rolling_health={"programme_state":"awaiting_official_programme"}
                     elif (item["key"].startswith("ferrara-")
                           and item["key"].endswith("-opera-2026-27")
                           and str(exc) in (
@@ -1980,11 +2005,6 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     # for explicitly reviewed future-season endpoints. Keep
                     # 5xx, network errors and all other HTTP statuses technical.
                     future_endpoints={
-                        "spoleto-caio-tls-rolling",
-                        "todi-comunale-tls-rolling",
-                        "assisi-lyrick-tls-rolling",
-                        "perugia-morlacchi-tls-rolling",
-                        "citta-castello-illuminati-tls-rolling",
                         "modena-municipal-opera-2027-28",
                         "ferrara-season-opera-2027-28",
                         "jesi-opera-season-2027",
@@ -2164,10 +2184,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
             statuses.append({"key":item["key"],
                              "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
                              **page_health,
+                             **rolling_health,
                              **next_season_health,
                              "links":len(urls),
                              "empty_official_opera_calendar":(
-                                 item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") and len(urls)==0),
+                                 (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme") and len(urls)==0),
                              "required_links":item["min_links"],
                              "new_review_candidates":sum(
                                  x["source_key"]==item["key"] and x["status"]=="needs_review"

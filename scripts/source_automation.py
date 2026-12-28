@@ -358,6 +358,9 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
             "scan_classification": category,
             "status": record.get("status", "not_checked"),
             "diagnostic": record.get("diagnostic"),
+            "programme_state": record.get("programme_state"),
+            "observed_season_year": record.get("observed_season_year"),
+            "official_programme_url": record.get("official_programme_url"),
             "http_status": record.get("http_status"),
             "reason": record.get("reason"),
             "last_attempt_at": record.get("last_attempt_at"),
@@ -383,7 +386,8 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
         "technical_attention": sum(r["requires_technical_attention"] for r in items),
         "transient_failures": sum(r["failure_state"]=="transient" for r in items),
         "failure_grace_hours": GRACE_HOURS,
-        "future_programmes_not_verified": counts["future_programme_not_verified"],
+        "future_programmes_not_verified": counts["future_programme_not_verified"] + sum(
+            r["scan_classification"]=="verified_success" and r.get("programme_state")=="awaiting_official_programme" for r in items),
         "sources_with_unresolved_candidates": sum(
             (r["candidate_yield"] or {}).get("needs_review", 0) > 0 for r in items),
         "sources": items,
@@ -421,6 +425,9 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
                 "failure_reason": (check.get("diagnostic") or check.get("reason")
                                    if check.get("status") not in (None, "success") else None),
                 "http_status": check.get("http_status"),
+                "programme_state": check.get("programme_state"),
+                "observed_season_year": check.get("observed_season_year"),
+                "official_programme_url": check.get("official_programme_url"),
                 "last_attempt_at": check.get("last_attempt_at"),
                 **outage(check),
             })
@@ -455,6 +462,15 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         transient=any(s.get("failure_state")=="transient" for s in approved)
         persistent=any(s.get("failure_state")=="persistent" for s in approved)
         alert=bool(not successful and persistent)
+        # Programme availability is orthogonal to technical source health.
+        # Only a successfully validated index may mark an empty programme
+        # as technically operational. An old guessed 404 is not a success.
+        explicit_wait = any(s.get("programme_state")=="awaiting_official_programme" for s in successful)
+        explicit_announced = any(s.get("programme_state")=="announced" for s in successful)
+        awaiting_unverified = bool(not successful and approved and all(
+            s["failure_reason"]=="future_official_programme_unverified" for s in approved))
+        programme_state = ("announced" if explicit_announced else "awaiting_official_programme"
+                           if explicit_wait or awaiting_unverified else "not_measured")
         rows.append({
             "venue_id": venue["id"],
             "requires_technical_attention":alert,
@@ -464,6 +480,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
             "city": venue["city"],
             "region": venue["region"],
             "status": status,
+            "programme_state": programme_state,
             "configured_connectors": len(approved),
             "recent_successful_connectors": len(successful),
             "source_attention": ("none" if successful else
@@ -488,7 +505,11 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         "configured_not_operational": counts["configured_not_operational"],
         "not_automated": counts["not_automated"],
         "automated": len(rows) - counts["not_automated"],
+        # Legacy field is a non-operational partition only. Programme
+        # totals are independent of the technical partition.
         "awaiting_official_programme": awaiting,
+        "programmes_awaiting": sum(row["programme_state"]=="awaiting_official_programme" for row in rows),
+        "operational_awaiting_programme": sum(row["status"]=="operational" and row["programme_state"]=="awaiting_official_programme" for row in rows),
         "configured_without_verified_scan": counts["configured_not_operational"] - awaiting,
         "automation_remaining": counts["not_automated"],
         "failure_grace_hours": GRACE_HOURS,

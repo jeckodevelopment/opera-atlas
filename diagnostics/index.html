@@ -133,7 +133,7 @@ main{width:calc(100% - 228px);max-width:1710px;margin-left:228px;padding:30px 32
 <section class="view" id="view-venues" hidden aria-label="Teatri e fonti">
 <p class="muted">Controlla lo stato di ogni sede e apri il dettaglio per vedere le fonti e le date già individuate.</p>
 <div class="grid cards3" id="venue-stats"></div><div class="filter-chips" id="venue-chips" aria-label="Filtri rapidi"></div>
-<div class="toolbar"><label class="sr-only" for="venue-search">Cerca teatro</label><input type="search" id="venue-search" placeholder="Cerca teatro, città o regione"><label class="sr-only" for="venue-filter">Filtra connettore</label><select id="venue-filter"><option value="all">Tutte le sedi</option><option value="automated">Sedi con connettore</option><option value="errors">Errori (temporanei e persistenti)</option><option value="operational">Connettore operativo</option><option value="awaiting_official_programme">In attesa del programma ufficiale</option><option value="configured_not_operational">Scansione non verificata</option><option value="unverified">Altre sedi non verificate</option><option value="persistent">Disservizio persistente</option><option value="transient">Anomalia temporanea</option><option value="not_automated">Censiti senza connettore</option><option value="not_in_inventory">Da censire nell’inventario</option><option value="missing">Recite individuate da pubblicare</option></select></div>
+<div class="toolbar"><label class="sr-only" for="venue-search">Cerca teatro</label><input type="search" id="venue-search" placeholder="Cerca teatro, città o regione"><label class="sr-only" for="venue-filter">Filtra connettore</label><select id="venue-filter"><option value="all">Tutte le sedi</option><option value="automated">Sedi con connettore</option><option value="errors">Errori (temporanei e persistenti)</option><option value="operational">Connettore operativo</option><option value="awaiting_official_programme">In attesa del programma ufficiale</option><option value="awaiting_unverified">In attesa · fonte non verificata</option><option value="configured_not_operational">Scansione non verificata</option><option value="unverified">Altre sedi non verificate</option><option value="persistent">Disservizio persistente</option><option value="transient">Anomalia temporanea</option><option value="not_automated">Censiti senza connettore</option><option value="not_in_inventory">Da censire nell’inventario</option><option value="missing">Recite individuate da pubblicare</option></select></div>
 <p class="muted" id="venue-count" aria-live="polite"></p><div class="panel table-scroll" style="margin-top:8px"><table><thead><tr><th>Teatro</th><th>Stato</th><th>Motivo</th><th>Tentativi falliti</th><th>Ultimo tentativo</th><th>Recite pubblicate / individuate</th><th>Da verificare</th></tr></thead><tbody id="venue-rows"></tbody></table></div>
 </section>
 <section class="view" id="view-catalog" hidden aria-label="Catalogo">
@@ -289,7 +289,9 @@ function venueState(v){
 function failedSources(v){
  return (v.sources||[]).filter(s=>!s.recent_success&&s.failure_state!=="none"&&s.consecutive_failures>0)
 }
+function programmeAwaiting(v){return v.programme_state==="awaiting_official_programme"||v.source_attention==="awaiting_official_programme"}
 function venueCause(v){
+ if(v.status==="operational"&&programmeAwaiting(v))return "Connettore operativo; in attesa di nuove recite ufficiali";
  if(v.status==="operational")return (v.sources||[]).some(s=>s.requires_technical_attention)?"Operativa; fonte secondaria da verificare":"Verifica disponibile";
  if(v.source_attention==="awaiting_official_programme")return "Programma ufficiale non ancora verificato";
  if(v.status==="not_automated")return "Nessuna fonte configurata";
@@ -401,7 +403,7 @@ function overview(){
  const total=num(data.auto.total_venues),active=num(data.auto.automated);
  const states=[
   ["Operative",num(data.auto.operational),"good","operational"],
-  ["Programma non ancora verificato",num(data.auto.awaiting_official_programme),"neutral","awaiting_official_programme"],
+  ["Fonte non ancora verificata · programma in attesa",num(data.auto.awaiting_official_programme),"neutral","awaiting_unverified"],
   ["Errori temporanei",num(data.auto.venues_with_transient_failures),"warn","transient"],
   ["Errori persistenti",num(data.auto.venues_with_persistent_failures),"bad","persistent"],
   ["Senza connettore",num(data.auto.not_automated),"unconfigured","not_automated"]
@@ -415,6 +417,8 @@ function overview(){
  for(const [label,n,t,filter] of states){const b=el("button");b.type="button";b.append(el("span",undefined,"dot "+t),el("span",label),el("strong",nf(n)));b.addEventListener("click",op({filter}));legend.append(b)}
  coverage.append(legend,el("div",undefined,"divider"));
  const row=el("div",undefined,"section-head");row.append(el("strong",nf(active)+" su "+nf(total)),pill("Connettore configurato","good"));coverage.append(row,el("p","Una sede può restare operativa anche se una fonte secondaria ha un problema. Una fonte operativa non garantisce la completezza del cartellone.","muted"));
+ const waiting=venues.filter(programmeAwaiting),operWaiting=waiting.filter(v=>v.status==="operational").length;
+ const waitingRow=el("button",undefined,"priority-row");waitingRow.type="button";waitingRow.append(el("span",undefined,"dot neutral"),el("strong",nf(waiting.length)+" sedi in attesa di nuove recite · "+nf(operWaiting)+" già operative"),el("span","›","arrow"));waitingRow.addEventListener("click",op({filter:"awaiting_official_programme"}));coverage.append(waitingRow,el("p","Attesa del programma e operatività tecnica sono indicatori indipendenti.","muted small"));
  clear("overview-attention");
  const urgent=activities.filter(a=>a.priority>=2);
  const highlights=(urgent.length?urgent:activities).slice(0,5);
@@ -441,7 +445,8 @@ function matchesVenue(v,filter){
  if(filter==="missing")return num(v.rec?.missing)>0;
  if(filter==="configured_not_operational")return v.status===filter&&v.source_attention!=="awaiting_official_programme";
  if(filter==="unverified")return v.status==="configured_not_operational"&&v.source_attention!=="awaiting_official_programme"&&!["persistent","transient"].includes(v.outage_state);
- if(filter==="awaiting_official_programme")return v.source_attention===filter;
+ if(filter==="awaiting_official_programme")return programmeAwaiting(v);
+ if(filter==="awaiting_unverified")return v.status!=="operational"&&v.source_attention==="awaiting_official_programme";
  if(filter==="persistent"||filter==="transient")return v.outage_state===filter&&v.status!=="operational";
  return v.status===filter
 }
@@ -450,7 +455,7 @@ function renderVenues(){
  clear("venue-stats");
  const stats=[
  ["Sedi operative",num(data.auto.operational),"operational","good"],
- ["In attesa del programma",num(data.auto.awaiting_official_programme),"awaiting_official_programme",""],
+ ["In attesa del programma",venues.filter(programmeAwaiting).length,"awaiting_official_programme",""],
  ["Errori temporanei",num(data.auto.venues_with_transient_failures),"transient","warn"],
  ["Errori persistenti",num(data.auto.venues_with_persistent_failures),"persistent","bad"],
  ["Senza connettore",num(data.auto.not_automated),"not_automated",""],
@@ -474,7 +479,7 @@ function renderVenues(){
   const tr=el("tr"),name=el("td"),b=el("button",v.venue||"Sede non identificata","linkbutton");
   b.type="button";b.setAttribute("aria-expanded","false");
   name.append(b,el("div",[v.city,v.region].filter(Boolean).join(" · "),"muted"));tr.append(name);
-  const status=el("td");status.append(pill(venueState(v),venueSeverity(v)));tr.append(status);
+  const status=el("td");status.append(pill(venueState(v),venueSeverity(v)));if(v.status==="operational"&&programmeAwaiting(v))status.append(el("div","Programma in attesa","muted small"));tr.append(status);
   cell(tr,venueCause(v));const failures=venueFailures(v);cell(tr,failures===null?"—":nf(failures));
   const attempts=(v.sources||[]).map(s=>s.last_attempt_at).filter(Boolean).sort();cell(tr,fmt(attempts.at(-1)));
   cell(tr,v.rec?nf(v.rec.published)+" / "+nf(v.rec.found):"Non misurato");
@@ -485,7 +490,7 @@ function renderVenues(){
   if(!(v.sources||[]).length)td.append(el("p",v.status==="not_in_inventory"?"Sede pubblicata ma assente dall’inventario tecnico: automazione non verificabile.":"Sede censita senza connettore associato.","muted"));
   for(const s of v.sources||[]){
    const p=el("p");p.append(el("strong",s.source_key+" · "),el("span",(reasonText(s.last_status)||"Non verificato")+" · ultimo tentativo "+fmt(s.last_attempt_at)+(s.failure_reason?" · "+reasonText(s.failure_reason):"")+(s.http_status?" · HTTP "+s.http_status:"")+(s.first_failure_at?" · primo errore "+fmt(s.first_failure_at)+" · "+num(s.consecutive_failures)+" tentativi falliti":"")));
-   if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));td.append(p)
+   if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));td.append(p)
   }
   td.append(el("p","Recite mancanti tra quelle individuate: "+(v.rec?nf(num(v.rec.missing)):"non misurate")+". Copertura assoluta della stagione: non verificata.","muted"));
   if(v.cat?.pending?.length){td.append(el("strong","Candidate in revisione"));for(const p of v.cat.pending){const div=el("p");if(p.official_url)div.append(link(p.official_url,reasonText(p.detail_reason||p.detail_outcome)||"Apri fonte"));else div.append(el("span",reasonText(p.detail_reason||p.detail_outcome)||"Da approfondire"));div.append(el("span"," · "+p.candidate_id,"muted small"));td.append(div)}}

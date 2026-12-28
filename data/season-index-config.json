@@ -746,21 +746,21 @@
     },
     {
       "key": "assisi-lyrick-tls-rolling",
-      "url": "https://tls-belli.it/stagione-lirica-2027/",
+      "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
     },
     {
       "key": "perugia-morlacchi-tls-rolling",
-      "url": "https://tls-belli.it/stagione-lirica-2027/",
+      "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
     },
     {
       "key": "citta-castello-illuminati-tls-rolling",
-      "url": "https://tls-belli.it/stagione-lirica-2027/",
+      "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
@@ -774,14 +774,14 @@
     },
     {
       "key": "spoleto-caio-tls-rolling",
-      "url": "https://tls-belli.it/stagione-lirica-2027/",
+      "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
     },
     {
       "key": "todi-comunale-tls-rolling",
-      "url": "https://tls-belli.it/stagione-lirica-2027/",
+      "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",
       "access_status": "approved",
       "min_links": 1
