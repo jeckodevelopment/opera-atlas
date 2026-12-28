@@ -298,7 +298,7 @@
         },
         {
           "month": "2026-07",
-          "published_known": 0,
+          "published_known": 3,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -780,7 +780,7 @@
         },
         {
           "month": "2026-09",
-          "published_known": 0,
+          "published_known": 5,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -789,7 +789,7 @@
         },
         {
           "month": "2026-10",
-          "published_known": 0,
+          "published_known": 7,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -878,7 +878,7 @@
         },
         {
           "month": "2026-07",
-          "published_known": 0,
+          "published_known": 4,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -887,7 +887,7 @@
         },
         {
           "month": "2026-08",
-          "published_known": 0,
+          "published_known": 4,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -896,7 +896,7 @@
         },
         {
           "month": "2026-09",
-          "published_known": 0,
+          "published_known": 1,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -1083,7 +1083,7 @@
         },
         {
           "month": "2026-04",
-          "published_known": 0,
+          "published_known": 3,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -1092,7 +1092,7 @@
         },
         {
           "month": "2026-05",
-          "published_known": 8,
+          "published_known": 10,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -1137,7 +1137,7 @@
         },
         {
           "month": "2026-10",
-          "published_known": 0,
+          "published_known": 8,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -2957,7 +2957,7 @@
         },
         {
           "month": "2026-06",
-          "published_known": 0,
+          "published_known": 5,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -4572,7 +4572,7 @@
         },
         {
           "month": "2026-05",
-          "published_known": 9,
+          "published_known": 10,
           "independently_observed": 9,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -4652,7 +4652,7 @@
       "months": [
         {
           "month": "2026-01",
-          "published_known": 0,
+          "published_known": 5,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -11505,7 +11505,7 @@
         },
         {
           "month": "2026-02",
-          "published_known": 1,
+          "published_known": 2,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
@@ -11944,6 +11944,122 @@
         {
           "month": "2026-12",
           "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        }
+      ],
+      "year_status": "not_verified_complete"
+    },
+    {
+      "venue_id": "oa-vd-000105",
+      "venue": "Teatro Valentino Garavani",
+      "city": "Voghera",
+      "months": [
+        {
+          "month": "2026-01",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-02",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-03",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-04",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-05",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-06",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-07",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-08",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-09",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-10",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-11",
+          "published_known": 0,
+          "independently_observed": 0,
+          "observed_not_published": 0,
+          "historical_official_candidates": [],
+          "status": "not_verified_complete",
+          "official_full_calendar_checked": false
+        },
+        {
+          "month": "2026-12",
+          "published_known": 1,
           "independently_observed": 0,
           "observed_not_published": 0,
           "historical_official_candidates": [],
