@@ -24,9 +24,10 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-28T02:07:59+00:00",
+      "checked_at": "2026-12-28T14:48:30+00:00",
       "composer": "Cristian Carrara",
-      "status": "review_required",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
@@ -43,7 +44,7 @@
     },
     {
       "candidates": [],
-      "checked_at": "2026-12-28T02:08:00+00:00",
+      "checked_at": "2026-12-28T14:48:37+00:00",
       "composer": "Nino Rota",
       "reason": "WikimediaError",
       "status": "retry_required",
