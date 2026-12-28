@@ -2,7 +2,7 @@
 import unittest
 from opera_atlas.verified_civic_work_images import (
     verified_civic_image,is_verified_civic_image,SOURCE,TITLE,COMPOSER,IMAGE,PROVENANCE,
-    NAPOLI_SOURCE,NAPOLI_PROVENANCE,NAPOLI_IMAGE,NAPOLI_TITLE,NAPOLI_COMPOSER)
+    NAPOLI_SOURCE,NAPOLI_PROVENANCE,NAPOLI_IMAGE,NAPOLI_TITLE,NAPOLI_COMPOSER,KIND)
 from scripts.auto_catalogue import verified_candidate_image
 
 
