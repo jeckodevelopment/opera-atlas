@@ -1399,8 +1399,8 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         "filarmonico-verona-rolling-opera":("www.arena.it","/prossime-stagioni/"),
         "pisa-verdi-opera-2026-27":("teatrodipisa.it","/tipologia-spettacolo/opera/"),
         "pisa-future-calendar":("teatrodipisa.it","/calendario/categoria/opera/elenco/"),
-        "salerno-verdi-opera-2026":("cultura.comune.salerno.it","/teatro-verdi/la-stagione/"),
-        "salerno-verdi-rolling-opera":("cultura.comune.salerno.it","/teatro-verdi/la-stagione/"),
+        "salerno-verdi-opera-2026":("cultura.comune.salerno.it","/categoria-evento/rassegne/stagione-lirica-teatro-verdi/"),
+        "salerno-verdi-rolling-opera":("cultura.comune.salerno.it","/eventi/"),
         "macerata-festival-2027":("www.sferisterio.it","/"),
         "camogli-spazio-musica-rolling":("www.teatrosocialecamogli.it","/programma-stagione/spazio-musica/"),
         "festival-verdi-rolling":("teatroregioparma.it","/categoria-spettacoli/edizione-27-festival-verdi/"),
@@ -1582,9 +1582,9 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         elif key=="pisa-verdi-opera-2026-27":
             valid_season=index.path=="/tipologia-spettacolo/opera/" and not index.query
         elif key=="salerno-verdi-rolling-opera":
-            valid_season=index.path=="/teatro-verdi/la-stagione/" and not index.query
+            valid_season=index.path=="/eventi/" and index.query=="filtro_cat=opera"
         elif key=="salerno-verdi-opera-2026":
-            valid_season=index.path=="/teatro-verdi/la-stagione/" and not index.query
+            valid_season=index.path=="/categoria-evento/rassegne/stagione-lirica-teatro-verdi/" and not index.query
         elif key=="camogli-spazio-musica-rolling":
             valid_season=index.path in ("/programma-stagione/", "/programma-stagione/spazio-musica/") and not index.query
         elif key=="festival-verdi-rolling":
@@ -1663,7 +1663,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         else:
             valid_season=index.path==path
         if (index.scheme!="https" or index.hostname!=host or not valid_season
-            or (index.query and key not in ("lecce-politeama-opera-2026","mantova-sociale-rolling-opera","bologna-comunale-opera-2026","bologna-comunale-opera-2027","verdi-trieste-season-2026-27","chieti-marrucino-season-2027","lecce-provincia-season-2027")) or index.fragment or index.port is not None
+            or (index.query and key not in ("lecce-politeama-opera-2026","mantova-sociale-rolling-opera","bologna-comunale-opera-2026","bologna-comunale-opera-2027","verdi-trieste-season-2026-27","chieti-marrucino-season-2027","lecce-provincia-season-2027","salerno-verdi-rolling-opera")) or index.fragment or index.port is not None
             or item["official_url"]!="https://"+host+"/"):
             raise ValueError(f"index URL outside exact official allowlist: {key}")
         if item["access_status"] not in {"approved","pending","blocked"}:

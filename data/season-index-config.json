@@ -341,14 +341,14 @@
     {
       "key": "salerno-verdi-opera-2026",
       "official_url": "https://cultura.comune.salerno.it/",
-      "url": "https://cultura.comune.salerno.it/teatro-verdi/la-stagione/",
+      "url": "https://cultura.comune.salerno.it/categoria-evento/rassegne/stagione-lirica-teatro-verdi/",
       "access_status": "approved",
       "min_links": 6
     },
     {
       "key": "salerno-verdi-rolling-opera",
       "official_url": "https://cultura.comune.salerno.it/",
-      "url": "https://cultura.comune.salerno.it/teatro-verdi/la-stagione/",
+      "url": "https://cultura.comune.salerno.it/eventi/?filtro_cat=opera",
       "access_status": "approved",
       "min_links": 1
     },

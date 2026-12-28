@@ -99,6 +99,7 @@ INDEX_VENUES = {
     "pisa-verdi-opera-2026-27": ("Pisa|Teatro Verdi",),
     "pisa-future-calendar": ("Pisa|Teatro Verdi",),
     "salerno-verdi-opera-2026": ("Salerno|Teatro Municipale Giuseppe Verdi",),
+    "salerno-verdi-rolling-opera": ("Salerno|Teatro Municipale Giuseppe Verdi",),
     "festival-verdi-rolling": ("Parma|Teatro Regio di Parma", "Busseto|Teatro Giuseppe Verdi",
                                "Parma|Teatro Farnese"),
     # The 2027 MOF season is explicitly hosted at the Arena Sferisterio on the official festival site.
