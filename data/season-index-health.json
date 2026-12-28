@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T21:23:38+00:00",
+  "checked_at": "2026-12-28T21:44:43+00:00",
   "sources": [
     {
       "key": "ancona-cavalleria-program-2026",
@@ -1441,10 +1441,10 @@
       "empty_official_opera_calendar": false,
       "required_links": 1,
       "new_review_candidates": 0,
-      "last_attempt_at": "2026-12-28T21:22:29+00:00",
+      "last_attempt_at": "2026-12-28T21:44:43+00:00",
       "first_failure_at": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-28T21:22:29+00:00",
+      "last_success_at": "2026-12-28T21:44:43+00:00",
       "last_successful_links": 6,
       "current_scan_verified": true
     },
