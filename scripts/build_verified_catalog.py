@@ -1281,6 +1281,20 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
         "source_url": "https://www.arena.it/magazine/news/arena-a-tutto-verdi-dal-25-al-27-giugno/",
         "dates": [["2026-06-26","21:15"],["2026-07-04","21:15"],["2026-07-12","21:15"],["2026-07-18","21:15"],["2026-07-23","21:15"],["2026-08-01","21:00"],["2026-08-08","21:00"],["2026-08-20","21:00"],["2026-08-28","21:00"],["2026-09-09","21:00"]],
     }
+    reconciled_2026["historical-2026-como-macbeth"] = {
+        "title": "Macbeth", "composer": "Giuseppe Verdi",
+        "venue": "Teatro Sociale",
+        "municipality": "Como", "region": "Lombardia",
+        "source_url": "https://teatrosocialecomo.it/spettacoli/macbeth/",
+        "dates": [["2026-07-02","21:30"],["2026-07-04","21:30"],["2026-07-06","21:30"]],
+    }
+    reconciled_2026["historical-2026-palermo-rigoletto"] = {
+        "title": "Rigoletto", "composer": "Giuseppe Verdi",
+        "venue": "Teatro Massimo",
+        "municipality": "Palermo", "region": "Sicilia",
+        "source_url": "https://www.teatromassimo.it/event/rigoletto-2/",
+        "dates": [["2026-10-23","20:00"],["2026-10-24","20:00"],["2026-10-25","17:30"],["2026-10-27","18:30"],["2026-10-28","18:30"],["2026-10-29","18:30"],["2026-10-30","18:30"],["2026-10-31","18:30"]],
+    }
     # Santa Cecilia's official scenic Siegfried, with the three public
     # performances listed on the production page. The venue is the complex.
     reconciled_2026["reviewed-2026-santa-cecilia-siegfried"] = {
