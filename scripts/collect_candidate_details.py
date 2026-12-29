@@ -1234,8 +1234,11 @@ def selected_candidates(candidates:dict,*,today:date|None=None)->list[dict]:
     allowed={x["key"]:x for x in validate_config(json.loads(CONFIG.read_text(encoding="utf-8")))
              if x["access_status"]=="approved"}
     possible=[]
+    from opera_atlas.reobservations import valid_observation
+    by_id={row["id"]:row for row in candidates["candidates"]}
     for x in candidates["candidates"]:
         if x.get("status")!="needs_review":continue
+        if x.get("reobserves") and not valid_observation(x,by_id):continue
         key=x.get("source_key")
         source=allowed.get(key)
         if source is None:continue
@@ -1981,8 +1984,14 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"] == "festival-verdi-rolling":
-                    parsers=[("official_festival_credit",lambda:parse_known_opera_detail(
-                        item["source_key"],item["official_url"],page.html,registry))]
+                    if item.get("reobserves"):
+                        from opera_atlas.festival_verdi_future import edition_year,parse_detail
+                        parsers=[("official_festival_credit",lambda:parse_detail(
+                            page.html,url=item["official_url"],
+                            year=edition_year(item["observation_index_url"]),registry=registry))]
+                    else:
+                        parsers=[("official_festival_credit",lambda:parse_known_opera_detail(
+                            item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"] == "voghera-valentino-rolling-opera":
                     parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]

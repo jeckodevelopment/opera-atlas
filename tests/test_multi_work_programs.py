@@ -45,6 +45,42 @@ class MultiWorkProgramTests(unittest.TestCase):
         self.assertEqual(len({p["id"] for p in bill["performances"]}),7)
         self.assertEqual(self.build(),bill)
 
+    def test_reobserved_program_url_preserves_previous_edition(self):
+        from opera_atlas.reobservations import observation_id
+        from scripts.build_verified_catalog import MANIFEST
+        from scripts.discover_season_indexes import CONFIG
+        from scripts.publish_programs import REVIEWED_WORKS
+        manifest=json.loads(MANIFEST.read_text())
+        config=json.loads(CONFIG.read_text())
+        reviewed=json.loads(REVIEWED_WORKS.read_text())
+        base=assemble_programs(self.candidates,self.evidence,self.registry,manifest,config,reviewed)
+        old=next(p for p in base["programs"] if p["source_url"]==self.details["source_url"])
+        key=self.details["source_key"]
+        url=self.details["source_url"]
+        index=next(s["url"] for s in config["sources"] if s["key"]==key)
+        cid=observation_id(key,url,index,"2029-01")
+        candidate={**self.candidate,"id":cid,"reobserves":self.candidate["id"],
+                   "status":"needs_review","first_seen":"2029-01-01T00:00:00+00:00",
+                   "observation_index_url":index,"observation_month":"2029-01"}
+        detail=copy.deepcopy(self.details)
+        detail["candidate_id"]=cid
+        for row in detail["event_facts"]:
+            row["date"]="2029"+row["date"][4:]
+            row["starts_at"]="2029"+row["starts_at"][4:]
+        candidates={**self.candidates,"candidates":[*self.candidates["candidates"],candidate]}
+        evidence={**self.evidence,"evidence":[*self.evidence["evidence"],detail]}
+        result=assemble_programs(candidates,evidence,self.registry,manifest,config,reviewed)
+        self.assertIn(old,result["programs"])
+        other=next(p for p in result["programs"] if p["source_url"]==url and p["id"]!=old["id"])
+        self.assertEqual(len(other["performances"]),len(old["performances"]))
+        self.assertTrue(all(r["local_date"].startswith("2029") for r in other["performances"]))
+        self.assertEqual(result,assemble_programs(candidates,evidence,self.registry,manifest,config,reviewed))
+        # Unchanged observation of the original programme is not a duplicate.
+        repeated={**self.details,"candidate_id":cid}
+        identical=assemble_programs(candidates,{**self.evidence,"evidence":[*self.evidence["evidence"],repeated]},
+                                    self.registry,manifest,config,reviewed)
+        self.assertEqual(base,identical)
+
     def test_generic_shared_schedule_no_duplicate_tickets(self):
         detail=copy.deepcopy(self.details)
         detail["source_key"]="teatro-grande-opera-2026"
