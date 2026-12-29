@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
 
-from opera_atlas.credited_work import identity, composer_credit
+from opera_atlas.credited_work import identity
 
 KEY = "roma-santa-cecilia-rolling-opera"
 ORIGIN = "https://santacecilia.it/"
@@ -140,8 +140,26 @@ def parse_detail(html, *, url, registry=None):
             raise NotOpera("unique credited complete work missing")
         title = label.split(":", 1)[1].split("/")[0].strip()
         try:
-            composer = composer_credit(text, title=title)
-            title, composer = identity(title, composer, registry)
+            # The programme prints the credited name in a strong
+            # block before the work title, not a flattened phrase that can
+            # absorb the title's first word into the composer's name.
+            from opera_atlas.credited_work import name_after
+            credits=set()
+            for paragraph in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>",programme)[:4]:
+                labels=re.findall(r"(?is)<strong\b[^>]*>(.*?)</strong>",paragraph)
+                if len(labels)!=1:
+                    continue
+                visible=unescape(re.sub(r"<[^>]+>"," ",paragraph))
+                if not re.search(re.escape(title),visible,re.I):
+                    continue
+                label=unescape(re.sub(r"<[^>]+>"," ",labels[0])).strip()
+                label=re.sub(r"(?i)^musica\s+di\s+","",label)
+                given=name_after(label,0)
+                if given==label.rstrip("."):
+                    credits.add(given)
+            if len(credits)!=1:
+                raise ValueError("unique programme composer missing")
+            title, composer = identity(title,credits.pop(),registry)
         except ValueError as exc:
             raise NotOpera("unique credited complete work missing") from exc
     else:

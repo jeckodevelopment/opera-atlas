@@ -207,6 +207,20 @@ def parse_detail(html, *, key, url, registry):
                    if w["title"].casefold().replace("’", "'") == heading.casefold().replace("’", "'")
                    and re.search(r"\bdi\s+" +
                        re.escape(w["composer"].split()[-1]) + r"\b", primary, re.I)}
+        if not matches and key in ("pinerolo-incontro-rolling","taranto-opera-rolling"):
+            # A new commissioning or visiting production is not constrained
+            # to the registry's past titles. Require an explicit full opera
+            # genre and a full composer credit attached to this exact title.
+            from opera_atlas.credited_work import name_after
+            if (re.search(r"(?i)\b(?:opera lirica|opera in \w+ atti|melodramma|dramma lirico)\b",primary)
+                    and not re.search(r"(?i)\b(?:riduzion[ei]|opera breve|concert[oi]|scuole)\b",primary)):
+                credits=set()
+                for label in re.finditer(re.escape(heading)+r"\s+(?:(?i:musica)\s+)?(?i:di)\s+",primary,re.I):
+                    try:
+                        credits.add(name_after(re.split(r"(?i)\b(?:rappresentazioni|rappresentazione|data|orario|luogo)\b",primary[label.end():],maxsplit=1)[0],0))
+                    except ValueError:
+                        continue
+                matches=credits
         if not matches and key == "fidenza-magnani-rolling-opera":
             from opera_atlas.credited_work import composer_credit
             try:

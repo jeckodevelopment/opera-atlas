@@ -108,12 +108,17 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     if re.search(r"\b(?:musical|gala lirico|galà lirico|concerto di arie)\b",
                  title + " " + primary[:220], re.I):
         raise ValueError("Mantova concert or musical is not an opera")
-    credits = re.findall(r"\b(?:di|composta da|musica di)\s+"
-                         r"(Giuseppe Verdi|Giacomo Puccini|Wolfgang Amadeus Mozart|"
-                         r"Gaetano Donizetti|Gioachino Rossini|Vincenzo Bellini|"
-                         r"Richard Wagner|Pietro Mascagni|Ruggero Leoncavallo)\b",
-                         primary, re.I)
-    if len(set(x.casefold() for x in credits)) != 1:
+    # Work credits must come from the event's own title or an explicit
+    # music attribution, not nine names retained from previous seasons.
+    from opera_atlas.credited_work import name_after, normalize_credit
+    credits=set()
+    for label in re.finditer(r"(?i)(?:\bmusica\s+di\s+|\bcomposta\s+da\s+|"+
+                             re.escape(title)+r"\s+di\s+)",primary):
+        try:
+            credits.add(normalize_credit(name_after(primary,label.end())))
+        except ValueError:
+            continue
+    if len(credits)!=1:
         raise ValueError("Mantova composer not unambiguously credited")
     if not re.search(r"\bTeatro Sociale di Mantova\b", primary, re.I):
         raise ValueError("Mantova official venue missing")
