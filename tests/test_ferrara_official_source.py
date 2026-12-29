@@ -60,12 +60,13 @@ class FerraraOfficialSourceTests(unittest.TestCase):
         requests=[]
         def fetch(db,*,source_id,url,network_enabled):
             requests.append(url)
-            if url==URL: raise FetchUnavailable("page unavailable")
+            if url==URL: raise FetchUnavailable("page unavailable",category="timeout")
             if url==TOURISM_URL: return FetchResult(url,body,"a"*64,len(body))
             raise AssertionError(url)
         candidates,health=scan(config,{"schema_version":1,"candidates":[]},
                                fetcher=fetch,network_enabled=True,source_keys=set(KEYS))
         self.assertEqual(len(health),5)
+        self.assertCountEqual(requests,[URL,TOURISM_URL])
         self.assertTrue(all(x["status"]=="success" and x["fallback_official_source"]=="www.ferrarainfo.com" for x in health))
         self.assertTrue(all(x["status"]=="already_catalogued" and x["official_url"]==URL for x in candidates["candidates"]))
         self.assertEqual(len(candidates["candidates"]),5)
