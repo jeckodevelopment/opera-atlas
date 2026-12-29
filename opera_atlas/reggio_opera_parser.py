@@ -81,9 +81,9 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
         if not clock or not price or not action:
             raise ValueError("incomplete Valli ticket dates")
         day,month,year=m.groups()
+        if int(year) < 2026:
+            raise ValueError("outside Atlas historical coverage")
         iso=date(int(year),int(month),int(day)).isoformat()
-        if int(year) not in (2026,2027):
-            raise ValueError("outside 2026/27 Valli Opera season")
         if int(price.group(1))==0 and price.group(2)=="00":
             continue
         if iso in found:

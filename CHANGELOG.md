@@ -20,6 +20,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Aggiornata l'informativa e il verbale privacy/cookie dopo la localizzazione dei media: immagini locali e richieste residue, feed pubblici e Google Maps, dati biografici, hosting e criteri di conservazione; verifiche contrattuali e di rete esplicitamente ancora aperte (#1079).
 
 ### Correzioni
+- Lucca, Piacenza, Reggio Emilia, Catania e Trieste: i dettagli con recite esplicitamente datate non sono più limitati alla stagione 2026/27. Per Lucca e Piacenza la scoperta anticipata può acquisire una singola nuova produzione verificata, senza sostituire prematuramente il cartellone precedente. Le attribuzioni storiche di Catania non valgono per stagioni future.
 - Vicenza in Lirica e Sabbioneta: le schede ufficiali riconoscono anche opere e autori nuovi, mediante crediti espliciti anziché elenchi di compositori ammessi; test di discovery e raccolta su una stagione futura sintetica, senza cambiare il catalogo storico.
 - Sabbioneta: il collector usa esclusivamente il parser ufficiale per titolo, compositore, sede e orario locale; escluse le due schede non operistiche Edipo e Sipario all’Organo per Santa Cecilia dopo verifica del programma (#685).
 - La scansione può validare l'HTML restituito con HTTP 202; l'esito resta subordinato alla verifica strutturale dell'estrattore ufficiale (#679).

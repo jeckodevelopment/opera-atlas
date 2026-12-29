@@ -79,11 +79,11 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     dates = {}
     for match in rx.finditer(text):
         day, month, year, hour, minute = match.groups()
+        if int(year) < 2026:
+            raise ValueError("outside Atlas historical coverage")
         if month.casefold() not in MONTHS:
             raise ValueError("unrecognized month")
         iso = date(int(year), MONTHS[month.casefold()], int(day)).isoformat()
-        if not 2026 <= int(year) <= 2027:
-            raise ValueError("Trieste date outside approved season")
         clock = f"{int(hour):02d}:{minute}"
         if iso in dates and dates[iso] != clock:
             raise ValueError("conflicting clock on one official date")

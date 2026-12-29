@@ -1702,7 +1702,41 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
         return [],{}
     try:
         page=fetcher(db,source_id=source_id,url=target,network_enabled=True)
-        links=extract(item["key"],target,page.html,item["min_links"])
+        key=item["key"]
+        # For an emerging season, discover just one published opera instead
+        # of requiring the previous season's number of titles. If the index
+        # is still sparse, require an independently dated first-party detail
+        # before admitting any review candidate. Keep the existing rollover
+        # threshold so the old working index is not replaced prematurely.
+        early_keys={"piacenza-opera-2026-27","giglio-lucca-opera-2026-27"}
+        links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
+        if key in early_keys:
+            if key=="giglio-lucca-opera-2026-27":
+                year=int(re.search(r"stagione-(20\d{2})-",target)[1])
+                prefix=urlsplit(target).path
+                links=[url for url in links if urlsplit(url).path.startswith(prefix)]
+            else:
+                year=2000+int(re.search(r"stagione-(\d{2})-",target)[1])
+            if len(links)<item["min_links"]:
+                if key=="piacenza-opera-2026-27":
+                    from opera_atlas.piacenza_opera_parser import parse_detail
+                else:
+                    from opera_atlas.lucca_opera_parser import parse_detail
+                verified=[]
+                for link in links:
+                    try:
+                        detail=fetcher(db,source_id=source_id,url=link,network_enabled=True)
+                        _,_,_,dates=parse_detail(detail.html,url=link)
+                        if all(int(day[:4]) in (year,year+1) for day,_ in dates):
+                            verified.append(link)
+                    except (AccessDenied,FetchUnavailable,ValueError):
+                        continue
+                if not verified:
+                    raise ValueError("future season details not verified")
+                return verified,{"next_season_status":"verified",
+                                 "next_season_url":target,
+                                 "next_season_links":len(verified),
+                                 "next_season_partial_index":True}
         if item["key"]=="scala-season-2026-27":
             prefix=urlsplit(target).path.replace("/index.html","/opera/")
             if not all(urlsplit(link).path.startswith(prefix) for link in links):

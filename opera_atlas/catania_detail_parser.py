@@ -76,8 +76,6 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     known = reviewed if reviewed and comparable(title) == comparable(reviewed[0]) else None
     if composer_match:
         composer = composer_match.group(1)
-        if known and composer != known[1]:
-            raise ValueError("conflicting official composer")
     elif known:
         composer = known[1]
     else:
@@ -90,7 +88,7 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     # for individual daily recite. Parse only the signed programme below
     # the "Prima rappresentazione" heading and before global navigation.
     match = re.search(r"\bPrima rappresentazione\b(.*?)\bNaviga sul sito\b", body, re.I)
-    new_layout = not match and known is not None
+    new_layout = not match and (known is not None or composer_match is not None)
     if new_layout:
         # New official layout: the exact H1 precedes individual dated turns.
         # The footer is still mandatory; metadata ranges are never parsed.
@@ -107,14 +105,18 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
         r"\s+ore\s+([01]?\d|2[0-3])[.:]([0-5]\d)\s*\(Turno\s+[A-Z0-9]+\)")
     found = {}
     for day, month, year, hour, minute in rx.findall(section):
+        if int(year) < 2026:
+            raise ValueError("outside Atlas historical coverage")
         iso = date(int(year), MONTHS[month.casefold()], int(day)).isoformat()
-        if iso[:4] not in ("2026", "2027"):
-            raise ValueError("unexpected season year")
+        if not composer_match and iso[:4] not in ("2026", "2027"):
+            raise ValueError("archival composer evidence is not valid for a future season")
+        if known and iso[:4] in ("2026","2027") and composer != known[1]:
+            raise ValueError("conflicting official composer")
         clock = f"{int(hour):02d}:{minute}"
         if iso in found:
             raise ValueError("duplicate or conflicting official recital")
         found[iso] = clock
-    if new_layout and len(found) != 7:
+    if new_layout and not composer_match and len(found) != 7:
         raise ValueError("incomplete reviewed seven-turn Bellini schedule")
     if not found or len(found) > 20:
         raise ValueError("missing or implausible individual recital dates")
@@ -122,6 +124,6 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     # This deliberately fails if the theatre changes the per-turn schema.
     if len(re.findall(r"\bore\s+(?:[01]?\d|2[0-3])[.:][0-5]\d", section, re.I)) != len(found):
         raise ValueError("incomplete official Bellini showtime extraction")
-    if known and parsed.path == "/eventi/das-rheingold-loro-del-reno-2/":
+    if known and composer == known[1] and parsed.path == "/eventi/das-rheingold-loro-del-reno-2/":
         title = "Das Rheingold"
     return title, composer, VENUE, sorted(found.items())
