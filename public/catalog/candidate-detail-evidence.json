@@ -2796,8 +2796,8 @@
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "content_sha256": "272bc38cd8f22b5acdaeaf83eae4bad66476dfdcf7de9c07b121dbde26beafd6",
-      "checked_at": "2026-12-29T23:01:35+00:00",
+      "content_sha256": "f8853c43799bb2bb9e8f9a98aabcd3b935311f0dd1b5e06d4526336946490281",
+      "checked_at": "2026-12-29T23:23:34+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4292,6 +4292,40 @@
           "venue": "Teatro Incontro",
           "date": "2026-11-20",
           "starts_at": "2026-11-20T20:45:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-61fe291ddd388da98e9e",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
+      "content_sha256": "4cc318291580acf2d9e2efa1eaeff2b55526daa301e32833aa85e56282c4f644",
+      "checked_at": "2026-12-29T23:23:36+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Adriana Lecouvreur",
+          "date": "2027-10-10",
+          "starts_at": "2027-10-10T17:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "date": "2027-10-14",
+          "starts_at": "2027-10-14T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "date": "2027-10-17",
+          "starts_at": "2027-10-17T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "date": "2027-10-19",
+          "starts_at": "2027-10-19T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
         }
       ]
     },
@@ -7467,8 +7501,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "ba0c01182687f2ad0c45de2a541e0b3c3f2d6c0b3fcc5065921ab55613d96504",
-      "checked_at": "2026-12-29T23:01:42+00:00",
+      "content_sha256": "896d750321e00ed60b1629465c18ec3c4343d935ad5879a820ae73c0734d55c9",
+      "checked_at": "2026-12-29T23:23:42+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11641,8 +11675,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "bc91ea369c4510645e8d16c450871c8ebf3405aec18b9ee111ee14f81a9439af",
-      "checked_at": "2026-12-29T23:01:48+00:00",
+      "content_sha256": "f2fc9712fc1050b2f6d8901fbffc7ada685e2463b150da03d90aa1adc10d9950",
+      "checked_at": "2026-12-29T23:23:32+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12175,8 +12209,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "e5d84e7c0933c5e55f5514fb9935ed2109d72bb569b32fcf6541ffd503b357db",
-      "checked_at": "2026-12-29T23:01:22+00:00",
+      "content_sha256": "a9ffc8a6e0de1e4c51ee51d3ca699dd784f06ff226d0b76eebcf2c5241c5d1d7",
+      "checked_at": "2026-12-29T23:23:24+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
