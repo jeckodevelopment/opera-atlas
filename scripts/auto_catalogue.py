@@ -637,7 +637,10 @@ def split_verified_season(item:dict)->list[dict]:
     # applies. Shared tickets belong to the programme publisher.
     if item.get("status")!="needs_editorial_review":
         return [item]
-    if (item.get("source_key") not in _MULTI_WORK_SEASONS
+    from opera_atlas.puccini_festival_parser import URL as PUCCINI_2027
+    future_puccini=(item.get("source_key")=="puccini-torre-del-lago-2027"
+                    and item.get("source_url")!=PUCCINI_2027)
+    if ((item.get("source_key") not in _MULTI_WORK_SEASONS or future_puccini)
         and item.get("source_key")!="savona-giocosa-rolling-opera"):
         rows=item.get("event_facts")
         if not isinstance(rows,list) or not rows:

@@ -95,19 +95,21 @@ class PucciniOfficialCalendarTests(unittest.TestCase):
         next_year=dict(current,url=future)
         self.assertEqual(next_index(next_year,today=date(2028,9,1)),
             "https://www.puccinifestival.it/en/75th-puccini-festival-2029/")
-        future_page=PROGRAMME.replace("73rd","74th").replace("2027","2028")
-        self.assertEqual(len(parse_program(future_page,url=future)),15)
+        future_page=PROGRAMME.replace("73rd","74th").replace("2027","2028").replace("<h2>The operas", "<p>All operas are by Giacomo Puccini.</p><h2>The operas")
+        self.assertEqual(len(parse_program(future_page,url=future)),17)
         with self.assertRaises(ValueError):
             parse_program(PROGRAMME,url=future)
 
     def test_future_changed_repertoire_and_clock(self):
         url=URL.replace("73rd","74th").replace("2027","2028")
         page=PROGRAMME.split('<h2>The operas</h2>')[0].replace("73rd","74th").replace("2027","2028").replace("9.15 pm","8.30 pm")
-        page += '<h2>The operas</h2><p>12 July</p><h3>Manon Lescaut</h3><a>Explore the opera and cast</a><h2>The concerts</h2>'
+        page += '<h2>The operas</h2><p>12 July</p><h3>Manon Lescaut</h3><p>Music by Giacomo Puccini.</p><a>Explore the opera and cast</a><h2>The concerts</h2>'
         self.assertEqual(parse_program(page,url=url),[("Manon Lescaut","Giacomo Puccini","Gran Teatro Giacomo Puccini","2028-07-12","20:30")])
         self.assertEqual(extract(KEY,url,page,1),[url])
+        self.assertEqual(parse_program(page.replace("Manon Lescaut","Opera nuova").replace("Music by Giacomo Puccini","Music by Ada Esempio"),url=url),
+                         [("Opera nuova","Ada Esempio","Gran Teatro Giacomo Puccini","2028-07-12","20:30")])
         with self.assertRaises(ValueError):
-            parse_program(page.replace("Manon Lescaut","Unknown work"),url=url)
+            parse_program(page.replace("Music by Giacomo Puccini","Director Ada Esempio"),url=url)
 
 if __name__=="__main__":
     unittest.main()

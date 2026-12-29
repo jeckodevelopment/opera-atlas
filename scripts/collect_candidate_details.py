@@ -1962,6 +1962,13 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 elif item["source_key"]=="lecce-provincia-season-2027":
                     parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
+                elif item["source_key"]=="puccini-torre-del-lago-2027":
+                    from opera_atlas.puccini_festival_parser import parse_program
+                    def credited_puccini():
+                        return [{"event_title":title,"composer":composer,"venue":venue,
+                                 "date":day,"starts_at":official_local_time(day,clock)}
+                                for title,composer,venue,day,clock in parse_program(page.html,url=item["official_url"])]
+                    parsers=[("official_composer_credit",credited_puccini)]
                 elif item["source_key"] in MILANO_SOURCES:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]

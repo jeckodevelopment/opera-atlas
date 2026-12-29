@@ -117,14 +117,30 @@ class IndexDailyTests(unittest.TestCase):
 
     def test_review_mode_still_rejects_incomplete_and_cancelled_rows(self):
         html=fixture(self.facts,self.registry)
+        sparse="<table><tr><td>OTTOBRE 2028</td></tr><tr><td>9</td><td>UNKNOWN OPERA</td><td>Pavia, Teatro Fraschini</td></tr></table>"
+        self.assertEqual(parse_calendar(sparse,allow_unknown_for_review=True),
+                         [("UNKNOWN OPERA","Teatro Fraschini","Pavia","2028-10-09",None)])
         with self.assertRaises(ValueError):
-            parse_calendar("<table><tr><td>OTTOBRE 2026</td></tr>"
-                           "<tr><td>9</td><td>UNKNOWN OPERA</td>"
-                           "<td>Pavia, Teatro Fraschini</td></tr></table>",
-                           allow_unknown_for_review=True)
+            parse_calendar(sparse.replace("Pavia, Teatro Fraschini","Pavia"),allow_unknown_for_review=True)
         altered=html.replace("TURANDOT","ANNULLATA TURANDOT",1)
         with self.assertRaises(ValueError):
             parse_calendar(altered,allow_unknown_for_review=True)
+
+    def test_sparse_future_calendar_repeats_are_not_old_staging_extensions(self):
+        html=("<table><tr><td>OTTOBRE 2028</td></tr>"
+              "<tr><td>9</td><td>TURANDOT</td><td>Como, Teatro Sociale</td></tr>"
+              "<tr><td>10</td><td>OPERA DEL VENTO</td><td>Pavia, Teatro Fraschini</td></tr></table>")
+        def fetch(*args,**kwargs):
+            return FetchResult(SOURCE,html,"e"*64,len(html))
+        facts,registry,health,added=scan_approved(self.facts,self.registry,[self.index],
+                network_enabled=True,fetcher=fetch,today=date(2028,1,1))
+        self.assertEqual(added,0)
+        self.assertEqual(facts,self.facts)
+        self.assertEqual(registry,self.registry)
+        self.assertEqual(health[0]["outcome"],"review_required")
+        self.assertEqual({(c["title"],c["date"],c["composer"],c["time"]) for c in health[0]["candidates"]},
+                         {("Turandot","2028-10-09",None,None),
+                          ("OPERA DEL VENTO","2028-10-10",None,None)})
 
     def test_duplicate_and_prohibited_calendar_rows_fail(self):
         html=fixture(self.facts,self.registry)

@@ -1,9 +1,9 @@
 """Conservative multi-production OperaLombardia season calendar parser.
 
-The 2026/27 calendar gives precise dates and theatres, but no start times.
-Decode only semantic HTML table rows, not text fragments or page body
-matches. An unknown opera, ambiguous date, malformed venue or cancellation
-makes the entire scan inconclusive. Never infer a midnight performance.
+The circuit calendar gives precise dates and theatres, but no start times.
+Decode only semantic HTML table rows. In acquisition mode an unknown opera
+or sparse new season remains a factual review candidate, never a verified
+production without independent identity evidence and never an invented hour.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ OPERA_TITLES = {
     "L'ITALIANA IN ALGERI": ("L’italiana in Algeri",),
     "UN BALLO IN MASCHERA": ("Un ballo in maschera",),
 }
-IGNORED = {"WORLD OPERA DAY 2026"}
+IGNORED = re.compile(r"WORLD OPERA DAY(?: 20\d{2})?")
 
 
 class _Table(HTMLParser):
@@ -80,7 +80,7 @@ def parse_calendar(html: str, *, allow_unknown_for_review: bool = False) -> list
         if full:
             month = MONTHS[full.group(1)]
             year = int(full.group(2))
-            if year not in (2026,2027):
+            if year < 2026 or (not allow_unknown_for_review and year not in (2026,2027)):
                 raise ValueError("unsupported OperaLombardia season")
             continue
         if not cells[0].strip().isdigit():
@@ -95,7 +95,7 @@ def parse_calendar(html: str, *, allow_unknown_for_review: bool = False) -> list
         title = cells[1].strip().upper().replace("’","'")
         if "ANNULLAT" in " ".join(cells).upper() or "RINVIAT" in " ".join(cells).upper():
             raise ValueError("cancelled/moved performance requires review")
-        if title in IGNORED:
+        if IGNORED.fullmatch(title):
             continue
         recognized = {
             key.upper().replace("’","'"): value
@@ -106,7 +106,7 @@ def parse_calendar(html: str, *, allow_unknown_for_review: bool = False) -> list
                 raise ValueError("unrecognized production: " + title[:100])
             # Unknown titles are ONLY factual review candidates, never
             # validated operatic works or public events.
-            if len(title) > 120 or not re.fullmatch(r"[A-ZÀ-ÖØ-Ý0-9 '’.,:;!?()/-]+", title):
+            if not 2 <= len(title) <= 150 or not all(c.isalnum() or c in " '’.,:;!?()/-–—" for c in title):
                 raise ValueError("invalid unknown calendar title")
             recognized = (cells[1].strip(),)
         if len(cells) != 3:
@@ -121,8 +121,9 @@ def parse_calendar(html: str, *, allow_unknown_for_review: bool = False) -> list
                 raise ValueError("duplicate calendar opera/venue/date")
             seen.add(key)
             found.append((name,venue,city,local_day,None))
-    if len(found) < 30:
-        # Rejection prevents a partially fetched or restructured index from
-        # deleting/adding arbitrary observations.
-        raise ValueError("incomplete OperaLombardia 2026/27 calendar")
+    if not found or (not allow_unknown_for_review and len(found) < 30):
+        # The strict historical verifier retains the reviewed 2026/27
+        # completeness threshold. The active acquisition path preserves
+        # new rows without treating an announced season as a fixed count.
+        raise ValueError("incomplete OperaLombardia calendar")
     return found

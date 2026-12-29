@@ -206,12 +206,19 @@ def scan_approved(
             for record in parsed:
                 if item["adapter"] == "operalombardia_calendar":
                     title, venue, city, day, hour = record
+                    def season(day_value):
+                        stamp=date.fromisoformat(day_value)
+                        return stamp.year-(stamp.month<7)
                     matches = [
                         p for p in updated_facts["productions"]
                         if p["title"].casefold() == title.casefold()
                         and p["venue"].casefold() == venue.casefold()
                         and p["municipality"].casefold() == city.casefold()
+                        and any(season(old_day)==season(day) for old_day,_ in p["dates"])
                     ]
+                    # A work repeated in a later season is not the previous
+                    # production. The circuit index has no composer or staging
+                    # identity, so a fresh occurrence must remain in review.
                     # A circuit calendar can list each component of a single
                     # published multi-work ticket. Reconcile it without
                     # creating solo stagings or changing authoritative hours.
