@@ -43,6 +43,16 @@
       ]
     },
     {
+      "source_key": "carlo-felice-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_sparse_future_national.py",
+          "method": "test_single_future_opera_reaches_review_without_rollover"
+        }
+      ]
+    },
+    {
       "source_key": "cilea-reggio-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -79,6 +89,16 @@
         {
           "file": "tests/test_cosenza_rendano_connector.py",
           "method": "test_rolling_future_season_without_fixed_year"
+        }
+      ]
+    },
+    {
+      "source_key": "fenice-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_sparse_future_national.py",
+          "method": "test_single_future_opera_reaches_review_without_rollover"
         }
       ]
     },
@@ -341,6 +361,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch.py",
           "method": "test_sassari_unknown_opera_numeric_id_and_future_year"
+        }
+      ]
+    },
+    {
+      "source_key": "scala-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_sparse_future_national.py",
+          "method": "test_single_future_opera_reaches_review_without_rollover"
         }
       ]
     },

@@ -1,4 +1,4 @@
-"""Official Scala 2026–27 work credit and individually timed recite extraction.
+"""Official Scala season work credit and individually timed recite extraction.
 
 No URL-slug-to-title guesses. The visible official Opera heading, following
 composer credit and ticket dates are all independently required.
@@ -32,11 +32,12 @@ class FirstH1(HTMLParser):
 def extract_scala_official_credit(html:str,*,url:str)->tuple[str,str]:
     """Read an explicit title and composer from the page's own header region."""
     parsed=urlsplit(url)
+    season=re.fullmatch(r"/it/stagione/(20\d{2})-(20\d{2})/opera/[a-z0-9-]+\.html",parsed.path)
     if (parsed.scheme!="https" or parsed.hostname!="www.teatroallascala.org"
         or parsed.port is not None or parsed.username or parsed.password
         or parsed.query or parsed.fragment
-        or not re.fullmatch(r"/it/stagione/2026-2027/opera/[a-z0-9-]+\.html",parsed.path)):
-        raise ValueError("untrusted Scala 2026–27 opera detail URL")
+        or season is None or int(season[2])!=int(season[1])+1):
+        raise ValueError("untrusted Scala opera detail URL")
     heading=FirstH1()
     heading.feed(html)
     title=heading.value
@@ -58,4 +59,7 @@ def extract_scala_official_credit(html:str,*,url:str)->tuple[str,str]:
 def parse_scala_credited_opera(html:str,*,url:str)->tuple[str,str,list[tuple[str,str]]]:
     title,composer=extract_scala_official_credit(html,url=url)
     dates=parse_showtimes(html,url=url,title=title,composer=composer,adapter="scala")
+    season=urlsplit(url).path.split("/")[3].split("-")
+    if any(day[:4] not in season for day,_ in dates):
+        raise ValueError("Scala showtime outside official URL season")
     return title,composer,dates
