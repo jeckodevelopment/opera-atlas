@@ -2,11 +2,9 @@ name: Recover completed 2026 mass scan diagnostic (one-time)
 
 # Recover the already successful acquisition artifact from run 45278789299.
 # This avoids repeating 18 minutes of network requests after a git push race.
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/recover-2026-mass-scan.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write

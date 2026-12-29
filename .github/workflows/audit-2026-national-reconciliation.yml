@@ -1,21 +1,7 @@
 name: Audit 2026 — national four-batch reconciliation
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_national_reconciliation.py'
-      - 'tests/test_audit_2026_national_reconciliation.py'
-      - '.github/workflows/audit-2026-national-reconciliation.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_national_reconciliation.py'
-      - '.github/workflows/audit-2026-national-reconciliation.yml'
-  workflow_run:
-    workflows:
-      - '2026 retrospective archives — national batch'
-      - '2026 retrospective archives — continuation batch'
-    types: [completed]
   workflow_dispatch:
 
 permissions:

@@ -1,18 +1,7 @@
 name: Audit 2026 — reconcile 84 retrospective observations
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_retrospective_reconciliation.py'
-      - 'tests/test_audit_2026_retrospective_reconciliation.py'
-      - 'data/retrospective-2026-priority-reviews.json'
-      - 'data/retrospective-2026-source-specific-decisions.json'
-      - '.github/workflows/audit-2026-retrospective-reconciliation.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_retrospective_reconciliation.py'
-      - '.github/workflows/audit-2026-retrospective-reconciliation.yml'
   workflow_dispatch:
 
 permissions:

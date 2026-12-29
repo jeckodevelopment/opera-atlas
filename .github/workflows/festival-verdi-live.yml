@@ -1,17 +1,8 @@
 name: Festival Verdi · live connector smoke test
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'opera_atlas/festival_verdi_future.py'
-      - 'scripts/verify_festival_verdi_live.py'
-      - '.github/workflows/festival-verdi-live.yml'
-      - 'data/identity-registry.json'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/verify_festival_verdi_live.py'
-      - '.github/workflows/festival-verdi-live.yml'
+
 permissions:
   contents: read
 jobs:

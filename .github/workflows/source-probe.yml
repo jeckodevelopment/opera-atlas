@@ -1,12 +1,8 @@
 name: Verify candidate official opera calendars
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/probe_pending_sources.py'
-      - 'opera_atlas/scala_arena_parser.py'
-      - '.github/workflows/source-probe.yml'
+
 permissions:
   contents: read
 concurrency:

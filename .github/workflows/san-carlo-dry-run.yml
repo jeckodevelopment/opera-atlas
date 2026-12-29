@@ -1,11 +1,8 @@
 name: San Carlo isolated connector dry-run
 
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/san-carlo-dry-run.yml'
 
 permissions:
   contents: read

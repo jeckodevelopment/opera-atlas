@@ -1,13 +1,8 @@
 name: San Carlo secondary single-source dry-run
 
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/san-carlo-secondary-dry-run.yml'
-      - 'scripts/scan_san_carlo_secondary.py'
-      - 'tests/test_san_carlo_secondary_probe.py'
 
 permissions:
   contents: read

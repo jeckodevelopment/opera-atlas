@@ -1,16 +1,8 @@
 name: Reconcile remaining official Reggio Emilia candidates
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/reconcile-reggio-backlog.yml'
-      - 'opera_atlas/reggio_opera_parser.py'
-      - 'tests/test_reggio_valli_source.py'
-      - 'scripts/auto_catalogue.py'
-      - 'scripts/collect_candidate_details.py'
-      - 'data/verified-work-authority-seeds.json'
-      - 'data/archival-work-images.json'
+
 permissions:
   contents: write
 concurrency:
