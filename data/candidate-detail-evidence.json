@@ -85,6 +85,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-00fd4568b75419931d3f",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/jenufa/",
+      "content_sha256": "980f38d4df71aeae4eb4009817864b49c39dc98d9aa71023afd9e42908fa9e2f",
+      "checked_at": "2026-12-29T23:01:16+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Jenůfa",
+          "composer": "Leoš Janáček",
+          "date": "2027-03-12",
+          "starts_at": "2027-03-12T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Jenůfa",
+          "composer": "Leoš Janáček",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T15:30:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Jenůfa",
+          "composer": "Leoš Janáček",
+          "date": "2027-03-16",
+          "starts_at": "2027-03-16T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Jenůfa",
+          "composer": "Leoš Janáček",
+          "date": "2027-03-18",
+          "starts_at": "2027-03-18T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Jenůfa",
+          "composer": "Leoš Janáček",
+          "date": "2027-03-20",
+          "starts_at": "2027-03-20T15:30:00+01:00",
+          "venue": "Teatro La Fenice"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-027fde14d101fca6bf3e",
       "source_key": "petruzzelli-opera-2027",
       "source_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
@@ -1284,6 +1329,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-1dd9077810d9ce469479",
+      "source_key": "macerata-festival-rolling",
+      "source_url": "https://www.sferisterio.it/macerata-opera-festival/tosca",
+      "content_sha256": "4bbc6006e287499cae38ecb942379c0ba87d7e7cbe21d0bf187bb6b76e878dca",
+      "checked_at": "2026-12-29T23:01:20+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "venue": "Arena Sferisterio",
+          "date": "2027-07-16",
+          "starts_at": "2027-07-16T21:00:00+02:00"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "venue": "Arena Sferisterio",
+          "date": "2027-07-25",
+          "starts_at": "2027-07-25T21:00:00+02:00"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "venue": "Arena Sferisterio",
+          "date": "2027-07-31",
+          "starts_at": "2027-07-31T21:00:00+02:00"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "venue": "Arena Sferisterio",
+          "date": "2027-08-06",
+          "starts_at": "2027-08-06T21:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
       "source_key": "haydn-rolling-opera",
       "source_url": "https://www.haydn.it/eventi/anna-a-2",
@@ -1495,6 +1578,86 @@
           "starts_at": "2027-04-28T20:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-1f817da68afcc6051a41",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html",
+      "content_sha256": "7870c0b09f76d29fc173bbb0fb9f1271210f1d5de7753e51d4868a773ce79ad1",
+      "checked_at": "2026-12-29T23:01:33+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-07",
+          "starts_at": "2026-12-07T18:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-10",
+          "starts_at": "2026-12-10T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-16",
+          "starts_at": "2026-12-16T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-19",
+          "starts_at": "2026-12-19T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-22",
+          "starts_at": "2026-12-22T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-12-29",
+          "starts_at": "2026-12-29T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-02",
+          "starts_at": "2027-01-02T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-05",
+          "starts_at": "2027-01-05T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroallascala.org/static/upload/ote/otello-1.jpg",
+        "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Otello",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-1faca6ee4cc8b6487c57",
@@ -2529,6 +2692,80 @@
           "venue": "Teatro Comunale Claudio Abbado",
           "date": "2027-02-21",
           "starts_at": "2027-02-21T16:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-35956c9e9090677cd162",
+      "source_key": "arena-festival-2027",
+      "source_url": "https://www.arena.it/arena-opera-festival/nabucco/",
+      "content_sha256": "72ed34f8ab9f81cf594ef05786493bc34886ff834c461ee7b17403f9453ed5be",
+      "checked_at": "2026-12-29T23:01:14+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-29",
+          "starts_at": "2027-07-29T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-08-05",
+          "starts_at": "2027-08-05T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-08-15",
+          "starts_at": "2027-08-15T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-08-21",
+          "starts_at": "2027-08-21T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-09-03",
+          "starts_at": "2027-09-03T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-09-09",
+          "starts_at": "2027-09-09T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-368dad22eb7cad38e9af",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
+      "content_sha256": "272bc38cd8f22b5acdaeaf83eae4bad66476dfdcf7de9c07b121dbde26beafd6",
+      "checked_at": "2026-12-29T23:01:35+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Les contes d'Hoffmann",
+          "date": "2026-12-30",
+          "starts_at": "2026-12-30T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Les contes d'Hoffmann",
+          "date": "2027-01-02",
+          "starts_at": "2027-01-02T17:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
         }
       ]
     },
@@ -6201,6 +6438,37 @@
       ]
     },
     {
+      "candidate_id": "oa-index-8a51c604b7a46591c677",
+      "source_key": "puccini-torre-del-lago-2027",
+      "source_url": "https://www.puccinifestival.it/biglietteria/",
+      "content_sha256": "c1cb232dded8c284875f2c32006d6df7a37984fbe13ba5b888f8adb6acefc882",
+      "checked_at": "2026-12-29T23:01:32+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La rondine",
+          "composer": "Giacomo Puccini",
+          "venue": "Gran Teatro Giacomo Puccini",
+          "date": "2027-07-09",
+          "starts_at": "2027-07-09T21:15:00+02:00"
+        },
+        {
+          "event_title": "La rondine",
+          "composer": "Giacomo Puccini",
+          "venue": "Gran Teatro Giacomo Puccini",
+          "date": "2027-08-22",
+          "starts_at": "2027-08-22T21:15:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.puccinifestival.it/wp-content/uploads/2026/09/Rondine-elemento-v2-768x749.png",
+        "source_url": "https://www.puccinifestival.it/biglietteria/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La rondine",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-8aa427dd9ba609755fb6",
       "source_key": "reggio-valli-opera-2026-27",
       "source_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/",
@@ -7001,8 +7269,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "db9c8939aef675e615960136c98b6b4f843b5b55015dd402257fcc35d7f1cfbc",
-      "checked_at": "2026-12-29T22:33:19+00:00",
+      "content_sha256": "ba0c01182687f2ad0c45de2a541e0b3c3f2d6c0b3fcc5065921ab55613d96504",
+      "checked_at": "2026-12-29T23:01:42+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8285,6 +8553,58 @@
           "starts_at": "2026-09-13T19:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-b0533f3e143694200e0b",
+      "source_key": "massimo-season-2026-27",
+      "source_url": "https://www.teatromassimo.it/event/macbeth/",
+      "content_sha256": "80a158700617cb09c0e8ad5834bbaff7fec10796129ebde868f48b13572efdcc",
+      "checked_at": "2026-12-29T23:01:24+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-05",
+          "starts_at": "2027-02-05T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-07",
+          "starts_at": "2027-02-07T17:30:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-09",
+          "starts_at": "2027-02-09T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-11",
+          "starts_at": "2027-02-11T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-13",
+          "starts_at": "2027-02-13T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatromassimo.it/wp-content/uploads/2026/11/macbeth_front2027-1.jpg",
+        "source_url": "https://www.teatromassimo.it/event/macbeth/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Macbeth",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-b1c24780a29d634e5fa4",
@@ -10991,8 +11311,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "aefc8169ef56a4cec491d714cf629ae6a0896ae003fba1bba7c79e10582c6255",
-      "checked_at": "2026-12-29T22:33:21+00:00",
+      "content_sha256": "bc91ea369c4510645e8d16c450871c8ebf3405aec18b9ee111ee14f81a9439af",
+      "checked_at": "2026-12-29T23:01:48+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11525,8 +11845,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "575d22c45029af6ac91cda0df3a5cd48ce14fd1cad4262e37f5f11611c14033c",
-      "checked_at": "2026-12-29T22:33:09+00:00",
+      "content_sha256": "e5d84e7c0933c5e55f5514fb9935ed2109d72bb569b32fcf6541ffd503b357db",
+      "checked_at": "2026-12-29T23:01:22+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {

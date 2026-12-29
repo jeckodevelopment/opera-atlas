@@ -1,25 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T22:33:21+00:00",
+  "checked_at": "2026-12-29T23:01:49+00:00",
   "scope": "national",
-  "attempted": 6,
+  "attempted": 14,
   "outcomes": [
     {
-      "candidate_id": "oa-index-92caffee2ed0e8443a44",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no unique primary composer credit at Fenice",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
+      "candidate_id": "oa-index-35956c9e9090677cd162",
+      "outcome": "facts_found",
+      "rows": 6
+    },
+    {
+      "candidate_id": "oa-index-00fd4568b75419931d3f",
+      "outcome": "facts_found",
+      "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-1dd9077810d9ce469479",
+      "outcome": "facts_found",
+      "rows": 4
     },
     {
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "outcome": "facts_found",
       "rows": 3
+    },
+    {
+      "candidate_id": "oa-index-b0533f3e143694200e0b",
+      "outcome": "facts_found",
+      "rows": 5
     },
     {
       "candidate_id": "oa-index-090debe7d084d2da3266",
@@ -32,6 +40,21 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-8a51c604b7a46591c677",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-1f817da68afcc6051a41",
+      "outcome": "facts_found",
+      "rows": 9
+    },
+    {
+      "candidate_id": "oa-index-368dad22eb7cad38e9af",
+      "outcome": "facts_found",
+      "rows": 2
     },
     {
       "candidate_id": "oa-index-6aa476747e7cc7e38c59",
@@ -51,9 +74,34 @@
       "rows": 4
     },
     {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "outcome": "facts_found",
       "rows": 3
+    },
+    {
+      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no unique primary composer credit at Fenice",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
-  ]
+  ],
+  "reused_in_run": 0
 }
