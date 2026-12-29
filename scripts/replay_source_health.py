@@ -18,13 +18,12 @@ from scripts.discover_season_indexes import (
     source_health_history, validate_config,
 )
 from scripts.recover_source_evidence import indexed
-from scripts.safe_push_catalog import SOURCE_HEALTH_INPUT_PREFIXES, git
+from scripts.safe_push_catalog import source_health_input, git
 from scripts.publish_catalog_v2 import ROOT
 
 
 def compatible_inputs(changed):
-    return not any(path.startswith(SOURCE_HEALTH_INPUT_PREFIXES) or
-                   path == "data/evergreen-reusability-audit.json" for path in changed)
+    return not any(source_health_input(path) for path in changed)
 
 
 def timestamp(value):
