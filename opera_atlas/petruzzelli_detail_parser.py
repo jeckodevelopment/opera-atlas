@@ -96,7 +96,15 @@ def visible_2026_heading(html:str)->tuple[str,str]|None:
     return found[0] if len(set(found))==1 else None
 
 
-def verified_work_heading(html:str,*,title:str,composer:str)->bool:
+def announcement_credits(before:str,title:str,season_year:int|None)->list[str]:
+    """Bind the complete work heading, including an internal 'di', to its credit."""
+    year_pattern=str(season_year) if season_year is not None else r"20\d{2}"
+    return re.findall(r"presenta\s+l['’]opera\s+"+re.escape(title)+r"\s+di\s+"
+                      r"([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’.\- ]{2,90}?)\s*(?:O&B\s+"+
+                      year_pattern+r"\b|Orari\s+Spettacoli)",before,re.I)
+
+
+def verified_work_heading(html:str,*,title:str,composer:str,season_year:int|None=None)->bool:
     """Require an actual production h1 and independently credited composer.
 
     A paragraph about another opera (such as the recurring La traviata
@@ -118,10 +126,8 @@ def verified_work_heading(html:str,*,title:str,composer:str)->bool:
     if pieces[0]==title_key and not re.search(r"presenta\s+il\s+balletto\b",clean(html),re.I):
         visible=clean(html)
         before=visible.split("Orari Spettacoli",1)[0]
-        claims=re.findall(r"presenta\s+l['’]opera\s+(.+?)\s+di\s+"
-                          r"([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’.\- ]{2,90}?)\s*(?:O&B\s+2027|Orari\s+Spettacoli)",before,re.I)
-        if len(claims)==1 and (normalized(claims[0][0])==title_key and
-                               normalized(claims[0][1])==composer_key):
+        claims=announcement_credits(before,title,season_year)
+        if len(claims)==1 and normalized(claims[0])==composer_key:
             return True
     # The 2026 official pages put the composer's surname in h1 and full
     # name immediately beneath the heading, before the conversation text.
@@ -185,7 +191,7 @@ def parse_petruzzelli_detail(html:str,*,url:str,title:str,composer:str,season_ye
     visible=clean(html)
     split=visible.find("Orari Spettacoli")
     if split<0:raise ValueError("official Petruzzelli ticket schedule missing")
-    if not verified_work_heading(html,title=title,composer=composer):
+    if not verified_work_heading(html,title=title,composer=composer,season_year=season_year):
         raise ValueError("official production heading and composer do not match")
     schedule=visible[split+len("Orari Spettacoli"):]
     for stop in ("Interpretato Da","Chiudi","Privacy Overview"):
@@ -291,20 +297,22 @@ def extract_official_petr_opera(html:str,*,url:str,season_year:int=2027):
         # dedicated program parser. A season-only suffix is harmless.
         if (not title_text or "/" in title_text or len(parts)>2):
             raise ValueError("unsupported multi-work or uncredited official bill: "+repr((heading.first or "")[:110]))
-        match=re.fullmatch(r"(.+?)\s+di\s+(.+)",title_text,re.I)
-        if match:
-            title,composer=(value.strip() for value in match.groups())
+        prefix=clean(html).split("Orari Spettacoli",1)[0]
+        claims=announcement_credits(prefix,title_text,season_year)
+        if len(claims)==1:
+            title,composer=title_text,claims[0].strip()
+        elif claims:
+            raise ValueError("conflicting official opera credits")
         else:
-            title=title_text
-            visible=clean(html)
-            prefix=visible.split("Orari Spettacoli",1)[0]
-            claims=re.findall(
-                r"presenta\s+l['’]opera\s+(.+?)\s+di\s+"
-                r"([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’.\- ]{2,90}?)\s*(?:O&B\s+2027|Orari\s+Spettacoli)",
-                prefix,re.I)
-            if len(claims)!=1 or normalized(claims[0][0])!=normalized(title):
+            # A bare title such as "La città di vetro" is not a
+            # title/composer pair. Require a full credited name after the
+            # final plausible separator, rather than a single title word.
+            match=re.fullmatch(
+                r"(.+)\s+(?i:di)\s+([A-ZÀ-Ü][A-Za-zÀ-ÿ'’.-]+"
+                r"(?:\s+(?:[A-ZÀ-Ü][A-Za-zÀ-ÿ'’.-]+|de|di|da|van|von)){1,5})",title_text)
+            if not match:
                 raise ValueError("unknown opera lacks explicit official composer")
-            composer=claims[0][1].strip()
+            title,composer=(value.strip() for value in match.groups())
     if not (2<=len(title)<=180 and 3<=len(composer)<=100):
         raise ValueError("invalid credited work title/composer")
     venue,dates=parse_petruzzelli_detail(
