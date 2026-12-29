@@ -184,6 +184,9 @@ def modern_ticket_candidate(html:str,*,url:str)->bool:
 
 
 def parse_program(html:str,*,url:str)->list[tuple[str,str,str,str,str]]:
+    from opera_atlas.puccini_rolling import eligible_detail, parse_detail
+    if eligible_detail(url):
+        return parse_detail(html,url=url)
     if url==TICKET_URL:
         # Distinct candidate, so a partially published season URL cannot hide
         # La rondine. The composite bill stays with the programme reconciler.
@@ -226,34 +229,42 @@ def parse_program(html:str,*,url:str)->list[tuple[str,str,str,str,str]]:
         if not 1 <= hour <= 12 or minute >= 60:
             raise ValueError("invalid Puccini clock")
         clock = f"{hour % 12 + (12 if clock_match[3].lower() == 'pm' else 0):02d}:{minute:02d}"
-        cards = re.split(r"(?i)Explore the opera and cast", panel)
-        if cards[-1].strip() or len(cards) < 2:
+        from opera_atlas.credited_work import identity, name_after
+        from opera_atlas.puccini_rolling import COMPOSITE, CANCELLED
+        # The older layout uses proper h3 titles and a terminal card link.
+        # Read the headings, never search the panel for familiar work names.
+        region=re.search(r"(?is)<h2\b[^>]*>\s*The operas\s*</h2>(.*?)<h2\b[^>]*>\s*The concerts\s*</h2>",html)
+        if not region or CANCELLED.search(panel):
+            raise ValueError("unverified Puccini opera cards")
+        cards=re.split(r"(?is)<a\b[^>]*>\s*Explore the opera and cast\s*</a>",region[1])
+        if clean(cards[-1]).strip() or len(cards)<2:
             raise ValueError("incomplete Puccini programme cards")
-        result = []
-        known_titles = [title for title, _ in PROGRAM] + ["Manon Lescaut", "La fanciulla del West", "Edgar", "Le Villi"]
-        seen = set()
+        common=re.search(r"(?i)\bAll operas are by\s+",body[:start.start()])
+        common_credit=name_after(body[:start.start()],common.end()) if common else None
+        result=[]
+        seen=set()
         for card in cards[:-1]:
-            card = card.strip()
-            matches = [(title, m) for title in known_titles
-                       for m in [re.search(r"(?i)(?<!\w)" + re.escape(title) + r"(?!\w)", card)]
-                       if m]
-            if len(matches) != 1:
-                raise ValueError("unverified Puccini work or composite card")
-            title, heading = matches[0]
-            if title in seen:
+            headings=list(re.finditer(r"(?is)<h3\b[^>]*>(.*?)</h3>",card))
+            if len(headings)!=1:
+                raise ValueError("unverified Puccini work heading")
+            heading=headings[0]
+            title=clean(heading[1])
+            after=clean(card[heading.end():])
+            if COMPOSITE.search(title+" "+after):
+                # The separately ticketed components must be handled as
+                # a programme, never promoted as independent recite.
+                continue
+            credit=re.search(r"(?i)\b(?:music by|musica di)\s+",after)
+            composer=name_after(after,credit.end()) if credit else common_credit
+            if composer is None:
+                raise ValueError("source composer credit missing")
+            title,composer=identity(title,composer,None)
+            token=(title.casefold(),composer.casefold())
+            if token in seen:
                 raise ValueError("duplicate Puccini production heading")
-            seen.add(title)
-            days = _parse_days(card[:heading.start()].strip(), year=year)
-            if title == "Il Trittico":
-                if not all(re.search(r"(?i)\b" + re.escape(part) + r"\b", card[heading.end():])
-                           for part in ("Il tabarro", "Suor Angelica", "Gianni Schicchi")):
-                    raise ValueError("Puccini composite programme identity changed")
-                continue
-            # Retain the historical La rondine quarantine until a separate
-            # official-detail reconciliation is available for that work.
-            if title == "La rondine":
-                continue
-            result.extend((title, COMPOSER, VENUE, day, clock) for day in days)
+            seen.add(token)
+            days=_parse_days(clean(card[:heading.start()]),year=year)
+            result.extend((title,composer,VENUE,day,clock) for day in days)
         if not result:
             raise ValueError("empty verified Puccini programme")
         return result
