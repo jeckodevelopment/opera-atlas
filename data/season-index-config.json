@@ -780,6 +780,13 @@
       "min_links": 1
     },
     {
+      "key": "spoleto-nuovo-tls-rolling",
+      "url": "https://tls-belli.it/stagione-lirica/",
+      "official_url": "https://tls-belli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
       "key": "spoleto-caio-tls-rolling",
       "url": "https://tls-belli.it/stagione-lirica/",
       "official_url": "https://tls-belli.it/",

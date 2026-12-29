@@ -480,7 +480,7 @@ def classify(key:str,url:str,reviewed:set[str])->str:
         # Shared season pages and individual event pages may gain dates.
         # A previously published URL cannot close the live acquisition.
         return "needs_review"
-    if key=="savona-giocosa-rolling-opera":
+    if key in ("savona-giocosa-rolling-opera","lecce-provincia-season-2027"):
         # One evergreen index contains independent works and recite; an URL
         # match to one published staging never closes the entire source.
         return "needs_review"
@@ -2089,7 +2089,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     # Official page still lists 2026; no 2027 recita verified.
                     diagnostic="future_official_programme_unverified"
                 elif item["key"] in {
-                    "spoleto-caio-tls-rolling", "todi-comunale-tls-rolling",
+                    "spoleto-caio-tls-rolling", "spoleto-nuovo-tls-rolling", "todi-comunale-tls-rolling",
                     "assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
                     "citta-castello-illuminati-tls-rolling"} and str(exc) in (
                         "TLS regional programme not published",

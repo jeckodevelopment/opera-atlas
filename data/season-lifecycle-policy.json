@@ -477,6 +477,10 @@
     "roma-santa-cecilia-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "spoleto-nuovo-tls-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

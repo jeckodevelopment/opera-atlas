@@ -1959,6 +1959,9 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     # fallback to a mixed event calendar.
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]
+                elif item["source_key"]=="lecce-provincia-season-2027":
+                    parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
+                        item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"] in MILANO_SOURCES:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]

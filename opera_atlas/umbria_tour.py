@@ -10,7 +10,9 @@ from opera_atlas.national_detail_parser import clean, MONTHS
 from opera_atlas.spoleto_tls_parser import DATE_ROW, WEEKDAY
 from opera_atlas.credited_work import programme_credits, identity
 
+NUOVO = "spoleto-nuovo-tls-rolling"
 VENUES = {
+    NUOVO: ("Spoleto", "Teatro Nuovo Gian Carlo Menotti"),
     "spoleto-caio-tls-rolling": ("Spoleto", "Teatro Caio Melisso"),
     "todi-comunale-tls-rolling": ("Todi", "Teatro Comunale"),
     "assisi-lyrick-tls-rolling": ("Assisi", "Teatro Lyrick"),
@@ -40,7 +42,7 @@ def parse(html, *, key, url, registry):
     # Keep offsets in the same visible-text representation as the credit reader.
     text, credits = programme_credits(html)
     regional = re.search(r"(?i)\bSTAGIONE REGIONALE\b", text)
-    if key == "spoleto-caio-tls-rolling":
+    if key in ("spoleto-caio-tls-rolling", NUOVO):
         start, end = 0, regional.start() if regional else len(text)
     else:
         if not regional:
@@ -49,7 +51,7 @@ def parse(html, *, key, url, registry):
     # A title/credit pair owns only the text before the next credited work.
     credits = sorted(set(credits), key=lambda x: x[2])
     locations = re.compile(
-        r"(?i)\b(?:SPOLETO\s+Teatro Caio Melisso|ASSISI\s+Teatro Lyrick|"
+        r"(?i)\b(?:SPOLETO\s+Teatro Nuovo(?: Gian Carlo Menotti)?|SPOLETO\s+Teatro Caio Melisso|ASSISI\s+Teatro Lyrick|"
         r"PERUGIA\s+Teatro Morlacchi|CITTÀ DI CASTELLO\s+Teatro degli Illuminati|"
         r"TODI\s+Teatro Comunale|ORVIETO\s+Teatro[^,;]*?)\b"
     )
@@ -65,7 +67,8 @@ def parse(html, *, key, url, registry):
         section = text[section_start:stop]
         locations_found = list(locations.finditer(section))
         for j, location in enumerate(locations_found):
-            if not re.search(re.escape(venue) + r"\b", location[0], re.I):
+            venue_pattern = r"Teatro Nuovo(?: Gian Carlo Menotti)?\b" if key==NUOVO else re.escape(venue)+r"\b"
+            if not re.search(venue_pattern, location[0], re.I):
                 # Some official panels omit the city, so match the exact
                 # theatre below only when no city-labelled panel was found.
                 continue

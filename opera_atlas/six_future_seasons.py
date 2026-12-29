@@ -207,13 +207,18 @@ def known_recite(key:str,url:str,html:str,registry:dict):
         text_check=clean(html)
         if (not re.search(rf"(?i)stagione\s+lirica.*\b{start}\b",text_check[:2500])
             or city.casefold() not in text_check.casefold()
-            or theatre.casefold() not in text_check.casefold()):
+            or (not key.startswith("lecce-") and theatre.casefold() not in text_check.casefold())):
             raise ValueError("announcement does not confirm official future season")
         if key.startswith("lecce-") and not re.search(
                 rf"(?<!\d){start-1975}(?:\s*\^)?\s+stagione",text_check,re.I):
             raise ValueError("Lecce edition and year not confirmed")
     text=clean(html)
     if CANCEL.search(text):return []
+    if key=="lecce-provincia-season-2027":
+        from opera_atlas.lecce_rolling_programme import parse_programme, VENUES
+        if not any(pattern.search(text) for pattern in VENUES.values()):
+            raise ValueError("official Lecce venue missing")
+        return parse_programme(html,year=start,registry=registry)
     from opera_atlas.credited_work import programme_credits, identity
     visible, pairs = programme_credits(html)
     results=[]
