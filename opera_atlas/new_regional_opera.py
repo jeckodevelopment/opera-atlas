@@ -240,13 +240,21 @@ def parse_fidenza(html, registry):
     if not match:
         raise ValueError("missing Fidenza work heading")
     title = match[1].strip()
-    # Resolve an exact, unique canonical work identity; ambiguous or new
-    # titles require independent composer research before publication.
-    norm = lambda s: " ".join(s.casefold().replace("’", "'").split())
-    works = [w for w in registry.get("works", {}).values() if norm(w["title"]) == norm(title)]
-    if len(works) != 1:
-        raise ValueError("Fidenza composer requires independent verification")
-    text = clean(html)
+    # A verified first-party full credit is sufficient to enter identity
+    # research, even for an unregistered title. Retain the prior canonical
+    # fallback for the theatre's already reviewed title-only tickets.
+    from opera_atlas.credited_work import composer_credit,identity
+    text=clean(html)
+    if re.search(r"(?i)\bmusica\s+di\s+",text):
+        credit_text=re.split(r"(?i)\b"+DAY+r"\s+\d{1,2}\s+"+MONTH,text,maxsplit=1)[0]
+        composer=composer_credit(credit_text,title=title)
+        title,composer=identity(title,composer,registry)
+    else:
+        norm=lambda s: " ".join(s.casefold().replace("’","'").split())
+        works=[w for w in registry.get("works",{}).values() if norm(w["title"])==norm(title)]
+        if len(works)!=1:
+            raise ValueError("Fidenza composer requires independent verification")
+        title,composer=works[0]["title"],works[0]["composer"]
     rx = re.compile(r"(?i)" + DAY + r"\s+(\d{1,2})\s+(" + MONTH +
                     r")\s+(20\d\d)\s+Ore\s+" + CLOCK +
                     r"\s*[-–]\s*Teatro Girolamo Magnani di Fidenza\b")
@@ -255,7 +263,7 @@ def parse_fidenza(html, registry):
         raise ValueError("missing or ambiguous Fidenza public date")
     m = matches[0]
     day, clock = stamp(m[1], m[2], m[3], m[4], m[5])
-    return [(works[0]["title"], works[0]["composer"], "Teatro Girolamo Magnani", day, clock)]
+    return [(title,composer,"Teatro Girolamo Magnani",day,clock)]
 
 
 def parse_detail(key, url, html, registry):

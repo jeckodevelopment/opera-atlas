@@ -93,12 +93,32 @@
       ]
     },
     {
+      "source_key": "csa-music-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_citta_sant_angelo_new_season_card"
+        }
+      ]
+    },
+    {
       "source_key": "fenice-opera-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_sparse_future_national.py",
           "method": "test_single_future_opera_reaches_review_without_rollover"
+        }
+      ]
+    },
+    {
+      "source_key": "fidenza-magnani-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pordenone_udine_fidenza_unknown_work"
         }
       ]
     },
@@ -167,6 +187,16 @@
       ]
     },
     {
+      "source_key": "lirico-gaber-milano-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_milan_pime_and_gaber_full_opera"
+        }
+      ]
+    },
+    {
       "source_key": "luni-anfiteatro-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -178,11 +208,15 @@
     },
     {
       "source_key": "mantova-sociale-rolling-opera",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_mantova_sociale_connector.py",
           "method": "test_future_editions_without_fixed_2026_boundary"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_mantova_new_composer_outside_old_allowlist"
         }
       ]
     },
@@ -251,6 +285,46 @@
         {
           "file": "tests/test_explicit_future_season_details.py",
           "method": "test_single_new_opera_is_discovered_before_full_next_season"
+        }
+      ]
+    },
+    {
+      "source_key": "pime-milano-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_milan_pime_and_gaber_full_opera"
+        }
+      ]
+    },
+    {
+      "source_key": "pinerolo-incontro-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pinerolo_taranto_unknown_title_credit_without_registry"
+        }
+      ]
+    },
+    {
+      "source_key": "pisa-future-calendar",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pisa_new_calendar_identity"
+        }
+      ]
+    },
+    {
+      "source_key": "pordenone-verdi-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pordenone_udine_fidenza_unknown_work"
         }
       ]
     },
@@ -325,12 +399,36 @@
       ]
     },
     {
+      "source_key": "roma-santa-cecilia-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_santa_cecilia_new_explicit_work_and_calendar_slot"
+        }
+      ]
+    },
+    {
       "source_key": "rovereto-rosmini-rolling-opera",
-      "scope": "index_only",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_additional_future_edges.py",
           "method": "test_rosmini_future_homepage_edition_is_read_dynamically"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_rovereto_both_actual_venues"
+        }
+      ]
+    },
+    {
+      "source_key": "rovereto-zandonai-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_rovereto_both_actual_venues"
         }
       ]
     },
@@ -395,12 +493,32 @@
       ]
     },
     {
+      "source_key": "taranto-opera-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pinerolo_taranto_unknown_title_credit_without_registry"
+        }
+      ]
+    },
+    {
       "source_key": "todi-comunale-tls-rolling",
       "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_umbria_evergreen.py",
           "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "udine-nuovo-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_5.py",
+          "method": "test_pordenone_udine_fidenza_unknown_work"
         }
       ]
     },
