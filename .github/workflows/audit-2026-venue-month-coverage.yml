@@ -1,24 +1,7 @@
 name: Audit 2026 — national venues by 12 months
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_venue_month_coverage.py'
-      - 'data/official-2026-zero-venue-opera-leads.json'
-      - 'tests/test_audit_2026_venue_month_coverage.py'
-      - '.github/workflows/audit-2026-venue-month-coverage.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_venue_month_coverage.py'
-      - 'data/official-2026-zero-venue-opera-leads.json'
-      - '.github/workflows/audit-2026-venue-month-coverage.yml'
-  # A GITHUB_TOKEN publication commit does not trigger ordinary push workflows.
-  # workflow_run is emitted after the cached public-feed publisher completes,
-  # so the coverage diagnostic can be rebuilt from actual published main.
-  workflow_run:
-    workflows: ["Publish cached verified Opera Atlas recite"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,8 @@
 name: Opera Atlas city coverage audit
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  schedule:
-    - cron: '43 9 * * *'
   workflow_dispatch:
+
 permissions:
   contents: read
 jobs:

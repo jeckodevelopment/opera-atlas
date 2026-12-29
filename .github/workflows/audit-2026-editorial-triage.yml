@@ -1,19 +1,7 @@
 name: Audit 2026 — editorial mass triage
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_editorial_triage.py'
-      - 'tests/test_audit_2026_editorial_triage.py'
-      - '.github/workflows/audit-2026-editorial-triage.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_editorial_triage.py'
-      - '.github/workflows/audit-2026-editorial-triage.yml'
-  workflow_run:
-    workflows: ['Audit 2026 — national four-batch reconciliation']
-    types: [completed]
   workflow_dispatch:
 
 permissions:

@@ -206,13 +206,15 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertIsNone(source_slot({"date":"2026-02-31","time":"20:00"}))
         self.assertIsNone(source_slot({"date":"2026-02-03","time":"TBD"}))
 
-    def test_coverage_refresh_is_linked_to_completed_cached_publication(self):
+    def test_coverage_refresh_is_explicit_and_not_linked_to_publication(self):
         from pathlib import Path
         workflow=(Path(__file__).resolve().parents[1]/".github"/"workflows"/
                   "audit-2026-venue-month-coverage.yml").read_text(encoding="utf-8")
-        self.assertIn('workflows: ["Publish cached verified Opera Atlas recite"]',workflow)
-        self.assertIn("types: [completed]",workflow)
-        self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
+        trigger = workflow.split("on:\n", 1)[1].split("permissions:", 1)[0]
+        self.assertIn("workflow_dispatch:", trigger)
+        self.assertNotIn("workflow_run:", trigger)
+        self.assertNotIn("push:", trigger)
+        self.assertNotIn("schedule:", trigger)
 
     def test_publish_restores_downloaded_artifact_before_checkout_latest_main(self):
         from pathlib import Path

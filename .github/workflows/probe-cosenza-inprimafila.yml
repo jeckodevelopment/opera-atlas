@@ -1,15 +1,9 @@
 name: Verify Cosenza ticketing source (targeted)
 run-name: Cosenza partner probe · ${{ github.ref_name }}
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/probe-cosenza-inprimafila.yml'
-      - 'opera_atlas/cosenza_inprimafila_opera.py'
-      - 'scripts/probe_cosenza_inprimafila.py'
-      - 'tests/test_cosenza_inprimafila_opera.py'
-      - 'scripts/collect_candidate_details.py'
+
 permissions:
   contents: read
 jobs:

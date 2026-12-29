@@ -1,10 +1,8 @@
 name: Publish reviewed Pordenone and Udine dates
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/review-pordenone-udine.yml'
+
 permissions:
   contents: write
 concurrency:

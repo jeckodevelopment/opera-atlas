@@ -1,19 +1,7 @@
 name: Audit 2026 — residual catalog check
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_residual_catalog_check.py'
-      - 'tests/test_audit_2026_residual_catalog_check.py'
-      - '.github/workflows/audit-2026-residual-catalog-check.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_residual_catalog_check.py'
-      - '.github/workflows/audit-2026-residual-catalog-check.yml'
-  workflow_run:
-    workflows: ['Audit 2026 — editorial mass triage']
-    types: [completed]
   workflow_dispatch:
 
 permissions:

@@ -1,16 +1,7 @@
 name: Audit 2026 — reconcile mass scan observations
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_mass_reconciliation.py'
-      - 'tests/test_audit_2026_mass_reconciliation.py'
-      - '.github/workflows/audit-2026-mass-reconciliation.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_mass_reconciliation.py'
-      - '.github/workflows/audit-2026-mass-reconciliation.yml'
   workflow_dispatch:
 
 permissions:

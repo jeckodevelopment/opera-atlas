@@ -1,19 +1,8 @@
 name: Reconcile remaining official Petruzzelli candidates
+# Targeted operator diagnostic/recovery, not a routine acquisition trigger.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/reconcile-petruzzelli-backlog.yml'
-      - 'opera_atlas/petruzzelli_detail_parser.py'
-      - 'tests/test_petruzzelli_recovered_evidence.py'
-      - 'scripts/repair_petruzzelli_mixed_program.py'
-      - 'tests/test_petruzzelli_mixed_repair.py'
-      - 'data/verified-work-authority-seeds.json'
-      - 'data/archival-work-images.json'
-      - 'data/verified-coproduction-posters.json'
-      - 'opera_atlas/verified_coproduction_posters.py'
-      - 'tests/test_petruzzelli_three_2026_work_cards.py'
+
 permissions:
   contents: write
 concurrency:

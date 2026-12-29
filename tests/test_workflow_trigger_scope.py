@@ -150,6 +150,28 @@ class TriggerScopeTests(unittest.TestCase):
                 if "python -m unittest discover -s tests" in line and " -p " not in line:
                     self.assertTrue(prepared,f"{path.name}: full suite without image dependency")
 
+    def test_targeted_recovery_and_probe_workflows_are_manual_only(self):
+        # Recovery/probes are operator tools, not extra canonical writers on
+        # shared parser changes. Routine discovery remains in the core jobs.
+        for name in (
+            "probe-cosenza-inprimafila.yml", "source-probe.yml",
+            "san-carlo-dry-run.yml", "san-carlo-secondary-dry-run.yml",
+            "reconcile-petruzzelli-backlog.yml", "reconcile-reggio-backlog.yml",
+            "reconcile-roma-backlog.yml", "review-pordenone-udine.yml",
+            "recover-2026-mass-scan.yml", "camogli-connector-smoke.yml",
+            "festival-verdi-live.yml", "san-carlo-independent-check.yml",
+            "audit-recite-2026.yml", "city-coverage-audit.yml",
+            *(path.name for path in sorted(ROOT.glob("audit-2026-*.yml"))),
+        ):
+            with self.subTest(workflow=name):
+                lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+                start = lines.index("on:")
+                end = next(i for i in range(start + 1, len(lines))
+                           if lines[i] and not lines[i].startswith((" ", "#")))
+                triggers = [line.strip() for line in lines[start + 1:end]
+                            if line.startswith("  ") and not line.startswith("   ")]
+                self.assertEqual(["workflow_dispatch:"], triggers)
+
     def test_source_health_still_runs_when_scanner_changes(self):
         patterns = push_paths("refresh-source-health.yml")
         for path in ("scripts/discover_season_indexes.py",

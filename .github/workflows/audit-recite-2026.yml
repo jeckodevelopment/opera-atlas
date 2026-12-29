@@ -1,18 +1,9 @@
 name: Audit 2026 recite — diagnostics only
 
 # Dedicated pipeline: never starts the public catalog crawl or publishing.
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '43 6 * * 1'
-  pull_request:
-    paths:
-      - 'data/historical-2026-official-evidence.json'
-      - 'scripts/audit_recite_2026.py'
-      - 'scripts/audit_2026_sources.py'
-      - 'tests/test_audit_recite_2026.py'
-      - 'tests/test_audit_2026_sources.py'
-      - '.github/workflows/audit-recite-2026.yml'
 
 permissions:
   contents: read

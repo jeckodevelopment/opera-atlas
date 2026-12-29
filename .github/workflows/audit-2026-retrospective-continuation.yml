@@ -1,12 +1,8 @@
 name: 2026 retrospective archives — continuation batch
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_retrospective_batch.py'
-      - '.github/workflows/audit-2026-retrospective-continuation.yml'
 
 permissions:
   contents: read

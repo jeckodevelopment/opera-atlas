@@ -1,16 +1,7 @@
 name: Audit 2026 first half verified official gaps
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_first_half_verified_gaps.py'
-      - 'tests/test_audit_2026_first_half_verified_gaps.py'
-      - '.github/workflows/audit-2026-first-half-gaps.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_first_half_verified_gaps.py'
-      - '.github/workflows/audit-2026-first-half-gaps.yml'
   workflow_dispatch:
 
 permissions:

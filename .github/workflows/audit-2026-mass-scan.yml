@@ -1,16 +1,8 @@
 name: 2026 historic mass scan — diagnostics only
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit_2026_mass_scan.py'
-  pull_request:
-    paths:
-      - 'scripts/audit_2026_mass_scan.py'
-      - 'tests/test_audit_2026_mass_scan.py'
-      - '.github/workflows/audit-2026-mass-scan.yml'
 
 permissions:
   contents: read

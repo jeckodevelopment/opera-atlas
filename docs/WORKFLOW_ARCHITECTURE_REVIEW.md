@@ -1,0 +1,122 @@
+# Opera+ Atlas — inventario e riordino dei workflow
+
+Baseline: 29 dicembre 2026, `ee938758`. 44 file Actions. Il contratto obiettivo
+è già approvato in [CONNECTOR_ORCHESTRATION.md](CONNECTOR_ORCHESTRATION.md):
+un motore di acquisizione indipendente dai teatri, evidenze persistenti,
+riconciliazione centralizzata e verifiche generali. Non è ancora l'architettura
+integralmente implementata.
+
+## Flusso ordinario attuale
+
+1. Fonti ufficiali e registro dei connettori: scoperta pagine ed estrazione dati.
+2. Coda candidati/evidenze: nuove date e variazioni, verifiche e riconciliazione.
+3. Catalogo: ID stabili, deduplicazione, controllo integrità, feed atomico.
+4. Indice integrazione, immagini, pagine SEO e pubblicazione frontend.
+5. Diagnostica operativa e notifiche. Non dovrebbero avviare autonomamente una
+   nuova acquisizione nazionale quando non cambia la programmazione.
+
+L'health check attuale parte ogni tre ore al minuto 11 UTC, oltre ai push
+sui file pertinenti e ai retry espliciti. Scansiona davvero gli indici e
+salva stato/candidati, non è un semplice ping. L'obiettivo è produrre lo
+stato per fonte dalla stessa acquisizione (esito, durata, ultimo successo,
+causa dell'errore, candidate), con un errore locale isolato dalle altre fonti.
+
+**Il problema attuale:** più job scrivono sullo stesso ramo e possono rendere
+obsoleti i risultati di un altro job. Un controllo fonti completato non
+dovrebbe perdere i suoi risultati né ripetere una scansione nazionale.
+
+### 18 workflow ordinari o di servizio (non tutti devono rimanere autonomi)
+
+| Gruppo | Workflow | Ruolo / obiettivo |
+| --- | --- | --- |
+| Acquisizione | refresh-source-health, refresh-catalog, collect-candidate-details-fast | Indici, dettagli, evidenze; eliminare ripetizioni e coordinare gli accessi |
+| Catalogo | publish-cached-catalog | Scrittore canonico: consolidare pubblicazione e recupero |
+| Media | prepare-atlas-media, refresh-work-artwork, refresh-composer-portraits, publish-venue-photos | Acquisizione e validazione media separate dal deploy |
+| Pubblicazione | publish-integration-index, deploy-atlas | Generazione indice e un solo deploy per revisione utile |
+| Altri prodotti | deploy-observatory, deploy-observatory-explore | Rilasci distinti (non accoppiare senza necessità ad Atlas) |
+| Notifiche | deliver-publication-notifications, notify-catalog-publications | Invio ordinario tramite coda; secondo workflow soltanto replay manuale |
+| Qualità e governo | python-tests, audit-atlas-ecosystem, audit-public-atlas, observe-catalog-pipeline | Test, verifica pubblica e copertura/diagnostica |
+
+### 14 workflow di verifica storica 2026
+
+Gli audit non sono connettori di monitoraggio futuro. Conservare script,
+risultati e possibilità di esecuzione esplicita, senza moltiplicare scansioni
+o commit durante le operazioni ordinarie. In questo lotto tutti sono esclusivamente manuali. Avviare i report derivati
+solo dopo il completamento delle scansioni pertinenti: batch e continuation
+→ national-reconciliation → editorial-triage → residual-catalog-check.
+La matrice venue-month legge il catalogo corrente, senza partire dopo ogni
+pubblicazione. I test offline continuano nella CI generale.
+
+- audit-2026-editorial-triage
+- audit-2026-first-half-gaps
+- audit-2026-jan-jun-official
+- audit-2026-jan-jun-reconciliation
+- audit-2026-mass-reconciliation
+- audit-2026-mass-scan
+- audit-2026-national-reconciliation
+- audit-2026-residual-catalog-check
+- audit-2026-retrospective-batch
+- audit-2026-retrospective-continuation
+- audit-2026-retrospective-reconciliation
+- audit-2026-venue-month-coverage
+- audit-recite-2026
+- recover-2026-mass-scan (recupero di uno specifico artifact; ora solo manuale)
+
+### 12 workflow mirati / straordinari
+
+- Diagnostica: camogli-connector-smoke, probe-cosenza-inprimafila,
+  source-probe, san-carlo-dry-run, san-carlo-secondary-dry-run.
+- Collaudi live mirati: festival-verdi-live, san-carlo-independent-check
+  (solo su richiesta; la CI mantiene i test offline).
+- Audit copertura città: city-coverage-audit (verifica occasionale, non acquisizione).
+- Riparazioni: reconcile-petruzzelli-backlog, reconcile-reggio-backlog,
+  reconcile-roma-backlog, review-pordenone-udine.
+
+Nel primo lotto si mantengono gli strumenti, ma tutti i 14 audit/recuperi
+storici e 12 strumenti mirati sono esclusivamente manuali (25 ingressi
+automatici rimossi; Camogli era già manuale). I connettori, i dati e i test Python restano attivi ai rispettivi
+punti di ingresso generali. Il controllo Cosenza non parte più per una
+modifica del comune `collect_candidate_details.py`; nessuna riparazione
+straordinaria scrive automaticamente sul main per una modifica al parser.
+
+## Evidenza dei problemi di durata
+
+- Acquisizione [52616135429](https://github.com/jeckodevelopment/opera-atlas/actions/runs/52616135429):
+  50m31s totali, 21m24s in attesa, 29m06s effettivi. 16m19s nella prima
+  scansione indici e 5m56s nel completamento.
+- Health [52606613350](https://github.com/jeckodevelopment/opera-atlas/actions/runs/52606613350),
+  [52610347634](https://github.com/jeckodevelopment/opera-atlas/actions/runs/52610347634)
+  e [52615702429](https://github.com/jeckodevelopment/opera-atlas/actions/runs/52615702429):
+  prima scansione riuscita, scrittura differita, il nuovo crawl supera
+  il limite del job di 35 minuti. Il problema è nel recupero, non una
+  prova di fallimento dei singoli parser.
+- Il deploy dipende da due workflow paralleli, mentre la preparazione media
+  ascolta anche l'indice dell'integrazione: questo genera più tentativi
+  di deploy per la stessa modifica.
+- Sanbàpolis è un caso storico stratificato: il JPEG ha uno staging
+  speciale e un controllo HTTP esplicito in deploy-atlas. La migrazione
+  deve conservare fotografia, URL, crediti e qualità; non basta cancellare
+  l'assertion o cambiare il formato senza una prova di equivalenza.
+- L'acquisizione nazionale contiene step specifici per Napoli, Rovigo,
+  Roma e Firenze. I loro controlli non vanno persi: vanno estratti
+  nell'orchestrazione per capacità/adapter prevista dal contratto F2.
+
+## Lotti successivi
+
+1. Separare i job straordinari e gli audit storici dal ciclo ordinario;
+   fatto in questo lotto, da verificare dopo merge.
+2. Far produrre lo stato di salute dalla scansione ordinaria, non da una
+   seconda scansione nazionale. Conservare gli esiti e importarli sul main aggiornato,
+   senza ricontattare tutte le fonti per una contesa; riusare i risultati
+   compatibili tra health e acquisizione. Un unico percorso di scrittura.
+3. Migrare gli step dei singoli teatri dall'YAML nel contratto dichiarativo
+   dei connettori; nessuna regressione di copertura, evidenze, ID o date.
+4. Generalizzare media e verifiche post-deploy (Sanbàpolis incluso),
+   eliminare le dipendenze di deploy ridondanti e mantenere il gate HTTP.
+5. Collaudo: stessi output canonici a parità di evidenze, no duplicati,
+   no perdita dei risultati su contesa; più run reali misurando la durata
+   effettiva oltre alla coda, nessun job di manutenzione scatenato da
+   modifiche ordinarie non pertinenti.
+
+Il primo lotto non dichiara completati i lotti successivi, né introduce
+modifiche ai dataset generati, a host/credenziali o alle policy HTTP.

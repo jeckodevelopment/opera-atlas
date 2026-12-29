@@ -1,18 +1,7 @@
 name: 2026 official archives — January to June
 
+# Diagnostic audit or live smoke, started explicitly by an operator.
 on:
-  pull_request:
-    paths:
-      - 'data/official-2026-retrospective-season-seeds.json'
-      - 'scripts/audit_2026_jan_jun_official.py'
-      - 'tests/test_audit_2026_jan_jun_official.py'
-      - '.github/workflows/audit-2026-jan-jun-official.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'data/official-2026-retrospective-season-seeds.json'
-      - 'scripts/audit_2026_jan_jun_official.py'
-      - '.github/workflows/audit-2026-jan-jun-official.yml'
   workflow_dispatch:
 
 permissions:
