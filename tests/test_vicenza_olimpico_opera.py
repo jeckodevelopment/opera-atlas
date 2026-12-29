@@ -226,6 +226,25 @@ class VicenzaOlimpicoOfficialSource(unittest.TestCase):
         self.assertEqual(parse_detail(html,url=FILOSOFO)[:3],
                          ("Il filosofo di campagna","Baldassare Galuppi","Teatro Olimpico"))
 
+    def test_wordpress_editorial_author_is_not_a_composer(self):
+        # Actual 2026 markup places the article author's byline before
+        # the billed name. Galuppi's credit is title-adjacent, not a bare
+        # Musica di label; unrelated arrangers and librettists follow.
+        filosofo=opera_page(title="Il filosofo di campagna – Galuppi",
+                            composer="IL FILOSOFO DI CAMPAGNA di Baldassarre Galuppi Rielaborazione e revisione di Ermanno Wolf-Ferrari del 1907 Testi di C. Goldoni",
+                            genre="Prima rappresentazione: Venezia, Teatro di San Samuele",
+                            when="Lunedì 14 settembre | ore 20.30").replace(
+                            "<section>","<p>di Guido Faggion in Vicenza in Lirica 2026 on Pubblicato il 11 Maggio 2026</p><section>")
+        self.assertEqual(parse_detail(filosofo,url=FILOSOFO)[1],"Baldassare Galuppi")
+        barbiere=opera_page().replace("<section>","<p>di Guido Faggion in Vicenza in Lirica 2026 on Pubblicato il 11 Maggio 2026</p><section>")
+        self.assertEqual(parse_detail(barbiere,url=BARBIERE)[1],"Gioachino Rossini")
+        # A heading surname and a contradictory credited composer cannot
+        # silently create facts or rely on the editorial byline.
+        with self.assertRaises(ValueError):
+            parse_detail(filosofo.replace("Baldassarre Galuppi","Ada Esempio"),url=FILOSOFO)
+        with self.assertRaises(ValueError):
+            parse_detail(barbiere.replace("musica di G. ROSSINI",""),url=BARBIERE)
+
     def test_nonopera_or_other_venue_never_promotes(self):
         samples=(
             opera_page(title="Petite Messe Solennelle – Rossini", genre="concerto sacro"),

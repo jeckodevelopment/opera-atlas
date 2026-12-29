@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 import re
 
-from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, labelled_music_credits
+from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, labelled_music_credits, name_after, normalize_credit
 
 KEY = "vicenza-olimpico-rolling-opera"
 INDEX = "https://www.vicenzainlirica.it/"
@@ -177,11 +177,34 @@ def parse_detail(html:str,*,url:str,
     venue="Villa Pisani Bonetti" if lonigo else "Teatro Olimpico"
     # Exactly one first-party composer in the production credits.
     credit_parts=credit_blocks(page.parts,page.groups,start=begin,max_parts=90,max_chars=1900)
-    credits=labelled_music_credits(credit_parts, standalone_di=True)
+    heading_parts=re.split(r"\s+[–-]\s+",title,1)
+    work_title=heading_parts[0].strip()
+    surname=heading_parts[1].strip().casefold() if len(heading_parts)==2 else None
+    # The real WordPress pages have an editorial byline ("di ... in
+    # Vicenza in Lirica 2026") before the performance's credit. Never
+    # mistake it for the composer. Prefer explicit music labels and the
+    # repeated actual work title immediately followed by its composer.
+    credits=labelled_music_credits(credit_parts)
+    for part in credit_parts:
+        adjacent=re.search(re.escape(work_title)+r"\s+di\s+",part,re.I)
+        if adjacent:
+            value=re.split(r"(?i)\b(?:rielaborazione|revisione|testi|libretto|arrangiamento|regia|prima rappresentazione)\b",part[adjacent.end():],maxsplit=1)[0]
+            credits.add(normalize_credit(name_after(value,0)))
+    if not credits and surname:
+        for part in credit_parts:
+            if not re.match(r"(?i)^di\s+",part) or re.search(r"(?i)\b(?:pubblicato|Vicenza in Lirica)\b",part):
+                continue
+            try:
+                name=normalize_credit(name_after(re.sub(r"(?i)^di\s+","",part),0))
+            except ValueError:
+                continue
+            if name.casefold().endswith(" "+surname):
+                credits.add(name)
     if len(credits)!=1:
         raise ValueError("Vicenza composer missing or ambiguous")
     composer=next(iter(credits))
-    work_title=re.split(r"\s+[–-]\s+",title,1)[0].strip()
+    if surname and not (composer.casefold()==surname or composer.casefold().endswith(" "+surname)):
+        raise ValueError("Vicenza heading and composer credit disagree")
     corroborated=(corroborated_ticket_rows(ticketing_html,title=work_title,
                                           composer=composer)
                  if ticketing_html is not None else [])

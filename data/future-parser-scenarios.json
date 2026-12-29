@@ -295,6 +295,10 @@
         {
           "file": "tests/test_additional_future_edges.py",
           "method": "test_lonigo_unknown_opera_stays_in_its_actual_physical_venue"
+        },
+        {
+          "file": "tests/test_vicenza_olimpico_opera.py",
+          "method": "test_wordpress_editorial_author_is_not_a_composer"
         }
       ]
     },
