@@ -28,6 +28,14 @@ on:
       - '!scripts/audit_public_atlas.py'
       - '!scripts/push_live_publication_audit.py'
       - '!scripts/replay_source_health.py'
+      # Static release/media staging never changes verified recite.
+      - '!scripts/reviewed_venue_media.py'
+      - '!scripts/incremental_atlas_sftp.py'
+      - '!scripts/finalize_atlas_release_media.py'
+      - '!scripts/stage_atlas_release_media.py'
+      - '!scripts/stage_composer_media.py'
+      - '!scripts/stage_site_work_artwork.py'
+      - '!scripts/verify_public_work_artwork.py'
       # Joomla integration is a read-only export with its own workflow.
       - '!scripts/publish_integration_index.py'
       - '!scripts/refresh_composer_portraits.py'

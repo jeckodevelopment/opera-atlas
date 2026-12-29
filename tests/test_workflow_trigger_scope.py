@@ -172,6 +172,15 @@ class TriggerScopeTests(unittest.TestCase):
                             if line.startswith("  ") and not line.startswith("   ")]
                 self.assertEqual(["workflow_dispatch:"], triggers)
 
+    def test_deploy_media_helpers_do_not_start_catalog_writers(self):
+        for workflow in ("refresh-catalog.yml","publish-cached-catalog.yml"):
+            patterns=push_paths(workflow)
+            for path in ("scripts/reviewed_venue_media.py","scripts/incremental_atlas_sftp.py",
+                         "scripts/finalize_atlas_release_media.py","scripts/stage_atlas_release_media.py",
+                         "scripts/stage_site_work_artwork.py","scripts/verify_public_work_artwork.py"):
+                self.assertFalse(github_path_match(path,patterns), (workflow,path))
+            self.assertTrue(github_path_match("scripts/collect_candidate_details.py",patterns))
+
     def test_source_changes_have_one_discovery_workflow_on_push(self):
         patterns = push_paths("refresh-catalog.yml")
         for path in ("scripts/discover_season_indexes.py",
