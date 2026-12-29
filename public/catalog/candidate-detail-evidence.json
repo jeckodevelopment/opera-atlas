@@ -7001,8 +7001,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "866cc1985d5956636399ac94f0d3c0cb884f8b6e26b7658b8c3092bfa6685f27",
-      "checked_at": "2026-12-29T22:08:57+00:00",
+      "content_sha256": "db9c8939aef675e615960136c98b6b4f843b5b55015dd402257fcc35d7f1cfbc",
+      "checked_at": "2026-12-29T22:33:19+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10988,6 +10988,34 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e672f15088aa08f1edae",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "content_sha256": "aefc8169ef56a4cec491d714cf629ae6a0896ae003fba1bba7c79e10582c6255",
+      "checked_at": "2026-12-29T22:33:21+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "A Midsummer Night's Dream",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T17:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "A Midsummer Night's Dream",
+          "date": "2027-04-24",
+          "starts_at": "2027-04-24T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "A Midsummer Night's Dream",
+          "date": "2027-04-28",
+          "starts_at": "2027-04-28T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e6f08bbcef00e05cc2ee",
       "source_key": "parma-opera-2027",
       "source_url": "https://teatroregioparma.it/spettacolo/piccolo-orso-e-la-montagna-di-ghiaccio/",
@@ -11497,8 +11525,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "a0c5bb77ac8cb2aac59256b8788b70c173cb71b30187b3ad8aa9eec7bdaa5ee2",
-      "checked_at": "2026-12-29T22:08:42+00:00",
+      "content_sha256": "575d22c45029af6ac91cda0df3a5cd48ce14fd1cad4262e37f5f11611c14033c",
+      "checked_at": "2026-12-29T22:33:09+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {

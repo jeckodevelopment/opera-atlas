@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T22:09:15+00:00",
+  "checked_at": "2026-12-29T22:33:21+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -17,6 +17,23 @@
         }
       ],
       "title": "La traviata"
+    },
+    {
+      "candidate_ids": [
+        "oa-index-e672f15088aa08f1edae"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 3,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+        }
+      ],
+      "title": "A Midsummer Night's Dream"
     },
     {
       "candidate_ids": [
@@ -40,13 +57,13 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 2,
+    "candidates_checked": 3,
     "candidates_without_facts": 0,
-    "facts_examined": 7,
+    "facts_examined": 10,
     "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 7,
-    "unmatched_groups": 2
+    "unmatched_facts": 10,
+    "unmatched_groups": 3
   },
   "truncated": false
 }
