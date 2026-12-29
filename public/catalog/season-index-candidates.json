@@ -4213,7 +4213,7 @@
       "id": "oa-index-c85123c24e92017c71b1",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/le-quattro-stagioni-a-vivaldi/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-29T18:00:51+00:00",
       "last_seen": "2026-12-29T19:34:16+00:00"
     },
@@ -4981,7 +4981,7 @@
       "id": "oa-index-e817eae6ccbb8a64eab6",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/morricone-e-la-sua-arte/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-29T18:00:51+00:00",
       "last_seen": "2026-12-29T19:34:16+00:00"
     },
@@ -5157,7 +5157,7 @@
       "id": "oa-index-f01343e4b58412674f2c",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/petite-messe-solennelle-rossini/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-29T18:00:51+00:00",
       "last_seen": "2026-12-29T19:34:16+00:00"
     },
