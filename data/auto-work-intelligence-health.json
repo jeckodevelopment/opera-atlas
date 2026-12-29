@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T23:16:35+00:00",
+  "checked_at": "2026-12-29T23:19:53+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
@@ -244,6 +244,13 @@
       "work_id": "oa-w-000037",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann"
+    },
+    {
+      "candidate_id": "oa-index-156e9eb0974a8080383a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000019",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/"
     },
     {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",
@@ -566,6 +573,13 @@
       "work_id": "oa-w-000038",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza"
+    },
+    {
+      "candidate_id": "oa-index-412cb75ecec7f18e1e6c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000018",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/macbeth.html"
     },
     {
       "candidate_id": "oa-index-4186e1c367aee6cd2028",
@@ -1107,6 +1121,13 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/"
     },
     {
+      "candidate_id": "oa-index-8bb14d1bfbeab1010423",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/carmen/"
+    },
+    {
       "candidate_id": "oa-index-8bc8b40e1da92efab27d",
       "status": "already_catalogued",
       "work_id": "oa-w-000080",
@@ -1504,6 +1525,13 @@
       "work_id": "oa-w-000004",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/salome"
+    },
+    {
+      "candidate_id": "oa-index-b669610aac342de2595f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000021",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/lucia-di-lammermoor-2/"
     },
     {
       "candidate_id": "oa-index-b67d637b2f593f6756c7",
@@ -1912,6 +1940,13 @@
       "official_url": "https://www.catonateatro.it/spettacolo/tosca/"
     },
     {
+      "candidate_id": "oa-index-e4ece51f50d0b426084c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000019",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/madamabutterflycallegari/"
+    },
+    {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
       "status": "already_catalogued",
       "work_id": "oa-w-000019",
@@ -2064,6 +2099,13 @@
       "work_id": "oa-w-000015",
       "source_key": "rovigo-sociale-opera-2026-27",
       "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/aida"
+    },
+    {
+      "candidate_id": "oa-index-fc5c279824ebce461684",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/nabucco/"
     },
     {
       "candidate_id": "oa-index-fcae59bb4ff1c5166bcc",

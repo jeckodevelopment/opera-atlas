@@ -277,7 +277,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -924,6 +924,51 @@
           "starts_at": "2027-01-02T17:00:00+01:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-156e9eb0974a8080383a",
+      "source_key": "parma-opera-2027",
+      "source_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/",
+      "content_sha256": "952fa40d42c9de99516424a6e61141bfd0a05131a1ab85eee54caba8abc3e1c5",
+      "checked_at": "2026-12-29T23:18:14+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T15:30:00+02:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-22",
+          "starts_at": "2027-04-22T20:00:00+02:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-24",
+          "starts_at": "2027-04-24T17:00:00+02:00",
+          "venue": "Teatro Regio di Parma"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-MADAMA-BUTTERFLY.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Madama Butterfly",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-16181b2d47cf17dea1e4",
@@ -2869,7 +2914,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3124,6 +3169,72 @@
           "venue": "Teatro Alfonso Rendano",
           "date": "2026-12-13",
           "starts_at": "2026-12-13T17:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-412cb75ecec7f18e1e6c",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/macbeth.html",
+      "content_sha256": "776bfd5aa12e820a4e988376c79f7fe3164c42bcfe45e559d5803b41ce627be3",
+      "checked_at": "2026-12-29T23:18:19+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-04",
+          "starts_at": "2027-05-04T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-06",
+          "starts_at": "2027-05-06T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-08",
+          "starts_at": "2027-05-08T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-11",
+          "starts_at": "2027-05-11T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-13",
+          "starts_at": "2027-05-13T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-15",
+          "starts_at": "2027-05-15T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-18",
+          "starts_at": "2027-05-18T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
         }
       ]
     },
@@ -5756,7 +5867,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6548,6 +6659,93 @@
       }
     },
     {
+      "candidate_id": "oa-index-8bb14d1bfbeab1010423",
+      "source_key": "arena-festival-2027",
+      "source_url": "https://www.arena.it/arena-opera-festival/carmen/",
+      "content_sha256": "9bf03649311e31618848e1beb3d585d079f0dec3e76529a9a5e567ee1e1f58e1",
+      "checked_at": "2026-12-29T23:18:00+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-07-02",
+          "starts_at": "2027-07-02T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-07-09",
+          "starts_at": "2027-07-09T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-07-17",
+          "starts_at": "2027-07-17T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-07-24",
+          "starts_at": "2027-07-24T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-07-30",
+          "starts_at": "2027-07-30T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-08-06",
+          "starts_at": "2027-08-06T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-08-13",
+          "starts_at": "2027-08-13T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-08-19",
+          "starts_at": "2027-08-19T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-08-27",
+          "starts_at": "2027-08-27T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-09-05",
+          "starts_at": "2027-09-05T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-09-10",
+          "starts_at": "2027-09-10T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-8bc8b40e1da92efab27d",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/",
@@ -6709,7 +6907,7 @@
       "candidate_id": "oa-index-8d838795bda310294dff",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/elektra",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7521,7 +7719,7 @@
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8842,6 +9040,65 @@
       }
     },
     {
+      "candidate_id": "oa-index-b669610aac342de2595f",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/lucia-di-lammermoor-2/",
+      "content_sha256": "efeda47bb69ec468656638f03948b8aea5734309289f03668ed247b0ddb35efc",
+      "checked_at": "2026-12-29T23:18:11+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T19:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-23",
+          "starts_at": "2027-02-23T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-24",
+          "starts_at": "2027-02-24T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-25",
+          "starts_at": "2027-02-25T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-26",
+          "starts_at": "2027-02-26T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-27",
+          "starts_at": "2027-02-27T18:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Lucia di Lammermoor",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-02-28",
+          "starts_at": "2027-02-28T16:30:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-b67d637b2f593f6756c7",
       "source_key": "arena-festival-2027",
       "source_url": "https://www.arena.it/arena-opera-festival/la-traviata/",
@@ -9386,7 +9643,7 @@
       "candidate_id": "oa-index-c81795993ba210d01bae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10737,7 +10994,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11131,7 +11388,7 @@
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11235,6 +11492,79 @@
         "alt": "Immagine della produzione di Tosca",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-e4ece51f50d0b426084c",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/madamabutterflycallegari/",
+      "content_sha256": "846e43c8a5d15bbf3ee2bab89aba580531d01bbe738a7e4deb4e5472da20b428",
+      "checked_at": "2026-12-29T23:18:07+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-01-31",
+          "starts_at": "2027-01-31T15:30:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-02",
+          "starts_at": "2027-02-02T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-03",
+          "starts_at": "2027-02-03T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-04",
+          "starts_at": "2027-02-04T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-05",
+          "starts_at": "2027-02-05T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-06",
+          "starts_at": "2027-02-06T15:30:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-07",
+          "starts_at": "2027-02-07T17:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Madama Butterfly",
+          "composer": "Giacomo Puccini",
+          "date": "2027-02-09",
+          "starts_at": "2027-02-09T19:00:00+01:00",
+          "venue": "Teatro La Fenice"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-e5301e900e7fefdfd2a5",
@@ -12501,6 +12831,65 @@
       }
     },
     {
+      "candidate_id": "oa-index-fc5c279824ebce461684",
+      "source_key": "carlo-felice-season-2026-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/nabucco/",
+      "content_sha256": "8cb7887f13fa33e3db7ed30590ce629b37e8c009c4773edce873c6df1a51af25",
+      "checked_at": "2026-12-29T23:18:05+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-21",
+          "starts_at": "2027-05-21T20:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T15:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T15:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-28",
+          "starts_at": "2027-05-28T20:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-29",
+          "starts_at": "2027-05-29T20:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-30",
+          "starts_at": "2027-05-30T15:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.carlofelice.it/wp-content/uploads/2026/06/Nabucco_Teatro_Carlo_Felice_26_.jpg",
+        "source_url": "https://www.carlofelice.it/spettacolo/nabucco/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Nabucco",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-fcae59bb4ff1c5166bcc",
       "source_key": "petruzzelli-opera-2026",
       "source_url": "https://www.fondazionepetruzzelli.it/eventi/la-cecchina-piccinni-21-28-gennaio/",
@@ -12691,7 +13080,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-29T22:09:15+00:00",
+      "checked_at": "2026-12-29T23:18:33+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
