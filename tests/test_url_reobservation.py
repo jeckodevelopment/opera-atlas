@@ -87,6 +87,13 @@ class URLReobservationTests(unittest.TestCase):
         new=next(p for p in result["productions"] if p["source_url"]==URL and p!=old)
         self.assertEqual(new["dates"],[["2028-03-03","20:00"],["2028-03-05","15:00"]])
         self.assertNotEqual(ids["stagings"][new["key"]]["id"],old_id)
+        from scripts.publish_catalog_v2 import assemble
+        from scripts.auto_catalogue import SOURCE_ALLOWLIST
+        extra=set(json.loads(SOURCE_ALLOWLIST.read_text())["urls"]) | set(allowed)
+        payload=assemble(result,ids,approved_extra=extra)
+        stage_ids={r["staging_id"] for r in payload["performances"]}
+        self.assertIn(old_id,stage_ids)
+        self.assertIn(ids["stagings"][new["key"]]["id"],stage_ids)
         resolved=verified_reobservations(candidates,evidence,result,{"programs":[]})
         self.assertEqual(resolved,{cid})
         closed,_=reconcile(candidates,{URL},resolved_reobservations=resolved)
@@ -104,6 +111,32 @@ class URLReobservationTests(unittest.TestCase):
         self.assertEqual((report["new_stagings"],report["new_recite"]),(0,1),report)
         self.assertEqual(more_ids["stagings"][new["key"]]["id"],ids["stagings"][new["key"]]["id"])
         self.assertIn(old,more["productions"])
+
+    def test_same_san_carlo_url_can_identify_a_different_work(self):
+        from tests import test_napoli_san_carlo as napoli
+        key,url=napoli.KEY,napoli.WORK
+        parent={**self.parent,"id":base_id(key,url),"source_key":key,"official_url":url}
+        seen={parent["id"]:parent}
+        index=next(s["url"] for s in self.config["sources"] if s["key"]==key)
+        ids=schedule(seen,[(key,url,index,False)],at=STAMP)
+        self.assertEqual(len(ids),1)
+        candidates={"schema_version":1,"candidates":list(seen.values())}
+        html=napoli.page(title="Carmen",composer="Georges Bizet",when="02/12/2028 ore 20:00")
+        def fetch(db,*,source_id,url,network_enabled):
+            return FetchResult(url,html,"a"*64,len(html))
+        evidence,health=collect(candidates,self.empty,network_enabled=True,fetcher=fetch,today=date(2028,1,1))
+        self.assertEqual(health[0]["outcome"],"facts_found")
+        manifest=json.loads(MANIFEST.read_text())
+        registry=json.loads(REGISTRY.read_text())
+        old=next(p for p in manifest["productions"] if p["source_url"]==url)
+        result,new_registry,allowed,report=promote(manifest,registry,evidence,candidates,[],today=date(2028,1,1))
+        self.assertEqual((report["new_stagings"],report["new_recite"]),(1,1),report)
+        self.assertIn(old,result["productions"])
+        new=next(p for p in result["productions"] if p["source_url"]==url and p!=old)
+        self.assertEqual(new["title"],"Carmen")
+        self.assertNotEqual(new_registry["stagings"][new["key"]]["work_id"],
+                            new_registry["stagings"][old["key"]]["work_id"])
+        self.assertEqual(verified_reobservations(candidates,evidence,result,{"programs":[]}),set(ids))
 
     def test_recovery_keeps_new_identity_pending_and_old_evidence(self):
         candidates,cid=self.due()
