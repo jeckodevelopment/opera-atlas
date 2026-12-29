@@ -90,7 +90,7 @@
     {
       "source_key": "lecce-apollo-pinocchio-2026",
       "scope": "historical_notice",
-      "evidence": "A single historic official article/document is not a reusable future-season catalogue."
+      "evidence": "Historical article retained. The provincial future-season successor lecce-provincia-season-2027 now extracts explicit Apollo as well as Politeama venue-scoped performances; live future programme remains unverified."
     },
     {
       "source_key": "lecce-politeama-opera-2026",
@@ -361,6 +361,11 @@
       "source_key": "citta-castello-illuminati-tls-rolling",
       "scope": "dynamic_category",
       "evidence": "Official evergreen season page and public season-announcement search; dated HTML programme evidence is selected by source edition and exact physical venue, never a guessed annual URL or fixed work list. A validated concluded programme yields a healthy empty scan."
+    },
+    {
+      "source_key": "spoleto-nuovo-tls-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official evergreen TLS season index and annual announcement search; distinct physical Teatro Nuovo venue, source-credited productions and dated public performance rows. Legacy 2026 notice retained as historical evidence."
     }
   ]
 }

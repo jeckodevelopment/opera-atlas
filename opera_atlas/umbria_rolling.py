@@ -11,7 +11,7 @@ from urllib.parse import urlsplit, urljoin
 
 from opera_atlas.national_detail_parser import clean, MONTHS
 from opera_atlas.credited_work import identity, name_after
-from opera_atlas.umbria_tour import HOST, VENUES
+from opera_atlas.umbria_tour import HOST, VENUES, NUOVO
 from opera_atlas.spoleto_tls_parser import DATE_ROW, WEEKDAY
 
 INDEX = f"https://{HOST}/stagione-lirica/"
@@ -150,6 +150,12 @@ def _credit(title, text):
     return name_after(text, match.end())
 
 
+def _mentions_venue(key, text):
+    if key == NUOVO:
+        return bool(re.search(r"(?i)\b(?:Teatro Nuovo Gian Carlo Menotti|Teatro Nuovo di Spoleto|Spoleto\s+Teatro Nuovo)\b", text))
+    return VENUES[key][1].casefold() in text.casefold()
+
+
 def parse_announcement(html, *, key, url, registry=None):
     year, paragraphs = announcement(html, url)
     _city, venue = VENUES[key]
@@ -170,18 +176,19 @@ def parse_announcement(html, *, key, url, registry=None):
             continue
         rows = []
         for paragraph in body:
-            if not DATES.search(paragraph) or venue.casefold() not in paragraph.casefold():
+            if not DATES.search(paragraph) or not _mentions_venue(key, paragraph):
                 continue
             # Parenthetical previews/school shows are excluded before binding
             # the explicitly named physical venue to the public date rows.
             paragraph = re.sub(r"\([^()]*\)", lambda m: "" if EXCLUDE.search(m[0]) else m[0], paragraph)
             for clause in paragraph.split(';'):
-                if venue.casefold() not in clause.casefold() or not DATES.search(clause):
+                if not _mentions_venue(key, clause) or not DATES.search(clause):
                     continue
                 if EXCLUDE.search(clause):
                     continue
-                other = [v for _, v in VENUES.values() if v != venue and v.casefold() in clause.casefold()]
-                if other or re.search(r"(?i)\bTeatro (?:Nuovo|Mancinelli)\b", clause):
+                other = [k for k in VENUES if k != key and _mentions_venue(k, clause)]
+                if other or re.search(r"(?i)\bTeatro Mancinelli\b", clause) or (
+                        key != NUOVO and re.search(r"(?i)\bTeatro Nuovo\b", clause)):
                     raise ValueError("TLS venue-date association ambiguous")
                 for weekday, day, month, hour, minute in DATES.findall(clause):
                     dt = date(year, MONTHS[month.casefold()], int(day))

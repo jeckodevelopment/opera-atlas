@@ -20,6 +20,8 @@ ARTICLE = '''<h1>81a Stagione lirica sperimentale</h1><div class="entry-content 
 <p>Nuovi allestimenti dal 6 agosto al 28 settembre 2027 a Spoleto e nei teatri dell'Umbria.</p>
 <p><strong><em>Opera del vento</em></strong></p><p>La stagione si aprirà con <em>Opera del vento</em>, opera di <strong>Ada Rossi</strong>, su libretto di Mario Bianchi.</p>
 <p>Al Teatro Caio Melisso di Spoleto venerdì 6 agosto ore 20.30 (anteprima: giovedì 5 agosto ore 20.30); al Teatro Comunale di Todi lunedì 27 settembre ore 17.00.</p>
+<p><strong><em>Opera nuova al Nuovo</em></strong></p><p>Opera nuova al Nuovo, melodramma di <strong>Clara Esempio</strong>.</p>
+<p>Al Teatro Nuovo di Spoleto venerdì 10 settembre ore 20.30 (anteprima: giovedì 9 settembre ore 20.30).</p>
 <p><strong><em>Il viaggio</em> e la Stagione regionale</strong></p><p>Concluderà la stagione <em>Il viaggio</em>, melodramma di <strong>Bruno Verdi</strong>, con la regia di Mario Bianchi.</p>
 <p>La produzione sarà replicata martedì 21 settembre alle ore 20.30, al Teatro Lyrick di Assisi; giovedì 23 settembre alle ore 20.30, al Teatro Morlacchi di Perugia; venerdì 24 settembre alle ore 20.30, al Teatro degli Illuminati di Città di Castello.</p>
 <p><strong>Conferenze di presentazione</strong></p><p>Al Teatro Caio Melisso venerdì 6 agosto ore 18.30.</p>

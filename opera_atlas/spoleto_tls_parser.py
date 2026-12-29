@@ -35,6 +35,12 @@ def parse_program(html:str,*,url:str)->list[tuple[str,str,str,str,str]]:
     year=int(year_match[1])
     if not 2026<=year<=2099:
         raise ValueError("Spoleto season outside monitored years")
+    if year>2026:
+        # The old annual route may still be linked, but its programme must
+        # use source-derived identities and venue-labelled dates.
+        from opera_atlas.umbria_tour import NUOVO, parse
+        rows=parse(html,key=NUOVO,url=f"https://tls-belli.it/stagione-lirica-{year}/",registry={})
+        return [(r["event_title"],r["composer"],r["venue"],r["date"],r["starts_at"]) for r in rows]
     body=" ".join(clean(html).split())
     headings=list(START.finditer(body))
     if not headings:

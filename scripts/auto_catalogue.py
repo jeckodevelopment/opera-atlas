@@ -23,6 +23,7 @@ HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
     "gregorianum-milano-rolling-opera":("Milano","Teatro Gregorianum"),
     "voghera-valentino-rolling-opera":("Voghera","Teatro Valentino Garavani"),
+    "spoleto-nuovo-tls-rolling":("Spoleto","Teatro Nuovo Gian Carlo Menotti"),
     "spoleto-caio-tls-rolling":("Spoleto","Teatro Caio Melisso"),
     "todi-comunale-tls-rolling":("Todi","Teatro Comunale"),
     "cilea-reggio-rolling-opera":("Reggio Calabria","Teatro Francesco Cilea"),
@@ -57,6 +58,7 @@ VENUE_BY_SOURCE={
     "asti-alfieri-rolling-opera":("Asti","Teatro Alfieri"),
     "savona-giocosa-rolling-opera":("Savona","Teatro Chiabrera"),
     "sassari-de-carolis-rolling-opera":("Sassari","Teatro Comunale di Sassari"),
+    "lecce-provincia-season-2027":("Lecce","Teatro Politeama Greco"),
     "lecce-apollo-pinocchio-2026":("Lecce","Teatro Apollo"),
     "lecce-provincia-politeama-2026":("Lecce","Teatro Politeama Greco"),
     "lecce-politeama-opera-2026":("Lecce","Teatro Politeama Greco"),
@@ -438,6 +440,8 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         permitted={"Teatro Olimpico","Villa Pisani Bonetti"}
     if source_key=="festival-verdi-rolling":
         permitted={"Teatro Regio di Parma","Teatro Giuseppe Verdi","Teatro Farnese"}
+    if source_key=="lecce-provincia-season-2027":
+        permitted={"Teatro Politeama Greco","Teatro Apollo"}
     if source_key=="pesaro-rof-2026":
         permitted={"Teatro Gioachino Rossini","Auditorium Scavolini"}
     if source_key=="martina-valle-itria-2026":
@@ -646,6 +650,8 @@ def split_verified_season(item:dict)->list[dict]:
                     for k in ("event_title","composer","venue","date","starts_at")):
                 return [item]
             identity=(normalized(row["event_title"]),normalized(row["composer"]))
+            if item.get("source_key")=="lecce-provincia-season-2027":
+                identity += (row["venue"],)
             ticket=(row["venue"],row["date"],row["starts_at"])
             if ticket in tickets and tickets[ticket]!=identity:
                 return [item]
@@ -1113,6 +1119,8 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             staging_identity=(key+"|"+url+"|"+work["id"]
                               if key in _MULTI_WORK_SEASONS or key=="savona-giocosa-rolling-opera" or item.get("_multi_work_split")
                               else key+"|"+url)
+            if key in ("lecce-provincia-season-2027","spoleto-nuovo-tls-rolling"):
+                staging_identity=key+"|"+url+"|"+work["id"]+"|"+venue
             staging_key="auto-"+hashlib.sha256(staging_identity.encode()).hexdigest()[:16]
             if staging_key in next_registry["stagings"]:
                 # The same official listing may identify performances at two
