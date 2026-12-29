@@ -56,6 +56,23 @@ class URLReobservationTests(unittest.TestCase):
         failed,_=scan(self.config,self.original,fetcher=fail,network_enabled=True,source_keys={KEY},now=STAMP)
         self.assertFalse(any(r.get("reobserves") for r in failed["candidates"]))
 
+    def test_disappeared_detail_page_never_deletes_catalogued_recites(self):
+        candidates,cid=self.due()
+        def missing(*args,**kwargs):
+            raise FetchUnavailable("source unavailable")
+        evidence,health=collect(candidates,self.empty,network_enabled=True,
+                            fetcher=missing,today=date(2028,1,1))
+        self.assertTrue(health)
+        self.assertNotEqual(health[0]["outcome"],"facts_found")
+        manifest=json.loads(MANIFEST.read_text())
+        registry=json.loads(REGISTRY.read_text())
+        self.assertTrue(any(p["source_url"]==URL for p in manifest["productions"]))
+        result,ids,_,report=promote(manifest,registry,evidence,candidates,[],
+                                  today=date(2028,1,1))
+        self.assertEqual(report["new_recite"],0)
+        self.assertEqual(result,manifest)
+        self.assertEqual(ids,registry)
+
     def test_periodic_budget_and_immediate_verified_future_index(self):
         fresh={**self.parent,"first_seen":STAMP,"last_seen":STAMP}
         seen={fresh["id"]:fresh}
