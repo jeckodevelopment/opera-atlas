@@ -18,6 +18,20 @@ class GenovaFigaroOfficialCalendarTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verified_calendar(source_key=KEY,source_url=URL+"?preview=1")
 
+    def test_reused_figaro_url_collects_only_current_dates(self):
+        from tests.test_explicit_future_season_details import fixture_collect
+        from tests.test_genova_unknown_work_credits import page
+        html=page("Le nozze di Figaro", "Wolfgang Amadeus Mozart",
+                  [("VE 03/03/2028","20:00"),("DO 05/03/2028","15:00")])
+        observed,health=fixture_collect(KEY,URL,html)
+        self.assertEqual(health[0]["outcome"],"facts_found")
+        facts=observed["evidence"][0]["event_facts"]
+        self.assertEqual([(r["date"],r["starts_at"][11:16]) for r in facts],
+                         [("2028-03-03","20:00"),("2028-03-05","15:00")])
+        observed,health=fixture_collect(KEY,URL,"<h1>Le nozze di Figaro</h1>")
+        self.assertNotEqual(health[0]["outcome"],"facts_found")
+        self.assertEqual(observed["evidence"],[])
+
     def test_approved_evidence_uses_existing_figaro_work_identity(self):
         facts=json.loads(MANIFEST.read_text())
         registry=json.loads(REGISTRY.read_text())
