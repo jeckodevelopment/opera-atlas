@@ -60,7 +60,6 @@ on:
       # Editorial exclusions must reconcile the public candidate queue.
       - 'data/reviewed-non-opera-candidates.json'
       - 'data/rovigo-reviewed-additional-productions.json'
-      - 'scripts/apply_rovigo_additional_reviewed.py'
       - 'scripts/apply_reviewed_performance_evidence.py'
       - 'scripts/collect_candidate_details.py'
       - 'scripts/auto_work_research.py'
@@ -179,10 +178,8 @@ jobs:
       # the central canonical reconciler still owns all publication.
       - name: Apply reviewed cross-source facts to latest candidate registry
         run: python -m scripts.apply_reviewed_performance_evidence
-      - name: Apply reviewed Aida and Cenerentola to the central candidate registry
-        run: python -m scripts.apply_rovigo_additional_reviewed
-      - name: Replay reviewed Rovigo public schedules
-        run: python -m scripts.apply_rovigo_public_reviewed
+      - name: Apply registered historical review migrations
+        run: python -m scripts.reviewed_migrations --phase acquisition-review
       - name: Import verified supplemental review evidence
         run: python -m scripts.run_supplemental_connectors --phase after-details --state "$RUNNER_TEMP/atlas-supplemental.json"
       - name: Build identity-review snapshot from official candidate evidence
@@ -206,7 +203,7 @@ jobs:
         run: |
           # No network access and no new work identities here: only already
           # fetched composer/title/venue/time evidence verified by Atlas.
-          python -m scripts.repair_petruzzelli_mixed_program
+          python -m scripts.reviewed_migrations --phase canonical-repair
           python -m scripts.publish_cached_known
           python -m scripts.catalog_finalize --profile early-cached
       - name: Publish cached recite before slow source scans
