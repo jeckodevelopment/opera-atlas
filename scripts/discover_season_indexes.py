@@ -1874,9 +1874,12 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
     # Reconcile the historical 45 raw links from the first successful live
     # scan, keeping the audit trail rather than silently deleting entries.
     for candidate in seen.values():
+        if candidate.get("reobserves"):
+            continue  # re-observation reconciles against its own dated facts
         if candidate.get("status") in ("needs_review","excluded_nonopera","already_catalogued"):
             candidate["status"]=classify(candidate["source_key"],candidate["official_url"],reviewed)
     statuses=[]
+    observed_for_recheck=[]
     # The five venue-scoped TLS connectors share the same official programme.
     # Reuse only fresh, successful responses within this single scan.
     tls_pages={}
@@ -2169,6 +2172,11 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     diagnostic="index_incomplete_or_markup_changed"
                 else:
                     diagnostic="invalid_index_or_source_config"
+                # A verified future index is independently authoritative,
+                # even if the current season index failed.
+                if future_health.get("next_season_status")=="verified":
+                    observed_for_recheck.extend((item["key"],target,
+                        future_health["next_season_url"],True) for target in future_urls)
                 # A failed old index does not prevent publishing already
                 # verified future-season links to the review-only registry.
                 for future in future_urls:
@@ -2267,6 +2275,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                         continue
                     verified.append(target)
                 urls = verified
+            observed_for_recheck.extend((item["key"],target,
+                future_health["next_season_url"] if target in future_urls else item["url"],
+                target in future_urls) for target in urls)
             for url in urls:
                 uid="oa-index-"+hashlib.sha256((item["key"]+"|"+url).encode()).hexdigest()[:20]
                 if uid not in seen:
@@ -2289,6 +2300,15 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                                  for x in seen.values())})
     finally:
         db.close()
+    from opera_atlas.reobservations import schedule
+    requests=schedule(seen,observed_for_recheck,at=timestamp)
+    for status in statuses:
+        count=sum(seen[cid]["source_key"]==status["key"] for cid in requests)
+        if count:
+            status["reobservation_requests"]=count
+            status["new_review_candidates"]=sum(
+                x["source_key"]==status["key"] and x["status"]=="needs_review"
+                for x in seen.values())
     return {"schema_version":1,"candidates":sorted(seen.values(),key=lambda x:x["id"])},statuses
 
 def source_health_history(current:list[dict],previous:dict,*,checked_at:str):

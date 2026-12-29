@@ -740,8 +740,11 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
     from scripts.auto_work_research import validated_editorial_attributions
     attributed=validated_editorial_attributions()
     created_stagings=created_recite=0
-    expanded=[row for item in evidence.get("evidence",[])
-              for row in split_verified_season(item)]
+    from opera_atlas.reobservations import split_distant_recitals
+    expanded=[group for item in evidence.get("evidence",[])
+              for row in split_verified_season(item)
+              for group in (split_distant_recitals(row)
+                  if indexes.get(item.get("candidate_id"),{}).get("reobserves") else [row])]
     for item in sorted(expanded,key=lambda x:(x.get("candidate_id",""),
                       (x.get("event_facts") or [{}])[0].get("event_title",""))):
         cid=item.get("candidate_id")
@@ -928,6 +931,15 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                    and normalized(x["title"]).replace("’","'")==title_credit
                    and normalized(x["composer"])==composer]
         exact=[x for x in colliding if x["source_url"]==url]
+        reused_edition=False
+        if exact and candidate.get("reobserves"):
+            from opera_atlas.reobservations import edition_match
+            matching,outcome=edition_match(exact,dates,candidate.get("observation_index_url"))
+            if outcome=="ambiguous":
+                issues.append({"candidate_id":cid,"reason":"reused_url_edition_requires_review"})
+                continue
+            exact=[matching] if matching is not None else []
+            reused_edition=outcome=="new"
         # An official URL identifies evidence, not the physical staging.
         # A verified coincident local showtime is an identity bridge across
         # independent sources only if the canonical work and physical venue
@@ -965,7 +977,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         # identity and local showtime agree with that production. A conflicting
         # ticket clock must never create a second public staging.
         goldoni_season="https://www.goldoniteatro.it/notizie/la-stagione-lirica/"
-        if (not exact and key=="goldoni-livorno-rolling-lirica"
+        if (not exact and not reused_edition and key=="goldoni-livorno-rolling-lirica"
             and city=="Livorno" and venue=="Teatro Goldoni"
             and url.startswith("https://www.goldoniteatro.it/spettacoli/")):
             season_matches=[p for p in colliding
@@ -991,7 +1003,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
             "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana-2/",
         }
-        if (not exact and key=="goldoni-livorno-rolling-lirica"
+        if (not exact and not reused_edition and key=="goldoni-livorno-rolling-lirica"
             and url in mascagni_pages and city=="Livorno"
             and venue=="Piazza Goldoni" and title_credit=="cavalleria rusticana"
             and composer=="pietro mascagni"
@@ -1017,7 +1029,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
         }
         haydn_dates={"2027-01-29":"20:00","2027-01-31":"16:00"}
-        if (not exact and key=="haydn-rolling-opera"
+        if (not exact and not reused_edition and key=="haydn-rolling-opera"
             and url in haydn_cronaca_pages and city=="Trento"
             and venue=="Teatro Sociale"
             and title_credit=="cronaca di un amore. callas e pasolini"
@@ -1036,7 +1048,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 exact=shared
         # Haydn explicitly identifies replica groups on individual ticket pages.
         # Both independent observations must agree on the group and identity.
-        if not exact and key=="haydn-rolling-opera":
+        if not exact and not reused_edition and key=="haydn-rolling-opera":
             shared=[p for p in colliding if reviewed_match(item,p,dates)
                     or any(same_replica_group(item,other,p,dates)
                            for other in evidence.get("evidence",[]))]
@@ -1073,6 +1085,8 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                                        .removesuffix(".html")))
             edition_slug=(edition if edition.startswith(work["slug"]+"-")
                           else work["slug"]+"-"+edition)
+            if reused_edition:
+                edition_slug=work["slug"]+"-"+min(dates)
             existing_routes={
                 x.get("route_slug",x["slug"])
                 for key2,x in next_registry["stagings"].items()
@@ -1090,7 +1104,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         festival_edition=None
         if key=="festival-verdi-rolling":
             from opera_atlas.festival_verdi_future import edition_year
-            festival_edition=str(edition_year(source["url"]))
+            festival_edition=str(edition_year(candidate.get("observation_index_url",source["url"])))
             if any(not day.startswith(festival_edition) for day in dates):
                 issues.append({"candidate_id":cid,"reason":"festival_edition_year_mismatch"})
                 continue
@@ -1123,6 +1137,11 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                               if key in _MULTI_WORK_SEASONS or key=="savona-giocosa-rolling-opera" or item.get("_multi_work_split")
                               else key+"|"+url)
             if key in ("lecce-provincia-season-2027","spoleto-nuovo-tls-rolling"):
+                staging_identity=key+"|"+url+"|"+work["id"]+"|"+venue
+            if reused_edition:
+                staging_identity=key+"|"+url+"|"+work["id"]+"|"+venue+"|"+min(dates)
+            elif candidate.get("reobserves") and any(
+                    p["source_url"]==url for p in next_facts["productions"]):
                 staging_identity=key+"|"+url+"|"+work["id"]+"|"+venue
             staging_key="auto-"+hashlib.sha256(staging_identity.encode()).hexdigest()[:16]
             if staging_key in next_registry["stagings"]:
@@ -1575,6 +1594,8 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
             raise ValueError("reserved canonical work identity mismatch")
         work_id=reserved["id"] if reserved else next_id(occupied,"oa-w-")
         stage_identity=source_key+"|"+url
+        if candidate.get("reobserves"):
+            stage_identity+="|"+work_id+"|"+venue
         if candidate.get("parent_candidate_id") or source_key in _MULTI_WORK_SEASONS or source_key=="savona-giocosa-rolling-opera":
             stage_identity+="|"+work_id
         staging_key="auto-"+hashlib.sha256(stage_identity.encode()).hexdigest()[:16]

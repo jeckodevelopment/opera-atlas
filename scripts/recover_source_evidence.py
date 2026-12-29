@@ -81,6 +81,7 @@ def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
     report={"imported_candidates":0,"imported_evidence":0,"withheld":0}
     changes=bundle["changes"]
 
+    from opera_atlas.reobservations import valid_observation
     def allowed(row, url_field, id_field):
         key=row.get("source_key")
         url=row.get(url_field)
@@ -88,7 +89,8 @@ def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
         return (compatible and key in current and current[key]==original.get(key)
                 and current[key]["access_status"]=="approved"
                 and isinstance(url,str) and eligible(key,url)
-                and ident=="oa-index-"+hashlib.sha256((key+"|"+url).encode()).hexdigest()[:20])
+                and (ident=="oa-index-"+hashlib.sha256((key+"|"+url).encode()).hexdigest()[:20]
+                     or valid_observation(row if id_field=="id" else c.get(ident,{}),c)))
 
     for change in changes["candidates"]:
         row=change["after"]
@@ -101,7 +103,8 @@ def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
             continue
         # Never inherit a stale canonical classification from a local
         # promotion whose permanent IDs have not reached main.
-        c[ident]={**row,"status":classify(row["source_key"],row["official_url"],reviewed)}
+        c[ident]={**row,"status":("needs_review" if row.get("reobserves") else
+                                classify(row["source_key"],row["official_url"],reviewed))}
         report["imported_candidates"]+=1
 
     for change in changes["evidence"]:

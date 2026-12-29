@@ -409,7 +409,8 @@ def verified_shared_page_identities(candidates:dict, detail:dict,
     """
     from scripts.publish_catalog_v2 import normalized
     from collections import Counter
-    rows=candidates.get("candidates",[])
+    rows=[x for x in candidates.get("candidates",[]) if not x.get("reobserves")]
+    rechecks={x["id"] for x in candidates.get("candidates",[]) if x.get("reobserves")}
     url_counts=Counter(x.get("official_url") for x in rows)
     ambiguous={url for url,n in url_counts.items() if n>1}
     # A single source URL can document *several* independently ticketed
@@ -419,7 +420,7 @@ def verified_shared_page_identities(candidates:dict, detail:dict,
                      if x.get("source_key")=="treviso-del-monaco-opera-2026-27")
     published=set()
     by_source={(x.get("source_key"),x.get("source_url")):x
-               for x in detail.get("evidence",[]) if isinstance(x,dict)}
+               for x in detail.get("evidence",[]) if isinstance(x,dict) and x.get("candidate_id") not in rechecks}
     by_url={}
     for product in manifest.get("productions",[]):
         by_url.setdefault(product.get("source_url"),[]).append(product)
@@ -622,13 +623,72 @@ def verified_udine_published(candidates:dict, detail:dict, manifest:dict)->set[t
                        for c in candidates.get("candidates",[])}
 
 
+def verified_reobservations(candidates, detail, manifest, programs):
+    """Match each independent observation against all its exact public slots."""
+    from scripts.publish_catalog_v2 import normalized
+    from zoneinfo import ZoneInfo
+    rome=ZoneInfo("Europe/Rome")
+    def norm(value):
+        return normalized(str(value or "")).replace("’","'")
+    def slot(title, composer, venue, day, clock):
+        return (norm(title),norm(composer),norm(venue),day,clock)
+    published={}
+    for p in manifest.get("productions",[]):
+        for day,clock in p.get("dates",[]):
+            published.setdefault(p["source_url"],set()).add(
+                slot(p["title"],p["composer"],p["venue"],day,clock))
+    for p in programs.get("programs",[]):
+        for r in p.get("performances",[]):
+            try:
+                dt=datetime.fromisoformat(r["starts_at"])
+                if dt.tzinfo is None:continue
+                local=dt.astimezone(rome)
+                for c in p["components"]:
+                    published.setdefault(p["source_url"],set()).add(
+                        slot(c["title"],c["composer"],p["venue"],
+                             local.date().isoformat(),local.strftime("%H:%M")))
+            except (KeyError,ValueError,TypeError):
+                continue
+    by_id={x["id"]:x for x in candidates.get("candidates",[])}
+    resolved=set()
+    for e in detail.get("evidence",[]):
+        row=by_id.get(e.get("candidate_id"),{})
+        if not row.get("reobserves") or e.get("status") not in (
+                "needs_editorial_review","needs_program_review"):
+            continue
+        if row.get("source_key")!=e.get("source_key") or row.get("official_url")!=e.get("source_url"):
+            continue
+        from opera_atlas.reobservations import valid_observation
+        if not valid_observation(row,by_id):
+            continue
+        facts=e.get("event_facts",[])
+        if not facts:continue
+        observed=set()
+        try:
+            for f in facts:
+                dt=datetime.fromisoformat(f["starts_at"])
+                if dt.tzinfo is None or not all(f.get(k) for k in ("event_title","composer","venue")):
+                    raise ValueError("unverified re-observation")
+                local=dt.astimezone(rome)
+                if local.date().isoformat()!=f["date"]:
+                    raise ValueError("mismatched local date")
+                observed.add(slot(f["event_title"],f["composer"],f["venue"],
+                                  f["date"],local.strftime("%H:%M")))
+        except (ValueError,TypeError,KeyError):
+            continue
+        if observed and observed <= published.get(e["source_url"],set()):
+            resolved.add(row["id"])
+    return resolved
+
+
 def reconcile(candidates:dict,verified_urls:set[str],*,
               other_season_urls:set[tuple[str,str]]|None=None,
               cagliari_season_urls:set[str]|None=None,
               ambiguous_urls:set[str]|None=None,
               identity_verified:set[tuple[str,str]]|None=None,
               other_venue_urls:set[tuple[str,str]]|None=None,
-              published_event_aliases:set[tuple[str,str]]|None=None)->tuple[dict,dict]:
+              published_event_aliases:set[tuple[str,str]]|None=None,
+              resolved_reobservations:set[str]|None=None)->tuple[dict,dict]:
     if candidates.get("schema_version")!=1 or not isinstance(candidates.get("candidates"),list):
         raise ValueError("invalid season index candidate registry")
     updated={"schema_version":1,"candidates":[]}
@@ -639,6 +699,11 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
             key=(entry["source_key"],entry["official_url"])
             if excluded_nonopera(entry["source_key"],entry["official_url"]):
                 now="excluded_nonopera"
+            elif entry.get("reobserves"):
+                # The original URL's published status is not evidence that
+                # this independently acquired observation is catalogued.
+                now=("already_catalogued" if entry["id"] in (resolved_reobservations or set())
+                     else "needs_review")
             elif key in (published_event_aliases or set()):
                 now="already_catalogued"
             elif key in (other_venue_urls or set()):
@@ -749,7 +814,8 @@ def run(*,check:bool=False):
                              ambiguous_urls=ambiguous,
                              identity_verified=identity_verified,
                              other_venue_urls=rovereto_other,
-                             published_event_aliases=verified_udine_published(original,detail,manifest))
+                             published_event_aliases=verified_udine_published(original,detail,manifest),
+                             resolved_reobservations=verified_reobservations(original,detail,manifest,programs))
     if check:
         if updated!=original:
             raise ValueError("discovery queue out of sync with canonical catalog")

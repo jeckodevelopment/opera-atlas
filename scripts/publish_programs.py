@@ -142,7 +142,13 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
     items.append(rovereto)
     program_ids={p["id"] for p in items}
     performances={r["id"] for p in items for r in p["performances"]}
-    for item in sorted(rows,key=lambda x:x.get("candidate_id","")):
+    # Historical observations are assembled first; independent rechecks
+    # then compare and extend or create a distinct programme instance.
+    def observation_order(item):
+        c=candidates_by_id.get(item.get("candidate_id"),{})
+        return (bool(c.get("reobserves")),c.get("first_seen","") if c.get("reobserves") else "",
+                item.get("candidate_id",""))
+    for item in sorted(rows,key=observation_order):
         if item.get("status")!="needs_program_review" or not item.get("program_heading"):
             continue
         key=item.get("source_key")
@@ -229,11 +235,54 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
                                                normalized(part["composer"])))
             if profile is not None:
                 part["editorial"]=profile
-        if program["id"] in program_ids:raise ValueError("duplicate program identity")
-        program_ids.add(program["id"])
-        for date in program["performances"]:
-            if date["id"] in performances:raise ValueError("duplicated program recita")
-            performances.add(date["id"])
+        target=None
+        if candidate.get("reobserves"):
+            import hashlib
+            from opera_atlas.reobservations import edition_match
+            prior=[p for p in items if p["source_key"]==key and p["source_url"]==url]
+            identity=lambda p: [(normalized(c["title"]),normalized(c["composer"])) for c in p["components"]]
+            dates=lambda p: {r["local_date"]:r["starts_at"] for r in p["performances"]}
+            new_dates=dates(program)
+            same=[p for p in prior if p["venue"]==venue and identity(p)==identity(program)]
+            if any(set(dates(p)) & set(new_dates) for p in prior if p not in same):
+                continue  # overlapping distinct programme requires editorial review
+            if same:
+                lookup=[{"id":p["id"],"dates":list(dates(p).items())} for p in same]
+                found,outcome=edition_match(lookup,new_dates,candidate.get("observation_index_url"))
+                if outcome=="ambiguous":continue
+                if found:
+                    target=next(p for p in same if p["id"]==found["id"])
+                    if any(dates(target).get(day,start)!=start for day,start in new_dates.items()):
+                        continue
+            if prior:
+                if target:
+                    pid=target["id"]
+                else:
+                    pid="oa-p-"+hashlib.sha256(
+                        (key+"|"+url+"|"+program["title"]+"|"+venue+"|"+min(new_dates)).encode()
+                    ).hexdigest()[:16]
+                    program["route_slug"]+="-" + min(new_dates)
+                program["id"]=pid
+                program["performances"]=[
+                    {**r,"program_id":pid,
+                     "id":"oa-pr-"+hashlib.sha256((pid+"|"+r["local_date"]).encode()).hexdigest()[:16]}
+                    for r in program["performances"]
+                    if not target or r["local_date"] not in dates(target)]
+            # If changed evidence conflicts with a standalone publication,
+            # retain the last good programme and leave the new one pending.
+            members={(normalized(part["title"]),normalized(part["composer"]))
+                     for part in program["components"]}
+            if any(p["municipality"]==city and p["venue"]==venue
+                   and (normalized(p["title"]),normalized(p["composer"])) in members
+                   and r["local_date"] in {day for day,_ in p["dates"]}
+                   for r in program["performances"] for p in facts["productions"]):
+                continue
+        if target is None:
+            if program["id"] in program_ids:raise ValueError("duplicate program identity")
+            program_ids.add(program["id"])
+        for recital in program["performances"]:
+            if recital["id"] in performances:raise ValueError("duplicated program recita")
+            performances.add(recital["id"])
             # One ticket at a theatre cannot also be published as separate
             # performances of its component operas, even from a second
             # circuit-wide source URL. Distinct dates/venues remain valid.
@@ -241,9 +290,13 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
                      for part in program["components"]}
             if any(p["municipality"]==city and p["venue"]==venue
                    and (normalized(p["title"]),normalized(p["composer"])) in members
-                   and date["local_date"] in {day for day,_ in p["dates"]}
+                   and recital["local_date"] in {day for day,_ in p["dates"]}
                    for p in facts["productions"]):
                 raise ValueError("composite program already published as solo work")
+        if target is not None:
+            target["performances"].extend(program["performances"])
+            target["performances"].sort(key=lambda r:r["local_date"])
+            continue
         artwork=PROGRAM_ARTWORK.get(program["id"])
         if artwork and artwork["source_url"]==program["source_url"]:
             program["artwork"]=dict(artwork)
