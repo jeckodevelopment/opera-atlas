@@ -47,6 +47,96 @@ def composer_credit(text: str, *, title: str | None = None) -> str:
     return names.pop()
 
 
+# Reviewed spelling/initial expansions, not an admission list: every other
+# explicit first-party credit is returned unchanged for identity research.
+_CREDIT_ALIASES = {
+    "g. rossini": "Gioachino Rossini",
+    "b. galuppi": "Baldassare Galuppi",
+    "baldassarre galuppi": "Baldassare Galuppi",
+    "w. a. mozart": "Wolfgang Amadeus Mozart",
+    "w.a. mozart": "Wolfgang Amadeus Mozart",
+    "c. monteverdi": "Claudio Monteverdi",
+    "g. verdi": "Giuseppe Verdi",
+    "g. puccini": "Giacomo Puccini",
+    "g. donizetti": "Gaetano Donizetti",
+    "v. bellini": "Vincenzo Bellini",
+}
+
+
+def normalize_credit(name: str) -> str:
+    name = " ".join(name.split())
+    key = name.casefold()
+    return _CREDIT_ALIASES.get(key, " ".join(
+        token.title() if token.isupper() and len(token) > 2 else token
+        for token in name.split()))
+
+
+CREDIT_BLOCK_TAGS = {"p", "div", "section", "article", "li", "h1", "h2",
+                     "h3", "h4", "h5", "h6", "td", "th", "footer", "nav"}
+
+
+def credit_blocks(parts, groups, *, start, max_parts, max_chars):
+    """Join inline text only inside the same HTML block, with bounded scope."""
+    result = []
+    previous = None
+    remaining = max_chars
+    for part, group in zip(parts[start:start+max_parts], groups[start:start+max_parts]):
+        if remaining <= 0 or "Evento Navigazione" in part:
+            break
+        value = part[:remaining]
+        if result and group == previous:
+            result[-1] += " " + value
+        else:
+            result.append(value)
+        previous = group
+        remaining -= len(value) + 1
+    return result
+
+
+def labelled_music_credits(parts, *, standalone_di=False):
+    """Read music credits in bounded visible blocks, never across blocks.
+
+    Bare 'di' is accepted only at the start of a credit block on layouts with
+    that convention. Do not search arbitrary 'di' in biographies.
+    """
+    names = set()
+    for part in parts:
+        pattern = r"(?i)\bmusica\s+di\s*"
+        if standalone_di:
+            pattern += r"|^di\s+"
+        for label in re.finditer(pattern, part, re.I):
+            value = part[label.end():].strip()
+            # A sentence boundary is not part of a name (initials are).
+            value = re.split(r"(?<=\w\w)\.(?=\s|$)|[;:!?]", value, maxsplit=1)[0]
+            name = name_after(value, 0)
+            remainder = value[len(name):]
+            if re.match(r"(?i)\s*(?:e\s+|&\s*|/\s*)(?:[A-ZÀ-ÖØ-Ý])", remainder):
+                raise ValueError("source composer credit ambiguous")
+            names.add(normalize_credit(name))
+    return names
+
+
+def heading_music_credit(heading: str, labelled=()):
+    """Split an explicit final 'di <personal name>' from an event heading."""
+    for match in reversed(list(re.finditer(r"(?i)\s+di\s+", heading))):
+        suffix = heading[match.end():].strip()
+        try:
+            name = name_after(suffix, 0)
+        except ValueError:
+            continue
+        if name != suffix.rstrip("."):
+            continue
+        title = heading[:match.start()].strip("“”\" ")
+        # A bare title may itself end in a personal name ("La morte di
+        # Maria Stuarda"). Only strip quoted titles, explicit initials, or
+        # credits independently confirmed by the production body.
+        credit = normalize_credit(name)
+        quoted = heading[:match.start()].strip().endswith(("”", '"'))
+        if title and (quoted or re.match(r"^[A-Z]\.", suffix) or credit in labelled):
+            return title, credit
+    return heading.strip("“”\" "), None
+
+
 def identity(title: str, composer: str, registry: dict | None) -> tuple[str, str]:
     title = " ".join(title.strip(" |–-:").split())
     if not 2 <= len(title) <= 150 or re.search(

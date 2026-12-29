@@ -20,6 +20,7 @@ Le modifiche significative sono registrate qui secondo Semantic Versioning. Le r
 - Aggiornata l'informativa e il verbale privacy/cookie dopo la localizzazione dei media: immagini locali e richieste residue, feed pubblici e Google Maps, dati biografici, hosting e criteri di conservazione; verifiche contrattuali e di rete esplicitamente ancora aperte (#1079).
 
 ### Correzioni
+- Vicenza in Lirica e Sabbioneta: le schede ufficiali riconoscono anche opere e autori nuovi, mediante crediti espliciti anziché elenchi di compositori ammessi; test di discovery e raccolta su una stagione futura sintetica, senza cambiare il catalogo storico.
 - Sabbioneta: il collector usa esclusivamente il parser ufficiale per titolo, compositore, sede e orario locale; escluse le due schede non operistiche Edipo e Sipario all’Organo per Santa Cecilia dopo verifica del programma (#685).
 - La scansione può validare l'HTML restituito con HTTP 202; l'esito resta subordinato alla verifica strutturale dell'estrattore ufficiale (#679).
 - La diagnostica degli indici conserva il codice HTTP osservato e distingue accesso negato e limitazione di frequenza, senza registrare contenuti remoti (#679).

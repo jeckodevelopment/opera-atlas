@@ -13,6 +13,8 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 import re
 
+from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, labelled_music_credits
+
 KEY = "vicenza-olimpico-rolling-opera"
 INDEX = "https://www.vicenzainlirica.it/"
 HOST = "www.vicenzainlirica.it"
@@ -20,38 +22,29 @@ MONTHS = {"gennaio":1,"febbraio":2,"marzo":3,"aprile":4,"maggio":5,
           "giugno":6,"luglio":7,"agosto":8,"settembre":9,"ottobre":10,
           "novembre":11,"dicembre":12}
 BLACKLIST = re.compile(
-    r"(?:concert|gala|galà|petite-messe|quattro-stagioni|biglietteria|"
-    r"concorso|morricone|press|area-stampa|programma|festival-|"
+    r"(?:concert|gala|galà|biglietteria|"
+    r"concorso|press|area-stampa|programma|festival-|"
     r"comunicato|masterclass|formazione|laboratori|accademia|news)",
     re.I)
-GENRE = re.compile(r"\b(?:opera buffa|opera lirica|opera in \d+ atti|"
+GENRE = re.compile(r"\b(?:opera buffa|opera lirica|opera in \d+ atti|opera seria|dramma per musica|favola in musica|"
                    r"melodramma|prima rappresentazione)\b", re.I)
 EXCLUDED = re.compile(
     r"\b(?:gala|galà|concerto|masterclass|laboratorio|balletto|musical|"
-    r"petite messe|quattro stagioni|morricone)\b", re.I)
+    r"recital)\b", re.I)
 YEAR = re.compile(r"\bVicenza\s+in\s+Lirica\s+(20\d{2})\b", re.I)
 SHOWTIME = re.compile(
     r"(?i)\b(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)"
     r"\s+([0-3]?\d)\s+("+"|".join(MONTHS)+r")\s*"
     r"(?:[|,\-– ]+\s*)?(?:ore)\s*([01]?\d|2[0-3])[.:]([0-5]\d)\b")
-COMPOSERS = [
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:G\.\s*|Gioachino\s+)ROSSINI\b",re.I),"Gioachino Rossini"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:B\.\s*|Baldass(?:are|arre)\s+)GALUPPI\b",re.I),"Baldassare Galuppi"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:W\.?\s*A\.?\s*|Wolfgang\s+Amadeus\s+)MOZART\b",re.I),"Wolfgang Amadeus Mozart"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:C\.\s*|Claudio\s+)MONTEVERDI\b",re.I),"Claudio Monteverdi"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:G\.\s*|Giuseppe\s+)VERDI\b",re.I),"Giuseppe Verdi"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:G\.\s*|Giacomo\s+)PUCCINI\b",re.I),"Giacomo Puccini"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:G\.\s*|Gaetano\s+)DONIZETTI\b",re.I),"Gaetano Donizetti"),
-    (re.compile(r"\b(?:musica\s+di|di)\s+(?:V\.\s*|Vincenzo\s+)BELLINI\b",re.I),"Vincenzo Bellini"),
-]
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[];self.parts=[];self.h1=[]
+        self.links=[];self.parts=[];self.groups=[];self._group=0;self.h1=[]
         self.category_years=[]
         self._heading=False;self._heading_offset=None;self._skip=0
     def handle_starttag(self,tag,attrs):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag in ("script","style","noscript"):
             self._skip+=1
         if tag=="h1" and not self._skip:
@@ -70,6 +63,7 @@ class Page(HTMLParser):
                     target,re.I)
                 if matched:self.category_years.append((matched.group(1),len(self.parts)))
     def handle_endtag(self,tag):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag=="h1":self._heading=False
         if tag in ("script","style","noscript"):
             self._skip=max(self._skip-1,0)
@@ -77,7 +71,7 @@ class Page(HTMLParser):
         if self._skip:return
         value=" ".join(value.split())
         if value:
-            self.parts.append(value)
+            self.parts.append(value);self.groups.append(self._group)
             if self._heading:self.h1.append(value)
 
 def eligible_detail(url:str)->bool:
@@ -178,12 +172,14 @@ def parse_detail(html:str,*,url:str,
     if not re.search(r"\bTeatro\s+Olimpico\s+(?:di\s+)?Vicenza\b",header,re.I):
         raise ValueError("Vicenza opera staged elsewhere")
     # Exactly one first-party composer in the production credits.
-    credits=[name for pattern,name in COMPOSERS if pattern.search(header)]
+    credit_parts=credit_blocks(page.parts,page.groups,start=begin,max_parts=90,max_chars=1900)
+    credits=labelled_music_credits(credit_parts, standalone_di=True)
     if len(credits)!=1:
         raise ValueError("Vicenza composer missing or ambiguous")
+    composer=next(iter(credits))
     work_title=re.split(r"\s+[–-]\s+",title,1)[0].strip()
     corroborated=(corroborated_ticket_rows(ticketing_html,title=work_title,
-                                          composer=credits[0])
+                                          composer=composer)
                  if ticketing_html is not None else [])
     # Do not override conflicting edition metadata. Only a genuinely missing
     # edition may be supplied by exact first-party ticket-office dates, and
@@ -231,4 +227,4 @@ def parse_detail(html:str,*,url:str,
             raise ValueError("Vicenza article and ticket-office recitals disagree")
     # A concert can credit an opera composer; genre + venue + time are also
     # required independently, and no concert is promoted by its title alone.
-    return re.split(r"\s+[–-]\s+",title,1)[0].strip(),credits[0],"Teatro Olimpico",recite
+    return re.split(r"\s+[–-]\s+",title,1)[0].strip(),composer,"Teatro Olimpico",recite
