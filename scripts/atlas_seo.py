@@ -18,7 +18,7 @@ SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 def png(path: Path) -> None:
     source = Path(__file__).resolve().parents[1] / "site" / "og-atlas.png"
     data = source.read_bytes()
-    signature = b"\\x89PNG\\r\\n\\x1a\\n"
+    signature = bytes.fromhex("89504e470d0a1a0a")
     if (len(data) < 24 or not data.startswith(signature)
             or struct.unpack(">II", data[16:24]) != (1200, 630)):
         raise ValueError("Invalid reviewed Atlas Open Graph image")
