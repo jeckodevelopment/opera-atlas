@@ -62,6 +62,13 @@ class FinalFutureRepertoire(unittest.TestCase):
                 self.assertEqual(health[0]["outcome"],"facts_found",health)
                 row=evidence["evidence"][0]["event_facts"][0]
                 self.assertEqual((row["event_title"],row["composer"],row["date"]),(TITLE,AUTHOR,"2028-10-03"))
+                # Current CMS layout: standalone credited composer followed by
+                # staff and the dedicated post-ticket opera section.
+                current_layout=html.replace("<p>Opera lirica</p>", "<p>direttore Nome Esempio</p>") + (
+                    "<p>Ticket a partire da 10 euro</p><h2>Scopri l’opera</h2><p>Descrizione sintetica.</p>")
+                evidence,health=fixture_collect(key,url,current_layout)
+                self.assertEqual(health[0]["outcome"],"facts_found")
+                self.assertEqual(evidence["evidence"][0]["event_facts"][0]["composer"],AUTHOR)
                 for bad in (html.replace("Opera lirica", "Concerto"),
                             html.replace("Musica "+AUTHOR, "Direttore "+AUTHOR)):
                     _, rejected=fixture_collect(key,url,bad)
