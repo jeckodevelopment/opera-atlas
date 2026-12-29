@@ -9,6 +9,8 @@ import hashlib
 from functools import lru_cache
 import json
 import re
+import sqlite3
+import time
 from datetime import datetime,timedelta,timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -1854,11 +1856,426 @@ def unscanned_source_keys(config:dict,previous:dict)->set[str]:
             if row["access_status"]=="approved" and row["key"] not in checked}
 
 
+def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck,
+                     tls_pages,timestamp,*,network_enabled,check_next_season):
+    """Run one source adapter, including its source-specific recovery policy."""
+    future_urls,future_health=[],{}
+    if item["access_status"]!="approved":
+        statuses.append({"key":item["key"],"status":item["access_status"],"links":0})
+        return
+    try:
+        if not network_enabled:raise AccessDenied("network disabled")
+        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(item["official_url"],))
+        row=db.execute("SELECT id FROM sources WHERE official_url=?",(item["official_url"],)).fetchone()
+        future_urls,future_health=_probe_future_season(
+            item,db,row["id"],fetcher,
+            enabled=check_next_season and network_enabled)
+        primary_unavailable=False
+        municipal_fallback=False
+        ferrara_fallback=False
+        rho_fallback=False
+        rovereto_fallback=False
+        guerrieri_fallback=False
+        index_url=item["url"]
+        min_links=item["min_links"]
+        rolling_health={}
+        from opera_atlas.umbria_tour import VENUES as TLS_VENUES
+        def tls_fetch(url):
+            if url not in tls_pages:
+                tls_pages[url]=fetcher(db,source_id=row["id"],url=url,network_enabled=True)
+            return tls_pages[url]
+        try:
+            page=(tls_fetch(index_url) if item["key"] in TLS_VENUES else
+                  fetcher(db,source_id=row["id"],url=index_url,network_enabled=True))
+        except (FetchUnavailable, AccessDenied) as original:
+            if isinstance(original, AccessDenied) and item["key"] not in ("spoleto-tls-lirica-2026","rho-rolling-opera"):
+                raise
+            if (item["key"]=="matera-guerrieri-rolling-opera"
+                    and isinstance(original, FetchUnavailable)
+                    and original.category in ("tls_error", "timeout", "connection_error")):
+                # Independent first-party theatre calendar. The usual
+                # HTTPS and robots checks still apply to this origin.
+                from opera_atlas.matera_camu_rolling import (
+                    GUERRIERI_ORIGIN, GUERRIERI_CALENDAR)
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(GUERRIERI_ORIGIN,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(GUERRIERI_ORIGIN,)).fetchone()["id"]
+                index_url=GUERRIERI_CALENDAR
+                page=fetcher(db,source_id=alternate_id,url=index_url,network_enabled=True)
+                guerrieri_fallback=True
+            elif item["key"].startswith("ferrara-") and item["key"].endswith("-opera-2026-27"):
+                from opera_atlas.ferrara_regional_parser import TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
+                page=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
+                verify_tourism_calendar(page.html,url=TOURISM_URL,source_key=item["key"])
+                if classify(item["key"],item["url"],reviewed)!="already_catalogued":
+                    raise ValueError("Ferrara fallback requires existing canonical production")
+                ferrara_fallback=True
+            elif item["key"]=="rho-rolling-opera":
+                from opera_atlas.rho_lirica import MUNICIPAL_ORIGIN, MUNICIPAL_URL, verify_municipal
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(MUNICIPAL_ORIGIN,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(MUNICIPAL_ORIGIN,)).fetchone()["id"]
+                page=fetcher(db,source_id=alternate_id,url=MUNICIPAL_URL,network_enabled=True)
+                verify_municipal(page.html,url=MUNICIPAL_URL)
+                if classify(item["key"],item["url"],reviewed)!="already_catalogued":
+                    raise ValueError("Rho fallback requires existing canonical production")
+                rho_fallback=True
+            elif (item["key"] in ("rovereto-rosmini-rolling-opera","rovereto-zandonai-rolling-opera")
+                  and isinstance(original,FetchUnavailable)
+                  and original.category in ("connection_error","timeout","tls_error","dns_error")):
+                from opera_atlas.new_regional_opera import ROVERETO_CALENDARS, rovereto_homepage
+                home=ROVERETO_CALENDARS[item["key"]][0]
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(home,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(home,)).fetchone()["id"]
+                page=fetcher(db,source_id=alternate_id,url=home,network_enabled=True)
+                preverified_urls=rovereto_homepage(page.html,key=item["key"],url=home)
+                rovereto_fallback=True
+            elif item["key"]=="rovigo-sociale-opera-2026-27":
+                page,index_url,preverified_urls=_rovigo_verified_detail_fallback(
+                    db,row["id"],fetcher)
+                min_links=1
+                municipal_fallback=True
+            elif item["key"]=="spoleto-tls-lirica-2026" and (
+                item["url"]=="https://www.tls-belli.it/stagione-lirica-2026/"):
+                # The primary theatre calendar may reject the CI runner.
+                # The Comune is an independent OFFICIAL source, with a
+                # separate exact-origin approved source record.
+                from opera_atlas.spoleto_municipal_parser import URL,ORIGIN
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(ORIGIN,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(ORIGIN,)).fetchone()["id"]
+                index_url=URL
+                page=fetcher(db,source_id=alternate_id,url=URL,network_enabled=True)
+                min_links=1
+                municipal_fallback=True
+            else:
+                # A failed HTML response on Rome's first official index
+            # need not lose all coverage: the *same* approved theatre
+            # has a second page, read through the same robots gate.
+            # Never retry or switch URLs if robots is inaccessible.
+                if (item["key"]!="opera-roma-season-2026-27" or
+                    str(original) not in (
+                      "page unavailable","unexpected HTTP status",
+                      "not an HTML page","HTML response too large")):
+                    raise
+                index_url=index_url.rstrip("/")+"/page/2/"
+                page=fetcher(db,source_id=row["id"],url=index_url,network_enabled=True)
+                min_links=1
+                primary_unavailable=True
+        try:
+            if item["key"] in TLS_VENUES:
+                from opera_atlas.umbria_rolling import scan_rolling
+                from scripts.publish_catalog_v2 import REGISTRY
+                from datetime import date
+                urls,rolling_health=scan_rolling(page.html,key=item["key"],
+                    today=date.fromisoformat(timestamp[:10]),
+                    fetch=lambda target:tls_fetch(target).html,
+                    registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+            elif item["key"] == "voghera-valentino-rolling-opera":
+                from opera_atlas.voghera_opera import scan_calendar
+                urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
+                    db,source_id=row["id"],url=target,network_enabled=True).html)
+            elif guerrieri_fallback:
+                from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
+                urls=guerrieri_calendar_links(page.html,index_url)
+            else:
+                urls=([item["url"]] if ferrara_fallback or rho_fallback else preverified_urls if rovereto_fallback else preverified_urls if municipal_fallback and
+                  item["key"]=="rovigo-sociale-opera-2026-27"
+                  else extract(item["key"],index_url,page.html,min_links))
+            from opera_atlas import santa_cecilia_opera as santa
+            if item["key"] == santa.KEY:
+                # The archive expands cumulatively. Request the
+                # bounded final page once and reject a full limit.
+                extra = fetcher(db, source_id=row["id"],
+                                url=santa.calendar_page(santa.MAX_PAGES),
+                                network_enabled=True)
+                links, count = santa.extract_index(extra.html)
+                if count >= santa.MAX_PAGES * 18:
+                    raise ValueError("season index incomplete or structure changed")
+                urls = []
+                for target in links:
+                    detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
+                    try:
+                        santa.parse_detail(detail.html, url=target)
+                    except santa.NotOpera:
+                        continue
+                    urls.append(target)
+            if item["key"] == "csa-music-rolling-opera":
+                from opera_atlas.new_regional_opera import select_csa_programmes
+                pages = []
+                for target in urls:
+                    detail = fetcher(db, source_id=row["id"], url=target,
+                                     network_enabled=True)
+                    pages.append((target, detail.html))
+                urls = select_csa_programmes(pages)
+        except ValueError as exc:
+            # TCBO's current-season opera filter explicitly reports
+            # zero results when its programme has no remaining operas.
+            # Accept only this exact filtered empty state and only if
+            # no eligible opera links were present in the HTML.
+            if (item["key"]=="bologna-comunale-opera-2026"
+                and str(exc)=="season index incomplete or structure changed"
+                and "Nessun evento trovato" in page.html):
+                anchors=AnchorParser()
+                anchors.feed(page.html)
+                actual=[href for href in anchors.links
+                        if eligible(item["key"],urljoin(item["url"],href))]
+                if not actual:
+                    urls=[]
+                else:
+                    raise
+            elif (item["key"]=="salerno-verdi-rolling-opera"
+                  and str(exc)=="future_salerno_season_not_yet_verified"):
+                # A verified official empty filter is operational.
+                urls=[]
+                rolling_health={"programme_state":"awaiting_official_programme"}
+            elif (item["key"].startswith("ferrara-")
+                  and item["key"].endswith("-opera-2026-27")
+                  and str(exc) in (
+                      "official region does not uniquely corroborate work",
+                      "no work-specific Ferrara venue",
+                      "regional performance date disagrees with official brochure",
+                      "official Ferrara regional season heading missing")):
+                # A reachable regional page can omit past events or
+                # change its markup. Require independent, exact
+                # institutional corroboration before retaining a
+                # previously catalogued production.
+                from opera_atlas.ferrara_regional_parser import (
+                    TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar)
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
+                alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
+                try:
+                    alternate=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
+                    verify_tourism_calendar(alternate.html,url=TOURISM_URL,source_key=item["key"],season_html=page.html)
+                    if classify(item["key"],item["url"],reviewed)!="already_catalogued":
+                        raise ValueError("Ferrara fallback requires existing canonical production")
+                except (AccessDenied, FetchUnavailable, ValueError):
+                    raise exc
+                ferrara_fallback=True
+                urls=[item["url"]]
+            elif item["key"]=="rovigo-sociale-opera-2026-27" and not page.html.lstrip().startswith("{"):
+                # The legacy slider can lose its theatre identity.
+                # A separate exact first-party event document provides
+                # dated ticket evidence through the same robots gate.
+                page,index_url,urls=_rovigo_verified_detail_fallback(
+                    db,row["id"],fetcher)
+                min_links=1
+                municipal_fallback=True
+            else:
+                raise
+    except (AccessDenied,FetchUnavailable,ValueError) as exc:
+        # Keep exceptions from upstream retrieval out of public
+        # diagnostics. Report deterministic, actionable failure
+        # categories without exposing source content or tokens.
+        if isinstance(exc,AccessDenied):
+            diagnostic="access_denied_or_robots_disallowed"
+        elif isinstance(exc,FetchUnavailable):
+            # A missing page is an expected discovery outcome only
+            # for explicitly reviewed future-season endpoints. Keep
+            # 5xx, network errors and all other HTTP statuses technical.
+            future_endpoints={
+                "modena-municipal-opera-2027-28",
+                "ferrara-season-opera-2027-28",
+                "jesi-opera-season-2027",
+                "ancona-opera-season-2027",
+                "treviso-del-monaco-season-2027-28",
+                "lecce-provincia-season-2027",
+            }
+            if (item["key"] in future_endpoints
+                    and exc.status_code in (404,410)):
+                diagnostic="future_official_programme_unverified"
+            elif exc.status_code in (401,403):
+                diagnostic="official_http_access_denied"
+            elif exc.status_code==429:
+                diagnostic="official_http_rate_limited"
+            else:
+                # Preserve operational stage without copying the remote
+                # exception body, response or page contents into health.
+                # Every source uses exactly the same safe taxonomy.
+                cause=str(exc)
+                if cause.startswith("robots.txt"):
+                    diagnostic="official_robots_unavailable_or_invalid"
+                elif cause in ("page unavailable","unexpected HTTP status",
+                               "not an HTML page","HTML response too large"):
+                    diagnostic="official_html_unavailable_or_invalid"
+                else:
+                    diagnostic="official_source_unavailable"
+        elif item["key"]=="napoli-san-carlo-rolling-opera" and str(exc).startswith("San Carlo security challenge"):
+            diagnostic="official_anti_bot_challenge"
+        elif (item["key"]=="salerno-verdi-rolling-opera" and
+              str(exc)=="future_salerno_season_not_yet_verified"):
+            # Official page still lists 2026; no 2027 recita verified.
+            diagnostic="future_official_programme_unverified"
+        elif item["key"] in {
+            "spoleto-caio-tls-rolling", "spoleto-nuovo-tls-rolling", "todi-comunale-tls-rolling",
+            "assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
+            "citta-castello-illuminati-tls-rolling"} and str(exc) in (
+                "TLS regional programme not published",
+                "TLS regional venue missing or ambiguous"):
+            diagnostic="future_official_programme_unverified"
+        elif item["key"]=="rovigo-sociale-season-2027-28" and str(exc).startswith("Rovigo ") and str(exc)!="Rovigo public lyric programme not yet verified":
+            diagnostic="rovigo_index_structure_changed"
+        elif item["key"]=="rovigo-sociale-opera-2026-27":
+            # The official municipal page changes format regularly.
+            # Publish only stable parser-stage codes, never page HTML.
+            diagnostic={
+                "unapproved Rovigo municipal season URL":"rovigo_url_validation_failed",
+                "Rovigo Teatro Sociale not identified":"rovigo_venue_missing",
+                "official Rovigo season 2026/27 not established":"rovigo_season_missing",
+                "no recognised season opera titles":"rovigo_opera_titles_missing",
+                "rovigo_fallback_fetch_unavailable":"rovigo_fallback_fetch_unavailable",
+                "rovigo_fallback_content_unverified":"rovigo_fallback_content_unverified",
+            }.get(str(exc),"rovigo_index_structure_changed")
+        elif item["key"] in {
+                "chieti-marrucino-season-2027",
+                "modena-municipal-opera-2027-28",
+                "rovigo-sociale-season-2027-28",
+                "treviso-del-monaco-season-2027-28",
+                "padova-verdi-season-2027",
+                "lecce-provincia-season-2027"}:
+            # The URL and approved origin were already validated
+            # before fetching. Failure to confirm an h1, genre and
+            # first-party opera content on a *future* page means
+            # "not verified yet", not a bad source configuration.
+            # Leave it unpublished and retain the diagnostic.
+            diagnostic="future_official_programme_unverified"
+        elif str(exc) in ("season index incomplete or structure changed",
+                          "Taormina official event links missing or index incomplete"):
+            diagnostic="index_incomplete_or_markup_changed"
+        else:
+            diagnostic="invalid_index_or_source_config"
+        # A verified future index is independently authoritative,
+        # even if the current season index failed.
+        if future_health.get("next_season_status")=="verified":
+            observed_for_recheck.extend((item["key"],target,
+                future_health["next_season_url"],True) for target in future_urls)
+        # A failed old index does not prevent publishing already
+        # verified future-season links to the review-only registry.
+        for future in future_urls:
+            uid="oa-index-"+hashlib.sha256(
+                (item["key"]+"|"+future).encode()).hexdigest()[:20]
+            if uid not in seen:
+                seen[uid]={"id":uid,"source_key":item["key"],
+                           "official_url":future,
+                           "status":classify(item["key"],future,reviewed),
+                           "first_seen":timestamp,"last_seen":timestamp}
+            elif seen[uid]["status"]=="needs_review":
+                seen[uid]["last_seen"]=timestamp
+        fallback_checks=(exc.checks if isinstance(
+            exc,RovigoFallbackNotVerified) else None)
+        statuses.append({"key":item["key"],"status":"unavailable_or_invalid",
+                         "reason":type(exc).__name__,"diagnostic":diagnostic,
+                         **({"failure_category":exc.category}
+                            if isinstance(exc,FetchUnavailable)
+                            and exc.category is not None else {}),
+                         **({"http_status":exc.status_code}
+                            if isinstance(exc,FetchUnavailable)
+                            and exc.status_code is not None else {}),
+                         "required_links":item["min_links"],"links":0,
+                         **({"fallback_checks":fallback_checks}
+                            if fallback_checks is not None else {}),
+                         **future_health})
+        return
+    page_health={}
+    if rovereto_fallback:
+        page_health={"pages_checked":1,"pagination_complete":True,
+                     "fallback_official_source":ROVERETO_CALENDARS[item["key"]][1],
+                     "fallback_role":"official_homepage_calendar",
+                     "coverage_scope":"homepage_only"}
+    elif rho_fallback:
+        page_health={"pages_checked":1,"pagination_complete":True,
+                     "fallback_official_source":"comune.rho.mi.it",
+                     "fallback_role":"existing_recite_corroboration"}
+    elif guerrieri_fallback:
+        page_health={"pages_checked":1,
+                     "fallback_official_source":"cineteatroguerrieri.it",
+                     "fallback_role":"official_venue_calendar"}
+    elif ferrara_fallback:
+        page_health={"pages_checked":1,"pagination_complete":True,
+                     "fallback_official_source":"www.ferrarainfo.com",
+                     "fallback_role":"existing_recite_corroboration"}
+    elif municipal_fallback:
+        page_health={"pages_checked":1,"pagination_complete":item["key"]!="rovigo-sociale-opera-2026-27",
+                     **({"diagnostic":"rovigo_legacy_event_only","coverage_scope":"single_event"} if item["key"]=="rovigo-sociale-opera-2026-27" else {}),
+                     "fallback_official_source":(
+                         "comune.rovigo.it" if item["key"]=="rovigo-sociale-opera-2026-27"
+                         else "comune.spoleto.pg.it")}
+    elif primary_unavailable:
+        page_health={"pages_checked":1,"pagination_complete":False,
+                     "diagnostic":"primary_official_html_unavailable"}
+    elif item["key"]=="opera-roma-season-2026-27":
+        # The official genre lists the current season across two
+        # pages. Read both from the exact approved host, with the
+        # ordinary per-request robots gate and a hard two-page cap.
+        # An unavailable second page makes coverage explicitly
+        # partial, without dropping the verified first-page links.
+        second=item["url"].rstrip("/")+"/page/2/"
+        try:
+            other=fetcher(db,source_id=row["id"],url=second,network_enabled=True)
+            extra=extract(item["key"],second,other.html,1)
+            urls=sorted(set(urls).union(extra))
+            page_health={"pages_checked":2,"pagination_complete":True}
+        except (AccessDenied,FetchUnavailable,ValueError):
+            page_health={"pages_checked":1,"pagination_complete":False,
+                         "diagnostic":"secondary_page_unavailable_or_invalid"}
+    if item["key"]=="lirico-cagliari-opera-2027":
+        # The mixed December programme is a separate first-party
+        # index. Its links are discovery only; strict detail parsing
+        # must establish opera identity before publication.
+        special="https://www.liricocagliari.it/categoria-evento/dicembre-al-lirico/"
+        try:
+            other=fetcher(db,source_id=row["id"],url=special,network_enabled=True)
+            extra=extract(item["key"],special,other.html,1)
+            urls=sorted(set(urls).union(extra))
+            page_health["supplemental_index_status"]="success"
+        except (AccessDenied,FetchUnavailable,ValueError):
+            page_health["supplemental_index_status"]="unavailable_or_invalid"
+    # Merge only links that passed the independent future probe.
+    urls=sorted(set(urls).union(future_urls))
+    next_season_health=future_health
+    reconcile_season_absences(seen,item["key"],urls)
+    # Mixed venue calendars must validate each detail before a
+    # candidate is created. Network failures remain scan failures.
+    from opera_atlas.matera_camu_rolling import SOURCES as NEW, parse_detail as new_detail, NotOpera
+    if item["key"] in NEW:
+        verified = []
+        for target in urls:
+            detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
+            try:
+                new_detail(detail.html, key=item["key"], url=target)
+            except NotOpera:
+                continue
+            verified.append(target)
+        urls = verified
+    observed_for_recheck.extend((item["key"],target,
+        future_health["next_season_url"] if target in future_urls else item["url"],
+        target in future_urls) for target in urls)
+    for url in urls:
+        uid="oa-index-"+hashlib.sha256((item["key"]+"|"+url).encode()).hexdigest()[:20]
+        if uid not in seen:
+            seen[uid]={"id":uid,"source_key":item["key"],
+                       "official_url":url,"status":classify(item["key"],url,reviewed),
+                       "first_seen":timestamp,"last_seen":timestamp}
+        elif seen[uid]["status"]=="needs_review":
+            seen[uid]["last_seen"]=timestamp
+    statuses.append({"key":item["key"],
+                     "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
+                     **page_health,
+                     **rolling_health,
+                     **next_season_health,
+                     "links":len(urls),
+                     "empty_official_opera_calendar":(
+                         (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme" or rolling_health.get("empty_official_opera_calendar") is True) and len(urls)==0),
+                     "required_links":item["min_links"],
+                     "new_review_candidates":sum(
+                         x["source_key"]==item["key"] and x["status"]=="needs_review"
+                         for x in seen.values())})
+
+
 def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
          network_enabled:bool=False,now:str|None=None,
          check_next_season:bool=False,
          source_keys:set[str]|None=None,priority_keys:set[str]|None=None,
-         allow_empty_selection:bool=False):
+         allow_empty_selection:bool=False,measure_duration:bool=False):
     entries=validate_config(config)
     if source_keys is not None:
         approved={row["key"] for row in entries if row["access_status"]=="approved"}
@@ -1888,416 +2305,51 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
     try:
         migrate(db)
         for item in entries:
-            future_urls,future_health=[],{}
-            if item["access_status"]!="approved":
-                statuses.append({"key":item["key"],"status":item["access_status"],"links":0})
-                continue
+            # One source owns a private candidate delta. Do not lose other
+            # sources or commit a partial unverified delta on a parser fault.
+            started=time.monotonic()
+            local_seen={key:row.copy() for key,row in seen.items()
+                        if row["source_key"]==item["key"]}
+            local_status=[]
+            local_rechecks=[]
             try:
-                if not network_enabled:raise AccessDenied("network disabled")
-                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(item["official_url"],))
-                row=db.execute("SELECT id FROM sources WHERE official_url=?",(item["official_url"],)).fetchone()
-                future_urls,future_health=_probe_future_season(
-                    item,db,row["id"],fetcher,
-                    enabled=check_next_season and network_enabled)
-                primary_unavailable=False
-                municipal_fallback=False
-                ferrara_fallback=False
-                rho_fallback=False
-                rovereto_fallback=False
-                guerrieri_fallback=False
-                index_url=item["url"]
-                min_links=item["min_links"]
-                rolling_health={}
-                from opera_atlas.umbria_tour import VENUES as TLS_VENUES
-                def tls_fetch(url):
-                    if url not in tls_pages:
-                        tls_pages[url]=fetcher(db,source_id=row["id"],url=url,network_enabled=True)
-                    return tls_pages[url]
-                try:
-                    page=(tls_fetch(index_url) if item["key"] in TLS_VENUES else
-                          fetcher(db,source_id=row["id"],url=index_url,network_enabled=True))
-                except (FetchUnavailable, AccessDenied) as original:
-                    if isinstance(original, AccessDenied) and item["key"] not in ("spoleto-tls-lirica-2026","rho-rolling-opera"):
-                        raise
-                    if (item["key"]=="matera-guerrieri-rolling-opera"
-                            and isinstance(original, FetchUnavailable)
-                            and original.category in ("tls_error", "timeout", "connection_error")):
-                        # Independent first-party theatre calendar. The usual
-                        # HTTPS and robots checks still apply to this origin.
-                        from opera_atlas.matera_camu_rolling import (
-                            GUERRIERI_ORIGIN, GUERRIERI_CALENDAR)
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(GUERRIERI_ORIGIN,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(GUERRIERI_ORIGIN,)).fetchone()["id"]
-                        index_url=GUERRIERI_CALENDAR
-                        page=fetcher(db,source_id=alternate_id,url=index_url,network_enabled=True)
-                        guerrieri_fallback=True
-                    elif item["key"].startswith("ferrara-") and item["key"].endswith("-opera-2026-27"):
-                        from opera_atlas.ferrara_regional_parser import TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
-                        page=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
-                        verify_tourism_calendar(page.html,url=TOURISM_URL,source_key=item["key"])
-                        if classify(item["key"],item["url"],reviewed)!="already_catalogued":
-                            raise ValueError("Ferrara fallback requires existing canonical production")
-                        ferrara_fallback=True
-                    elif item["key"]=="rho-rolling-opera":
-                        from opera_atlas.rho_lirica import MUNICIPAL_ORIGIN, MUNICIPAL_URL, verify_municipal
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(MUNICIPAL_ORIGIN,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(MUNICIPAL_ORIGIN,)).fetchone()["id"]
-                        page=fetcher(db,source_id=alternate_id,url=MUNICIPAL_URL,network_enabled=True)
-                        verify_municipal(page.html,url=MUNICIPAL_URL)
-                        if classify(item["key"],item["url"],reviewed)!="already_catalogued":
-                            raise ValueError("Rho fallback requires existing canonical production")
-                        rho_fallback=True
-                    elif (item["key"] in ("rovereto-rosmini-rolling-opera","rovereto-zandonai-rolling-opera")
-                          and isinstance(original,FetchUnavailable)
-                          and original.category in ("connection_error","timeout","tls_error","dns_error")):
-                        from opera_atlas.new_regional_opera import ROVERETO_CALENDARS, rovereto_homepage
-                        home=ROVERETO_CALENDARS[item["key"]][0]
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(home,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(home,)).fetchone()["id"]
-                        page=fetcher(db,source_id=alternate_id,url=home,network_enabled=True)
-                        preverified_urls=rovereto_homepage(page.html,key=item["key"],url=home)
-                        rovereto_fallback=True
-                    elif item["key"]=="rovigo-sociale-opera-2026-27":
-                        page,index_url,preverified_urls=_rovigo_verified_detail_fallback(
-                            db,row["id"],fetcher)
-                        min_links=1
-                        municipal_fallback=True
-                    elif item["key"]=="spoleto-tls-lirica-2026" and (
-                        item["url"]=="https://www.tls-belli.it/stagione-lirica-2026/"):
-                        # The primary theatre calendar may reject the CI runner.
-                        # The Comune is an independent OFFICIAL source, with a
-                        # separate exact-origin approved source record.
-                        from opera_atlas.spoleto_municipal_parser import URL,ORIGIN
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(ORIGIN,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(ORIGIN,)).fetchone()["id"]
-                        index_url=URL
-                        page=fetcher(db,source_id=alternate_id,url=URL,network_enabled=True)
-                        min_links=1
-                        municipal_fallback=True
-                    else:
-                        # A failed HTML response on Rome's first official index
-                    # need not lose all coverage: the *same* approved theatre
-                    # has a second page, read through the same robots gate.
-                    # Never retry or switch URLs if robots is inaccessible.
-                        if (item["key"]!="opera-roma-season-2026-27" or
-                            str(original) not in (
-                              "page unavailable","unexpected HTTP status",
-                              "not an HTML page","HTML response too large")):
-                            raise
-                        index_url=index_url.rstrip("/")+"/page/2/"
-                        page=fetcher(db,source_id=row["id"],url=index_url,network_enabled=True)
-                        min_links=1
-                        primary_unavailable=True
-                try:
-                    if item["key"] in TLS_VENUES:
-                        from opera_atlas.umbria_rolling import scan_rolling
-                        from scripts.publish_catalog_v2 import REGISTRY
-                        from datetime import date
-                        urls,rolling_health=scan_rolling(page.html,key=item["key"],
-                            today=date.fromisoformat(timestamp[:10]),
-                            fetch=lambda target:tls_fetch(target).html,
-                            registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
-                    elif item["key"] == "voghera-valentino-rolling-opera":
-                        from opera_atlas.voghera_opera import scan_calendar
-                        urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
-                            db,source_id=row["id"],url=target,network_enabled=True).html)
-                    elif guerrieri_fallback:
-                        from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
-                        urls=guerrieri_calendar_links(page.html,index_url)
-                    else:
-                        urls=([item["url"]] if ferrara_fallback or rho_fallback else preverified_urls if rovereto_fallback else preverified_urls if municipal_fallback and
-                          item["key"]=="rovigo-sociale-opera-2026-27"
-                          else extract(item["key"],index_url,page.html,min_links))
-                    from opera_atlas import santa_cecilia_opera as santa
-                    if item["key"] == santa.KEY:
-                        # The archive expands cumulatively. Request the
-                        # bounded final page once and reject a full limit.
-                        extra = fetcher(db, source_id=row["id"],
-                                        url=santa.calendar_page(santa.MAX_PAGES),
-                                        network_enabled=True)
-                        links, count = santa.extract_index(extra.html)
-                        if count >= santa.MAX_PAGES * 18:
-                            raise ValueError("season index incomplete or structure changed")
-                        urls = []
-                        for target in links:
-                            detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
-                            try:
-                                santa.parse_detail(detail.html, url=target)
-                            except santa.NotOpera:
-                                continue
-                            urls.append(target)
-                    if item["key"] == "csa-music-rolling-opera":
-                        from opera_atlas.new_regional_opera import select_csa_programmes
-                        pages = []
-                        for target in urls:
-                            detail = fetcher(db, source_id=row["id"], url=target,
-                                             network_enabled=True)
-                            pages.append((target, detail.html))
-                        urls = select_csa_programmes(pages)
-                except ValueError as exc:
-                    # TCBO's current-season opera filter explicitly reports
-                    # zero results when its programme has no remaining operas.
-                    # Accept only this exact filtered empty state and only if
-                    # no eligible opera links were present in the HTML.
-                    if (item["key"]=="bologna-comunale-opera-2026"
-                        and str(exc)=="season index incomplete or structure changed"
-                        and "Nessun evento trovato" in page.html):
-                        anchors=AnchorParser()
-                        anchors.feed(page.html)
-                        actual=[href for href in anchors.links
-                                if eligible(item["key"],urljoin(item["url"],href))]
-                        if not actual:
-                            urls=[]
-                        else:
-                            raise
-                    elif (item["key"]=="salerno-verdi-rolling-opera"
-                          and str(exc)=="future_salerno_season_not_yet_verified"):
-                        # A verified official empty filter is operational.
-                        urls=[]
-                        rolling_health={"programme_state":"awaiting_official_programme"}
-                    elif (item["key"].startswith("ferrara-")
-                          and item["key"].endswith("-opera-2026-27")
-                          and str(exc) in (
-                              "official region does not uniquely corroborate work",
-                              "no work-specific Ferrara venue",
-                              "regional performance date disagrees with official brochure",
-                              "official Ferrara regional season heading missing")):
-                        # A reachable regional page can omit past events or
-                        # change its markup. Require independent, exact
-                        # institutional corroboration before retaining a
-                        # previously catalogued production.
-                        from opera_atlas.ferrara_regional_parser import (
-                            TOURISM_ORIGIN, TOURISM_URL, verify_tourism_calendar)
-                        db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(TOURISM_ORIGIN,))
-                        alternate_id=db.execute("SELECT id FROM sources WHERE official_url=?",(TOURISM_ORIGIN,)).fetchone()["id"]
-                        try:
-                            alternate=fetcher(db,source_id=alternate_id,url=TOURISM_URL,network_enabled=True)
-                            verify_tourism_calendar(alternate.html,url=TOURISM_URL,source_key=item["key"],season_html=page.html)
-                            if classify(item["key"],item["url"],reviewed)!="already_catalogued":
-                                raise ValueError("Ferrara fallback requires existing canonical production")
-                        except (AccessDenied, FetchUnavailable, ValueError):
-                            raise exc
-                        ferrara_fallback=True
-                        urls=[item["url"]]
-                    elif item["key"]=="rovigo-sociale-opera-2026-27" and not page.html.lstrip().startswith("{"):
-                        # The legacy slider can lose its theatre identity.
-                        # A separate exact first-party event document provides
-                        # dated ticket evidence through the same robots gate.
-                        page,index_url,urls=_rovigo_verified_detail_fallback(
-                            db,row["id"],fetcher)
-                        min_links=1
-                        municipal_fallback=True
-                    else:
-                        raise
-            except (AccessDenied,FetchUnavailable,ValueError) as exc:
-                # Keep exceptions from upstream retrieval out of public
-                # diagnostics. Report deterministic, actionable failure
-                # categories without exposing source content or tokens.
+                _scan_one_source(item,db,fetcher,local_seen,reviewed,
+                                 local_status,local_rechecks,tls_pages,timestamp,
+                                 network_enabled=network_enabled,
+                                 check_next_season=check_next_season)
+                if len(local_status)!=1:
+                    raise RuntimeError("connector did not produce exactly one observation")
+            except (sqlite3.Error,MemoryError,SystemError):
+                # Storage/integrity errors belong to the whole acquisition.
+                raise
+            except Exception as exc:
+                # The per-source adapter may fail beyond its expected fetch
+                # error boundary (pagination/detail parsing, for example).
+                # Record the category only, never raw page content or tokens.
                 if isinstance(exc,AccessDenied):
                     diagnostic="access_denied_or_robots_disallowed"
                 elif isinstance(exc,FetchUnavailable):
-                    # A missing page is an expected discovery outcome only
-                    # for explicitly reviewed future-season endpoints. Keep
-                    # 5xx, network errors and all other HTTP statuses technical.
-                    future_endpoints={
-                        "modena-municipal-opera-2027-28",
-                        "ferrara-season-opera-2027-28",
-                        "jesi-opera-season-2027",
-                        "ancona-opera-season-2027",
-                        "treviso-del-monaco-season-2027-28",
-                        "lecce-provincia-season-2027",
-                    }
-                    if (item["key"] in future_endpoints
-                            and exc.status_code in (404,410)):
-                        diagnostic="future_official_programme_unverified"
-                    elif exc.status_code in (401,403):
-                        diagnostic="official_http_access_denied"
-                    elif exc.status_code==429:
-                        diagnostic="official_http_rate_limited"
-                    else:
-                        # Preserve operational stage without copying the remote
-                        # exception body, response or page contents into health.
-                        # Every source uses exactly the same safe taxonomy.
-                        cause=str(exc)
-                        if cause.startswith("robots.txt"):
-                            diagnostic="official_robots_unavailable_or_invalid"
-                        elif cause in ("page unavailable","unexpected HTTP status",
-                                       "not an HTML page","HTML response too large"):
-                            diagnostic="official_html_unavailable_or_invalid"
-                        else:
-                            diagnostic="official_source_unavailable"
-                elif item["key"]=="napoli-san-carlo-rolling-opera" and str(exc).startswith("San Carlo security challenge"):
-                    diagnostic="official_anti_bot_challenge"
-                elif (item["key"]=="salerno-verdi-rolling-opera" and
-                      str(exc)=="future_salerno_season_not_yet_verified"):
-                    # Official page still lists 2026; no 2027 recita verified.
-                    diagnostic="future_official_programme_unverified"
-                elif item["key"] in {
-                    "spoleto-caio-tls-rolling", "spoleto-nuovo-tls-rolling", "todi-comunale-tls-rolling",
-                    "assisi-lyrick-tls-rolling", "perugia-morlacchi-tls-rolling",
-                    "citta-castello-illuminati-tls-rolling"} and str(exc) in (
-                        "TLS regional programme not published",
-                        "TLS regional venue missing or ambiguous"):
-                    diagnostic="future_official_programme_unverified"
-                elif item["key"]=="rovigo-sociale-season-2027-28" and str(exc).startswith("Rovigo ") and str(exc)!="Rovigo public lyric programme not yet verified":
-                    diagnostic="rovigo_index_structure_changed"
-                elif item["key"]=="rovigo-sociale-opera-2026-27":
-                    # The official municipal page changes format regularly.
-                    # Publish only stable parser-stage codes, never page HTML.
-                    diagnostic={
-                        "unapproved Rovigo municipal season URL":"rovigo_url_validation_failed",
-                        "Rovigo Teatro Sociale not identified":"rovigo_venue_missing",
-                        "official Rovigo season 2026/27 not established":"rovigo_season_missing",
-                        "no recognised season opera titles":"rovigo_opera_titles_missing",
-                        "rovigo_fallback_fetch_unavailable":"rovigo_fallback_fetch_unavailable",
-                        "rovigo_fallback_content_unverified":"rovigo_fallback_content_unverified",
-                    }.get(str(exc),"rovigo_index_structure_changed")
-                elif item["key"] in {
-                        "chieti-marrucino-season-2027",
-                        "modena-municipal-opera-2027-28",
-                        "rovigo-sociale-season-2027-28",
-                        "treviso-del-monaco-season-2027-28",
-                        "padova-verdi-season-2027",
-                        "lecce-provincia-season-2027"}:
-                    # The URL and approved origin were already validated
-                    # before fetching. Failure to confirm an h1, genre and
-                    # first-party opera content on a *future* page means
-                    # "not verified yet", not a bad source configuration.
-                    # Leave it unpublished and retain the diagnostic.
-                    diagnostic="future_official_programme_unverified"
-                elif str(exc) in ("season index incomplete or structure changed",
-                                  "Taormina official event links missing or index incomplete"):
-                    diagnostic="index_incomplete_or_markup_changed"
-                else:
+                    diagnostic="official_source_unavailable"
+                elif isinstance(exc,ValueError):
                     diagnostic="invalid_index_or_source_config"
-                # A verified future index is independently authoritative,
-                # even if the current season index failed.
-                if future_health.get("next_season_status")=="verified":
-                    observed_for_recheck.extend((item["key"],target,
-                        future_health["next_season_url"],True) for target in future_urls)
-                # A failed old index does not prevent publishing already
-                # verified future-season links to the review-only registry.
-                for future in future_urls:
-                    uid="oa-index-"+hashlib.sha256(
-                        (item["key"]+"|"+future).encode()).hexdigest()[:20]
-                    if uid not in seen:
-                        seen[uid]={"id":uid,"source_key":item["key"],
-                                   "official_url":future,
-                                   "status":classify(item["key"],future,reviewed),
-                                   "first_seen":timestamp,"last_seen":timestamp}
-                    elif seen[uid]["status"]=="needs_review":
-                        seen[uid]["last_seen"]=timestamp
-                fallback_checks=(exc.checks if isinstance(
-                    exc,RovigoFallbackNotVerified) else None)
-                statuses.append({"key":item["key"],"status":"unavailable_or_invalid",
-                                 "reason":type(exc).__name__,"diagnostic":diagnostic,
-                                 **({"failure_category":exc.category}
-                                    if isinstance(exc,FetchUnavailable)
-                                    and exc.category is not None else {}),
-                                 **({"http_status":exc.status_code}
-                                    if isinstance(exc,FetchUnavailable)
-                                    and exc.status_code is not None else {}),
-                                 "required_links":item["min_links"],"links":0,
-                                 **({"fallback_checks":fallback_checks}
-                                    if fallback_checks is not None else {}),
-                                 **future_health})
-                continue
-            page_health={}
-            if rovereto_fallback:
-                page_health={"pages_checked":1,"pagination_complete":True,
-                             "fallback_official_source":ROVERETO_CALENDARS[item["key"]][1],
-                             "fallback_role":"official_homepage_calendar",
-                             "coverage_scope":"homepage_only"}
-            elif rho_fallback:
-                page_health={"pages_checked":1,"pagination_complete":True,
-                             "fallback_official_source":"comune.rho.mi.it",
-                             "fallback_role":"existing_recite_corroboration"}
-            elif guerrieri_fallback:
-                page_health={"pages_checked":1,
-                             "fallback_official_source":"cineteatroguerrieri.it",
-                             "fallback_role":"official_venue_calendar"}
-            elif ferrara_fallback:
-                page_health={"pages_checked":1,"pagination_complete":True,
-                             "fallback_official_source":"www.ferrarainfo.com",
-                             "fallback_role":"existing_recite_corroboration"}
-            elif municipal_fallback:
-                page_health={"pages_checked":1,"pagination_complete":item["key"]!="rovigo-sociale-opera-2026-27",
-                             **({"diagnostic":"rovigo_legacy_event_only","coverage_scope":"single_event"} if item["key"]=="rovigo-sociale-opera-2026-27" else {}),
-                             "fallback_official_source":(
-                                 "comune.rovigo.it" if item["key"]=="rovigo-sociale-opera-2026-27"
-                                 else "comune.spoleto.pg.it")}
-            elif primary_unavailable:
-                page_health={"pages_checked":1,"pagination_complete":False,
-                             "diagnostic":"primary_official_html_unavailable"}
-            elif item["key"]=="opera-roma-season-2026-27":
-                # The official genre lists the current season across two
-                # pages. Read both from the exact approved host, with the
-                # ordinary per-request robots gate and a hard two-page cap.
-                # An unavailable second page makes coverage explicitly
-                # partial, without dropping the verified first-page links.
-                second=item["url"].rstrip("/")+"/page/2/"
-                try:
-                    other=fetcher(db,source_id=row["id"],url=second,network_enabled=True)
-                    extra=extract(item["key"],second,other.html,1)
-                    urls=sorted(set(urls).union(extra))
-                    page_health={"pages_checked":2,"pagination_complete":True}
-                except (AccessDenied,FetchUnavailable,ValueError):
-                    page_health={"pages_checked":1,"pagination_complete":False,
-                                 "diagnostic":"secondary_page_unavailable_or_invalid"}
-            if item["key"]=="lirico-cagliari-opera-2027":
-                # The mixed December programme is a separate first-party
-                # index. Its links are discovery only; strict detail parsing
-                # must establish opera identity before publication.
-                special="https://www.liricocagliari.it/categoria-evento/dicembre-al-lirico/"
-                try:
-                    other=fetcher(db,source_id=row["id"],url=special,network_enabled=True)
-                    extra=extract(item["key"],special,other.html,1)
-                    urls=sorted(set(urls).union(extra))
-                    page_health["supplemental_index_status"]="success"
-                except (AccessDenied,FetchUnavailable,ValueError):
-                    page_health["supplemental_index_status"]="unavailable_or_invalid"
-            # Merge only links that passed the independent future probe.
-            urls=sorted(set(urls).union(future_urls))
-            next_season_health=future_health
-            reconcile_season_absences(seen,item["key"],urls)
-            # Mixed venue calendars must validate each detail before a
-            # candidate is created. Network failures remain scan failures.
-            from opera_atlas.matera_camu_rolling import SOURCES as NEW, parse_detail as new_detail, NotOpera
-            if item["key"] in NEW:
-                verified = []
-                for target in urls:
-                    detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
-                    try:
-                        new_detail(detail.html, key=item["key"], url=target)
-                    except NotOpera:
-                        continue
-                    verified.append(target)
-                urls = verified
-            observed_for_recheck.extend((item["key"],target,
-                future_health["next_season_url"] if target in future_urls else item["url"],
-                target in future_urls) for target in urls)
-            for url in urls:
-                uid="oa-index-"+hashlib.sha256((item["key"]+"|"+url).encode()).hexdigest()[:20]
-                if uid not in seen:
-                    seen[uid]={"id":uid,"source_key":item["key"],
-                               "official_url":url,"status":classify(item["key"],url,reviewed),
-                               "first_seen":timestamp,"last_seen":timestamp}
-                elif seen[uid]["status"]=="needs_review":
-                    seen[uid]["last_seen"]=timestamp
-            statuses.append({"key":item["key"],
-                             "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
-                             **page_health,
-                             **rolling_health,
-                             **next_season_health,
-                             "links":len(urls),
-                             "empty_official_opera_calendar":(
-                                 (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme" or rolling_health.get("empty_official_opera_calendar") is True) and len(urls)==0),
-                             "required_links":item["min_links"],
-                             "new_review_candidates":sum(
-                                 x["source_key"]==item["key"] and x["status"]=="needs_review"
-                                 for x in seen.values())})
+                else:
+                    diagnostic="connector_execution_error"
+                status={"key":item["key"],"status":"unavailable_or_invalid",
+                        "reason":type(exc).__name__,"diagnostic":diagnostic,
+                        "required_links":item["min_links"],"links":0}
+                if isinstance(exc,FetchUnavailable):
+                    if exc.category is not None:status["failure_category"]=exc.category
+                    if exc.status_code is not None:status["http_status"]=exc.status_code
+                elif diagnostic=="connector_execution_error":
+                    status["failure_category"]="software_error"
+                    print(f"::warning::Source {item['key']} adapter error: {type(exc).__name__}")
+                local_status=[status]
+            else:
+                seen.update(local_seen)
+                observed_for_recheck.extend(local_rechecks)
+            if measure_duration:
+                local_status[0]["duration_ms"]=round((time.monotonic()-started)*1000)
+            statuses.extend(local_status)
     finally:
         db.close()
     from opera_atlas.reobservations import schedule
@@ -2440,7 +2492,8 @@ def main():
         check_next_season=args.allow_network,
         source_keys=selected,
         priority_keys=priorities,
-        allow_empty_selection=args.resume_scan is not None)
+        allow_empty_selection=args.resume_scan is not None,
+        measure_duration=args.allow_network)
     checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")
     health=source_health_history(health,previous,checked_at=checked_at)
     if selected is not None:
