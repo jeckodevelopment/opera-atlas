@@ -68,6 +68,27 @@ class SafePushTests(unittest.TestCase):
             self.assertEqual((clone/"docs/notes.md").read_text(),
                              "New documentation\n")
 
+    def test_partial_checkpoint_with_pending_tracked_changes_defers_without_loss(self):
+        for staged in (False, True):
+            with self.subTest(staged=staged), TemporaryDirectory() as tmp:
+                pub,writer,remote=self.setup_repos(tmp)
+                pending=pub/"scripts/adapter.py"
+                pending.write_text("PENDING=True\n")
+                if staged:
+                    execute(pub,"add","scripts/adapter.py")
+                before=execute(pub,"status","--porcelain")
+                head=execute(pub,"rev-parse","HEAD")
+                (writer/"docs/notes.md").write_text("Concurrent documentation\n")
+                execute(writer,"add",".")
+                execute(writer,"commit","-m","documentation update")
+                execute(writer,"push","origin","main")
+                self.assertEqual(safe_push(pub,verify=lambda _:self.fail(
+                    "must not rebase a partial checkpoint")),"deferred")
+                self.assertEqual(execute(pub,"rev-parse","HEAD"),head)
+                self.assertEqual(execute(pub,"status","--porcelain"),before)
+                self.assertEqual(pending.read_text(),"PENDING=True\n")
+                self.assertEqual(execute(writer,"show","HEAD:data/catalog.json"),"{}")
+
     def test_source_health_rebase_across_disjoint_canonical_catalog_update(self):
         from scripts.safe_push_catalog import source_health_conflicting
         with TemporaryDirectory() as tmp:
