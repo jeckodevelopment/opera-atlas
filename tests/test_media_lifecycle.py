@@ -55,12 +55,18 @@ class MediaLifecycleTests(unittest.TestCase):
         prepare = read("prepare-atlas-media.yml")
         deploy = read("deploy-atlas.yml")
         self.assertIn("Publish cached verified Opera Atlas recite", index)
-        self.assertIn('workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog", "Refresh Atlas work artwork"]', prepare)
+        self.assertIn('workflows: ["Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog", "Refresh Atlas work artwork", "Refresh composer portraits"]', prepare)
         self.assertIn("ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}", prepare)
         self.assertIn("revision: ${{ steps.snapshot.outputs.sha }}", prepare)
         self.assertIn('echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"', prepare)
         self.assertIn("ref: ${{ needs.prepare.outputs.revision }}", prepare)
-        self.assertIn('workflows: ["Prepare Atlas media library", "Publish Atlas integration index"]', deploy)
+        self.assertIn('workflows: ["Prepare Atlas media library"]', deploy)
+        # Index export is an independent output, not a second media/deploy
+        # trigger. Direct UI/composer input changes still publish the site.
+        self.assertNotIn('"Publish Atlas integration index"',prepare)
+        self.assertNotIn('"Publish Atlas integration index"',deploy)
+        self.assertIn("'data/composer-registry.json'",deploy)
+        self.assertIn("'data/composer-source-references.json'",deploy)
         for workflow in (index, prepare, deploy):
             self.assertIn("github.event.workflow_run.conclusion == 'success'", workflow)
         self.assertIn('python -m scripts.publish_integration_index --revision', deploy)

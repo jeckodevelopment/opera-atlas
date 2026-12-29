@@ -390,6 +390,18 @@ def publish(root, revision):
     data = build(root, revision)
     target = root / "public/integrations/v1/entities.json"
     target.parent.mkdir(parents=True, exist_ok=True)
+    # The revision identifies the snapshot from which this content was
+    # actually published, not the last unrelated diagnostic Git commit.
+    if target.is_file():
+        try:
+            previous=read(target)
+            previous_revision=previous.get("source_revision","")
+            if (isinstance(previous_revision,str) and SHA.fullmatch(previous_revision)
+                    and {k:v for k,v in previous.items() if k!="source_revision"} ==
+                        {k:v for k,v in data.items() if k!="source_revision"}):
+                return len(data["entities"])
+        except (OSError,ValueError,TypeError,AttributeError):
+            pass
     payload = (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
     with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
         temporary = Path(handle.name)
