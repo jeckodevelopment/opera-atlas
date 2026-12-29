@@ -140,9 +140,9 @@ class SafePushTests(unittest.TestCase):
         self.assertFalse(source_health_conflicting([
             "data/verified-launch-catalog.json",
             "data/identity-registry.json",
-            "site/performances.json",
         ]))
-        for unsafe in ("data/season-index-candidates.json",
+        for unsafe in ("site/performances.json", "data/candidate-detail-evidence.json",
+                       "data/season-index-candidates.json",
                        "data/season-index-config.json",
                        "public/catalog/source-automation.json",
                        "scripts/source_automation.py",
