@@ -936,6 +936,27 @@
       "reason": "concerto pop-rock",
       "evidence_url": "https://www.inprimafila.net/index.php/eventi/moda-cosenza",
       "corroboration_url": "https://www.tridentmusic.it/eventi-trident-music/altalena-summer-tour-2027/mod%C3%A0-24-luglio-2027-cosenza-piazza-xv-marzo-restartlivefest.html"
+    },
+    {
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/le-quattro-stagioni-a-vivaldi/",
+      "title": "Le Quattro Stagioni – Vivaldi",
+      "reason": "concerto strumentale, non opera",
+      "evidence_url": "https://www.vicenzainlirica.it/le-quattro-stagioni-a-vivaldi/"
+    },
+    {
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/petite-messe-solennelle-rossini/",
+      "title": "Petite Messe Solennelle – Rossini",
+      "reason": "composizione sacra, non opera",
+      "evidence_url": "https://www.vicenzainlirica.it/petite-messe-solennelle-rossini/"
+    },
+    {
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/morricone-e-la-sua-arte/",
+      "title": "Morricone e la sua arte",
+      "reason": "concerto di musiche da film, non opera",
+      "evidence_url": "https://www.vicenzainlirica.it/morricone-e-la-sua-arte/"
     }
   ]
 }
