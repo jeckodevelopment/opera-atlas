@@ -1731,7 +1731,8 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
         # threshold so the old working index is not replaced prematurely.
         early_keys={"piacenza-opera-2026-27","giglio-lucca-opera-2026-27",
                     "messina-vittorio-opera-2026-27", "scala-season-2026-27",
-                    "fenice-opera-2026-27", "carlo-felice-season-2026-27"}
+                    "fenice-opera-2026-27", "carlo-felice-season-2026-27",
+                    "petruzzelli-opera-2027"}
         links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
         if key in early_keys:
             if key=="giglio-lucca-opera-2026-27":
@@ -1745,6 +1746,8 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                     raise ValueError("mixed Scala season results")
             elif key in ("fenice-opera-2026-27","carlo-felice-season-2026-27"):
                 year=int(re.search(r"-(20\d{2})-\d{2}/$",target)[1])
+            elif key=="petruzzelli-opera-2027":
+                year=int(re.search(r"/opera-e-balletto-(20\d{2})/",target)[1])
             elif key=="messina-vittorio-opera-2026-27":
                 year=2000+int(re.search(r"opera-(\d{2})-",target)[1])
             else:
@@ -1780,7 +1783,7 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                             dates=[(fact["date"],fact["starts_at"]) for fact in facts]
                         else:
                             _,_,_,dates=parse_detail(detail.html,url=link)
-                        if dates and all(int(day[:4]) in (year,year+1) for day,_ in dates):
+                        if dates and all(int(day[:4]) in ((year,) if key=="petruzzelli-opera-2027" else (year,year+1)) for day,_ in dates):
                             verified.append(link)
                     except (AccessDenied,FetchUnavailable,ValueError):
                         continue

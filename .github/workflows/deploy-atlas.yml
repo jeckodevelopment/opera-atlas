@@ -36,6 +36,7 @@ on:
       - 'site/p052-roman-20200910.otf'
       - 'site/p052-license.txt'
       - 'site/*.svg'
+      - 'site/og-atlas.png'
       - 'site/operaplus-official-wordmark.png'
       - 'site/atlas-hero-mockup.webp'
       - 'site/banner-opera.webp'
