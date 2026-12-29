@@ -136,7 +136,8 @@ def corroborated_ticket_rows(html: str, *, title: str,
 
 
 def parse_detail(html:str,*,url:str,
-                 ticketing_html:str|None=None)->tuple[str,str,str,list[tuple[str,str]]]:
+                 ticketing_html:str|None=None,
+                 festival_venues:bool=False)->tuple[str,str,str,list[tuple[str,str]]]:
     if not eligible_detail(url):raise ValueError("unapproved Vicenza production URL")
     page=Page();page.feed(html)
     title=" ".join(page.h1).strip()
@@ -169,8 +170,11 @@ def parse_detail(html:str,*,url:str,
     years=set(header_years+category_years)
     if not GENRE.search(header):
         raise ValueError("Vicenza opera genre unverified")
-    if not re.search(r"\bTeatro\s+Olimpico\s+(?:di\s+)?Vicenza\b",header,re.I):
-        raise ValueError("Vicenza opera staged elsewhere")
+    olimpico=bool(re.search(r"\bTeatro\s+Olimpico\s+(?:di\s+)?Vicenza\b",header,re.I))
+    lonigo=bool(re.search(r"\bVilla\s+Pisani\s+Bonetti(?:\s+(?:di|a)\s+Bagnolo)?\s+(?:di|a)\s+Lonigo\b",header,re.I))
+    if (olimpico and lonigo) or not (olimpico or (festival_venues and lonigo)):
+        raise ValueError("Vicenza opera staged elsewhere or venue ambiguous")
+    venue="Villa Pisani Bonetti" if lonigo else "Teatro Olimpico"
     # Exactly one first-party composer in the production credits.
     credit_parts=credit_blocks(page.parts,page.groups,start=begin,max_parts=90,max_chars=1900)
     credits=labelled_music_credits(credit_parts, standalone_di=True)
@@ -227,4 +231,4 @@ def parse_detail(html:str,*,url:str,
             raise ValueError("Vicenza article and ticket-office recitals disagree")
     # A concert can credit an opera composer; genre + venue + time are also
     # required independently, and no concert is promoted by its title alone.
-    return re.split(r"\s+[–-]\s+",title,1)[0].strip(),composer,"Teatro Olimpico",recite
+    return re.split(r"\s+[–-]\s+",title,1)[0].strip(),composer,venue,recite

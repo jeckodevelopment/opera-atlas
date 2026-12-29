@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "definition": "Documented automated scenario references; test presence and passing repository CI are code evidence, not proof of actual future programme availability or exhaustive coverage.",
+  "scenarios": [
+    {
+      "source_key": "assisi-lyrick-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "bellini-catania-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "cilea-reggio-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_cilea.py",
+          "method": "test_cilea_discovers_unknown_titles_but_requires_credit"
+        }
+      ]
+    },
+    {
+      "source_key": "citta-castello-illuminati-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_cosenza_inprimafila_opera.py",
+          "method": "test_future_edition_does_not_depend_on_2026"
+        }
+      ]
+    },
+    {
+      "source_key": "cosenza-rendano-rolling-opera",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_cosenza_rendano_connector.py",
+          "method": "test_rolling_future_season_without_fixed_year"
+        }
+      ]
+    },
+    {
+      "source_key": "giglio-lucca-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_explicit_2028_recitals_reach_editorial_review"
+        },
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_single_new_opera_is_discovered_before_full_next_season"
+        }
+      ]
+    },
+    {
+      "source_key": "gregorianum-milano-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_additional_repertoire.py",
+          "method": "test_gregorianum_new_explicit_opera_without_catalog_identity"
+        }
+      ]
+    },
+    {
+      "source_key": "haydn-rolling-opera",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_haydn_rolling_opera.py",
+          "method": "test_future_event_year_is_read_from_source"
+        }
+      ]
+    },
+    {
+      "source_key": "lecce-provincia-season-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_lecce_rolling_programme.py",
+          "method": "test_multi_venue_future_programme_discovers_and_collects_unknown_works"
+        }
+      ]
+    },
+    {
+      "source_key": "lirico-cagliari-opera-2027",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_additional_future_edges.py",
+          "method": "test_cagliari_old_slug_with_new_explicit_year_is_not_2027_brochure"
+        }
+      ]
+    },
+    {
+      "source_key": "mantova-sociale-rolling-opera",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_mantova_sociale_connector.py",
+          "method": "test_future_editions_without_fixed_2026_boundary"
+        }
+      ]
+    },
+    {
+      "source_key": "messina-vittorio-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_additional_repertoire.py",
+          "method": "test_messina_new_work_in_current_season"
+        },
+        {
+          "file": "tests/test_additional_repertoire.py",
+          "method": "test_messina_first_future_card_does_not_wait_for_three_productions"
+        }
+      ]
+    },
+    {
+      "source_key": "opera-lombardia-calendar-2026-27",
+      "scope": "date_only_review",
+      "tests": [
+        {
+          "file": "tests/test_operalombardia_daily_index.py",
+          "method": "test_sparse_future_calendar_repeats_are_not_old_staging_extensions"
+        }
+      ]
+    },
+    {
+      "source_key": "perugia-morlacchi-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "pesaro-rof-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_additional_repertoire.py",
+          "method": "test_pesaro_new_composer_and_venue"
+        }
+      ]
+    },
+    {
+      "source_key": "piacenza-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_explicit_2028_recitals_reach_editorial_review"
+        },
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_single_new_opera_is_discovered_before_full_next_season"
+        }
+      ]
+    },
+    {
+      "source_key": "puccini-torre-del-lago-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_puccini_rolling_details.py",
+          "method": "test_future_card_and_unknown_author_reach_review"
+        }
+      ]
+    },
+    {
+      "source_key": "reggio-valli-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "rho-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_source_independent_credits.py",
+          "method": "test_rho_unknown_work"
+        }
+      ]
+    },
+    {
+      "source_key": "rovereto-rosmini-rolling-opera",
+      "scope": "index_only",
+      "tests": [
+        {
+          "file": "tests/test_additional_future_edges.py",
+          "method": "test_rosmini_future_homepage_edition_is_read_dynamically"
+        }
+      ]
+    },
+    {
+      "source_key": "sabbioneta-antica-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_festival_future_repertoire.py",
+          "method": "test_unknown_title_and_composer_traverse_discovery_and_collection"
+        }
+      ]
+    },
+    {
+      "source_key": "salerno-verdi-rolling-opera",
+      "scope": "explicit_year",
+      "tests": [
+        {
+          "file": "tests/test_salerno_future_source.py",
+          "method": "test_credited_future_opera_dates_are_canonical_and_year_consistent"
+        }
+      ]
+    },
+    {
+      "source_key": "spoleto-caio-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "spoleto-nuovo-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "todi-comunale-tls-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_umbria_evergreen.py",
+          "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "verdi-trieste-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_explicit_future_season_details.py",
+          "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_festival_future_repertoire.py",
+          "method": "test_unknown_title_and_composer_traverse_discovery_and_collection"
+        },
+        {
+          "file": "tests/test_additional_future_edges.py",
+          "method": "test_lonigo_unknown_opera_stays_in_its_actual_physical_venue"
+        }
+      ]
+    },
+    {
+      "source_key": "voghera-valentino-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_voghera_opera.py",
+          "method": "test_calendar_is_year_and_title_independent"
+        },
+        {
+          "file": "tests/test_voghera_opera.py",
+          "method": "test_detail_independent_credits_venue_and_date"
+        }
+      ]
+    }
+  ]
+}

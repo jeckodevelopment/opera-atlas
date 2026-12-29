@@ -914,7 +914,7 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
                 for day,clock in dates]
     if source_key=="vicenza-olimpico-rolling-opera":
         from opera_atlas.vicenza_olimpico_opera import parse_detail
-        title,composer,venue,dates=parse_detail(html,url=url)
+        title,composer,venue,dates=parse_detail(html,url=url,festival_venues=True)
         return [{"event_title":title,"composer":composer,"venue":venue,
                  "date":day,"starts_at":official_local_time(day,clock)}
                 for day,clock in dates]
@@ -1476,7 +1476,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                         # Prefer independently verified article edition.
                         # Offsite/genre failures must not fetch an unrelated
                         # ticket office or be reattributed to Teatro Olimpico.
-                        parse_detail(page.html,url=item["official_url"])
+                        parse_detail(page.html,url=item["official_url"],festival_venues=True)
                     except ValueError as initial:
                         if not str(initial).startswith("Vicenza official festival year missing or conflicting"):
                             pass  # Generic strict parser records its own reason below.
@@ -1498,7 +1498,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                                     repeated_pages+=1
                                 title,composer,venue,shows=parse_detail(
                                     page.html,url=item["official_url"],
-                                    ticketing_html=ticket.html)
+                                    ticketing_html=ticket.html,festival_venues=True)
                                 facts=[{"event_title":title,"composer":composer,
                                         "venue":venue,"date":day,
                                         "starts_at":official_local_time(day,clock)}
