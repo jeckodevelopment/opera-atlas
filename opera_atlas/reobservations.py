@@ -40,8 +40,7 @@ def live_sources():
     audits = json.loads((ROOT / "data/evergreen-reusability-audit.json").read_text())["sources"]
     dynamic = {r["source_key"] for r in audits if r["scope"] == "dynamic_category"}
     rolling = {k for k, row in policy.items() if row["strategy"] == "verified_rollover"}
-    # Florence's monthly collector already re-opens observations itself.
-    return (dynamic | rolling) - {"maggio-fiorentino-calendar-2027"}
+    return dynamic | rolling
 
 
 def valid_observation(row, candidates):

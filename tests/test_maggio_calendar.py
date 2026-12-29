@@ -104,6 +104,83 @@ class FlorenceCalendarTests(unittest.TestCase):
             combine({"schema_version":1,"candidates":[]},changed,
                     found,at="2026-11-21T18:00:00+00:00")
 
+    def test_unknown_opera_card_in_any_month_enters_discovery(self):
+        from scripts.collect_maggio_calendar import scan
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        future="https://www.maggiofiorentino.com/events/citta-di-vetro-2028"
+        idx=month_url(2028,3)
+        html=(f'<a href="{future}">Opera 3 March Friday 20:00 '
+              'Teatro del Maggio - Sala Grande La città di vetro Elena Bianchi</a>')
+        def fetch(db,*,source_id,url,network_enabled):
+            self.assertEqual(url,idx)
+            return FetchResult(url,html,"a"*64,len(html))
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            candidate=root/"candidate.json"
+            evidence=root/"evidence.json"
+            registry=root/"registry.json"
+            candidate.write_text(json.dumps({"schema_version":1,"candidates":[]}))
+            evidence.write_text(json.dumps({"schema_version":1,"evidence":[]}))
+            registry.write_text("{}")
+            with patch("scripts.collect_maggio_calendar.INDEX",candidate), patch(
+                    "scripts.collect_maggio_calendar.EVIDENCE",evidence),patch(
+                    "scripts.collect_maggio_calendar.REGISTRY",registry):
+                queued,found,health=scan(today=date(2028,3,1),fetcher=fetch,
+                                         network_enabled=True,horizon=1)
+        self.assertEqual(health["observed_recite"],0)
+        self.assertEqual(found["evidence"],[])
+        self.assertEqual(len(queued["candidates"]),1)
+        self.assertEqual(queued["candidates"][0]["official_url"],future)
+        self.assertEqual(queued["candidates"][0]["status"],"needs_review")
+
+    def test_reused_monthly_url_retains_historic_credit_and_new_edition(self):
+        from opera_atlas.reobservations import base_id, schedule
+        from scripts.reconcile_published_candidates import reconcile
+        url="https://www.maggiofiorentino.com/events/fixture"
+        source={"schema_version":1,"candidates":[]}
+        empty={"schema_version":1,"evidence":[]}
+        old={"official_url":url,"event_title":"La traviata","composer":"Giuseppe Verdi",
+             "venue":"Teatro del Maggio Musicale Fiorentino","date":"2026-03-03",
+             "starts_at":"2026-03-03T20:00:00+01:00"}
+        candidates,evidence=combine(source,empty,[old],at="2026-01-01T00:00:00+00:00")
+        old_fact=evidence["evidence"][0]
+        candidates,_=reconcile(candidates,{url})
+        new={"official_url":url,"event_title":"Carmen","composer":"Georges Bizet",
+             "venue":old["venue"],"date":"2028-03-03","starts_at":"2028-03-03T20:00:00+01:00"}
+        seen={r["id"]:r.copy() for r in candidates["candidates"]}
+        ids=schedule(seen,[(SOURCE,url,month_url(2028,3),False)],at="2028-01-01T00:00:00+00:00")
+        self.assertEqual(len(ids),1)
+        candidates={"schema_version":1,"candidates":list(seen.values())}
+        result,details=combine(candidates,evidence,[new],at="2028-01-01T00:00:00+00:00")
+        self.assertIn(old_fact,details["evidence"])
+        self.assertEqual(len(details["evidence"]),2)
+        self.assertEqual(next(r for r in result["candidates"] if r["id"]==base_id(SOURCE,url))["status"],"already_catalogued")
+        current=next(r for r in details["evidence"] if r["candidate_id"]!=old_fact["candidate_id"])
+        self.assertEqual(current["event_facts"][0]["composer"],"Georges Bizet")
+        self.assertEqual(current["candidate_id"],ids[0])
+        repeated=combine(result,details,[new],at="2028-01-01T00:00:00+00:00")
+        self.assertEqual(repeated,(result,details))
+
+    def test_unknown_reused_url_uses_independent_current_detail_not_historic_prefix(self):
+        url="https://www.maggiofiorentino.com/events/fixture"
+        month=month_url(2028,3)
+        venue="Teatro del Maggio Musicale Fiorentino"
+        old={"source_key":SOURCE,"source_url":url,"status":"needs_editorial_review",
+             "event_facts":[{"event_title":"La città","venue":venue,
+                             "date":"2026-03-03","starts_at":"2026-03-03T20:00:00+01:00"}]}
+        current={**old,"event_facts":[{"event_title":"La città di vetro","venue":venue,
+                   "date":"2028-03-03","starts_at":"2028-03-03T20:00:00+01:00"}]}
+        html=(f'<a href="{url}">Opera 3 March Friday 20:00 Teatro del Maggio - Sala Grande '
+              'La città di vetro Elena Bianchi</a>')
+        self.assertEqual(parse_month(html,url=month,registry={},today=date(2028,1,1),
+                                    evidence={"evidence":[old]}),[])
+        found=parse_month(html,url=month,registry={},today=date(2028,1,1),
+                         evidence={"evidence":[current,old]})
+        self.assertEqual(len(found),1)
+        self.assertEqual((found[0]["event_title"],found[0]["composer"]),("La città di vetro","Elena Bianchi"))
+
     def test_conflicting_production_does_not_discard_independent_verified_recite(self):
         rows=parse_month(page(),url=INDEX,registry=self.registry,today=date(2026,11,21))
         good=[x for x in rows if x["official_url"]==DETAIL]

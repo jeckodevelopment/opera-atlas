@@ -40,6 +40,22 @@ class CatalogationVenueDiagnosticsTests(unittest.TestCase):
                          {"already_catalogued": 1, "excluded_nonopera": 1})
         self.assertEqual(a["catalogue_identity_verification"], "not_measured")
 
+    def test_technical_rereads_are_not_editorial_candidates_or_duplicate_catalogue_counts(self):
+        auto={"venues":[venue("a","Teatro A",["a-only"])]}
+        base={"id":"original","source_key":"a-only","status":"already_catalogued"}
+        rows=[base,
+              {**base,"id":"pending","status":"needs_review","reobserves":"original"},
+              {**base,"id":"complete","reobserves":"original"},
+              {**base,"id":"new_facts","status":"needs_review","reobserves":"original"}]
+        evidence={"evidence":[{"candidate_id":"new_facts","status":"needs_editorial_review",
+                               "event_facts":[{"date":"2028-01-01"}]}]}
+        result=build(auto,{"schema_version":1,"candidates":rows},{},{},evidence)["venues"][0]
+        self.assertEqual(result["states"]["already_catalogued"],1)
+        self.assertEqual(result["states"]["reobservation_pending"],1)
+        self.assertEqual(result["states"]["reobservation_completed"],1)
+        self.assertEqual(result["states"]["needs_review"],1)
+        self.assertEqual([x["candidate_id"] for x in result["pending"]],["new_facts"])
+
     def test_invalid_registry_schema_rejected(self):
         with self.assertRaisesRegex(ValueError, "unsupported candidate"):
             build({"venues": []}, {"schema_version": 9}, {}, {})
