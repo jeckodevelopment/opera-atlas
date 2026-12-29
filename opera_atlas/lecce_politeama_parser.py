@@ -85,7 +85,7 @@ def parse_detail(html:str,*,url:str):
         raise ValueError("individual official opera ticket panel missing")
     tickets=header.group(1)
     credited=header.group(7).strip()
-    identity=re.fullmatch(r"(.{2,100}?)\s+di\s+([A-Za-zÀ-ÿ' .-]{5,80})",credited,re.I)
+    identity=re.fullmatch(r"(.{2,100})\s+di\s+([A-Za-zÀ-ÿ'.-]+(?:\s+[A-Za-zÀ-ÿ'.-]+){1,5})",credited,re.I)
     if not identity:
         raise ValueError("individual title and composer missing")
     title,composer=(x.strip() for x in identity.groups())
