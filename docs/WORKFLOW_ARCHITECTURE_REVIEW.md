@@ -203,6 +203,19 @@ l'isolamento dei mesi nel proprio collettore; gli errori globali di
 integrità continuano a bloccare la pubblicazione. È una migrazione
 incrementale, non ancora l'adozione completa del contratto F2.
 
+## Migrazioni editoriali storiche separate dall'acquisizione
+
+Le correzioni già approvate per Rovigo, Petruzzelli e Livorno sono
+ora invocate da un registro di migrazioni offline idempotenti. I workflow
+richiedono una fase generica (pre-validazione, riparazione canonica,
+revisione delle candidate), senza conoscere opere o sedi particolari.
+Le routine e i relativi gate restano invariati: dati storici già coerenti
+non vengono riscritti; un conflitto di integrità blocca la pubblicazione.
+Non sono connettori aggiuntivi, né generano richieste HTTP. I file
+editoriali specifici continuano a essere input versionati e verificati.
+Queste correzioni potranno essere ritirate separatamente dopo conferma
+della migrazione e della non reintroduzione del difetto.
+
 ## Riepilogo operativo di ogni acquisizione
 
 La pagina Summary del run GitHub contiene ora il risultato per ogni job
