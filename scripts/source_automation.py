@@ -388,6 +388,8 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
             "reason": record.get("reason"),
             "last_attempt_at": record.get("last_attempt_at"),
             "last_success_at": record.get("last_success_at"),
+            **({"duration_ms":record["duration_ms"]}
+               if type(record.get("duration_ms")) is int and record["duration_ms"]>=0 else {}),
             "other_successful_official_sources": alternatives,
             "has_healthy_alternative": bool(alternatives),
             "other_successful_catalogued_sources": catalogued_alternatives,
@@ -402,6 +404,10 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
                  "not_in_official_season": candidate_counts.get(key, {}).get("not_in_official_season", 0)}
                 if candidates is not None else None),
             **outage(record),
+            # Software defects warrant attention immediately; this does not
+            # change the separate elapsed-time classification of the outage.
+            **({"requires_technical_attention":True}
+               if record.get("diagnostic")=="connector_execution_error" else {}),
         })
     counts = Counter(r["scan_classification"] for r in items)
     return {
@@ -452,7 +458,11 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
                 "observed_season_year": check.get("observed_season_year"),
                 "official_programme_url": check.get("official_programme_url"),
                 "last_attempt_at": check.get("last_attempt_at"),
+                **({"duration_ms":check["duration_ms"]}
+                   if type(check.get("duration_ms")) is int and check["duration_ms"]>=0 else {}),
                 **outage(check),
+                **({"requires_technical_attention":True}
+                   if check.get("diagnostic")=="connector_execution_error" else {}),
             })
     for entry in daily["sources"]:
         for key in DAILY_VENUES.get(entry["adapter"], ()):

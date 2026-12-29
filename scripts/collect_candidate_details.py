@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sqlite3
 from datetime import date,datetime,timezone
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -1397,6 +1398,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     continue
             # Rate-limit actual network requests only; an in-memory,
             # source-scoped cache hit does not contact the official host.
+            reference=retained.get(item["id"])
             try:
                 if not network_enabled:raise AccessDenied("network disabled")
                 source_origin=source["official_url"]
@@ -2253,6 +2255,19 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                                "reason":type(exc).__name__,
                                **({"diagnostic":str(exc)[:160]} if isinstance(exc,ValueError) else {}),
                                "rows":0})
+            except (sqlite3.Error,MemoryError,SystemError):
+                raise
+            except Exception as exc:
+                # An adapter bug on one page must not discard the other
+                # independently collected evidence or rewrite valid history.
+                if reference is None:
+                    retained.pop(item["id"],None)
+                else:
+                    retained[item["id"]]=reference
+                health.append({"candidate_id":item["id"],"source_key":item["source_key"],
+                               "outcome":"connector_execution_error",
+                               "reason":type(exc).__name__,"rows":0})
+                print(f"::warning::Detail source {item['source_key']} adapter error: {type(exc).__name__}")
     finally:
         db.close()
     return {"schema_version":1,"evidence":sorted(retained.values(),key=lambda x:x["candidate_id"])},health

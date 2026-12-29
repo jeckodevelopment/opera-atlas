@@ -137,6 +137,22 @@ specifici. Preservati checkpoint nazionali e regole di corroborazione.
 Le verifiche speciali ancora presenti per Napoli, Firenze e migrazioni
 editoriali richiedono ulteriore consolidamento nel contratto F2.
 
+## Errori isolati per connettore
+
+Il ciclo nazionale ora chiama una singola unità di scansione per fonte con
+un delta di candidati privato. Se il parser fallisce in modo inatteso,
+il delta incompleto è scartato, le osservazioni precedenti restano valide e
+le altre fonti proseguono. L'errore è visibile come diagnostica tecnica;
+le eccezioni globali di storage/integrità continuano a bloccare il job.
+Anche il collettore dei dettagli preserva le prove precedenti e prosegue
+sugli altri candidati in caso di guasto locale. Ogni scansione indice live
+registra il tempo effettivo per singola fonte e lo rende disponibile al feed
+diagnostico, senza creare falsi successi per fonti non disponibili.
+
+La routine per fonte contiene ancora le strategie storiche dei singoli
+adapter: l'estrazione in unità isolata è il prerequisito della loro migrazione
+al registro dichiarativo F2, non la conclusione della migrazione.
+
 ## Lotti successivi
 
 1. Separare i job straordinari e gli audit storici dal ciclo ordinario;
