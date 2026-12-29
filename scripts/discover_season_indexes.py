@@ -1730,13 +1730,21 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
         # before admitting any review candidate. Keep the existing rollover
         # threshold so the old working index is not replaced prematurely.
         early_keys={"piacenza-opera-2026-27","giglio-lucca-opera-2026-27",
-                    "messina-vittorio-opera-2026-27"}
+                    "messina-vittorio-opera-2026-27", "scala-season-2026-27",
+                    "fenice-opera-2026-27", "carlo-felice-season-2026-27"}
         links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
         if key in early_keys:
             if key=="giglio-lucca-opera-2026-27":
                 year=int(re.search(r"stagione-(20\d{2})-",target)[1])
                 prefix=urlsplit(target).path
                 links=[url for url in links if urlsplit(url).path.startswith(prefix)]
+            elif key=="scala-season-2026-27":
+                year=int(re.search(r"/stagione/(20\d{2})-",target)[1])
+                prefix=urlsplit(target).path.replace("/index.html","/opera/")
+                if not all(urlsplit(link).path.startswith(prefix) for link in links):
+                    raise ValueError("mixed Scala season results")
+            elif key in ("fenice-opera-2026-27","carlo-felice-season-2026-27"):
+                year=int(re.search(r"-(20\d{2})-\d{2}/$",target)[1])
             elif key=="messina-vittorio-opera-2026-27":
                 year=2000+int(re.search(r"opera-(\d{2})-",target)[1])
             else:
@@ -1746,14 +1754,33 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                     from opera_atlas.piacenza_opera_parser import parse_detail
                 elif key=="messina-vittorio-opera-2026-27":
                     from opera_atlas.messina_opera_parser import parse_detail
-                else:
+                elif key=="giglio-lucca-opera-2026-27":
                     from opera_atlas.lucca_opera_parser import parse_detail
+                else:
+                    parse_detail=None
                 verified=[]
                 for link in links:
                     try:
                         detail=fetcher(db,source_id=source_id,url=link,network_enabled=True)
-                        _,_,_,dates=parse_detail(detail.html,url=link)
-                        if all(int(day[:4]) in (year,year+1) for day,_ in dates):
+                        if parse_detail is None:
+                            from scripts.collect_candidate_details import parse_source_credited_opera_detail
+                            facts=parse_source_credited_opera_detail(key,link,detail.html)
+                            if key=="carlo-felice-season-2026-27" and facts:
+                                # Genoa's index includes dance and musicals.
+                                # Require an explicit opera genre in the
+                                # primary detail before the composer credit.
+                                from opera_atlas.national_detail_parser import clean
+                                text=clean(detail.html)
+                                match=re.search(re.escape(facts[0]["event_title"])+
+                                    r"(.{0,500}?)\bMusica\s+di\b",text,re.I)
+                                if not match or not re.search(
+                                    r"\b(?:opera(?: lirica)?|melodramma|tragedia lirica|"
+                                    r"dramma lirico|commedia lirica)\b",match[1],re.I):
+                                    continue
+                            dates=[(fact["date"],fact["starts_at"]) for fact in facts]
+                        else:
+                            _,_,_,dates=parse_detail(detail.html,url=link)
+                        if dates and all(int(day[:4]) in (year,year+1) for day,_ in dates):
                             verified.append(link)
                     except (AccessDenied,FetchUnavailable,ValueError):
                         continue
