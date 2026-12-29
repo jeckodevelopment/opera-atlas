@@ -68,6 +68,13 @@ class AcquisitionJobSummaryTests(unittest.TestCase):
         self.assertIn("**Nuove identità candidate:** 1",text)
         self.assertIn("**Candidate da verificare a fine job (locale):** 0",text)
 
+    def test_supplemental_failure_appears_even_if_national_job_succeeds(self):
+        observed=copy.deepcopy(self.after)
+        observed["supplemental"]={"results":{"adapter-example":
+            {"outcome":"failed","duration_ms":900,"reason":"exit_1"}}}
+        text=self.render(observed=observed)
+        self.assertIn("| adapter-example | failed | 0.9s | exit_1 |",text)
+
     def test_every_acquisition_and_recovery_job_emits_notes_on_failure(self):
         workflows=Path(__file__).resolve().parents[1]/".github/workflows"
         for name,count in (("refresh-catalog.yml",2),("refresh-source-health.yml",1),

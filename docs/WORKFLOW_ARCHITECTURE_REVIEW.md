@@ -188,6 +188,21 @@ al registro dichiarativo F2, non la conclusione della migrazione.
 Il primo lotto non dichiara completati i lotti successivi, né introduce
 modifiche ai dataset generati, a host/credenziali o alle policy HTTP.
 
+## Capacità supplementari registrate
+
+Le capacità complementari di Napoli/San Carlo (osservazione, confronto,
+futuro e bridge di revisione) e il calendario mensile di Firenze sono
+ora registrate nei rispettivi adapter. Il workflow esegue tre fasi
+generiche, senza riferimenti ai singoli teatri e senza cambiare i parser,
+le fonti o le regole di pubblicazione. Il confronto e il bridge richiedono
+i prerequisiti riusciti nello stesso run, non dati obsoleti; il timeout
+del controllo futuro resta indipendente. Sono registrati esito, motivo
+e durata di ciascuna capacità nelle note del job. Gli output di checkpoint
+sono dichiarati dagli adapter, non da uno step per sede. Firenze conserva
+l'isolamento dei mesi nel proprio collettore; gli errori globali di
+integrità continuano a bloccare la pubblicazione. È una migrazione
+incrementale, non ancora l'adozione completa del contratto F2.
+
 ## Riepilogo operativo di ogni acquisizione
 
 La pagina Summary del run GitHub contiene ora il risultato per ogni job
