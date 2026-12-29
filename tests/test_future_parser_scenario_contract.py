@@ -39,14 +39,21 @@ const assert=require("node:assert/strict");
 const lifecycle={schema_version:1,sources:[
     {source_key:"a",future_season_verified:false},
     {source_key:"b",future_season_verified:true},
-    {source_key:"c",future_season_verified:false}]};
+    {source_key:"c",future_season_verified:false},
+    {source_key:"historic",strategy:"legacy_year_bound",successor_source_key:"a"},
+    {source_key:"fixed",evergreen_reusability:"fixed_production_set",fixed_source_successor_key:"a"},
+    {source_key:"notice",evergreen_reusability:"historical_notice"},
+    {source_key:"unverified-successor",successor_source_key:"b"},
+    {source_key:"unregistered-successor",successor_source_key:"daily"}]};
 const matrix={schema_version:1,scenarios:[
     {source_key:"a",scope:"repertoire_and_dates"},
     {source_key:"b",scope:"index_only"},
     {source_key:"daily",scope:"date_only_review"}]};
 const result=futureScenarioSummary(lifecycle,matrix);
 assert.equal(result.full,1);assert.equal(result.partial,1);
-assert.equal(result.missing,1);assert.equal(result.observed,1);
+assert.equal(result.missing,3);assert.equal(result.observed,1);
+assert.equal(result.covered,2);assert.equal(result.notices,1);
+assert.equal(result.full+result.partial+result.covered+result.notices+result.missing,8);
 assert.equal(result.additional.length,1);
 assert.equal(result.indexRows[0].future_season_verified,false);
 """

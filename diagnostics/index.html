@@ -458,12 +458,27 @@ const futureScopeLabels={repertoire_and_dates:"Nuovo repertorio e date",date_onl
 function futureScenarioSummary(lifecycle,matrix){
  if(lifecycle?.schema_version!==1||matrix?.schema_version!==1||!Array.isArray(lifecycle.sources)||!Array.isArray(matrix.scenarios))throw Error("Registro collaudi non valido");
  const scenarios=new Map(matrix.scenarios.map(row=>[row.source_key,row]));
- const indexRows=lifecycle.sources.map(row=>({...row,scenario:scenarios.get(row.source_key)||null}));
+ const registered=new Set(lifecycle.sources.map(row=>row.source_key));
+ const indexRows=lifecycle.sources.map(row=>{
+  const scenario=scenarios.get(row.source_key)||null;
+  const successor=row.successor_source_key||row.fixed_source_successor_key||null;
+  const covered=Boolean(!scenario&&successor&&registered.has(successor)&&scenarios.get(successor)?.scope==="repertoire_and_dates");
+  const notice=!scenario&&!successor&&row.evergreen_reusability==="historical_notice";
+  return {...row,scenario,successor,covered,notice};
+ });
  const full=indexRows.filter(row=>row.scenario?.scope==="repertoire_and_dates").length;
  const partial=indexRows.filter(row=>row.scenario&&row.scenario.scope!=="repertoire_and_dates").length;
+ const covered=indexRows.filter(row=>row.covered).length,notices=indexRows.filter(row=>row.notice).length;
  const observed=indexRows.filter(row=>row.future_season_verified===true).length;
- return {indexRows,scenarios,full,partial,missing:indexRows.length-full-partial,observed,
+ return {indexRows,scenarios,full,partial,covered,notices,missing:indexRows.length-full-partial-covered-notices,observed,
          additional:matrix.scenarios.filter(row=>!indexRows.some(index=>index.source_key===row.source_key))};
+}
+function futureScenarioLabel(row){
+ if(row.scenario)return futureScopeLabels[row.scenario.scope]||"Scenario documentato";
+ if(row.covered)return "Fonte storica · successore collaudato: "+row.successor;
+ if(row.notice)return "Avviso storico, non un connettore di stagione futura";
+ if(row.successor)return "Successore da collaudare: "+row.successor;
+ return "Scenario non ancora documentato";
 }
 async function refreshFutureValidation(snapshot){
  const box=$("future-parser-coverage");
@@ -476,6 +491,8 @@ async function refreshFutureValidation(snapshot){
   box.replaceChildren(el("p","La scansione riuscita misura la raggiungibilità della fonte. Queste prove misurano il comportamento del codice su esempi sintetici, non la pubblicazione effettiva di un nuovo cartellone.","muted"));
   box.append(line("Nuovo repertorio e date: scenario documentato",nf(x.full)+" / "+nf(x.indexRows.length)),
              line("Scenario parziale documentato",nf(x.partial)),
+             line("Fonti storiche con successore collaudato",nf(x.covered)),
+             line("Avvisi storici (non stagioni future)",nf(x.notices)),
              line("Scenario ancora da documentare",nf(x.missing)),
              line("Prossima stagione realmente osservata",nf(x.observed)));
   if(x.additional.length)box.append(el("p","Altre fonti verificate nella matrice (acquisizione giornaliera): "+x.additional.map(r=>r.source_key+": "+futureScopeLabels[r.scope]).join(", "), "muted small"));
@@ -483,7 +500,7 @@ async function refreshFutureValidation(snapshot){
   list.append(el("summary","Dettaglio delle fonti e riferimenti ai test ("+nf(x.indexRows.length)+")"));
   for(const row of [...x.indexRows].sort((a,b)=>a.source_key.localeCompare(b.source_key))){
    const div=el("div",undefined,"workitem"),sc=row.scenario;
-   div.append(el("strong",row.source_key),el("p",(sc?futureScopeLabels[sc.scope]:"Scenario non ancora documentato")+" · "+(row.future_season_verified?"Prossima stagione osservata":"Prossima stagione non ancora verificata sul sito ufficiale"),"muted"));
+   div.append(el("strong",row.source_key),el("p",futureScenarioLabel(row)+" · "+(row.future_season_verified?"Prossima stagione osservata":"Prossima stagione non ancora verificata sul sito ufficiale"),"muted"));
    if(sc)for(const test of sc.tests||[]){if(/^tests\/test_[a-z0-9_]+\.py$/.test(test.file))div.append(link("https://github.com/jeckodevelopment/opera-atlas/blob/main/"+test.file,test.method),el("br"))}
    list.append(div);
   }
@@ -535,7 +552,7 @@ function renderVenues(){
    if(s.type==="secondary_cross_source_canonical"&&s.recent_success===true)p.append(el("span"," · Ultima scansione: "+nf(s.latest_scan_productions)+" produzioni, "+nf(s.latest_scan_performances)+" recite verificate nel catalogo"+(s.latest_scan_partial?" · copertura parziale dello storico":""),"muted small"));if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));
    if(futureValidation&&s.type==="season_index"){
     const observed=futureValidation.indexRows.find(row=>row.source_key===s.source_key);
-    if(observed){const scenario=observed.scenario;p.append(el("div","Collaudo futuro: "+(scenario?futureScopeLabels[scenario.scope]:"scenario non documentato")+" · "+(observed.future_season_verified?"prossima stagione osservata":"prossima stagione non osservata"),"muted small"))}
+    if(observed){const scenario=observed.scenario;p.append(el("div","Collaudo futuro: "+futureScenarioLabel(observed)+" · "+(observed.future_season_verified?"prossima stagione osservata":"prossima stagione non osservata"),"muted small"))}
    }
    td.append(p)
   }
