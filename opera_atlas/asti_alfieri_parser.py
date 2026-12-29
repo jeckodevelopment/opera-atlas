@@ -80,23 +80,27 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     # Do not identify genre from the global footer or unrelated ticket info.
     if not _GENRE.search(primary[:700]) or re.search(r"\bopera\s+musical\b",primary[:700],re.I):
         raise ValueError("Asti event is not verified as an opera")
-    if title.casefold()=="aida" and urlsplit(url).path=="/event/aida/":
-        # A single exact production heading owns the composer credit.
-        # Generic regex matches in prose must not bypass this contract.
-        headings=list(re.finditer(r"(?is)<h2\b[^>]*>(.*?)</h2>",html))
-        production=[h for h in headings if " ".join(
-            re.sub(r"<[^>]+>"," ",h[1]).split()).casefold()==title.casefold()]
-        credits=[]
-        if len(production)==1:
-            tail=html[production[0].end():]
-            regia=re.search(r"(?i)\bRegia\b",tail)
-            if regia is not None and regia.start()<750:
-                production_credit=" ".join(
-                    re.sub(r"<[^>]+>"," ",tail[:regia.start()]).split())
-                if re.fullmatch(r"di\s+Giuseppe\s+Verdi",production_credit,re.I):
-                    credits=["Giuseppe Verdi"]
+    # The repeated production heading is the owner of the composer
+    # credit, for every title, including one containing the word "di".
+    # A match inside the title itself is never an attribution.
+    headings=list(re.finditer(r"(?is)<h2\b[^>]*>(.*?)</h2>",html))
+    production=[h for h in headings if " ".join(
+        re.sub(r"<[^>]+>"," ",h[1]).split()).casefold()==title.casefold()]
+    if len(production)>1:
+        raise ValueError("ambiguous Asti production heading")
+    if production:
+        tail=" ".join(re.sub(r"<[^>]+>"," ",html[production[0].end():]).split())[:750]
+        match=_CREDIT.match(tail)
+        credits=[match[1]] if match else []
     else:
-        credits=_CREDIT.findall(primary[:650])
+        # Legacy pages can omit a repeated H2. Ignore any exact title
+        # occurrence before looking for a credit in the primary text.
+        credits=_CREDIT.findall(re.sub(re.escape(title)," ",primary[:650],flags=re.I))
+    if title.casefold()=="aida" and urlsplit(url).path=="/event/aida/":
+        # Previously verified canonical identity, not a gate on new works.
+        if len(production)!=1 or credits!=["Giuseppe Verdi"] or not re.search(
+                r"(?i)\bRegia\b",tail):
+            raise ValueError("missing or ambiguous Asti composer credit")
     if len(credits)!=1:
         raise ValueError("missing or ambiguous Asti composer credit")
     composer=credits[0]

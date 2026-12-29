@@ -3,6 +3,16 @@
   "definition": "Documented automated scenario references; test presence and passing repository CI are code evidence, not proof of actual future programme availability or exhaustive coverage.",
   "scenarios": [
     {
+      "source_key": "ancona-opera-season-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_jesi_ancona_variable_recite_counts_and_distinct_work_blocks"
+        }
+      ]
+    },
+    {
       "source_key": "arezzo-camu-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -33,6 +43,16 @@
       ]
     },
     {
+      "source_key": "asti-alfieri-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_asti_new_work_on_mixed_calendar"
+        }
+      ]
+    },
+    {
       "source_key": "bellini-catania-opera-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -43,12 +63,32 @@
       ]
     },
     {
+      "source_key": "camogli-spazio-musica-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_camogli_new_work_and_credit"
+        }
+      ]
+    },
+    {
       "source_key": "carlo-felice-season-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_sparse_future_national.py",
           "method": "test_single_future_opera_reaches_review_without_rollover"
+        }
+      ]
+    },
+    {
+      "source_key": "chieti-marrucino-season-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_chieti_future_search_and_new_work"
         }
       ]
     },
@@ -69,6 +109,16 @@
         {
           "file": "tests/test_umbria_evergreen.py",
           "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "coccia-novara-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_novara_new_title_credit_and_2028_slug"
         }
       ]
     },
@@ -113,6 +163,16 @@
       ]
     },
     {
+      "source_key": "ferrara-season-opera-2027-28",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_ferrara_new_credit_and_explicit_dates"
+        }
+      ]
+    },
+    {
       "source_key": "fidenza-magnani-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -147,6 +207,16 @@
       ]
     },
     {
+      "source_key": "goldoni-livorno-rolling-lirica",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_livorno_new_work_on_dated_ticket"
+        }
+      ]
+    },
+    {
       "source_key": "gregorianum-milano-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -163,6 +233,16 @@
         {
           "file": "tests/test_haydn_rolling_opera.py",
           "method": "test_future_event_year_is_read_from_source"
+        }
+      ]
+    },
+    {
+      "source_key": "jesi-opera-season-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_jesi_ancona_variable_recite_counts_and_distinct_work_blocks"
         }
       ]
     },
@@ -207,6 +287,16 @@
       ]
     },
     {
+      "source_key": "macerata-festival-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_macerata_future_edition_new_title_author"
+        }
+      ]
+    },
+    {
       "source_key": "mantova-sociale-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -245,12 +335,42 @@
       ]
     },
     {
+      "source_key": "modena-municipal-opera-2027-28",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_four_municipal_season_routes_new_repertoire"
+        }
+      ]
+    },
+    {
       "source_key": "opera-lombardia-calendar-2026-27",
       "scope": "date_only_review",
       "tests": [
         {
           "file": "tests/test_operalombardia_daily_index.py",
           "method": "test_sparse_future_calendar_repeats_are_not_old_staging_extensions"
+        }
+      ]
+    },
+    {
+      "source_key": "opera-roma-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_roma_new_opera_and_explicit_next_season"
+        }
+      ]
+    },
+    {
+      "source_key": "padova-verdi-season-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_four_municipal_season_routes_new_repertoire"
         }
       ]
     },
@@ -271,6 +391,16 @@
         {
           "file": "tests/test_additional_repertoire.py",
           "method": "test_pesaro_new_composer_and_venue"
+        }
+      ]
+    },
+    {
+      "source_key": "petruzzelli-opera-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_petruzzelli_new_credit_with_future_ob_label_and_sparse_index"
         }
       ]
     },
@@ -359,6 +489,16 @@
       ]
     },
     {
+      "source_key": "regio-torino-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_regio_torino_new_opera_with_source_timestamps"
+        }
+      ]
+    },
+    {
       "source_key": "rete-marche-rolling-ascoli",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -433,6 +573,16 @@
       ]
     },
     {
+      "source_key": "rovigo-sociale-season-2027-28",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_four_municipal_season_routes_new_repertoire"
+        }
+      ]
+    },
+    {
       "source_key": "sabbioneta-antica-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -459,6 +609,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch.py",
           "method": "test_sassari_unknown_opera_numeric_id_and_future_year"
+        }
+      ]
+    },
+    {
+      "source_key": "savona-giocosa-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_savona_new_work_in_evergreen_programme"
         }
       ]
     },
@@ -493,6 +653,36 @@
       ]
     },
     {
+      "source_key": "taormina-arte-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
+        }
+      ]
+    },
+    {
+      "source_key": "taormina-fondazione-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
+        }
+      ]
+    },
+    {
+      "source_key": "taormina-opera-festival-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
+        }
+      ]
+    },
+    {
       "source_key": "taranto-opera-rolling",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -509,6 +699,16 @@
         {
           "file": "tests/test_umbria_evergreen.py",
           "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "treviso-del-monaco-season-2027-28",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_4.py",
+          "method": "test_four_municipal_season_routes_new_repertoire"
         }
       ]
     },

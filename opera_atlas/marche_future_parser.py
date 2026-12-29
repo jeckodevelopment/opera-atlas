@@ -84,7 +84,7 @@ def verify_index(html:str,*,url:str,source_key:str)->bool:
     """Only declare an index available if a real year-scoped opera is present."""
     text,year,venue=season_context(html,url=url,source_key=source_key)
     rows=_date_rows(text,year)
-    if (len(rows)<2 or len(rows)>80 or
+    if (not rows or len(rows)>80 or
             not re.search(r"(?i)\bmusica\s+di\s+[A-Za-zÀ-ÿ]",text)):
         raise ValueError("future Marche season has no verified opera recite evidence")
     return True
@@ -112,14 +112,34 @@ def parse_known_opera_program(html:str,*,url:str,source_key:str,
     for i,(title,composer,start_pos,end_pos) in enumerate(pairs):
         pos=start_pos-marker
         if pos<0:continue
-        previous=[r for r in rows if pos-270<=r[1]<=pos]
-        if len(previous)!=2 or len({r[2] for r in previous})!=2:
+        # Adjacent-node credits report the credit offset, while inline
+        # credits report the title offset. Align to the exact visible
+        # heading before checking adjacency to its date block.
+        if scoped[pos:pos+len(title)].casefold()!=title.casefold():
+            prefix=scoped[:pos].rstrip()
+            if not prefix.casefold().endswith(title.casefold()):
+                continue
+            pos=len(prefix)-len(title)
+        # A production may announce one, two or many recite. Read only
+        # the contiguous date block directly before its credited heading;
+        # never borrow a nearby date from the preceding production.
+        previous=[]
+        boundary=pos
+        lower=max(0,pos-1200,(pairs[i-1][3]-marker) if i else 0)
+        for row in reversed(rows):
+            if not lower<=row[0]<row[1]<=boundary:
+                continue
+            if re.search(r"[^\s,;:|–—-]",scoped[row[1]:boundary]):
+                break
+            previous.append(row)
+            boundary=row[0]
+        if not previous or len(previous)>24 or len({r[2] for r in previous})!=len(previous):
             continue
         stop=pairs[i+1][2] if i+1<len(pairs) else len(visible)
         if re.search(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b",
                      visible[start_pos: min(stop,end_pos+100)]):
             continue
         title,composer=identity(title,composer,registry)
-        for _,_,day,clock in previous:
+        for _,_,day,clock in reversed(previous):
             evidence.append((title,composer,venue,day,clock))
     return sorted(set(evidence))
