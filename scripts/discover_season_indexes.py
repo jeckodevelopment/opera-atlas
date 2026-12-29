@@ -2295,6 +2295,8 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
             continue  # re-observation reconciles against its own dated facts
         if candidate.get("status") in ("needs_review","excluded_nonopera","already_catalogued"):
             candidate["status"]=classify(candidate["source_key"],candidate["official_url"],reviewed)
+    from opera_atlas.index_fetch_reuse import ScanFetch
+    fetcher=ScanFetch(fetcher)
     statuses=[]
     observed_for_recheck=[]
     # The five venue-scoped TLS connectors share the same official programme.
@@ -2308,6 +2310,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
             # One source owns a private candidate delta. Do not lose other
             # sources or commit a partial unverified delta on a parser fault.
             started=time.monotonic()
+            previous_reuses=fetcher.reused
             local_seen={key:row.copy() for key,row in seen.items()
                         if row["source_key"]==item["key"]}
             local_status=[]
@@ -2349,6 +2352,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 observed_for_recheck.extend(local_rechecks)
             if measure_duration:
                 local_status[0]["duration_ms"]=round((time.monotonic()-started)*1000)
+                shared=fetcher.reused-previous_reuses
+                if shared:
+                    local_status[0]["shared_fetch_reuses"]=shared
             statuses.extend(local_status)
     finally:
         db.close()

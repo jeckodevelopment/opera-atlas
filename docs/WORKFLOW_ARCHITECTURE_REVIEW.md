@@ -149,6 +149,20 @@ specifici. Preservati checkpoint nazionali e regole di corroborazione.
 Le verifiche speciali ancora presenti per Napoli, Firenze e migrazioni
 editoriali richiedono ulteriore consolidamento nel contratto F2.
 
+## Condivisione delle richieste identiche nel ciclo degli indici
+
+Il run 52637038499 ha misurato 1111,6 secondi per 120 fonti: Santa
+Cecilia 308,7 s; cinque degli indici Ferrara ripetevano la stessa URL,
+con esiti non verificati e circa 38–41 s ciascuno; Modena e Rovereto
+mostravano timeout di circa 73 s. Ora richieste identiche per lo stesso
+ID e origine approvata riusano una sola osservazione per ciclo, con
+cache in memoria limitata. Ogni connettore continua a interpretare
+autonomamente la propria evidenza. Un errore di fetch già classificato
+resta un errore, senza ulteriori tentativi identici nello stesso ciclo;
+il prossimo ciclo riparte senza cache. I controlli di approvazione,
+robots e limiti HTTP non cambiano. La durata resta da misurare sul
+runner reale; nessun guadagno ipotetico è dichiarato come già ottenuto.
+
 ## Recupero dei dettagli senza nuova scansione
 
 Anche il raccoglitore indipendente dei dettagli conserva le osservazioni
