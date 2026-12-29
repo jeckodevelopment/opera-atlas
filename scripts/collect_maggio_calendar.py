@@ -72,7 +72,7 @@ def canonical_key(value:str)->str:
     return " ".join(normalized(value).replace("’","'").split())
 
 def parse_month(html:str,*,url:str,registry:dict,today:date,
-                evidence:dict|None=None)->list[dict]:
+                evidence:dict|None=None, observed_links:set|None=None)->list[dict]:
     target=urlsplit(url)
     match=re.fullmatch(r"/calendario/(20\d{2})/(\d{2})/opera",target.path)
     if (target.scheme!="https" or target.hostname!="www.maggiofiorentino.com"
@@ -104,7 +104,9 @@ def parse_month(html:str,*,url:str,registry:dict,today:date,
         venue=next(iter(venues))
         if (not isinstance(title,str) or not title.strip() or
             venue not in VENUES.values()):continue
-        credited[urlref]=(title,venue,next(iter(composers)) if composers else None)
+        slots={(r.get("date"),r.get("starts_at")) for r in entries
+               if r.get("date") and r.get("starts_at")}
+        credited.setdefault(urlref,[]).append((title,venue,next(iter(composers)) if composers else None,slots))
     reader=Anchors()
     reader.feed(html)
     rows={}
@@ -128,6 +130,8 @@ def parse_month(html:str,*,url:str,registry:dict,today:date,
         except ValueError:
             continue
         if day<today:continue
+        if observed_links is not None:
+            observed_links.add((detail,url))
         # Explicit source card must state BOTH full title and composer,
         # immediately together in either order before any staff credits.
         credit=canonical_key(credit)
@@ -143,20 +147,25 @@ def parse_month(html:str,*,url:str,registry:dict,today:date,
             work=matches[0]
             title,composer=work["title"],work["composer"]
         else:
-            verified=credited.get(detail)
-            if not verified or verified[1]!=venue:continue
-            title,_,old_composer=verified
-            primary=canonical_key(title)
-            if not credit.startswith(primary+" "):continue
-            author=credit[len(primary)+1:]
-            # Exact capitalized full person credit after independently checked
-            # title; reject staff roles and any unstructured trailing details.
-            if (not re.fullmatch(r"[a-zà-ÿ][\w'’.-]+(?:\s+[a-zà-ÿ][\w'’.-]+){1,4}",author,re.I)
-                or author.split()[0] in {"direttore","regia","maestro","soprano",
-                                          "tenore","baritono","coro","orchestra"}):
-                continue
-            if old_composer and canonical_key(old_composer)!=author:continue
-            composer=old_composer or " ".join(token.capitalize() for token in author.split())
+            # Recycled URLs can contain multiple retained observations.
+            # Independently corroborate the exact dated local slot, venue
+            # and title; never treat an old title as the new card's prefix.
+            clock=official_local_time(day.isoformat(),f"{int(hh):02d}:{mm}")
+            verified=set()
+            for title,place,old_composer,slots in credited.get(detail,[]):
+                if place!=venue or (day.isoformat(),clock) not in slots:
+                    continue
+                primary=canonical_key(title)
+                if not credit.startswith(primary+" "):continue
+                author=credit[len(primary)+1:]
+                if (not re.fullmatch(r"[a-zà-ÿ][\w'’.-]+(?:\s+[a-zà-ÿ][\w'’.-]+){1,4}",author,re.I)
+                    or author.split()[0] in {"direttore","regia","maestro","soprano",
+                                              "tenore","baritono","coro","orchestra"}):
+                    continue
+                if old_composer and canonical_key(old_composer)!=author:continue
+                verified.add((title,old_composer or " ".join(token.capitalize() for token in author.split())))
+            if len(verified)!=1:continue
+            title,composer=verified.pop()
         key=(detail,day.isoformat())
         row={"official_url":detail,"event_title":title,
              "composer":composer,"venue":venue,
@@ -182,36 +191,84 @@ def combine(candidates:dict,evidence:dict,observations:list[dict],*,at:str):
         if item["date"]!=item["starts_at"][:10] or not eligible(SOURCE,item["official_url"]):
             raise ValueError("invalid official Florence observation")
         by_url.setdefault(item["official_url"],[]).append(item)
+    from opera_atlas.reobservations import base_id, observation_id, edition_match, split_distant_recitals
     for url,rows in sorted(by_url.items()):
-        cid="oa-index-"+hashlib.sha256((SOURCE+"|"+url).encode()).hexdigest()[:20]
-        # The index can already have discovered this same URL.
-        prev=updated.get(cid)
+        original=base_id(SOURCE,url)
+        prev=updated.get(original)
         if prev and (prev.get("source_key")!=SOURCE or prev.get("official_url")!=url):
             raise ValueError("candidate identifier collision")
-        updated[cid]={**(prev or {"id":cid,"source_key":SOURCE,"official_url":url,
-                                  "first_seen":at}),
-                      "status":"needs_review","last_seen":at}
-        previous=facts.get(cid)
-        if previous and (previous.get("source_key")!=SOURCE or previous.get("source_url")!=url):
-            raise ValueError("official detail identifier collision")
-        merged={}
-        for item in (previous or {}).get("event_facts",[]):
-            if item["date"] in merged:raise ValueError("duplicate previously verified date")
-            merged[item["date"]]=item
-        for item in rows:
-            fact={key:item[key] for key in ("event_title","composer","venue","date","starts_at")}
-            day=item["date"]
-            if day in merged and merged[day]!=fact:
-                former=merged[day]
-                only_missing_credit=(not former.get("composer") and
-                    all(former.get(field)==fact.get(field) for field in
-                        ("event_title","venue","date","starts_at")))
-                if not only_missing_credit:
-                    raise ObservationConflict("conflicting published source timing requires review")
-            merged[day]=fact
-        facts[cid]={"candidate_id":cid,"source_key":SOURCE,"source_url":url,
-                    "checked_at":at,"status":"needs_editorial_review",
-                    "event_facts":[merged[day] for day in sorted(merged)]}
+        if not prev:
+            updated[original]={"id":original,"source_key":SOURCE,"official_url":url,
+                               "first_seen":at,"last_seen":at,"status":"needs_review"}
+        identities={}
+        for row in rows:
+            identity=(row["event_title"],row["composer"],row["venue"])
+            identities.setdefault(identity,[]).append(row)
+        for identity,group in sorted(identities.items()):
+            for subset in split_distant_recitals({"event_facts":group}):
+                incoming=subset["event_facts"]
+                days={r["date"] for r in incoming}
+                index=month_url(int(min(days)[:4]),int(min(days)[5:7]))
+                previous_rows=[r for r in facts.values()
+                               if r.get("source_key")==SOURCE and r.get("source_url")==url]
+                matching=[]
+                for record in previous_rows:
+                    old=record.get("event_facts",[])
+                    if not old:continue
+                    same=all(canonical_key(r.get("event_title",""))==canonical_key(identity[0])
+                             and r.get("venue")==identity[2]
+                             and (not r.get("composer") or canonical_key(r["composer"])==canonical_key(identity[1]))
+                             for r in old)
+                    if same:
+                        matching.append({"id":record["candidate_id"],
+                                         "dates":[(r["date"],r["starts_at"]) for r in old]})
+                    elif any(r["date"] in days for r in old):
+                        raise ObservationConflict("conflicting work on previously verified day")
+                chosen=None
+                if matching:
+                    found,outcome=edition_match(matching,days,index)
+                    if outcome=="ambiguous":
+                        raise ObservationConflict("ambiguous Florence edition identity")
+                    if found:chosen=found["id"]
+                if chosen is None:
+                    if not previous_rows and updated[original]["status"]!="already_catalogued":
+                        chosen=original
+                    else:
+                        # Keep earlier observations and their permanent
+                        # publication identities. Use a distinct source-bound
+                        # candidate for the new dated programme instance.
+                        month=at[:7]
+                        chosen=observation_id(SOURCE,url,index,month)
+                        existed=updated.get(chosen)
+                        if existed and chosen in facts:
+                            raise ObservationConflict("multiple distinct editions in same observation window")
+                        updated[chosen]={**(existed or {"id":chosen,"source_key":SOURCE,
+                            "official_url":url,"first_seen":at,"reobserves":original,
+                            "observation_index_url":index,"observation_month":month}),
+                            "status":"needs_review","last_seen":at}
+                c=updated.get(chosen)
+                if c is None or c.get("source_key")!=SOURCE or c.get("official_url")!=url:
+                    raise ValueError("official detail identifier collision")
+                updated[chosen]={**c,"status":"needs_review","last_seen":at}
+                previous=facts.get(chosen)
+                merged={}
+                for item in (previous or {}).get("event_facts",[]):
+                    if item["date"] in merged:raise ValueError("duplicate previously verified date")
+                    merged[item["date"]]=item
+                for item in incoming:
+                    fact={key:item[key] for key in ("event_title","composer","venue","date","starts_at")}
+                    day=item["date"]
+                    if day in merged and merged[day]!=fact:
+                        former=merged[day]
+                        only_missing_credit=(not former.get("composer") and
+                            all(former.get(field)==fact.get(field) for field in
+                                ("event_title","venue","date","starts_at")))
+                        if not only_missing_credit:
+                            raise ObservationConflict("conflicting published source timing requires review")
+                    merged[day]=fact
+                facts[chosen]={"candidate_id":chosen,"source_key":SOURCE,"source_url":url,
+                              "checked_at":at,"status":"needs_editorial_review",
+                              "event_facts":[merged[day] for day in sorted(merged)]}
     return ({"schema_version":1,"candidates":sorted(updated.values(),key=lambda x:x["id"])},
             {"schema_version":1,"evidence":sorted(facts.values(),key=lambda x:x["candidate_id"])})
 
@@ -251,6 +308,7 @@ def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
     timestamp=datetime.now(timezone.utc).isoformat(timespec="seconds")
     db=connect()
     observations=[]
+    observed_links=set()
     status=[]
     try:
         migrate(db)
@@ -261,8 +319,10 @@ def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
             try:
                 if not network_enabled:raise AccessDenied("network disabled")
                 page=fetcher(db,source_id=sid,url=url,network_enabled=True)
+                month_links=set()
                 parsed=parse_month(page.html,url=url,registry=registry,
-                                   today=today,evidence=evidence)
+                                   today=today,evidence=evidence,observed_links=month_links)
+                observed_links.update(month_links)
                 observations.extend(parsed)
                 status.append({"url":url,"status":"verified","known_recite":len(parsed)})
             except (AccessDenied,FetchUnavailable,ValueError) as exc:
@@ -270,6 +330,20 @@ def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
                                "reason":type(exc).__name__})
     finally:
         db.close()
+    # Discovery must also retain unfamiliar opera cards from every month of
+    # the rolling horizon, not just known works or the January index.
+    from opera_atlas.reobservations import base_id, schedule
+    from scripts.discover_season_indexes import classify, reviewed_source_urls
+    seen={x["id"]:dict(x) for x in candidates["candidates"]}
+    reviewed=reviewed_source_urls()
+    for detail,index in sorted(observed_links):
+        cid=base_id(SOURCE,detail)
+        if cid not in seen:
+            seen[cid]={"id":cid,"source_key":SOURCE,"official_url":detail,
+                       "status":classify(SOURCE,detail,reviewed),
+                       "first_seen":timestamp,"last_seen":timestamp}
+    schedule(seen,[(SOURCE,detail,index,False) for detail,index in observed_links],at=timestamp)
+    candidates={**candidates,"candidates":sorted(seen.values(),key=lambda row:row["id"])}
     next_candidates,next_evidence,conflicts,accepted=combine_independent_productions(
         candidates,evidence,observations,at=timestamp)
     return next_candidates,next_evidence,{"schema_version":1,"checked_at":timestamp,

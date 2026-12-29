@@ -16,13 +16,16 @@ from scripts.publish_catalog_v2 import ROOT, payload
 AUTOMATION = ROOT / "public/catalog/source-automation.json"
 CANDIDATES = ROOT / "data/season-index-candidates.json"
 DETAILS = ROOT / "data/candidate-detail-health.json"
+EVIDENCE = ROOT / "data/candidate-detail-evidence.json"
 IDENTITY = ROOT / "public/catalog/work-identity-review.json"
 OUT = ROOT / "public/catalog/catalogation-diagnostics.json"
 STATES = ("already_catalogued", "needs_review", "excluded_nonopera",
-          "not_in_official_season","not_at_venue")
+          "not_in_official_season","not_at_venue",
+          "reobservation_pending","reobservation_completed")
 
 
-def build(automation: dict, candidates: dict, details: dict, identity: dict) -> dict:
+def build(automation: dict, candidates: dict, details: dict, identity: dict,
+          evidence: dict|None=None) -> dict:
     if candidates.get("schema_version") != 1:
         raise ValueError("unsupported candidate registry schema")
     venues = automation.get("venues", [])
@@ -35,6 +38,9 @@ def build(automation: dict, candidates: dict, details: dict, identity: dict) -> 
               if len(targets) == 1}
     details_by_id = {x.get("candidate_id"): x for x in details.get("outcomes", [])
                      if isinstance(x, dict)}
+    structured_rechecks = {e.get("candidate_id") for e in (evidence or {}).get("evidence", [])
+                           if e.get("status") in ("needs_editorial_review","needs_program_review")
+                           and e.get("event_facts")}
     unresolved_ids = set()
     for group in identity.get("groups", []):
         unresolved_ids.update(group.get("candidate_ids", []))
@@ -43,6 +49,12 @@ def build(automation: dict, candidates: dict, details: dict, identity: dict) -> 
     per_venue = defaultdict(list)
     for candidate in candidates.get("candidates", []):
         state = candidate.get("status")
+        if candidate.get("reobserves"):
+            if state == "already_catalogued":
+                state = "reobservation_completed"
+            elif state == "needs_review" and candidate.get("id") not in structured_rechecks:
+                # A technical reread is not a new opera awaiting human review.
+                state = "reobservation_pending"
         if state not in STATES:
             state = "unclassified"
         source_key = candidate.get("source_key", "")
@@ -79,7 +91,7 @@ def build(automation: dict, candidates: dict, details: dict, identity: dict) -> 
     return {
         "schema_version": 1,
         "checked_at": details.get("checked_at"),
-        "definition": "Candidate statuses by uniquely assigned source key; already_catalogued reflects registry reconciliation, not proof of every work, production, performance or live deployment.",
+        "definition": "Candidate statuses by uniquely assigned source key; already_catalogued reflects registry reconciliation, not proof of every work, production, performance or live deployment. Technical reobservations without structured facts and verified reobservations are shown separately.",
         "excluded_from_attribution": dict(sorted(unassigned.items())),
         "venues": rows,
     }
@@ -89,7 +101,7 @@ def publish(check: bool = False) -> dict:
     def read(path: Path) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
     report = build(read(AUTOMATION), read(CANDIDATES), read(DETAILS),
-                   read(IDENTITY))
+                   read(IDENTITY), read(EVIDENCE))
     encoded = payload(report)
     if check:
         if not OUT.exists() or OUT.read_bytes() != encoded:
