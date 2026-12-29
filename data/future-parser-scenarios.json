@@ -3,6 +3,26 @@
   "definition": "Documented automated scenario references; test presence and passing repository CI are code evidence, not proof of actual future programme availability or exhaustive coverage.",
   "scenarios": [
     {
+      "source_key": "arezzo-camu-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_arezzo_and_matera_new_structured_event"
+        }
+      ]
+    },
+    {
+      "source_key": "arezzo-petrarca-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_petrarca_and_luni_new_structured_event"
+        }
+      ]
+    },
+    {
       "source_key": "assisi-lyrick-tls-rolling",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -63,6 +83,16 @@
       ]
     },
     {
+      "source_key": "filarmonico-verona-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_verona_new_credit_and_future_production"
+        }
+      ]
+    },
+    {
       "source_key": "giglio-lucca-opera-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -117,12 +147,32 @@
       ]
     },
     {
+      "source_key": "luni-anfiteatro-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_petrarca_and_luni_new_structured_event"
+        }
+      ]
+    },
+    {
       "source_key": "mantova-sociale-rolling-opera",
       "scope": "explicit_year",
       "tests": [
         {
           "file": "tests/test_mantova_sociale_connector.py",
           "method": "test_future_editions_without_fixed_2026_boundary"
+        }
+      ]
+    },
+    {
+      "source_key": "matera-guerrieri-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_arezzo_and_matera_new_structured_event"
         }
       ]
     },
@@ -195,12 +245,52 @@
       ]
     },
     {
+      "source_key": "ravenna-cherubini-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_ravenna_unknown_opera_and_credit_next_year"
+        }
+      ]
+    },
+    {
       "source_key": "reggio-valli-opera-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_explicit_future_season_details.py",
           "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "rete-marche-rolling-ascoli",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_marche_all_three_new_repertoire_and_distinct_dates"
+        }
+      ]
+    },
+    {
+      "source_key": "rete-marche-rolling-fano",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_marche_all_three_new_repertoire_and_distinct_dates"
+        }
+      ]
+    },
+    {
+      "source_key": "rete-marche-rolling-fermo",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_marche_all_three_new_repertoire_and_distinct_dates"
         }
       ]
     },
@@ -241,6 +331,16 @@
         {
           "file": "tests/test_salerno_future_source.py",
           "method": "test_credited_future_opera_dates_are_canonical_and_year_consistent"
+        }
+      ]
+    },
+    {
+      "source_key": "sassari-de-carolis-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch.py",
+          "method": "test_sassari_unknown_opera_numeric_id_and_future_year"
         }
       ]
     },
