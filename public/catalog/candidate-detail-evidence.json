@@ -2796,8 +2796,8 @@
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "content_sha256": "adfca8aee95124babd5c1d1b578bf9fac7e2b821a71af23ea12dd3a53af24041",
-      "checked_at": "2026-12-29T23:26:15+00:00",
+      "content_sha256": "a47c789558baa7b08cb490ff1f3dc6cf527095e6c49ca87057d3cf6669447e24",
+      "checked_at": "2026-12-29T23:54:45+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4299,8 +4299,8 @@
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "content_sha256": "65d65d2c71590cb917b6fe766e5c487c9ff24e827a2ce2227acff7e3ecd18f90",
-      "checked_at": "2026-12-29T23:26:17+00:00",
+      "content_sha256": "c3e8986e72cebd561bf57e1f0920a4d635a678aa695f81b10454bfaf47b8417b",
+      "checked_at": "2026-12-29T23:54:47+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7501,8 +7501,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "568882254a748cff25d1e098a11cd1ed8c49dd4ee1e7d971ad8fdf41deccbf32",
-      "checked_at": "2026-12-29T23:26:25+00:00",
+      "content_sha256": "d59179575a524dd9581b8d4f03f2f493a51831ffb8ff7fee45c73cea20cc85bc",
+      "checked_at": "2026-12-29T23:54:52+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11675,8 +11675,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "758b668e6fa689caf88275d5ba3cefceb7d037f3adb8e16a755b54e36152108b",
-      "checked_at": "2026-12-29T23:26:12+00:00",
+      "content_sha256": "867d6b411c62162e7f46edec5697ab6e0197a8c756425b78eadb07a5abf26b1a",
+      "checked_at": "2026-12-29T23:54:43+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12209,8 +12209,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "3235aa46344ce1b99fa588c05da8f97cf01ce91be50145db74b7173ddc11c1a2",
-      "checked_at": "2026-12-29T23:26:03+00:00",
+      "content_sha256": "9da31c18d89c966f1e04d6a1e3f9f32012186bb7c4eec92be751ff3796664749",
+      "checked_at": "2026-12-29T23:54:36+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
