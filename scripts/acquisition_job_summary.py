@@ -154,6 +154,13 @@ def report(before, after, *, observed=None, job, status, publish, started=None, 
         health_section(lines, "Fonti giornaliere", before.get(DAILY_HEALTH), observed.get(DAILY_HEALTH))
     if job in ("catalog", "detail"):
         detail_section(lines, before.get(DETAIL_HEALTH), observed.get(DETAIL_HEALTH), observed.get(CANDIDATES), observed.get(DETAIL_EARLY))
+    supplemental = observed.get("supplemental")
+    if job == "catalog" and supplemental:
+        lines += ["", "### Capacità supplementari dei connettori",
+                  "| Capacità | Esito | Durata | Motivo |", "|---|---|---:|---|"]
+        for key, row in supplemental.get("results", {}).items():
+            lines.append(f"| {safe(key)} | {safe(row.get('outcome','n/d'))} | "
+                         f"{row.get('duration_ms',0)/1000:.1f}s | {safe(row.get('reason',''))} |")
     lines += ["", "### Candidate ed evidenze"]
     if before.get(CANDIDATES) is not None and observed.get(CANDIDATES) is not None:
         old = rows(before[CANDIDATES], "candidates", "id")
@@ -203,12 +210,15 @@ def main():
     parser.add_argument("--status", required=True)
     parser.add_argument("--publish", required=True)
     parser.add_argument("--observed-dir", type=Path)
+    parser.add_argument("--supplemental-state", type=Path)
     args = parser.parse_args()
     before = {p:read_base(ROOT,args.base,p) for p in FILES}
     after = {p:read(ROOT/p) for p in FILES}
     observed = {p:(read(args.observed_dir/Path(p).name) if args.observed_dir else None) or after[p] for p in FILES}
     if args.observed_dir:
         observed[DETAIL_EARLY] = read(args.observed_dir/DETAIL_EARLY)
+    if args.supplemental_state:
+        observed["supplemental"] = read(args.supplemental_state)
     summary = report(before,after,observed=observed,job=args.job,status=args.status,
                      publish=args.publish,started=args.started)
     output = os.environ.get("GITHUB_STEP_SUMMARY")

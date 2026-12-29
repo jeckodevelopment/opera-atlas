@@ -161,22 +161,8 @@ jobs:
       # Corroborated cross-source evidence is a source-neutral candidate
       # input: issuer repertoire + independently checked external showtimes.
       # It never bypasses the canonical candidate publisher or robots gates.
-      - name: Collect San Carlo secondary candidates before national backlog
-        id: san_carlo_candidates
-        # Optional external source: never block the entire national catalog
-        # when an independent calendar is temporarily inaccessible.
-        continue-on-error: true
-        run: python -m scripts.scan_san_carlo_secondary --allow-network --sync-candidates
-      - name: Cross-check San Carlo recite against independent calendar
-        id: san_carlo_comparison
-        # Do not compare an old checkpoint after a failed fresh acquisition.
-        if: steps.san_carlo_candidates.outcome == 'success'
-        continue-on-error: true
-        run: python -m scripts.corroborate_san_carlo_secondary --allow-network --sync-review
-      - name: Discover next San Carlo editions for independent review
-        continue-on-error: true
-        timeout-minutes: 4
-        run: python -m scripts.discover_san_carlo_future --allow-network
+      - name: Observe registered supplemental connectors
+        run: python -m scripts.run_supplemental_connectors --phase before-details --state "$RUNNER_TEMP/atlas-supplemental.json"
       - name: Acquire cross-source corroboration before national backlog
         run: python -m scripts.corroborate_performances
       # Take a national checkpoint before the expensive source crawl. This
@@ -197,11 +183,8 @@ jobs:
         run: python -m scripts.apply_rovigo_additional_reviewed
       - name: Replay reviewed Rovigo public schedules
         run: python -m scripts.apply_rovigo_public_reviewed
-      - name: Route fully corroborated San Carlo recite into canonical review queue
-        if: steps.san_carlo_candidates.outcome == 'success' && steps.san_carlo_comparison.outcome == 'success'
-        # External-source review is optional, never block the national feed.
-        continue-on-error: true
-        run: python -m scripts.apply_san_carlo_corroborated
+      - name: Import verified supplemental review evidence
+        run: python -m scripts.run_supplemental_connectors --phase after-details --state "$RUNNER_TEMP/atlas-supplemental.json"
       - name: Build identity-review snapshot from official candidate evidence
         run: python -m scripts.work_identity_review
       - name: Checkpoint national pending-candidate evidence and diagnostics
@@ -210,10 +193,7 @@ jobs:
           git add data/candidate-detail-evidence.json data/candidate-detail-health.json public/catalog/candidate-detail-evidence.json public/catalog/work-identity-review.json
           # Preserve the cross-source gate outcome even when no recita passed.
           git add data/corroborated-performance-health.json
-          if [ -f data/san-carlo-canonical-review-health.json ]; then git add data/san-carlo-canonical-review-health.json; fi
-          for f in data/san-carlo-secondary-candidates.json data/san-carlo-secondary-health.json public/catalog/san-carlo-secondary-candidates.json data/san-carlo-secondary-corroboration.json public/catalog/san-carlo-secondary-corroboration.json data/san-carlo-future-review.json public/catalog/san-carlo-future-review.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
+          python -m scripts.run_supplemental_connectors --phase after-details --stage-outputs
           git add data/season-index-candidates.json data/season-index-health.json public/catalog/season-index-candidates.json
           if git diff --cached --quiet; then
             echo "deferred=false" >> "$GITHUB_OUTPUT"
@@ -312,8 +292,8 @@ jobs:
         run: python -m scripts.season_lifecycle_health
       - name: Collect structured facts from bounded discovered detail pages
         run: python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
-      - name: Collect exact monthly opera performances in Firenze
-        run: python -m scripts.collect_maggio_calendar --allow-network
+      - name: Acquire registered supplemental calendars
+        run: python -m scripts.run_supplemental_connectors --phase after-national-details --state "$RUNNER_TEMP/atlas-supplemental.json"
       - name: Persist source discovery and verified detail evidence early
         id: source_checkpoint
         run: |
@@ -321,7 +301,8 @@ jobs:
           # even when subsequent authority research or poster enrichment fails.
           # These are REVIEW-ONLY inputs; do not publish unverified recite here.
           git add data/season-index-config.json data/season-rollover-health.json data/season-index-candidates.json data/season-index-health.json data/candidate-reconciliation-health.json public/catalog/season-index-candidates.json public/catalog/season-lifecycle.json
-          git add data/candidate-detail-evidence.json data/candidate-detail-health.json data/maggio-calendar-health.json public/catalog/candidate-detail-evidence.json data/maggio-calendar-health.json
+          git add data/candidate-detail-evidence.json data/candidate-detail-health.json public/catalog/candidate-detail-evidence.json
+          python -m scripts.run_supplemental_connectors --phase after-national-details --stage-outputs
           if git diff --cached --quiet; then
             echo "deferred=false" >> "$GITHUB_OUTPUT"
             echo "No new official candidate evidence."
@@ -398,7 +379,7 @@ jobs:
           SUMMARY_PUBLICATION: ${{ env.ATLAS_CHECKPOINT_PUSH_DEFERRED == 'true' && 'Differito (recupero separato)' || steps.publish_catalog.outcome == 'success' && 'Completato o nessun cambiamento' || 'Non confermato' }}
         run: |
           if [ -f scripts/acquisition_job_summary.py ]; then
-            if ! python -m scripts.acquisition_job_summary --job catalog --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION" --observed-dir "$RUNNER_TEMP/atlas-summary-scan"; then
+            if ! python -m scripts.acquisition_job_summary --job catalog --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION" --observed-dir "$RUNNER_TEMP/atlas-summary-scan" --supplemental-state "$RUNNER_TEMP/atlas-supplemental.json"; then
               echo "::warning::Detailed job summary unavailable."
               printf '## Acquisizione Atlas\nEsito: %s\nRiepilogo dettagliato non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
             fi
