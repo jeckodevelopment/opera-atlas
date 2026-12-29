@@ -73,6 +73,16 @@
       ]
     },
     {
+      "source_key": "coccia-novara-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_novara_new_title_credit_and_2028_slug"
+        }
+      ]
+    },
+    {
       "source_key": "cosenza-inprimafila-rolling-opera",
       "scope": "explicit_year",
       "tests": [
@@ -221,6 +231,16 @@
       ]
     },
     {
+      "source_key": "opera-roma-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_roma_new_opera_and_explicit_next_season"
+        }
+      ]
+    },
+    {
       "source_key": "perugia-morlacchi-tls-rolling",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -237,6 +257,16 @@
         {
           "file": "tests/test_additional_repertoire.py",
           "method": "test_pesaro_new_composer_and_venue"
+        }
+      ]
+    },
+    {
+      "source_key": "petruzzelli-opera-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_petruzzelli_new_credit_with_future_ob_label_and_sparse_index"
         }
       ]
     },
@@ -281,6 +311,16 @@
         {
           "file": "tests/test_explicit_future_season_details.py",
           "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "regio-torino-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_regio_torino_new_opera_with_source_timestamps"
         }
       ]
     },
@@ -391,6 +431,36 @@
         {
           "file": "tests/test_umbria_evergreen.py",
           "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "taormina-arte-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
+        }
+      ]
+    },
+    {
+      "source_key": "taormina-fondazione-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
+        }
+      ]
+    },
+    {
+      "source_key": "taormina-opera-festival-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_3.py",
+          "method": "test_taormina_all_three_organizers_new_work"
         }
       ]
     },
