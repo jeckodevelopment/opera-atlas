@@ -12,7 +12,7 @@ from opera_atlas.national_detail_parser import MONTHS, clean
 
 KEY="giglio-lucca-opera-2026-27"
 HOST="www.teatrodelgigliogiacomopuccini.it"
-ROOT="/it/cartellone/lirica/stagione-2026-2027/"
+ROOT="/it/cartellone/lirica/"
 VENUE="Teatro del Giglio Giacomo Puccini"
 MONTH=r"(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)"
 
@@ -104,9 +104,10 @@ class ComposerCredits(HTMLParser):
 
 def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     loc=urlsplit(url)
+    season=re.fullmatch(re.escape(ROOT)+r"stagione-(20\d{2})-(20\d{2})/[a-z0-9-]+/?",loc.path)
     if (loc.scheme!="https" or loc.hostname!=HOST or loc.query or loc.fragment or
         loc.username or loc.password or loc.port is not None or
-        not re.fullmatch(re.escape(ROOT)+r"[a-z0-9-]+/?",loc.path)):
+        not season or int(season[2]) != int(season[1])+1 or int(season[1])<2026):
         raise ValueError("unapproved Lucca opera detail URL")
     headings=Headings()
     headings.feed(html)
@@ -142,7 +143,7 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     found={}
     for d,m,y,h,minute in rx.findall(text):
         day=date(int(y),MONTHS[m.casefold()],int(d)).isoformat()
-        if int(y) not in (2026,2027):
+        if int(y) not in (int(season[1]),int(season[2])):
             raise ValueError("date outside approved Lucca season")
         if day in found:
             raise ValueError("duplicate or conflicting official Lucca recite")

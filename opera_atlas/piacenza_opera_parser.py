@@ -97,8 +97,8 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
         if is_restricted:
             continue
         day,month,year,hour,minute=match.groups()
-        if int(year) not in (2026,2027):
-            raise ValueError("recital outside approved season")
+        if int(year) < 2026:
+            raise ValueError("outside Atlas historical coverage")
         iso=date(int(year),MONTHS[month.casefold()],int(day)).isoformat()
         if iso in found:
             raise ValueError("duplicate or contradictory official recital")
