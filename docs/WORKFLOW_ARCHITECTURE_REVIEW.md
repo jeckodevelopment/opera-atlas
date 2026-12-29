@@ -187,3 +187,14 @@ al registro dichiarativo F2, non la conclusione della migrazione.
 
 Il primo lotto non dichiara completati i lotti successivi, né introduce
 modifiche ai dataset generati, a host/credenziali o alle policy HTTP.
+
+## Riepilogo operativo di ogni acquisizione
+
+La pagina Summary del run GitHub contiene ora il risultato per ogni job
+(indici, dettagli, catalogo completo e recupero offline). Le note usano il
+checkout effettivo come baseline, riportano esito, durata, checkpoint Git,
+fonti osservate, anomalie e attese di programmi, nuove candidate, evidenze
+e variazioni del catalogo. Non confondono una candidata con una recita
+pubblicata, una scansione riusata con una nuova scansione, né un checkpoint
+locale con un deploy. Il riepilogo è prodotto senza rete anche in caso
+di errore, purché il runner sia ancora disponibile.

@@ -144,6 +144,7 @@ jobs:
         id: acquisition_base
         run: |
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Set up Python
@@ -182,7 +183,10 @@ jobs:
       # recovers the existing review backlog even if a later adapter or
       # knowledge-service step times out. Each detail fetch respects robots.
       - name: Acquire pending official detail pages before slow discovery
-        run: python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
+        run: |
+          python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
+          mkdir -p "$RUNNER_TEMP/atlas-summary-scan"
+          cp data/candidate-detail-health.json "$RUNNER_TEMP/atlas-summary-scan/candidate-detail-health-early.json"
       # This editor-approved, source-labelled record is kept in stable
       # configuration, not merged into high-churn generated JSON by a PR.
       # Apply it only after attempting stronger live first-party evidence;
@@ -385,6 +389,22 @@ jobs:
           path: ${{ runner.temp }}/atlas-evidence-handoff.json
           if-no-files-found: error
           retention-days: 30
+      - name: Write acquisition job summary
+        if: ${{ always() }}
+        env:
+          SUMMARY_BASE: ${{ steps.acquisition_base.outputs.sha }}
+          SUMMARY_STARTED: ${{ steps.acquisition_base.outputs.started }}
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_PUBLICATION: ${{ env.ATLAS_CHECKPOINT_PUSH_DEFERRED == 'true' && 'Differito (recupero separato)' || steps.publish_catalog.outcome == 'success' && 'Completato o nessun cambiamento' || 'Non confermato' }}
+        run: |
+          if [ -f scripts/acquisition_job_summary.py ]; then
+            if ! python -m scripts.acquisition_job_summary --job catalog --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION" --observed-dir "$RUNNER_TEMP/atlas-summary-scan"; then
+              echo "::warning::Detailed job summary unavailable."
+              printf '## Acquisizione Atlas\nEsito: %s\nRiepilogo dettagliato non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            printf '## Acquisizione Atlas\nEsito: %s\nCheckout non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          fi
       # Never queue another full network scan to recover a deferred publication.
 
   # If a late publication/validation step fails, use source checkpoints that
@@ -400,6 +420,11 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+      - name: Record summary baseline
+        id: recovery_summary_base
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -445,3 +470,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=atlas-notification-reconcile
+      - name: Write acquisition job summary
+        if: ${{ always() }}
+        env:
+          SUMMARY_BASE: ${{ steps.recovery_summary_base.outputs.sha }}
+          SUMMARY_STARTED: ${{ steps.recovery_summary_base.outputs.started }}
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_PUBLICATION: ${{ steps.recovered_publication.outputs.deferred == 'true' && 'Differito' || steps.recovered_publication.outcome == 'success' && 'Completato o nessun cambiamento' || 'Non confermato' }}
+        run: |
+          if [ -f scripts/acquisition_job_summary.py ]; then
+            if ! python -m scripts.acquisition_job_summary --job recovery --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION"; then
+              echo "::warning::Detailed job summary unavailable."
+              printf '## Acquisizione Atlas\nEsito: %s\nRiepilogo dettagliato non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            printf '## Acquisizione Atlas\nEsito: %s\nCheckout non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          fi
