@@ -90,6 +90,14 @@ def safe_push(repo:Path,*,verify=None,max_attempts:int=3,
             print("::warning::Catalog push deferred: upstream source or canonical "
                   "data changed; a newer or scheduled refresh will rebuild.")
             return "deferred"
+        # The acquisition deliberately stages only a subset of its outputs at
+        # each checkpoint. A rebase here would fail on remaining tracked changes.
+        # Keep all evidence intact for later checkpoints and recovery; never
+        # stash, discard, or implicitly stage those unfinished outputs.
+        if git(repo,"status","--porcelain","--untracked-files=no").stdout.strip():
+            print("::warning::Catalog push deferred: checkpoint has pending "
+                  "tracked changes; preserve them for evidence recovery.")
+            return "deferred"
         # Safe: only docs or unrelated site assets changed upstream. Rebase
         # the generated commit and validate the resulting tree before retry.
         git(repo,"rebase","origin/main")
