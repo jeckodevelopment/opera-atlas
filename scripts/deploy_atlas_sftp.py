@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 
-from scripts.deploy_atlas import FILES, PUBLIC_URL, SANBAPOLIS_ASSET, build, stage_sanbapolis_photo
+from scripts.deploy_atlas import FILES, PUBLIC_URL, REVIEWED_VENUE_ALIASES, build
 
 
 def configuration(env=None):
@@ -103,7 +103,6 @@ def publish(env=None, connector=make_client):
     with tempfile.TemporaryDirectory(prefix="atlas-sftp-") as tmp:
         folder = Path(tmp)
         build(folder)
-        stage_sanbapolis_photo(folder)
         archive = (os.environ if env is None else env).get("ATLAS_COMPOSER_MEDIA_ARCHIVE")
         if archive:
             from scripts.stage_composer_media import stage
@@ -118,7 +117,7 @@ def publish(env=None, connector=make_client):
         actual={p.name for p in folder.iterdir() if p.is_file()}
         if actual!=expected:
             raise ValueError("Unexpected root release files: "+str(sorted(actual.symmetric_difference(expected))))
-        if not (folder / SANBAPOLIS_ASSET).is_file():
+        if not all((folder/name).is_file() for name in REVIEWED_VENUE_ALIASES):
             raise ValueError("Missing nested venue image")
         manifest=json.loads((folder/"seo-routes.json").read_text(encoding="utf-8"))
         generated=manifest.get("files",[])

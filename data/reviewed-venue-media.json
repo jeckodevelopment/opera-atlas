@@ -39,6 +39,17 @@
       "source_url": "https://www.comune.udine.it/Vivere-il-comune/Luoghi/Teatro-Nuovo-Giovanni-da-Udine",
       "credit": "teatroudine.it, via Comune di Udine",
       "license": "CC BY 4.0"
+    },
+    "oa-v-000072": {
+      "file": "data/editorial-media/reviewed/oa-v-000072.jpg",
+      "sha256": "67e5c513b916d8cf9ee930593fc5696c53dd827849e7a611d768e058b881aba6",
+      "public_alias": "assets/images/venues/sanbapolis-platea.jpg",
+      "label": "Sanbàpolis, Trento",
+      "alt": "Platea del Teatro Sanbàpolis a Trento",
+      "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
+      "credit": "Archivio Comune di Trento",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

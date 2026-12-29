@@ -81,29 +81,23 @@ class AtlasMigrationTests(unittest.TestCase):
                 self.assertEqual(changed,{"styles.css","detail.js","app.js"})
                 self.assertIn('Cache-Control "no-cache, must-revalidate"',(second/".htaccess").read_text())
     
-    def test_sanbapolis_release_asset_is_a_real_jpeg_not_a_placeholder(self):
-        from scripts.deploy_atlas import stage_sanbapolis_photo, SANBAPOLIS_ASSET
-        from email.message import Message
-        from io import BytesIO
-        class Reply(BytesIO):
-            status=200
-            headers=Message()
-        Reply.headers["Content-Type"]="image/jpeg"
-        jpeg=b"\xff\xd8\xff"+b"x"*2048+b"\xff\xd9"
-        seen=[]
-        def opener(request, timeout):
-            seen.append(request.full_url)
-            return Reply(b"<html>not an image</html>" if len(seen)==1 else jpeg)
+    def test_reviewed_venue_alias_is_staged_offline_and_identical_to_canonical_photo(self):
+        from scripts.reviewed_venue_media import stage, aliases, ROOT
+        from hashlib import sha256
         with tempfile.TemporaryDirectory() as path:
             folder=Path(path)
-            stage_sanbapolis_photo(folder,opener=opener)
-            self.assertEqual(SANBAPOLIS_ASSET,"assets/images/venues/sanbapolis-platea.jpg")
-            self.assertEqual((folder/SANBAPOLIS_ASSET).read_bytes(),jpeg)
-            self.assertFalse((folder/"sanbapolis-platea.jpg").exists())
-            self.assertEqual(len(seen),2)
-            self.assertTrue(seen[0].endswith("/assets/images/venues/sanbapolis-platea.jpg"))
-            with self.assertRaises(RuntimeError):
-                stage_sanbapolis_photo(folder,opener=lambda *args,**kwargs: Reply(b"not an image"))
+            stage(folder)
+            self.assertTrue(aliases())
+            for alias,record in aliases().items():
+                data=(folder/alias).read_bytes()
+                self.assertEqual(sha256(data).hexdigest(),record["sha256"])
+                self.assertEqual(data,(ROOT/record["file"]).read_bytes())
+                self.assertEqual(data,(folder/"assets/images/media"/(record["sha256"]+".jpg")).read_bytes())
+                self.assertTrue(data.startswith(b"\xff\xd8\xff"))
+                self.assertTrue(data.endswith(b"\xff\xd9"))
+        workflow=(ROOT/".github/workflows/deploy-atlas.yml").read_text()
+        self.assertNotIn("Sanbàpolis",workflow)
+        self.assertNotIn("sanbapolis-platea",workflow)
 
     def test_settings_require_ftp_credentials_and_isolated_atlas_path(self):
         base={"ATLAS_FTP_HOST":"ftp.example.org",
