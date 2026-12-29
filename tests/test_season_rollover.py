@@ -76,7 +76,7 @@ class SeasonRolloverTests(unittest.TestCase):
                 "<p>lunedì 20 settembre, ore 17.00</p>",
             "messina-vittorio-opera-2026-27":
                 '<h1>Tipo di evento: Opera 27/28</h1><h2>Spettacoli</h2>'
-                +''.join(f'<a href="/evento/opera-futura-{n}/">Opera</a>'
+                +''.join(f'<a class="wpem-event-action-url" href="/evento/opera-futura-{n}/">Opera</a>'
                          for n in range(3)),
             "lirico-gaber-milano-rolling-opera":
                 ''.join(f'<a href="/produzione/opera-futura-{n}/">Opera</a>' for n in range(3)),

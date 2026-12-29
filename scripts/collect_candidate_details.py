@@ -906,6 +906,12 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
         return [{"event_title":title,"composer":composer,"venue":venue,
                  "date":day,"starts_at":official_local_time(day,clock)}
                 for day,clock in dates]
+    if source_key=="messina-vittorio-opera-2026-27":
+        from opera_atlas.messina_opera_parser import parse_detail
+        title,composer,venue,dates=parse_detail(html,url=url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)}
+                for day,clock in dates]
     if source_key=="vicenza-olimpico-rolling-opera":
         from opera_atlas.vicenza_olimpico_opera import parse_detail
         title,composer,venue,dates=parse_detail(html,url=url)
@@ -1947,6 +1953,12 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 elif item["source_key"] == "voghera-valentino-rolling-opera":
                     parsers=[("official_composer_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
+                elif item["source_key"]=="messina-vittorio-opera-2026-27":
+                    # Preserve source-credited repertoire even when it is
+                    # unknown to the canonical registry; no generic schema
+                    # fallback to a mixed event calendar.
+                    parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
+                        item["source_key"],item["official_url"],page.html))]
                 elif item["source_key"] in MILANO_SOURCES:
                     parsers=[("official_composer_credit",lambda:parse_source_credited_opera_detail(
                         item["source_key"],item["official_url"],page.html))]

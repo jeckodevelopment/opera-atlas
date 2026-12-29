@@ -868,8 +868,7 @@ def eligible(key:str,url:str)->bool:
         return False
     if key=="messina-vittorio-opera-2026-27":
         return (parsed.scheme=="https" and parsed.hostname=="www.teatrovittorioemanuele.it"
-                and path in {"/evento/madama-butterfly", "/evento/la-traviata",
-                             "/evento/al-cavallino-bianco"})
+                and re.fullmatch(r"/evento/[a-z0-9-]+",path) is not None)
     if key=="puccini-torre-del-lago-2027":
         from opera_atlas.puccini_festival_parser import TICKET_URL,TRITTICO_URL
         if url in (TICKET_URL,TRITTICO_URL):return True
@@ -1041,18 +1040,27 @@ def eligible(key:str,url:str)->bool:
 def _messina_future_links(index_url:str,html:str,min_links:int)->list[str]:
     """Review-only links from the official opera category, not its site navigation.
 
-    Unlike the known 26/27 three-production allowlist, next year's titles are
-    unknown in advance. The category and its exact season heading must agree.
+    The category and its exact season heading must agree. Event cards are
+    discovered from the official listing markup, regardless of repertoire.
     """
     index=urlsplit(index_url)
     year=re.fullmatch(r"/event_listing_type/opera-(\d{2})-(\d{2})/",index.path)
     if (index.scheme!="https" or index.hostname!="www.teatrovittorioemanuele.it"
-            or not year or int(year[1])<27 or int(year[2])!=(int(year[1])+1)%100):
+            or not year or int(year[1])<26 or int(year[2])!=(int(year[1])+1)%100):
         raise ValueError("invalid future Messina opera season URL")
     if not re.search(r"Tipo\s+di\s+evento:\s*Opera\s+"+year[1]+r"\s*/\s*"+year[2],
                      re.sub(r"<[^>]*>"," ",html),re.IGNORECASE):
         raise ValueError("official Messina opera season heading not confirmed")
-    parser=AnchorParser()
+    class OperaCards(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.links=[]
+        def handle_starttag(self,tag,attrs):
+            attrs=dict(attrs)
+            if tag=="a" and "wpem-event-action-url" in attrs.get("class","").split():
+                if attrs.get("href"):
+                    self.links.append(attrs["href"])
+    parser=OperaCards()
     parser.feed(html)
     urls=set()
     for href in parser.links:
@@ -1234,7 +1242,7 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
         return [preview_url]
     if key=="donizetti-opera-2027":
         return _donizetti_future_links(index_url,html,min_links)
-    if key=="messina-vittorio-opera-2026-27" and "/opera-26-27/" not in index_url:
+    if key=="messina-vittorio-opera-2026-27":
         return _messina_future_links(index_url,html,min_links)
     if key=="puccini-torre-del-lago-2027":
         from opera_atlas.puccini_festival_parser import parse_program,modern_ticket_candidate,TICKET_URL,TRITTICO_URL
@@ -1708,18 +1716,23 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
         # is still sparse, require an independently dated first-party detail
         # before admitting any review candidate. Keep the existing rollover
         # threshold so the old working index is not replaced prematurely.
-        early_keys={"piacenza-opera-2026-27","giglio-lucca-opera-2026-27"}
+        early_keys={"piacenza-opera-2026-27","giglio-lucca-opera-2026-27",
+                    "messina-vittorio-opera-2026-27"}
         links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
         if key in early_keys:
             if key=="giglio-lucca-opera-2026-27":
                 year=int(re.search(r"stagione-(20\d{2})-",target)[1])
                 prefix=urlsplit(target).path
                 links=[url for url in links if urlsplit(url).path.startswith(prefix)]
+            elif key=="messina-vittorio-opera-2026-27":
+                year=2000+int(re.search(r"opera-(\d{2})-",target)[1])
             else:
                 year=2000+int(re.search(r"stagione-(\d{2})-",target)[1])
             if len(links)<item["min_links"]:
                 if key=="piacenza-opera-2026-27":
                     from opera_atlas.piacenza_opera_parser import parse_detail
+                elif key=="messina-vittorio-opera-2026-27":
+                    from opera_atlas.messina_opera_parser import parse_detail
                 else:
                     from opera_atlas.lucca_opera_parser import parse_detail
                 verified=[]

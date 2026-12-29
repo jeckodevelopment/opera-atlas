@@ -182,7 +182,7 @@ def parse_gregorianum(html):
 
 
 def parse_gregorianum_ticket(html):
-    """Read the authorized ticket page for this exact venue and a known opera."""
+    """Read the authorized ticket page, including source-credited new operas."""
     import json
     from html import unescape
     from pathlib import Path
@@ -222,12 +222,28 @@ def parse_gregorianum_ticket(html):
                if matches_credit(w["composer"]) and
                canonical_title(title.title() if title.isupper() else title,
                                w["composer"]).casefold() == w["title"].casefold()]
-    if len(matches) != 1:
-        raise ValueError("Gregorianum work requires independent verification")
+    if len(matches) == 1:
+        work_title, composer = matches[0]["title"], matches[0]["composer"]
+    elif len(matches) > 1:
+        raise ValueError("Gregorianum work identity ambiguous")
+    else:
+        # A new work cannot be recognized by its existing catalog entry.
+        # Require explicit opera genre and no reduction in the local event
+        # body; retain the exact credit for independent editorial research.
+        from opera_atlas.credited_work import identity, name_after
+        local = re.search(r'<h2[^>]*id="h2mansottot"[^>]*>.*?</h2>(.*?)<div class="nw_cntr">',html,re.I|re.S)
+        body = clean(local[1]) if local else ""
+        if not GENRE.search(body) or EXCLUDED.search(body):
+            raise ValueError("Gregorianum work requires independent verification")
+        actual = credit[3:].strip()
+        composer = name_after(actual, 0)
+        if composer != actual.rstrip("."):
+            raise ValueError("Gregorianum composer credit ambiguous")
+        work_title, composer = identity(title, composer, None)
     day = field(r'<p>\s*(?:luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)\s+(\d{2}/\d{2}/20\d{2})\s*</p>')
     clock_match = re.search(r'Inizio:\s*([01]?\d|2[0-3]):([0-5]\d)', html, re.I)
     if not clock_match:
         raise ValueError("Gregorianum start time missing")
     when = datetime.strptime(day, "%d/%m/%Y").date().isoformat()
-    return matches[0]["title"], matches[0]["composer"], "Teatro Gregorianum", [
+    return work_title, composer, "Teatro Gregorianum", [
         (when, f"{int(clock_match[1]):02d}:{clock_match[2]}")]
