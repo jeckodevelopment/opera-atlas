@@ -22,6 +22,11 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+      - name: Record summary baseline
+        id: summary_base
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -40,6 +45,11 @@ jobs:
           python -m scripts.season_lifecycle_health
           python -m scripts.season_lifecycle_health --check
           python -c 'import json; p=json.load(open("data/season-index-health.json")); print("Source-health scan:",p.get("checked_at"),"sources:",len(p.get("sources",[])),"verified:",sum(s.get("current_scan_verified",False) for s in p.get("sources",[])))'
+      - name: Retain scan snapshot for job notes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-summary-scan"
+          cp data/season-index-health.json data/season-index-candidates.json "$RUNNER_TEMP/atlas-summary-scan/"
       - name: Detect new official candidate URLs
         id: new_candidates
         run: |
@@ -143,4 +153,20 @@ jobs:
               gh api -X POST "repos/${{ github.repository }}/dispatches" --input -
           else
             echo "New candidates not present on origin/main; catalog dispatch deferred."
+          fi
+      - name: Write acquisition job summary
+        if: ${{ always() }}
+        env:
+          SUMMARY_BASE: ${{ steps.summary_base.outputs.sha }}
+          SUMMARY_STARTED: ${{ steps.summary_base.outputs.started }}
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_PUBLICATION: ${{ steps.retry.outputs.published == 'true' && 'Completato tramite recupero' || steps.checkpoint.outputs.deferred == 'true' && 'Differito' || steps.checkpoint.outcome == 'success' && 'Completato o nessun cambiamento' || 'Non confermato' }}
+        run: |
+          if [ -f scripts/acquisition_job_summary.py ]; then
+            if ! python -m scripts.acquisition_job_summary --job health --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION" --observed-dir "$RUNNER_TEMP/atlas-summary-scan"; then
+              echo "::warning::Detailed job summary unavailable."
+              printf '## Acquisizione Atlas\nEsito: %s\nRiepilogo dettagliato non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            printf '## Acquisizione Atlas\nEsito: %s\nCheckout non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
           fi

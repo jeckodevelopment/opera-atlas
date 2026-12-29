@@ -33,6 +33,11 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+      - name: Record summary baseline
+        id: summary_base
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -47,6 +52,11 @@ jobs:
           python -m scripts.build_verified_catalog --check
       - name: Fetch source-bound national detail evidence using robots policy
         run: python -m scripts.collect_candidate_details --allow-network
+      - name: Retain detail snapshot for job notes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-summary-scan"
+          cp data/candidate-detail-health.json data/candidate-detail-evidence.json data/season-index-candidates.json "$RUNNER_TEMP/atlas-summary-scan/"
       - name: Classify unmatched official work identities for review
         run: python -m scripts.work_identity_review
       - name: Safely checkpoint first-party evidence and diagnostics only
@@ -124,3 +134,19 @@ jobs:
         run: |
           echo "::error::Completed detail observations could not be saved after bounded offline retries; original checkpoint preserved."
           exit 1
+      - name: Write acquisition job summary
+        if: ${{ always() }}
+        env:
+          SUMMARY_BASE: ${{ steps.summary_base.outputs.sha }}
+          SUMMARY_STARTED: ${{ steps.summary_base.outputs.started }}
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_PUBLICATION: ${{ steps.retry.outputs.recovered == 'true' && 'Completato tramite recupero' || steps.checkpoint.outputs.deferred == 'true' && 'Differito' || steps.checkpoint.outcome == 'success' && 'Completato o nessun cambiamento' || 'Non confermato' }}
+        run: |
+          if [ -f scripts/acquisition_job_summary.py ]; then
+            if ! python -m scripts.acquisition_job_summary --job detail --base "$SUMMARY_BASE" --started "$SUMMARY_STARTED" --status "$SUMMARY_STATUS" --publish "$SUMMARY_PUBLICATION" --observed-dir "$RUNNER_TEMP/atlas-summary-scan"; then
+              echo "::warning::Detailed job summary unavailable."
+              printf '## Acquisizione Atlas\nEsito: %s\nRiepilogo dettagliato non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            printf '## Acquisizione Atlas\nEsito: %s\nCheckout non disponibile.\n' "$SUMMARY_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          fi
