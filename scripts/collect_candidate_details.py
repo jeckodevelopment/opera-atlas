@@ -292,8 +292,8 @@ def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->lis
         out=[]
         for title,composer,venue,day,clock in rows:
             work=resolve_work(registry,title,composer)
-            if work is None:return []
-            out.append({"event_title":work["title"],"composer":work["composer"],
+            if work is None and (url==municipal or "/stagione-lirica-2026/" in url):return []
+            out.append({"event_title":work["title"] if work else title,"composer":work["composer"] if work else composer,
                         "venue":venue,"date":day,
                         "starts_at":official_local_time(day,clock)})
         return out
@@ -1249,7 +1249,8 @@ def selected_candidates(candidates:dict,*,today:date|None=None)->list[dict]:
             (url.hostname!=parent.hostname and not municipal_spoleto)
             or not eligible(key,x["official_url"]) or url.port is not None
             or (url.query and key not in {"sassari-de-carolis-opera-2026",
-                                        "sassari-de-carolis-rolling-opera"})
+                                        "sassari-de-carolis-rolling-opera",
+                                        "lecce-politeama-opera-2026"})
             or url.fragment or url.username or url.password):continue
         possible.append(x)
     possible.sort(key=lambda x:x["id"])

@@ -299,6 +299,16 @@
       ]
     },
     {
+      "source_key": "lecce-politeama-opera-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_8.py",
+          "method": "test_lecce_new_repertoire"
+        }
+      ]
+    },
+    {
       "source_key": "lecce-provincia-season-2027",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -367,6 +377,16 @@
       ]
     },
     {
+      "source_key": "martina-valle-itria-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_8.py",
+          "method": "test_martina_new_repertoire"
+        }
+      ]
+    },
+    {
       "source_key": "massimo-season-2026-27",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -417,6 +437,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch_6.py",
           "method": "test_modena_theatre_unknown_credit_and_source_year"
+        }
+      ]
+    },
+    {
+      "source_key": "napoli-san-carlo-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_8.py",
+          "method": "test_napoli_new_repertoire"
         }
       ]
     },
@@ -743,6 +773,16 @@
       ]
     },
     {
+      "source_key": "spoleto-tls-lirica-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_8.py",
+          "method": "test_spoleto_new_repertoire"
+        }
+      ]
+    },
+    {
       "source_key": "taormina-arte-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -799,6 +839,16 @@
         {
           "file": "tests/test_umbria_evergreen.py",
           "method": "test_dynamic_discovery_and_venue_calendar"
+        }
+      ]
+    },
+    {
+      "source_key": "trapani-luglio-musicale-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_8.py",
+          "method": "test_trapani_new_repertoire"
         }
       ]
     },
