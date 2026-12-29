@@ -9,7 +9,7 @@ import hashlib
 from functools import lru_cache
 import json
 import re
-from datetime import datetime,timezone
+from datetime import datetime,timedelta,timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
@@ -2340,12 +2340,16 @@ def source_health_history(current:list[dict],previous:dict,*,checked_at:str):
     return rows
 
 
-def rescan_source_keys(config:dict, previous:dict, baseline:dict)->set[str]|None:
-    """Select changed or unsuccessful indexes after a full scan in this run.
+INDEX_SCAN_MAX_AGE = timedelta(hours=3)
 
-    None means a full scan is needed. A snapshot is only trusted for unchanged
-    approved sources with an identical, freshly verified health observation.
-    An unsuccessful future-season probe still receives its normal retry.
+
+def rescan_source_keys(config:dict, previous:dict, baseline:dict)->set[str]|None:
+    """Select changed or not-yet-attempted indexes after a full scan.
+
+    None means a full scan is needed. An unchanged, actually attempted
+    observation (including an error or unpublished next season) is retained.
+    A transient failure gets its next attempt on the ordinary next cycle,
+    not a second immediate national crawl.
     """
     entries=validate_config(config)
     try:
@@ -2367,6 +2371,10 @@ def rescan_source_keys(config:dict, previous:dict, baseline:dict)->set[str]|None
                 or len(old_health)!=len(health["sources"])
                 or len(current_health)!=len(previous["sources"])):
             return None
+        from opera_atlas.source_failure_history import instant
+        checked_at=instant(health["checked_at"])
+        if checked_at is None:
+            return None
         selected=set()
         for row in entries:
             key=row["key"]
@@ -2377,11 +2385,10 @@ def rescan_source_keys(config:dict, previous:dict, baseline:dict)->set[str]|None
                 if row!=old_config.get(key) or old!=current_health.get(key):
                     return None
                 continue
+            attempted=instant(old.get("last_attempt_at"))
             if (row!=old_config.get(key) or old!=current_health.get(key)
-                    or old.get("status")!="success"
-                    or old.get("current_scan_verified") is not True
-                    or old.get("last_attempt_at")!=health["checked_at"]
-                    or old.get("next_season_status")=="unavailable_or_invalid"):
+                    or attempted is None
+                    or not timedelta(0)<=checked_at-attempted<=INDEX_SCAN_MAX_AGE):
                 selected.add(key)
         return selected
     except (AttributeError, KeyError, TypeError, ValueError):

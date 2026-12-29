@@ -14,12 +14,6 @@ class SourceHealthWorkflowTests(unittest.TestCase):
         workflow=(Path(__file__).resolve().parents[1]/
                   ".github/workflows/refresh-source-health.yml").read_text(encoding="utf-8")
         self.assertIn("if: steps.checkpoint.outputs.deferred == 'true'",workflow)
-        self.assertIn("      - 'opera_atlas/rovigo_opera_parser.py'",workflow)
-        self.assertIn("      - 'opera_atlas/modena_opera_parser.py'",workflow)
-        self.assertIn("      - 'opera_atlas/napoli_san_carlo.py'",workflow)
-        self.assertIn("      - 'opera_atlas/pesaro_rof.py'",workflow)
-        self.assertIn("      - 'opera_atlas/martina_valle_itria.py'",workflow)
-        self.assertIn("      - 'opera_atlas/trapani_luglio_opera.py'",workflow)
         self.assertIn("git reset --hard origin/main",workflow)
         self.assertIn("for attempt in 1 2 3; do",workflow)
         retry=workflow.split("      - name: Replay completed source observations",1)[1]
@@ -33,12 +27,18 @@ class SourceHealthWorkflowTests(unittest.TestCase):
         self.assertIn("Fresh source health could not be persisted",workflow)
         self.assertNotIn("The next independent scheduled scan will recompute it",workflow)
 
-    def test_new_official_candidates_trigger_fast_details_without_waiting_cron(self):
+    def test_new_official_candidates_trigger_one_catalog_with_scan_revision(self):
         root=Path(__file__).resolve().parents[1]
         source=(root/".github/workflows/refresh-source-health.yml").read_text(encoding="utf-8")
         detail=(root/".github/workflows/collect-candidate-details-fast.yml").read_text(encoding="utf-8")
         self.assertIn("types: [new-official-candidates]",detail)
-        self.assertIn("-f event_type=new-official-candidates",source)
+        self.assertIn('event_type:"catalog-refresh-retry"',source)
+        self.assertIn('client_payload:{scan_commit:$sha}',source)
+        self.assertNotIn("-f event_type=new-official-candidates",source)
+        catalog=(root/".github/workflows/refresh-catalog.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.client_payload.scan_commit",catalog)
+        self.assertIn("scripts.reuse_index_checkpoint",catalog)
+        self.assertIn("Acquire pending official detail pages before slow discovery",catalog)
         self.assertIn("newly_actionable(a,b)",source)
         self.assertIn("git show origin/main:data/season-index-candidates.json",source)
         self.assertIn("if: (steps.new_candidates.outputs.new_candidates",source)

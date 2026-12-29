@@ -7,11 +7,11 @@ WORKFLOW=Path(__file__).resolve().parents[1]/".github/workflows/refresh-catalog.
 class EarlyCandidateCheckpointTests(unittest.TestCase):
     def test_national_acquisition_precedes_slow_crawl(self):
         workflow=WORKFLOW.read_text(encoding="utf-8")
-        roma=workflow.index("- name: Reconcile pending Roma official detail pages")
         national=workflow.index("- name: Acquire pending official detail pages before slow discovery")
         checkpoint=workflow.index("- name: Checkpoint national pending-candidate evidence and diagnostics")
         source=workflow.index("- name: Incrementally scan only explicitly approved official pages")
-        self.assertLess(national,roma)
+        self.assertNotIn("--source-key opera-roma-season-2026-27",workflow)
+        self.assertNotIn("--source-key rovigo-sociale-opera-2026-27",workflow)
         self.assertLess(national,checkpoint)
         self.assertLess(checkpoint,source)
         self.assertIn('python -m scripts.collect_candidate_details --allow-network --run-state "$RUNNER_TEMP/atlas-detail-scan.json"\n',workflow[national:checkpoint])

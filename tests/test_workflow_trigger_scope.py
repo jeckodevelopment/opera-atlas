@@ -172,12 +172,21 @@ class TriggerScopeTests(unittest.TestCase):
                             if line.startswith("  ") and not line.startswith("   ")]
                 self.assertEqual(["workflow_dispatch:"], triggers)
 
-    def test_source_health_still_runs_when_scanner_changes(self):
-        patterns = push_paths("refresh-source-health.yml")
+    def test_source_changes_have_one_discovery_workflow_on_push(self):
+        patterns = push_paths("refresh-catalog.yml")
         for path in ("scripts/discover_season_indexes.py",
                      "data/season-index-config.json",
-                     ".github/workflows/refresh-source-health.yml"):
+                     "data/season-lifecycle-policy.json",
+                     "opera_atlas/rovigo_opera_parser.py",
+                     "opera_atlas/modena_opera_parser.py",
+                     "opera_atlas/napoli_san_carlo.py"):
             self.assertTrue(github_path_match(path, patterns), path)
+        source = (ROOT / "refresh-source-health.yml").read_text(encoding="utf-8")
+        trigger = source.split("on:\n", 1)[1].split("permissions:", 1)[0]
+        self.assertIn("workflow_dispatch:", trigger)
+        self.assertIn("schedule:", trigger)
+        self.assertNotIn("push:", trigger)
+        self.assertNotIn("repository_dispatch:", trigger)
 
 
 if __name__ == "__main__":

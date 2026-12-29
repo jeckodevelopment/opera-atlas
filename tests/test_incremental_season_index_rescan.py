@@ -50,7 +50,7 @@ class IncrementalSeasonIndexRescanTests(unittest.TestCase):
                  allow_empty_selection=True)
         fetcher.assert_not_called()
 
-    def test_failures_future_probe_failures_and_changed_url_are_retried(self):
+    def test_failures_and_unpublished_future_are_retained_changed_or_stale_retried(self):
         keys = sorted(self.keys)
         failed, partial, future, stale = keys[:4]
         for health in (self.health, self.baseline["health"]):
@@ -65,7 +65,12 @@ class IncrementalSeasonIndexRescanTests(unittest.TestCase):
         row = next(r for r in self.config["sources"] if r["key"] == changed)
         row["min_links"] += 1
         self.assertEqual(rescan_source_keys(self.config, self.health, self.baseline),
-                         {failed, partial, future, stale, changed})
+                         {stale, changed})
+
+    def test_recent_partial_checkpoint_observations_do_not_cause_a_full_rescan(self):
+        for health in (self.health, self.baseline["health"]):
+            health["sources"][0]["last_attempt_at"]="2026-12-02T17:45:00+00:00"
+        self.assertEqual(rescan_source_keys(self.config,self.health,self.baseline),set())
 
     def test_changed_observation_or_missing_baseline_cannot_be_reused(self):
         key = sorted(self.keys)[0]

@@ -2,38 +2,10 @@ name: Refresh Opera Atlas source health
 run-name: Source health · ${{ github.event_name }} · ${{ github.ref_name }}
 on:
   workflow_dispatch:
-  repository_dispatch:
-    types: [source-health-checkpoint-retry]
   schedule:
-    # Independently refresh diagnostics without waiting for the slower catalog.
+    # Periodic index acquisition. A code/configuration push is covered by
+    # the central catalog run, which also produces source health.
     - cron: '11 */3 * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'data/season-index-config.json'
-      - 'scripts/discover_season_indexes.py'
-      # Changes to shared robots/HTTP policy must recheck all source statuses.
-      - 'opera_atlas/controlled_fetch.py'
-      - 'opera_atlas/santa_cecilia_opera.py'
-      # Source-specific adapters must also retrigger their health scans.
-      - 'opera_atlas/rovigo_opera_parser.py'
-      - 'opera_atlas/modena_opera_parser.py'
-      - 'opera_atlas/napoli_san_carlo.py'
-      - 'opera_atlas/mantova_sociale_opera.py'
-      - 'opera_atlas/cosenza_rendano_opera.py'
-      - 'opera_atlas/cosenza_inprimafila_opera.py'
-      - 'opera_atlas/vicenza_olimpico_opera.py'
-      - 'opera_atlas/voghera_opera.py'
-      - 'opera_atlas/national_rolling_venues.py'
-      - 'opera_atlas/sabbioneta_antica_opera.py'
-      - 'opera_atlas/taormina_multi_source.py'
-      - 'opera_atlas/pesaro_rof.py'
-      - 'opera_atlas/martina_valle_itria.py'
-      - 'opera_atlas/trapani_luglio_opera.py'
-      - 'scripts/source_automation.py'
-      - 'scripts/season_lifecycle_health.py'
-      - 'data/season-lifecycle-policy.json'
-      - '.github/workflows/refresh-source-health.yml'
 permissions:
   contents: write
 concurrency:
@@ -163,12 +135,12 @@ jobs:
           git fetch --quiet origin main
           git show origin/main:data/season-index-candidates.json > /tmp/source-candidates-published.json
           if python -c 'import json,sys; from scripts.source_health_dispatch import newly_actionable; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if newly_actionable(a,b) else 1)' /tmp/source-candidates-before.json /tmp/source-candidates-published.json; then
-            gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=catalog-refresh-retry
-            # The separate fast detail workflow must not wait for its 3-hour
-            # cron after the verified new candidate checkpoint. Its own
-            # concurrency group protects overlapping dispatches.
-            gh api -X POST "repos/${{ github.repository }}/dispatches" \
-              -f event_type=new-official-candidates
+            # One downstream acquisition. It starts with the same published
+            # index observations and already performs a national detail pass.
+            # Do not dispatch a second detail crawler for the same discovery.
+            sha="$(git rev-parse origin/main)"
+            jq -nc --arg sha "$sha" '{event_type:"catalog-refresh-retry",client_payload:{scan_commit:$sha}}' |
+              gh api -X POST "repos/${{ github.repository }}/dispatches" --input -
           else
             echo "New candidates not present on origin/main; catalog dispatch deferred."
           fi

@@ -10,8 +10,8 @@ class BoundedRefreshRetryTests(unittest.TestCase):
         acquisition,recovery=workflow.split("  recover_from_checkpoint:",1)
         self.assertIn("ATLAS_DEFER_REMAINING_CHECKPOINTS: 'true'",acquisition)
         self.assertNotIn("ATLAS_DEFER_REMAINING_CHECKPOINTS",recovery)
-        self.assertEqual(acquisition.count("python -m scripts.safe_push_catalog"),7)
-        self.assertEqual(acquisition.count("git commit -m"),7)
+        self.assertEqual(acquisition.count("python -m scripts.safe_push_catalog"),6)
+        self.assertEqual(acquisition.count("git commit -m"),6)
         self.assertEqual(acquisition.count("git config user.name"),1)
         self.assertIn("scripts.recover_source_evidence export",acquisition)
         self.assertIn("scripts.recover_source_evidence import",recovery)
@@ -22,7 +22,7 @@ class BoundedRefreshRetryTests(unittest.TestCase):
         self.assertEqual(workflow.count("  recover_from_checkpoint:"),1)
         acquisition,recovery=workflow.split("  recover_from_checkpoint:",1)
         for checkpoint in (
-            "early_national_checkpoint","cached_publication","roma_checkpoint",
+            "early_national_checkpoint","cached_publication",
             "early_season_checkpoint","early_verified_publish","source_checkpoint","publish_catalog"):
             self.assertIn("steps."+checkpoint+".outputs.deferred == 'true'",acquisition)
         self.assertIn("needs.update.result == 'failure'",recovery)
