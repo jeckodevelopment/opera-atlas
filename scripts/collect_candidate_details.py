@@ -1711,29 +1711,9 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                         health.append({"candidate_id":item["id"],
                                        "outcome":"verified_other_season","rows":0})
                         continue
-                # First-party official Genova ticket webpage and brochure
-                # agree on six historical Figaro recite. The CMS may insert
-                # variable markup that defeats generic date-card matching.
-                if (item["source_key"]=="carlo-felice-season-2026-27"
-                    and item["official_url"]==
-                    "https://www.carlofelice.it/spettacolo/le-nozze-di-figaro/"):
-                    from opera_atlas.genova_figaro_program import (
-                        verified_calendar,SCHEDULE_URL)
-                    facts=verified_calendar(
-                        source_key=item["source_key"],
-                        source_url=item["official_url"])
-                    retained[item["id"]]={
-                        "candidate_id":item["id"],"source_key":item["source_key"],
-                        "source_url":item["official_url"],
-                        "content_sha256":page.sha256,
-                        "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                        "status":"needs_editorial_review",
-                        "official_schedule_evidence_url":SCHEDULE_URL,
-                        "event_facts":facts}
-                    health.append({"candidate_id":item["id"],
-                                   "outcome":"verified_first_party_season_calendar",
-                                   "rows":len(facts)})
-                    continue
+                # Figaro's 2026 brochure is historical evidence already
+                # retained by the catalogue. A newly fetched URL must use
+                # its current content, even when the theatre reuses the slug.
                 if (item["source_key"]=="parma-opera-2027"
                     and item["official_url"]==
                     "https://teatroregioparma.it/spettacolo/piccolo-orso-e-la-montagna-di-ghiaccio/"):
