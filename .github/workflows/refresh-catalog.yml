@@ -28,6 +28,7 @@ on:
       - '!scripts/audit_public_atlas.py'
       - '!scripts/push_live_publication_audit.py'
       - '!scripts/replay_source_health.py'
+      - '!scripts/replay_detail_checkpoint.py'
       # Static release/media staging never changes verified recite.
       - '!scripts/reviewed_venue_media.py'
       - '!scripts/incremental_atlas_sftp.py'

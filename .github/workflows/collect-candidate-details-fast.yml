@@ -12,14 +12,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/collect-candidate-details-fast.yml'
-      - 'opera_atlas/**'
-      - 'scripts/collect_candidate_details.py'
-      - 'scripts/discover_season_indexes.py'
-      - 'data/season-index-config.json'
+      # Connector/code changes are already covered by the central catalog.
+      # Only independent candidate changes or this workflow itself need this path.
       - 'data/season-index-candidates.json'
-      - 'data/identity-registry.json'
-      - 'tests/test_candidate_detail_evidence.py'
-      - 'tests/test_regional_credited_unknown_work_evidence.py'
 permissions:
   contents: write
 concurrency:
@@ -66,46 +61,55 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "data(sources): independently checkpoint official candidate evidence [skip ci]"
+            git format-patch -1 --stdout > "$RUNNER_TEMP/detail-checkpoint.patch"
+            echo "base=$(git rev-parse HEAD^)" >> "$GITHUB_OUTPUT"
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             python -m scripts.safe_push_catalog
             if grep -q "deferred=false" "$GITHUB_OUTPUT"; then
               echo "published=true" >> "$GITHUB_OUTPUT"
             fi
           fi
-      # A concurrent push must not strand all verified first-party evidence
-      # until the next 3-hour scheduled crawl. Restart on the newest main,
-      # repeat the robots-gated collector, and retry at most twice. Never
-      # cherry-pick or replay stale evidence over newer canonical facts.
-      - name: Reacquire on latest main after concurrent changes
+      # Reconcile the already acquired evidence on latest main, not a second
+      # network crawl. A conflicting row or changed parser is never overwritten.
+      - name: Replay completed detail observations on latest main
         if: steps.checkpoint.outputs.deferred == 'true'
         id: retry
+        env:
+          CHECKPOINT_BASE: ${{ steps.checkpoint.outputs.base }}
+          CHECKPOINT_COMMIT: ${{ steps.checkpoint.outputs.commit }}
         run: |
           echo "published=false" >> "$GITHUB_OUTPUT"
-          for attempt in 1 2; do
-            echo "Reacquiring national detail evidence on latest main (attempt $attempt/2)"
-            git fetch origin main
+          echo "recovered=false" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
             git reset --hard origin/main
-            # Canonical facts can advance before the cached public export on main.
-          # Regenerate the local derived snapshot before validating it;
-          # this evidence workflow never stages or publishes site/performances.
-          python -m scripts.build_verified_catalog
-          python -m scripts.build_verified_catalog --check
-            python -m scripts.collect_candidate_details --allow-network
+            python -m scripts.replay_detail_checkpoint --base "$CHECKPOINT_BASE" --checkpoint "$CHECKPOINT_COMMIT"
             python -m scripts.work_identity_review
             git add data/candidate-detail-evidence.json data/candidate-detail-health.json public/catalog/candidate-detail-evidence.json public/catalog/work-identity-review.json
             if git diff --cached --quiet; then
-              echo "Official evidence already matches the latest main."
+              echo "Latest main already contains all compatible evidence."
+              echo "recovered=true" >> "$GITHUB_OUTPUT"
               break
             fi
-            git commit -m "data(sources): recover verified national detail checkpoint [skip ci]"
+            git commit -m "data(sources): replay completed national detail checkpoint [skip ci]"
             push_report="$(mktemp)"
             GITHUB_OUTPUT="$push_report" python -m scripts.safe_push_catalog
-            if grep -q "deferred=false" "$push_report"; then
+            if grep -q '^deferred=false$' "$push_report"; then
               echo "published=true" >> "$GITHUB_OUTPUT"
+              echo "recovered=true" >> "$GITHUB_OUTPUT"
               rm -f "$push_report"
               break
             fi
             rm -f "$push_report"
           done
+      - name: Preserve original observations after concurrent changes
+        if: always() && (steps.checkpoint.outcome == 'failure' || steps.checkpoint.outputs.deferred == 'true')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: national-detail-checkpoint
+          path: ${{ runner.temp }}/detail-checkpoint.patch
+          retention-days: 30
+          if-no-files-found: warn
       # The publisher is intentionally separate: first persist verified
       # evidence, then promote it with the same centralized work/venue/time
       # gates. Commits marked skip-ci cannot reliably trigger push workflows.
@@ -116,7 +120,7 @@ jobs:
         run: |
           gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=cached-catalog-retry
       - name: Report remaining source checkpoint contention
-        if: steps.checkpoint.outputs.deferred == 'true' && steps.retry.outputs.published != 'true'
+        if: steps.checkpoint.outputs.deferred == 'true' && steps.retry.outputs.recovered != 'true'
         run: |
-          echo "::error::Two fresh scans could not publish due to concurrent source changes. No stale evidence was replayed; scheduled scan will retry."
+          echo "::error::Completed detail observations could not be saved after bounded offline retries; original checkpoint preserved."
           exit 1

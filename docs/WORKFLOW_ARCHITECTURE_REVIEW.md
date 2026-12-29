@@ -137,6 +137,21 @@ specifici. Preservati checkpoint nazionali e regole di corroborazione.
 Le verifiche speciali ancora presenti per Napoli, Firenze e migrazioni
 editoriali richiedono ulteriore consolidamento nel contratto F2.
 
+## Recupero dei dettagli senza nuova scansione
+
+Anche il raccoglitore indipendente dei dettagli conserva le osservazioni
+ufficiali al termine del primo ciclo. I run 52631137820 e 52631709748
+avevano ripetuto due volte la scansione senza riuscire a scrivere su main:
+un problema di contesa, non di raggiungibilità dei teatri. Ora si
+riutilizzano le evidenze già ottenute, importando solo righe compatibili
+con le identità e le decisioni correnti. Una diagnostica nazionale più
+recente non viene sovrascritta; le osservazioni in conflitto restano
+nell'artifact del checkpoint per 30 giorni. I retry Git non eseguono
+richieste web. Il ciclo breve rimane periodico/manuale e per nuove
+candidate indipendenti; le modifiche a parser o configurazione attivano
+il solo catalogo centrale. Il coordinamento di tutti gli scrittori resta
+un lotto successivo del contratto F2.
+
 ## Errori isolati per connettore
 
 Il ciclo nazionale ora chiama una singola unità di scansione per fonte con
