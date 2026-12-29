@@ -34,8 +34,9 @@ class FestivalVerdiRollingTests(unittest.TestCase):
             "https://teatroregioparma.it/spettacolo/aroldo/",
             "https://teatroregioparma.it/spettacolo/la-traviata/",
             "https://teatroregioparma.it/spettacolo/stiffelio/",
+            "https://teatroregioparma.it/spettacolo/nabucco-canto-del-mondo-mutilato/",
         ]
-        self.assertEqual(extract_index(HTML, url=INDEX, min_links=3), expected)
+        self.assertEqual(extract_index(HTML, url=INDEX, min_links=3), sorted(expected))
         from opera_atlas.festival_verdi_future import FARNESE_ARCHIVE
         self.assertEqual(extract("festival-verdi-rolling", INDEX, HTML, 3),
                          sorted(expected + [FARNESE_ARCHIVE]))

@@ -65,13 +65,12 @@ class _EditionLinks(HTMLParser):
         self.anchor = None
         self.parts = []
         self.links = []
-        self.done = False
 
     def handle_starttag(self, tag, attrs):
         if tag == "h1":
             self.heading = True
             self.heading_parts = []
-        elif tag == "a" and self.in_programme and not self.done:
+        elif tag == "a" and self.in_programme:
             self.anchor = dict(attrs).get("href")
             self.parts = []
 
@@ -88,9 +87,7 @@ class _EditionLinks(HTMLParser):
             self.heading = False
         elif tag == "a" and self.anchor is not None:
             label = " ".join(" ".join(self.parts).split())
-            if re.search(r"(?i)\bGALA\s+VERDIANO\b", label):
-                self.done = True
-            elif (label and len(label) <= 90 and not NON_OPERA.search(label)
+            if (label and len(label) <= 90 and not NON_OPERA.search(label)
                   and label.casefold() not in {"info", "scopri", "ticket", "biglietti"}):
                 self.links.append((self.anchor, label))
             self.anchor = None
@@ -118,7 +115,7 @@ def extract_index(html: str, *, url: str, min_links: int) -> list[str]:
 
 
 def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict]:
-    """Require official title, Verdi composer, exact venue, and timed dates.
+    """Require official title, credited composer, exact venue, and timed dates.
 
     Unknown operas are left for normal authority review rather than invented.
     """
@@ -135,15 +132,22 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
         raise ValueError("nonopera or unverified festival detail")
     text = clean(html)
     first = text[:1900]
-    if not re.search(r"(?i)\bGiuseppe Verdi\b", first):
-        raise ValueError("composer not verified on official page")
     if not re.search(rf"\b{year}\b", first):
         raise ValueError("festival detail year not confirmed")
     from opera_atlas.credited_work import identity
-    title,composer = identity(title, "Giuseppe Verdi", registry)
-    section = text.split("Musica Giuseppe Verdi", 1)
-    if len(section) != 2:
-        raise ValueError("Festival Verdi official composer credit absent")
+    primary = first.split("Ticket a partire", 1)[0]
+    # The official production block explicitly prints the music credit,
+    # followed by its genre. Do not infer the author from festival branding.
+    labels = list(re.finditer(r"(?i)\bMusica\s+", primary))
+    credits = list(re.finditer(
+        r"(?i)\bMusica\s+([A-ZÀ-Ž][\w'’.-]+(?:\s+[A-ZÀ-Ž][\w'’.-]+){1,5}?)"
+        r"\s+(?=(?:opera(?:\s+lirica)?|melodramma|dramma\s+(?:per\s+musica|lirico|tragico|in\s+\w+\s+atti)|"
+        r"tragedia\s+lirica|commedia\s+lirica)\b)", primary))
+    if len(labels) != 1 or len(credits) != 1:
+        raise ValueError("Festival Verdi composer and opera genre absent or ambiguous")
+    credit = credits[0][1]
+    section = (text[:credits[0].end()], text[credits[0].end():])
+    title,composer = identity(title, credit, registry)
     venue_hits = set(re.findall(r"\bTeatro (?:Regio di Parma|Farnese|Giuseppe Verdi(?: di Busseto)?)\b",
                                section[1].split("Ticket a partire", 1)[0]))
     if len(venue_hits) != 1:
@@ -153,7 +157,7 @@ def parse_detail(html: str, *, url: str, year: int, registry: dict) -> list[dict
     dates = parse_national_showtimes(
         html, source_key="parma-opera-2027", url=url,
         title=title,
-        composer="Giuseppe Verdi")
+        composer=credit)
     # Reject cancelled/under-30 cards through existing strict showtime parser.
     if not dates or any(not day.startswith(str(year)) for day, _ in dates):
         raise ValueError("no verified Festival Verdi showtimes for edition")

@@ -221,6 +221,16 @@
       ]
     },
     {
+      "source_key": "festival-verdi-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_final.py",
+          "method": "test_festival_verdi_unknown_work_in_verified_future_edition"
+        }
+      ]
+    },
+    {
       "source_key": "fidenza-magnani-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -359,6 +369,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch_4.py",
           "method": "test_macerata_future_edition_new_title_author"
+        }
+      ]
+    },
+    {
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_final.py",
+          "method": "test_maggio_unknown_work_calendar_and_detail"
         }
       ]
     },
