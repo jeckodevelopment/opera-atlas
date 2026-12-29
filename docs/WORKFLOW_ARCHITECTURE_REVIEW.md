@@ -101,6 +101,19 @@ straordinaria scrive automaticamente sul main per una modifica al parser.
   Roma e Firenze. I loro controlli non vanno persi: vanno estratti
   nell'orchestrazione per capacità/adapter prevista dal contratto F2.
 
+## Recupero del checkpoint fonti senza rete
+
+In caso di aggiornamento concorrente, la scansione già conclusa è
+reintegrata sul nuovo main per identità di candidato e timestamp di fonte.
+Le decisioni editoriali concorrenti e gli esiti più recenti prevalgono;
+una nuova osservazione non sovrascrive una precedente già catalogata. I
+feed diagnostici sono rigenerati offline e verificati. Se cambia il codice
+o la configurazione delle fonti non si rigiocano osservazioni incompatibili:
+il risultato originale resta in un artifact di recupero per 30 giorni e il
+job segnala il problema. Nessun nuovo crawl nazionale per il solo conflitto
+Git, né incremento dei timeout. Questo è il primo passo di #738, non ancora
+la condivisione del ciclo di acquisizione fra tutti i workflow.
+
 ## Lotti successivi
 
 1. Separare i job straordinari e gli audit storici dal ciclo ordinario;

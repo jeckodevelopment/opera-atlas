@@ -10,7 +10,7 @@ def row(key, url, status="needs_review", **extra):
     return {"source_key": key, "official_url": url, "status": status, **extra}
 
 class SourceHealthWorkflowTests(unittest.TestCase):
-    def test_deferred_checkpoint_is_reacquired_from_latest_main(self):
+    def test_deferred_checkpoint_is_replayed_without_rescanning_latest_main(self):
         workflow=(Path(__file__).resolve().parents[1]/
                   ".github/workflows/refresh-source-health.yml").read_text(encoding="utf-8")
         self.assertIn("if: steps.checkpoint.outputs.deferred == 'true'",workflow)
@@ -21,7 +21,10 @@ class SourceHealthWorkflowTests(unittest.TestCase):
         self.assertIn("      - 'opera_atlas/martina_valle_itria.py'",workflow)
         self.assertIn("      - 'opera_atlas/trapani_luglio_opera.py'",workflow)
         self.assertIn("git reset --hard origin/main",workflow)
-        self.assertIn("for attempt in 1 2; do",workflow)
+        self.assertIn("for attempt in 1 2 3; do",workflow)
+        retry=workflow.split("      - name: Replay completed source observations",1)[1]
+        self.assertIn("scripts.replay_source_health",retry)
+        self.assertNotIn("--allow-network",retry)
         self.assertIn("python -m scripts.discover_season_indexes --allow-network",workflow)
         self.assertIn("python -m scripts.source_automation --check",workflow)
         self.assertIn("python -m scripts.safe_push_catalog",workflow)
@@ -43,15 +46,14 @@ class SourceHealthWorkflowTests(unittest.TestCase):
         self.assertIn("python -m scripts.collect_candidate_details --allow-network",detail)
         self.assertIn("-f event_type=cached-catalog-retry",detail)
 
-    def test_one_clean_follow_up_scan_queued_after_exhausted_checkpoint(self):
+    def test_failed_write_preserves_real_checkpoint_no_new_scan(self):
         workflow=(Path(__file__).resolve().parents[1]/
                   ".github/workflows/refresh-source-health.yml").read_text(encoding="utf-8")
-        self.assertIn("types: [source-health-checkpoint-retry]",workflow)
-        self.assertIn("Queue one clean source-health scan after checkpoint contention",workflow)
-        self.assertIn("github.event_name != 'repository_dispatch'",workflow)
-        self.assertIn("-f event_type=source-health-checkpoint-retry",workflow)
-        self.assertIn("git reset --hard origin/main",workflow)
-        self.assertIn("exit 1",workflow)  # Failed save remains visible in first run.
+        self.assertIn("git format-patch -1",workflow)
+        self.assertIn("Preserve completed scan if source checkpoint cannot be saved",workflow)
+        self.assertIn("retention-days: 30",workflow)
+        self.assertNotIn("-f event_type=source-health-checkpoint-retry",workflow)
+        self.assertIn("exit 1",workflow)
 
 class DispatchTests(unittest.TestCase):
     def test_new_candidate_wakes_catalog(self):

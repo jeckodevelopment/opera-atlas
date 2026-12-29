@@ -88,27 +88,27 @@ jobs:
             echo "No changes to source health or candidate links."
           else
             git commit -m "data(sources): refresh official source health [skip ci]"
+            git format-patch -1 --stdout > "$RUNNER_TEMP/source-health-checkpoint.patch"
+            echo "base=$(git rev-parse HEAD^)" >> "$GITHUB_OUTPUT"
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             python -m scripts.safe_push_catalog --source-health
           fi
-      - name: Rescan on latest main if checkpoint was deferred
+      - name: Replay completed source observations on latest main
         id: retry
         if: steps.checkpoint.outputs.deferred == 'true'
+        env:
+          CHECKPOINT_BASE: ${{ steps.checkpoint.outputs.base }}
+          CHECKPOINT_COMMIT: ${{ steps.checkpoint.outputs.commit }}
         run: |
           echo "published=false" >> "$GITHUB_OUTPUT"
           echo "new_candidates=false" >> "$GITHUB_OUTPUT"
-          # Another source-health writer may already have published a newer
-          # scan. Avoid repeating a multi-minute national crawl in that case.
-          git fetch --quiet origin main
-          if python -m scripts.source_health_superseded HEAD^ HEAD origin/main; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::A newer source scan is already published on main."
-            exit 0
-          fi
-          for attempt in 1 2; do
+          # The network scan ran once. Rebuild only the diagnostic and
+          # review registries from those observations on the current main.
+          for attempt in 1 2 3; do
             git fetch --quiet origin main
             git reset --hard origin/main
             git show HEAD:data/season-index-candidates.json > /tmp/source-candidates-retry-before.json
-            python -m scripts.discover_season_indexes --allow-network
+            python -m scripts.replay_source_health --base "$CHECKPOINT_BASE" --checkpoint "$CHECKPOINT_COMMIT"
             python -m scripts.source_automation
             python -m scripts.source_automation --check
             python -m scripts.season_lifecycle_health
@@ -126,7 +126,7 @@ jobs:
               echo "published=true" >> "$GITHUB_OUTPUT"
               break
             fi
-            git commit -m "data(sources): retry source health on latest main [skip ci]"
+            git commit -m "data(sources): replay completed source health on latest main [skip ci]"
             GITHUB_OUTPUT=/tmp/source-health-retry-push python -m scripts.safe_push_catalog --source-health
             if grep -q '^deferred=false$' /tmp/source-health-retry-push; then
               echo "published=true" >> "$GITHUB_OUTPUT"
@@ -135,24 +135,22 @@ jobs:
               fi
               break
             fi
-            echo "::warning::Concurrent main update during source-health retry $attempt."
+            echo "::warning::Concurrent main update during offline source-health replay $attempt."
           done
-      # A failed save must not drop a scan silently or require a human rerun.
-      # Dispatch at most one additional fresh run after contention; the retry
-      # starts from latest main, never from the discarded local commit.
-      - name: Queue one clean source-health scan after checkpoint contention
-        if: steps.retry.outcome == 'success' && steps.retry.outputs.published != 'true' && github.event_name != 'repository_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "::warning::Source checkpoint still deferred; dispatching one clean follow-up scan."
-          gh api -X POST "repos/${{ github.repository }}/dispatches" \
-            -f event_type=source-health-checkpoint-retry
+
+      - name: Preserve completed scan if source checkpoint cannot be saved
+        if: always() && (steps.checkpoint.outcome == 'failure' || (steps.checkpoint.outputs.deferred == 'true' && steps.retry.outputs.published != 'true'))
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-health-checkpoint
+          path: ${{ runner.temp }}/source-health-checkpoint.patch
+          retention-days: 30
+          if-no-files-found: warn
 
       - name: Fail if fresh source health could not be persisted
         if: steps.retry.outcome == 'success' && steps.retry.outputs.published != 'true'
         run: |
-          echo "::error::Fresh source health could not be persisted after bounded retries."
+          echo "::error::Fresh source health could not be persisted after bounded offline retries."
           exit 1
       - name: Trigger central catalog acquisition for newly discovered candidates
         if: (steps.new_candidates.outputs.new_candidates == 'true' && steps.checkpoint.outputs.deferred != 'true') || (steps.retry.outputs.published == 'true' && steps.retry.outputs.new_candidates == 'true')

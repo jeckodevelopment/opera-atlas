@@ -36,6 +36,7 @@ SOURCE_HEALTH_OUTPUTS=(
 SOURCE_HEALTH_INPUT_PREFIXES=(
     "data/season-index-config.json",
     "data/season-lifecycle-policy.json",
+    "data/evergreen-reusability-audit.json",
     "data/daily-source-config.json",
     "data/venue-directory.json",
     "scripts/",
@@ -43,8 +44,18 @@ SOURCE_HEALTH_INPUT_PREFIXES=(
     ".github/workflows/refresh-source-health.yml",
 )
 
+# These inputs can change without invalidating the HTTP observations, but
+# require rebuilding the diagnostic feed on current main before publication.
+SOURCE_HEALTH_DIAGNOSTIC_DEPENDENCIES=(
+    "data/catalog-source-health.json", "data/san-carlo-secondary-health.json",
+    "data/san-carlo-canonical-review-health.json", "data/candidate-detail-evidence.json",
+    "site/performances.json", "data/season-rollover-health.json",
+    "data/season-successor-coverage.json",
+)
+
 def source_health_conflicting(paths:list[str])->bool:
     return any(path in SOURCE_HEALTH_OUTPUTS or
+               path in SOURCE_HEALTH_DIAGNOSTIC_DEPENDENCIES or
                path.startswith(SOURCE_HEALTH_INPUT_PREFIXES)
                for path in paths)
 
