@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T22:09:28+00:00",
+  "checked_at": "2026-12-29T23:16:35+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
@@ -83,6 +83,13 @@
       "work_id": "oa-w-000011",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/turandot/"
+    },
+    {
+      "candidate_id": "oa-index-00fd4568b75419931d3f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000020",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/jenufa/"
     },
     {
       "candidate_id": "oa-index-0215b13de4c993b44706",
@@ -302,6 +309,13 @@
       "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/"
     },
     {
+      "candidate_id": "oa-index-1dd9077810d9ce469479",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000022",
+      "source_key": "macerata-festival-rolling",
+      "official_url": "https://www.sferisterio.it/macerata-opera-festival/tosca"
+    },
+    {
       "candidate_id": "oa-index-1dd93cb76e66a1b616a1",
       "status": "already_catalogued",
       "work_id": "oa-w-000149",
@@ -342,6 +356,13 @@
       "work_id": "oa-w-000155",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+    },
+    {
+      "candidate_id": "oa-index-1f817da68afcc6051a41",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000014",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html"
     },
     {
       "candidate_id": "oa-index-1faca6ee4cc8b6487c57",
@@ -468,6 +489,13 @@
       "work_id": "oa-w-000095",
       "source_key": "modena-teatro-opera-2026-27",
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/salvatore-passantino-lesecuzione/"
+    },
+    {
+      "candidate_id": "oa-index-35956c9e9090677cd162",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/nabucco/"
     },
     {
       "candidate_id": "oa-index-38153086f06a94fc3f99",
@@ -1051,6 +1079,13 @@
       "official_url": "https://www.teatromassimo.it/event/ernani-2/"
     },
     {
+      "candidate_id": "oa-index-8a51c604b7a46591c677",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000064",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/biglietteria/"
+    },
+    {
       "candidate_id": "oa-index-8aa427dd9ba609755fb6",
       "status": "already_catalogued",
       "work_id": "oa-w-000066",
@@ -1413,6 +1448,13 @@
       "work_id": "oa-w-000038",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/il-barbiere-di-siviglia-rossini/"
+    },
+    {
+      "candidate_id": "oa-index-b0533f3e143694200e0b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000018",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/macbeth/"
     },
     {
       "candidate_id": "oa-index-b1c24780a29d634e5fa4",
