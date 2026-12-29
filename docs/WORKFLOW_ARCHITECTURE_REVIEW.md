@@ -116,6 +116,18 @@ job segnala il problema. Nessun nuovo crawl nazionale per il solo conflitto
 Git, né incremento dei timeout. Questo è il primo passo di #738, non ancora
 la condivisione del ciclo di acquisizione fra tutti i workflow.
 
+Anche il recupero del catalogo completo trasferisce il checkpoint
+health degli indici insieme alle candidate e alle evidenze, anche se
+non ci sono nuove candidate. Le osservazioni più recenti di main
+prevalgono; le osservazioni compatibili delle altre fonti sono
+ripristinate senza rete. Nessun aggiornamento dello stato health viene
+inventato quando il parser o il perimetro autorizzato sono cambiati.
+I soli wrapper operativi (report, replay e capacità supplementari)
+sono esplicitamente distinti dal codice di parsing degli indici: una
+loro modifica non rende obsolete le osservazioni effettive.
+Questo corregge i recuperi riusciti che altrimenti lasciavano il feed
+health fermo al checkpoint precedente (es. 52631709758 e 52634976604).
+
 ## Un solo passaggio sugli indici per una scoperta
 
 Quando la scansione periodica trova nuove candidate, avvia soltanto il

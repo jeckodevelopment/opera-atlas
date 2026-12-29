@@ -1,6 +1,6 @@
 """Transfer committed review evidence between runners without replaying stale canon.
 
-Only the two review registries are transferred. Merge row-wise against the
+Transfer review registries and completed season health, not canonical IDs. Merge row-wise against the
 original base, keeping upstream edits and withholding conflicts. Changes to
 scanner code or the relevant source policy require fresh review. The handoff
 artifact remains available even when automatic import is unsafe.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from scripts.daily_ingest import _write_atomic
 from scripts.discover_season_indexes import (
-    CONFIG, OUTPUT as INDEX, PUBLIC as INDEX_PUBLIC,
+    CONFIG, HEALTH, OUTPUT as INDEX, PUBLIC as INDEX_PUBLIC,
     validate_config, eligible, classify, reviewed_source_urls,
 )
 from scripts.collect_candidate_details import OUTPUT as EVIDENCE, PUBLIC as EVIDENCE_PUBLIC
@@ -59,7 +59,12 @@ def export(base, path):
             "config":read_at(head,CONFIG),"changes":{}}
     for field,key,local,_ in REGISTRIES:
         bundle["changes"][field]=delta(read_at(base,local),read_at(head,local),field,key)
-    ready=any(bundle["changes"].values())
+    # Include the committed diagnostic snapshot even when no new candidate
+    # or detail rows exist. A conflict at publication must not lose a real scan.
+    before_health, observed_health = read_at(base, HEALTH), read_at(head, HEALTH)
+    if before_health != observed_health:
+        bundle["season_health"] = observed_health
+    ready=any(bundle["changes"].values()) or "season_health" in bundle
     if ready:
         _write_atomic(path,bundle)
     output=os.environ.get("GITHUB_OUTPUT")
@@ -67,7 +72,8 @@ def export(base, path):
         with open(output,"a",encoding="utf-8") as stream:
             stream.write(f"ready={str(ready).lower()}\n")
     print(json.dumps({"handoff_ready":ready,
-                      "changes":{k:len(v) for k,v in bundle["changes"].items()}}))
+                      "changes":{k:len(v) for k,v in bundle["changes"].items()},
+                      "has_season_health":"season_health" in bundle}))
 
 
 def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
@@ -126,6 +132,30 @@ def recover(bundle, config, candidates, evidence, *, reviewed, compatible=True):
             {"schema_version":1,"evidence":[e[k] for k in sorted(e)]},report)
 
 
+def recover_health(bundle, config, current_health, candidates, *, reviewed, changed):
+    """Reuse the completed source observations without replaying candidate edits.
+
+    Old handoff artifacts without health remain supported. An incompatible
+    scanner/configuration leaves the current diagnostic snapshot untouched.
+    """
+    from scripts.replay_source_health import compatible_inputs, replay
+    observed = bundle.get("season_health")
+    if observed is None:
+        return current_health, {"source_observations_replayed": 0}
+    if config != bundle["config"] or not compatible_inputs(changed):
+        return current_health, {"source_observations_replayed": 0,
+                                "season_health_withheld": "source_input_changed"}
+    try:
+        # Candidate recovery has already resolved row conflicts; do not run
+        # its edits a second time. Recompute pending counts from latest state.
+        health, _, report = replay(config, current_health, observed,
+                                   candidates, candidates, candidates, reviewed=reviewed)
+    except ValueError:
+        return current_health, {"source_observations_replayed": 0,
+                                "season_health_withheld": "invalid_or_incomplete_health"}
+    return health, {"source_observations_replayed": report["source_observations_replayed"]}
+
+
 def import_handoff(path):
     bundle=json.loads(path.read_text(encoding="utf-8"))
     # Compare against the actual acquisition code, not just its start date.
@@ -138,20 +168,29 @@ def import_handoff(path):
     # The local acquisition head may not exist on the new runner; compare
     # the original checkout revision (known on main) with current code.
     git(ROOT,"fetch","--no-tags","origin",base)
-    changed=git(ROOT,"diff","--name-only",base,"HEAD","--",
-                "scripts/","opera_atlas/","data/reviewed-performance-decisions.json",
-                "data/rovigo-reviewed-additional-productions.json",
-                "data/corroborated-performance-config.json").stdout.strip()
+    changed=git(ROOT,"diff","--name-only",base,"HEAD").stdout.splitlines()
+    evidence_code_changed = any(p.startswith(("scripts/","opera_atlas/")) or p in (
+        "data/reviewed-performance-decisions.json", "data/rovigo-reviewed-additional-productions.json",
+        "data/corroborated-performance-config.json") for p in changed)
     def read(p):
         return json.loads(p.read_text(encoding="utf-8"))
-    candidates,evidence,report=recover(bundle,read(CONFIG),read(INDEX),read(EVIDENCE),
-                                      reviewed=reviewed_source_urls(),compatible=not changed)
+    config, reviewed = read(CONFIG), reviewed_source_urls()
+    candidates,evidence,report=recover(bundle,config,read(INDEX),read(EVIDENCE),
+                                      reviewed=reviewed,compatible=not evidence_code_changed)
     if report["imported_candidates"]:
         _write_atomic(INDEX,candidates)
         _write_atomic(INDEX_PUBLIC,candidates)
     if report["imported_evidence"]:
         _write_atomic(EVIDENCE,evidence)
         _write_atomic(EVIDENCE_PUBLIC,evidence)
+    current_health = read(HEALTH)
+    health, health_report = recover_health(bundle, config, current_health, candidates,
+                                           reviewed=reviewed, changed=changed)
+    if health != current_health:
+        _write_atomic(HEALTH, health)
+    report.update(health_report)
+    if report.get("season_health_withheld"):
+        print("::warning::Completed season health not replayed; original handoff artifact retained.")
     if report["withheld"]:
         print("::warning::Some deferred observations need review; original handoff artifact retained.")
     print(json.dumps(report))

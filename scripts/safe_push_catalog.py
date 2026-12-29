@@ -53,10 +53,28 @@ SOURCE_HEALTH_DIAGNOSTIC_DEPENDENCIES=(
     "data/season-successor-coverage.json",
 )
 
+# These orchestration/report/recovery wrappers never fetch or interpret
+# season-index pages. Explicit exclusions only; unknown code is conservative.
+SOURCE_HEALTH_NON_SCANNER_FILES = frozenset({
+    "scripts/acquisition_job_summary.py",
+    "scripts/run_supplemental_connectors.py",
+    "scripts/reviewed_migrations.py",
+    "scripts/replay_source_health.py",
+    "scripts/replay_detail_checkpoint.py",
+    "scripts/recover_source_evidence.py",
+    "scripts/safe_push_catalog.py",
+})
+SOURCE_HEALTH_NON_SCANNER_PREFIXES = ("opera_atlas/supplemental/",)
+
+def source_health_input(path: str) -> bool:
+    return (path.startswith(SOURCE_HEALTH_INPUT_PREFIXES)
+            and path not in SOURCE_HEALTH_NON_SCANNER_FILES
+            and not path.startswith(SOURCE_HEALTH_NON_SCANNER_PREFIXES))
+
 def source_health_conflicting(paths:list[str])->bool:
     return any(path in SOURCE_HEALTH_OUTPUTS or
                path in SOURCE_HEALTH_DIAGNOSTIC_DEPENDENCIES or
-               path.startswith(SOURCE_HEALTH_INPUT_PREFIXES)
+               source_health_input(path)
                for path in paths)
 
 def git(repo:Path,*args:str,check:bool=True)->subprocess.CompletedProcess:

@@ -93,6 +93,10 @@ class SourceHealthReplayTests(unittest.TestCase):
         self.assertFalse(replay.compatible_inputs(["data/season-index-config.json"]))
         self.assertFalse(replay.compatible_inputs(["data/evergreen-reusability-audit.json"]))
         self.assertTrue(replay.compatible_inputs(["data/candidate-detail-evidence.json"]))
+        for unrelated in ("scripts/acquisition_job_summary.py","scripts/run_supplemental_connectors.py",
+                          "scripts/reviewed_migrations.py","opera_atlas/supplemental/napoli.py"):
+            self.assertTrue(replay.compatible_inputs([unrelated]),unrelated)
+        self.assertFalse(replay.compatible_inputs(["opera_atlas/napoli_san_carlo.py"]))
         wrong=self.health(self.t1);wrong["sources"].pop()
         with self.assertRaises(ValueError):
             replay.replay(self.config,self.health(self.t0),wrong,self.candidates(),
