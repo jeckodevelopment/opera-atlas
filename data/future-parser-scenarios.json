@@ -13,6 +13,16 @@
       ]
     },
     {
+      "source_key": "arena-festival-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_arena_unknown_work_has_first_party_credit_venue_and_dates"
+        }
+      ]
+    },
+    {
       "source_key": "arezzo-camu-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -59,6 +69,26 @@
         {
           "file": "tests/test_explicit_future_season_details.py",
           "method": "test_explicit_2028_recitals_reach_editorial_review"
+        }
+      ]
+    },
+    {
+      "source_key": "bologna-comunale-opera-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_bologna_current_and_future_calendar_both_accept_unknown_repertoire"
+        }
+      ]
+    },
+    {
+      "source_key": "bologna-comunale-opera-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_bologna_current_and_future_calendar_both_accept_unknown_repertoire"
         }
       ]
     },
@@ -149,6 +179,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch_5.py",
           "method": "test_citta_sant_angelo_new_season_card"
+        }
+      ]
+    },
+    {
+      "source_key": "donizetti-opera-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_donizetti_future_edition_not_limited_to_old_slugs"
         }
       ]
     },
@@ -311,6 +351,16 @@
       ]
     },
     {
+      "source_key": "massimo-season-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_palermo_unknown_work_and_next_season"
+        }
+      ]
+    },
+    {
       "source_key": "matera-guerrieri-rolling-opera",
       "scope": "repertoire_and_dates",
       "tests": [
@@ -345,6 +395,16 @@
       ]
     },
     {
+      "source_key": "modena-teatro-opera-2026-27",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_modena_theatre_unknown_credit_and_source_year"
+        }
+      ]
+    },
+    {
       "source_key": "opera-lombardia-calendar-2026-27",
       "scope": "date_only_review",
       "tests": [
@@ -371,6 +431,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch_4.py",
           "method": "test_four_municipal_season_routes_new_repertoire"
+        }
+      ]
+    },
+    {
+      "source_key": "parma-opera-2027",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_parma_new_work_and_dated_ticket"
         }
       ]
     },
@@ -689,6 +759,16 @@
         {
           "file": "tests/test_future_rolling_repertoire_batch_5.py",
           "method": "test_pinerolo_taranto_unknown_title_credit_without_registry"
+        }
+      ]
+    },
+    {
+      "source_key": "teatro-grande-opera-2026",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_6.py",
+          "method": "test_brescia_unknown_title_credit_and_future_tickets"
         }
       ]
     },

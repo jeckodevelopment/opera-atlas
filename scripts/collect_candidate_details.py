@@ -1126,12 +1126,61 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
         return [{"event_title":title,"composer":composer,"venue":venue,
                  "date":day,"starts_at":official_local_time(day,hour)}
                 for day,hour in dates]
-    if source_key in ("donizetti-opera-2026","donizetti-opera-2027","donizetti-opera-2027"):
+    if source_key in ("donizetti-opera-2026","donizetti-opera-2027"):
         from opera_atlas.donizetti_credited_detail import parse_credited_detail
-        title,composer,venue,recite=parse_credited_detail(html,url=url)
+        title,composer,venue,recite=parse_credited_detail(html,url=url,source_key=source_key)
         return [{"event_title":title,"composer":composer,"venue":venue,
                  "date":day,"starts_at":official_local_time(day,clock)}
                 for day,clock in recite]
+    if source_key=="arena-festival-2027":
+        # Unknown Arena works need first-party title, genre, music credit
+        # and venue, not a match to a previously catalogued URL slug.
+        import re
+        from opera_atlas.national_detail_parser import clean
+        from opera_atlas.credited_work import name_after,identity
+        from opera_atlas.donizetti_credited_detail import BlockLines
+        from scripts.discover_season_indexes import eligible
+        target=urlsplit(url)
+        if (target.scheme!="https" or target.hostname!="www.arena.it"
+                or target.username or target.password or target.port is not None
+                or target.query or target.fragment or not eligible(source_key,url)):
+            raise ValueError("unapproved Arena detail")
+        heading=FirstHeading()
+        heading.feed(html)
+        title=heading.first
+        if not title:
+            raise ValueError("missing Arena production heading")
+        visible=clean(html)
+        before=visible.split("Prossimi spettacoli",1)[0]
+        offset=before.find(title)
+        if offset<0:
+            raise ValueError("Arena production heading missing from primary section")
+        primary=before[offset+len(title):]
+        if (not re.search(r"(?i)\b(?:opera lirica|opera in \w+ atti|melodramma|dramma lirico|opera)\b",primary)
+                or re.search(r"(?i)\b(?:balletto|concerto|musical|gala|riduzione|scuole)\b",primary)
+                or "Arena di Verona" not in primary):
+            raise ValueError("unverified Arena opera genre or venue")
+        blocks=BlockLines()
+        blocks.feed(html)
+        blocks.close()
+        try:
+            start=blocks.lines.index(title)
+            end=blocks.lines.index("Prossimi spettacoli",start+1)
+        except ValueError as exc:
+            raise ValueError("Arena primary production section missing") from exc
+        credits=[]
+        for line in blocks.lines[start+1:end]:
+            match=re.fullmatch(r"(?i)Musica\s+di\s+(.+)",line)
+            if match:
+                name=name_after(match[1],0)
+                if name==match[1].rstrip("."):
+                    credits.append(name)
+        if len(credits)!=1:
+            raise ValueError("Arena composer credit missing or ambiguous")
+        title,composer=identity(title,credits[0],None)
+        dates=parse_showtimes(html,url=url,title=title,composer=composer,adapter="arena")
+        return [{"event_title":title,"composer":composer,"venue":"Arena di Verona",
+                 "date":day,"starts_at":official_local_time(day,hour)} for day,hour in dates]
     if source_key=="scala-season-2026-27":
         from opera_atlas.scala_credited_detail import parse_scala_credited_opera
         title,composer,recite=parse_scala_credited_opera(html,url=url)
@@ -1935,7 +1984,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 if item["source_key"] in local_sources or item["source_key"] in new_sources:
                     parsers=[("official_venue_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
-                elif item["source_key"].startswith(("ferrara-","goldoni-livorno-","jesi-","ancona-")) or item["source_key"] in ("opera-roma-season-2026-27","verdi-trieste-season-2026-27","lirico-cagliari-opera-2027","bellini-catania-opera-2026-27","modena-opera-2026-27","modena-teatro-opera-2026-27","giglio-lucca-opera-2026-27","piacenza-opera-2026-27","reggio-valli-opera-2026-27","fenice-opera-2026-27","scala-season-2026-27","parma-opera-2027","massimo-season-2026-27","carlo-felice-season-2026-27","donizetti-opera-2026","donizetti-opera-2027","bologna-comunale-opera-2026","bologna-comunale-opera-2027","petruzzelli-opera-2026","petruzzelli-opera-2027","pisa-verdi-opera-2026-27","filarmonico-verona-opera-2027","filarmonico-verona-rolling-opera","salerno-verdi-opera-2026","salerno-verdi-rolling-opera","macerata-festival-2027","macerata-festival-rolling","coccia-novara-opera-2027","coccia-novara-rolling-opera","ravenna-alighieri-cherubini-2027","ravenna-cherubini-rolling-opera","goldoni-livorno-rolling-lirica","sassari-de-carolis-rolling-opera","savona-giocosa-rolling-opera","haydn-rolling-opera","trapani-luglio-musicale-2026","cosenza-inprimafila-rolling-opera","martina-valle-itria-2026","mantova-sociale-rolling-opera","vicenza-olimpico-rolling-opera","taormina-arte-rolling-opera","taormina-opera-festival-rolling","taormina-fondazione-rolling-opera","pesaro-rof-2026","napoli-san-carlo-rolling-opera","lecce-apollo-pinocchio-2026","lecce-politeama-opera-2026"):
+                elif item["source_key"].startswith(("ferrara-","goldoni-livorno-","jesi-","ancona-")) or item["source_key"] in ("opera-roma-season-2026-27","verdi-trieste-season-2026-27","lirico-cagliari-opera-2027","bellini-catania-opera-2026-27","modena-opera-2026-27","modena-teatro-opera-2026-27","giglio-lucca-opera-2026-27","piacenza-opera-2026-27","reggio-valli-opera-2026-27","fenice-opera-2026-27","scala-season-2026-27","arena-festival-2027","parma-opera-2027","massimo-season-2026-27","carlo-felice-season-2026-27","donizetti-opera-2026","donizetti-opera-2027","bologna-comunale-opera-2026","bologna-comunale-opera-2027","petruzzelli-opera-2026","petruzzelli-opera-2027","pisa-verdi-opera-2026-27","filarmonico-verona-opera-2027","filarmonico-verona-rolling-opera","salerno-verdi-opera-2026","salerno-verdi-rolling-opera","macerata-festival-2027","macerata-festival-rolling","coccia-novara-opera-2027","coccia-novara-rolling-opera","ravenna-alighieri-cherubini-2027","ravenna-cherubini-rolling-opera","goldoni-livorno-rolling-lirica","sassari-de-carolis-rolling-opera","savona-giocosa-rolling-opera","haydn-rolling-opera","trapani-luglio-musicale-2026","cosenza-inprimafila-rolling-opera","martina-valle-itria-2026","mantova-sociale-rolling-opera","vicenza-olimpico-rolling-opera","taormina-arte-rolling-opera","taormina-opera-festival-rolling","taormina-fondazione-rolling-opera","pesaro-rof-2026","napoli-san-carlo-rolling-opera","lecce-apollo-pinocchio-2026","lecce-politeama-opera-2026"):
                     parsers.append(("official_composer_credit",
                         lambda:parse_source_credited_opera_detail(
                             item["source_key"],item["official_url"],page.html)))
