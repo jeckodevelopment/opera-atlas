@@ -16,14 +16,21 @@ class CachedKnownPublicationTests(unittest.TestCase):
         registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
         candidates=json.loads(INDEX.read_text(encoding="utf-8"))
         evidence=json.loads(DETAILS.read_text(encoding="utf-8"))
-        selected={"giglio-lucca-opera-2026-27","sassari-de-carolis-opera-2026"}
-        wanted=lambda x:x["source_key"] in selected and (
-            x["source_key"]=="sassari-de-carolis-opera-2026" or
-            not x["official_url"].endswith("/lanno-che-verra/"))
+        # This regression concerns six verified historical observations,
+        # not all future candidates from these sources.
+        case_ids={
+            "oa-index-1a02a18e39758285a976",
+            "oa-index-93538b402fa3e844ca69",
+            "oa-index-b79b2b7737225d1a67dc",
+            "oa-index-725b23f651111cce4982",
+            "oa-index-ad96ee377d30a4426219",
+            "oa-index-cc153c7d05d996b2b68b",
+        }
         chosen=[{**x,"status":"needs_review"} for x in candidates["candidates"]
-                if wanted(x)]
-        details=[x for x in evidence["evidence"] if wanted({
-            "source_key":x["source_key"],"official_url":x["source_url"]})]
+                if x["id"] in case_ids]
+        details=[x for x in evidence["evidence"]
+                 if x["candidate_id"] in case_ids]
+        self.assertEqual({x["candidate_id"] for x in details},case_ids)
         self.assertEqual(len(chosen),6)
         self.assertEqual(len(details),6)
         result,ids,urls,report=promote(

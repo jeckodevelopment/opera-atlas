@@ -44,11 +44,18 @@ class AutoCatalogueTests(unittest.TestCase):
     def test_six_messina_recite_are_canonical_and_repeat_safe(self):
         from scripts.publish_catalog_v2 import ROOT
         details=json.loads((ROOT/"data/candidate-detail-evidence.json").read_text())["evidence"]
+        # Pin the original three observations; live discovery may later add
+        # more works or reobserve the same URL with a different production.
+        case_ids={
+            "oa-index-725487d437f63ba0cf3e",
+            "oa-index-cf2044dac191fa690c37",
+            "oa-index-d0635be1ed1020408065",
+        }
         by_id={x["candidate_id"]:x for x in details
-               if x["source_key"]=="messina-vittorio-opera-2026-27"}
+               if x["candidate_id"] in case_ids}
         known=json.loads((ROOT/"data/season-index-candidates.json").read_text())["candidates"]
-        cases=[x for x in known
-               if x["source_key"]=="messina-vittorio-opera-2026-27"]
+        cases=[x for x in known if x["id"] in case_ids]
+        self.assertEqual(set(by_id),case_ids)
         self.assertEqual(len(cases),3)
         for x in cases:self.assertIn(x["id"],by_id)
         fixture={"schema_version":1,"candidates":[{**x,"status":"needs_review"}
