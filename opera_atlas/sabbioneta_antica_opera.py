@@ -11,6 +11,8 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import re
 
+from opera_atlas.credited_work import heading_music_credit, labelled_music_credits
+
 KEY="sabbioneta-antica-rolling-opera"
 INDEX="https://sabbionetaoperafestival.it/eventi/"
 HOST="sabbionetaoperafestival.it"
@@ -23,19 +25,11 @@ DATE=re.compile(
     +"|".join(MONTHS)+r")\s*(?:\|\s*|,\s*|-\s*)?(?:ore\s*)"
     r"([01]?\d|2[0-3])[:.]([0-5]\d)\b"
 )
-CREDIT=re.compile(
-    r"\b(?:musica\s+di\s+)?(?:G\.\s*Rossini|Gioachino\s+Rossini|"
-    r"Claudio\s+Monteverdi|C\.\s*Monteverdi|"
-    r"Giuseppe\s+Verdi|Giacomo\s+Puccini|Gaetano\s+Donizetti)\b",re.I)
-AUTHORS={"rossini":"Gioachino Rossini","monteverdi":"Claudio Monteverdi",
-         "verdi":"Giuseppe Verdi","puccini":"Giacomo Puccini",
-         "donizetti":"Gaetano Donizetti"}
 NONOPERA=re.compile(r"\b(?:concerto\s+di\s+natale|sipario\s+all.organo|"
                    r"schumann\s+e\s+mahler|masterclass|gala|gal[aà]|"
                    r"concerto\s+d.organo)\b",re.I)
-OPERA=re.compile(r"\b(?:barbiere\s+di\s+siviglia|l.orfeo|"
-                 r"favola\s+in\s+musica|riduzione\s+dell.opera|"
-                 r"opera\s+lirica|melodramma)\b",re.I)
+OPERA=re.compile(r"\b(?:favola\s+in\s+musica|riduzione\s+dell.opera|"
+                 r"opera\s+(?:lirica|buffa|seria|in\s+\d+\s+atti)|melodramma|dramma per musica)\b",re.I)
 VENUE=re.compile(r"\bTeatro\s+all[’']?\s*Antica\b",re.I)
 
 class Page(HTMLParser):
@@ -99,10 +93,17 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
         raise ValueError("Sabbioneta edition year missing")
     year=int(editions[0])
     if not 2020<=year<=2099:raise ValueError("invalid edition")
-    first=local[:1650]
-    credits=CREDIT.findall(first)
-    composers={name for token in credits for key,name in AUTHORS.items()
-               if re.search(r"\b"+re.escape(key)+r"\b",token,re.I)}
+    credit_parts=[]
+    remaining=1650
+    for part in page.parts[start:start+130]:
+        if remaining <= 0 or "Evento Navigazione" in part:
+            break
+        credit_parts.append(part[:remaining])
+        remaining -= len(part) + 1
+    composers=labelled_music_credits(credit_parts)
+    title, heading_credit = heading_music_credit(headings[0], composers)
+    if heading_credit:
+        composers.add(heading_credit)
     if len(composers)!=1:
         raise ValueError("Sabbioneta composer missing or ambiguous")
     recite=[]
@@ -113,10 +114,6 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     recite=sorted(set(recite))
     if not recite or len(recite)>20:
         raise ValueError("Sabbioneta official local showtime missing")
-    # Strip first-party composer attribution, not the actual work title.
-    title=re.sub(r"\s+di\s+(?:G\.\s*Rossini|C\.\s*Monteverdi|"
-                 r"Gioachino\s+Rossini|Claudio\s+Monteverdi)\s*$",
-                 "",raw,flags=re.I).strip("“”\" ")
     if not 2<=len(title)<=150:raise ValueError("Sabbioneta title invalid")
     if title.isupper():title=title.title()
     title=title[0].upper()+title[1:] if title else title

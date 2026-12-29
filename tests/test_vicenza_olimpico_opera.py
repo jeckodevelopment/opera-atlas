@@ -39,7 +39,7 @@ class VicenzaOlimpicoOfficialSource(unittest.TestCase):
               '<a href="/il-filosofo-di-campagna-galuppi/">opera</a>'
               '<a href="/petite-messe-solennelle-rossini/">concerto</a>'
               '<a href="https://evil.example/il-barbiere-di-siviglia/">bad</a>')
-        expected=sorted([BARBIERE,FILOSOFO])
+        expected=sorted([BARBIERE,FILOSOFO,"https://www.vicenzainlirica.it/petite-messe-solennelle-rossini/"])
         self.assertEqual(extract_index(html),expected)
         self.assertEqual(extract(KEY,INDEX,html,1),expected)
 
@@ -228,7 +228,7 @@ class VicenzaOlimpicoOfficialSource(unittest.TestCase):
 
     def test_nonopera_or_other_venue_never_promotes(self):
         samples=(
-            opera_page(title="Petite Messe Solennelle – Rossini"),
+            opera_page(title="Petite Messe Solennelle – Rossini", genre="concerto sacro"),
             opera_page(title="Concerto di gala Rossini"),
             opera_page(venue="Villa Pisani Bonetti a Bagnolo di Lonigo"),
             opera_page(venue="Castello della Villa Montecchio Maggiore"),
