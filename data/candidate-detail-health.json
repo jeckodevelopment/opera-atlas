@@ -1,194 +1,110 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T21:44:29+00:00",
+  "checked_at": "2026-12-29T22:09:15+00:00",
   "scope": "national",
-  "attempted": 37,
+  "attempted": 16,
   "outcomes": [
     {
-      "candidate_id": "oa-index-c7550cc03f6919a29281",
+      "candidate_id": "oa-index-062bb03ee10f599433dd",
       "outcome": "facts_found",
-      "rows": 1
+      "rows": 9
     },
     {
-      "candidate_id": "oa-index-59710f07c60abb84e3ea",
+      "candidate_id": "oa-index-233c880020b5ce74f2ea",
       "outcome": "facts_found",
-      "rows": 2
+      "rows": 6
     },
     {
-      "candidate_id": "oa-index-cab03dfcd8aeff155178",
+      "candidate_id": "oa-index-aaf629c9d38d37b615d2",
       "outcome": "facts_found",
-      "rows": 1
+      "rows": 3
     },
     {
-      "candidate_id": "oa-index-adcaf50673c64d4d07c9",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-c92159dc5d75c3f1caf8",
-      "outcome": "facts_found",
-      "rows": 5
-    },
-    {
-      "candidate_id": "oa-index-9871aa4f1201e959bf0b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e53411d24e7f725d8bb9",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-8b365c1813cc387d9297",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-8363522db558a0faf2d0",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-a4402559616047a0367b",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-795566dacc905fc5e7f2",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-28063f5ab1f944935a41",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-cd6e3c395e6b5bbc1ff4",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e831cbf742e2f848f44b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-f4226333be6c3f44d995",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-38ea946db45e3c374922",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-41acaf1f090fbeedb4a7",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-535b054411d3b3c9ea01",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-70313ef8895b42a91a5b",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-b4aaa5341d6c996550c0",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-d1c1b3127d4e683424be",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-df2fab0c88c0e4ca68c2",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e44f89c2a6d468342e8a",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-e4861bd6c2c3952207f8",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-f3d0b1311d04c3e46c05",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-f74f890e392b92a8bd3b",
+      "candidate_id": "oa-index-fccf797a5a89db1a8be9",
       "outcome": "facts_found",
       "rows": 8
     },
     {
-      "candidate_id": "oa-index-f7ff40a261425be67b36",
+      "candidate_id": "oa-index-eb84d5b03e25fc520f96",
       "outcome": "facts_found",
-      "rows": 7
+      "rows": 4
     },
     {
-      "candidate_id": "oa-index-16181b2d47cf17dea1e4",
+      "candidate_id": "oa-index-f294cc27cd83af89886e",
       "outcome": "facts_found",
-      "rows": 5
+      "rows": 3
     },
     {
-      "candidate_id": "oa-index-24979e668286aa66e398",
+      "candidate_id": "oa-index-a201d27fe22a7af45bec",
       "outcome": "facts_found",
-      "rows": 5
+      "rows": 8
     },
     {
-      "candidate_id": "oa-index-2583140715d654277a2b",
-      "outcome": "facts_found",
-      "rows": 1
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     },
     {
-      "candidate_id": "oa-index-3dd311e249392dc4b1e5",
+      "candidate_id": "oa-index-07e0c8b2a049e4400426",
       "outcome": "facts_found",
-      "rows": 1
+      "rows": 15
     },
     {
-      "candidate_id": "oa-index-424f0996b47508273e69",
+      "candidate_id": "oa-index-db6027d58ef2e7c5cef0",
       "outcome": "facts_found",
-      "rows": 5
+      "rows": 8
     },
     {
-      "candidate_id": "oa-index-5792e49e85af54417734",
+      "candidate_id": "oa-index-8f28d429f6ccb3697817",
       "outcome": "facts_found",
-      "rows": 1
+      "rows": 10
     },
     {
-      "candidate_id": "oa-index-5d1a527520f2e599f5b0",
+      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "outcome": "facts_found",
-      "rows": 1
+      "rows": 4
+    },
+    {
+      "candidate_id": "oa-index-d825ef520991193d1aa0",
+      "outcome": "facts_found",
+      "rows": 3
+    },
+    {
+      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-7ddd0d5c7a19c008528c",
+      "outcome": "verified_composite_program",
+      "rows": 6,
+      "program_recite": 2
+    },
+    {
+      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no unique primary composer credit at Fenice",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
   ],
   "reused_in_run": 0
