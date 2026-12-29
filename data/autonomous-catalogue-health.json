@@ -3,7 +3,112 @@
   "new_stagings": 0,
   "new_recite": 0,
   "consolidated_stagings": 0,
-  "auto_skipped": [],
+  "auto_skipped": [
+    {
+      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
+      "candidate_id": "oa-index-d825ef520991193d1aa0",
+      "reason": "unsupported_or_untrusted_source"
+    },
+    {
+      "candidate_id": "oa-index-eb84d5b03e25fc520f96",
+      "reason": "unsupported_or_untrusted_source"
+    },
+    {
+      "candidate_id": "oa-index-f294cc27cd83af89886e",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
+      "candidate_id": "oa-index-062bb03ee10f599433dd",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-5e88f9adc3a6c9a4021d",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-b11af68d36f2e34b6df4",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-da9d5e6fb1afcc4d425f",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-1f3de3e83ac863028cfc",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-233c880020b5ce74f2ea",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-7de0cd81bf37585b0f38",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-8d838795bda310294dff",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-8f28d429f6ccb3697817",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-a201d27fe22a7af45bec",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-aaf629c9d38d37b615d2",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-c81795993ba210d01bae",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-db6027d58ef2e7c5cef0",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-fccf797a5a89db1a8be9",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-feadef19a246de079ccb",
+      "reason": "incomplete_work_editorial"
+    },
+    {
+      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
+      "candidate_id": "oa-index-d825ef520991193d1aa0",
+      "reason": "unsupported_or_untrusted_source"
+    },
+    {
+      "candidate_id": "oa-index-eb84d5b03e25fc520f96",
+      "reason": "unsupported_or_untrusted_source"
+    },
+    {
+      "candidate_id": "oa-index-f294cc27cd83af89886e",
+      "reason": "incomplete_work_or_clock"
+    }
+  ],
   "new_works": 0,
   "enriched_recite_times": 0,
   "normalized_work_titles": 0

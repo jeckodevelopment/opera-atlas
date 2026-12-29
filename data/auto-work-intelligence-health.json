@@ -1,7 +1,75 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T16:10:06+00:00",
+  "checked_at": "2026-12-29T22:09:28+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000011",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
+      "title_hint": "Turandot"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-b11af68d36f2e34b6df4",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000022",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
+      "title_hint": "Tosca"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-5e88f9adc3a6c9a4021d",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000019",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
+      "title_hint": "Madama Butterfly"
+    },
+    {
+      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-da9d5e6fb1afcc4d425f",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000024",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
+      "title_hint": "La bohème"
+    },
+    {
+      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/fedora/",
+      "title_hint": "fedora"
+    },
+    {
+      "candidate_id": "oa-index-e672f15088aa08f1edae",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "title_hint": "a midsummer nights dream"
+    },
+    {
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/nabucco-di-giuseppe-verdi-12-19-marzo/",
+      "title_hint": "nabucco di giuseppe verdi 12 19 marzo"
+    },
+    {
+      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
+      "title_hint": "la boheme 17 27 dicembre"
+    },
+    {
+      "candidate_id": "oa-index-7ddd0d5c7a19c008528c",
+      "status": "already_catalogued_program",
+      "source_key": "puccini-torre-del-lago-2027",
+      "official_url": "https://www.puccinifestival.it/73-festival-puccini-2027/",
+      "title_hint": "73 festival puccini 2027",
+      "program_id": "oa-p-2a87ddfcc1b024dd"
+    },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
       "status": "already_catalogued",
@@ -64,6 +132,13 @@
       "work_id": "oa-w-000024",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/"
+    },
+    {
+      "candidate_id": "oa-index-062bb03ee10f599433dd",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/aida-ed-gianfranco-de-bosio/"
     },
     {
       "candidate_id": "oa-index-073615054167b041e7f7",
@@ -316,6 +391,13 @@
       "work_id": "oa-w-000015",
       "source_key": "asti-alfieri-rolling-opera",
       "official_url": "https://www.teatroalfieriasti.it/event/aida/"
+    },
+    {
+      "candidate_id": "oa-index-233c880020b5ce74f2ea",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000002",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/litaliana-in-algeri/"
     },
     {
       "candidate_id": "oa-index-24cebce7bb9240992447",
@@ -1032,6 +1114,13 @@
       "official_url": "https://www.arena.it/arena-opera-festival/carmen/"
     },
     {
+      "candidate_id": "oa-index-8f28d429f6ccb3697817",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000023",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-giovanni.html"
+    },
+    {
       "candidate_id": "oa-index-8f52b42b10becc854da6",
       "status": "already_catalogued",
       "work_id": "oa-w-000121",
@@ -1205,6 +1294,13 @@
       "work_id": "oa-w-000048",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/"
+    },
+    {
+      "candidate_id": "oa-index-a201d27fe22a7af45bec",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000021",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/lucia-di-lammermoor-2/"
     },
     {
       "candidate_id": "oa-index-a50d4128ef4b9605dc15",
@@ -1627,6 +1723,13 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gaia-aloisi-veleno/"
     },
     {
+      "candidate_id": "oa-index-d825ef520991193d1aa0",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000073",
+      "source_key": "macerata-festival-rolling",
+      "official_url": "https://www.sferisterio.it/macerata-opera-festival/elisir-damore"
+    },
+    {
       "candidate_id": "oa-index-d8275c7a129bf19b2ec8",
       "status": "already_catalogued",
       "work_id": "oa-w-000073",
@@ -1646,6 +1749,13 @@
       "work_id": "oa-w-000001",
       "source_key": "festival-verdi-rolling",
       "official_url": "https://teatroregioparma.it/spettacolo/la-traviata/"
+    },
+    {
+      "candidate_id": "oa-index-db6027d58ef2e7c5cef0",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000024",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/la-boheme.html"
     },
     {
       "candidate_id": "oa-index-db7983de674f2fdccdda",
@@ -1788,6 +1898,13 @@
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/leonora.html"
     },
     {
+      "candidate_id": "oa-index-eb84d5b03e25fc520f96",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "macerata-festival-rolling",
+      "official_url": "https://www.sferisterio.it/macerata-opera-festival/la-traviata"
+    },
+    {
       "candidate_id": "oa-index-ecad847d0d03d7d78caa",
       "status": "already_catalogued",
       "work_id": "oa-w-000050",
@@ -1912,6 +2029,13 @@
       "work_id": "oa-w-000078",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-cecchina-piccinni-21-28-gennaio/"
+    },
+    {
+      "candidate_id": "oa-index-fccf797a5a89db1a8be9",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/carmenaxelrod/"
     },
     {
       "candidate_id": "oa-index-fcf75c0534a0639007c7",

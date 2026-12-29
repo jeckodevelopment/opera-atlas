@@ -118,7 +118,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/norma-2027",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -141,7 +141,7 @@
       "id": "oa-index-062bb03ee10f599433dd",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/aida-ed-gianfranco-de-bosio/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-0215b13de4c993b44706",
@@ -192,7 +192,7 @@
       "id": "oa-index-07e0c8b2a049e4400426",
       "source_key": "puccini-torre-del-lago-2027",
       "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-63ec766b091ded79f921",
@@ -486,7 +486,7 @@
       "id": "oa-index-144db2827af86d96232c",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T13:55:01+00:00",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
@@ -767,7 +767,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -878,7 +878,7 @@
       "id": "oa-index-233c880020b5ce74f2ea",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/litaliana-in-algeri/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T22:02:30+00:00",
       "last_seen": "2026-12-29T22:02:30+00:00",
       "reobserves": "oa-index-f942d4e01d9578a95e87",
@@ -1330,7 +1330,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -2612,7 +2612,7 @@
       "id": "oa-index-7ddd0d5c7a19c008528c",
       "source_key": "puccini-torre-del-lago-2027",
       "official_url": "https://www.puccinifestival.it/73-festival-puccini-2027/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T22:02:30+00:00",
       "last_seen": "2026-12-29T22:02:30+00:00",
       "reobserves": "oa-index-2a87ddfcc1b024dd437b",
@@ -2624,7 +2624,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -3016,7 +3016,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/elektra",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -3055,7 +3055,7 @@
       "id": "oa-index-8f28d429f6ccb3697817",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-giovanni.html",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-d610eb9b9a480ae8cbf1",
@@ -3401,7 +3401,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -3592,7 +3592,7 @@
       "id": "oa-index-a201d27fe22a7af45bec",
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/lucia-di-lammermoor-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T22:02:30+00:00",
       "last_seen": "2026-12-29T22:02:30+00:00",
       "reobserves": "oa-index-cc0051e23e563b2a9b20",
@@ -3803,7 +3803,7 @@
       "id": "oa-index-aaf629c9d38d37b615d2",
       "source_key": "donizetti-opera-2027",
       "official_url": "https://www.donizettiopera.org/it/opere-2027/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-ecaa15758bd1e8573d58",
@@ -4327,7 +4327,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -4678,7 +4678,7 @@
       "id": "oa-index-d825ef520991193d1aa0",
       "source_key": "macerata-festival-rolling",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/elisir-damore",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-d8275c7a129bf19b2ec8",
@@ -4745,7 +4745,7 @@
       "id": "oa-index-db6027d58ef2e7c5cef0",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/la-boheme.html",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T22:02:30+00:00",
       "last_seen": "2026-12-29T22:02:30+00:00",
       "reobserves": "oa-index-dffa1564495e6f1f12a7",
@@ -4821,7 +4821,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "first_seen": "2026-11-21T16:41:56+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -4973,7 +4973,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena",
       "first_seen": "2026-12-02T22:05:22+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
@@ -5183,7 +5183,7 @@
       "id": "oa-index-eb84d5b03e25fc520f96",
       "source_key": "macerata-festival-rolling",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/la-traviata",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T22:02:30+00:00",
       "last_seen": "2026-12-29T22:02:30+00:00",
       "reobserves": "oa-index-a6cead48df9475df119e",
@@ -5701,7 +5701,7 @@
       "id": "oa-index-fccf797a5a89db1a8be9",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/carmenaxelrod/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-29T21:44:39+00:00",
       "last_seen": "2026-12-29T21:44:39+00:00",
       "reobserves": "oa-index-3b731f9ff09ab7dc5294",
@@ -5745,7 +5745,7 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
       "first_seen": "2026-11-21T21:01:12+00:00",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "last_seen": "2026-12-29T22:09:15+00:00"
     },
     {
