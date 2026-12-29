@@ -285,8 +285,9 @@ def rovereto_homepage(html, *, key, url):
         raise ValueError("unapproved Rovereto calendar")
     body = clean(html).casefold()
     if "rosmini" in key:
-        if not all(x in body for x in ("eventi 2026/27", "prossimi eventi",
-                                        "via paganini 14", "rovereto")):
+        season=re.search(r"\beventi\s+(20\d{2})/(\d{2})\b",body)
+        if (not season or int(season[1])<2026 or int(season[2])!=(int(season[1])+1)%100
+                or not all(x in body for x in ("prossimi eventi","via paganini 14","rovereto"))):
             raise ValueError("Rosmini official calendar unverified")
     else:
         if not all(x in body for x in ("programmazione", "teatro zandonai",

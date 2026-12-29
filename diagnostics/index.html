@@ -132,7 +132,7 @@ main{width:calc(100% - 228px);max-width:1710px;margin-left:228px;padding:30px 32
 </section>
 <section class="view" id="view-venues" hidden aria-label="Teatri e fonti">
 <p class="muted">Controlla lo stato di ogni sede e apri il dettaglio per vedere le fonti e le date già individuate.</p>
-<div class="grid cards3" id="venue-stats"></div><div class="filter-chips" id="venue-chips" aria-label="Filtri rapidi"></div>
+<div class="grid cards3" id="venue-stats"></div><div class="section"><h2>Preparazione alle prossime stagioni</h2><div class="panel" id="future-parser-coverage" aria-live="polite">Caricamento dei collaudi documentati…</div></div><div class="filter-chips" id="venue-chips" aria-label="Filtri rapidi"></div>
 <div class="toolbar"><label class="sr-only" for="venue-search">Cerca teatro</label><input type="search" id="venue-search" placeholder="Cerca teatro, città o regione"><label class="sr-only" for="venue-filter">Filtra connettore</label><select id="venue-filter"><option value="all">Tutte le sedi</option><option value="automated">Sedi con connettore</option><option value="errors">Errori (temporanei e persistenti)</option><option value="operational">Connettore operativo</option><option value="awaiting_official_programme">In attesa del programma ufficiale</option><option value="awaiting_unverified">In attesa · fonte non verificata</option><option value="configured_not_operational">Scansione non verificata</option><option value="unverified">Altre sedi non verificate</option><option value="persistent">Disservizio persistente</option><option value="transient">Anomalia temporanea</option><option value="not_automated">Censiti senza connettore</option><option value="not_in_inventory">Da censire nell’inventario</option><option value="missing">Recite individuate da pubblicare</option></select></div>
 <p class="muted" id="venue-count" aria-live="polite"></p><div class="panel table-scroll" style="margin-top:8px"><table><thead><tr><th>Teatro</th><th>Stato</th><th>Motivo</th><th>Tentativi falliti</th><th>Ultimo tentativo</th><th>Recite pubblicate / individuate</th><th>Da verificare</th></tr></thead><tbody id="venue-rows"></tbody></table></div>
 </section>
@@ -188,7 +188,7 @@ const line=(a,b)=>{const x=el("div",undefined,"line");x.append(el("span",a),el("
 const cell=(row,text)=>row.append(el("td",text===null?"—":text));
 const link=(url,label)=>{const a=el("a",label);try{const u=new URL(url,location.href);if(u.protocol==="https:"||u.protocol==="http:")a.href=u.href}catch{}a.target="_blank";a.rel="noopener noreferrer";return a};
 const joinKey=x=>norm(x.city)+"|"+norm(x.venue);
-let data={},venues=[],activities=[],portraitSummary=null,liveWorkflowState=null;
+let data={},venues=[],activities=[],portraitSummary=null,liveWorkflowState=null,futureValidation=null;
 const viewInfo={
  overview:["Situazione operativa","Cosa funziona, cosa manca e dove intervenire."],
  venues:["Teatri e fonti","Verifica quali sedi sono operative e cosa impedisce una scansione."],
@@ -454,6 +454,45 @@ function matchesVenue(v,filter){
  return v.status===filter
 }
 
+const futureScopeLabels={repertoire_and_dates:"Nuovo repertorio e date",date_only_review:"Date da verificare (senza autore/orario)",explicit_year:"Date di stagioni future",index_only:"Solo indice futuro"};
+function futureScenarioSummary(lifecycle,matrix){
+ if(lifecycle?.schema_version!==1||matrix?.schema_version!==1||!Array.isArray(lifecycle.sources)||!Array.isArray(matrix.scenarios))throw Error("Registro collaudi non valido");
+ const scenarios=new Map(matrix.scenarios.map(row=>[row.source_key,row]));
+ const indexRows=lifecycle.sources.map(row=>({...row,scenario:scenarios.get(row.source_key)||null}));
+ const full=indexRows.filter(row=>row.scenario?.scope==="repertoire_and_dates").length;
+ const partial=indexRows.filter(row=>row.scenario&&row.scenario.scope!=="repertoire_and_dates").length;
+ const observed=indexRows.filter(row=>row.future_season_verified===true).length;
+ return {indexRows,scenarios,full,partial,missing:indexRows.length-full-partial,observed,
+         additional:matrix.scenarios.filter(row=>!indexRows.some(index=>index.source_key===row.source_key))};
+}
+async function refreshFutureValidation(snapshot){
+ const box=$("future-parser-coverage");
+ box.textContent="Caricamento dei collaudi documentati…";
+ try{
+  const [lifecycle,matrix]=await Promise.all([read("public/catalog/season-lifecycle.json"),read("data/future-parser-scenarios.json")]);
+  if(data.auto!==snapshot)return;
+  futureValidation=futureScenarioSummary(lifecycle,matrix);
+  const x=futureValidation;
+  box.replaceChildren(el("p","La scansione riuscita misura la raggiungibilità della fonte. Queste prove misurano il comportamento del codice su esempi sintetici, non la pubblicazione effettiva di un nuovo cartellone.","muted"));
+  box.append(line("Nuovo repertorio e date: scenario documentato",nf(x.full)+" / "+nf(x.indexRows.length)),
+             line("Scenario parziale documentato",nf(x.partial)),
+             line("Scenario ancora da documentare",nf(x.missing)),
+             line("Prossima stagione realmente osservata",nf(x.observed)));
+  if(x.additional.length)box.append(el("p","Altre fonti verificate nella matrice (acquisizione giornaliera): "+x.additional.map(r=>r.source_key+": "+futureScopeLabels[r.scope]).join(", "), "muted small"));
+  const list=el("details",undefined,"technical-details");
+  list.append(el("summary","Dettaglio delle fonti e riferimenti ai test ("+nf(x.indexRows.length)+")"));
+  for(const row of [...x.indexRows].sort((a,b)=>a.source_key.localeCompare(b.source_key))){
+   const div=el("div",undefined,"workitem"),sc=row.scenario;
+   div.append(el("strong",row.source_key),el("p",(sc?futureScopeLabels[sc.scope]:"Scenario non ancora documentato")+" · "+(row.future_season_verified?"Prossima stagione osservata":"Prossima stagione non ancora verificata sul sito ufficiale"),"muted"));
+   if(sc)for(const test of sc.tests||[]){if(/^tests\/test_[a-z0-9_]+\.py$/.test(test.file))div.append(link("https://github.com/jeckodevelopment/opera-atlas/blob/main/"+test.file,test.method),el("br"))}
+   list.append(div);
+  }
+  box.append(list);renderVenues();
+ }catch(error){
+  if(data.auto!==snapshot)return;
+  futureValidation=null;box.replaceChildren(el("p","Registro delle prove future non disponibile. Lo stato delle scansioni delle fonti resta indipendente.","muted"));
+ }
+}
 function renderVenues(){
  clear("venue-stats");
  const stats=[
@@ -493,7 +532,12 @@ function renderVenues(){
   if(!(v.sources||[]).length)td.append(el("p",v.status==="not_in_inventory"?"Sede pubblicata ma assente dall’inventario tecnico: automazione non verificabile.":"Sede censita senza connettore associato.","muted"));
   for(const s of v.sources||[]){
    const p=el("p");p.append(el("strong",s.source_key+" · "),el("span",(reasonText(s.last_status)||"Non verificato")+" · ultimo tentativo "+fmt(s.last_attempt_at)+(s.failure_reason?" · "+reasonText(s.failure_reason):"")+(s.http_status?" · HTTP "+s.http_status:"")+(s.first_failure_at?" · primo errore "+fmt(s.first_failure_at)+" · "+num(s.consecutive_failures)+" tentativi falliti":"")));
-   if(s.type==="secondary_cross_source_canonical"&&s.recent_success===true)p.append(el("span"," · Ultima scansione: "+nf(s.latest_scan_productions)+" produzioni, "+nf(s.latest_scan_performances)+" recite verificate nel catalogo"+(s.latest_scan_partial?" · copertura parziale dello storico":""),"muted small"));if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));td.append(p)
+   if(s.type==="secondary_cross_source_canonical"&&s.recent_success===true)p.append(el("span"," · Ultima scansione: "+nf(s.latest_scan_productions)+" produzioni, "+nf(s.latest_scan_performances)+" recite verificate nel catalogo"+(s.latest_scan_partial?" · copertura parziale dello storico":""),"muted small"));if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));
+   if(futureValidation&&s.type==="season_index"){
+    const observed=futureValidation.indexRows.find(row=>row.source_key===s.source_key);
+    if(observed){const scenario=observed.scenario;p.append(el("div","Collaudo futuro: "+(scenario?futureScopeLabels[scenario.scope]:"scenario non documentato")+" · "+(observed.future_season_verified?"prossima stagione osservata":"prossima stagione non osservata"),"muted small"))}
+   }
+   td.append(p)
   }
   td.append(el("p","Recite mancanti tra quelle individuate: "+(v.rec?nf(num(v.rec.missing)):"non misurate")+". Copertura assoluta della stagione: non verificata.","muted"));
   if(v.cat?.pending?.length){td.append(el("strong","Candidate in revisione"));for(const p of v.cat.pending){const div=el("p");if(p.official_url)div.append(link(p.official_url,reasonText(p.detail_reason||p.detail_outcome)||"Apri fonte"));else div.append(el("span",reasonText(p.detail_reason||p.detail_outcome)||"Da approfondire"));div.append(el("span"," · "+p.candidate_id,"muted small"));td.append(div)}}
@@ -668,7 +712,8 @@ async function load(){
   for(const key of Object.keys(FEEDS))if(!next[key]||typeof next[key]!=="object")throw Error("Feed non valido: "+key);
   if(!["total_venues","automated","operational","awaiting_official_programme","venues_with_transient_failures","venues_with_persistent_failures","not_automated"].every(key=>Number.isInteger(next.auto[key])&&next.auto[key]>=0))throw Error("Conteggi delle sedi non validi");
   if(!Array.isArray(next.auto.venues)||!Array.isArray(next.rec.venues)||!Array.isArray(next.cat.venues)||!Array.isArray(next.ops.workflows)||!next.manifest.files?.stagings||!next.auto.index_scan_attention)throw Error("Struttura dei dati non valida");
-  data=next;liveWorkflowState=null;
+  data=next;liveWorkflowState=null;futureValidation=null;
+  void refreshFutureValidation(data.auto);
   void refreshWorkflowRuns(data.ops);
   buildVenues();buildActivities();overview();renderVenues();renderCatalog();renderActivity();renderTech();
   $("freshness").textContent="Dati disponibili";

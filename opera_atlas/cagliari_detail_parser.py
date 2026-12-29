@@ -112,7 +112,7 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historic
         parsed.fragment or parsed.username or parsed.password or parsed.port or
         not re.fullmatch(r"/evento/[a-z0-9-]+/",parsed.path)):
         raise ValueError("unapproved Cagliari detail URL")
-    if season_year!=2027:
+    if not 2026<=season_year<=2099:
         raise ValueError("unsupported season")
     reader=PageHeadings()
     reader.feed(html)
@@ -146,6 +146,18 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historic
     section=text[begin.end():begin.end()+end.start()]
     if re.search(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b",section):
         raise ValueError("ambiguous cancellation")
+    row=re.compile(
+        r"(?i)\bore\s+([01]?\d|2[0-3]):([0-5]\d)\s+"
+        r"(lun|mar|mer|merc|gio|ven|sab|dom)\s+"
+        r"(\d{1,2})/(\d{1,2})(?:/(20\d{2}))?\b")
+    matches=list(row.finditer(section))
+    actual=[m for m in matches if m[6] or (m[4],m[5],m[1],m[2])!=("24","06","20","00")]
+    if any(m[6] and int(m[6])>2027 for m in actual):
+        if not all(m[6] and int(m[6])>2027 for m in actual):
+            raise ValueError("mixed or yearless future Cagliari calendar needs review")
+        future_explicit=True
+    else:
+        future_explicit=False
     # Yearless dd/mm rows are acceptable only with first-party documentary
     # evidence for this exact opera (not the site's global season menu).
     slug=parsed.path.strip("/").split("/")[-1]
@@ -154,7 +166,7 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historic
     # brochure identity or malformed correction must still fail closed.
     document=json.loads(BROCHURE.read_text(encoding="utf-8"))
     listed=any(x.get("slug")==slug for x in document.get("works",[]))
-    work=verified_brochure(slug,title,composer) if listed else supplemental_calendar(slug,title,composer)
+    work=None if future_explicit else (verified_brochure(slug,title,composer) if listed else supplemental_calendar(slug,title,composer))
     expected={}
     for day,clock in (work["dates"] if work else []):
         if (not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",day) or
@@ -167,14 +179,9 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historic
     if work and (not expected or len(expected)>35):
         raise ValueError("no bounded official season performances")
 
-    row=re.compile(
-        r"(?i)\bore\s+([01]?\d|2[0-3]):([0-5]\d)\s+"
-        r"(?:lun|mar|mer|merc|gio|ven|sab|dom)\s+"
-        r"(\d{1,2})/(\d{1,2})(?:/(20\d{2}))?\b")
     found={}
-    matches=list(row.finditer(section))
     for i,match in enumerate(matches):
-        hour,minute,day,month,explicit_year=match.groups()
+        hour,minute,weekday,day,month,explicit_year=match.groups()
         clock=f"{int(hour):02d}:{minute}"
         # The live site currently repeats 24/06 20:00 placeholder rows.
         # They are never evidence of a real performance.
@@ -196,7 +203,10 @@ def parse_detail(html: str, *, url: str, season_year: int = 2027, allow_historic
             if len(years)!=1:
                 raise ValueError("Cagliari year not corroborated")
             year=years.pop()
-        iso=date(year,int(month),int(day)).isoformat()
+        when=date(year,int(month),int(day))
+        if future_explicit and weekday[:3].casefold()!=("lun","mar","mer","gio","ven","sab","dom")[when.weekday()]:
+            raise ValueError("future Cagliari weekday conflicts with explicit date")
+        iso=when.isoformat()
         if not work and year<2026:
             raise ValueError("Cagliari performance before monitored years")
         if work and (iso not in expected or expected[iso]!=clock):

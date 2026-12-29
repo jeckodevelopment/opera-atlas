@@ -72,7 +72,7 @@ class StrictVenueCandidateCollectionTests(unittest.TestCase):
         html=('<h1>Il barbiere di Siviglia – Rossini</h1>'
               '<p>Vicenza in Lirica 2026</p>'
               '<p>Giovedì 10 settembre | ore 20.30</p>'
-              '<p>Villa Pisani Bonetti di Lonigo</p>'
+              '<p>Castello di Romeo di Montecchio Maggiore</p>'
               '<p>opera buffa in 2 atti</p><p>musica di G. ROSSINI</p>')
         _,health=self.collect_one("vicenza-olimpico-rolling-opera",VICENZA,html)
         self.assertEqual(health[0]["reason"],"no_verified_showtimes",health)
