@@ -154,21 +154,29 @@
     },
     {
       "source_key": "cosenza-inprimafila-rolling-opera",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_cosenza_inprimafila_opera.py",
           "method": "test_future_edition_does_not_depend_on_2026"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_7.py",
+          "method": "test_inprimafila_unknown_title_and_author"
         }
       ]
     },
     {
       "source_key": "cosenza-rendano-rolling-opera",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_cosenza_rendano_connector.py",
           "method": "test_rolling_future_season_without_fixed_year"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_7.py",
+          "method": "test_rendano_unknown_author_not_in_previous_repertoire"
         }
       ]
     },
@@ -268,11 +276,15 @@
     },
     {
       "source_key": "haydn-rolling-opera",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_haydn_rolling_opera.py",
           "method": "test_future_event_year_is_read_from_source"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_7.py",
+          "method": "test_haydn_unknown_composer_and_two_physical_venues"
         }
       ]
     },
@@ -298,11 +310,15 @@
     },
     {
       "source_key": "lirico-cagliari-opera-2027",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_additional_future_edges.py",
           "method": "test_cagliari_old_slug_with_new_explicit_year_is_not_2027_brochure"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_7.py",
+          "method": "test_cagliari_unknown_work_own_full_year"
         }
       ]
     },
@@ -664,11 +680,15 @@
     },
     {
       "source_key": "salerno-verdi-rolling-opera",
-      "scope": "explicit_year",
+      "scope": "repertoire_and_dates",
       "tests": [
         {
           "file": "tests/test_salerno_future_source.py",
           "method": "test_credited_future_opera_dates_are_canonical_and_year_consistent"
+        },
+        {
+          "file": "tests/test_future_rolling_repertoire_batch_7.py",
+          "method": "test_salerno_unknown_work_and_2028_municipal_season"
         }
       ]
     },

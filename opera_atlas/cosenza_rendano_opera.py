@@ -27,11 +27,7 @@ DATE = re.compile(r"\b([0-3]?\d)[ /.-]+([01]?\d)[ /.-]+(20\d{2})"
 TEXTDATE = re.compile(
     r"\b([0-3]?\d)\s+("+"|".join(MONTHS)+r")\s+(20\d{2})"
     r"\s*(?:ore|alle|h[.:]?)\s*([01]?\d|2[0-3])[.:]([0-5]\d)\b",re.I)
-COMPOSER = re.compile(
-    r"\b(?:musica\s+di|compositore\s*:|opera\s+di)\s+"
-    r"(Gioachino Rossini|Wolfgang Amadeus Mozart|Darius Milhaud|"
-    r"Giuseppe Verdi|Giacomo Puccini|Gaetano Donizetti|Vincenzo Bellini|"
-    r"Ruggero Leoncavallo|Pietro Mascagni|Georges Bizet)\b",re.I)
+COMPOSER = re.compile(r"\b(?:musica\s+di|compositore\s*:|opera\s+di)\s+",re.I)
 
 class Reader(HTMLParser):
     def __init__(self):
@@ -103,8 +99,17 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
                      r"Teatro\s+di\s+Tradizione\s+Alfonso\s+Rendano)\b",
                      content[:1200],re.I):
         raise ValueError("Rendano venue unverified")
-    credits=COMPOSER.findall(content[:1400])
-    if len({name.casefold() for name in credits})!=1:
+    from opera_atlas.credited_work import name_after,normalize_credit
+    credits=set()
+    # Read a local explicit source credit from its own text block; a new
+    # composer must never depend on the 2026 repertoire list.
+    for part in page.parts[start:start+100]:
+        for label in COMPOSER.finditer(part):
+            try:
+                credits.add(normalize_credit(name_after(part,label.end())))
+            except ValueError:
+                continue
+    if len(credits)!=1:
         raise ValueError("Rendano composer ambiguous or missing")
     rows=[]
     for day,month,year,hr,minute in DATE.findall(content[:1800]):
@@ -118,4 +123,4 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     rows=sorted(set(rows))
     if not rows or len(rows)>20:
         raise ValueError("Rendano recital clock missing or excessive")
-    return title,credits[0],"Teatro Alfonso Rendano",rows
+    return title,credits.pop(),"Teatro Alfonso Rendano",rows
