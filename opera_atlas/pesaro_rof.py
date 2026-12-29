@@ -2,13 +2,15 @@
 
 Separate opera from concerts, events at Scavolini, and academy classes.
 For historic 2026 three named works have independent festival identity;
-later years require a direct first-party Rossini composer credit.
+later years require direct first-party opera genre and composer credits.
 """
 from __future__ import annotations
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import re
+
+from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, labelled_music_credits
 
 KEY="pesaro-rof-2026"
 HOST="www.rossinioperafestival.it"
@@ -21,28 +23,30 @@ KNOWN_2026={
     "la-scala-di-seta":"La scala di seta",
     "il-viaggio-a-reims":"Il viaggio a Reims",
 }
-OPERA_TITLE_RE=re.compile(r"(?:burletta\s+per\s+musica|farsa\s+comica|dramma\s+giocoso|opera\s+in\s+un\s+atto)",re.I)
+OPERA_TITLE_RE=re.compile(r"(?:burletta\s+per\s+musica|farsa\s+comica|dramma\s+(?:giocoso|per musica)|opera\s+(?:lirica|buffa|seria|in\s+(?:un|due|tre|quattro|cinque)\s+att[oi])|melodramma|tragédie lyrique)",re.I)
 SLOTS=re.compile(r"((?:\d{1,2}\s*,\s*)*\d{1,2})\s+agosto,?\s+ore\s+([01]?\d|2[0-3])[\.:]([0-5]\d)",re.I)
 
 class Reader(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[];self.parts=[];self.h1=[]
+        self.links=[];self.parts=[];self.groups=[];self._group=0;self.h1=[]
         self._head=False;self._skip=0
     def handle_starttag(self,tag,attrs):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag in ("script","style","noscript"):self._skip+=1
         if tag=="h1" and not self._skip:self._head=True
         if tag=="a" and not self._skip:
             href=dict(attrs).get("href")
             if href:self.links.append(href)
     def handle_endtag(self,tag):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag=="h1":self._head=False
         if tag in ("script","style","noscript"):self._skip=max(0,self._skip-1)
     def handle_data(self,value):
         if self._skip:return
         value=" ".join(value.split())
         if value:
-            self.parts.append(value)
+            self.parts.append(value);self.groups.append(self._group)
             if self._head:self.h1.append(value)
 
 def eligible_detail(url:str)->bool:
@@ -83,9 +87,15 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
     intro=" ".join(header).split("Edizione critica",1)[0]
     # ROF's 2026 opening *Le Siège de Corinthe* was staged in the
     # Auditorium Scavolini. Other 2026 operas use Teatro Rossini.
-    expected_venue=("Auditorium Scavolini"
-                    if year==2026 and slug=="le-siege-de-corinthe"
-                    else "Teatro Rossini")
+    if year==2026 and slug in KNOWN_2026:
+        expected_venue=("Auditorium Scavolini" if slug=="le-siege-de-corinthe"
+                        else "Teatro Rossini")
+    else:
+        venues={venue for venue in ("Teatro Rossini","Auditorium Scavolini")
+                if re.search(r"(?<!\w)"+re.escape(venue)+r"(?!\w)",intro)}
+        if len(venues)!=1:
+            raise ValueError("ROF official performance venue ambiguous or absent")
+        expected_venue=venues.pop()
     venue_pos=intro.find(expected_venue)
     if venue_pos<0 or any(
             other in intro[:venue_pos]
@@ -112,10 +122,11 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
             raise ValueError("ROF genre or work authority unverified")
         composer="Gioachino Rossini"
     else:
-        credit=re.search(r"\bMusica\s+di\s+(Gioachino\s+Rossini)\b",visible[:1800],re.I)
-        if credit is None or not OPERA_TITLE_RE.search(visible[:1800]):
+        parts=credit_blocks(r.parts,r.groups,start=heading+1,max_parts=48,max_chars=1800)
+        credits=labelled_music_credits(parts)
+        if len(credits)!=1 or not OPERA_TITLE_RE.search(" ".join(parts)):
             raise ValueError("ROF future opera/composer not directly verified")
-        composer="Gioachino Rossini"
+        composer=credits.pop()
     canonical_venue=("Auditorium Scavolini" if expected_venue=="Auditorium Scavolini"
                      else "Teatro Gioachino Rossini")
     return title,composer,canonical_venue,dates

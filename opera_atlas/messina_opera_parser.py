@@ -38,11 +38,11 @@ def parse_detail(html:str,*,url:str,registry:dict|None=None):
     season_start,season_end=map(int,categories[0])
     if season_start<26 or season_start>98 or season_end!=(season_start+1)%100:
         raise ValueError("invalid official Messina opera season")
-    if season_start!=26:
+    if season_start!=26 or m.group(1) not in WORKS:
         return parse_future_detail(html,url=url,season_start=season_start,
                                    registry=registry)
-    if m.group(1) not in WORKS:
-        raise ValueError("unapproved 2026/27 Messina opera URL")
+    # Archived, reviewed 2026/27 productions keep their strict date
+    # corroboration. New cards in the same edition are parsed dynamically.
     title,composer,expected=WORKS[m.group(1)]
     text=clean(html)
     # Title, composer, venue and the category must be on the SAME official

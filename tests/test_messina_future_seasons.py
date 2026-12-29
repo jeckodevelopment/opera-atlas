@@ -30,7 +30,7 @@ class MessinaFutureSeasons(unittest.TestCase):
 
     def test_future_season_requires_explicit_heading_and_official_links(self):
         html='<h1>Tipo di evento: Opera 27/28</h1><h2>Spettacoli</h2>'
-        html+=''.join(f'<a href="/evento/nuova-opera-{i}/">Opera</a>' for i in range(3))
+        html+=''.join(f'<a class="wpem-event-action-url" href="/evento/nuova-opera-{i}/">Opera</a>' for i in range(3))
         html+='<a href="https://example.org/evento/fake/">External</a>'
         html+='<a href="/evento/with-query/?ref=1">Tracking</a>'
         self.assertEqual(extract(KEY,FUTURE,html,3),

@@ -23,11 +23,12 @@ def sample(slug):
       "<h3>Tipologie di evento</h3><p>Opera 26/27</p>")
 class MessinaOperaTests(unittest.TestCase):
     def test_exact_official_index_allowlist(self):
-        html=''.join(f'<a href="{URL(s)}">{s}</a>' for s in SHOWS)
+        html='<h1>Tipo di evento: Opera 26/27</h1>'+''.join(f'<a class="wpem-event-action-url" href="{URL(s)}">{s}</a>' for s in SHOWS)
         html+='<a href="/evento/il-sogno-di-yerma/">Prosa</a>'
         self.assertEqual(extract("messina-vittorio-opera-2026-27",INDEX,html,3),
                          sorted(URL(s) for s in SHOWS))
-        for bad in (HOST+"/evento/carmen/",URL("la-traviata")+"?ref=1",
+        self.assertTrue(eligible("messina-vittorio-opera-2026-27", HOST+"/evento/carmen/"))
+        for bad in (URL("la-traviata")+"?ref=1",
                     URL("la-traviata").replace("https://","http://"),
                     "https://example.com/evento/la-traviata/"):
             self.assertFalse(eligible("messina-vittorio-opera-2026-27",bad))
