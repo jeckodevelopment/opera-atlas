@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 import re
 
-from opera_atlas.credited_work import labelled_music_credits
+from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, labelled_music_credits
 
 KEY = "vicenza-olimpico-rolling-opera"
 INDEX = "https://www.vicenzainlirica.it/"
@@ -40,10 +40,11 @@ SHOWTIME = re.compile(
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[];self.parts=[];self.h1=[]
+        self.links=[];self.parts=[];self.groups=[];self._group=0;self.h1=[]
         self.category_years=[]
         self._heading=False;self._heading_offset=None;self._skip=0
     def handle_starttag(self,tag,attrs):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag in ("script","style","noscript"):
             self._skip+=1
         if tag=="h1" and not self._skip:
@@ -62,6 +63,7 @@ class Page(HTMLParser):
                     target,re.I)
                 if matched:self.category_years.append((matched.group(1),len(self.parts)))
     def handle_endtag(self,tag):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag=="h1":self._heading=False
         if tag in ("script","style","noscript"):
             self._skip=max(self._skip-1,0)
@@ -69,7 +71,7 @@ class Page(HTMLParser):
         if self._skip:return
         value=" ".join(value.split())
         if value:
-            self.parts.append(value)
+            self.parts.append(value);self.groups.append(self._group)
             if self._heading:self.h1.append(value)
 
 def eligible_detail(url:str)->bool:
@@ -170,13 +172,7 @@ def parse_detail(html:str,*,url:str,
     if not re.search(r"\bTeatro\s+Olimpico\s+(?:di\s+)?Vicenza\b",header,re.I):
         raise ValueError("Vicenza opera staged elsewhere")
     # Exactly one first-party composer in the production credits.
-    credit_parts=[]
-    remaining=1900
-    for part in page.parts[begin:begin+90]:
-        if remaining <= 0:
-            break
-        credit_parts.append(part[:remaining])
-        remaining -= len(part) + 1
+    credit_parts=credit_blocks(page.parts,page.groups,start=begin,max_parts=90,max_chars=1900)
     credits=labelled_music_credits(credit_parts, standalone_di=True)
     if len(credits)!=1:
         raise ValueError("Vicenza composer missing or ambiguous")

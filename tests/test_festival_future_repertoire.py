@@ -63,6 +63,7 @@ class FutureFestivalRepertoireTests(unittest.TestCase):
         for key, url, doc in (
             (VICENZA, V_URL, vicenza(genre="concerto sinfonico")),
             (VICENZA, V_URL, vicenza(composer="Regia di Ada Esempio")),
+            (VICENZA, V_URL, vicenza(composer="Musica di</p><p>Ada Esempio")),
             (VICENZA, V_URL, vicenza(composer="Musica di Ada Esempio. Musica di Bruno Prova.")),
             (VICENZA, V_URL, vicenza(venue="Chiesa di San Marco")),
             (SABBIONETA, S_URL, sabbioneta(text="Concerto con pianoforte")),

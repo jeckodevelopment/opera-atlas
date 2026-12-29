@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import re
 
-from opera_atlas.credited_work import heading_music_credit, labelled_music_credits
+from opera_atlas.credited_work import CREDIT_BLOCK_TAGS, credit_blocks, heading_music_credit, labelled_music_credits
 
 KEY="sabbioneta-antica-rolling-opera"
 INDEX="https://sabbionetaoperafestival.it/eventi/"
@@ -35,22 +35,24 @@ VENUE=re.compile(r"\bTeatro\s+all[’']?\s*Antica\b",re.I)
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[];self.parts=[];self.h1=[];self.h2=[]
+        self.links=[];self.parts=[];self.groups=[];self._group=0;self.h1=[];self.h2=[]
         self._heading=None;self._skip=0
     def handle_starttag(self,tag,attrs):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag in ("script","style","noscript"):self._skip+=1
         if tag in ("h1","h2") and not self._skip:self._heading=tag
         if tag=="a" and not self._skip:
             href=dict(attrs).get("href")
             if href:self.links.append(href)
     def handle_endtag(self,tag):
+        if tag in CREDIT_BLOCK_TAGS:self._group+=1
         if tag==self._heading:self._heading=None
         if tag in ("script","style","noscript"):self._skip=max(self._skip-1,0)
     def handle_data(self,txt):
         if self._skip:return
         val=" ".join(txt.split())
         if val:
-            self.parts.append(val)
+            self.parts.append(val);self.groups.append(self._group)
             if self._heading=="h1":self.h1.append(val)
             if self._heading=="h2":self.h2.append(val)
 
@@ -93,13 +95,7 @@ def parse_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple[str,str]]]:
         raise ValueError("Sabbioneta edition year missing")
     year=int(editions[0])
     if not 2020<=year<=2099:raise ValueError("invalid edition")
-    credit_parts=[]
-    remaining=1650
-    for part in page.parts[start:start+130]:
-        if remaining <= 0 or "Evento Navigazione" in part:
-            break
-        credit_parts.append(part[:remaining])
-        remaining -= len(part) + 1
+    credit_parts=credit_blocks(page.parts,page.groups,start=start,max_parts=130,max_chars=1650)
     composers=labelled_music_credits(credit_parts)
     title, heading_credit = heading_music_credit(headings[0], composers)
     if heading_credit:

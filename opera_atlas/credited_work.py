@@ -71,22 +71,41 @@ def normalize_credit(name: str) -> str:
         for token in name.split()))
 
 
-def labelled_music_credits(parts, *, standalone_di=False):
-    """Read music credits inside bounded visible text nodes.
+CREDIT_BLOCK_TAGS = {"p", "div", "section", "article", "li", "h1", "h2",
+                     "h3", "h4", "h5", "h6", "td", "th", "footer", "nav"}
 
-    A separate name node is also accepted (e.g. 'Musica di <strong>…').
-    Bare 'di' is accepted only at the start of a credit node on layouts with
+
+def credit_blocks(parts, groups, *, start, max_parts, max_chars):
+    """Join inline text only inside the same HTML block, with bounded scope."""
+    result = []
+    previous = None
+    remaining = max_chars
+    for part, group in zip(parts[start:start+max_parts], groups[start:start+max_parts]):
+        if remaining <= 0 or "Evento Navigazione" in part:
+            break
+        value = part[:remaining]
+        if result and group == previous:
+            result[-1] += " " + value
+        else:
+            result.append(value)
+        previous = group
+        remaining -= len(value) + 1
+    return result
+
+
+def labelled_music_credits(parts, *, standalone_di=False):
+    """Read music credits in bounded visible blocks, never across blocks.
+
+    Bare 'di' is accepted only at the start of a credit block on layouts with
     that convention. Do not search arbitrary 'di' in biographies.
     """
     names = set()
-    for i, part in enumerate(parts):
+    for part in parts:
         pattern = r"(?i)\bmusica\s+di\s*"
         if standalone_di:
             pattern += r"|^di\s+"
         for label in re.finditer(pattern, part, re.I):
             value = part[label.end():].strip()
-            if not value and i + 1 < len(parts):
-                value = parts[i + 1]
             # A sentence boundary is not part of a name (initials are).
             value = re.split(r"(?<=\w\w)\.(?=\s|$)|[;:!?]", value, maxsplit=1)[0]
             name = name_after(value, 0)
