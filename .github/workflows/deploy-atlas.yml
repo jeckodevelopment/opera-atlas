@@ -1,7 +1,7 @@
 name: Publish Opera Atlas to opera.plus/atlas
 on:
   workflow_run:
-    workflows: ["Prepare Atlas media library", "Publish Atlas integration index"]
+    workflows: ["Prepare Atlas media library"]
     types: [completed]
     branches: [main]
   schedule:
@@ -22,6 +22,8 @@ on:
       - 'data/venue-directory.json'
       - 'data/venue-photo-sources.json'
       - 'site/composer-profiles.json'
+      - 'data/composer-registry.json'
+      - 'data/composer-source-references.json'
       - 'data/composer-local-media.json'
       - 'scripts/stage_composer_media.py'
       - 'scripts/stage_atlas_release_media.py'

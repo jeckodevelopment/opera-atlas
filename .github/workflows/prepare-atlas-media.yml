@@ -1,10 +1,9 @@
 name: Prepare Atlas media library
 on:
   workflow_run:
-    # A cached catalog retry can commit new artwork after an earlier index
-    # refresh. Listen to the catalog publishers directly, too, instead of
-    # relying on a long workflow_run chain or bot-commit push events.
-    workflows: ["Publish Atlas integration index", "Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog", "Refresh Atlas work artwork"]
+    # Media acquisition uses the canonical media registries, not the derived
+    # integration export. Listen to their authoritative publishers once.
+    workflows: ["Publish cached verified Opera Atlas recite", "Refresh public Opera Atlas catalog", "Refresh Atlas work artwork", "Refresh composer portraits"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

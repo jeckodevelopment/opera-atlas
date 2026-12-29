@@ -62,6 +62,23 @@ class IntegrationIndexTests(unittest.TestCase):
         self.assertIsNone(next(e for e in entities if e["type"]=="composer")["url"])
         self.assertEqual(next(e for e in entities if e["type"]=="opera")["composer_ids"], ["c1"])
 
+    def test_unchanged_content_does_not_create_new_revision_only_publication(self):
+        target=self.root/"public/integrations/v1/entities.json"
+        publish(self.root,REV)
+        first=target.read_bytes()
+        new_revision="b"*40
+        self.assertNotEqual(REV,new_revision)
+        publish(self.root,new_revision)
+        self.assertEqual(target.read_bytes(),first)
+        # A real logical data change must advance the revision.
+        manifest=json.loads((self.catalog/"v2/manifest.json").read_text())
+        manifest["reviewed_on"]="2026-11-25"
+        self.write("public/catalog/v2/manifest.json",manifest)
+        publish(self.root,new_revision)
+        result=json.loads(target.read_text())
+        self.assertEqual(result["source_revision"],new_revision)
+        self.assertEqual(result["catalog_reviewed_on"],"2026-11-25")
+
     def test_production_work_references(self):
         self.channel("works", [
             {"id":"w1","title":"Opera","composer":"Composer","slug":"opera"},
