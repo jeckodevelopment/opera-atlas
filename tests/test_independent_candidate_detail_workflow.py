@@ -51,7 +51,7 @@ class IndependentEvidenceWorkflowTests(unittest.TestCase):
 
     def test_workflow_has_one_retry_one_dispatch_and_no_stray_shell_fragments(self):
         fast=FAST.read_text(encoding="utf-8")
-        self.assertEqual(fast.count("- name: Reacquire on latest main after concurrent changes"),1)
+        self.assertEqual(fast.count("- name: Replay completed detail observations on latest main"),1)
         self.assertEqual(fast.count("- name: Publish newly persisted official evidence through cached catalog"),1)
         self.assertEqual(fast.count("- name: Report remaining source checkpoint contention"),1)
         self.assertNotIn("\n \"$GITHUB_OUTPUT\"; then",fast)
@@ -60,24 +60,27 @@ class IndependentEvidenceWorkflowTests(unittest.TestCase):
     def test_source_changed_triggers_are_not_created_by_writing_evidence(self):
         fast=FAST.read_text(encoding="utf-8")
         self.assertIn("      - 'data/season-index-candidates.json'",fast)
-        self.assertIn("      - 'scripts/collect_candidate_details.py'",fast)
+        self.assertNotIn("      - 'scripts/collect_candidate_details.py'",fast)
+        self.assertNotIn("      - 'opera_atlas/**'",fast)
         self.assertNotIn("      - 'data/candidate-detail-evidence.json'",fast)
         self.assertNotIn("      - 'data/candidate-detail-health.json'",fast)
 
-    def test_concurrent_source_updates_reacquire_from_latest_main(self):
+    def test_concurrent_source_updates_replay_without_network(self):
         fast=FAST.read_text(encoding="utf-8")
-        start=fast.index("- name: Reacquire on latest main after concurrent changes")
+        start=fast.index("- name: Replay completed detail observations on latest main")
         end=fast.index("- name: Publish newly persisted official evidence through cached catalog")
         stage=fast[start:end]
         self.assertIn("if: steps.checkpoint.outputs.deferred == 'true'",stage)
-        self.assertIn("for attempt in 1 2; do",stage)
-        self.assertIn("git fetch origin main",stage)
+        self.assertIn("for attempt in 1 2 3; do",stage)
+        self.assertIn("git fetch --quiet origin main",stage)
         self.assertIn("git reset --hard origin/main",stage)
         self.assertLess(stage.index("git reset --hard origin/main"),
-                        stage.index("python -m scripts.collect_candidate_details --allow-network"))
-        self.assertIn("python -m scripts.build_verified_catalog --check",stage)
+                        stage.index("python -m scripts.replay_detail_checkpoint"))
+        self.assertNotIn("--allow-network",stage)
+        self.assertIn("retention-days: 30",stage)
+        self.assertIn("scripts.work_identity_review",stage)
         self.assertIn("python -m scripts.safe_push_catalog",stage)
-        self.assertIn('grep -q "deferred=false"',stage)
+        self.assertIn("grep -q '^deferred=false$'",stage)
         self.assertNotIn("git push --force",stage)
         self.assertNotIn("git rebase",stage)
 
