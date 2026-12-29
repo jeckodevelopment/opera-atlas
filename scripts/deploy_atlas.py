@@ -39,31 +39,9 @@ CANONICAL = ("opere/la-traviata/", "torino/teatro-regio/",
 
 
 VENUE_ASSETS = frozenset("assets/images/venues/oa-vd-000"+n+".webp" for n in ("071","084","085","086","087","088","089","090","091","092","093","094","095","096","097","098","099","100","101","102","103","104"))
-SANBAPOLIS_ASSET = "assets/images/venues/sanbapolis-platea.jpg"
-SANBAPOLIS_ORIGINAL = "https://s3-eu-west-1.amazonaws.com/static.opencity.opencontent.it/var/trento/storage/images/media/images/teatro-sanbapolis/37879-2-ita-IT/Teatro-Sanbapolis_reference.jpg"
-SANBAPOLIS_PROXY = "https://flyimg.opencityitalia.it/upload/rf_1,o_auto,w_2500,h_2500/https:%2F%2Fs3-eu-west-1.amazonaws.com%2Fstatic.opencity.opencontent.it%2Fvar%2Ftrento%2Fstorage%2Fimages%2Fmedia%2Fimages%2Fteatro-sanbapolis%2F37879-2-ita-IT%2FTeatro-Sanbapolis_reference.jpg"
-
-
-def stage_sanbapolis_photo(folder: Path, *, opener=None) -> None:
-    """Preserve a genuine CC BY JPEG locally; fail before upload if unavailable."""
-    opener = opener or urlopen
-    for url in (PUBLIC_URL + SANBAPOLIS_ASSET, PUBLIC_URL + "sanbapolis-platea.jpg", SANBAPOLIS_ORIGINAL, SANBAPOLIS_PROXY):
-        try:
-            request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "image/jpeg", "Cache-Control": "no-cache"})
-            with opener(request, timeout=30) as response:
-                data = response.read(3_000_001)
-                if (response.status != 200 or response.headers.get_content_type() != "image/jpeg"
-                    or not 1024 < len(data) <= 3_000_000
-                    or not data.startswith(b"\xff\xd8\xff") or not data.endswith(b"\xff\xd9")):
-                    continue
-            asset = folder / SANBAPOLIS_ASSET
-            asset.parent.mkdir(parents=True, exist_ok=True)
-            asset.write_bytes(data)
-            print("Staged credited Sanbàpolis JPEG:", len(data), "bytes")
-            return
-        except (OSError, ValueError):
-            continue
-    raise RuntimeError("Cannot acquire genuine Sanbàpolis JPEG; release stopped before upload")
+# Venue-specific aliases are data, not network requests during release.
+from scripts.reviewed_venue_media import aliases as reviewed_venue_aliases, stage as stage_reviewed_venue_photos
+REVIEWED_VENUE_ALIASES = frozenset(reviewed_venue_aliases())
 
 
 def sha(data: bytes) -> str:
@@ -71,23 +49,6 @@ def sha(data: bytes) -> str:
 
 
 ORFEO_ASSET = "assets/images/media/d95a6270cfb61bd714233e9b8d35da555a6493068d2935ee5de52087b814f0ec.webp"
-
-
-def stage_reviewed_venue_photos(destination: Path) -> None:
-    manifest = json.loads((ROOT / "data/reviewed-venue-media.json").read_text())
-    if manifest.get("schema_version") != 1:
-        raise ValueError("Invalid reviewed venue media")
-    for record in manifest["venues"].values():
-        path = Path(record["file"])
-        if path.parent != Path("data/editorial-media/reviewed") or path.is_symlink():
-            raise ValueError("Invalid reviewed venue photo path")
-        data = (ROOT / path).read_bytes()
-        digest = hashlib.sha256(data).hexdigest()
-        if digest != record["sha256"] or not data.startswith(b"\xff\xd8\xff"):
-            raise ValueError("Invalid reviewed venue photo")
-        target = destination / ("assets/images/media/" + digest + ".jpg")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
 
 
 def build(destination: Path) -> None:
@@ -210,7 +171,7 @@ def verify_live(folder: Path) -> None:
     for attempt in range(3):
         try:
             nonce=uuid.uuid4().hex
-            for file in sorted((FILES | ({SANBAPOLIS_ASSET} if (folder / SANBAPOLIS_ASSET).is_file() else set())) - {".htaccess"}):
+            for file in sorted((FILES | {name for name in REVIEWED_VENUE_ALIASES if (folder/name).is_file()}) - {".htaccess"}):
                 req=Request(PUBLIC_URL+file+"?release="+nonce,
                             headers={"Cache-Control":"no-cache","User-Agent":"OperaAtlasPublisher/1.0"})
                 with urlopen(req,timeout=20) as response:

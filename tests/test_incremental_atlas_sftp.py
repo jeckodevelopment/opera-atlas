@@ -54,7 +54,8 @@ class IncrementalDeployTests(unittest.TestCase):
         self.addCleanup(self.patch.stop)
         self.write("index.html", b"index")
         self.write("app.js", b"js")
-        self.write(m.SANBAPOLIS_ASSET, b"photo")
+        for alias in m.REVIEWED_VENUE_ALIASES:
+            self.write(alias, b"photo")
         self.write("opere/foo/index.html", b"foo")
         self.verified = []
     def write(self, name, data):

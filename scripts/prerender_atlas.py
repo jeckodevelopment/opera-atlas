@@ -162,6 +162,8 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             description=bio or description, subtitle="Compositore", summary=bio or description,
             image=DEFAULT_IMAGE, alt="Opera+ Atlas — repertorio lirico italiano",
             entity_type="Compositore")
+    from scripts.reviewed_venue_media import manifest as reviewed_venue_manifest
+    reviewed_venues = reviewed_venue_manifest()
     for v in directory:
         city,slug = v.get("city_slug"),v.get("slug")
         if not all(isinstance(s,str) and ROUTE.fullmatch(s) for s in (city,slug)):
@@ -175,8 +177,9 @@ def generate(destination: Path, catalog: Path) -> list[str]:
             alt = "Fotografia del teatro " + title + " a " + v["city"]
         elif safe_image(v.get("photo_url")) and safe_image(v.get("photo_source_url")) and v.get("photo_credit"):
             image,alt=v["photo_url"],v.get("photo_alt") or "Fotografia del teatro "+title
-        if v.get("id") == "oa-v-000072":
-            image,alt=ROOT_URL+"assets/images/venues/sanbapolis-platea.jpg","Platea del Teatro Sanbàpolis a Trento"
+        reviewed_photo=reviewed_venues.get(v.get("id"),{})
+        if reviewed_photo.get("public_alias"):
+            image,alt=ROOT_URL+reviewed_photo["public_alias"],reviewed_photo["alt"]
         add("/"+city+"/"+slug+"/", title=title+" — "+v["city"], heading=title,
             description=description, subtitle=v["city"]+" · "+v.get("region",""),
             summary=description, image=image,alt=alt,entity_type="Teatro")

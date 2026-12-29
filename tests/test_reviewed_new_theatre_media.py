@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReviewedNewTheatreMediaTests(unittest.TestCase):
     def test_venue_photos_are_staged_with_verified_bytes(self):
         manifest = json.loads((ROOT / "data/reviewed-venue-media.json").read_text())
-        self.assertEqual(set(manifest["venues"]), {"oa-v-000077", "oa-v-000078", "oa-v-000081", "oa-v-000082", "oa-v-000083"})
+        self.assertTrue({"oa-v-000072", "oa-v-000077", "oa-v-000078", "oa-v-000081", "oa-v-000082", "oa-v-000083"}.issubset(manifest["venues"]))
         with tempfile.TemporaryDirectory() as folder:
             stage_reviewed_venue_photos(Path(folder))
             for record in manifest["venues"].values():

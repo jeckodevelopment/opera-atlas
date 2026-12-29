@@ -286,3 +286,16 @@ Successful full/cached catalog and portrait workflows refresh the integration in
 The 13 exact sources in `data/site-work-artwork.json` were selected by editorial decision for the nonprofit Atlas website. On the SFTP release path, `scripts.stage_site_work_artwork` reuses a validated local archive copy or the previously committed site-only copy, otherwise downloads the exact pinned source, validates and converts it to a proportional, uncropped WebP (maximum 1600 px). The actual bytes are held in temporary release staging and uploaded under content-addressed paths, never committed to the public media archive. Existing credits, provenance and any known license are retained; site-only use does not grant a redistribution license. The Joomla-facing index may expose the exact staged site-only work cover for editorial use on opera.plus, including Magazine. It preserves the rights and credit metadata and does not authorize redistribution or other domains. No remote browser image fallback is introduced. Existing protected composer/venue workflows are unchanged.
 
 A release fails before upload when any canonical work lacks a valid local WebP, with per-ID diagnostics in the release log. Newly added works require approved local artwork before the next static deployment; editorial alternatives may be selected when a source is unavailable. The deploy workflow then checks every canonical ID in the public resolution registry, downloads its local WebP via HTTPS, and checks MIME, decode and content-addressed checksum. Only this public verification establishes effective coverage. The audit started with 141/154 WebP resolutions, even though the catalog manifest recorded 154/154 image references. The rejected remote-fallback branch was not merged. Issue #1039 remains open pending actual verification.
+
+
+## Alias storici e distribuzione dei media delle sedi
+
+Le foto locali già revisionate vengono materializzate offline dal registro
+`data/reviewed-venue-media.json`. Un alias pubblico preesistente può essere
+dichiarato nel registro con digest, attribuzione, licenza e descrizione;
+non richiede una funzione di deploy né un controllo specifico per un teatro.
+Per Sanbàpolis è archiviato il JPEG originale del Comune di Trento (CC BY 4.0,
+1170×780), confrontato con la corrispondente versione WebP dell'archivio Atlas;
+stessa fotografia, URL storico e crediti mantenuti. I file e le pagine
+modificati vengono verificati dal normale deploy incrementale tramite digest.
+Il deploy non ricontatta la fonte della foto.

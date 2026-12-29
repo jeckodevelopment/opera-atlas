@@ -11,8 +11,12 @@ LOCAL = re.compile(r"/atlas/assets/images/media/[0-9a-f]{64}\.(webp|jpg|png)")
 
 
 def resolve(source, registry, folder):
-    if source in (DEFAULT, ROOT + "/atlas/assets/images/venues/sanbapolis-platea.jpg"):
+    if source == DEFAULT:
         return source, None
+    from scripts.reviewed_venue_media import aliases
+    alias=source.removeprefix(ROOT + "/atlas/")
+    if alias in aliases() and (folder/alias).is_file():
+        return source, aliases()[alias]
     record = registry["external"].get(source)
     url = urlsplit(source)
     if not record and url.hostname == "commons.wikimedia.org" and url.path.startswith("/wiki/Special:Redirect/file/"):
@@ -84,11 +88,15 @@ def finalize(folder):
     html = path.read_text(encoding="utf-8")
     start = html.index('<h2>Fotografie dei teatri</h2>')
     end = html.index('<h2 id="composer-credits">', start)
-    sanbapolis = '<h2>Fotografie dei teatri</h2><p>Sanbàpolis, Trento: <a href="https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis">Archivio Comune di Trento</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>'
+    from scripts.reviewed_venue_media import aliases
+    venue_credits = '<h2>Fotografie dei teatri</h2>' + "".join(
+        "<p>"+escape(row["label"])+": "+safe_link(row["source_url"],row["credit"])+
+        " — "+safe_link(row["license_url"],row["license"])+".</p>"
+        for _,row in sorted(aliases().items()))
     orfeo = re.search(r'<li id="orfeo-photo-credit">[^<]*<a href="https://www\.tarantoperafestival\.it/">[^<]*</a>\.</li>', html[start:end])
     if not orfeo:
         raise ValueError("Missing or invalid credit for the local Teatro Orfeo photograph")
-    html = html[:start] + sanbapolis + "<ul>" + orfeo.group() + "</ul>" + credit_list(registry, composers) + html[end:]
+    html = html[:start] + venue_credits + "<ul>" + orfeo.group() + "</ul>" + credit_list(registry, composers) + html[end:]
     profiles = json.loads((folder / "composer-profiles.json").read_text()).get("profiles", {})
     index = json.loads((Path(__file__).resolve().parents[1] / "public/integrations/v1/entities.json").read_text())
     names = {e["id"]: e["title"] for e in index["entities"] if e["type"] == "composer"}
