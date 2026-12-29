@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T17:52:50+00:00",
+  "checked_at": "2026-12-29T19:34:29+00:00",
   "scope": "national",
-  "attempted": 0,
-  "outcomes": []
+  "attempted": 3,
+  "outcomes": [
+    {
+      "candidate_id": "oa-index-f01343e4b58412674f2c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Vicenza opera genre unverified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-c85123c24e92017c71b1",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Vicenza opera genre unverified"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-e817eae6ccbb8a64eab6",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "official_composer_credit:Vicenza opera genre unverified"
+      ],
+      "rows": 0
+    }
+  ]
 }
