@@ -27,6 +27,15 @@ on:
       - '!scripts/push_pipeline_operations_health.py'
       - '!scripts/audit_public_atlas.py'
       - '!scripts/push_live_publication_audit.py'
+      - '!scripts/replay_source_health.py'
+      # Static release/media staging never changes verified recite.
+      - '!scripts/reviewed_venue_media.py'
+      - '!scripts/incremental_atlas_sftp.py'
+      - '!scripts/finalize_atlas_release_media.py'
+      - '!scripts/stage_atlas_release_media.py'
+      - '!scripts/stage_composer_media.py'
+      - '!scripts/stage_site_work_artwork.py'
+      - '!scripts/verify_public_work_artwork.py'
       # Joomla integration is a read-only export with its own workflow.
       - '!scripts/publish_integration_index.py'
       - '!scripts/refresh_composer_portraits.py'
@@ -121,7 +130,7 @@ jobs:
       ATLAS_DEFER_REMAINING_CHECKPOINTS: 'true'
     outputs:
       evidence_handoff: ${{ steps.preserve_evidence.outputs.ready }}
-      recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
+      recovery_required: ${{ steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true' }}
     steps:
       - name: Checkout canonical data
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -168,14 +177,6 @@ jobs:
         run: python -m scripts.discover_san_carlo_future --allow-network
       - name: Acquire cross-source corroboration before national backlog
         run: python -m scripts.corroborate_performances
-      # An exact, first-party Rovigo detail URL is available even when the
-      # obsolete 2026/27 season slider fails. Discover it before the national
-      # queue so source discovery, detail evidence and canonical publication
-      # can complete in the same early checkpoint. All requests use robots.
-      - name: Acquire first-party Rovigo Traviata before national backlog
-        run: |
-          python -m scripts.discover_season_indexes --allow-network --source-key rovigo-sociale-opera-2026-27
-          python -m scripts.collect_candidate_details --allow-network --source-key rovigo-sociale-opera-2026-27 --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
       # Take a national checkpoint before the expensive source crawl. This
       # recovers the existing review backlog even if a later adapter or
       # knowledge-service step times out. Each detail fetch respects robots.
@@ -241,26 +242,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=atlas-notification-reconcile
-      - name: Reconcile pending Roma official detail pages ahead of slow crawl
-        run: |
-          python -m scripts.collect_candidate_details --allow-network --source-key opera-roma-season-2026-27 --run-state "$RUNNER_TEMP/atlas-detail-scan.json"
-          python -m scripts.reconcile_published_candidates
-          python -m scripts.reconcile_work_intelligence_health
-      - name: Checkpoint first-party Roma candidate classifications
-        id: roma_checkpoint
-        run: |
-          python -m scripts.work_identity_review
-          git add public/catalog/work-identity-review.json data/candidate-detail-evidence.json data/candidate-detail-health-partial.json public/catalog/candidate-detail-evidence.json data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json
-          if git diff --cached --quiet; then
-            echo "deferred=false" >> "$GITHUB_OUTPUT"
-            echo "No new Roma evidence to checkpoint."
-          else
-            git commit -m "data(roma): reconcile official source candidates before full refresh [skip ci]"
-            python -m scripts.safe_push_catalog
-          fi
       - name: Discover approved season indexes ahead of slow details
+        env:
+          SOURCE_SCAN_COMMIT: ${{ github.event.client_payload.scan_commit || '' }}
         run: |
-          python -m scripts.discover_season_indexes --allow-network --save-scan-state "$RUNNER_TEMP/atlas-index-scan.json"
+          if ! python -m scripts.reuse_index_checkpoint --revision "$SOURCE_SCAN_COMMIT" --output "$RUNNER_TEMP/atlas-index-scan.json"; then
+            python -m scripts.discover_season_indexes --allow-network --save-scan-state "$RUNNER_TEMP/atlas-index-scan.json"
+          fi
           # Index discovery can append candidates or reset provisional
           # states. Reconcile the same registry before any health snapshot
           # is shown in the diagnostics UI.
@@ -309,8 +297,9 @@ jobs:
         run: python -m scripts.rollover_season_indexes --allow-network
       - name: Discover production links from approved national season indexes
         run: |
-          # Recheck changed configurations and failed/partial observations,
-          # not every already verified, unchanged index from this same run.
+          # Recheck only new/changed configurations or missing observations.
+          # Failures are visible and retried on the next acquisition cycle,
+          # not repeated immediately in this run.
           python -m scripts.discover_season_indexes --allow-network --resume-scan "$RUNNER_TEMP/atlas-index-scan.json"
           python -m scripts.reconcile_published_candidates
           python -m scripts.reconcile_work_intelligence_health
@@ -382,7 +371,7 @@ jobs:
       # Preserve committed review inputs even when main advanced during acquisition.
       - name: Prepare deferred evidence handoff
         id: preserve_evidence
-        if: ${{ always() && steps.acquisition_base.outputs.sha != '' && (failure() || steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.roma_checkpoint.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true') }}
+        if: ${{ always() && steps.acquisition_base.outputs.sha != '' && (failure() || steps.early_national_checkpoint.outputs.deferred == 'true' || steps.cached_publication.outputs.deferred == 'true' || steps.early_season_checkpoint.outputs.deferred == 'true' || steps.early_verified_publish.outputs.deferred == 'true' || steps.source_checkpoint.outputs.deferred == 'true' || steps.publish_catalog.outputs.deferred == 'true') }}
         env:
           ATLAS_ACQUISITION_BASE: ${{ steps.acquisition_base.outputs.sha }}
         run: |

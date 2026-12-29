@@ -22,10 +22,13 @@ class IndependentEvidenceWorkflowTests(unittest.TestCase):
         self.assertIn("python -m unittest tests.test_candidate_detail_evidence",fast)
         self.assertIn("python -m scripts.build_verified_catalog --check",fast)
 
-    def test_shared_fetch_policy_changes_retrigger_source_health(self):
+    def test_shared_fetch_policy_changes_trigger_one_catalog_with_health(self):
         source=(ROOT/".github/workflows/refresh-source-health.yml").read_text(encoding="utf-8")
-        self.assertIn("      - 'opera_atlas/controlled_fetch.py'",source)
-        self.assertIn("      - 'data/season-index-config.json'",source)
+        from tests.test_workflow_trigger_scope import push_paths, github_path_match
+        paths=push_paths("refresh-catalog.yml")
+        self.assertTrue(github_path_match("opera_atlas/controlled_fetch.py",paths))
+        self.assertTrue(github_path_match("data/season-index-config.json",paths))
+        self.assertNotIn("  push:",source)
         self.assertIn("python -m scripts.discover_season_indexes --allow-network",source)
         self.assertIn("python -m scripts.source_automation --check",source)
 

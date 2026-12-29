@@ -15,8 +15,10 @@ integralmente implementata.
 5. Diagnostica operativa e notifiche. Non dovrebbero avviare autonomamente una
    nuova acquisizione nazionale quando non cambia la programmazione.
 
-L'health check attuale parte ogni tre ore al minuto 11 UTC, oltre ai push
-sui file pertinenti e ai retry espliciti. Scansiona davvero gli indici e
+Prima del riordino l'health check partiva ogni tre ore al minuto 11 UTC,
+oltre ai push sui file pertinenti e ai retry espliciti. Ora resta schedulato
+e manuale; i push di parser/configurazione sono gestiti dalla scansione del
+catalogo, che produce lo stesso health. Scansiona davvero gli indici e
 salva stato/candidati, non è un semplice ping. L'obiettivo è produrre lo
 stato per fonte dalla stessa acquisizione (esito, durata, ultimo successo,
 causa dell'errore, candidate), con un errore locale isolato dalle altre fonti.
@@ -113,6 +115,27 @@ il risultato originale resta in un artifact di recupero per 30 giorni e il
 job segnala il problema. Nessun nuovo crawl nazionale per il solo conflitto
 Git, né incremento dei timeout. Questo è il primo passo di #738, non ancora
 la condivisione del ciclo di acquisizione fra tutti i workflow.
+
+## Un solo passaggio sugli indici per una scoperta
+
+Quando la scansione periodica trova nuove candidate, avvia soltanto il
+catalogo, con il riferimento alla revisione che contiene le osservazioni
+ufficiali. Il catalogo riusa questo checkpoint se tutte le fonti sono
+state osservate nelle ultime tre ore, configurazione e codice sono
+compatibili, lo snapshot è immutato e nessuna identità di scoperta manca.
+Se non è utilizzabile scansiona normalmente; un esito negativo non diventa
+un successo soltanto perché riusato. Non lancia in parallelo un secondo
+acquisitore di dettagli per la stessa scoperta; il job dettagli conserva
+la sua esecuzione periodica/manuale e le altre cause indipendenti.
+
+La seconda passata del catalogo, dopo il rollover, visita solo fonti
+modificate o non osservate nello stesso checkpoint. Non tenta nuovamente
+nella stessa esecuzione gli errori transitori o le stagioni non pubblicate.
+Eliminati i passaggi anticipati esclusivi Rovigo e Roma: entrambe continuano
+tramite la normale scoperta, selezione nazionale dei dettagli e parser
+specifici. Preservati checkpoint nazionali e regole di corroborazione.
+Le verifiche speciali ancora presenti per Napoli, Firenze e migrazioni
+editoriali richiedono ulteriore consolidamento nel contratto F2.
 
 ## Lotti successivi
 

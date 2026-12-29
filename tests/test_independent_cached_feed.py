@@ -26,7 +26,9 @@ class CachedFeedWorkflowTests(unittest.TestCase):
         self.assertIn("python -m unittest discover -s tests -v",fast)
         self.assertIn("[skip ci]",fast)
         self.assertNotIn("--allow-network",fast)
-        self.assertNotIn("sftp",fast.casefold())
+        # Negative push-path filters may name SFTP scripts; only the
+        # executable jobs must remain independent of the deployment transport.
+        self.assertNotIn("sftp",fast.split("\njobs:",1)[1].casefold())
         self.assertNotIn("opera-atlas-cached-feed",slow)
 
 if __name__=="__main__":

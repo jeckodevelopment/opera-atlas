@@ -79,13 +79,14 @@ class DetailRunReuseTests(unittest.TestCase):
             path.write_text(json.dumps(state))
             self.assertEqual(details.load_detail_run_state(path),self.records)
 
-    def test_only_national_workflow_shares_state_across_four_passes(self):
+    def test_only_national_workflow_shares_state_across_two_generic_passes(self):
         root=details.ROOT/".github/workflows"
         workflow=(root/"refresh-catalog.yml").read_text()
         token='--run-state "$RUNNER_TEMP/atlas-detail-scan.json"'
         calls=[line for line in workflow.splitlines()
                if "python -m scripts.collect_candidate_details --allow-network" in line]
-        self.assertEqual(len(calls),4)
+        self.assertEqual(len(calls),2)
+        self.assertTrue(all("--source-key" not in line for line in calls))
         self.assertTrue(all(token in line for line in calls))
         self.assertNotIn("--run-state",(root/"collect-candidate-details-fast.yml").read_text())
 
