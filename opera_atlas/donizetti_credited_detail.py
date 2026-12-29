@@ -34,7 +34,7 @@ class BlockLines(HTMLParser):
         self._flush()
 
 
-def parse_credited_detail(html:str,*,url:str):
+def parse_credited_detail(html:str,*,url:str,source_key:str|None=None):
     parsed=urlsplit(url)
     if (parsed.scheme!="https" or parsed.hostname!="www.donizettiopera.org"
         or parsed.port is not None or parsed.username or parsed.password
@@ -103,8 +103,21 @@ def parse_credited_detail(html:str,*,url:str):
         or composer.split()[0].casefold() in
            ("direttore","compositore","maestro","da","ignoto")):
         raise ValueError("invalid or generic first-party composer credit")
-    venue,recite=parse_detail(html,source_key="donizetti-opera-2026",
+    from scripts.discover_season_indexes import eligible
+    if source_key is None:
+        source_key=("donizetti-opera-2026" if eligible("donizetti-opera-2026",url)
+                    else "donizetti-opera-2027")
+    if source_key not in ("donizetti-opera-2026","donizetti-opera-2027"):
+        raise ValueError("unapproved Donizetti source key")
+    venue,recite=parse_detail(html,source_key=source_key,
                               url=url,title=title,composer=composer)
+    if source_key=="donizetti-opera-2027":
+        if any(day<"2027-01-01" for day,_ in recite):
+            raise ValueError("historic Donizetti dates not in future source")
+        if re.fullmatch(r"20\d{2}-\d{2}-\d{2}",parsed.path.rstrip("/").split("/")[-1]):
+            year=parsed.path.rstrip("/").split("/")[-1][:4]
+            if any(day[:4]!=year for day,_ in recite):
+                raise ValueError("Donizetti dated event outside URL year")
     from opera_atlas.national_detail_parser import clean
     visible=clean(html)
     info=re.search(r"\bInfo\b",visible,re.I)

@@ -18,7 +18,8 @@ CUES=re.compile(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie]|sospes[o
 def parse_detail(html:str,*,source_key:str,url:str,title:str,composer:str):
     parsed=urlsplit(url)
     hosts={"carlo-felice-season-2026-27":"www.carlofelice.it",
-           "donizetti-opera-2026":"www.donizettiopera.org"}
+           "donizetti-opera-2026":"www.donizettiopera.org",
+           "donizetti-opera-2027":"www.donizettiopera.org"}
     if (source_key not in hosts or parsed.scheme!="https"
         or parsed.hostname!=hosts[source_key] or parsed.port is not None
         or parsed.query or parsed.fragment or parsed.username or parsed.password):
@@ -28,7 +29,7 @@ def parse_detail(html:str,*,source_key:str,url:str,title:str,composer:str):
             raise ValueError("untrusted Carlo Felice detail path")
     else:
         from scripts.discover_season_indexes import eligible
-        if not eligible("donizetti-opera-2026",url):
+        if not eligible(source_key,url):
             raise ValueError("untrusted Donizetti detail path")
     # The Carlo Felice ticket widget uses inline elements for the date,
     # subscription turn and clock. The common visible-text helper does not
