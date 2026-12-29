@@ -42,34 +42,27 @@ class AutoCatalogueTests(unittest.TestCase):
         return evidence,candidates
 
     def test_six_messina_recite_are_canonical_and_repeat_safe(self):
-        from scripts.publish_catalog_v2 import ROOT
-        details=json.loads((ROOT/"data/candidate-detail-evidence.json").read_text())["evidence"]
-        # Pin the original three observations; live discovery may later add
-        # more works or reobserve the same URL with a different production.
-        case_ids={
-            "oa-index-725487d437f63ba0cf3e",
-            "oa-index-cf2044dac191fa690c37",
-            "oa-index-d0635be1ed1020408065",
-        }
-        by_id={x["candidate_id"]:x for x in details
-               if x["candidate_id"] in case_ids}
-        known=json.loads((ROOT/"data/season-index-candidates.json").read_text())["candidates"]
-        cases=[x for x in known if x["id"] in case_ids]
-        self.assertEqual(set(by_id),case_ids)
+        from pathlib import Path
+        snapshot=json.loads((Path(__file__).parent/"fixtures/historical_messina.json").read_text())
+        cases=snapshot["candidates"]
         self.assertEqual(len(cases),3)
-        for x in cases:self.assertIn(x["id"],by_id)
+        self.assertEqual({x["candidate_id"] for x in snapshot["evidence"]},
+                         {x["id"] for x in cases})
         fixture={"schema_version":1,"candidates":[{**x,"status":"needs_review"}
                                                    for x in cases]}
-        evidence={"schema_version":1,"evidence":list(by_id.values())}
+        evidence={"schema_version":1,"evidence":snapshot["evidence"]}
         facts,reg,urls,report=promote(self.facts,self.registry,evidence,fixture,[],
                                        today=date(2026,11,22))
-        observed=[p for p in facts["productions"]
-                  if p["source_url"] in {x["official_url"] for x in cases}]
-        self.assertEqual(len(observed),3,report)
-        self.assertEqual(sum(len(p["dates"]) for p in observed),6)
-        self.assertTrue(all(p["municipality"]=="Messina"
-                            and p["venue"]=="Teatro Vittorio Emanuele"
-                            and p["region"]=="Sicilia" for p in observed))
+        expected={(e["source_url"],f["event_title"],f["composer"],f["date"],f["starts_at"][11:16])
+                  for e in snapshot["evidence"] for f in e["event_facts"]}
+        self.assertEqual(len(expected),6)
+        observed={(p["source_url"],p["title"],p["composer"],day,clock)
+                  for p in facts["productions"]
+                  if p["municipality"]=="Messina"
+                  and p["venue"]=="Teatro Vittorio Emanuele"
+                  and p["region"]=="Sicilia"
+                  for day,clock in p["dates"]}
+        self.assertTrue(expected <= observed,report)
         again,reg2,_,res=promote(facts,reg,evidence,fixture,urls,
                                  today=date(2026,11,22))
         self.assertEqual(res["new_recite"],0)

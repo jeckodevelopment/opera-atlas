@@ -1,0 +1,219 @@
+{
+  "candidates": [
+    {
+      "id": "oa-index-1a02a18e39758285a976",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-21T22:34:11+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    },
+    {
+      "id": "oa-index-725b23f651111cce4982",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=373",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-22T01:26:53+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    },
+    {
+      "id": "oa-index-93538b402fa3e844ca69",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-21T22:34:11+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    },
+    {
+      "id": "oa-index-ad96ee377d30a4426219",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-22T01:26:53+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    },
+    {
+      "id": "oa-index-b79b2b7737225d1a67dc",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-21T22:34:11+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    },
+    {
+      "id": "oa-index-cc153c7d05d996b2b68b",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372",
+      "status": "already_catalogued",
+      "first_seen": "2026-11-22T01:26:53+00:00",
+      "last_seen": "2026-11-22T12:32:18+00:00"
+    }
+  ],
+  "evidence": [
+    {
+      "candidate_id": "oa-index-1a02a18e39758285a976",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
+      "content_sha256": "5aa82a53dbf547dfdc8d15de9a822b44913e38cef546543c3d1be36da14bcbfc",
+      "checked_at": "2026-11-22T12:49:15+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-12",
+          "starts_at": "2027-02-12T20:30:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-14",
+          "starts_at": "2027-02-14T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/1/6/csm_otello_web_13c731913b.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Otello",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-725b23f651111cce4982",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=373",
+      "content_sha256": "38b92e9a9107be75aae3c4ad0b84d43ed236458d496035ad02d2069b0142ed22",
+      "checked_at": "2026-11-22T12:48:29+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-10-30",
+          "starts_at": "2026-10-30T20:30:00+01:00"
+        },
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-11-01",
+          "starts_at": "2026-11-01T16:30:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-93538b402fa3e844ca69",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/",
+      "content_sha256": "ecacfc68135abe8f3115cc498efef51f53bb89f393ae77397aa0d4b455aa025c",
+      "checked_at": "2026-11-22T12:48:09+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:30:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/f/5/csm_barbiere_siviglia_web_fc8d7280b7.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il barbiere di Siviglia",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-ad96ee377d30a4426219",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375",
+      "content_sha256": "89343b86bf99a100427ff6d617ed755c28ca56be91e6883de11f5037417f9944",
+      "checked_at": "2026-11-22T12:48:45+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-12-11",
+          "starts_at": "2026-12-11T20:30:00+01:00"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T16:30:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.marialisadecarolis.it//public/photogallery/copertine/rigoletto-medium.jpg",
+        "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Rigoletto",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-b79b2b7737225d1a67dc",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
+      "content_sha256": "04890d467538edbf93ee6777c59e2c67a74df35eca28fa04744e49778154396e",
+      "checked_at": "2026-11-22T12:49:09+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/0/d/csm_aida_web_bf2c333978.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Aida",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-cc153c7d05d996b2b68b",
+      "source_key": "sassari-de-carolis-opera-2026",
+      "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372",
+      "content_sha256": "ae34a31832486076e420b2e7420bf5d89249ba62626faa0c8b632cb4b2e3142f",
+      "checked_at": "2026-11-22T12:48:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-09-25",
+          "starts_at": "2026-09-25T20:30:00+02:00"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Comunale di Sassari",
+          "date": "2026-09-27",
+          "starts_at": "2026-09-27T16:30:00+02:00"
+        }
+      ]
+    }
+  ]
+}
