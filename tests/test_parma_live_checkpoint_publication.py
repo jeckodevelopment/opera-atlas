@@ -1,6 +1,7 @@
 """Regression: real checkpoint may publish only verified public Parma recite."""
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 from scripts.auto_catalogue import official_identity_candidates, promote_new_works
 from scripts.collect_candidate_details import OUTPUT as DETAILS
@@ -17,9 +18,9 @@ class ParmaLiveCheckpointPublicationTests(unittest.TestCase):
         candidates=json.loads(CANDIDATES.read_text())
         detail=json.loads(DETAILS.read_text())
         selected=[{**c,"status":"needs_review"} for c in candidates["candidates"]
-                  if c["official_url"]==URL]
+                  if c["official_url"]==URL and c["id"]==base_id("parma-opera-2027",URL)]
         matched=[e for e in detail["evidence"]
-                 if e.get("source_url")==URL]
+                 if e.get("source_url")==URL and e["candidate_id"]==base_id("parma-opera-2027",URL)]
         self.assertEqual(len(selected),1)
         self.assertEqual(len(matched),1)
         self.assertEqual(len(matched[0]["event_facts"]),2)

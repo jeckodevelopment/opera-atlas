@@ -2,6 +2,7 @@
 import copy
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 from pathlib import Path
 
@@ -24,8 +25,10 @@ class HaydnSharedStagingTests(unittest.TestCase):
         candidate_doc=json.loads(Path("data/season-index-candidates.json").read_text())
         evidence_doc=json.loads(Path("data/candidate-detail-evidence.json").read_text())
         selected=[{**x,"status":"needs_review"} for x in candidate_doc["candidates"]
-                  if x.get("official_url") in URLS]
-        evidence=[x for x in evidence_doc["evidence"] if x.get("source_url") in URLS]
+                  if x.get("official_url") in URLS
+                  and x["id"]==base_id("haydn-rolling-opera",x["official_url"])]
+        evidence=[x for x in evidence_doc["evidence"] if x.get("source_url") in URLS
+                  and x["candidate_id"]==base_id("haydn-rolling-opera",x["source_url"])]
         self.assertEqual(len(selected),2)
         self.assertEqual(len(evidence),2)
         for row in evidence:

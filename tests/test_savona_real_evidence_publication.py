@@ -5,6 +5,7 @@ homepage changes or when one of several works on the same URL is dropped.
 """
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 
 from scripts.auto_catalogue import promote,split_verified_season
@@ -21,7 +22,8 @@ class SavonaRealEvidenceToCatalogTests(unittest.TestCase):
         evidence=json.loads(DETAILS.read_text(encoding="utf-8"))
         candidates=json.loads(CANDIDATES.read_text(encoding="utf-8"))
         real=[r for r in evidence["evidence"]
-              if r["source_key"]==SOURCE and r["source_url"]==URL]
+              if r["source_key"]==SOURCE and r["source_url"]==URL
+              and r["candidate_id"]==base_id(SOURCE,URL)]
         self.assertEqual(len(real),1,"Savona official evidence not acquired")
         item=real[0]
         self.assertEqual(item["status"],"needs_editorial_review")
@@ -30,7 +32,8 @@ class SavonaRealEvidenceToCatalogTests(unittest.TestCase):
         official={"schema_version":1,"evidence":real}
         candidate={"schema_version":1,"candidates":[{**x,"status":"needs_review"}
                    for x in candidates["candidates"]
-                   if x["source_key"]==SOURCE and x["official_url"]==URL]}
+                   if x["source_key"]==SOURCE and x["official_url"]==URL
+                   and x["id"]==base_id(SOURCE,URL)]}
         self.assertEqual(len(candidate["candidates"]),1)
         original=json.loads(MANIFEST.read_text(encoding="utf-8"))
         registry=json.loads(REGISTRY.read_text(encoding="utf-8"))

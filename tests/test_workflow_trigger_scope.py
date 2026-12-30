@@ -112,6 +112,24 @@ class TriggerScopeTests(unittest.TestCase):
             recovery.index("python -m unittest discover -s tests -v"),
             recovery.index("git commit -m"))
 
+    def test_saved_acquisition_checkpoint_can_be_replayed_without_web_scan(self):
+        path=".github/workflows/publish-cached-catalog.yml"
+        patterns=push_paths("refresh-catalog.yml")
+        self.assertFalse(github_path_match(path,patterns))
+        self.assertFalse(github_path_match("tests/test_rome_three_editorial_cards.py",patterns))
+        workflow=(ROOT / "publish-cached-catalog.yml").read_text(encoding="utf-8")
+        self.assertIn("run-id: ${{ inputs.recovery_run_id }}",workflow)
+        self.assertIn("name: atlas-evidence-handoff-${{ inputs.recovery_attempt }}",workflow)
+        self.assertIn("github-token: ${{ github.token }}",workflow)
+        replay=workflow.split('if [ -z "${RECOVERY_RUN_ID:-}" ]; then',1)[1].split("            else",1)[1].split("            fi",1)[0]
+        self.assertIn("scripts.recover_source_evidence import",replay)
+        self.assertIn("--profile recovery",replay)
+        self.assertIn("python -m unittest discover -s tests -v",replay)
+        self.assertNotIn("--allow-network",replay)
+        self.assertLess(replay.index("python -m unittest"),replay.index("git add"))
+        self.assertIn("test -f",replay)
+        self.assertIn("scripts.stage_recovery_feed",replay)
+
     def test_catalog_validation_jobs_install_image_dependency_before_tests(self):
         # The full suite imports PIL even in jobs that never acquire media.
         refresh = (ROOT / "refresh-catalog.yml").read_text(encoding="utf-8")

@@ -11,6 +11,7 @@ from scripts.auto_catalogue import official_identity_candidates,promote_new_work
 from scripts.discover_season_indexes import OUTPUT as CANDIDATES
 from scripts.collect_candidate_details import OUTPUT as EVIDENCE
 from scripts.auto_work_research import OUT as INTELLIGENCE
+from opera_atlas.reobservations import base_id
 
 SOURCE="opera-roma-season-2026-27"
 EXPECTED={
@@ -18,6 +19,12 @@ EXPECTED={
  "iphigenie-en-tauride":("Iphigénie en Tauride","Christoph Willibald Gluck",5),
  "il-trovatore":("Il trovatore","Giuseppe Verdi",7),
 }
+
+def reviewed_observation(evidence,source,url):
+    original=base_id(source,url)
+    return [x for x in evidence if x["candidate_id"]==original
+            and x["source_key"]==source and x["source_url"]==url]
+
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -38,16 +45,26 @@ class RomeThreeCardsTests(unittest.TestCase):
                 self.assertEqual(item["composer"],composer)
                 self.assertTrue(validate_history(item["history"]))
                 self.assertTrue(45<=len(item["synopsis"])<=300)
-                # The original reviewed observation is the reference; later
-                # independent recrawls of the URL do not invalidate it.
-                facts=[x for x in evidence if x["source_url"]==item["source_url"]
-                       and x["source_key"]==SOURCE and not x.get("parent_candidate_id")]
+                # The original evidence has the deterministic source ID.
+                # Other observations of the URL may lack parent metadata.
+                facts=reviewed_observation(evidence,SOURCE,item["source_url"])
                 self.assertEqual(len(facts),1)
                 self.assertEqual(len(facts[0]["event_facts"]),n)
                 self.assertEqual({(x["event_title"],x["composer"]) for x in facts[0]["event_facts"]},
                                  {(title,composer)})
                 self.assertEqual(art[slug]["kind"],"archival_work_image")
                 self.assertIn("commons.wikimedia.org",art[slug]["source_url"])
+
+    def test_original_observation_is_unique_even_without_parent_metadata(self):
+        import copy
+        url="https://www.operaroma.it/spettacoli/andrea-chenier-3/"
+        current=read(EVIDENCE)["evidence"]
+        actual=reviewed_observation(current,SOURCE,url)
+        self.assertEqual(len(actual),1)
+        repeat=copy.deepcopy(actual[0])
+        repeat["candidate_id"]="oa-index-00000000000000000000"
+        repeat.pop("parent_candidate_id",None)
+        self.assertEqual(reviewed_observation([repeat,*current],SOURCE,url),actual)
 
     def test_all_three_promote_through_common_work_graph_without_duplicates(self):
         registry=read(REGISTRY)
