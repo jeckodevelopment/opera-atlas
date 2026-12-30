@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T22:14:00+00:00",
+  "checked_at": "2026-12-30T22:41:15+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -17,25 +17,11 @@
       "title_hint": "samson et dalila"
     },
     {
-      "candidate_id": "oa-index-a4b540e642931fc5c877",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza",
-      "title_hint": "il grinch cosenza"
-    },
-    {
       "candidate_id": "oa-index-a8e2c034d578d6490ea6",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/",
       "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
-    },
-    {
-      "candidate_id": "oa-index-ab2ee5eb33efeaeec5c8",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "parma-opera-2027",
-      "official_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/",
-      "title_hint": "opera e potere"
     },
     {
       "candidate_id": "oa-index-b3515251ee2e47dbe08f",
@@ -1725,6 +1711,12 @@
       "official_url": "https://www.tcbo.it/evento/opera/accabadora-2027/"
     },
     {
+      "candidate_id": "oa-index-a4b540e642931fc5c877",
+      "status": "excluded_nonopera",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza"
+    },
+    {
       "candidate_id": "oa-index-a50d4128ef4b9605dc15",
       "status": "already_catalogued",
       "work_id": "oa-w-000148",
@@ -1793,6 +1785,12 @@
       "work_id": "oa-w-000073",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/"
+    },
+    {
+      "candidate_id": "oa-index-ab2ee5eb33efeaeec5c8",
+      "status": "excluded_nonopera",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/"
     },
     {
       "candidate_id": "oa-index-ab6612954af20d7d7cad",

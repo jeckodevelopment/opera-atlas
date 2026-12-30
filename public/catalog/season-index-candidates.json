@@ -4337,7 +4337,7 @@
       "id": "oa-index-a4b540e642931fc5c877",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "official_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-30T14:09:24+00:00",
       "last_seen": "2026-12-30T21:54:02+00:00"
     },
@@ -4527,7 +4527,7 @@
       "id": "oa-index-ab2ee5eb33efeaeec5c8",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/",
-      "status": "needs_review",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-30T14:09:24+00:00",
       "last_seen": "2026-12-30T21:54:02+00:00"
     },
