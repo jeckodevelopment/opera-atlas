@@ -12451,6 +12451,47 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c560a2d9cf3ec21f45f5",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
+      "content_sha256": "a2146e440c1fe0cb2420cca44c2b8e6a1a4ec920b2db03529fd7cf6b943cbf9d",
+      "checked_at": "2026-12-30T23:59:22+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Norma",
+          "date": "2027-09-16",
+          "starts_at": "2027-09-16T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Norma",
+          "date": "2027-09-19",
+          "starts_at": "2027-09-19T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Norma",
+          "date": "2027-09-22",
+          "starts_at": "2027-09-22T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Norma",
+          "date": "2027-09-25",
+          "starts_at": "2027-09-25T18:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/NORMA_INTERNO_cb04974477_SLIDE_HOME_c7a07216a5.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Norma",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-c7550cc03f6919a29281",
       "source_key": "cilea-reggio-rolling-opera",
       "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
