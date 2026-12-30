@@ -34,6 +34,10 @@
       {
         "composer": "Leonardo Vinci",
         "work_id": "oa-w-000167"
+      },
+      {
+        "composer": "Béla Bartók",
+        "work_id": "oa-w-000170"
       }
     ]
   },
@@ -5408,6 +5412,17 @@
       "title": "La sonnambula",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/la-sonnambula/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-w-000170",
+      "image": null,
+      "subtitle": "Béla Bartók",
+      "title": "Il castello del Principe Barbablù",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/il-castello-del-principe-barbablu/"
     },
     {
       "aliases": [],
@@ -13165,6 +13180,38 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000464",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro dell'Opera di Roma",
+      "title": "Il barbiere di Siviglia",
+      "type": "production",
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-barbiere-di-siviglia-il-barbiere-di-sivigliabartoli-capuano/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-s-000465",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro dell'Opera di Roma",
+      "title": "Il castello del Principe Barbablù",
+      "type": "production",
+      "url": "https://opera.plus/atlas/roma/teatro-dell-opera-di-roma/il-castello-del-principe-barbablu/",
+      "work_ids": [
+        "oa-w-000170"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14320,5 +14367,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "bc239430a6c2d442b7ce21c281b24317b6e5f012"
+  "source_revision": "345c8e6ccdf6a71ce2b4276159086078ce589892"
 }
