@@ -5390,6 +5390,28 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000169",
+      "image": {
+        "alt": "Ritratto di Vincenzo Bellini",
+        "author": "Pietro Luchini",
+        "credit": "Pietro Luchini — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Lucchini-Bellini.jpg",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lucchini-Bellini.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Lucchini-Bellini.jpg"
+      },
+      "subtitle": "Vincenzo Bellini",
+      "title": "La sonnambula",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-sonnambula/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -13092,6 +13114,57 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000461",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Massimo Bellini",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "type": "production",
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000462",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Massimo Bellini",
+      "title": "Tosca",
+      "type": "production",
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000463",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Massimo Bellini",
+      "title": "La sonnambula",
+      "type": "production",
+      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/la-sonnambula/",
+      "work_ids": [
+        "oa-w-000169"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14247,5 +14320,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "362d2babf0669baa71369bbeb87324894dcf7c64"
+  "source_revision": "bc239430a6c2d442b7ce21c281b24317b6e5f012"
 }
