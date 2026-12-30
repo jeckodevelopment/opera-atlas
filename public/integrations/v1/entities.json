@@ -6625,10 +6625,10 @@
       "id": "oa-s-000060",
       "image": null,
       "production_kind": "staging",
-      "subtitle": "Teatro La Fenice",
+      "subtitle": "Teatro Malibran",
       "title": "Partenope",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/partenope/",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/partenope/",
       "work_ids": [
         "oa-w-000029"
       ]
@@ -6676,10 +6676,10 @@
       "id": "oa-s-000063",
       "image": null,
       "production_kind": "staging",
-      "subtitle": "Teatro La Fenice",
+      "subtitle": "Teatro Malibran",
       "title": "Nozze istriane",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-la-fenice/nozze-istriane/",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/nozze-istriane/",
       "work_ids": [
         "oa-w-000032"
       ]
@@ -13025,18 +13025,69 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000005"
+        "oa-c-000031"
       ],
       "fallback_image": null,
-      "id": "oa-s-000456",
+      "id": "oa-s-000457",
       "image": null,
       "production_kind": "staging",
       "subtitle": "Teatro Malibran",
-      "title": "Nozze istriane",
+      "title": "L’elisir d’amore",
       "type": "production",
-      "url": "https://opera.plus/atlas/venezia/teatro-malibran/nozze-istriane/",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/elisir-d-amore/",
       "work_ids": [
-        "oa-w-000032"
+        "oa-w-000073"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000064"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000458",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Malibran",
+      "title": "Pagliacci",
+      "type": "production",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/pagliacci/",
+      "work_ids": [
+        "oa-w-000006"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000038"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000459",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Malibran",
+      "title": "Piccolo Orso e la montagna di ghiaccio",
+      "type": "production",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "work_ids": [
+        "oa-w-000105"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000038"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000460",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Malibran",
+      "title": "Piccolo Orso e la montagna di ghiaccio",
+      "type": "production",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/piccolo-orso-e-la-montagna-di-ghiaccio-2027-01-23/",
+      "work_ids": [
+        "oa-w-000105"
       ]
     },
     {
@@ -14185,5 +14236,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "9aed05fafb661b3ef7db9cde3960d6928d550483"
+  "source_revision": "71936a52b835d62e4c010efee913f5efe09b2618"
 }
