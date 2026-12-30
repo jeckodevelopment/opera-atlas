@@ -1523,8 +1523,8 @@
       "candidate_id": "oa-index-1b8efaff8ae212c11d83",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/",
-      "content_sha256": "3eb9d0d32948fd1dab017d40c5eb8b395e0855d092311e95b45eb89b19127fc4",
-      "checked_at": "2026-12-30T14:21:46+00:00",
+      "content_sha256": "4e0a021dad64483c549f68357cefac85580a3ba7104e24d2644b2530b958305a",
+      "checked_at": "2026-12-30T15:07:10+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7070,6 +7070,47 @@
         "source_url": "https://www.fondazionepergolesispontini.com/eventi/lesecuzione-sotto-lo-sguardo-di-tosca-2/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di L'ESECUZIONE",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-7b5fe61f095a2358b06f",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+      "content_sha256": "0d1006812a398af71b571cde62fc5884ffb1a085cbdf4bbd32993f33941f70f1",
+      "checked_at": "2026-12-30T15:07:23+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-23",
+          "starts_at": "2027-02-23T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-26",
+          "starts_at": "2027-02-26T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-28",
+          "starts_at": "2027-02-28T15:30:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-03-02",
+          "starts_at": "2027-03-02T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/TROVATORE_A_per_sito_ee380fc2dd.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il trovatore",
         "kind": "official_production_image"
       }
     },

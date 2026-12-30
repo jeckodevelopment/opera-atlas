@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T14:25:09+00:00",
+  "checked_at": "2026-12-30T15:07:52+00:00",
   "scope": "national",
-  "attempted": 12,
+  "attempted": 14,
   "outcomes": [
     {
       "candidate_id": "oa-index-1b8efaff8ae212c11d83",
       "outcome": "facts_found",
-      "rows": 1,
-      "reused_in_run": true,
-      "observed_at": "2026-12-30T14:21:46+00:00"
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
@@ -45,6 +43,11 @@
       "rows": 0
     },
     {
+      "candidate_id": "oa-index-7b5fe61f095a2358b06f",
+      "outcome": "facts_found",
+      "rows": 4
+    },
+    {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -64,18 +67,6 @@
         "canonical_work:no_evidence",
         "authority_work:no_evidence",
         "official_composer_credit:missing or contradictory official Parma composer",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -151,7 +142,19 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
   ],
-  "reused_in_run": 1
+  "reused_in_run": 0
 }
