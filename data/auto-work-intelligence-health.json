@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T02:11:41+00:00",
+  "checked_at": "2026-12-30T02:36:09+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -36,13 +36,6 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
       "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
-    },
-    {
-      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "maggio-fiorentino-calendar-2027",
-      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
-      "title_hint": "don giovanni 2027"
     },
     {
       "candidate_id": "oa-index-a8e2c034d578d6490ea6",
@@ -458,6 +451,13 @@
       "official_url": "https://www.teatrolafenice.it/event/madamabutterflycallegari/"
     },
     {
+      "candidate_id": "oa-index-255a382f764736dcb810",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000156",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    {
       "candidate_id": "oa-index-268aa3f92f6c3dfaafaa",
       "status": "already_catalogued",
       "work_id": "oa-w-000112",
@@ -547,6 +547,13 @@
       "work_id": "oa-w-000025",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-368dad22eb7cad38e9af",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000037",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann"
     },
     {
       "candidate_id": "oa-index-38153086f06a94fc3f99",
@@ -652,6 +659,13 @@
       "work_id": "oa-w-000062",
       "source_key": "salerno-verdi-opera-2026",
       "official_url": "https://cultura.comune.salerno.it/eventi/trovatore-2026/"
+    },
+    {
+      "candidate_id": "oa-index-49fddf1b114e11a69824",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000035",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
     },
     {
       "candidate_id": "oa-index-4d1f34e8ade7fc6e36ea",
@@ -785,6 +799,13 @@
       "work_id": "oa-w-000031",
       "source_key": "pinerolo-incontro-rolling",
       "official_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma"
+    },
+    {
+      "candidate_id": "oa-index-61fe291ddd388da98e9e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000033",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027"
     },
     {
       "candidate_id": "oa-index-6270274da7ef189d5bec",
@@ -1123,6 +1144,13 @@
       "official_url": "https://www.liricocagliari.it/evento/maria-stuarda/"
     },
     {
+      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000023",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    {
       "candidate_id": "oa-index-860f12713eaf94e49a3f",
       "status": "already_catalogued",
       "work_id": "oa-w-000007",
@@ -1338,6 +1366,13 @@
       "work_id": "oa-w-000024",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/la-boheme-4/"
+    },
+    {
+      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/la-traviata-2027"
     },
     {
       "candidate_id": "oa-index-991f446bf3f27044b019",
@@ -2131,6 +2166,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/lohengrin/"
     },
     {
+      "candidate_id": "oa-index-e672f15088aa08f1edae",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000155",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream"
+    },
+    {
       "candidate_id": "oa-index-e6f08bbcef00e05cc2ee",
       "status": "already_catalogued",
       "work_id": "oa-w-000105",
@@ -2199,6 +2241,13 @@
       "work_id": "oa-w-000008",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris"
+    },
+    {
+      "candidate_id": "oa-index-f294cc27cd83af89886e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000059",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano"
     },
     {
       "candidate_id": "oa-index-f2e706992e9fbbf83950",
