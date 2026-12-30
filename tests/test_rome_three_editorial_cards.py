@@ -38,7 +38,10 @@ class RomeThreeCardsTests(unittest.TestCase):
                 self.assertEqual(item["composer"],composer)
                 self.assertTrue(validate_history(item["history"]))
                 self.assertTrue(45<=len(item["synopsis"])<=300)
-                facts=[x for x in evidence if x["source_url"]==item["source_url"]]
+                # The original reviewed observation is the reference; later
+                # independent recrawls of the URL do not invalidate it.
+                facts=[x for x in evidence if x["source_url"]==item["source_url"]
+                       and x["source_key"]==SOURCE and not x.get("parent_candidate_id")]
                 self.assertEqual(len(facts),1)
                 self.assertEqual(len(facts[0]["event_facts"]),n)
                 self.assertEqual({(x["event_title"],x["composer"]) for x in facts[0]["event_facts"]},

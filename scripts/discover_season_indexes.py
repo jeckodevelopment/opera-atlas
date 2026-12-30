@@ -295,7 +295,6 @@ EXCLUDED_PATHS={
         "alevtinaioffeunder35",
         "vinicio-capossela-e-pierpaolo-capovilla",
         "gaia-banfi-lultima-maccaia",
-        "piccolo-orso-e-la-montagna-di-ghiaccio",
         "zsigmond-gerloczy",
         "percorsi-della-danza-cinema-e-danza-il-musical",
         "concertoriccardofrizzasinopoliperosi",
@@ -1737,6 +1736,13 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                     "fenice-opera-2026-27", "carlo-felice-season-2026-27",
                     "petruzzelli-opera-2027"}
         links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
+        fenice_page_health={}
+        if key=="fenice-opera-2026-27":
+            from opera_atlas.fenice_archive import collect_pages
+            links,fenice_page_health=collect_pages(target,page.html,links,
+                lambda url:fetcher(db,source_id=source_id,url=url,network_enabled=True).html,
+                lambda url,html:extract(key,url,html,1),
+                (AccessDenied,FetchUnavailable,ValueError))
         if key in early_keys:
             if key=="giglio-lucca-opera-2026-27":
                 year=int(re.search(r"stagione-(20\d{2})-",target)[1])
@@ -1795,13 +1801,15 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                 return verified,{"next_season_status":"verified",
                                  "next_season_url":target,
                                  "next_season_links":len(verified),
-                                 "next_season_partial_index":True}
+                                 "next_season_partial_index":True,
+                                 **({"next_season_pagination_complete":fenice_page_health["pagination_complete"]} if fenice_page_health else {})}
         if item["key"]=="scala-season-2026-27":
             prefix=urlsplit(target).path.replace("/index.html","/opera/")
             if not all(urlsplit(link).path.startswith(prefix) for link in links):
                 raise ValueError("mixed Scala season results")
         return links,{"next_season_status":"verified",
-                      "next_season_url":target,"next_season_links":len(links)}
+                      "next_season_url":target,"next_season_links":len(links),
+                      **({"next_season_pagination_complete":fenice_page_health["pagination_complete"]} if fenice_page_health else {})}
     except (AccessDenied,FetchUnavailable,ValueError):
         return [],{"next_season_status":"unavailable_or_invalid",
                   "next_season_url":target,"next_season_links":0}
@@ -2206,6 +2214,12 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
     elif primary_unavailable:
         page_health={"pages_checked":1,"pagination_complete":False,
                      "diagnostic":"primary_official_html_unavailable"}
+    elif item["key"]=="fenice-opera-2026-27":
+        from opera_atlas.fenice_archive import collect_pages
+        urls,page_health=collect_pages(item["url"],page.html,urls,
+            lambda url:fetcher(db,source_id=row["id"],url=url,network_enabled=True).html,
+            lambda url,html:extract(item["key"],url,html,1),
+            (AccessDenied,FetchUnavailable,ValueError))
     elif item["key"]=="opera-roma-season-2026-27":
         # The official genre lists the current season across two
         # pages. Read both from the exact approved host, with the
@@ -2268,7 +2282,8 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                             "independent_pages_checked":detail_counts["checked"]})
     statuses.append({"key":item["key"],
                      "status":("partial_pagination" if (page_health.get("pagination_complete") is False
-                                    or rolling_health.get("pagination_complete") is False) else "success"),
+                                    or rolling_health.get("pagination_complete") is False
+                                    or next_season_health.get("next_season_pagination_complete") is False) else "success"),
                      **page_health,
                      **rolling_health,
                      **next_season_health,
