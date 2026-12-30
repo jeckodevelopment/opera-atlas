@@ -1608,6 +1608,18 @@
         "https://archiviostorico.operaroma.it/opera/la-sonnambula/",
         "https://corago.unibo.it/opera/Z000001175"
       ]
+    },
+    "il-castello-del-principe-barbablu": {
+      "librettist": "Béla Balázs",
+      "premiere_year": 1918,
+      "premiere_date": "1918-05-24",
+      "premiere_venue": "Teatro dell'Opera di Budapest",
+      "premiere_city": "Budapest",
+      "sources": [
+        "https://www.boosey.com/opera/moreDetails?musicID=4462",
+        "https://www.opera.hu/en/programme/2026-2027/bluebeards-castle/",
+        "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
+      ]
     }
   },
   "works_by_id": {

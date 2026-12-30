@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T19:37:02+00:00",
+  "checked_at": "2026-12-30T19:47:05+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -120,6 +120,13 @@
       "work_id": "oa-w-000045",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/"
+    },
+    {
+      "candidate_id": "oa-index-02ebca40960e0479d817",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000170",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
     },
     {
       "candidate_id": "oa-index-03fa95f1d0382ffee131",
@@ -288,6 +295,13 @@
       "work_id": "oa-w-000019",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/"
+    },
+    {
+      "candidate_id": "oa-index-17a69cbc853d19b40c34",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000064",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/la-rondine/"
     },
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
@@ -568,6 +582,13 @@
       "work_id": "oa-w-000031",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/"
+    },
+    {
+      "candidate_id": "oa-index-2c138ce08e5926b91f8e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/"
     },
     {
       "candidate_id": "oa-index-2ce551aa102c0671cd04",

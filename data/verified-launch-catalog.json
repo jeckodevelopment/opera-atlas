@@ -11469,6 +11469,36 @@
           "17:30"
         ]
       ]
+    },
+    {
+      "key": "auto-2c138ce08e5926b9",
+      "title": "Il barbiere di Siviglia",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro dell'Opera di Roma",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/",
+      "dates": [
+        [
+          "2027-05-27",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-02ebca40960e0479",
+      "title": "Il castello del Principe Barbablù",
+      "composer": "Béla Bartók",
+      "venue": "Teatro dell'Opera di Roma",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
+      "dates": [
+        [
+          "2026-12-04",
+          "20:00"
+        ]
+      ]
     }
   ]
 }

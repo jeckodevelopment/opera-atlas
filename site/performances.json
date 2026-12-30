@@ -12865,6 +12865,24 @@
       ]
     },
     {
+      "id": "curated:auto-02ebca40960e0479:2026-12-04",
+      "starts_at": "2026-12-04T20:00:00+01:00",
+      "local_date": "2026-12-04",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Il castello del Principe Barbablù",
+      "composer": "Béla Bartók",
+      "venue": "Teatro dell'Opera di Roma",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
+      ]
+    },
+    {
       "id": "curated:auto-645435245131b4d3:2026-12-04",
       "starts_at": "2026-12-04T20:00:00+01:00",
       "local_date": "2026-12-04",
@@ -23544,6 +23562,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/"
+      ]
+    },
+    {
+      "id": "curated:auto-2c138ce08e5926b9:2027-05-27",
+      "starts_at": "2027-05-27T20:00:00+02:00",
+      "local_date": "2027-05-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Il barbiere di Siviglia",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro dell'Opera di Roma",
+      "municipality": "Roma",
+      "region": "Lazio",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/"
       ]
     },
     {

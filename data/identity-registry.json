@@ -1072,6 +1072,13 @@
       "title": "La sonnambula",
       "composer": "Vincenzo Bellini",
       "authority_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf"
+    },
+    "il castello del principe barbablù|béla bartók": {
+      "id": "oa-w-000170",
+      "slug": "il-castello-del-principe-barbablu",
+      "title": "Il castello del Principe Barbablù",
+      "composer": "Béla Bartók",
+      "authority_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
     }
   },
   "venues": {
@@ -5473,6 +5480,23 @@
       "slug": "la-sonnambula",
       "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
       "season": "2027"
+    },
+    "auto-2c138ce08e5926b9": {
+      "id": "oa-s-000464",
+      "work_id": "oa-w-000038",
+      "venue_id": "oa-v-000017",
+      "slug": "il-barbiere-di-siviglia",
+      "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/",
+      "season": "2027",
+      "route_slug": "il-barbiere-di-siviglia-il-barbiere-di-sivigliabartoli-capuano"
+    },
+    "auto-02ebca40960e0479": {
+      "id": "oa-s-000465",
+      "work_id": "oa-w-000170",
+      "venue_id": "oa-v-000017",
+      "slug": "il-castello-del-principe-barbablu",
+      "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -15382,6 +15406,18 @@
       "staging_id": "oa-s-000108",
       "original_date": "2026-11-20",
       "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "auto-2c138ce08e5926b9|2027-05-27": {
+      "id": "oa-r-001719",
+      "staging_id": "oa-s-000464",
+      "original_date": "2027-05-27",
+      "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/"
+    },
+    "auto-02ebca40960e0479|2026-12-04": {
+      "id": "oa-r-001720",
+      "staging_id": "oa-s-000465",
+      "original_date": "2026-12-04",
+      "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
     }
   },
   "reserved_works": {
