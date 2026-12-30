@@ -1860,6 +1860,7 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                      tls_pages,timestamp,*,network_enabled,check_next_season):
     """Run one source adapter, including its source-specific recovery policy."""
     future_urls,future_health=[],{}
+    detail_counts={"denied":0,"checked":0}
     if item["access_status"]!="approved":
         statuses.append({"key":item["key"],"status":item["access_status"],"links":0})
         return
@@ -1982,18 +1983,20 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                   item["key"]=="rovigo-sociale-opera-2026-27"
                   else extract(item["key"],index_url,page.html,min_links))
             from opera_atlas import santa_cecilia_opera as santa
+            from opera_atlas.index_fetch_reuse import independent_pages
+            def fetch_detail(target):
+                return fetcher(db,source_id=row["id"],url=target,network_enabled=True)
             if item["key"] == santa.KEY:
                 # The archive expands cumulatively. Request the
                 # bounded final page once and reject a full limit.
-                extra = fetcher(db, source_id=row["id"],
-                                url=santa.calendar_page(santa.MAX_PAGES),
-                                network_enabled=True)
-                links, count = santa.extract_index(extra.html)
-                if count >= santa.MAX_PAGES * 18:
-                    raise ValueError("season index incomplete or structure changed")
+                links,count=santa.extract_index(page.html)
+                for _,extra in independent_pages([santa.calendar_page(santa.MAX_PAGES)],
+                                                   fetch_detail,detail_counts):
+                    links,count=santa.extract_index(extra.html)
+                    if count >= santa.MAX_PAGES * 18:
+                        raise ValueError("season index incomplete or structure changed")
                 urls = []
-                for target in links:
-                    detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
+                for target,detail in independent_pages(links,fetch_detail,detail_counts):
                     try:
                         santa.parse_detail(detail.html, url=target)
                     except santa.NotOpera:
@@ -2002,10 +2005,8 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
             if item["key"] == "csa-music-rolling-opera":
                 from opera_atlas.new_regional_opera import select_csa_programmes
                 pages = []
-                for target in urls:
-                    detail = fetcher(db, source_id=row["id"], url=target,
-                                     network_enabled=True)
-                    pages.append((target, detail.html))
+                for target,detail in independent_pages(urls,fetch_detail,detail_counts):
+                    pages.append((target,detail.html))
                 urls = select_csa_programmes(pages)
         except ValueError as exc:
             # TCBO's current-season opera filter explicitly reports
@@ -2238,8 +2239,9 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, parse_detail as new_detail, NotOpera
     if item["key"] in NEW:
         verified = []
-        for target in urls:
-            detail = fetcher(db, source_id=row["id"], url=target, network_enabled=True)
+        from opera_atlas.index_fetch_reuse import independent_pages
+        for target,detail in independent_pages(urls,lambda target:fetcher(
+                db,source_id=row["id"],url=target,network_enabled=True),detail_counts):
             try:
                 new_detail(detail.html, key=item["key"], url=target)
             except NotOpera:
@@ -2257,8 +2259,13 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                        "first_seen":timestamp,"last_seen":timestamp}
         elif seen[uid]["status"]=="needs_review":
             seen[uid]["last_seen"]=timestamp
+    if detail_counts["denied"]:
+        page_health.update({"pagination_complete":False,"diagnostic":"partial_page_access_denied",
+                            "independent_pages_denied":detail_counts["denied"],
+                            "independent_pages_checked":detail_counts["checked"]})
     statuses.append({"key":item["key"],
-                     "status":("partial_pagination" if page_health.get("pagination_complete") is False else "success"),
+                     "status":("partial_pagination" if (page_health.get("pagination_complete") is False
+                                    or rolling_health.get("pagination_complete") is False) else "success"),
                      **page_health,
                      **rolling_health,
                      **next_season_health,

@@ -26,6 +26,19 @@ class VogheraTests(unittest.TestCase):
         links, health=scan_calendar(first,lambda u: second if u==page2 else self.fail(u))
         self.assertEqual(links,[URL]);self.assertEqual(health['calendar_event_count'],3)
         self.assertTrue(health['pagination_complete'])
+    def test_denial_of_next_page_keeps_verified_first_page_partial(self):
+        from opera_atlas.controlled_fetch import AccessDenied
+        page2=BASE+'eventi/elenco/page/2/'
+        first=calendar(card('opera-futura','Opera lirica di Giuseppe Verdi'),next_url=page2)
+        def fetch(db,*,source_id,url,network_enabled):
+            if url==page2: raise AccessDenied("robots.txt denies access")
+            self.assertEqual(url,INDEX)
+            return FetchResult(url,first,'x',len(first))
+        result,checked=scan(json.loads(CONFIG.read_text()),{'schema_version':1,'candidates':[]},
+            fetcher=fetch,network_enabled=True,source_keys={KEY})
+        self.assertEqual(checked[0]['status'],'partial_pagination')
+        self.assertEqual(checked[0]['diagnostic'],'partial_page_access_denied')
+        self.assertEqual([x['official_url'] for x in result['candidates']],[URL])
     def test_verified_mixed_calendar_without_opera_does_not_fail(self):
         links,health=scan_calendar(calendar(card('concerto','Concerto jazz')),lambda u:self.fail(u))
         self.assertEqual(links,[]);self.assertTrue(health['empty_official_opera_calendar'])

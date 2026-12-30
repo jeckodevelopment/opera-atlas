@@ -142,16 +142,29 @@ class RobotsPolicyCache:
     """
     def __init__(self):
         self._entries = {}
+        self._restricted = set()
+        self._denied = set()
         self.reused = 0
 
     def get(self, key):
-        parser = self._entries.get(key)
+        parser = None if key in self._restricted else self._entries.get(key)
         if parser is not None:
             self.reused += 1
         return parser
 
     def remember(self, key, parser):
-        self._entries[key] = parser
+        if key not in self._restricted:
+            self._entries[key] = parser
+
+    def restrict(self, key, *urls):
+        """One applicable denial switches the rest of the source to per-page checks."""
+        self._entries.pop(key, None)
+        self._restricted.add(key)
+        for url in urls:
+            self._denied.add((key, url))
+
+    def previously_denied(self, key, *urls):
+        return any((key, url) in self._denied for url in urls)
 
     def remember_absence(self, key):
         parser = RobotFileParser()
@@ -218,6 +231,8 @@ def fetch_official_html(
     # acquisition. A missing/unreachable file is not such a directive.
     # Never override a destination's HTTP denial or follow redirects.
     policy_key = (source_id, source["official_url"], robots_url)
+    if robots_cache is not None and robots_cache.previously_denied(policy_key, url, target_url):
+        raise AccessDenied("robots.txt denies access")
     parser = robots_cache.get(policy_key) if robots_cache is not None else None
     if parser is None:
         robots = None
@@ -258,6 +273,8 @@ def fetch_official_html(
                     robots_cache.remember(policy_key, parser)
     if parser is not None and (not parser.can_fetch(USER_AGENT, url)
                                or not parser.can_fetch(USER_AGENT, target_url)):
+        if robots_cache is not None:
+            robots_cache.restrict(policy_key, url, target_url)
         raise AccessDenied("robots.txt denies access")
     # A transient connection failure or server-side 5xx may be retried once.
     # Do not retry 401/403/429, redirects, robots denial, invalid content or

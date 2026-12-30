@@ -256,13 +256,18 @@ di errore, purché il runner sia ancora disponibile.
 ## Riduzione delle richieste alle pagine di policy
 
 La scansione degli indici legge robots.txt una sola volta per ciascuna
-fonte e origine approvata nell'intero ciclo, conservando solo la regola
-interpretata (non il corpo HTTP). Anche l'assenza certa (HTTP 404/410)
+fonte e origine approvata nell'intero ciclo se la policy permette gli
+accessi, conservando solo la regola interpretata (non il corpo HTTP). Anche l'assenza certa (HTTP 404/410)
 viene conservata per quel ciclo e la scansione prosegue senza divieti
 espliciti. Un errore temporaneo, risposta incompleta o non interpretabile
 non viene conservato: alla richiesta successiva il controllo riprova
 fino alla prima lettura valida o assenza certa. Una nuova scansione
-riparte sempre con osservazioni nuove. Ogni URL viene verificata
+riparte sempre con osservazioni nuove. Se una regola nega una pagina,
+quella destinazione viene esclusa senza tentativi di aggiramento e per
+le altre pagine della stessa fonte si effettua una nuova lettura robots
+per pagina fino a fine ciclo. Liste di dettagli indipendenti continuano
+dopo il divieto; la copertura parziale è esplicita, senza cancellare
+le osservazioni già valide. Ogni URL viene verificata
 separatamente contro la regola e il perimetro di accesso; nessun controllo
 di autorizzazione, redirect, limitazione HTTP o contenuto è rimosso.
 

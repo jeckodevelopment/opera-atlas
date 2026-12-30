@@ -43,6 +43,21 @@ class EvergreenUmbriaTests(unittest.TestCase):
                 self.assertEqual(links,[]);self.assertEqual(state["programme_state"],"awaiting_official_programme")
         self.assertEqual(parse(ARTICLE,key="spoleto-caio-tls-rolling",url=URL,registry={"works":{}})[0]["starts_at"],"20:30")
 
+    def test_blocked_annual_article_does_not_prevent_other_accessible_article(self):
+        from opera_atlas.controlled_fetch import AccessDenied
+        other='https://tls-belli.it/82a-stagione-lirica-sperimentale/'
+        index=SEARCH.replace("https://other.invalid/82a", "https://tls-belli.it/82a").replace(">81a Stagione lirica sperimentale</a>",">Stagione lirica sperimentale 2027</a>")
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            if url==other: raise AccessDenied("robots.txt denies access")
+            return {rolling.SEARCH:index,URL:ARTICLE}[url]
+        links,health=rolling.scan_rolling(SEASON,key="assisi-lyrick-tls-rolling",
+            today=date(2027,3,1),fetch=fetch,registry={"works":{}})
+        self.assertIn(other,calls)
+        self.assertEqual(links,[URL])
+        self.assertFalse(health["pagination_complete"])
+        self.assertEqual(health["diagnostic"],"partial_page_access_denied")
     def test_unknown_invalid_and_composite_sources_fail_closed(self):
         with self.assertRaises(ValueError):rolling.season_page_year('<h2>Stagione 2027</h2>')
         with self.assertRaises(ValueError):rolling.search_announcements('<h1>Not found</h1>',2027)

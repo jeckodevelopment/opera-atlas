@@ -100,7 +100,17 @@ def scan_calendar(html,fetch):
         seen.add(url)
         current,next_url,n=read_page(html,url);links.update(current);cards+=n
         if next_url is None: return sorted(links),{'pagination_complete':True,'calendar_event_count':cards,'empty_official_opera_calendar':not links}
-        url=next_url;html=fetch(url)
+        from opera_atlas.controlled_fetch import AccessDenied
+        url=next_url
+        try:
+            html=fetch(url)
+        except AccessDenied as exc:
+            if str(exc)!="robots.txt denies access":
+                raise
+            return sorted(links),{"pagination_complete":False,"calendar_event_count":cards,
+                                  "diagnostic":"partial_page_access_denied",
+                                  "independent_pages_denied":1,
+                                  "empty_official_opera_calendar":False}
     raise ValueError('calendar pagination limit')
 
 

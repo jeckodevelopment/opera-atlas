@@ -14,7 +14,7 @@ def is_failure(row, *, field):
     state = row.get(field)
     if field == "status":
         return (state in ("unavailable_or_invalid", "partial_pagination")
-                and row.get("diagnostic") != "future_official_programme_unverified")
+                and row.get("diagnostic") not in ("future_official_programme_unverified", "partial_page_access_denied"))
     return state == "unavailable_or_invalid"
 
 def with_history(row, old, *, checked_at, previous_checked_at=None, field="status"):

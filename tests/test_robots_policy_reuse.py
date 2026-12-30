@@ -33,6 +33,12 @@ class RobotsPolicyReuseTests(unittest.TestCase):
             self.fetch(SOURCE+"private/blocked", opener)
         self.assertEqual(opener.calls, [self.robots, URL, URL+"-new-title"])
         self.assertEqual(self.cache.reused, 2)
+        self.fetch(URL+"-later-allowed", opener)
+        with self.assertRaises(AccessDenied):
+            self.fetch(SOURCE+"private/blocked", opener)
+        self.fetch(URL+"-another-allowed", opener)
+        self.assertEqual(opener.calls, [self.robots, URL, URL+"-new-title",
+                         self.robots, URL+"-later-allowed", self.robots, URL+"-another-allowed"])
 
     def test_unavailable_or_malformed_policy_is_not_cached(self):
         for robots in (None, b"<html>not robots</html>", b"unstructured robots", b"User-agent: *\nAllow: /\xff"):
@@ -106,14 +112,14 @@ class RobotsPolicyReuseTests(unittest.TestCase):
                 self.fetch(URL+"-new", opener)
                 self.assertEqual(opener.calls.count(self.robots),1)
 
-    def test_first_disallowed_target_also_retains_real_policy(self):
+    def test_first_disallowed_target_switches_to_per_page_checks(self):
         opener = FakeOpener(robots=b"User-agent: *\nDisallow: /private/")
         with self.assertRaises(AccessDenied):
             self.fetch(SOURCE+"private/blocked", opener)
         self.fetch(URL, opener)
         with self.assertRaises(AccessDenied):
             self.fetch(SOURCE+"private/another", opener)
-        self.assertEqual(opener.calls, [self.robots, URL])
+        self.assertEqual(opener.calls, [self.robots, self.robots, URL, self.robots])
 
     def test_new_source_and_new_scan_have_separate_cache(self):
         opener = FakeOpener()
@@ -170,15 +176,32 @@ class RobotsPolicyReuseTests(unittest.TestCase):
                 if target == ORIGIN+"robots.txt":
                     return Response(b"User-agent: *\nAllow: /\n", content_type="text/plain")
                 return Response(html[target].encode())
-        opener = Pages()
         config = json.loads(CONFIG.read_text())
-        with patch("opera_atlas.controlled_fetch.build_opener", return_value=opener):
-            candidates, status = scan(config, {"schema_version":1,"candidates":[]},
-                network_enabled=True, check_next_season=False, source_keys={KEY},
-                measure_duration=True)
-        self.assertEqual(status[0]["status"],"success")
-        self.assertEqual(status[0]["robots_policy_reuses"],len(html)-1)
-        self.assertEqual(opener.calls.count(ORIGIN+"robots.txt"),1)
-        self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html))
-        self.assertIn(new_url,{row["official_url"] for row in candidates["candidates"]})
-        self.assertTrue(set(others).isdisjoint({row["official_url"] for row in candidates["candidates"]}))
+        for denied in (False,True):
+            with self.subTest(denied=denied):
+                class PolicyPages(Pages):
+                    def open(self, request, timeout=None):
+                        if denied and request.full_url == ORIGIN+"robots.txt":
+                            self.calls.append(request.full_url)
+                            return Response(b"User-agent: *\nDisallow: /concerto/sinfonico-0/\n",
+                                            content_type="text/plain")
+                        return super().open(request,timeout)
+                opener=PolicyPages()
+                with patch("opera_atlas.controlled_fetch.build_opener", return_value=opener):
+                    candidates, status = scan(config, {"schema_version":1,"candidates":[]},
+                        network_enabled=True, check_next_season=False, source_keys={KEY},
+                        measure_duration=True)
+                if denied:
+                    self.assertEqual(status[0]["status"],"partial_pagination")
+                    self.assertEqual(status[0]["diagnostic"],"partial_page_access_denied")
+                    self.assertEqual(status[0]["independent_pages_denied"],1)
+                    self.assertNotIn(others[0],opener.calls)
+                    self.assertGreater(opener.calls.count(ORIGIN+"robots.txt"),1)
+                    self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html)-{others[0]})
+                else:
+                    self.assertEqual(status[0]["status"],"success")
+                    self.assertEqual(status[0]["robots_policy_reuses"],len(html)-1)
+                    self.assertEqual(opener.calls.count(ORIGIN+"robots.txt"),1)
+                    self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html))
+                self.assertIn(new_url,{row["official_url"] for row in candidates["candidates"]})
+                self.assertTrue(set(others).isdisjoint({row["official_url"] for row in candidates["candidates"]}))

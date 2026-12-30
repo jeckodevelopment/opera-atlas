@@ -59,6 +59,25 @@ class SourceAutomationTests(unittest.TestCase):
         self.assertEqual(report["awaiting_official_programme"],
                          sum(v["source_attention"] == "awaiting_official_programme" for v in report["venues"]))
 
+    def test_partial_page_denial_is_visible_without_entire_venue_outage(self):
+        import json
+        from scripts.source_automation import DIRECTORY, DAILY, INDEX
+        key="roma-santa-cecilia-rolling-opera"
+        report=build(json.loads(DIRECTORY.read_text()),json.loads(DAILY.read_text()),
+                     {"sources":[]},json.loads(INDEX.read_text()),{"sources":[
+                         {"key":key,"status":"partial_pagination",
+                          "diagnostic":"partial_page_access_denied","current_scan_verified":False,
+                          "independent_pages_checked":12,"independent_pages_denied":1}]})
+        venue=next(v for v in report["venues"] if v["venue"]=="Auditorium Parco della Musica Ennio Morricone")
+        self.assertEqual(venue["status"],"operational")
+        self.assertEqual(venue["source_attention"],"partial_access")
+        self.assertEqual(venue["outage_state"],"none")
+        self.assertEqual(venue["recent_successful_connectors"],0)
+        self.assertEqual(report["venues_with_partial_access"],1)
+        source=next(r for r in report["index_scan_attention"]["sources"] if r["source_key"]==key)
+        self.assertEqual(source["scan_classification"],"partial_access_blocked")
+        self.assertEqual(source["independent_pages_denied"],1)
+
     def test_trapani_shared_festival_source_covers_both_verified_physical_venues(self):
         from scripts.source_automation import DIRECTORY, DAILY, INDEX, INDEX_VENUES, build
         import json
