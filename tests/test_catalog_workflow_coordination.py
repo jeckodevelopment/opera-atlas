@@ -25,14 +25,15 @@ class CatalogWorkflowCoordinationTests(unittest.TestCase):
         workflow=(ROOT/"publish-cached-catalog.yml").read_text(encoding="utf-8")
         detail=(ROOT/"collect-candidate-details-fast.yml").read_text(encoding="utf-8")
         self.assertIn("types: [cached-catalog-retry, cached-catalog-contention-retry]",workflow)
-        self.assertEqual(workflow.count("-f event_type=cached-catalog-contention-retry"),1)
+        self.assertNotIn("-f event_type=cached-catalog-contention-retry",workflow)
         self.assertNotIn("-f event_type=cached-catalog-retry",workflow)
         self.assertIn("-f event_type=cached-catalog-retry",detail)
-        queue,report=workflow.split("- name: Report persistent cached publication contention",1)
-        self.assertIn("github.event.action != 'cached-catalog-contention-retry'",queue)
-        self.assertIn("github.event.action == 'cached-catalog-contention-retry'",report)
-        self.assertIn("exit 1",report)
-        self.assertNotIn("gh api",report)
+        self.assertIn("for attempt in 1 2 3 4; do",workflow)
+        self.assertLess(workflow.index("git reset --hard origin/main"),
+                        workflow.index("python -m scripts.catalog_finalize --profile preflight"))
+        self.assertIn("grep -qx 'deferred=true'",workflow)
+        self.assertIn("exit 1",workflow)
+        self.assertNotIn("gh api",workflow)
         self.assertNotIn("--allow-network",workflow)
 
     def test_short_workflows_remain_independent_of_long_crawl(self):

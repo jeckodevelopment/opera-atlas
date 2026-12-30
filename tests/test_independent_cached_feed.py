@@ -15,9 +15,10 @@ class CachedFeedWorkflowTests(unittest.TestCase):
         self.assertIn("cancel-in-progress: false",slow)
         self.assertIn("repository_dispatch:",fast)
         self.assertIn("cached-catalog-retry",fast)
-        self.assertIn("steps.commit_catalog.outputs.deferred == 'true'",fast)
-        self.assertIn("github.event.action != 'cached-catalog-contention-retry'",fast)
-        self.assertIn("github.event.action == 'cached-catalog-contention-retry'",fast)
+        self.assertIn("for attempt in 1 2 3 4; do",fast)
+        self.assertIn("git reset --hard origin/main",fast)
+        self.assertIn("grep -qx 'deferred=true'",fast)
+        self.assertIn("exit 1",fast)
         self.assertIn("python -m scripts.publish_cached_known",fast)
         for workflow in (fast,slow):
             self.assertIn("git add data/verified-launch-catalog.json",workflow)
