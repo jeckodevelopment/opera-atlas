@@ -18,8 +18,19 @@ SENSITIVE_PREFIXES=(
     "site/performances.json",
 )
 
+# These are observations of the pipeline/public site, not inputs to source
+# identity, canonical facts, or editorial publication. Exact paths only.
+# Same-file concurrent updates are still deferred below.
+OBSERVATIONAL_OUTPUTS = frozenset({
+    "data/pipeline-publication-observations.json",
+    "public/catalog/pipeline-operations-health.json",
+    "public/catalog/live-publication-health.json",
+    "public/catalog/composer-media-publication.json",
+})
+
 def source_affecting(paths:list[str])->bool:
-    return any(path.startswith(SENSITIVE_PREFIXES) for path in paths)
+    return any(path not in OBSERVATIONAL_OUTPUTS and path.startswith(SENSITIVE_PREFIXES)
+               for path in paths)
 
 # A source-health checkpoint contains ONLY the below diagnostic artifacts.
 # Canonical productions and unrelated venue metadata can advance on main
@@ -115,6 +126,11 @@ def safe_push(repo:Path,*,verify=None,max_attempts:int=3,
                   "diverged after concurrent changes; refresh latest main.")
             return "deferred"
         changed=git(repo,"diff","--name-only",base,upstream).stdout.splitlines()
+        local_paths=git(repo,"diff","--name-only",base,head).stdout.splitlines()
+        if set(local_paths).intersection(changed):
+            print("::warning::Catalog push deferred: concurrent writer modified "
+                  "the same output; regenerate from latest main.")
+            return "deferred"
         if conflict_checker(changed):
             print("::warning::Catalog push deferred: upstream source or canonical "
                   "data changed; a newer or scheduled refresh will rebuild.")

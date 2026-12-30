@@ -68,6 +68,32 @@ class SafePushTests(unittest.TestCase):
             self.assertEqual((clone/"docs/notes.md").read_text(),
                              "New documentation\n")
 
+    def test_disjoint_observation_commit_rebases_without_overwriting_evidence(self):
+        with TemporaryDirectory() as tmp:
+            pub,writer,remote=self.setup_repos(tmp)
+            evidence="data/pipeline-publication-observations.json"
+            (writer/evidence).write_text('{"checked":1}\n')
+            execute(writer,"add",".")
+            execute(writer,"commit","-m","independent observation")
+            execute(writer,"push","origin","main")
+            self.assertEqual(safe_push(pub,verify=lambda _:None),"published")
+            clone=Path(tmp)/"proof"
+            execute(Path(tmp),"clone","-b","main",str(remote),str(clone))
+            self.assertEqual((clone/evidence).read_text(),'{"checked":1}\n')
+            self.assertEqual((clone/"data/catalog.json").read_text(),'{"new":"recite"}\n')
+
+    def test_same_observational_output_never_rebases_over_concurrent_update(self):
+        with TemporaryDirectory() as tmp:
+            pub,writer,_=self.setup_repos(tmp)
+            evidence="data/pipeline-publication-observations.json"
+            execute(pub,"reset","--hard","HEAD^")
+            for repo,stamp in ((pub,1),(writer,2)):
+                (repo/evidence).write_text(str(stamp)+"\n")
+                execute(repo,"add",".")
+                execute(repo,"commit","-m","observation")
+            execute(writer,"push","origin","main")
+            self.assertEqual(safe_push(pub,verify=lambda _:self.fail("overlap")),"deferred")
+
     def test_partial_checkpoint_with_pending_tracked_changes_defers_without_loss(self):
         for staged in (False, True):
             with self.subTest(staged=staged), TemporaryDirectory() as tmp:

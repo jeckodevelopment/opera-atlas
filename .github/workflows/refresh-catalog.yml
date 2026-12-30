@@ -390,6 +390,12 @@ jobs:
   recover_from_checkpoint:
     needs: update
     if: ${{ always() && (needs.update.result == 'failure' || needs.update.outputs.recovery_required == 'true') }}
+    # Queue short canonical publishers together; long acquisition jobs
+    # keep their independent groups and retain CAS/checkpoint recovery.
+    concurrency:
+      group: atlas-canonical-publication
+      queue: max
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
