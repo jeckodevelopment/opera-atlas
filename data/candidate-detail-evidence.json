@@ -278,6 +278,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-0433047ba7caf5137bb3",
+      "source_key": "reggio-valli-opera-2026-27",
+      "source_url": "https://www.iteatri.re.it/spettacolo/death-in-venice/",
+      "content_sha256": "e7c7b0b4a345152c0226ecadbd8c5f370e20c7be7fc4fda1666a229d742b93af",
+      "checked_at": "2026-12-30T14:22:25+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Death in Venice",
+          "composer": "Benjamin Britten",
+          "date": "2027-01-29",
+          "starts_at": "2027-01-29T20:00:00+01:00",
+          "venue": "Teatro Valli"
+        },
+        {
+          "event_title": "Death in Venice",
+          "composer": "Benjamin Britten",
+          "date": "2027-01-31",
+          "starts_at": "2027-01-31T15:30:00+01:00",
+          "venue": "Teatro Valli"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-04fc7625bab27446a05d",
       "source_key": "modena-teatro-opera-2026-27",
       "source_url": "https://www.teatrocomunalemodena.it/spettacolo/daniele-furlati-i-salvatori-della-mezzanotte/",
@@ -799,6 +823,65 @@
           "date": "2026-12-01",
           "starts_at": null,
           "venue": "Teatro Metropolitan."
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-0cf684aa05e0cc2d89e6",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/",
+      "content_sha256": "5d247d756d8acb58a6deacec58094c4462c360bee2d037730b3277bcadd678f3",
+      "checked_at": "2026-12-30T14:21:58+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-25",
+          "starts_at": "2027-05-25T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-26",
+          "starts_at": "2027-05-26T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-27",
+          "starts_at": "2027-05-27T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-28",
+          "starts_at": "2027-05-28T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-29",
+          "starts_at": "2027-05-29T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-05-30",
+          "starts_at": "2027-05-30T17:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-06-01",
+          "starts_at": "2027-06-01T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
         }
       ]
     },
@@ -1440,8 +1523,8 @@
       "candidate_id": "oa-index-1b8efaff8ae212c11d83",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/",
-      "content_sha256": "39481f53ca86a51df6770d84a5f1983ca1ad4447aa0b803e428663a782149642",
-      "checked_at": "2026-12-30T07:12:06+00:00",
+      "content_sha256": "3eb9d0d32948fd1dab017d40c5eb8b395e0855d092311e95b45eb89b19127fc4",
+      "checked_at": "2026-12-30T14:21:46+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2325,6 +2408,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-22b7c077eed669781778",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/don-carlos/",
+      "content_sha256": "dcc9a976d7a39e1aab9f23d685fe9fff209c02194067df6561f0563d70d9a8f6",
+      "checked_at": "2026-12-30T14:22:03+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-26",
+          "starts_at": "2027-01-26T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-28",
+          "starts_at": "2027-01-28T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Don Carlos",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-233c880020b5ce74f2ea",
       "source_key": "carlo-felice-season-2026-27",
       "source_url": "https://www.carlofelice.it/spettacolo/litaliana-in-algeri/",
@@ -2382,6 +2510,30 @@
         "alt": "Immagine della produzione di L’italiana in Algeri",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-248387d5cb198fd246f2",
+      "source_key": "piacenza-opera-2026-27",
+      "source_url": "https://teatripiacenza.it/event/aida/",
+      "content_sha256": "3f1b80a11072f3adec360461cb3f879e35c10b50181149baaf034073c0cfb752",
+      "checked_at": "2026-12-30T14:22:20+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-19",
+          "starts_at": "2027-11-19T20:00:00+01:00",
+          "venue": "Teatro Municipale"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-21",
+          "starts_at": "2027-11-21T15:30:00+01:00",
+          "venue": "Teatro Municipale"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-24979e668286aa66e398",
@@ -9070,6 +9222,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-9c0a94ebea727f27b18c",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/il-ritorno-di-ulisse-in-patria-2027/",
+      "content_sha256": "07588080394c68c32f78ffdac60909e08e22bc0acbb0b6934539730395ea7a27",
+      "checked_at": "2026-12-30T14:21:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il ritorno di Ulisse in patria",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-03-02",
+          "starts_at": "2027-03-02T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il ritorno di Ulisse in patria",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-03-04",
+          "starts_at": "2027-03-04T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il ritorno di Ulisse in patria",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-03-06",
+          "starts_at": "2027-03-06T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il ritorno di Ulisse in patria",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-03-07",
+          "starts_at": "2027-03-07T16:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Ritorno-di-Ulisse-in-patria_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/il-ritorno-di-ulisse-in-patria-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il ritorno di Ulisse in patria",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
@@ -10145,6 +10342,65 @@
       ]
     },
     {
+      "candidate_id": "oa-index-afc1626110fb7d279dd1",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/dido-and-aeneas.html",
+      "content_sha256": "75542d8886e50471d8caeb37eeaa3aa2b52d87a529ddf8fe4d304dbc44453f82",
+      "checked_at": "2026-12-30T14:22:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-10-26",
+          "starts_at": "2027-10-26T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-10-28",
+          "starts_at": "2027-10-28T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-11-02",
+          "starts_at": "2027-11-02T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-11-06",
+          "starts_at": "2027-11-06T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-11-10",
+          "starts_at": "2027-11-10T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-11-13",
+          "starts_at": "2027-11-13T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Dido and Æneas",
+          "composer": "Henry Purcell",
+          "date": "2027-11-16",
+          "starts_at": "2027-11-16T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-b0533f3e143694200e0b",
       "source_key": "massimo-season-2026-27",
       "source_url": "https://www.teatromassimo.it/event/macbeth/",
@@ -10869,6 +11125,65 @@
           "venue": "Teatro Municipale"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-be46eb812dcc5b70d3f5",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/",
+      "content_sha256": "20ef82362547fd3e1d27bdc622043305e3bc925aa4e2d89f0a647ea70878bdc4",
+      "checked_at": "2026-12-30T14:22:29+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-12",
+          "starts_at": "2027-03-12T20:00:00+01:00"
+        },
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-13",
+          "starts_at": "2027-03-13T18:00:00+01:00"
+        },
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T16:00:00+01:00"
+        },
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-18",
+          "starts_at": "2027-03-18T20:00:00+01:00"
+        },
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-20",
+          "starts_at": "2027-03-20T16:00:00+01:00"
+        },
+        {
+          "event_title": "La Bohème",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T16:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroverdi-trieste.com/wp-content/uploads/2026/06/Boheme_2560x640-aspect-ratio-800-500.jpg",
+        "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La Bohème",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-bf715bf96f42b6bf0ef7",
@@ -12097,6 +12412,51 @@
           "venue": "Teatro Sangiorgi",
           "date": "2027-01-15",
           "starts_at": "2027-01-15T11:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-d566313e96f346e4277e",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/iphigenie-en-tauride/",
+      "content_sha256": "df179a4b9e1494291623dad98bd3823eae3b714975472c7bf3f952383c4c2a4f",
+      "checked_at": "2026-12-30T14:22:09+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Iphigénie en Tauride",
+          "composer": "Christoph Willibald Gluck",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T19:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Iphigénie en Tauride",
+          "composer": "Christoph Willibald Gluck",
+          "date": "2027-04-20",
+          "starts_at": "2027-04-20T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Iphigénie en Tauride",
+          "composer": "Christoph Willibald Gluck",
+          "date": "2027-04-22",
+          "starts_at": "2027-04-22T18:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Iphigénie en Tauride",
+          "composer": "Christoph Willibald Gluck",
+          "date": "2027-04-24",
+          "starts_at": "2027-04-24T16:30:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Iphigénie en Tauride",
+          "composer": "Christoph Willibald Gluck",
+          "date": "2027-04-27",
+          "starts_at": "2027-04-27T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
         }
       ]
     },
