@@ -79,8 +79,6 @@ def validate_case(case:dict)->None:
 
 def verify_pages(case:dict,pages:dict[str,str])->list[dict]:
     """Validate ALL required pages before accepting any performance."""
-    from opera_atlas.controlled_fetch import scoped_robots_fetcher
-    fetcher=scoped_robots_fetcher(fetcher)
     validate_case(case)
     urls=[case["issuer_repertoire_url"],case["independent_event_url"]]
     urls.extend(row["url"] for row in case["publisher_events"])
@@ -177,6 +175,8 @@ def integrate(case:dict,pages:dict[str,str],existing:dict,details:dict,now:str):
 
 def acquire(case:dict,*,fetcher=fetch_official_html):
     """Fetch each preapproved issuer and publisher page with robots gates."""
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     validate_case(case)
     urls=[case["issuer_repertoire_url"],
           *(r["url"] for r in case["publisher_events"]),
