@@ -12,6 +12,14 @@
 - Conservazione del last-known-good e delle evidenze valide. Un guasto di rete, parsing o indisponibilità locale non blocca le altre unità indipendenti; un errore globale d'integrità blocca la pubblicazione, non distrugge le evidenze.
 - Riutilizzo dei parser e del motore di pubblicazione esistenti, mantenimento del frontend statico, Git come persistenza, nessun servizio a pagamento o backend dedicato imposto da questa decisione.
 
+### 1.1 Completezza del catalogo: criteri di collaudo
+
+- Non confondere un connettore che risponde, o il 100% delle recite già osservate, con un cartellone completo. Per il collaudo confrontare una seconda superficie ufficiale (programma di stagione, elenco per genere, calendario o turni) con le produzioni **e le singole date**: includere le opere integrali in concerto e i programmi composti, escludere concerti non operistici e riduzioni secondo la policy editoriale.
+- Il connettore legge struttura, crediti e date, non liste chiuse di opere o compositori. Se una fonte ha più categorie o pagine, verificarne tutte quelle pertinenti. Una sola nuova opera valida è un risultato utile, anche se le altre pagine sono scomparse. Le soglie storiche non sono criteri di acquisizione.
+- Il confronto è unidirezionale: nuove osservazioni positive diventano evidenze e passano al normale processamento. Una data aggiuntiva certa aggiorna la produzione esistente, mantenendo identificativi e storia; una nuova opera passa dalla stessa validazione editoriale e di identità già prevista. Assenza di una pagina/recita non equivale ad annullamento, non è un difetto né motivo di blocco.
+- I test offline devono coprire almeno un titolo/compositore non noto, una stagione successiva, paginazione/complementi pertinenti, date aggiuntive, pagine ridotte o scomparse, conflitti (orario/sede/edizione), ripetizione idempotente ed esclusioni. Le attese numeriche sono ammesse soltanto su fixture immutabili, non sui cartelloni live.
+- Prima del merge verificare il flusso effettivo di acquisizione e pubblicazione su dati di prova o evidenze salvate, oltre ai test mirati. Registrare limiti, fonte e periodo verificato; le lacune certe vanno risolte dal processo ordinario, le informazioni ambigue restano candidate. Nessuna seconda scansione nazionale obbligatoria e nessun nuovo blocco di diagnostica.
+
 ## 2. Componenti e confini
 
 ```mermaid

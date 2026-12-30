@@ -5,7 +5,7 @@ import unittest
 from scripts.discover_season_indexes import extract, eligible
 from scripts.collect_candidate_details import parse_source_credited_opera_detail
 from opera_atlas.catania_season_brochure import KEY, parse_brochure, matches_published_slots
-from scripts.publish_cached_known import promote_cached_brochure_works
+from scripts.publish_cached_known import promote_cached_reviewed_works
 from scripts.publish_work_editorial import EDITORIAL,HISTORY
 from scripts.auto_catalogue import promote, SOURCE_ALLOWLIST
 from scripts.build_verified_catalog import MANIFEST
@@ -84,7 +84,7 @@ class CataniaBrochureTests(unittest.TestCase):
                 "status":"needs_editorial_review","event_facts":parse_source_credited_opera_detail(KEY,URL,fixture())}
         evidence={"schema_version":1,"evidence":[detail]};candidates={"schema_version":1,"candidates":[candidate]}
         after,ids,approved,report=promote(facts,registry,evidence,candidates,urls,today=date(2026,12,30))
-        after,ids,approved,ed,hist,news=promote_cached_brochure_works(after,ids,evidence,candidates,approved,today=date(2026,12,30),
+        after,ids,approved,ed,hist,news=promote_cached_reviewed_works(after,ids,evidence,candidates,approved,today=date(2026,12,30),
             editorial_snapshot=json.loads(EDITORIAL.read_text()),history_snapshot=json.loads(HISTORY.read_text()))
         self.assertTrue(matches_published_slots(detail,after))
         from scripts.publish_catalog_v2 import assemble
