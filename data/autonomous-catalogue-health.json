@@ -5,19 +5,7 @@
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
-      "candidate_id": "oa-index-4024d25760f9d47cf3bc--work-3f84943b5e475e598b54",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-4024d25760f9d47cf3bc--work-7afbab391450feaa3a77",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-4024d25760f9d47cf3bc--work-7b37adc5bafde5af7f53",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-4024d25760f9d47cf3bc--work-b11af68d36f2e34b6df4",
+      "candidate_id": "oa-index-184a48b4ea214ab1f282",
       "reason": "incomplete_work_editorial"
     }
   ],

@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T19:13:44+00:00",
+  "checked_at": "2026-12-30T19:37:02+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-184a48b4ea214ab1f282",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "carlo-felice-season-2026-27",
-      "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
-      "title_hint": "i capuleti e i montecchi"
-    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "status": "awaiting_official_identity_evidence",
@@ -295,6 +288,13 @@
       "work_id": "oa-w-000019",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/"
+    },
+    {
+      "candidate_id": "oa-index-184a48b4ea214ab1f282",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000055",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
     {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",

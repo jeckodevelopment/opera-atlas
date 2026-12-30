@@ -11706,6 +11706,24 @@
       ]
     },
     {
+      "id": "curated:auto-dfe824fe3301174d:2026-11-20",
+      "starts_at": "2026-11-20T20:00:00+01:00",
+      "local_date": "2026-11-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "I Capuleti e i Montecchi",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Carlo Felice",
+      "municipality": "Genova",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+      ]
+    },
+    {
       "id": "curated:lombardia-italiana-pavia:2026-11-20",
       "starts_at": "2026-11-20T20:00:00+01:00",
       "local_date": "2026-11-20",
