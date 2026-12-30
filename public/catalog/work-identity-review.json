@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T00:19:53+00:00",
+  "checked_at": "2026-12-30T00:47:05+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -17,6 +17,23 @@
         }
       ],
       "title": "Adriana Lecouvreur"
+    },
+    {
+      "candidate_ids": [
+        "oa-index-49fddf1b114e11a69824"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 4,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/anna-bolena"
+        }
+      ],
+      "title": "Anna Bolena"
     },
     {
       "candidate_ids": [
@@ -91,13 +108,13 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 5,
+    "candidates_checked": 13,
     "candidates_without_facts": 0,
-    "facts_examined": 16,
-    "facts_resolved": 0,
+    "facts_examined": 68,
+    "facts_resolved": 48,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 16,
-    "unmatched_groups": 5
+    "unmatched_facts": 20,
+    "unmatched_groups": 6
   },
   "truncated": false
 }
