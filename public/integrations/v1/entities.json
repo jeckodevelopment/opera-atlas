@@ -11079,23 +11079,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000041"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000332",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Sociale di Mantova",
-      "title": "La traviata",
-      "type": "production",
-      "url": "https://opera.plus/atlas/mantova/teatro-sociale-di-mantova/la-traviata/",
-      "work_ids": [
-        "oa-w-000001"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000035"
       ],
       "fallback_image": null,
@@ -14350,5 +14333,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "1bc2ea34ffe451e57a8041eb1cb94378a680988d"
+  "source_revision": "3d163a2aa955593fbfee7b11cd6cec3c56e1c69b"
 }
