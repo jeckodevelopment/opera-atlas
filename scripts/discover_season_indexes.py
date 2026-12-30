@@ -1745,7 +1745,7 @@ def _probe_future_season(item:dict,db,source_id:int,fetcher,*,enabled:bool):
                     "messina-vittorio-opera-2026-27", "scala-season-2026-27",
                     "fenice-opera-2026-27", "carlo-felice-season-2026-27",
                     "petruzzelli-opera-2027"}
-        links=extract(key,target,page.html,1 if key in early_keys else item["min_links"])
+        links=extract(key,target,page.html,1)
         fenice_page_health={}
         if key=="fenice-opera-2026-27":
             from opera_atlas.fenice_archive import collect_pages
@@ -1897,7 +1897,11 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
         rovereto_fallback=False
         guerrieri_fallback=False
         index_url=item["url"]
-        min_links=item["min_links"]
+        # A live index can lose old event pages or announce a single new
+        # title. A historical repertoire size is not a completeness rule.
+        # Require positive eligible content (or an adapter-verified empty
+        # programme), never the previously observed number of links.
+        min_links=1
         rolling_health={}
         from opera_atlas.umbria_tour import VENUES as TLS_VENUES
         def tls_fetch(url):
@@ -2192,7 +2196,7 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                          **({"http_status":exc.status_code}
                             if isinstance(exc,FetchUnavailable)
                             and exc.status_code is not None else {}),
-                         "required_links":item["min_links"],"links":0,
+                         "required_links":1,"links":0,
                          **({"fallback_checks":fallback_checks}
                             if fallback_checks is not None else {}),
                          **future_health})
@@ -2300,7 +2304,7 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                      "links":len(urls),
                      "empty_official_opera_calendar":(
                          (item["key"] in ("bologna-comunale-opera-2026","teatro-grande-opera-2026") or rolling_health.get("programme_state")=="awaiting_official_programme" or rolling_health.get("empty_official_opera_calendar") is True) and len(urls)==0),
-                     "required_links":item["min_links"],
+                     "required_links":1,
                      "new_review_candidates":sum(
                          x["source_key"]==item["key"] and x["status"]=="needs_review"
                          for x in seen.values())})
@@ -2375,7 +2379,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                     diagnostic="connector_execution_error"
                 status={"key":item["key"],"status":"unavailable_or_invalid",
                         "reason":type(exc).__name__,"diagnostic":diagnostic,
-                        "required_links":item["min_links"],"links":0}
+                        "required_links":1,"links":0}
                 if isinstance(exc,FetchUnavailable):
                     if exc.category is not None:status["failure_category"]=exc.category
                     if exc.status_code is not None:status["http_status"]=exc.status_code

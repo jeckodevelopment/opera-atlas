@@ -320,7 +320,30 @@ class NationalIndexTests(unittest.TestCase):
         self.assertEqual(failure["status"],"unavailable_or_invalid")
         self.assertEqual(failure["reason"],"ValueError")
         self.assertEqual(failure["diagnostic"],"index_incomplete_or_markup_changed")
-        self.assertEqual(failure["required_links"],3)
+        self.assertEqual(failure["required_links"],1)
+
+    def test_shrinking_live_index_keeps_history_and_discovers_one_new_title(self):
+        from opera_atlas.reobservations import base_id
+        key="carlo-felice-season-2026-27"
+        index=next(row for row in self.config["sources"] if row["key"]==key)
+        self.assertGreater(index["min_links"],1)
+        old="https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+        new="https://www.carlofelice.it/spettacolo/another-opera/"
+        known={"id":base_id(key,old),"source_key":key,"official_url":old,
+               "status":"already_catalogued","first_seen":"2026-10-01T00:00:00+00:00",
+               "last_seen":"2026-10-01T00:00:00+00:00"}
+        def fetch(db,*,source_id,url,network_enabled):
+            self.assertEqual(url,index["url"])
+            html=f'<a href="{new}">Opera</a>'
+            return FetchResult(url,html,"a"*64,len(html))
+        result,health=scan(self.config,{"schema_version":1,"candidates":[known]},
+                           fetcher=fetch,network_enabled=True,source_keys={key},
+                           now="2027-01-03T00:00:00+00:00")
+        self.assertEqual(health[0]["status"],"success",health)
+        self.assertEqual(health[0]["links"],1)
+        by_url={x["official_url"]:x for x in result["candidates"]}
+        self.assertEqual(by_url[old],known)
+        self.assertEqual(by_url[new]["status"],"needs_review")
 
     def test_rome_secondary_page_is_safe_partial_fallback(self):
         subset=copy.deepcopy(self.config)

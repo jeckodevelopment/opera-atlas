@@ -41,6 +41,44 @@ class AutoCatalogueTests(unittest.TestCase):
         }]}
         return evidence,candidates
 
+    def test_already_catalogued_positive_gap_is_processed_without_deletion(self):
+        evidence,candidates=self.fixture()
+        facts,registry,urls,report=promote(self.facts,self.registry,evidence,candidates,[],
+                                          today=date(2027,1,1))
+        self.assertEqual(report["new_recite"],1)
+        stage=next(p for p in facts["productions"] if p["source_url"]==URL)
+        original_registry=copy.deepcopy(registry)
+        row=evidence["evidence"][0]["event_facts"][0]
+        additional={**row,"date":"2027-02-07","starts_at":"2027-02-07T15:00:00+01:00"}
+        evidence["evidence"][0]["event_facts"].append(additional)
+        candidates["candidates"][0]["status"]="already_catalogued"
+        updated,ids,allowed,report=promote(facts,registry,evidence,candidates,urls,
+                                           today=date(2027,1,2))
+        self.assertEqual((report["new_recite"],report["new_stagings"]),(1,0),report)
+        amended=next(p for p in updated["productions"] if p["key"]==stage["key"])
+        self.assertEqual(amended["dates"],[["2027-02-05","20:00"],["2027-02-07","15:00"]])
+        self.assertEqual(ids["stagings"][stage["key"]],original_registry["stagings"][stage["key"]])
+        self.assertEqual(ids["performances"][stage["key"]+"|2027-02-05"],
+                          original_registry["performances"][stage["key"]+"|2027-02-05"])
+        # A page may hide old recite or present conflicting times. Neither
+        # can replace old evidence or create unverified new performances.
+        for events in ([additional], [row, additional],
+                       [{**row,"starts_at":"2027-02-05T21:00:00+01:00"},
+                        {**additional,"date":"2027-02-09","starts_at":"2027-02-09T15:00:00+01:00"}]):
+            evidence["evidence"][0]["event_facts"]=events
+            again,again_ids,_,report=promote(updated,ids,evidence,candidates,allowed,
+                                          today=date(2027,1,3))
+            self.assertEqual(report["new_recite"],0,report)
+            self.assertEqual(again,updated)
+            self.assertEqual(again_ids,ids)
+        # Excluded entries are never reopened by positive-looking rows.
+        candidates["candidates"][0]["status"]="excluded_nonopera"
+        evidence["evidence"][0]["event_facts"]=[row,
+            {**additional,"date":"2027-02-09","starts_at":"2027-02-09T15:00:00+01:00"}]
+        excluded,_,_,report=promote(updated,ids,evidence,candidates,allowed,today=date(2027,1,3))
+        self.assertEqual(report["new_recite"],0)
+        self.assertEqual(excluded,updated)
+
     def test_six_messina_recite_are_canonical_and_repeat_safe(self):
         from pathlib import Path
         snapshot=json.loads((Path(__file__).parent/"fixtures/historical_messina.json").read_text())

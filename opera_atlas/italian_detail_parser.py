@@ -36,7 +36,7 @@ def parse_detail(html:str,*,source_key:str,url:str,title:str,composer:str):
     # separate every inline tag: "16/10/2026Turno A|Ore 19:30" must never
     # be silently treated as an event without a verified showtime.
     if source_key=="carlo-felice-season-2026-27":
-        visible_html=re.sub(r"(?i)</?(?:span|small|strong|b|em|time|label|button)\b[^>]*>",
+        visible_html=re.sub(r"(?i)</?(?:span|small|strong|b|em|time|label|button|tr|td|th|thead|tbody)\b[^>]*>",
                             " ",html)
     else:
         visible_html=html
@@ -92,13 +92,14 @@ def parse_detail(html:str,*,source_key:str,url:str,title:str,composer:str):
         if key in found:
             raise ValueError("same-day duplicate or conflicting recite")
         found[key]=f"{hour:02d}:{minute:02d}"
-    if not found and source_key=="carlo-felice-season-2026-27":
+    dates_rx=re.compile(r"\b\d{1,2}/\d{1,2}/20\d{2}\b")
+    if source_key=="carlo-felice-season-2026-27" and len(found)!=len(dates_rx.findall(schedule)):
+        found={}
         # Some first-party ticket cards render additional subscription and
         # accessibility labels between the complete date and the clock.
         # A tightly bounded, date-specific fallback is allowed ONLY in the
         # verified theatre/venue section; do not borrow a clock from a
         # following date, cast paragraph or unrelated recommendation.
-        dates_rx=re.compile(r"\b\d{1,2}/\d{1,2}/20\d{2}\b")
         date_hits=list(dates_rx.finditer(schedule))
         for index,observed in enumerate(date_hits):
             boundary=(date_hits[index+1].start()
