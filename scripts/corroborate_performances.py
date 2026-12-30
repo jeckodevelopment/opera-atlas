@@ -79,6 +79,8 @@ def validate_case(case:dict)->None:
 
 def verify_pages(case:dict,pages:dict[str,str])->list[dict]:
     """Validate ALL required pages before accepting any performance."""
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     validate_case(case)
     urls=[case["issuer_repertoire_url"],case["independent_event_url"]]
     urls.extend(row["url"] for row in case["publisher_events"])
@@ -204,9 +206,11 @@ def main():
     details=json.loads(DETAIL_EVIDENCE.read_text(encoding="utf-8"))
     statuses=[]
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher()
     for case in doc["cases"]:
         try:
-            pages=acquire(case)
+            pages=acquire(case,fetcher=fetcher)
             candidates,details,status=integrate(case,pages,candidates,details,now)
         except (ValueError,AccessDenied,FetchUnavailable) as exc:
             # No source HTML or external exception body in operational feed.

@@ -150,6 +150,18 @@ class RobotsPolicyReuseTests(unittest.TestCase):
             self.fetch(URL+"new", opener)
         self.assertEqual(opener.calls, [self.robots, URL, URL+"new"])
 
+    def test_serial_acquisition_policy_helper_is_scoped_to_one_run(self):
+        from opera_atlas.controlled_fetch import scoped_robots_fetcher
+        opener=FakeOpener()
+        with patch("opera_atlas.controlled_fetch.build_opener",return_value=opener):
+            scoped=scoped_robots_fetcher()
+            for u in (URL,URL+"-new"):
+                scoped(self.db,source_id=1,url=u,network_enabled=True)
+            scoped_robots_fetcher()(self.db,source_id=1,url=URL+"-next-scan",network_enabled=True)
+        self.assertEqual(opener.calls,[self.robots,URL,URL+"-new",self.robots,URL+"-next-scan"])
+        custom=lambda *a,**kw:None
+        self.assertIs(scoped_robots_fetcher(custom),custom)
+
     def test_santa_cecilia_scans_all_new_detail_pages_and_records_reuse(self):
         import json
         from scripts.discover_season_indexes import CONFIG, scan

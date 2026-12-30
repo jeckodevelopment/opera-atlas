@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
 
+from opera_atlas.source_diagnostics import validation_stage
 from opera_atlas.controlled_fetch import AccessDenied,FetchUnavailable,fetch_official_html
 from opera_atlas.db import connect,migrate
 from scripts.daily_ingest import _write_atomic
@@ -2165,6 +2166,8 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
             exc,RovigoFallbackNotVerified) else None)
         statuses.append({"key":item["key"],"status":"unavailable_or_invalid",
                          "reason":type(exc).__name__,"diagnostic":diagnostic,
+                         **({"validation_stage":validation_stage(exc)}
+                            if isinstance(exc,ValueError) and not isinstance(exc,AccessDenied) else {}),
                          **({"failure_category":exc.category}
                             if isinstance(exc,FetchUnavailable)
                             and exc.category is not None else {}),
@@ -2351,6 +2354,8 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 if isinstance(exc,FetchUnavailable):
                     if exc.category is not None:status["failure_category"]=exc.category
                     if exc.status_code is not None:status["http_status"]=exc.status_code
+                elif isinstance(exc,ValueError) and not isinstance(exc,AccessDenied):
+                    status["validation_stage"]=validation_stage(exc)
                 elif diagnostic=="connector_execution_error":
                     status["failure_category"]="software_error"
                     print(f"::warning::Source {item['key']} adapter error: {type(exc).__name__}")

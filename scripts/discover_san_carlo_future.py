@@ -109,9 +109,11 @@ def main():
         for origin in ("https://www.classicalive.it/", "https://www.enjoylive.travel/"):
             db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')", (origin,))
             ids[origin] = db.execute("SELECT id FROM sources WHERE official_url=?", (origin,)).fetchone()["id"]
+        from opera_atlas.controlled_fetch import scoped_robots_fetcher
+        fetcher=scoped_robots_fetcher()
         def fetch(url):
             origin = "https://www.enjoylive.travel/" if url == SOURCE else "https://www.classicalive.it/"
-            return fetch_official_html(db,source_id=ids[origin],url=url,network_enabled=True).html
+            return fetcher(db,source_id=ids[origin],url=url,network_enabled=True).html
         now = datetime.now(timezone.utc)
         previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
         report = review_seasons(fetch,today=now.date(),checked_at=now.isoformat(timespec="seconds"),previous=previous)

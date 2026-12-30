@@ -110,7 +110,10 @@ def health_section(lines, title, before, now):
     if issues:
         lines.extend(["", "| Fonte | Esito / motivo | Durata |", "|---|---|---:|"])
         for row in sorted(issues, key=lambda x: x["key"]):
-            reason = row.get("diagnostic") or row.get("failure_category") or row.get("reason") or row.get("outcome") or row.get("status")
+            reason = row.get("diagnostic") or row.get("outcome") or row.get("status")
+            detail = row.get("failure_category") or row.get("validation_stage") or row.get("reason")
+            if detail and detail!=reason:
+                reason = f"{reason} · {detail}"
             if row.get("http_status"):
                 reason = f"{reason} (HTTP {row['http_status']})"
             ms = row.get("duration_ms")

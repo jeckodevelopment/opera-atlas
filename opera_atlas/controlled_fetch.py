@@ -324,6 +324,14 @@ def fetch_official_html(
                        hashlib.sha256(body).hexdigest(), len(body))
 
 
+def scoped_robots_fetcher(fetcher=fetch_official_html):
+    """Bind the same policy rules to one acquisition, preserving injected adapters."""
+    if fetcher is not fetch_official_html:
+        return fetcher
+    from functools import partial
+    return partial(fetcher, robots_cache=RobotsPolicyCache())
+
+
 def record_source_check(
     conn: sqlite3.Connection, *, source_id: int, url: str,
     outcome: str, status_code: int | None = None,

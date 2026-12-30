@@ -207,6 +207,20 @@ const reasons={
  official_html_unavailable_or_invalid:"Fonte non disponibile o non valida",
  index_incomplete_or_markup_changed:"Cartellone non validato",
  invalid_index_or_source_config:"Dati della fonte non validati",
+ source_scope_validation_failed:"Indirizzo o perimetro della fonte non verificato",
+ production_dates_not_verified:"Date o orari delle recite non confermati",
+ composer_credit_not_verified:"Attribuzione del compositore non confermata",
+ venue_identity_not_verified:"Sede dell’evento non confermata",
+ opera_genre_not_verified:"Tipologia lirica dell’evento non confermata",
+ calendar_links_not_found:"Collegamenti agli eventi non individuati",
+ calendar_structure_not_recognized:"Struttura della pagina del cartellone non riconosciuta",
+ programme_identity_not_verified:"Identità o anno del programma non confermati",
+ programme_evidence_incomplete:"Informazioni del programma incomplete o discordanti",
+ validation_reason_unclassified:"Motivo specifico da approfondire",
+ dns_error:"Indirizzo DNS non raggiungibile",
+ tls_error:"Connessione TLS non riuscita",
+ non_html:"Risposta della fonte non HTML",
+ response_too_large:"Pagina oltre il limite di dimensione previsto",
  timeout:"Tempo di risposta superato",
  index_fetch_timeout:"Tempo di risposta superato",
  official_fetch_timeout:"Tempo di risposta superato",
@@ -226,6 +240,12 @@ const reasons={
  verified_success:"Scansione riuscita"
 };
 const reasonText=code=>code?reasons[code]||"Verifica da approfondire":"";
+function sourceReason(s){
+ const detailed=s.failure_category||s.validation_stage;
+ return (s.failure_reason==="future_official_programme_unverified"?reasonText(s.failure_reason):
+         (detailed&&detailed!=="validation_reason_unclassified"?reasonText(detailed):reasonText(s.failure_reason)))+
+        (s.http_status?" (HTTP "+s.http_status+")":"");
+}
 const outcomes={success:"Riuscito",failure:"Fallito",cancelled:"Annullato",skipped:"Non eseguito",timed_out:"Tempo esaurito",neutral:"Neutro",action_required:"Intervento richiesto",running:"In corso",ok:"Regolare",attention:"Da verificare"};
 function tab(name){
  if(!Object.hasOwn(viewInfo,name))return;
@@ -304,7 +324,7 @@ function venueCause(v){
  if(v.source_attention==="awaiting_official_programme")return "Programma ufficiale non ancora verificato";
  if(v.status==="not_automated")return "Nessuna fonte configurata";
  if(v.status==="not_in_inventory")return "Sede pubblicata non presente nell’inventario tecnico";
- return [...new Set(failedSources(v).map(s=>reasonText(s.failure_reason)).filter(Boolean))].join(" · ")||"Verifica non ancora disponibile"
+ return [...new Set(failedSources(v).map(sourceReason).filter(Boolean))].join(" · ")||"Verifica non ancora disponibile"
 }
 function venueFailures(v){
  const counts=failedSources(v).map(s=>s.consecutive_failures).filter(Number.isInteger);
@@ -556,7 +576,7 @@ function renderVenues(){
   const td=el("td");td.colSpan=7;td.append(el("strong","Dettaglio delle fonti"));
   if(!(v.sources||[]).length)td.append(el("p",v.status==="not_in_inventory"?"Sede pubblicata ma assente dall’inventario tecnico: automazione non verificabile.":"Sede censita senza connettore associato.","muted"));
   for(const s of v.sources||[]){
-   const p=el("p");p.append(el("strong",s.source_key+" · "),el("span",(reasonText(s.last_status)||"Non verificato")+" · ultimo tentativo "+fmt(s.last_attempt_at)+(s.failure_reason?" · "+reasonText(s.failure_reason):"")+(s.http_status?" · HTTP "+s.http_status:"")+(s.first_failure_at?" · primo errore "+fmt(s.first_failure_at)+" · "+num(s.consecutive_failures)+" tentativi falliti":"")));
+   const p=el("p");p.append(el("strong",s.source_key+" · "),el("span",(reasonText(s.last_status)||"Non verificato")+" · ultimo tentativo "+fmt(s.last_attempt_at)+(s.failure_reason?" · "+sourceReason(s):"")+(s.first_failure_at?" · primo errore "+fmt(s.first_failure_at)+" · "+num(s.consecutive_failures)+" tentativi falliti":"")));
    if(s.type==="secondary_cross_source_canonical"&&s.recent_success===true)p.append(el("span"," · Ultima scansione: "+nf(s.latest_scan_productions)+" produzioni, "+nf(s.latest_scan_performances)+" recite verificate nel catalogo"+(s.latest_scan_partial?" · copertura parziale dello storico":""),"muted small"));if(s.failure_reason)p.append(el("span","  ["+s.failure_reason+"]","muted small"));if(s.partial_access)p.append(el("span"," · "+nf(num(s.independent_pages_denied))+" pagine non consentite; scansione restante proseguita","muted small"));if(s.programme_state==="awaiting_official_programme")p.append(el("span"," · scansione riuscita, nuove recite in attesa"+(s.observed_season_year?" · Ultima stagione: "+s.observed_season_year:""),"muted small"));if(s.official_programme_url)p.append(el("span"," · "),link(s.official_programme_url,"Programma verificato"));
    if(futureValidation&&s.type==="season_index"){
     const observed=futureValidation.indexRows.find(row=>row.source_key===s.source_key);

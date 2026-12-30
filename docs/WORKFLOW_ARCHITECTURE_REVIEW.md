@@ -277,4 +277,7 @@ Cecilia, 13 dettagli (12 non opere e un'opera sconosciuta) sono stati
 tutti letti insieme alle due pagine indice: 1 sola lettura robots invece
 di 15, risultato editoriale invariato. Il riepilogo del job misura
 separatamente i riusi delle pagine identiche e quelli delle regole robots.
-Il risparmio di tempo reale sarà verificato sul prossimo ciclo.
+Il risparmio di tempo reale sarà verificato sul prossimo ciclo. Lo stesso
+contesto di policy viene usato anche dagli acquisitori seriali di dettagli,
+fonti giornaliere, rollover, calendari supplementari e metadati delle
+immagini, senza condivisione fra esecuzioni o modifica dei parser.

@@ -44,7 +44,8 @@ def probe(fetch, classify):
 
 def main():
     from opera_atlas.db import connect,migrate
-    from opera_atlas.controlled_fetch import fetch_official_html
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher()
     from scripts.discover_season_indexes import classify,reviewed_source_urls
     with connect() as db:
         migrate(db)
@@ -52,7 +53,7 @@ def main():
         db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(origin,))
         sid=db.execute("SELECT id FROM sources WHERE official_url=?",(origin,)).fetchone()["id"]
         reviewed=reviewed_source_urls()
-        report=probe(lambda url:fetch_official_html(db,source_id=sid,url=url,network_enabled=True).html,
+        report=probe(lambda url:fetcher(db,source_id=sid,url=url,network_enabled=True).html,
                      lambda url:classify(KEY,url,reviewed))
         print(json.dumps(report,ensure_ascii=False))
         if report["review_required"]:

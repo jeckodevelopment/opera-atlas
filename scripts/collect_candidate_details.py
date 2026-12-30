@@ -1362,6 +1362,8 @@ def selected_candidates(candidates:dict,*,today:date|None=None)->list[dict]:
 def collect(candidates:dict,previous:dict,*,network_enabled:bool,
             fetcher=fetch_official_html,today:date|None=None,
             pause=None,reusable:dict|None=None):
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     if previous.get("schema_version")!=1 or not isinstance(previous.get("evidence"),list):
         raise ValueError("invalid previous evidence")
     retained={x["candidate_id"]:x.copy() for x in previous["evidence"]}
