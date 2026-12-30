@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T14:22:57+00:00",
+  "checked_at": "2026-12-30T14:25:21+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-184a48b4ea214ab1f282",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
+      "title_hint": "i capuleti e i montecchi"
+    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "status": "awaiting_official_identity_evidence",
@@ -15,6 +22,48 @@
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/samson-et-dalila/",
       "title_hint": "samson et dalila"
+    },
+    {
+      "candidate_id": "oa-index-a4b540e642931fc5c877",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza",
+      "title_hint": "il grinch cosenza"
+    },
+    {
+      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/",
+      "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
+    },
+    {
+      "candidate_id": "oa-index-ab2ee5eb33efeaeec5c8",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/",
+      "title_hint": "opera e potere"
+    },
+    {
+      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
+      "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
+      "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
+    },
+    {
+      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/larlesienne-di-georges-bizet-pagliacci-di-ruggero-leoncavallo-13-20-ottobre/",
+      "title_hint": "larlesienne di georges bizet pagliacci di ruggero leoncavallo 13 20 ottobre"
     },
     {
       "candidate_id": "oa-index-090debe7d084d2da3266",
@@ -38,25 +87,11 @@
       "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
     },
     {
-      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "candidate_id": "oa-index-7b5fe61f095a2358b06f",
       "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/",
-      "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
-    },
-    {
-      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
-      "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
-    },
-    {
-      "candidate_id": "oa-index-e26d2ceda67d9476218d",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
-      "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+      "title_hint": "il trovatore 2027"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
