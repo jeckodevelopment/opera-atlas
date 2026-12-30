@@ -619,7 +619,7 @@
       "id": "oa-index-184a48b4ea214ab1f282",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
-      "status": "already_catalogued",
+      "status": "excluded_nonopera",
       "first_seen": "2026-12-30T01:42:39+00:00",
       "last_seen": "2026-12-30T01:42:39+00:00",
       "reobserves": "oa-index-dfe824fe3301174d2165",
@@ -5649,7 +5649,7 @@
       "id": "oa-index-dfe824fe3301174d2165",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
-      "status": "already_catalogued",
+      "status": "excluded_nonopera",
       "first_seen": "2026-11-21T11:54:39+00:00",
       "last_seen": "2026-11-21T18:57:57+00:00"
     },

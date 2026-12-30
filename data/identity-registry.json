@@ -2677,14 +2677,6 @@
       "source_url": "https://www.teatromassimo.it/event/falstaff-2/",
       "season": "2026-2027"
     },
-    "auto-dfe824fe3301174d": {
-      "id": "oa-s-000108",
-      "work_id": "oa-w-000055",
-      "venue_id": "oa-v-000015",
-      "slug": "i-capuleti-e-i-montecchi",
-      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
-      "season": "2026"
-    },
     "auto-5ab298c2300ec275": {
       "id": "oa-s-000109",
       "work_id": "oa-w-000056",
@@ -8451,24 +8443,6 @@
       "staging_id": "oa-s-000107",
       "original_date": "2027-05-23",
       "source_url": "https://www.teatromassimo.it/event/falstaff-2/"
-    },
-    "auto-dfe824fe3301174d|2026-11-22": {
-      "id": "oa-r-000539",
-      "staging_id": "oa-s-000108",
-      "original_date": "2026-11-22",
-      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
-    },
-    "auto-dfe824fe3301174d|2026-11-25": {
-      "id": "oa-r-000540",
-      "staging_id": "oa-s-000108",
-      "original_date": "2026-11-25",
-      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
-    },
-    "auto-dfe824fe3301174d|2026-11-27": {
-      "id": "oa-r-000541",
-      "staging_id": "oa-s-000108",
-      "original_date": "2026-11-27",
-      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
     "auto-5ab298c2300ec275|2027-09-15": {
       "id": "oa-r-000542",
@@ -15401,12 +15375,6 @@
       "original_date": "2027-10-01",
       "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf"
     },
-    "auto-dfe824fe3301174d|2026-11-20": {
-      "id": "oa-r-001718",
-      "staging_id": "oa-s-000108",
-      "original_date": "2026-11-20",
-      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
-    },
     "auto-2c138ce08e5926b9|2027-05-27": {
       "id": "oa-r-001719",
       "staging_id": "oa-s-000464",
@@ -15595,6 +15563,13 @@
       "canonical_id": "oa-s-000063",
       "reason": "verified_fenice_venue_correction",
       "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    "oa-s-000108": {
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "legacy_key": "auto-dfe824fe3301174d",
+      "work_id": "oa-w-000055",
+      "venue_id": "oa-v-000015",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     }
   },
   "retired_performances": {
@@ -15906,6 +15881,34 @@
       "reason": "verified_fenice_venue_correction",
       "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
       "original_date": "2027-06-27"
+    },
+    "oa-r-001718": {
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "staging_id": "oa-s-000108",
+      "legacy_id": "auto-dfe824fe3301174d|2026-11-20",
+      "original_date": "2026-11-20",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "oa-r-000539": {
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "staging_id": "oa-s-000108",
+      "legacy_id": "auto-dfe824fe3301174d|2026-11-22",
+      "original_date": "2026-11-22",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "oa-r-000540": {
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "staging_id": "oa-s-000108",
+      "legacy_id": "auto-dfe824fe3301174d|2026-11-25",
+      "original_date": "2026-11-25",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "oa-r-000541": {
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "staging_id": "oa-s-000108",
+      "legacy_id": "auto-dfe824fe3301174d|2026-11-27",
+      "original_date": "2026-11-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     }
   },
   "retired_venues": {

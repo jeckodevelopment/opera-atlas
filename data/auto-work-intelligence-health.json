@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T19:47:05+00:00",
+  "checked_at": "2026-12-30T19:54:33+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -305,8 +305,7 @@
     },
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000055",
+      "status": "excluded_nonopera",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
@@ -2272,8 +2271,7 @@
     },
     {
       "candidate_id": "oa-index-dfe824fe3301174d2165",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000055",
+      "status": "excluded_nonopera",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
