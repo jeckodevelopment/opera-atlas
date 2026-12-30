@@ -1248,6 +1248,44 @@
       }
     },
     {
+      "candidate_id": "oa-index-184a48b4ea214ab1f282",
+      "source_key": "carlo-felice-season-2026-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
+      "content_sha256": "58d22b3f5bd1ce9009cecaa03ca2be526e9bec84f15ce253b6c1f24c7cc98167",
+      "checked_at": "2026-12-30T19:30:46+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-11-20",
+          "starts_at": "2026-11-20T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-11-22",
+          "starts_at": "2026-11-22T15:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-11-25",
+          "starts_at": "2026-11-25T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "date": "2026-11-27",
+          "starts_at": "2026-11-27T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",
       "source_key": "donizetti-opera-2026",
       "source_url": "https://www.donizettiopera.org/it/evento/l-esule-di-roma/",

@@ -715,6 +715,55 @@ def split_verified_season(item:dict)->list[dict]:
         return [item]
     return [{**item,"event_facts":group} for _,group in sorted(groups.items())]
 
+def has_confirmed_additional_slots(item:dict,candidate:dict,facts:dict,registry:dict)->bool:
+    """Reopen only a positively observed date gap in an already known staging.
+
+    A source URL alone does not establish a staging. Require the exact work,
+    composer, physical venue, and at least one shared verified showtime.
+    Never compare counts or treat an absent historical date as an error.
+    The ordinary promotion path still checks source permissions, conflicts
+    and permanent identities before adding anything.
+    """
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    if (item.get("status")!="needs_editorial_review"
+        or item.get("source_key")!=candidate.get("source_key")
+        or item.get("source_url")!=candidate.get("official_url")):
+        return False
+    rows=item.get("event_facts") or []
+    if not rows:return False
+    def norm(value):
+        return normalized(value).replace("’","'")
+    try:
+        identities={(norm(r["event_title"]),norm(r["composer"])) for r in rows}
+        if len(identities)!=1:return False
+        title,composer=next(iter(identities))
+        venue_match=verified_venue(candidate["source_key"],rows,registry)
+        if venue_match is None:return False
+        city,venue,_=venue_match
+        observed={}
+        for r in rows:
+            stamp=datetime.fromisoformat(r["starts_at"])
+            if stamp.tzinfo is None:return False
+            local=stamp.astimezone(ZoneInfo("Europe/Rome"))
+            day=local.date().isoformat()
+            if r["date"]!=day:return False
+            hour=local.strftime("%H:%M")
+            if day in observed and observed[day]!=hour:return False
+            observed[day]=hour
+    except (KeyError,TypeError,ValueError,AttributeError):
+        return False
+    matches=[p for p in facts["productions"]
+             if p["source_url"]==candidate["official_url"]
+             and p["municipality"]==city and p["venue"]==venue
+             and norm(p["title"])==title and norm(p["composer"])==composer]
+    if len(matches)!=1:return False
+    known=dict(matches[0]["dates"])
+    shared=known.keys() & observed.keys()
+    return (bool(shared) and all(known[d]==observed[d] for d in shared)
+            and bool(observed.keys()-known.keys()))
+
+
 def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             authorized_urls:list[str], *, today:date,
             intelligence:dict|None=None)->tuple[dict,dict,list[str],dict]:
@@ -733,6 +782,8 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
     approved=set(authorized_urls)
     indexes={x["id"]:x for x in candidates.get("candidates",[])
              if x.get("status")=="needs_review"}
+    catalogued={x["id"]:x for x in candidates.get("candidates",[])
+                if x.get("status")=="already_catalogued"}
     config={x["key"]:x for x in validate_config(json.loads(CONFIG.read_text(encoding="utf-8")))
             if x["access_status"]=="approved"}
     issues=[]
@@ -753,6 +804,10 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                       (x.get("event_facts") or [{}])[0].get("event_title",""))):
         cid=item.get("candidate_id")
         candidate=indexes.get(cid)
+        if not candidate:
+            closed=catalogued.get(cid)
+            if closed and has_confirmed_additional_slots(item,closed,next_facts,next_registry):
+                candidate=closed
         if not candidate or item.get("status")!="needs_editorial_review":
             continue
         key=candidate["source_key"]

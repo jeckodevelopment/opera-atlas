@@ -83,6 +83,25 @@ class CarloFeliceTicketTests(unittest.TestCase):
                 url=URL,title="Le nozze di figaro",
                 composer="Wolfgang Amadeus Mozart")
 
+    def test_real_table_rows_and_mixed_accessibility_labels(self):
+        dates=[("27/11/2026","20:00"),("25/11/2026","20:00"),
+               ("22/11/2026","15:00"),("20/11/2026","20:00")]
+        for observed in (dates, dates[:-1]):
+            with self.subTest(observed=observed):
+                tickets="<table>"+"".join(
+                    f"<tr><td>VE {day}<p>Turno A</p></td>"
+                    f"<td>{'Accessibilità | ' if i==1 else ''}Ore {clock}</td>"
+                    "<td>Biglietti non più disponibili</td></tr>"
+                    for i,(day,clock) in enumerate(observed))+"</table>"
+                html=tickets+("<div>Dove: Teatro Carlo Felice</div>"
+                    "<h1>I Capuleti e i Montecchi</h1><p>Vincenzo Bellini</p>")
+                venue,rows=parse_detail(html,source_key="carlo-felice-season-2026-27",
+                    url="https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
+                    title="I Capuleti e i Montecchi",composer="Vincenzo Bellini")
+                self.assertEqual(venue,"Teatro Carlo Felice")
+                self.assertEqual(rows,sorted(("2026-11-"+day[:2],clock)
+                    for day,clock in observed))
+
     def test_missing_clock_never_assumes_a_time(self):
         with self.assertRaisesRegex(ValueError,"incomplete"):
             parse_detail(fixture(missing=True),
