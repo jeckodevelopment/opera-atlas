@@ -49,15 +49,26 @@ class OfficialFestivalWorks(unittest.TestCase):
     def test_cached_elisir_requires_exact_title_url_composer_and_genre(self):
         seeds=read(ROOT/"data/verified-work-authority-seeds.json")["works"]
         seed=next(x for x in seeds if x["source_url"]==ELISIR)
-        evidence=read(DETAILS)
-        observed=next(x for x in evidence["evidence"] if x["source_url"]==ELISIR)
-        rows=observed["event_facts"]
-        self.assertEqual({r["composer"] for r in rows},
-                         {"Gaetano Donizetti Melodramma"})
+        # Frozen regression input from the checkpoint before run 52776833883.
+        # A later acquisition may already contain the corrected composer.
+        rows=[
+            {"event_title":"L’elisir d’amore",
+             "composer":"Gaetano Donizetti Melodramma",
+             "venue":"Teatro Lirico Giuseppe Verdi",
+             "date":day,"starts_at":f"{day}T{clock}:00+01:00"}
+            for day,clock in (
+                ("2027-02-12","20:00"),("2027-02-13","18:00"),
+                ("2027-02-14","16:00"),("2027-02-18","20:00"),
+                ("2027-02-20","16:00"),("2027-02-21","16:00"),
+            )
+        ]
         fixed=normalize_source_seed_trieste_genre(rows,seed["source_key"],ELISIR,seed)
         self.assertEqual({r["composer"] for r in fixed},{"Gaetano Donizetti"})
-        self.assertEqual([x["starts_at"] for x in fixed],
-                         [x["starts_at"] for x in rows])
+        self.assertEqual(fixed, [{**r,"composer":"Gaetano Donizetti"} for r in rows])
+        self.assertEqual(normalize_source_seed_trieste_genre(
+            fixed,seed["source_key"],ELISIR,seed),fixed)
+        self.assertEqual({r["composer"] for r in rows},
+                         {"Gaetano Donizetti Melodramma"})
         for bad in (
             {**seed,"source_url":"https://untrusted.invalid/other"},
             {**seed,"composer":"Giacomo Puccini"},
