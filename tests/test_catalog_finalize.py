@@ -88,6 +88,7 @@ EXPECTED = {
         "publish_work_posters",
         "season_lifecycle_health",
         "work_identity_review",
+        "publish_venue_directory",
     ),
     "preflight-ci": (
         "build_verified_catalog",
