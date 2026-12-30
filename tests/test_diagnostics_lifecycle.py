@@ -95,8 +95,18 @@ assert.equal(verifiedAlternative({...v,sources:[v.sources[0]]}),undefined);
 
     def test_unknown_city_observations_are_not_fake_venues(self):
         self.assertIn('if(!x.city||!x.venue)continue;', self.source)
-        self.assertIn('Recite rilevate con sede non identificata', self.source)
-        self.assertIn('non teatri da integrare', self.source)
+        self.assertIn('Date con sede da identificare', self.source)
+        self.assertIn('Non sono recite mancanti accertate', self.source)
+
+    def test_unassigned_dates_excluded_from_publication_gap(self):
+        import shutil, subprocess
+        if not shutil.which("node"):
+            self.skipTest("Node not installed")
+        script=self.source[self.source.index("function reciteCoverage("):self.source.index("function renderQuality()")]
+        subprocess.run(["node","-e", "const num=x=>Number(x)||0; const nf=x=>String(x);"+script+"""
+const assert=require('node:assert/strict');
+assert.deepEqual(reciteCoverage([{city:'Verona',venue:'Filarmonico',found:5,published:4,missing:1},{city:null,venue:'Unknown',found:30,published:0,missing:30}]),{found:5,published:4,missing:1,unassigned:30});
+"""],check=True)
 
     def test_three_layers_are_independent_and_auditable(self):
         for label in (

@@ -64,10 +64,17 @@ class CataniaSourceTests(unittest.TestCase):
         self.assertEqual(len(facts), 7)
 
     def test_other_venue_cannot_be_misattributed(self):
+        from scripts.auto_catalogue import verified_venue
+        for label, canonical in (("Teatro Metropolitan.", "Teatro Metropolitan"),
+                                 ("Teatro Sangiorgi", "Teatro Sangiorgi")):
+            with self.subTest(venue=label):
+                values = parse_detail(page(venue=label), url=DETAIL)
+                self.assertEqual(values[2], canonical)
+                facts = parse_source_credited_opera_detail(KEY, DETAIL, page(venue=label))
+                self.assertEqual(len(facts), 7)
+                self.assertEqual(verified_venue(KEY, facts, {"venues": {}})[:2], ("Catania",canonical))
         with self.assertRaises(ValueError):
-            parse_detail(page(venue="Teatro Metropolitan."), url=DETAIL)
-        with self.assertRaises(ValueError):
-            parse_detail(page(venue="Teatro Sangiorgi"), url=DETAIL)
+            parse_detail(page(venue="Teatro Non Censito"), url=DETAIL)
 
     def test_ballet_and_unverified_composer_rejected(self):
         with self.assertRaises(ValueError):

@@ -2,10 +2,11 @@
 name: Verify public Opera Atlas pages in browser
 on:
   workflow_dispatch:
-  # GitHub Actions pushes using GITHUB_TOKEN do not trigger ordinary push
-  # workflows. React to the completed catalog workflow itself instead.
+  # Inspect actual deployed pages, not an acquisition that may precede deploy.
+  # Includes cached publications; verify only a successful main deployment.
   workflow_run:
-    workflows: ['Refresh public Opera Atlas catalog']
+    workflows: ['Publish Opera Atlas to opera.plus/atlas']
+    branches: [main]
     types: [completed]
   schedule:
     - cron: '42 8 * * *'
@@ -31,17 +32,40 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+      - name: Check whether this deployed catalog is already audited
+        id: needed
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PYCODE'
+          import json, os
+          from datetime import datetime, timezone
+          manifest=json.load(open('public/catalog/v2/manifest.json'))
+          audit=json.load(open('public/catalog/live-publication-health.json'))
+          try:
+              recent=(datetime.now(timezone.utc)-datetime.fromisoformat(audit['checked_at'])).total_seconds()<86400
+          except (ValueError, KeyError, TypeError):
+              recent=False
+          current=audit.get('catalog_release_sha256')==manifest['files']['stagings']['sha256']
+          complete=audit.get('total_checked',0)>0 and audit.get('totals',{}).get('verified_live')==audit.get('total_checked')
+          needed=os.environ['EVENT']!='workflow_run' or not (current and recent and complete)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('audit='+str(needed).lower()+'\n')
+          PYCODE
       - name: Python
+        if: steps.needed.outputs.audit == 'true'
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - name: Install browser
+        if: steps.needed.outputs.audit == 'true'
         run: |
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
       - name: Audit all canonical production and program routes
+        if: steps.needed.outputs.audit == 'true'
         run: python -m scripts.audit_public_atlas
       - name: Publish audit snapshot even when sites are unavailable
+        if: steps.needed.outputs.audit == 'true'
         id: publication
         run: |
           git config user.name "github-actions[bot]"

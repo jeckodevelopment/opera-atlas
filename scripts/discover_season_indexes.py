@@ -922,11 +922,9 @@ def eligible(key:str,url:str)->bool:
                         "/stagione-27-il-barbiere-di-siviglia.html",
                         "/stagione-27-le-nozze-di-figaro.html"}
     if key=="filarmonico-verona-opera-2027":
-        return path in {"/teatro-filarmonico-verona/2027/il-ratto-dal-serraglio",
-                        "/teatro-filarmonico-verona/2027/alzira",
-                        "/teatro-filarmonico-verona/2027/fidelio",
-                        "/teatro-filarmonico-verona/2027/il-signor-bruschino",
-                        "/teatro-filarmonico-verona/2027/cristoforo-colombo"}
+        from opera_atlas.verona_filarmonico_parser import WORKS
+        match=re.fullmatch(r"/teatro-filarmonico-verona/(?:2027/)?([a-z-]+)",path)
+        return bool(match and match[1] in WORKS)
     if key=="pisa-verdi-opera-2026-27":
         return path in {"/spettacolo/dido-and-aeneas",
                         "/spettacolo/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia",
@@ -1421,7 +1419,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         "coccia-novara-opera-2027":("www.fondazioneteatrococcia.it","/spettacoli.html"),
         "coccia-novara-rolling-opera":("www.fondazioneteatrococcia.it","/spettacoli_opera_danza_concerti.html"),
         "filarmonico-verona-opera-2027":("www.arena.it","/teatro-filarmonico-verona/spettacoli-prossima-stagione/"),
-        "filarmonico-verona-rolling-opera":("www.arena.it","/prossime-stagioni/"),
+        "filarmonico-verona-rolling-opera":("www.arena.it","/teatro-filarmonico-verona/spettacoli/"),
         "pisa-verdi-opera-2026-27":("teatrodipisa.it","/tipologia-spettacolo/opera/"),
         "pisa-future-calendar":("teatrodipisa.it","/calendario/categoria/opera/elenco/"),
         "salerno-verdi-opera-2026":("cultura.comune.salerno.it","/categoria-evento/rassegne/stagione-lirica-teatro-verdi/"),
@@ -1599,7 +1597,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         elif key=="coccia-novara-opera-2027":
             valid_season=index.path=="/spettacoli.html" and not index.query
         elif key=="filarmonico-verona-rolling-opera":
-            valid_season=index.path=="/prossime-stagioni/" and not index.query
+            valid_season=index.path=="/teatro-filarmonico-verona/spettacoli/" and not index.query
         elif key=="filarmonico-verona-opera-2027":
             valid_season=index.path=="/teatro-filarmonico-verona/spettacoli-prossima-stagione/" and not index.query
         elif key=="pisa-future-calendar":

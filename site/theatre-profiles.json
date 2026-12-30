@@ -1303,6 +1303,15 @@
       "history": "Progettato nel 1836 da Giacomo Moraglia, il teatro fu costruito tra il 1842 e il 1845 sotto la supervisione di Gioacchino Dell’Isola del Borghetto. Inaugurato il 18 aprile 1845 con I Lombardi alla prima crociata di Giuseppe Verdi, conserva una sala con tre ordini di palchi. Nel 2025, dopo un importante restauro, è stato intitolato a Valentino Garavani; oggi è gestito dalla Fondazione Teatro Sociale di Voghera.",
       "source": "https://www.comune.voghera.pv.it/it/vivere/teatro-sociale-2461",
       "photo_status": "verified"
+    },
+    "Catania|Teatro Metropolitan": {
+      "city": "Catania",
+      "name": "Teatro Metropolitan",
+      "address": "Via Sant’Euplio 21, 95124 Catania",
+      "description": "Sala teatrale di Catania in via Sant’Euplio, sede anche delle produzioni liriche dell’Ente Teatro Massimo Bellini durante i lavori nella sede storica.",
+      "website": "https://www.metropolitancatania.it/",
+      "history": "Nato come cinema-teatro nel secondo dopoguerra, il Metropolitan è un esempio di architettura teatrale moderna censito dal Ministero della Cultura. Ospita spettacoli, concerti e produzioni liriche del Bellini.",
+      "source": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=2728"
     }
   }
 }

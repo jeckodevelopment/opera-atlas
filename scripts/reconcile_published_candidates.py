@@ -664,7 +664,8 @@ def verified_reobservations(candidates, detail, manifest, programs):
         # Florence's detail can omit a composer and use an official auditorium
         # label. Only its source-specific exact-slot proof can close that repeat.
         from scripts.collect_maggio_calendar import matches_published_reobservation
-        if matches_published_reobservation(e,manifest):
+        from opera_atlas.verona_rolling_opera import matches_published_slots
+        if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest):
             resolved.add(row["id"])
             continue
         facts=e.get("event_facts",[])
@@ -814,13 +815,17 @@ def run(*,check:bool=False):
     rovereto_verified,rovereto_other=verified_rovereto_venues(
         original,detail,manifest,programs)
     identity_verified.update(rovereto_verified)
+    from opera_atlas.verona_rolling_opera import matches_published_slots
+    verona_aliases={(e["source_key"],e["source_url"]) for e in detail.get("evidence",[])
+                    if matches_published_slots(e,manifest)}
+    # Only independently matched exact recite, not the presence of a URL.
     updated,report=reconcile(original,published,
                              other_season_urls=official_older,
                              cagliari_season_urls=cagliari_2027,
                              ambiguous_urls=ambiguous,
                              identity_verified=identity_verified,
                              other_venue_urls=rovereto_other,
-                             published_event_aliases=verified_udine_published(original,detail,manifest),
+                             published_event_aliases=verified_udine_published(original,detail,manifest)|verona_aliases,
                              resolved_reobservations=verified_reobservations(original,detail,manifest,programs))
     if check:
         if updated!=original:

@@ -4,11 +4,11 @@ from scripts.audit_public_atlas import classify, targets
 
 
 class LivePublicationAuditTests(unittest.TestCase):
-    def test_live_audit_runs_after_successful_catalog_refresh(self):
+    def test_live_audit_runs_after_successful_public_deploy(self):
         from scripts.publish_catalog_v2 import ROOT
         workflow=(ROOT/".github/workflows/audit-public-atlas.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_run:",workflow)
-        self.assertIn("workflows: ['Refresh public Opera Atlas catalog']",workflow)
+        self.assertIn("workflows: ['Publish Opera Atlas to opera.plus/atlas']",workflow)
         self.assertIn("types: [completed]",workflow)
         self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
         self.assertIn("cancel-in-progress: false",workflow)

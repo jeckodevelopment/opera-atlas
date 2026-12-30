@@ -28,6 +28,7 @@ class VeronaFilarmonicoTests(unittest.TestCase):
         index+='<a href="/teatro-filarmonico-verona/2027/il-lago-dei-cigni/">Balletto</a>'
         index+='<a href="/arena-opera-festival/carmen/">Arena</a>'
         self.assertEqual(len(extract("filarmonico-verona-opera-2027",INDEX,index,5)),5)
+        self.assertEqual(len(extract("filarmonico-verona-opera-2027",INDEX,index.replace("/2027/", "/"),5)),5)
         self.assertFalse(eligible("filarmonico-verona-opera-2027",BASE+"il-lago-dei-cigni/"))
         self.assertFalse(eligible("filarmonico-verona-opera-2027",BASE+"alzira/?ref=outside"))
         self.assertFalse(eligible("filarmonico-verona-opera-2027",ROOT+"/arena-opera-festival/carmen/"))

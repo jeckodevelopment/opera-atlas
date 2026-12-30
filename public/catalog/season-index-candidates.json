@@ -343,6 +343,14 @@
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
     {
+      "id": "oa-index-0bc0051e51a2060db7de",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:21:53+00:00",
+      "last_seen": "2026-12-30T15:21:53+00:00"
+    },
+    {
       "id": "oa-index-0c0be9665ed7b114e52c",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/cristoforo-colombo/",
@@ -1410,6 +1418,14 @@
       "last_seen": "2026-11-25T19:07:42+00:00"
     },
     {
+      "id": "oa-index-357eed85ff4773350c47",
+      "source_key": "filarmonico-verona-opera-2027",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:22:00+00:00",
+      "last_seen": "2026-12-30T15:22:00+00:00"
+    },
+    {
       "id": "oa-index-35956c9e9090677cd162",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/nabucco/",
@@ -1879,6 +1895,14 @@
       "reobserves": "oa-index-e2e3cbbcdcf3ba1e8752",
       "observation_index_url": "https://www.maggiofiorentino.com/calendario/2027/11/opera",
       "observation_month": "2026-12"
+    },
+    {
+      "id": "oa-index-4b2034bdce9243881941",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:21:53+00:00",
+      "last_seen": "2026-12-30T15:21:53+00:00"
     },
     {
       "id": "oa-index-4b58abb0b313d3345b4d",
@@ -3892,6 +3916,14 @@
       "observation_month": "2026-12"
     },
     {
+      "id": "oa-index-9c305e54bd64d93138b8",
+      "source_key": "filarmonico-verona-opera-2027",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:22:00+00:00",
+      "last_seen": "2026-12-30T15:22:00+00:00"
+    },
+    {
       "id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
@@ -5257,6 +5289,14 @@
       "last_seen": "2026-11-20T21:15:46+00:00"
     },
     {
+      "id": "oa-index-d54bbb56bc774b039c2a",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:21:53+00:00",
+      "last_seen": "2026-12-30T15:21:53+00:00"
+    },
+    {
       "id": "oa-index-d54e9b021b5167cfb735",
       "source_key": "bellini-catania-opera-2026-27",
       "official_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
@@ -5472,6 +5512,14 @@
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
     {
+      "id": "oa-index-dc82aa123b63249c0d05",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:21:53+00:00",
+      "last_seen": "2026-12-30T15:21:53+00:00"
+    },
+    {
       "id": "oa-index-dcb294addc2abadaa6b0",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/la-vita-nuda/",
@@ -5624,6 +5672,14 @@
       "last_seen": "2026-12-30T14:09:24+00:00"
     },
     {
+      "id": "oa-index-e1393368872abda1e72a",
+      "source_key": "filarmonico-verona-opera-2027",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:22:00+00:00",
+      "last_seen": "2026-12-30T15:22:00+00:00"
+    },
+    {
       "id": "oa-index-e1a84870e1c700006e69",
       "source_key": "rho-rolling-opera",
       "official_url": "https://www.teatrocivicorho.com/glispettacoli/lalirica",
@@ -5691,6 +5747,14 @@
       "last_seen": "2026-12-11T05:56:51+00:00"
     },
     {
+      "id": "oa-index-e3531aa2b7f4221c915f",
+      "source_key": "filarmonico-verona-opera-2027",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:22:00+00:00",
+      "last_seen": "2026-12-30T15:22:00+00:00"
+    },
+    {
       "id": "oa-index-e3ca969c8fb130ee4c4c",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/",
@@ -5713,6 +5777,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2026-12-30T14:09:24+00:00"
+    },
+    {
+      "id": "oa-index-e485f1330c1a1af4d23a",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:21:53+00:00",
+      "last_seen": "2026-12-30T15:21:53+00:00"
     },
     {
       "id": "oa-index-e4861bd6c2c3952207f8",
@@ -5987,6 +6059,14 @@
       "status": "not_at_venue",
       "first_seen": "2026-12-19T01:16:49+00:00",
       "last_seen": "2026-12-19T01:16:49+00:00"
+    },
+    {
+      "id": "oa-index-ed4f90f8fc0dc54d87cb",
+      "source_key": "filarmonico-verona-opera-2027",
+      "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T15:22:00+00:00",
+      "last_seen": "2026-12-30T15:22:00+00:00"
     },
     {
       "id": "oa-index-edf6ac484882834fe426",

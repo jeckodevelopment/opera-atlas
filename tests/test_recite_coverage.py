@@ -104,6 +104,25 @@ class ReciteCoverageTests(unittest.TestCase):
         self.assertEqual((unresolved["published"], unresolved["missing"]), (0, 1))
         self.assertTrue(all(r["independent_observations"] == 0 for r in rows if r["city"]))
 
+    def test_maggio_room_alias_does_not_count_published_recite_twice(self):
+        venue = "Teatro del Maggio Musicale Fiorentino"
+        published = {"reviewed_on":"x","productions":[
+            {"venue":venue,"municipality":"Firenze","region":"Toscana",
+             "dates":[["2027-01-01","20:00"]]},
+            {"venue":"Teatro Goldoni","municipality":"Firenze","region":"Toscana",
+             "dates":[["2027-01-02","20:00"]]}]}
+        p={"source_key":"maggio-fiorentino-calendar-2027","event_facts":[
+            {"venue":"Teatro del Maggio - Sala Grande","date":"2027-01-01",
+             "starts_at":"2027-01-01T20:00:00+01:00"},
+            {"venue":"Teatro Goldoni","date":"2027-01-02",
+             "starts_at":"2027-01-02T20:00:00+01:00"}]}
+        rows=detect(published,{"evidence":[p]})["venues"]
+        self.assertEqual(len(rows),2)
+        self.assertTrue(all(r["published"]==r["found"]==1 for r in rows))
+        changed=detect(published,{"evidence":[{**p,"event_facts":[
+            {**p["event_facts"][0],"date":"2027-01-03","starts_at":"2027-01-03T20:00:00+01:00"}]}]})["venues"]
+        self.assertEqual(next(r for r in changed if r["venue"]==venue)["missing"],1)
+
     def test_composite_and_alias_match_only_same_city(self):
         published = {"reviewed_on": "x", "productions": [
             {"venue": "Teatro Sociale", "municipality": "Rovigo", "region": "Veneto",

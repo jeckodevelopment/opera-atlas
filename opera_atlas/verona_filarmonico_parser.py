@@ -27,7 +27,7 @@ def parse_detail(html:str,*,url:str):
     if (u.scheme!="https" or u.hostname!=HOST or u.query or u.fragment
         or u.port is not None or u.username or u.password):
         raise ValueError("unapproved Filarmonico source origin")
-    match=re.fullmatch(r"/teatro-filarmonico-verona/2027/([a-z-]+)/?",u.path)
+    match=re.fullmatch(r"/teatro-filarmonico-verona/(?:2027/)?([a-z-]+)/?",u.path)
     if not match or match.group(1) not in WORKS:
         raise ValueError("unapproved Filarmonico 2027 opera")
     title,composer=WORKS[match.group(1)]
