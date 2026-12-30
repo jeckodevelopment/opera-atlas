@@ -2,6 +2,7 @@
 import copy
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 from scripts.auto_catalogue import (official_identity_candidates, promote_new_works,
                                    promote, SOURCE_ALLOWLIST)
@@ -33,9 +34,9 @@ class AnnaAReconciliationTests(unittest.TestCase):
         facts,registry=read(MANIFEST),read(REGISTRY)
         candidates={"schema_version":1,"candidates":[
             {**r,"status":"needs_review"} for r in read(CANDIDATES)["candidates"]
-            if r["official_url"] in wanted]}
+            if r["official_url"] in wanted and r["id"]==base_id("haydn-rolling-opera",r["official_url"])]}
         evidence={"schema_version":1,"evidence":[r for r in read(DETAILS)["evidence"]
-                  if r["source_url"] in wanted]}
+                  if r["source_url"] in wanted and r["candidate_id"]==base_id("haydn-rolling-opera",r["source_url"])]}
         self.assertEqual(len(candidates["candidates"]),2)
         self.assertEqual(len(evidence["evidence"]),2)
         intelligence=official_identity_candidates(evidence,candidates,{"schema_version":1,"works":[]})

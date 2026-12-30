@@ -1,6 +1,7 @@
 """Rovigo observations are review evidence, never canonical performances."""
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -66,7 +67,8 @@ class RovigoModenaCoverageTests(unittest.TestCase):
         self.assertEqual(work["history"]["premiere_city"],"Modena")
         candidates=json.loads(CANDIDATES.read_text(encoding="utf-8"))
         self.assertEqual(len([c for c in candidates["candidates"]
-                              if c["official_url"]==MODENA]),1)
+                              if c["official_url"]==MODENA
+                              and c["id"]==base_id("modena-teatro-opera-2026-27",MODENA)]),1)
 
 if __name__=="__main__":
     unittest.main()

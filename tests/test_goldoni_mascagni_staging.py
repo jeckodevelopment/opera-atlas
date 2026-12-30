@@ -2,6 +2,7 @@
 import copy
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from datetime import date
 from scripts.auto_catalogue import promote
 from scripts.build_verified_catalog import MANIFEST,replica_registry_key
@@ -52,9 +53,11 @@ class GoldoniMascagniStagingTests(unittest.TestCase):
         }
         candidates=[{**x,"status":"needs_review"}
                     for x in candidates_doc["candidates"]
-                    if x.get("source_key")==source and x.get("official_url") in urls]
+                    if x.get("source_key")==source and x.get("official_url") in urls
+                    and x["id"]==base_id(source,x["official_url"])]
         evidences=[x for x in details_doc["evidence"]
-                   if x.get("source_key")==source and x.get("source_url") in urls]
+                   if x.get("source_key")==source and x.get("source_url") in urls
+                   and x["candidate_id"]==base_id(source,x["source_url"])]
         self.assertEqual(len(candidates),2)
         self.assertEqual(len(evidences),2)
         self.assertTrue(all(x["status"]=="needs_editorial_review" for x in evidences))

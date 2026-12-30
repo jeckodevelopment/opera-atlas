@@ -1,6 +1,7 @@
 """Finite first-party Cagliari 2027 brochure controls the global-index backlog."""
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from scripts.reconcile_published_candidates import (
     verified_cagliari_2027_brochure_urls,reconcile)
 from scripts.discover_season_indexes import OUTPUT
@@ -25,9 +26,9 @@ class Cagliari2027FiniteSeason(unittest.TestCase):
         published=reviewed_source_urls()
         reconciled,health=reconcile(
             queue,published,cagliari_season_urls=urls)
-        per_url={x["official_url"]:x for x in reconciled["candidates"]}
-        archived=[x for x in per_url.values()
-                  if x["source_key"]==KEY and
+        by_id={x["id"]:x for x in reconciled["candidates"]}
+        archived=[x for x in by_id.values()
+                  if x["source_key"]==KEY and x["id"]==base_id(KEY,x["official_url"]) and
                   x["status"]=="not_in_official_season"]
         self.assertEqual(len(archived),0)
         # The same first-party brochure supports the candidate both before
@@ -35,12 +36,12 @@ class Cagliari2027FiniteSeason(unittest.TestCase):
         # must become already_catalogued, not stay stuck in the review queue.
         candide_url=BASE+"candide/"
         expected="already_catalogued" if candide_url in published else "needs_review"
-        self.assertEqual(per_url[candide_url]["status"],expected)
+        self.assertEqual(by_id[base_id(KEY,candide_url)]["status"],expected)
         # Other sources may be independently recatalogued by concurrent
         # publisher checkpoints: assert exact Cagliari statuses and local
         # idempotence, rather than global byte equality with an old snapshot.
-        before={x["official_url"]:x for x in queue["candidates"] if x["source_key"]==KEY}
-        after={x["official_url"]:x for x in reconciled["candidates"] if x["source_key"]==KEY}
+        before={x["id"]:x for x in queue["candidates"] if x["source_key"]==KEY}
+        after={x["id"]:x for x in reconciled["candidates"] if x["source_key"]==KEY}
         self.assertEqual(set(before),set(after))
         self.assertTrue(all(before[url]["first_seen"]==after[url]["first_seen"]
                             and before[url]["last_seen"]==after[url]["last_seen"]

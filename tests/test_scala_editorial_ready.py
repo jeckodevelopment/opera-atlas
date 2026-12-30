@@ -1,6 +1,7 @@
 """Regression: official-source Scala cards need plot, premiere, archival image before publication."""
 import json
 import unittest
+from opera_atlas.reobservations import base_id
 from scripts.publish_catalog_v2 import ROOT,REGISTRY,normalized,slugify
 from scripts.publish_work_editorial import validate_history,EDITORIAL,HISTORY,build_editorial
 from scripts.publish_work_posters import load_archival_art
@@ -42,13 +43,15 @@ class ScalaEditorialReadyTests(unittest.TestCase):
                 self.assertTrue(55<=len(seed["synopsis"])<=300)
                 self.assertNotIn("Consulta le rappresentazioni",seed["synopsis"])
                 self.assertTrue(all(x.startswith("https://") for x in seed["history"]["sources"]))
-                rows=[x for x in evidence["evidence"] if x["source_url"]==seed["source_url"]]
+                original=base_id(seed["source_key"],seed["source_url"])
+                rows=[x for x in evidence["evidence"] if x["source_url"]==seed["source_url"]
+                      and x["candidate_id"]==original]
                 self.assertEqual(len(rows),1)
                 self.assertEqual(len(rows[0]["event_facts"]),count)
                 self.assertTrue(all(x["event_title"]==title and x["composer"]==composer
                                     for x in rows[0]["event_facts"]))
                 promoted=[x for x in resolved["works"]
-                          if x.get("source_url")==seed["source_url"]]
+                          if x.get("source_url")==seed["source_url"] and x["candidate_id"]==original]
                 # Already published canonical works are intentionally skipped
                 # by discovery. Verify the canonical card in that case.
                 canonical=json.loads(REGISTRY.read_text(encoding="utf-8"))

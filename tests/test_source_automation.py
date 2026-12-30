@@ -452,9 +452,15 @@ class SourceAutomationTests(unittest.TestCase):
             self.assertGreater(yield_["total"],0)
             self.assertGreaterEqual(yield_["needs_review"],0)
         san=by_key["napoli-san-carlo-rolling-opera"]["candidate_yield"]
-        self.assertEqual(san["already_catalogued"],10)
-        self.assertEqual(san["needs_review"],0)
-        self.assertEqual(san["total"],10)
+        # These are observations, not distinct programme URLs. Derive the
+        # exact counts from today's registry, including independent rereads.
+        from collections import Counter
+        expected=Counter(c["status"] for c in candidates["candidates"]
+                         if c["source_key"]=="napoli-san-carlo-rolling-opera")
+        for status in ("already_catalogued","needs_review","excluded_nonopera","not_in_official_season"):
+            self.assertEqual(san[status],expected[status])
+        self.assertEqual(san["total"],sum(expected.values()))
+        self.assertGreaterEqual(san["already_catalogued"],10)
 
     def test_candidate_yield_rejects_unknown_and_duplicate_status(self):
         from scripts.source_automation import INDEX, scan_attention
