@@ -1,113 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T06:28:15+00:00",
+  "checked_at": "2026-12-30T07:12:41+00:00",
   "scope": "national",
-  "attempted": 20,
+  "attempted": 13,
   "outcomes": [
     {
       "candidate_id": "oa-index-1b8efaff8ae212c11d83",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-7a2d4788abe1ebaccb52",
       "outcome": "facts_found",
-      "rows": 2
+      "rows": 1
     },
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
       "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-541a74a96ba247f5bcda",
-      "outcome": "facts_found",
-      "rows": 5
-    },
-    {
-      "candidate_id": "oa-index-6f28014347703e934739",
-      "outcome": "facts_found",
-      "rows": 8
-    },
-    {
-      "candidate_id": "oa-index-1cada6d602e2036203c6",
-      "outcome": "facts_found",
-      "rows": 4
-    },
-    {
-      "candidate_id": "oa-index-e6fa1ce65b794ae34e41",
-      "outcome": "facts_found",
-      "rows": 7
-    },
-    {
-      "candidate_id": "oa-index-25fbee9fd14c76f67513",
-      "outcome": "facts_found",
-      "rows": 7
-    },
-    {
-      "candidate_id": "oa-index-090debe7d084d2da3266",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-19475f8e5001d0a3b6be",
-      "outcome": "facts_found",
-      "rows": 5
-    },
-    {
-      "candidate_id": "oa-index-3b54b28bbf65dfa0d8cc",
-      "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
-        "canonical_work:no_evidence",
+        "canonical_work:incomplete official Carlo Felice date/time evidence",
         "authority_work:no_evidence",
-        "official_composer_credit:Trieste production must have exactly one heading",
+        "official_composer_credit:incomplete official Carlo Felice date/time evidence",
         "schema_event:no_evidence"
       ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-70a695b321544f6e347e",
-      "outcome": "facts_found",
-      "rows": 10
-    },
-    {
-      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-79468c5aaf9006dab121",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e26d2ceda67d9476218d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "FetchUnavailable",
       "rows": 0
     },
     {
@@ -123,6 +34,11 @@
       "rows": 0
     },
     {
+      "candidate_id": "oa-index-7472407575935f8623fc",
+      "outcome": "facts_found",
+      "rows": 3
+    },
+    {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -133,7 +49,95 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-3b54b28bbf65dfa0d8cc",
+      "outcome": "facts_found",
+      "rows": 6
+    },
+    {
+      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-79468c5aaf9006dab121",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
-  ],
-  "reused_in_run": 0
+  ]
 }

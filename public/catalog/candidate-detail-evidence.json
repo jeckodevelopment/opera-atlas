@@ -1437,6 +1437,22 @@
       ]
     },
     {
+      "candidate_id": "oa-index-1b8efaff8ae212c11d83",
+      "source_key": "bellini-catania-opera-2026-27",
+      "source_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/",
+      "content_sha256": "39481f53ca86a51df6770d84a5f1983ca1ad4447aa0b803e428663a782149642",
+      "checked_at": "2026-12-30T07:12:06+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Carmen",
+          "date": "2027-02-14",
+          "starts_at": null,
+          "venue": "Teatro Metropolitan."
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-1b9c2f52afd0351d539c",
       "source_key": "filarmonico-verona-opera-2027",
       "source_url": "https://www.arena.it/teatro-filarmonico-verona/2027/fidelio/",
@@ -3468,6 +3484,65 @@
           "starts_at": "2027-09-12T17:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-3b54b28bbf65dfa0d8cc",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/",
+      "content_sha256": "bf318c36a55213aa79edbcffe49daac2352fa1c536338967cf711e6917025b64",
+      "checked_at": "2026-12-30T07:12:20+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-07",
+          "starts_at": "2027-05-07T20:00:00+02:00"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-08",
+          "starts_at": "2027-05-08T18:00:00+02:00"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-09",
+          "starts_at": "2027-05-09T16:00:00+02:00"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-13",
+          "starts_at": "2027-05-13T20:00:00+02:00"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-15",
+          "starts_at": "2027-05-15T16:00:00+02:00"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-05-16",
+          "starts_at": "2027-05-16T16:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroverdi-trieste.com/wp-content/uploads/2026/06/Aida_2560x640-aspect-ratio-800-500.jpg",
+        "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Aida",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-3b54fb1b4f9d0adac29f",
@@ -6289,6 +6364,34 @@
           "date": "2027-06-27",
           "starts_at": "2027-06-27T17:00:00+02:00",
           "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-7472407575935f8623fc",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
+      "content_sha256": "91dd7640fed1364ff8a019d6556c7dbfdf042ccab728de2f8eaa3657f7f641f4",
+      "checked_at": "2026-12-30T07:12:13+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il mondo alla roversa o sia le donne che comandano",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T17:00:00+01:00",
+          "venue": "Teatro Goldoni"
+        },
+        {
+          "event_title": "Il mondo alla roversa o sia le donne che comandano",
+          "date": "2027-01-31",
+          "starts_at": "2027-01-31T15:30:00+01:00",
+          "venue": "Teatro Goldoni"
+        },
+        {
+          "event_title": "Il mondo alla roversa o sia le donne che comandano",
+          "date": "2027-02-02",
+          "starts_at": "2027-02-02T20:00:00+01:00",
+          "venue": "Teatro Goldoni"
         }
       ]
     },
