@@ -23853,6 +23853,24 @@
       ]
     },
     {
+      "id": "curated:auto-d5fbbda1ad03332c:2027-06-18",
+      "starts_at": "2027-06-18T19:00:00+02:00",
+      "local_date": "2027-06-18",
+      "time_known": true,
+      "time_label": "19:00",
+      "status": "announced",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrolafenice.it/event/nozze-istriane/"
+      ]
+    },
+    {
       "id": "curated:auto-2ab0ba26f1806086:2027-06-18",
       "starts_at": "2027-06-18T20:00:00+02:00",
       "local_date": "2027-06-18",
@@ -24069,6 +24087,24 @@
       ]
     },
     {
+      "id": "curated:auto-d5fbbda1ad03332c:2027-06-20",
+      "starts_at": "2027-06-20T17:00:00+02:00",
+      "local_date": "2027-06-20",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrolafenice.it/event/nozze-istriane/"
+      ]
+    },
+    {
       "id": "curated:reviewed-gap-2027-mag-elektra:2027-06-20",
       "starts_at": "2027-06-20T17:00:00+02:00",
       "local_date": "2027-06-20",
@@ -24168,6 +24204,24 @@
       "title": "Nozze istriane",
       "composer": "Antonio Smareglia",
       "venue": "Teatro La Fenice",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrolafenice.it/event/nozze-istriane/"
+      ]
+    },
+    {
+      "id": "curated:auto-d5fbbda1ad03332c:2027-06-22",
+      "starts_at": "2027-06-22T19:00:00+02:00",
+      "local_date": "2027-06-22",
+      "time_known": true,
+      "time_label": "19:00",
+      "status": "announced",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
       "latitude": null,
@@ -24294,6 +24348,24 @@
       "title": "Nozze istriane",
       "composer": "Antonio Smareglia",
       "venue": "Teatro La Fenice",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrolafenice.it/event/nozze-istriane/"
+      ]
+    },
+    {
+      "id": "curated:auto-d5fbbda1ad03332c:2027-06-24",
+      "starts_at": "2027-06-24T19:00:00+02:00",
+      "local_date": "2027-06-24",
+      "time_known": true,
+      "time_label": "19:00",
+      "status": "announced",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
       "latitude": null,
@@ -24492,6 +24564,24 @@
       "title": "Nozze istriane",
       "composer": "Antonio Smareglia",
       "venue": "Teatro La Fenice",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrolafenice.it/event/nozze-istriane/"
+      ]
+    },
+    {
+      "id": "curated:auto-d5fbbda1ad03332c:2027-06-27",
+      "starts_at": "2027-06-27T17:00:00+02:00",
+      "local_date": "2027-06-27",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
       "latitude": null,

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "new_stagings": 0,
-  "new_recite": 0,
+  "new_stagings": 1,
+  "new_recite": 5,
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
@@ -17,6 +17,10 @@
       "reason": "incomplete_work_or_clock"
     },
     {
+      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "reason": "incomplete_work_or_clock"
     },
@@ -29,6 +33,10 @@
       "reason": "incomplete_work_or_clock"
     },
     {
+      "candidate_id": "oa-index-73641d2ff831b9af3648",
+      "reason": "incomplete_work_editorial"
+    },
+    {
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "reason": "incomplete_work_or_clock"
     },
@@ -38,6 +46,10 @@
     },
     {
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
+      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
       "reason": "incomplete_work_or_clock"
     },
     {

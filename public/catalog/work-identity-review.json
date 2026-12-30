@@ -1,6 +1,23 @@
 {
-  "checked_at": "2026-12-30T00:49:06+00:00",
+  "checked_at": "2026-12-30T01:09:59+00:00",
   "groups": [
+    {
+      "candidate_ids": [
+        "oa-index-86075d7dacd43fc0e03e"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 5,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+        }
+      ],
+      "title": "Don Giovanni"
+    },
     {
       "candidate_ids": [
         "oa-index-61fe291ddd388da98e9e"
@@ -108,13 +125,13 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 6,
+    "candidates_checked": 7,
     "candidates_without_facts": 0,
-    "facts_examined": 20,
+    "facts_examined": 25,
     "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 20,
-    "unmatched_groups": 6
+    "unmatched_facts": 25,
+    "unmatched_groups": 7
   },
   "truncated": false
 }

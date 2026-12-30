@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:49:17+00:00",
+  "checked_at": "2026-12-30T01:11:32+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -64,6 +64,13 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
       "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
+    },
+    {
+      "candidate_id": "oa-index-97514cec9448be1a563d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000032",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1214,6 +1221,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/elektra"
     },
     {
+      "candidate_id": "oa-index-8df9fb5962afe09c37bf",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000010",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/"
+    },
+    {
       "candidate_id": "oa-index-8e417ad6e506eaf0929d",
       "status": "already_catalogued",
       "work_id": "oa-w-000009",
@@ -1275,13 +1289,6 @@
       "work_id": "oa-w-000088",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-ratto-dal-serraglio/"
-    },
-    {
-      "candidate_id": "oa-index-97514cec9448be1a563d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000032",
-      "source_key": "fenice-opera-2026-27",
-      "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     },
     {
       "candidate_id": "oa-index-97659efd986a97449096",
@@ -1676,6 +1683,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/hans-werner-henze-100/"
     },
     {
+      "candidate_id": "oa-index-c0b6fc6fd18e001012ea",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000063",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/boris-godunov/"
+    },
+    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "status": "already_catalogued",
       "work_id": "oa-w-000166",
@@ -1709,6 +1723,13 @@
       "work_id": "oa-w-000023",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    {
+      "candidate_id": "oa-index-cb1780f429cbfd55053f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000036",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/i-puritani.html"
     },
     {
       "candidate_id": "oa-index-cc0051e23e563b2a9b20",
@@ -1886,6 +1907,13 @@
       "official_url": "https://www.carlofelice.it/spettacolo/turandot/"
     },
     {
+      "candidate_id": "oa-index-d92efa437e5b9fdec659",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000053",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/the-rakes-progress-la-carriera-di-un-libertino/"
+    },
+    {
       "candidate_id": "oa-index-dab7aab357550a28d398",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -2024,6 +2052,13 @@
       "work_id": "oa-w-000019",
       "source_key": "parma-opera-2027",
       "official_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/"
+    },
+    {
+      "candidate_id": "oa-index-e5ba60b2c7b3f083d53b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000054",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/falstaff-2/"
     },
     {
       "candidate_id": "oa-index-e609817cc572b9c27375",
@@ -2220,6 +2255,13 @@
       "work_id": "oa-w-000073",
       "source_key": "ancona-elisir-opera-2026",
       "official_url": "https://www.fondazionemuse.org/stagione-lirica-2026/"
+    },
+    {
+      "candidate_id": "oa-index-fd37906a7556a0bdb736",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/nabucco-2027/"
     },
     {
       "candidate_id": "oa-index-fe826556336a0e33bde5",

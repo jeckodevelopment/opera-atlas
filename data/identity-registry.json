@@ -5393,6 +5393,14 @@
       "source_url": "https://www.teatromassimo.it/event/rigoletto-2/",
       "season": "2026",
       "route_slug": "rigoletto-2026"
+    },
+    "auto-d5fbbda1ad03332c": {
+      "id": "oa-s-000456",
+      "work_id": "oa-w-000032",
+      "venue_id": "oa-v-000021",
+      "slug": "nozze-istriane",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "season": "2026-2027"
     }
   },
   "performances": {
@@ -15098,6 +15106,36 @@
       "staging_id": "oa-s-000442",
       "original_date": "2026-02-08",
       "source_url": "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/"
+    },
+    "auto-d5fbbda1ad03332c|2027-06-18": {
+      "id": "oa-r-001680",
+      "staging_id": "oa-s-000456",
+      "original_date": "2027-06-18",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    "auto-d5fbbda1ad03332c|2027-06-20": {
+      "id": "oa-r-001681",
+      "staging_id": "oa-s-000456",
+      "original_date": "2027-06-20",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    "auto-d5fbbda1ad03332c|2027-06-22": {
+      "id": "oa-r-001682",
+      "staging_id": "oa-s-000456",
+      "original_date": "2027-06-22",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    "auto-d5fbbda1ad03332c|2027-06-24": {
+      "id": "oa-r-001683",
+      "staging_id": "oa-s-000456",
+      "original_date": "2027-06-24",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    "auto-d5fbbda1ad03332c|2027-06-27": {
+      "id": "oa-r-001684",
+      "staging_id": "oa-s-000456",
+      "original_date": "2027-06-27",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     }
   },
   "reserved_works": {

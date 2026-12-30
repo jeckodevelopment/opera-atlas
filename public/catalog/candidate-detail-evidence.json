@@ -322,7 +322,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3105,8 +3105,8 @@
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "content_sha256": "0c0455779ad7eb34213dc011845b427e42c1d0707e34560738698f7ad75c856c",
-      "checked_at": "2026-12-30T00:46:58+00:00",
+      "content_sha256": "c1c95e5f4102b5c0725c7a90296d85ed20b0f86d9fb8a8682af5df46c8d17053",
+      "checked_at": "2026-12-30T00:52:27+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3223,7 +3223,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3826,8 +3826,8 @@
       "candidate_id": "oa-index-49fddf1b114e11a69824",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "content_sha256": "aa4ddcf8bc1445f62fd62e9693270f1b48b5d32696149206abd46f486019a313",
-      "checked_at": "2026-12-30T00:47:05+00:00",
+      "content_sha256": "8b6a0647557f2045a34693e5c7dbc34ae6bb8efb595da76992db39286502fd54",
+      "checked_at": "2026-12-30T00:52:17+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4649,8 +4649,8 @@
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "content_sha256": "fb63e9b4b73120efde72efc32afe8b6d7489ee4a41ad907cf682b0f3fd9283fc",
-      "checked_at": "2026-12-30T00:47:02+00:00",
+      "content_sha256": "8decd4659173c42ecd78ab69d036b0170c235fe4605055cfe08be54732f64669",
+      "checked_at": "2026-12-30T00:52:29+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5816,6 +5816,51 @@
       "official_season": "2025/2026"
     },
     {
+      "candidate_id": "oa-index-73641d2ff831b9af3648",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "content_sha256": "bd9a8f57effaee531d9a0c6df003bc825abc83765517cceb777d20d113be41c1",
+      "checked_at": "2026-12-30T01:09:10+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nozze istriane",
+          "composer": "Antonio Smareglia",
+          "date": "2027-06-18",
+          "starts_at": "2027-06-18T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Nozze istriane",
+          "composer": "Antonio Smareglia",
+          "date": "2027-06-20",
+          "starts_at": "2027-06-20T17:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Nozze istriane",
+          "composer": "Antonio Smareglia",
+          "date": "2027-06-22",
+          "starts_at": "2027-06-22T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Nozze istriane",
+          "composer": "Antonio Smareglia",
+          "date": "2027-06-24",
+          "starts_at": "2027-06-24T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Nozze istriane",
+          "composer": "Antonio Smareglia",
+          "date": "2027-06-27",
+          "starts_at": "2027-06-27T17:00:00+02:00",
+          "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-7475e8c93d79a7a7d654",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/tosca-11/",
@@ -6348,7 +6393,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6877,6 +6922,53 @@
       "checked_at": "2026-11-21T22:29:23+00:00",
       "status": "out_of_monitored_season",
       "official_season": "2025/2026"
+    },
+    {
+      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "content_sha256": "4b3c185a42ad6ae9e759007495c3bd3e717a5d88faf600806037915129f750d3",
+      "checked_at": "2026-12-30T00:52:41+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Don Giovanni",
+          "date": "2027-12-03",
+          "starts_at": "2027-12-03T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "date": "2027-12-05",
+          "starts_at": "2027-12-05T15:30:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "date": "2027-12-07",
+          "starts_at": "2027-12-07T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "date": "2027-12-09",
+          "starts_at": "2027-12-09T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "date": "2027-12-11",
+          "starts_at": "2027-12-11T18:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/DON_GIOVANNI_B_per_sito_85b18588e8.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Don Giovanni",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-86855eb33828e6cde6af",
@@ -7468,7 +7560,7 @@
       "candidate_id": "oa-index-8d838795bda310294dff",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/elektra",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7500,6 +7592,58 @@
           "starts_at": "2027-06-28T20:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-8df9fb5962afe09c37bf",
+      "source_key": "carlo-felice-season-2026-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/",
+      "content_sha256": "111911a05fd5d518ff29d03f3173d7a20c386d144d31fef81f27d84f56f07460",
+      "checked_at": "2026-12-30T01:09:08+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Evgenij Onegin",
+          "composer": "Pëtr Il'ič Čajkovskij",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Evgenij Onegin",
+          "composer": "Pëtr Il'ič Čajkovskij",
+          "date": "2027-04-17",
+          "starts_at": "2027-04-17T15:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Evgenij Onegin",
+          "composer": "Pëtr Il'ič Čajkovskij",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T15:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Evgenij Onegin",
+          "composer": "Pëtr Il'ič Čajkovskij",
+          "date": "2027-04-20",
+          "starts_at": "2027-04-20T20:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Evgenij Onegin",
+          "composer": "Pëtr Il'ič Čajkovskij",
+          "date": "2027-04-21",
+          "starts_at": "2027-04-21T17:00:00+02:00",
+          "venue": "Teatro Carlo Felice"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.carlofelice.it/wp-content/uploads/2026/06/Evgenij_Onegin_Teatro_Carlo_Felice_26_.jpg",
+        "source_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Evgenij Onegin",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-8e417ad6e506eaf0929d",
@@ -8028,8 +8172,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "ab1623d35649f9bcca50af51a9f476070b8ee33a03c2e3c7c0fb9eb2a6379316",
-      "checked_at": "2026-12-30T00:46:21+00:00",
+      "content_sha256": "d857f5270fb9f3d9e4b6c462608a91e60f88457ab4bde9bb1511d35c2cc42171",
+      "checked_at": "2026-12-30T00:52:44+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -10133,6 +10277,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c0b6fc6fd18e001012ea",
+      "source_key": "parma-opera-2027",
+      "source_url": "https://teatroregioparma.it/spettacolo/boris-godunov/",
+      "content_sha256": "70e7f63ec404a6f8db9b181daa96a6e2018efc9fd76c1c4400d4f49996171823",
+      "checked_at": "2026-12-30T01:09:19+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Boris Godunov",
+          "composer": "Modest Petrovič Musorgskij",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Boris Godunov",
+          "composer": "Modest Petrovič Musorgskij",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T15:30:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Boris Godunov",
+          "composer": "Modest Petrovič Musorgskij",
+          "date": "2027-01-28",
+          "starts_at": "2027-01-28T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Boris Godunov",
+          "composer": "Modest Petrovič Musorgskij",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T17:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-BORIS-GODUNOV.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/boris-godunov/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Boris Godunov",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "source_key": "festival-verdi-rolling",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
@@ -10383,6 +10572,72 @@
           "venue": "Teatro Goldoni",
           "date": "2027-04-18",
           "starts_at": "2027-04-18T16:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-cb1780f429cbfd55053f",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/i-puritani.html",
+      "content_sha256": "9e5113ecaab7bf9d0d0b7416af773c1b011f41addd49516f21cd8614e34f834d",
+      "checked_at": "2026-12-30T01:09:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-15",
+          "starts_at": "2027-06-15T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-17",
+          "starts_at": "2027-06-17T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-19",
+          "starts_at": "2027-06-19T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-21",
+          "starts_at": "2027-06-21T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-23",
+          "starts_at": "2027-06-23T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-25",
+          "starts_at": "2027-06-25T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-06-29",
+          "starts_at": "2027-06-29T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "I puritani",
+          "composer": "Vincenzo Bellini",
+          "date": "2027-07-01",
+          "starts_at": "2027-07-01T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
         }
       ]
     },
@@ -11369,6 +11624,51 @@
       }
     },
     {
+      "candidate_id": "oa-index-d92efa437e5b9fdec659",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/the-rakes-progress-la-carriera-di-un-libertino/",
+      "content_sha256": "a1e75a480282b25c0ffbd732bfd3645ed35b7b4bc16f451b4b9ef74abb31f2b4",
+      "checked_at": "2026-12-30T01:09:16+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2026-11-27",
+          "starts_at": "2026-11-27T19:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2026-11-29",
+          "starts_at": "2026-11-29T16:30:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2026-12-01",
+          "starts_at": "2026-12-01T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2026-12-03",
+          "starts_at": "2026-12-03T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2026-12-05",
+          "starts_at": "2026-12-05T18:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-d9a81975db60b7bc0aeb",
       "source_key": "rovigo-regione-programma-2026-27",
       "source_url": "https://www.culturaveneto.it/spettacoli/musica/3563a671-d9b2-46bf-a10d-776af9ab17bc",
@@ -11753,7 +12053,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12352,6 +12652,65 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e5ba60b2c7b3f083d53b",
+      "source_key": "massimo-season-2026-27",
+      "source_url": "https://www.teatromassimo.it/event/falstaff-2/",
+      "content_sha256": "19f464f76f00a8a2a55b2cf2ee0edcbd2879c5d5838025554d25def831ae547f",
+      "checked_at": "2026-12-30T01:09:38+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-16",
+          "starts_at": "2027-05-16T20:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-18",
+          "starts_at": "2027-05-18T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-19",
+          "starts_at": "2027-05-19T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-20",
+          "starts_at": "2027-05-20T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-21",
+          "starts_at": "2027-05-21T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e609817cc572b9c27375",
       "source_key": "fenice-opera-2026-27",
       "source_url": "https://www.teatrolafenice.it/event/adriana-lecouvreur/",
@@ -12445,8 +12804,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "89539d770529b0b198271d8db3372b922f0bb817931007e284e464663c5232f6",
-      "checked_at": "2026-12-30T00:46:52+00:00",
+      "content_sha256": "132e02c52f62101780ebbff2de0af6bc53e382c1faaba128ad2b54b70d41cf0d",
+      "checked_at": "2026-12-30T00:53:00+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12979,8 +13338,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "0ac3fef470d6781c2a90d9dd557641a1580c00bece68a3bf0bc2134b324d596e",
-      "checked_at": "2026-12-30T00:47:03+00:00",
+      "content_sha256": "2a97fbda5dbdd286b2161d696628740710a8d67a27d6a4080ee17fa24a3bad6f",
+      "checked_at": "2026-12-30T00:53:02+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -13947,6 +14306,65 @@
       ]
     },
     {
+      "candidate_id": "oa-index-fd37906a7556a0bdb736",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/nabucco-2027/",
+      "content_sha256": "79e46947280bc06c5942f3ba5934f5fc94bb909f1207a26a858291d9243b187c",
+      "checked_at": "2026-12-30T01:09:03+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-03",
+          "starts_at": "2027-11-03T20:00:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-04",
+          "starts_at": "2027-11-04T20:00:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-05",
+          "starts_at": "2027-11-05T20:00:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-06",
+          "starts_at": "2027-11-06T18:00:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-07",
+          "starts_at": "2027-11-07T16:00:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-09",
+          "starts_at": "2027-11-09T20:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Nabucco_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/nabucco-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Nabucco",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-fe826556336a0e33bde5",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/romeo-et-juliette/",
@@ -14002,7 +14420,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-30T00:49:06+00:00",
+      "checked_at": "2026-12-30T01:09:59+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {

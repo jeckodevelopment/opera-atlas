@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-28",
+  "reviewed_on": "2026-12-30",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -11254,6 +11254,37 @@
         [
           "2026-10-31",
           "18:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-d5fbbda1ad03332c",
+      "title": "Nozze istriane",
+      "composer": "Antonio Smareglia",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "dates": [
+        [
+          "2027-06-18",
+          "19:00"
+        ],
+        [
+          "2027-06-20",
+          "17:00"
+        ],
+        [
+          "2027-06-22",
+          "19:00"
+        ],
+        [
+          "2027-06-24",
+          "19:00"
+        ],
+        [
+          "2027-06-27",
+          "17:00"
         ]
       ]
     }
