@@ -17,6 +17,17 @@ class FastCompleteOperaPublication(unittest.TestCase):
             self.assertIn(expected,push)
         self.assertIn("workflow_dispatch:",source)
 
+    def test_cached_reconciliation_refreshes_and_stages_dashboard_evidence(self):
+        source=WORKFLOW.read_text(encoding="utf-8")
+        normal=source.split('python -m scripts.catalog_finalize --profile cached',1)[1].split('            else',1)[0]
+        for module in ("catalogation_diagnostics","candidate_publication_evidence"):
+            generate=f"python -m scripts.{module}\n"
+            check=f"python -m scripts.{module} --check"
+            output=f"public/catalog/{module.replace('_','-')}.json"
+            self.assertLess(normal.index(generate),normal.index(check))
+            self.assertLess(normal.index(check),normal.index("python -m unittest"))
+            self.assertIn(output,normal.split("git add")[-1])
+
     def test_same_universal_strict_work_and_image_pipeline_precedes_publication(self):
         source=WORKFLOW.read_text(encoding="utf-8")
         expanded=expand_catalog_commands(source)
