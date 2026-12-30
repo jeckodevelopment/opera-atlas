@@ -155,6 +155,50 @@ class URLReobservationTests(unittest.TestCase):
                             new_registry["stagings"][old["key"]]["work_id"])
         self.assertEqual(verified_reobservations(candidates,evidence,result,{"programs":[]}),set(ids))
 
+    def test_florence_repeat_without_composer_only_closes_exact_existing_slots(self):
+        from opera_atlas.reobservations import observation_id
+        from scripts.collect_maggio_calendar import SOURCE, VENUE
+        url="https://www.maggiofiorentino.com/events/fixture"
+        index="https://www.maggiofiorentino.com/calendario/2028/03/opera"
+        parent={**self.parent,"id":base_id(SOURCE,url),"source_key":SOURCE,
+                "official_url":url}
+        cid=observation_id(SOURCE,url,index,"2028-01")
+        repeat={"id":cid,"source_key":SOURCE,"official_url":url,
+                "reobserves":parent["id"],"observation_index_url":index,
+                "observation_month":"2028-01","first_seen":STAMP,
+                "last_seen":STAMP,"status":"needs_review"}
+        candidates={"schema_version":1,"candidates":[parent,repeat]}
+        production={"source_url":url,"municipality":"Firenze","venue":VENUE,
+                    "title":"L’opera immaginaria","composer":"Anna Esempio",
+                    "dates":[["2028-03-03","20:00"],["2028-03-05","15:00"]]}
+        fact={"event_title":"L'opera immaginaria","date":"2028-03-05",
+              "starts_at":"2028-03-05T15:00:00+01:00",
+              "venue":"Teatro del Maggio - Sala Grande"}
+        evidence={"candidate_id":cid,"source_key":SOURCE,"source_url":url,
+                  "content_sha256":"a"*64,"status":"needs_editorial_review",
+                  "event_facts":[fact]}
+        def resolved(row=evidence,productions=None,queue=candidates):
+            return verified_reobservations(queue,{"evidence":[row]},
+                {"productions":[production] if productions is None else productions},
+                {"programs":[]})
+        self.assertEqual(resolved(),{cid})
+        closed,_=reconcile(candidates,{url},resolved_reobservations=resolved())
+        self.assertEqual(closed["candidates"][1]["status"],"already_catalogued")
+        self.assertEqual(len(production["dates"]),2) # missing old date is kept
+        for changes in ({"event_title":"A new opera"},
+                        {"composer":"Another composer"},
+                        {"venue":"Teatro Goldoni"},
+                        {"starts_at":"2028-03-05T16:00:00+01:00"},
+                        {"date":"2028-03-06","starts_at":"2028-03-06T15:00:00+01:00"},
+                        {"starts_at":"2028-03-05T15:00:00"}):
+            with self.subTest(changes=changes):
+                self.assertEqual(resolved({**evidence,"event_facts":[fact,{**fact,**changes}]}),set())
+        self.assertEqual(resolved({**evidence,"content_sha256":""}),set())
+        self.assertEqual(resolved(productions=[production,{**production,"composer":"Another composer"}]),set())
+        self.assertEqual(resolved(queue={"candidates":[parent,{**repeat,"reobserves":"invalid"}]}),set())
+        self.assertEqual(resolved({**evidence,"event_facts":[{**fact,"venue":"Teatro Goldoni"}]},
+                                  [{**production,"venue":"Teatro Goldoni"}]),{cid})
+
     def test_recovery_keeps_new_identity_pending_and_old_evidence(self):
         candidates,cid=self.due()
         row=next(r for r in candidates["candidates"] if r["id"]==cid)
