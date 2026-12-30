@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T14:25:21+00:00",
+  "checked_at": "2026-12-30T15:36:15+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
@@ -85,13 +85,6 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
       "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
-    },
-    {
-      "candidate_id": "oa-index-7b5fe61f095a2358b06f",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "maggio-fiorentino-calendar-2027",
-      "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "title_hint": "il trovatore 2027"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -358,6 +351,13 @@
       "work_id": "oa-w-000042",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/i-due-foscari/"
+    },
+    {
+      "candidate_id": "oa-index-1b8efaff8ae212c11d83",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/"
     },
     {
       "candidate_id": "oa-index-1b9c2f52afd0351d539c",
@@ -1170,6 +1170,13 @@
       "work_id": "oa-w-000041",
       "source_key": "bologna-comunale-opera-2027",
       "official_url": "https://www.tcbo.it/evento/opera/vanessa-2027/"
+    },
+    {
+      "candidate_id": "oa-index-7b5fe61f095a2358b06f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000062",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027"
     },
     {
       "candidate_id": "oa-index-7d80a6e641ec59031bfa",
