@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T19:54:33+00:00",
+  "checked_at": "2026-12-30T21:30:40+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -120,6 +120,13 @@
       "work_id": "oa-w-000045",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/"
+    },
+    {
+      "candidate_id": "oa-index-02b901aded171e949479",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000057",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/hansel-und-gretel/"
     },
     {
       "candidate_id": "oa-index-02ebca40960e0479d817",
@@ -618,6 +625,13 @@
       "official_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/"
     },
     {
+      "candidate_id": "oa-index-311fd75fcbaa46eef2e6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000066",
+      "source_key": "reggio-valli-opera-2026-27",
+      "official_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/"
+    },
+    {
       "candidate_id": "oa-index-31338738f49b4239249c",
       "status": "already_catalogued",
       "work_id": "oa-w-000154",
@@ -777,6 +791,13 @@
       "work_id": "oa-w-000035",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena"
+    },
+    {
+      "candidate_id": "oa-index-4d03153752943aafb1ca",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000040",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/la-straniera-2027/"
     },
     {
       "candidate_id": "oa-index-4d1f34e8ade7fc6e36ea",
@@ -1288,6 +1309,13 @@
       "work_id": "oa-w-000001",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/la-traviata/"
+    },
+    {
+      "candidate_id": "oa-index-82ad9aacab418844e19f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/aida-6/"
     },
     {
       "candidate_id": "oa-index-84e8ac0695f45f81567d",
@@ -1990,6 +2018,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
     },
     {
+      "candidate_id": "oa-index-ca11627fd30a21690968",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000049",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/leonora.html"
+    },
+    {
       "candidate_id": "oa-index-cb1780f429cbfd55053f",
       "status": "already_catalogued",
       "work_id": "oa-w-000036",
@@ -2304,6 +2339,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/i-due-foscari/"
     },
     {
+      "candidate_id": "oa-index-e27b81cb5af250368eae",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000068",
+      "source_key": "piacenza-opera-2026-27",
+      "official_url": "https://teatripiacenza.it/event/la-cenerentola-2/"
+    },
+    {
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "status": "already_catalogued",
       "work_id": "oa-w-000035",
@@ -2372,6 +2414,13 @@
       "work_id": "oa-w-000058",
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/ernani-2/"
+    },
+    {
+      "candidate_id": "oa-index-e918b56b6ef46a0f63eb",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000054",
+      "source_key": "lirico-cagliari-opera-2027",
+      "official_url": "https://www.liricocagliari.it/evento/falstaff/"
     },
     {
       "candidate_id": "oa-index-eaefe8edde44acf2edd9",
