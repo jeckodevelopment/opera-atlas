@@ -1,6 +1,16 @@
 name: Publish cached verified Opera Atlas recite
 on:
   workflow_dispatch:
+    inputs:
+      recovery_run_id:
+        description: Optional acquisition run ID whose saved evidence should be recovered (no web scan)
+        required: false
+        type: string
+      recovery_attempt:
+        description: Acquisition run attempt that saved the evidence
+        required: false
+        type: string
+        default: '1'
   repository_dispatch:
     # Accept legacy contention dispatches during the transition; retries now
     # rebuild on current main in this same job without another dispatch.
@@ -66,6 +76,7 @@ on:
       - '.github/workflows/publish-cached-catalog.yml'
 permissions:
   contents: write
+  actions: read
 # Replay reviewed candidate statuses after Vicenza reconciliation; no network scan.
 # Independent from the slow national refresh: a new source PR cannot cancel
 # a short run that is already publishing verified cached opera recite.
@@ -95,35 +106,63 @@ jobs:
           python-version: '3.12'
       - name: Install image validation dependency
         run: python -m pip install 'Pillow==12.0.0'
+      - name: Validate requested checkpoint identity
+        if: github.event_name == 'workflow_dispatch' && inputs.recovery_run_id != ''
+        env:
+          RECOVERY_RUN_ID: ${{ inputs.recovery_run_id }}
+          RECOVERY_ATTEMPT: ${{ inputs.recovery_attempt }}
+        run: |
+          [[ "$RECOVERY_RUN_ID" =~ ^[0-9]+$ && "$RECOVERY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+      - name: Download saved acquisition evidence for offline recovery
+        if: github.event_name == 'workflow_dispatch' && inputs.recovery_run_id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093a # v4
+        with:
+          name: atlas-evidence-handoff-${{ inputs.recovery_attempt }}
+          run-id: ${{ inputs.recovery_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/atlas-manual-handoff
       - name: Build, validate and publish cached catalog on current main
         id: commit_catalog
         shell: bash
+        env:
+          RECOVERY_RUN_ID: ${{ inputs.recovery_run_id }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # This publisher acquires no remote source evidence: every retry
-          # regenerates derived data from committed inputs, never replays a stale
-          # snapshot. Only the disposable Actions checkout is reset.
+          # No remote source crawl. An optional operator-selected artifact
+          # is validated against current main on each retry by the same
+          # guarded importer used by acquisition recovery.
           for attempt in 1 2 3 4; do
             echo "::group::Cached publication attempt ${attempt}/4"
             git fetch origin main
             git reset --hard origin/main
             git clean -fd
-            python -m scripts.reviewed_migrations --phase cached-preflight
-            python -m scripts.catalog_finalize --profile preflight
-            python -m unittest discover -s tests -v
-            python -m scripts.catalog_finalize --profile preflight-check-cached
-            python -m scripts.reviewed_migrations --phase canonical-repair
-            python -m scripts.reviewed_migrations --phase cached-review
-            python -m scripts.publish_cached_known
-            python -m scripts.catalog_finalize --profile promote-cached
-            python -m scripts.catalog_finalize --profile cached
-            python -m unittest discover -s tests -v
-            git add data/verified-launch-catalog.json data/identity-registry.json data/auto-source-urls.json data/verified-time-evidence.json site/work-synopses.json site/work-history.json site/performances.json public/catalog/v2/ public/catalog/work-editorial.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/venue-directory.json
-            git add data/work-poster-evidence.json data/work-poster-health.json data/autonomous-catalogue-health.json public/catalog/work-posters.json public/catalog/programs.json
-            git add data/candidate-detail-evidence.json public/catalog/candidate-detail-evidence.json
-            git add data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json public/catalog/work-identity-review.json data/auto-work-intelligence-health.json
+            if [ -n "$RECOVERY_RUN_ID" ]; then
+              test -f "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
+              python -m scripts.recover_source_evidence import --file "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
+              python -m scripts.reviewed_migrations --phase canonical-repair
+              python -m scripts.catalog_finalize --profile recovery-prepare
+              python -m scripts.catalog_finalize --profile recovery
+              python -m unittest discover -s tests -v
+              git add -u data/ site/ public/catalog/
+              python -m scripts.stage_recovery_feed
+            else
+              python -m scripts.reviewed_migrations --phase cached-preflight
+              python -m scripts.catalog_finalize --profile preflight
+              python -m unittest discover -s tests -v
+              python -m scripts.catalog_finalize --profile preflight-check-cached
+              python -m scripts.reviewed_migrations --phase canonical-repair
+              python -m scripts.reviewed_migrations --phase cached-review
+              python -m scripts.publish_cached_known
+              python -m scripts.catalog_finalize --profile promote-cached
+              python -m scripts.catalog_finalize --profile cached
+              python -m unittest discover -s tests -v
+              git add data/verified-launch-catalog.json data/identity-registry.json data/auto-source-urls.json data/verified-time-evidence.json site/work-synopses.json site/work-history.json site/performances.json public/catalog/v2/ public/catalog/work-editorial.json public/catalog/coverage.json public/catalog/recite-coverage.json public/catalog/source-automation.json public/catalog/venue-directory.json
+              git add data/work-poster-evidence.json data/work-poster-health.json data/autonomous-catalogue-health.json public/catalog/work-posters.json public/catalog/programs.json
+              git add data/candidate-detail-evidence.json public/catalog/candidate-detail-evidence.json
+              git add data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json public/catalog/work-identity-review.json data/auto-work-intelligence-health.json
+            fi
             if git diff --cached --quiet; then
               git fetch origin main
               if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
