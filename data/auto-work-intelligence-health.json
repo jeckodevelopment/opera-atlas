@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T23:19:53+00:00",
+  "checked_at": "2026-12-30T00:20:54+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
@@ -90,6 +90,13 @@
       "work_id": "oa-w-000020",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/jenufa/"
+    },
+    {
+      "candidate_id": "oa-index-016d6eae20166a73b7ad",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/rigoletto/"
     },
     {
       "candidate_id": "oa-index-0215b13de4c993b44706",
@@ -456,6 +463,13 @@
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/"
     },
     {
+      "candidate_id": "oa-index-2ce551aa102c0671cd04",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000022",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/tosca-2/"
+    },
+    {
       "candidate_id": "oa-index-2ef6d8cca0288a1af32c",
       "status": "already_catalogued",
       "work_id": "oa-w-000038",
@@ -771,6 +785,13 @@
       "official_url": "https://www.teatrosancarlo.it/spettacoli/luisa-miller/"
     },
     {
+      "candidate_id": "oa-index-64696c6c03d2e263d128",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000030",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-quichotte.html"
+    },
+    {
       "candidate_id": "oa-index-647ba8ffc55170010275",
       "status": "already_catalogued",
       "work_id": "oa-w-000018",
@@ -1021,6 +1042,13 @@
       "work_id": "oa-w-000073",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-elisir-d-amore/"
+    },
+    {
+      "candidate_id": "oa-index-8220ca9334cdb52fe189",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/la-traviata/"
     },
     {
       "candidate_id": "oa-index-84e8ac0695f45f81567d",
@@ -1695,6 +1723,13 @@
       "official_url": "https://www.iteatri.re.it/spettacolo/macbeth-2/"
     },
     {
+      "candidate_id": "oa-index-cf0754a13821548bf14f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/carmen-2027/"
+    },
+    {
       "candidate_id": "oa-index-cf2044dac191fa690c37",
       "status": "already_catalogued",
       "work_id": "oa-w-000027",
@@ -1954,6 +1989,13 @@
       "official_url": "https://teatroregioparma.it/spettacolo/madama-butterfly/"
     },
     {
+      "candidate_id": "oa-index-e609817cc572b9c27375",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000033",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/adriana-lecouvreur/"
+    },
+    {
       "candidate_id": "oa-index-e65064ef731a3097502a",
       "status": "already_catalogued",
       "work_id": "oa-w-000069",
@@ -2092,6 +2134,13 @@
       "work_id": "oa-w-000038",
       "source_key": "salerno-verdi-opera-2026",
       "official_url": "https://cultura.comune.salerno.it/eventi/il-barbiere-di-siviglia-2026/"
+    },
+    {
+      "candidate_id": "oa-index-fa895473b090b8bc742d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000006",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/pagliacci/"
     },
     {
       "candidate_id": "oa-index-fa8a0cd7221e0292dec7",

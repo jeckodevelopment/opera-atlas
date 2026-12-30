@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:00:17+00:00",
-  "total": 733,
+  "checked_at": "2026-12-30T00:20:56+00:00",
+  "total": 742,
   "states": {
-    "already_catalogued": 382,
+    "already_catalogued": 389,
     "not_in_official_season": 12,
     "excluded_nonopera": 324,
-    "needs_review": 11,
+    "needs_review": 13,
     "not_at_venue": 4
   },
   "changes": []

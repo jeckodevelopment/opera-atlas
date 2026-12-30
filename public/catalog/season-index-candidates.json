@@ -45,6 +45,17 @@
       "last_seen": "2026-12-02T21:55:09+00:00"
     },
     {
+      "id": "oa-index-016d6eae20166a73b7ad",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/rigoletto/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-74ce9c00c158699bd2cc",
+      "observation_index_url": "https://teatroregioparma.it/categoria-spettacoli/opera/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-01efa4320f81204200f1",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-lac-des-cygnes-il-lago-dei-cigni-12-15-novembre/",
@@ -130,7 +141,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/norma-2027",
       "first_seen": "2026-11-21T15:28:12+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-05e3307781f3a1f0668e",
@@ -959,7 +970,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-25996f04c5f39240d2d6",
@@ -1031,7 +1042,7 @@
       "official_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-2958474e6d41169197d9",
@@ -1096,6 +1107,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T18:52:31+00:00",
       "last_seen": "2026-11-22T19:35:23+00:00"
+    },
+    {
+      "id": "oa-index-2ce551aa102c0671cd04",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/tosca-2/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-4f17bf18295b36283c77",
+      "observation_index_url": "https://www.teatromassimo.it/la-stagione-2026-27/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-2cfc2d327f840604ba8b",
@@ -1357,7 +1379,7 @@
       "official_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-38ec0e923196232fe754",
@@ -1397,7 +1419,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
       "first_seen": "2026-11-21T15:28:12+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-3b3b5b3ad369a6f177db",
@@ -1477,7 +1499,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-3ecfe7d7bdd94b368b17",
@@ -1584,7 +1606,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello-3/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-424f0996b47508273e69",
@@ -1681,6 +1703,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
+    },
+    {
+      "id": "oa-index-49fddf1b114e11a69824",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/anna-bolena",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T00:19:53+00:00",
+      "last_seen": "2026-12-30T00:19:53+00:00",
+      "reobserves": "oa-index-e2e3cbbcdcf3ba1e8752",
+      "observation_index_url": "https://www.maggiofiorentino.com/calendario/2027/11/opera",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-4b58abb0b313d3345b4d",
@@ -1904,7 +1937,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-58305b7babc328d9f2f5",
@@ -1968,7 +2001,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-59710f07c60abb84e3ea",
@@ -1976,7 +2009,7 @@
       "official_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-59b4a6e5b8f0087fd73d",
@@ -2048,7 +2081,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-5d418650c96075ff3ff4",
@@ -2270,6 +2303,17 @@
       "last_seen": "2026-11-22T22:41:37+00:00"
     },
     {
+      "id": "oa-index-64696c6c03d2e263d128",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-quichotte.html",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-62da655021bdc4f62ba7",
+      "observation_index_url": "https://www.teatroallascala.org/it/stagione/2026-2027/index.html",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-647ba8ffc55170010275",
       "source_key": "modena-teatro-opera-2026-27",
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-macbeth-2/",
@@ -2486,7 +2530,7 @@
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-71feb2c03e06415fa1c9",
@@ -2617,6 +2661,17 @@
       "last_seen": "2026-11-21T17:17:07+00:00"
     },
     {
+      "id": "oa-index-79468c5aaf9006dab121",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-027fde14d101fca6bf3e",
+      "observation_index_url": "https://www.fondazionepetruzzelli.it/opera-e-balletto-2027/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-795566dacc905fc5e7f2",
       "source_key": "teatro-grande-opera-2026",
       "official_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
@@ -2662,7 +2717,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-7c5094030a6e57d37a84",
@@ -2713,7 +2768,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
       "first_seen": "2026-12-08T01:09:24+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-7e5baa44e3614122d099",
@@ -2836,6 +2891,17 @@
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
     {
+      "id": "oa-index-8220ca9334cdb52fe189",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/la-traviata/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-b67d637b2f593f6756c7",
+      "observation_index_url": "https://www.arena.it/arena-opera-festival/spettacoli/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-8262f86bfab2e631a147",
       "source_key": "lirico-gaber-milano-rolling-opera",
       "official_url": "https://teatroliricogiorgiogaber.it/produzione/giuseppe-ninno-citofonare-casa-imbarazzi/",
@@ -2849,7 +2915,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-83b31907cd0a2be2de4f",
@@ -3036,7 +3102,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-8b8963495db255b726e5",
@@ -3127,7 +3193,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/elektra",
       "first_seen": "2026-12-08T01:09:24+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-8e33b0f8aa4789c804fa",
@@ -3758,7 +3824,7 @@
       "official_url": "https://operagiocosa.it/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T17:52:01+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-a4cd0edac1d9c6b67833",
@@ -3985,7 +4051,7 @@
       "official_url": "https://www.haydn.it/eventi/anna-a",
       "status": "already_catalogued",
       "first_seen": "2026-11-28T00:07:24+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-addcc48a211cf5aea678",
@@ -4175,7 +4241,7 @@
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T18:52:31+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-b4ae738f2728d4430578",
@@ -4458,7 +4524,7 @@
       "official_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-c7a26f1f7611da36ad2a",
@@ -4482,7 +4548,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
       "first_seen": "2026-12-08T01:09:24+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-c85123c24e92017c71b1",
@@ -4514,7 +4580,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-cba6318304dc4958be8a",
@@ -4570,7 +4636,7 @@
       "official_url": "https://teatrodipisa.it/calendario/otello-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-cd84917faf717ff6c4ca",
@@ -4627,6 +4693,17 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-21T22:34:11+00:00",
       "last_seen": "2026-11-21T22:51:36+00:00"
+    },
+    {
+      "id": "oa-index-cf0754a13821548bf14f",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/carmen-2027/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-dd11dbb7276e10032076",
+      "observation_index_url": "https://www.tcbo.it/stagione-futura/?_tipo=opera",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-cf2044dac191fa690c37",
@@ -4690,7 +4767,7 @@
       "official_url": "https://teatrodipisa.it/calendario/aida/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-d20de4526164dc9ceb61",
@@ -4976,7 +5053,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "first_seen": "2026-11-21T16:41:56+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-dd7baa45131b35e450b1",
@@ -5008,7 +5085,7 @@
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-df584882c5e7e377064c",
@@ -5088,7 +5165,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-e1a84870e1c700006e69",
@@ -5139,7 +5216,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/anna-bolena",
       "first_seen": "2026-12-02T22:05:22+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-e2f49853b190843a4677",
@@ -5179,7 +5256,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-e4861bd6c2c3952207f8",
@@ -5187,7 +5264,7 @@
       "official_url": "https://www.catonateatro.it/spettacolo/tosca/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-e4ece51f50d0b426084c",
@@ -5238,7 +5315,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-e559c661c59ed30ea597",
@@ -5255,6 +5332,17 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-20T21:13:13+00:00",
       "last_seen": "2026-11-20T21:13:13+00:00"
+    },
+    {
+      "id": "oa-index-e609817cc572b9c27375",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/adriana-lecouvreur/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-d7a3053257b5915753f9",
+      "observation_index_url": "https://www.teatrolafenice.it/event-category/opera-2026-27/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-e65064ef731a3097502a",
@@ -5321,7 +5409,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-e89b9abe4c2c6b6c247d",
@@ -5655,7 +5743,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-29T23:01:59+00:00"
+      "last_seen": "2026-12-30T00:02:16+00:00"
     },
     {
       "id": "oa-index-f437d2811434d3e312c2",
@@ -5810,6 +5898,17 @@
       "last_seen": "2026-12-20T23:11:58+00:00"
     },
     {
+      "id": "oa-index-fa895473b090b8bc742d",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/pagliacci/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-30T00:02:16+00:00",
+      "last_seen": "2026-12-30T00:02:16+00:00",
+      "reobserves": "oa-index-1e384fa01b8a144db9c7",
+      "observation_index_url": "https://www.carlofelice.it/rassegna-stagione-opera-danza-musical-2026-27/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-fa8a0cd7221e0292dec7",
       "source_key": "rovigo-sociale-opera-2026-27",
       "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/aida",
@@ -5933,7 +6032,7 @@
       "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
       "first_seen": "2026-11-21T21:01:12+00:00",
       "status": "already_catalogued",
-      "last_seen": "2026-12-29T23:18:33+00:00"
+      "last_seen": "2026-12-30T00:19:53+00:00"
     },
     {
       "id": "oa-index-fecbb06d8dc649b616d2",

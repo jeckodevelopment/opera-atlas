@@ -130,6 +130,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-016d6eae20166a73b7ad",
+      "source_key": "parma-opera-2027",
+      "source_url": "https://teatroregioparma.it/spettacolo/rigoletto/",
+      "content_sha256": "c13f18cdfa05d70f71e3b5ce7db9eb75734ade8b3c2f0c7962bf2fd47f1a70c4",
+      "checked_at": "2026-12-30T00:19:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-19",
+          "starts_at": "2027-02-19T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T15:30:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-23",
+          "starts_at": "2027-02-23T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-25",
+          "starts_at": "2027-02-25T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-RIGOLETTO.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/rigoletto/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Rigoletto",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-027fde14d101fca6bf3e",
       "source_key": "petruzzelli-opera-2027",
       "source_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
@@ -277,7 +322,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2462,6 +2507,86 @@
       ]
     },
     {
+      "candidate_id": "oa-index-2ce551aa102c0671cd04",
+      "source_key": "massimo-season-2026-27",
+      "source_url": "https://www.teatromassimo.it/event/tosca-2/",
+      "content_sha256": "9a81da23d99510bb6bfe40da9e4a999c211f014c6d42f23b40066e967b96848a",
+      "checked_at": "2026-12-30T00:19:51+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-20",
+          "starts_at": "2027-04-20T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-21",
+          "starts_at": "2027-04-21T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-22",
+          "starts_at": "2027-04-22T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-23",
+          "starts_at": "2027-04-23T20:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-24",
+          "starts_at": "2027-04-24T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-27",
+          "starts_at": "2027-04-27T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-28",
+          "starts_at": "2027-04-28T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2027-04-29",
+          "starts_at": "2027-04-29T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatromassimo.it/wp-content/uploads/2026/11/tosca_front2027-1.jpg",
+        "source_url": "https://www.teatromassimo.it/event/tosca-2/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Tosca",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-2ee53a13c924e5c8aa9f",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/otello/",
@@ -2796,8 +2921,8 @@
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "content_sha256": "a47c789558baa7b08cb490ff1f3dc6cf527095e6c49ca87057d3cf6669447e24",
-      "checked_at": "2026-12-29T23:54:45+00:00",
+      "content_sha256": "72eb3a00bffc58ca7bc7334a6596cc4639dd1ba12fc5faf95c53b0c2fe572c52",
+      "checked_at": "2026-12-30T00:01:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2914,7 +3039,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4299,8 +4424,8 @@
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "content_sha256": "c3e8986e72cebd561bf57e1f0920a4d635a678aa695f81b10454bfaf47b8417b",
-      "checked_at": "2026-12-29T23:54:47+00:00",
+      "content_sha256": "99b2d5a15e5724bd9baa9441049892ea1ae18d75591eb58807e3e453300691c4",
+      "checked_at": "2026-12-30T00:01:55+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4696,6 +4821,58 @@
         "overridden_secondary_showtimes": [],
         "source_independence_note": "Two different secondary publishers may share original schedule inputs; no direct primary event page fetch"
       }
+    },
+    {
+      "candidate_id": "oa-index-64696c6c03d2e263d128",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-quichotte.html",
+      "content_sha256": "31d05ee9bc43bf224a1692aef5562f523b80a45db7892eb6e11e67e623d93148",
+      "checked_at": "2026-12-30T00:19:36+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-05-29",
+          "starts_at": "2027-05-29T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-06-04",
+          "starts_at": "2027-06-04T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-06-09",
+          "starts_at": "2027-06-09T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-06-11",
+          "starts_at": "2027-06-11T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Don Quichotte",
+          "composer": "Jules Massenet",
+          "date": "2027-06-14",
+          "starts_at": "2027-06-14T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-647ba8ffc55170010275",
@@ -5901,7 +6078,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6277,6 +6454,86 @@
           "venue": "Teatro Giuseppe Di Stefano",
           "date": "2026-08-01",
           "starts_at": "2026-08-01T21:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-8220ca9334cdb52fe189",
+      "source_key": "arena-festival-2027",
+      "source_url": "https://www.arena.it/arena-opera-festival/la-traviata/",
+      "content_sha256": "60b12b359466d432ba19cb0917d4a8f1e9b3c1cfb0167e36aad1949b4ed0e666",
+      "checked_at": "2026-12-30T00:19:12+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-25",
+          "starts_at": "2027-06-25T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-03",
+          "starts_at": "2027-07-03T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-10",
+          "starts_at": "2027-07-10T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-16",
+          "starts_at": "2027-07-16T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-22",
+          "starts_at": "2027-07-22T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-31",
+          "starts_at": "2027-07-31T21:15:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-08-14",
+          "starts_at": "2027-08-14T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-08-26",
+          "starts_at": "2027-08-26T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-09-04",
+          "starts_at": "2027-09-04T21:00:00+02:00",
+          "venue": "Arena di Verona"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-09-11",
+          "starts_at": "2027-09-11T21:00:00+02:00",
+          "venue": "Arena di Verona"
         }
       ]
     },
@@ -6941,7 +7198,7 @@
       "candidate_id": "oa-index-8d838795bda310294dff",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/elektra",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7501,8 +7758,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "d59179575a524dd9581b8d4f03f2f493a51831ffb8ff7fee45c73cea20cc85bc",
-      "checked_at": "2026-12-29T23:54:52+00:00",
+      "content_sha256": "ba0643ad18c06ec1d33064508e386d286c245f19e2e6eebcde6407e3d4803dbc",
+      "checked_at": "2026-12-30T00:02:01+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9677,7 +9934,7 @@
       "candidate_id": "oa-index-c81795993ba210d01bae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9969,6 +10226,72 @@
         "source_url": "https://www.iteatri.re.it/spettacolo/macbeth-2/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di Macbeth",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-cf0754a13821548bf14f",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/carmen-2027/",
+      "content_sha256": "aa3a4b707f16604ac1483a008482aae9de80a180c431be19c8900253410ae9be",
+      "checked_at": "2026-12-30T00:19:14+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-07",
+          "starts_at": "2027-05-07T20:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-08",
+          "starts_at": "2027-05-08T20:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-09",
+          "starts_at": "2027-05-09T16:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-11",
+          "starts_at": "2027-05-11T18:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-12",
+          "starts_at": "2027-05-12T20:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-13",
+          "starts_at": "2027-05-13T18:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        },
+        {
+          "event_title": "Carmen",
+          "date": "2027-05-14",
+          "starts_at": "2027-05-14T20:00:00+02:00",
+          "venue": "Teatro Comunale di Bologna",
+          "composer": "Georges Bizet"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Carmen_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/carmen-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Carmen",
         "kind": "official_production_image"
       }
     },
@@ -11028,7 +11351,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11422,7 +11745,7 @@
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11627,6 +11950,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e609817cc572b9c27375",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/adriana-lecouvreur/",
+      "content_sha256": "3aafda0c1977caa37057f8e69469ba5e264ea5d96666ed4ae162d7ac0b453466",
+      "checked_at": "2026-12-30T00:19:52+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Adriana Lecouvreur",
+          "composer": "Francesco Cilea",
+          "date": "2027-10-22",
+          "starts_at": "2027-10-22T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "composer": "Francesco Cilea",
+          "date": "2027-10-24",
+          "starts_at": "2027-10-24T15:30:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "composer": "Francesco Cilea",
+          "date": "2027-10-26",
+          "starts_at": "2027-10-26T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "composer": "Francesco Cilea",
+          "date": "2027-10-28",
+          "starts_at": "2027-10-28T19:00:00+02:00",
+          "venue": "Teatro La Fenice"
+        },
+        {
+          "event_title": "Adriana Lecouvreur",
+          "composer": "Francesco Cilea",
+          "date": "2027-10-30",
+          "starts_at": "2027-10-30T15:30:00+02:00",
+          "venue": "Teatro La Fenice"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e65064ef731a3097502a",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/lohengrin/",
@@ -11675,8 +12043,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "867d6b411c62162e7f46edec5697ab6e0197a8c756425b78eadb07a5abf26b1a",
-      "checked_at": "2026-12-29T23:54:43+00:00",
+      "content_sha256": "c3df5b250f6a2e6a5061e854bab152e8ad3e921a74a3c6b39b6d7594dfe08c8d",
+      "checked_at": "2026-12-30T00:02:10+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12209,8 +12577,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "9da31c18d89c966f1e04d6a1e3f9f32012186bb7c4eec92be751ff3796664749",
-      "checked_at": "2026-12-29T23:54:36+00:00",
+      "content_sha256": "a8d6aa67fc72de44b4e53d423e904fbffafab327aee8e77de2a1ca3dcbdc3edc",
+      "checked_at": "2026-12-30T00:01:46+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12828,6 +13196,65 @@
       }
     },
     {
+      "candidate_id": "oa-index-fa895473b090b8bc742d",
+      "source_key": "carlo-felice-season-2026-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/pagliacci/",
+      "content_sha256": "599ac8825f83153bac92ae356598b5a7fcb373320cb9b55d0e84623fc79a3fb7",
+      "checked_at": "2026-12-30T00:19:19+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-23",
+          "starts_at": "2027-01-23T15:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T15:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-29",
+          "starts_at": "2027-01-29T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T20:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "date": "2027-01-31",
+          "starts_at": "2027-01-31T15:00:00+01:00",
+          "venue": "Teatro Carlo Felice"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.carlofelice.it/wp-content/uploads/2026/06/Pagliacci_Teatro_Carlo_Felice_26_.jpg",
+        "source_url": "https://www.carlofelice.it/spettacolo/pagliacci/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Pagliacci",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-fa8a0cd7221e0292dec7",
       "source_key": "rovigo-sociale-opera-2026-27",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/aida",
@@ -13114,7 +13541,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-29T23:18:33+00:00",
+      "checked_at": "2026-12-30T00:19:53+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
