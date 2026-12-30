@@ -1715,6 +1715,14 @@
       "last_seen": "2026-11-20T23:18:50+00:00"
     },
     {
+      "id": "oa-index-4024d25760f9d47cf3bc",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T19:04:51+00:00",
+      "last_seen": "2026-12-30T19:04:51+00:00"
+    },
+    {
       "id": "oa-index-406c2dd60b3eb7c5fee8",
       "source_key": "pisa-verdi-opera-2026-27",
       "official_url": "https://teatrodipisa.it/spettacolo/la-clemenza-di-tito/",
@@ -2552,6 +2560,17 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-21T15:00:58+00:00",
       "last_seen": "2026-11-21T22:51:36+00:00"
+    },
+    {
+      "id": "oa-index-665ec0fe6edbf870dd1e",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T19:04:51+00:00",
+      "last_seen": "2026-12-30T19:04:51+00:00",
+      "reobserves": "oa-index-8bc8b40e1da92efab27d",
+      "observation_index_url": "https://www.teatromassimobellini.it/opere-e-balletto/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-669472f18fdc8ab6bd13",

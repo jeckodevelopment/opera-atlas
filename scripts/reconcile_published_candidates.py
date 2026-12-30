@@ -665,7 +665,8 @@ def verified_reobservations(candidates, detail, manifest, programs):
         # label. Only its source-specific exact-slot proof can close that repeat.
         from scripts.collect_maggio_calendar import matches_published_reobservation
         from opera_atlas.verona_rolling_opera import matches_published_slots
-        if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest):
+        from opera_atlas.catania_season_brochure import matches_published_slots as bellini_complete
+        if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest) or bellini_complete(e,manifest):
             resolved.add(row["id"])
             continue
         facts=e.get("event_facts",[])
@@ -812,6 +813,11 @@ def run(*,check:bool=False):
     programs=json.loads(programs_path.read_text(encoding="utf-8")) if programs_path.exists() else {"programs":[]}
     ambiguous,identity_verified=verified_shared_page_identities(
         original,detail,manifest,programs)
+    from opera_atlas.catania_season_brochure import KEY as CATANIA, brochure_url, matches_published_slots as bellini_complete
+    ambiguous.update(row["official_url"] for row in original["candidates"]
+                     if row.get("source_key")==CATANIA and brochure_url(row.get("official_url","")))
+    identity_verified.update((row["source_key"],row["source_url"]) for row in detail["evidence"]
+                             if bellini_complete(row,manifest))
     rovereto_verified,rovereto_other=verified_rovereto_venues(
         original,detail,manifest,programs)
     identity_verified.update(rovereto_verified)

@@ -522,6 +522,12 @@
       "description": "Copertina storica di La serva padrona di Pergolesi, edizione A. Barion del 1930; non rappresenta una produzione attuale",
       "credit": "A. Barion editore · Wikimedia Commons",
       "license": "Public domain"
+    },
+    "la-sonnambula": {
+      "file": "1926-Sonnambula.jpg",
+      "description": "Copertina del libretto di La sonnambula di Vincenzo Bellini, edizione Barion 1926",
+      "credit": "Attilio Barion, edizione 1926, collezione Albertomos / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "works_by_id": {

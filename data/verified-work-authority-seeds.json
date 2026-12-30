@@ -1418,6 +1418,24 @@
           "https://www.luciaronchetti.com/fileupload/lucia-ronchetti_764_1.pdf"
         ]
       }
+    },
+    {
+      "source_key": "bellini-catania-opera-2026-27",
+      "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
+      "title": "La sonnambula",
+      "composer": "Vincenzo Bellini",
+      "synopsis": "In un villaggio svizzero, Amina è accusata di aver tradito Elvino dopo essere entrata nel sonno nella stanza del conte Rodolfo. Il suo sonnambulismo dimostra l’innocenza della giovane e consente ai due sposi di ritrovarsi.",
+      "history": {
+        "librettist": "Felice Romani",
+        "premiere_year": 1831,
+        "premiere_date": "1831-03-06",
+        "premiere_venue": "Teatro Carcano",
+        "premiere_city": "Milano",
+        "sources": [
+          "https://archiviostorico.operaroma.it/opera/la-sonnambula/",
+          "https://corago.unibo.it/opera/Z000001175"
+        ]
+      }
     }
   ]
 }

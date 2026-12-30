@@ -1104,6 +1104,11 @@ def parse_source_credited_opera_detail(source_key:str,url:str,html:str)->list[di
                  "date":day,"starts_at":official_local_time(day,hour)}
                 for day,hour in recite]
     if source_key=="bellini-catania-opera-2026-27":
+        from opera_atlas.catania_season_brochure import brochure_url, parse_brochure
+        if brochure_url(url):
+            return [{"event_title":title,"composer":composer,"venue":venue,
+                     "date":day,"starts_at":official_local_time(day,hour)}
+                    for title,composer,venue,day,hour in parse_brochure(html,url=url)]
         from opera_atlas.catania_detail_parser import parse_detail as bellini_detail
         title,composer,venue,recite=bellini_detail(html,url=url)
         return [{"event_title":title,"composer":composer,"venue":venue,

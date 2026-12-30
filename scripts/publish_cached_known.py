@@ -58,6 +58,26 @@ def promote_cached_verified_new_works(facts,registry,evidence,candidates,
     after,ids,urls,new_editorial,new_history,report=promote_new_works(
         facts,registry,evidence,candidates,selected,editorial,approved,
         today=today,history=historical)
+    # A fully reviewed new work from a shared first-party season document
+    # can be published from cached facts without another national scan.
+    # Scope the identity gate to the Bellini's linked brochure adapter.
+    from opera_atlas.catania_season_brochure import KEY, brochure_url
+    from scripts.auto_catalogue import official_identity_candidates
+    from scripts.work_candidates import expand_work_candidates
+    scoped_candidates={"schema_version":1,"candidates":[row for row in candidates.get("candidates",[])
+        if row.get("source_key")==KEY and brochure_url(row.get("official_url",""))]}
+    scoped_ids={row["id"] for row in scoped_candidates["candidates"]}
+    scoped_evidence={"schema_version":1,"evidence":[row for row in evidence.get("evidence",[])
+        if row.get("candidate_id") in scoped_ids]}
+    child_candidates,child_evidence=expand_work_candidates(scoped_candidates,scoped_evidence)
+    verified=official_identity_candidates(child_evidence,child_candidates,
+                                          {"schema_version":1,"works":[]},quarantine=[])
+    after,ids,urls,new_editorial,new_history,brochure=promote_new_works(
+        after,ids,child_evidence,child_candidates,verified,new_editorial,urls,
+        today=today,history=new_history,require_editorial=True,require_image=True)
+    for key in ("new_works","new_stagings","new_recite"):
+        report[key]+=brochure[key]
+    report["auto_skipped"]+=brochure["auto_skipped"]
     validate_auto_sources(urls)
     assemble(after,ids,approved_extra=set(urls))
     build_editorial(after,ids,new_editorial,approved_extra=set(urls),

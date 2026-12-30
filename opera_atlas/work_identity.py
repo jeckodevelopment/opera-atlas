@@ -15,6 +15,7 @@ def _key(text: str) -> str:
 # Only historically verified equivalences with composer disambiguation.
 # New languages/aliases may be added after editorial review of the work.
 ALIASES = {
+    ("le convenienze e inconvenienze teatrali", "gaetano donizetti"): "Le convenienze ed inconvenienze teatrali",
     ("nabucodonosor", "giuseppe verdi"): "Nabucco",
     ("don carlo", "giuseppe verdi"): "Don Carlos",
     ("die zauberflote", "wolfgang amadeus mozart"): "Die Zauberflöte",

@@ -160,6 +160,8 @@ jobs:
       # Corroborated cross-source evidence is a source-neutral candidate
       # input: issuer repertoire + independently checked external showtimes.
       # It never bypasses the canonical candidate publisher or robots gates.
+      - name: Ensure PDF text decoder is available
+        run: command -v pdftotext >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils; }
       - name: Observe registered supplemental connectors
         run: python -m scripts.run_supplemental_connectors --phase before-details --state "$RUNNER_TEMP/atlas-supplemental.json"
       - name: Acquire cross-source corroboration before national backlog
