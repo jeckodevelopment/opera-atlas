@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T21:30:40+00:00",
+  "checked_at": "2026-12-30T21:32:54+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -66,11 +66,25 @@
       "title_hint": "nabucco di giuseppe verdi 12 19 marzo"
     },
     {
+      "candidate_id": "oa-index-59a1a8247adf53d27fb7",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
+      "title_hint": "macbeth in forma di concerto"
+    },
+    {
       "candidate_id": "oa-index-6aa476747e7cc7e38c59",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
       "title_hint": "la boheme 17 27 dicembre"
+    },
+    {
+      "candidate_id": "oa-index-7561573c6158f178e10c",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/",
+      "title_hint": "lelisir damore 3"
     },
     {
       "candidate_id": "oa-index-79468c5aaf9006dab121",
@@ -309,12 +323,6 @@
       "work_id": "oa-w-000064",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/la-rondine/"
-    },
-    {
-      "candidate_id": "oa-index-184a48b4ea214ab1f282",
-      "status": "excluded_nonopera",
-      "source_key": "carlo-felice-season-2026-27",
-      "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
     {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",
@@ -2303,12 +2311,6 @@
       "work_id": "oa-w-000006",
       "source_key": "ravenna-alighieri-cherubini-2027",
       "official_url": "https://www.orchestracherubini.it/eventi/pagliacci-2/"
-    },
-    {
-      "candidate_id": "oa-index-dfe824fe3301174d2165",
-      "status": "excluded_nonopera",
-      "source_key": "carlo-felice-season-2026-27",
-      "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
     },
     {
       "candidate_id": "oa-index-dffa1564495e6f1f12a7",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T21:30:48+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-30T19:55:49+00:00",
+  "checked_at": "2026-12-30T21:32:54+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-30T21:32:54+00:00",
   "last_network_checked_pages": 0,
   "total_works": 170,
   "covered_works": 168,
