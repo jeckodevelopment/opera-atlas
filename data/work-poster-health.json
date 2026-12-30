@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T17:17:48+00:00",
+  "checked_at": "2026-12-30T19:13:44+00:00",
   "network_enabled": false,
   "last_network_run_at": "2026-12-30T15:37:42+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 168,
-  "covered_works": 166,
+  "total_works": 169,
+  "covered_works": 167,
   "images_by_kind": {
-    "archival_work_image": 123,
+    "archival_work_image": 124,
     "official_civic_production_image": 3,
     "official_coproduction_poster": 3,
     "official_original_work_artwork": 20,
@@ -31,7 +31,7 @@
   ],
   "checked_pages": 0,
   "official_images": 15,
-  "archival_images": 123,
+  "archival_images": 124,
   "editorial_fallbacks": 0,
   "missing_images": 2,
   "missing_work_ids": [

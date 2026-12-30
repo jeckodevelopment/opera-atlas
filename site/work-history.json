@@ -1597,6 +1597,17 @@
       "sources": [
         "https://www.teche.rai.it/2019/01/napoli-milionaria/"
       ]
+    },
+    "la-sonnambula": {
+      "librettist": "Felice Romani",
+      "premiere_year": 1831,
+      "premiere_date": "1831-03-06",
+      "premiere_venue": "Teatro Carcano",
+      "premiere_city": "Milano",
+      "sources": [
+        "https://archiviostorico.operaroma.it/opera/la-sonnambula/",
+        "https://corago.unibo.it/opera/Z000001175"
+      ]
     }
   },
   "works_by_id": {

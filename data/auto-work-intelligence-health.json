@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T15:36:15+00:00",
+  "checked_at": "2026-12-30T19:13:44+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-184a48b4ea214ab1f282",
@@ -974,6 +974,13 @@
       "work_id": "oa-w-000077",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/il-gobbo-del-califfo-casavola-21-24-maggio/"
+    },
+    {
+      "candidate_id": "oa-index-665ec0fe6edbf870dd1e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000080",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/"
     },
     {
       "candidate_id": "oa-index-66dde2da9150f4811ec2",

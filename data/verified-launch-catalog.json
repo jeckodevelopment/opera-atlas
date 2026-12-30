@@ -11348,6 +11348,123 @@
           "15:30"
         ]
       ]
+    },
+    {
+      "key": "auto-3206c01383945dca",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Massimo Bellini",
+      "municipality": "Catania",
+      "region": "Sicilia",
+      "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
+      "dates": [
+        [
+          "2027-05-19",
+          "20:30"
+        ],
+        [
+          "2027-05-20",
+          "17:30"
+        ],
+        [
+          "2027-05-21",
+          "20:30"
+        ],
+        [
+          "2027-05-22",
+          "17:30"
+        ],
+        [
+          "2027-05-23",
+          "17:30"
+        ],
+        [
+          "2027-05-25",
+          "17:30"
+        ],
+        [
+          "2027-05-26",
+          "17:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-0f1832eafbd57940",
+      "title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Massimo Bellini",
+      "municipality": "Catania",
+      "region": "Sicilia",
+      "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
+      "dates": [
+        [
+          "2027-11-19",
+          "20:30"
+        ],
+        [
+          "2027-11-20",
+          "17:30"
+        ],
+        [
+          "2027-11-21",
+          "17:30"
+        ],
+        [
+          "2027-11-23",
+          "17:30"
+        ],
+        [
+          "2027-11-24",
+          "20:30"
+        ],
+        [
+          "2027-11-25",
+          "17:30"
+        ],
+        [
+          "2027-11-27",
+          "17:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-334f4d62d733dd49",
+      "title": "La sonnambula",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Massimo Bellini",
+      "municipality": "Catania",
+      "region": "Sicilia",
+      "source_url": "https://www.teatromassimobellini.it/media/2026/12/programma_stagioneconcerti20262027lirica.pdf",
+      "dates": [
+        [
+          "2027-09-23",
+          "20:30"
+        ],
+        [
+          "2027-09-24",
+          "17:30"
+        ],
+        [
+          "2027-09-26",
+          "17:30"
+        ],
+        [
+          "2027-09-28",
+          "17:30"
+        ],
+        [
+          "2027-09-29",
+          "20:30"
+        ],
+        [
+          "2027-09-30",
+          "17:30"
+        ],
+        [
+          "2027-10-01",
+          "17:30"
+        ]
+      ]
     }
   ]
 }
