@@ -408,7 +408,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-30T21:32:43+00:00",
+      "checked_at": "2026-12-30T22:12:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3066,6 +3066,58 @@
       }
     },
     {
+      "candidate_id": "oa-index-2903227f6c9d7709b2bc",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/",
+      "content_sha256": "6c963f4bdd3059055d75b93d56135070f737504fc3f771c7ad9ea032cae2b60a",
+      "checked_at": "2026-12-30T22:11:56+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tristan und Isolde",
+          "composer": "Richard Wagner",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-10-07",
+          "starts_at": "2027-10-07T18:00:00+02:00"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "composer": "Richard Wagner",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-10-09",
+          "starts_at": "2027-10-09T18:00:00+02:00"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "composer": "Richard Wagner",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-10-10",
+          "starts_at": "2027-10-10T16:00:00+02:00"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "composer": "Richard Wagner",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-10-12",
+          "starts_at": "2027-10-12T18:00:00+02:00"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "composer": "Richard Wagner",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-10-13",
+          "starts_at": "2027-10-13T18:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Tristan-und-Isolde_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Tristan und Isolde",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-2958474e6d41169197d9",
       "source_key": "fenice-opera-2026-27",
       "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
@@ -5502,6 +5554,29 @@
       ]
     },
     {
+      "candidate_id": "oa-index-59a1a8247adf53d27fb7",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
+      "content_sha256": "dd635918a0a9957896b5cf6b189fc47606db4b6889a8cf7eecb19e0a507ce679",
+      "checked_at": "2026-12-30T21:53:26+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Macbeth",
+          "date": "2027-09-12",
+          "starts_at": "2027-09-12T17:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/MACBETH_COPERTINA_a412bf04e7.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Macbeth",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-59b4a6e5b8f0087fd73d",
       "source_key": "spoleto-tls-lirica-2026",
       "source_url": "https://www.comune.spoleto.pg.it/it/news/2022369",
@@ -6734,6 +6809,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-6a71dbb7342927ac8dc0",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/les-pecheurs-de-perles.html",
+      "content_sha256": "319deac236116f403255d3cfab99d20d3382d0d10c5152c7b2718ff6e96d9a6e",
+      "checked_at": "2026-12-30T22:12:31+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Les Pêcheurs de perles",
+          "composer": "Georges Bizet",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Les Pêcheurs de perles",
+          "composer": "Georges Bizet",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T14:30:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Les Pêcheurs de perles",
+          "composer": "Georges Bizet",
+          "date": "2027-01-27",
+          "starts_at": "2027-01-27T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Les Pêcheurs de perles",
+          "composer": "Georges Bizet",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Les Pêcheurs de perles",
+          "composer": "Georges Bizet",
+          "date": "2027-02-07",
+          "starts_at": "2027-02-07T20:00:00+01:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-6ad3d8aa3ac55b149e99",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/",
@@ -7345,6 +7465,37 @@
       ]
     },
     {
+      "candidate_id": "oa-index-7571afcc54b92a43f7a2",
+      "source_key": "reggio-valli-opera-2026-27",
+      "source_url": "https://www.iteatri.re.it/spettacolo/macbeth-2/",
+      "content_sha256": "24b4aea6a193bd397cc81a9955c89b5e53bede652b853ad5abce06b85ebfebaf",
+      "checked_at": "2026-12-30T22:12:29+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-20",
+          "starts_at": "2026-11-20T20:00:00+01:00",
+          "venue": "Teatro Valli"
+        },
+        {
+          "event_title": "Macbeth",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-22",
+          "starts_at": "2026-11-22T15:30:00+01:00",
+          "venue": "Teatro Valli"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.iteatri.re.it/wp-content/uploads/Macbeth-teatro-verdi-di-pisa-La-Prima-31.10.2025-photo-by-Kiwi-214.jpg",
+        "source_url": "https://www.iteatri.re.it/spettacolo/macbeth-2/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Macbeth",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-75f42412710ddaf6080f",
       "source_key": "fenice-opera-2026-27",
       "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
@@ -7946,7 +8097,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-30T21:32:43+00:00",
+      "checked_at": "2026-12-30T22:12:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -11184,6 +11335,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-af78ff6faf7af3a01dd7",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/larca-di-noe/",
+      "content_sha256": "1bbc1a8ea86147983e56dcc81ce05643a43a0525e4b87d8072c8281ba9b4491a",
+      "checked_at": "2026-12-30T22:12:54+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L'arca di Noè",
+          "composer": "Benjamin Britten",
+          "date": "2027-03-20",
+          "starts_at": "2027-03-20T15:30:00+01:00",
+          "venue": "Teatro Malibran"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrolafenice.it/wp-content/uploads/2026/06/arca-di-Noè-scaled-e1780661065359.jpg",
+        "source_url": "https://www.teatrolafenice.it/event/larca-di-noe/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di L'arca di Noè",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-afc1626110fb7d279dd1",
       "source_key": "scala-season-2026-27",
       "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/dido-and-aeneas.html",
@@ -12166,6 +12341,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-c11ddb4276ae29608a90",
+      "source_key": "piacenza-opera-2026-27",
+      "source_url": "https://teatripiacenza.it/event/la-clemenza-di-tito/",
+      "content_sha256": "91b2ecd2637128b2a68ed40979bad13d72fb5874935c730a12f0986c6be1c910",
+      "checked_at": "2026-12-30T22:12:25+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-03-05",
+          "starts_at": "2027-03-05T20:00:00+01:00",
+          "venue": "Teatro Municipale"
+        },
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-03-07",
+          "starts_at": "2027-03-07T15:30:00+01:00",
+          "venue": "Teatro Municipale"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "source_key": "festival-verdi-rolling",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
@@ -13129,6 +13328,81 @@
         "alt": "Immagine della produzione di Aida",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-d1f47b4365b8145c31d6",
+      "source_key": "bellini-catania-opera-2026-27",
+      "source_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
+      "content_sha256": "f8d04b6227d80d7de8caf130bf60cb8f477cd3ec9c395d840baac2462a25f05f",
+      "checked_at": "2026-12-30T22:11:54+00:00",
+      "status": "needs_editorial_review",
+      "press_calendar_evidence_url": "https://www.teatromassimobellini.it/continuano-le-opere-da-camera-al-teatro-sangiorgi-con-le-nozze-dellorso/",
+      "press_calendar_sha256": "936d32aaa97be98cb9e93b5ccea499ff548a5b8bfd053228d0079f5e7f8ec1c3",
+      "event_facts": [
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-11-20",
+          "starts_at": "2026-11-20T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-11-21",
+          "starts_at": "2026-11-21T20:30:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-11-22",
+          "starts_at": "2026-11-22T17:30:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-12-10",
+          "starts_at": "2026-12-10T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-12-12",
+          "starts_at": "2026-12-12T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2027-01-13",
+          "starts_at": "2027-01-13T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2027-01-14",
+          "starts_at": "2027-01-14T11:00:00+01:00"
+        },
+        {
+          "event_title": "Le nozze dell’orso",
+          "composer": "Joe Schittino",
+          "venue": "Teatro Sangiorgi",
+          "date": "2027-01-15",
+          "starts_at": "2027-01-15T11:00:00+01:00"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-d23bf6d97c388939e0da",
@@ -14174,7 +14448,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-30T21:32:43+00:00",
+      "checked_at": "2026-12-30T22:12:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -15234,6 +15508,58 @@
           "composer": "Giuseppe Verdi",
           "date": "2027-12-19",
           "starts_at": "2027-12-19T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-eac54b6ae6715cb8c9c8",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/la-boheme/",
+      "content_sha256": "e258fcc1bda4fedec3574fcabaf9b451d520ae5b02651770d84664021d9b3a32",
+      "checked_at": "2026-12-30T22:12:07+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-09-28",
+          "starts_at": "2027-09-28T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-09-29",
+          "starts_at": "2027-09-29T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-09-30",
+          "starts_at": "2027-09-30T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-10-01",
+          "starts_at": "2027-10-01T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-10-02",
+          "starts_at": "2027-10-02T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "La bohème",
+          "composer": "Giacomo Puccini",
+          "date": "2027-10-03",
+          "starts_at": "2027-10-03T17:00:00+02:00",
           "venue": "Teatro Lirico di Cagliari"
         }
       ]
