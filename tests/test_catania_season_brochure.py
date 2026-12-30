@@ -87,6 +87,18 @@ class CataniaBrochureTests(unittest.TestCase):
         after,ids,approved,ed,hist,news=promote_cached_brochure_works(after,ids,evidence,candidates,approved,today=date(2026,12,30),
             editorial_snapshot=json.loads(EDITORIAL.read_text()),history_snapshot=json.loads(HISTORY.read_text()))
         self.assertTrue(matches_published_slots(detail,after))
+        from scripts.publish_catalog_v2 import assemble
+        from scripts.candidate_publication_evidence import evidence as publication_evidence
+        graph=assemble(after,ids,approved_extra=set(approved))
+        pub=publication_evidence({"venues":[]},{"schema_version":1,"candidates":[{**candidate,"status":"already_catalogued"}]},
+            {"schema_version":2,"files":{"stagings":{"sha256":"test"}}},
+            {"works":graph["works"]},{"stagings":graph["stagings"]},{"performances":graph["performances"]},{"programs":[]},
+            details=evidence,venues={"venues":graph["venues"]})
+        row=pub["candidates"][0]
+        self.assertEqual(row["evidence_status"],"linked_solo_in_repository")
+        self.assertEqual(len(row["catalog_evidence"]),5)
+        self.assertEqual(sum(x["performance_count"] for x in row["catalog_evidence"]),35)
+
         self.assertTrue(any(x['title']=='La sonnambula' and x['composer']=='Vincenzo Bellini' for x in ids['works'].values()))
         self.assertFalse(matches_published_slots(detail,{"productions":[x for x in after['productions'] if x['title']!='Tosca']}))
         again,again_ids,again_urls,report2=promote(after,ids,evidence,candidates,approved,today=date(2026,12,30))

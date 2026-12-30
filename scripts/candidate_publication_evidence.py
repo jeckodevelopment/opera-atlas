@@ -23,7 +23,7 @@ OUTPUT = ROOT / "public/catalog/candidate-publication-evidence.json"
 
 def evidence(automation: dict, candidates: dict, manifest: dict,
              works: dict, stagings: dict, performances: dict,
-             programs: dict) -> dict:
+             programs: dict, *, details: dict | None = None, venues: dict | None = None) -> dict:
     if manifest.get("schema_version") != 2 or candidates.get("schema_version") != 1:
         raise ValueError("unsupported catalog or candidate schema")
     owner = defaultdict(set)
@@ -42,6 +42,8 @@ def evidence(automation: dict, candidates: dict, manifest: dict,
     programs_by_url = defaultdict(list)
     for program in programs.get("programs", []):
         programs_by_url[program["source_url"]].append(program)
+    from opera_atlas.catania_season_brochure import KEY, brochure_url, verified_catalog_links
+    detail_by_id = {x["candidate_id"]:x for x in (details or {}).get("evidence",[])}
     rows = []
     for candidate in candidates.get("candidates", []):
         state = candidate.get("status")
@@ -52,7 +54,12 @@ def evidence(automation: dict, candidates: dict, manifest: dict,
         result = "not_applicable"
         evidence_links = []
         if state == "already_catalogued":
-            if len(linked) == 1 and not composed:
+            if candidate.get("source_key")==KEY and brochure_url(source_url):
+                observed=detail_by_id.get(candidate["id"],{})
+                if observed.get("source_url")==source_url:
+                    evidence_links=verified_catalog_links(observed,works,stagings,performances,venues or {})
+                result="linked_solo_in_repository" if evidence_links else "incomplete_repository_link"
+            elif len(linked) == 1 and not composed:
                 staging = linked[0]
                 work = works_by_id.get(staging.get("work_id"))
                 recite_ids = performances_by_staging.get(staging["id"], [])
@@ -111,6 +118,7 @@ def publish(check: bool = False) -> dict:
         load(AUTOMATION), load(CANDIDATES), manifest,
         load(names["works"]), load(names["stagings"]),
         load(names["performances"]), load(PROGRAMS),
+        details=load(ROOT / "data/candidate-detail-evidence.json"), venues=load(names["venues"]),
     )
     encoded = payload(result)
     if check:

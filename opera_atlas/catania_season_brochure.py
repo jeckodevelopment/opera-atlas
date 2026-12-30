@@ -216,3 +216,34 @@ def matches_published_slots(record: dict, manifest: dict) -> bool:
     except (KeyError,ValueError,TypeError):
         return False
     return True
+
+
+def verified_catalog_links(record, works, stagings, performances, venues):
+    """Prove each brochure turn in the released graph, including supporting URLs."""
+    if (record.get("source_key") != KEY or not brochure_url(record.get("source_url", ""))
+            or record.get("status") != "needs_editorial_review" or not record.get("event_facts")):
+        return []
+    source=record["source_url"]
+    venue_ids={v["id"] for v in venues.get("venues",[]) if v.get("city")=="Catania" and v.get("name")==VENUE}
+    works_by_id={w["id"]:w for w in works.get("works",[])}
+    eligible={s["id"]:s for s in stagings.get("stagings",[]) if s.get("venue_id") in venue_ids
+              and (s.get("source_url")==source or source in s.get("supporting_source_urls",[]))
+              and s.get("work_id") in works_by_id}
+    slots={}
+    for r in performances.get("performances",[]):
+        s=eligible.get(r.get("staging_id"))
+        if not s or not r.get("time_known") or not r.get("starts_at"): continue
+        w=works_by_id[s["work_id"]]
+        key=(norm(w["title"]),norm(w["composer"]),r["local_date"],r["starts_at"])
+        slots.setdefault(key,[]).append((s,r["id"]))
+    proof={}
+    observed=set()
+    for f in record["event_facts"]:
+        if f.get("venue")!=VENUE: return []
+        key=(norm(f.get("event_title","")),norm(f.get("composer","")),f.get("date"),f.get("starts_at"))
+        if len(slots.get(key,[]))!=1 or key in observed:return []
+        observed.add(key)
+        s,pid=slots[key][0]
+        group=proof.setdefault(s["id"],{"work_id":s["work_id"],"staging_id":s["id"],"staging_route":s.get("url"),"performance_ids":[]})
+        group["performance_ids"].append(pid)
+    return [{**group,"performance_count":len(group["performance_ids"])} for _,group in sorted(proof.items())]
