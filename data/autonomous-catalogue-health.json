@@ -5,67 +5,31 @@
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
-      "candidate_id": "oa-index-255a382f764736dcb810",
+      "candidate_id": "oa-index-1cada6d602e2036203c6",
       "reason": "incomplete_work_or_clock"
     },
     {
-      "candidate_id": "oa-index-368dad22eb7cad38e9af",
-      "reason": "incomplete_work_or_clock"
+      "candidate_id": "oa-index-19475f8e5001d0a3b6be",
+      "reason": "incomplete_work_editorial"
     },
     {
-      "candidate_id": "oa-index-49fddf1b114e11a69824",
-      "reason": "incomplete_work_or_clock"
+      "candidate_id": "oa-index-541a74a96ba247f5bcda",
+      "reason": "incomplete_work_editorial"
     },
     {
-      "candidate_id": "oa-index-61fe291ddd388da98e9e",
-      "reason": "incomplete_work_or_clock"
+      "candidate_id": "oa-index-6f28014347703e934739",
+      "reason": "incomplete_work_editorial"
     },
     {
-      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
-      "reason": "incomplete_work_or_clock"
+      "candidate_id": "oa-index-70a695b321544f6e347e",
+      "reason": "incomplete_work_editorial"
     },
     {
-      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
-      "reason": "incomplete_work_or_clock"
+      "candidate_id": "oa-index-e6fa1ce65b794ae34e41",
+      "reason": "incomplete_work_editorial"
     },
     {
-      "candidate_id": "oa-index-e672f15088aa08f1edae",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-f294cc27cd83af89886e",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-255a382f764736dcb810",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-368dad22eb7cad38e9af",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-49fddf1b114e11a69824",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-61fe291ddd388da98e9e",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-e672f15088aa08f1edae",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-f294cc27cd83af89886e",
+      "candidate_id": "oa-index-1cada6d602e2036203c6",
       "reason": "incomplete_work_or_clock"
     }
   ],
