@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T01:11:32+00:00",
+  "checked_at": "2026-12-30T01:41:27+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -64,13 +64,6 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
       "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
-    },
-    {
-      "candidate_id": "oa-index-97514cec9448be1a563d",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000032",
-      "source_key": "fenice-opera-2026-27",
-      "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -470,6 +463,13 @@
       "work_id": "oa-w-000001",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-traviata-verdi-18-26-aprile/"
+    },
+    {
+      "candidate_id": "oa-index-2958474e6d41169197d9",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000105",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/"
     },
     {
       "candidate_id": "oa-index-2ab0ba26f1806086b52a",
@@ -927,6 +927,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/"
     },
     {
+      "candidate_id": "oa-index-73641d2ff831b9af3648",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000032",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    {
       "candidate_id": "oa-index-743dd5f2381d26feece2",
       "status": "already_catalogued",
       "work_id": "oa-w-000026",
@@ -1289,6 +1296,13 @@
       "work_id": "oa-w-000088",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-ratto-dal-serraglio/"
+    },
+    {
+      "candidate_id": "oa-index-97514cec9448be1a563d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000032",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     },
     {
       "candidate_id": "oa-index-97659efd986a97449096",

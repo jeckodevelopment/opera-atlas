@@ -2297,7 +2297,7 @@
     "auto-3fa0cb85b2727f9e": {
       "id": "oa-s-000060",
       "work_id": "oa-w-000029",
-      "venue_id": "oa-v-000008",
+      "venue_id": "oa-v-000021",
       "slug": "partenope",
       "source_url": "https://www.teatrolafenice.it/event/partenope/",
       "season": "2026-2027"
@@ -2321,7 +2321,7 @@
     "auto-97514cec9448be1a": {
       "id": "oa-s-000063",
       "work_id": "oa-w-000032",
-      "venue_id": "oa-v-000008",
+      "venue_id": "oa-v-000021",
       "slug": "nozze-istriane",
       "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
       "season": "2026-2027"
@@ -5394,13 +5394,38 @@
       "season": "2026",
       "route_slug": "rigoletto-2026"
     },
-    "auto-d5fbbda1ad03332c": {
-      "id": "oa-s-000456",
-      "work_id": "oa-w-000032",
+    "reviewed-fenice-malibran-2026-elisir": {
+      "id": "oa-s-000457",
+      "work_id": "oa-w-000073",
       "venue_id": "oa-v-000021",
-      "slug": "nozze-istriane",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
-      "season": "2026-2027"
+      "slug": "elisir-d-amore",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/",
+      "season": "2025-2026"
+    },
+    "reviewed-fenice-malibran-2026-pagliacci": {
+      "id": "oa-s-000458",
+      "work_id": "oa-w-000006",
+      "venue_id": "oa-v-000021",
+      "slug": "pagliacci",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/",
+      "season": "2025-2026"
+    },
+    "reviewed-fenice-malibran-2026-piccolo-orso": {
+      "id": "oa-s-000459",
+      "work_id": "oa-w-000105",
+      "venue_id": "oa-v-000021",
+      "slug": "piccolo-orso-e-la-montagna-di-ghiaccio",
+      "source_url": "https://www.teatrolafenice.it/event/evento-25-26-piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "season": "2025-2026"
+    },
+    "reviewed-fenice-malibran-2027-piccolo-orso": {
+      "id": "oa-s-000460",
+      "work_id": "oa-w-000105",
+      "venue_id": "oa-v-000021",
+      "slug": "piccolo-orso-e-la-montagna-di-ghiaccio",
+      "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "season": "2026-2027",
+      "route_slug": "piccolo-orso-e-la-montagna-di-ghiaccio-2027-01-23"
     }
   },
   "performances": {
@@ -15107,35 +15132,77 @@
       "original_date": "2026-02-08",
       "source_url": "https://www.fondazioneguidodarezzo.com/evento/rigoletto/2026-02-06/"
     },
-    "auto-d5fbbda1ad03332c|2027-06-18": {
-      "id": "oa-r-001680",
-      "staging_id": "oa-s-000456",
-      "original_date": "2027-06-18",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    "reviewed-fenice-malibran-2026-elisir|2026-08-26": {
+      "id": "oa-r-001685",
+      "staging_id": "oa-s-000457",
+      "original_date": "2026-08-26",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/"
     },
-    "auto-d5fbbda1ad03332c|2027-06-20": {
-      "id": "oa-r-001681",
-      "staging_id": "oa-s-000456",
-      "original_date": "2027-06-20",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    "reviewed-fenice-malibran-2026-elisir|2026-08-28": {
+      "id": "oa-r-001686",
+      "staging_id": "oa-s-000457",
+      "original_date": "2026-08-28",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/"
     },
-    "auto-d5fbbda1ad03332c|2027-06-22": {
-      "id": "oa-r-001682",
-      "staging_id": "oa-s-000456",
-      "original_date": "2027-06-22",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    "reviewed-fenice-malibran-2026-elisir|2026-08-30": {
+      "id": "oa-r-001687",
+      "staging_id": "oa-s-000457",
+      "original_date": "2026-08-30",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/"
     },
-    "auto-d5fbbda1ad03332c|2027-06-24": {
-      "id": "oa-r-001683",
-      "staging_id": "oa-s-000456",
-      "original_date": "2027-06-24",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    "reviewed-fenice-malibran-2026-elisir|2026-09-01": {
+      "id": "oa-r-001688",
+      "staging_id": "oa-s-000457",
+      "original_date": "2026-09-01",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/"
     },
-    "auto-d5fbbda1ad03332c|2027-06-27": {
-      "id": "oa-r-001684",
-      "staging_id": "oa-s-000456",
-      "original_date": "2027-06-27",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    "reviewed-fenice-malibran-2026-pagliacci|2026-09-18": {
+      "id": "oa-r-001689",
+      "staging_id": "oa-s-000458",
+      "original_date": "2026-09-18",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/"
+    },
+    "reviewed-fenice-malibran-2026-pagliacci|2026-09-20": {
+      "id": "oa-r-001690",
+      "staging_id": "oa-s-000458",
+      "original_date": "2026-09-20",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/"
+    },
+    "reviewed-fenice-malibran-2026-pagliacci|2026-09-22": {
+      "id": "oa-r-001691",
+      "staging_id": "oa-s-000458",
+      "original_date": "2026-09-22",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/"
+    },
+    "reviewed-fenice-malibran-2026-pagliacci|2026-09-24": {
+      "id": "oa-r-001692",
+      "staging_id": "oa-s-000458",
+      "original_date": "2026-09-24",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/"
+    },
+    "reviewed-fenice-malibran-2026-pagliacci|2026-09-26": {
+      "id": "oa-r-001693",
+      "staging_id": "oa-s-000458",
+      "original_date": "2026-09-26",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/"
+    },
+    "reviewed-fenice-malibran-2026-piccolo-orso|2026-01-31": {
+      "id": "oa-r-001694",
+      "staging_id": "oa-s-000459",
+      "original_date": "2026-01-31",
+      "source_url": "https://www.teatrolafenice.it/event/evento-25-26-piccolo-orso-e-la-montagna-di-ghiaccio/"
+    },
+    "reviewed-fenice-malibran-2026-piccolo-orso|2026-02-01": {
+      "id": "oa-r-001695",
+      "staging_id": "oa-s-000459",
+      "original_date": "2026-02-01",
+      "source_url": "https://www.teatrolafenice.it/event/evento-25-26-piccolo-orso-e-la-montagna-di-ghiaccio/"
+    },
+    "reviewed-fenice-malibran-2027-piccolo-orso|2027-01-23": {
+      "id": "oa-r-001696",
+      "staging_id": "oa-s-000460",
+      "original_date": "2027-01-23",
+      "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/"
     }
   },
   "reserved_works": {
@@ -15308,6 +15375,11 @@
       "work_id": "oa-w-000038",
       "venue_id": "oa-v-000070",
       "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
+    },
+    "oa-s-000456": {
+      "canonical_id": "oa-s-000063",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
     }
   },
   "retired_performances": {
@@ -15589,6 +15661,36 @@
       "legacy_id": "historical-2026-sabbioneta-il-barbiere-di-siviglia:2026-11-14",
       "original_date": "2026-11-14",
       "source_url": "https://www.comune.sabbioneta.mn.it/it/news/il-barbiere-di-siviglia-al-teatro-allantica"
+    },
+    "oa-r-001680": {
+      "canonical_id": "oa-r-000301",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "original_date": "2027-06-18"
+    },
+    "oa-r-001681": {
+      "canonical_id": "oa-r-000302",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "original_date": "2027-06-20"
+    },
+    "oa-r-001682": {
+      "canonical_id": "oa-r-000303",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "original_date": "2027-06-22"
+    },
+    "oa-r-001683": {
+      "canonical_id": "oa-r-000304",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "original_date": "2027-06-24"
+    },
+    "oa-r-001684": {
+      "canonical_id": "oa-r-000305",
+      "reason": "verified_fenice_venue_correction",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "original_date": "2027-06-27"
     }
   },
   "retired_venues": {

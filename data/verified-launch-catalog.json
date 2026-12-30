@@ -1511,7 +1511,7 @@
       "key": "auto-3fa0cb85b2727f9e",
       "title": "Partenope",
       "composer": "Georg Friedrich Händel",
-      "venue": "Teatro La Fenice",
+      "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
       "source_url": "https://www.teatrolafenice.it/event/partenope/",
@@ -1624,7 +1624,7 @@
       "key": "auto-97514cec9448be1a",
       "title": "Nozze istriane",
       "composer": "Antonio Smareglia",
-      "venue": "Teatro La Fenice",
+      "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
       "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
@@ -11258,33 +11258,94 @@
       ]
     },
     {
-      "key": "auto-d5fbbda1ad03332c",
-      "title": "Nozze istriane",
-      "composer": "Antonio Smareglia",
+      "key": "reviewed-fenice-malibran-2026-elisir",
+      "title": "L’elisir d’amore",
+      "composer": "Gaetano Donizetti",
       "venue": "Teatro Malibran",
       "municipality": "Venezia",
       "region": "Veneto",
-      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-lelisir-damore/",
       "dates": [
         [
-          "2027-06-18",
+          "2026-08-26",
           "19:00"
         ],
         [
-          "2027-06-20",
+          "2026-08-28",
+          "19:00"
+        ],
+        [
+          "2026-08-30",
           "17:00"
         ],
         [
-          "2027-06-22",
+          "2026-09-01",
+          "19:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-fenice-malibran-2026-pagliacci",
+      "title": "Pagliacci",
+      "composer": "Ruggero Leoncavallo",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "source_url": "https://www.teatrolafenice.it/event/stagione-25-26-pagliacci/",
+      "dates": [
+        [
+          "2026-09-18",
           "19:00"
         ],
         [
-          "2027-06-24",
-          "19:00"
-        ],
-        [
-          "2027-06-27",
+          "2026-09-20",
           "17:00"
+        ],
+        [
+          "2026-09-22",
+          "19:00"
+        ],
+        [
+          "2026-09-24",
+          "19:00"
+        ],
+        [
+          "2026-09-26",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-fenice-malibran-2026-piccolo-orso",
+      "title": "Piccolo Orso e la montagna di ghiaccio",
+      "composer": "Giovanni Sollima",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "source_url": "https://www.teatrolafenice.it/event/evento-25-26-piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "dates": [
+        [
+          "2026-01-31",
+          "15:30"
+        ],
+        [
+          "2026-02-01",
+          "11:00"
+        ]
+      ]
+    },
+    {
+      "key": "reviewed-fenice-malibran-2027-piccolo-orso",
+      "title": "Piccolo Orso e la montagna di ghiaccio",
+      "composer": "Giovanni Sollima",
+      "venue": "Teatro Malibran",
+      "municipality": "Venezia",
+      "region": "Veneto",
+      "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "dates": [
+        [
+          "2027-01-23",
+          "15:30"
         ]
       ]
     }
