@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T01:09:59+00:00",
+  "checked_at": "2026-12-30T01:57:41+00:00",
   "groups": [
     {
       "candidate_ids": [
@@ -51,6 +51,23 @@
         }
       ],
       "title": "Anna Bolena"
+    },
+    {
+      "candidate_ids": [
+        "oa-index-255a382f764736dcb810"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 4,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/elektra"
+        }
+      ],
+      "title": "Elektra"
     },
     {
       "candidate_ids": [
@@ -125,13 +142,13 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 7,
+    "candidates_checked": 8,
     "candidates_without_facts": 0,
-    "facts_examined": 25,
+    "facts_examined": 29,
     "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 25,
-    "unmatched_groups": 7
+    "unmatched_facts": 29,
+    "unmatched_groups": 8
   },
   "truncated": false
 }

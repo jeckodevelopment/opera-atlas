@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T01:41:27+00:00",
+  "checked_at": "2026-12-30T02:11:41+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -323,6 +323,13 @@
       "work_id": "oa-w-000103",
       "source_key": "coccia-novara-rolling-opera",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html"
+    },
+    {
+      "candidate_id": "oa-index-1cbfd6aaed58eeb9a3cc",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000066",
+      "source_key": "parma-opera-2027",
+      "official_url": "https://teatroregioparma.it/spettacolo/la-clemenza-di-tito/"
     },
     {
       "candidate_id": "oa-index-1ce3b2499d33a394d369",
@@ -962,6 +969,13 @@
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html"
     },
     {
+      "candidate_id": "oa-index-75f42412710ddaf6080f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000105",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/"
+    },
+    {
       "candidate_id": "oa-index-763df3e99fa61d152cb9",
       "status": "already_catalogued",
       "work_id": "oa-w-000096",
@@ -988,6 +1002,13 @@
       "work_id": "oa-w-000047",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/"
+    },
+    {
+      "candidate_id": "oa-index-79bd63ab4f85cb5402a3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000056",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/die-zauberflote/"
     },
     {
       "candidate_id": "oa-index-7ab5330e38ed48b21f34",
@@ -1431,6 +1452,13 @@
       "official_url": "https://www.teatromassimo.it/event/lucia-di-lammermoor-2/"
     },
     {
+      "candidate_id": "oa-index-a3dca0bcd36e9710a235",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000044",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/accabadora-2027/"
+    },
+    {
       "candidate_id": "oa-index-a50d4128ef4b9605dc15",
       "status": "already_catalogued",
       "work_id": "oa-w-000148",
@@ -1711,6 +1739,13 @@
       "official_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/"
     },
     {
+      "candidate_id": "oa-index-c264fd1fecba8b24ae5e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000072",
+      "source_key": "lirico-cagliari-opera-2027",
+      "official_url": "https://www.liricocagliari.it/evento/alcina/"
+    },
+    {
       "candidate_id": "oa-index-c4ed514ec35929314578",
       "status": "already_catalogued",
       "work_id": "oa-w-000163",
@@ -1758,6 +1793,13 @@
       "work_id": "oa-w-000056",
       "source_key": "sassari-de-carolis-opera-2026",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=372"
+    },
+    {
+      "candidate_id": "oa-index-cd845ccc5853aefc296d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000060",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/andrea-chenier-3/"
     },
     {
       "candidate_id": "oa-index-cdd31fc347130709c69a",

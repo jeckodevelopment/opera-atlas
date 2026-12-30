@@ -5,6 +5,10 @@
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
+      "candidate_id": "oa-index-255a382f764736dcb810",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "reason": "incomplete_work_or_clock"
     },
@@ -30,6 +34,10 @@
     },
     {
       "candidate_id": "oa-index-f294cc27cd83af89886e",
+      "reason": "incomplete_work_or_clock"
+    },
+    {
+      "candidate_id": "oa-index-255a382f764736dcb810",
       "reason": "incomplete_work_or_clock"
     },
     {

@@ -322,7 +322,7 @@
       "candidate_id": "oa-index-05dfa4b5d5270a7fc051",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/norma-2027",
-      "checked_at": "2026-12-30T01:09:59+00:00",
+      "checked_at": "2026-12-30T01:57:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1454,6 +1454,37 @@
       }
     },
     {
+      "candidate_id": "oa-index-1cbfd6aaed58eeb9a3cc",
+      "source_key": "parma-opera-2027",
+      "source_url": "https://teatroregioparma.it/spettacolo/la-clemenza-di-tito/",
+      "content_sha256": "0ef5b48fb677b2674bbdad460105b52f5db0fc75462221ff26a04b1e9a438744",
+      "checked_at": "2026-12-30T01:56:45+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-03-19",
+          "starts_at": "2027-03-19T20:00:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        },
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T15:30:00+01:00",
+          "venue": "Teatro Regio di Parma"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/05/TRP-26-BANNER-1920x1080-OPERA-CLEMENZA-TITO.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/la-clemenza-di-tito/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La clemenza di Tito",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-1ce3b2499d33a394d369",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/nabucco/",
@@ -2303,6 +2334,47 @@
       }
     },
     {
+      "candidate_id": "oa-index-255a382f764736dcb810",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/elektra",
+      "content_sha256": "1ccfb5525c51c7100dbbcfb1db1b3d3721c62b098f61ba25a679ac62ff4cb550",
+      "checked_at": "2026-12-30T01:41:46+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Elektra",
+          "date": "2027-06-20",
+          "starts_at": "2027-06-20T17:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Elektra",
+          "date": "2027-06-23",
+          "starts_at": "2027-06-23T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Elektra",
+          "date": "2027-06-26",
+          "starts_at": "2027-06-26T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Elektra",
+          "date": "2027-06-28",
+          "starts_at": "2027-06-28T20:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/ELEKTRA_per_sito_67496263c9.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/elektra",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Elektra",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-2583140715d654277a2b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/otello/",
@@ -2446,6 +2518,23 @@
         "alt": "Immagine della produzione di Aida",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-2958474e6d41169197d9",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "content_sha256": "d15a12056b9c9077d7bd6941a81c592891f32d6f15437cdd53d02a043d42173b",
+      "checked_at": "2026-12-30T01:41:44+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Piccolo Orso e la montagna di ghiaccio",
+          "composer": "Giovanni Sollima",
+          "date": "2027-01-23",
+          "starts_at": "2027-01-23T15:30:00+01:00",
+          "venue": "Teatro Malibran"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-29e61184f06223faaa86",
@@ -3105,8 +3194,8 @@
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
-      "content_sha256": "c1c95e5f4102b5c0725c7a90296d85ed20b0f86d9fb8a8682af5df46c8d17053",
-      "checked_at": "2026-12-30T00:52:27+00:00",
+      "content_sha256": "214d81dc354300a69d865d03e164a2950db707474e1bf94d4e2e185c7543712e",
+      "checked_at": "2026-12-30T01:41:55+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3223,7 +3312,7 @@
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
-      "checked_at": "2026-12-30T01:09:59+00:00",
+      "checked_at": "2026-12-30T01:57:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -3826,8 +3915,8 @@
       "candidate_id": "oa-index-49fddf1b114e11a69824",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
-      "content_sha256": "8b6a0647557f2045a34693e5c7dbc34ae6bb8efb595da76992db39286502fd54",
-      "checked_at": "2026-12-30T00:52:17+00:00",
+      "content_sha256": "bd90cc61e455020c77bb9c5559bc0e95377b53b346de3003b61db374db5094e8",
+      "checked_at": "2026-12-30T01:42:29+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4649,8 +4738,8 @@
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
-      "content_sha256": "8decd4659173c42ecd78ab69d036b0170c235fe4605055cfe08be54732f64669",
-      "checked_at": "2026-12-30T00:52:29+00:00",
+      "content_sha256": "a4b0afb382b45630755d7e064bec821b0ac77ef5f7dc5201dd63eeb121631fbf",
+      "checked_at": "2026-12-30T01:41:57+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -5947,6 +6036,23 @@
       ]
     },
     {
+      "candidate_id": "oa-index-75f42412710ddaf6080f",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/",
+      "content_sha256": "d15a12056b9c9077d7bd6941a81c592891f32d6f15437cdd53d02a043d42173b",
+      "checked_at": "2026-12-30T01:57:39+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Piccolo Orso e la montagna di ghiaccio",
+          "composer": "Giovanni Sollima",
+          "date": "2027-01-23",
+          "starts_at": "2027-01-23T15:30:00+01:00",
+          "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-763df3e99fa61d152cb9",
       "source_key": "modena-teatro-opera-2026-27",
       "source_url": "https://www.teatrocomunalemodena.it/spettacolo/richard-wagner-der-fliegender-hollander-lolandese-volante/",
@@ -6194,6 +6300,72 @@
       ]
     },
     {
+      "candidate_id": "oa-index-79bd63ab4f85cb5402a3",
+      "source_key": "massimo-season-2026-27",
+      "source_url": "https://www.teatromassimo.it/event/die-zauberflote/",
+      "content_sha256": "7f3a881c5a3377bb1ae9e0b64a71ae0ef09b88603f7213dc558580f402272f66",
+      "checked_at": "2026-12-30T01:57:40+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-15",
+          "starts_at": "2027-09-15T20:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-16",
+          "starts_at": "2027-09-16T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-17",
+          "starts_at": "2027-09-17T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-18",
+          "starts_at": "2027-09-18T20:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-19",
+          "starts_at": "2027-09-19T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-21",
+          "starts_at": "2027-09-21T18:30:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-22",
+          "starts_at": "2027-09-22T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-09-23",
+          "starts_at": "2027-09-23T19:00:00+02:00",
+          "venue": "Teatro Massimo"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-7ab5330e38ed48b21f34",
       "source_key": "mantova-sociale-rolling-opera",
       "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-spostato-copy.aspx",
@@ -6393,7 +6565,7 @@
       "candidate_id": "oa-index-7de0cd81bf37585b0f38",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
-      "checked_at": "2026-12-30T01:09:59+00:00",
+      "checked_at": "2026-12-30T01:57:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6927,8 +7099,8 @@
       "candidate_id": "oa-index-86075d7dacd43fc0e03e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
-      "content_sha256": "4b3c185a42ad6ae9e759007495c3bd3e717a5d88faf600806037915129f750d3",
-      "checked_at": "2026-12-30T00:52:41+00:00",
+      "content_sha256": "ac5005311ac43a1de8d66628a046dcb6a1b74f1522f363a943c0bef89baf01f2",
+      "checked_at": "2026-12-30T01:42:07+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8172,8 +8344,8 @@
       "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
-      "content_sha256": "d857f5270fb9f3d9e4b6c462608a91e60f88457ab4bde9bb1511d35c2cc42171",
-      "checked_at": "2026-12-30T00:52:44+00:00",
+      "content_sha256": "8cdb33ad93e2565873a050a3181e6fa4fb0ba91b26bb6343fad701920aeef294",
+      "checked_at": "2026-12-30T01:42:09+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -8904,6 +9076,44 @@
           "starts_at": "2026-07-30T20:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-a3dca0bcd36e9710a235",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/accabadora-2027/",
+      "content_sha256": "8f3e8512ea4b4bb670ce81ceda0bc0359a5d64f66670d6a5ed2f16d892708c4e",
+      "checked_at": "2026-12-30T01:56:22+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Accabadora",
+          "composer": "Francesco Filidei",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
+        },
+        {
+          "event_title": "Accabadora",
+          "composer": "Francesco Filidei",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T20:00:00+01:00"
+        },
+        {
+          "event_title": "Accabadora",
+          "composer": "Francesco Filidei",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-11-30",
+          "starts_at": "2027-11-30T20:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Accabadora_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/accabadora-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Accabadora",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-a4402559616047a0367b",
@@ -10339,6 +10549,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c264fd1fecba8b24ae5e",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/alcina/",
+      "content_sha256": "9d306c93502d601ef922344003c7d9ca1594eb913360c86387d122e6dccb5032",
+      "checked_at": "2026-12-30T01:56:37+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Alcina",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-03-10",
+          "starts_at": "2027-03-10T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Alcina",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-03-11",
+          "starts_at": "2027-03-11T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Alcina",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-03-12",
+          "starts_at": "2027-03-12T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Alcina",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-03-13",
+          "starts_at": "2027-03-13T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Alcina",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-c4ed514ec35929314578",
       "source_key": "rovereto-zandonai-rolling-opera",
       "source_url": "https://www.euritmus.com/pro26_ekebu/",
@@ -10719,6 +10974,65 @@
         "alt": "Immagine della produzione di Aida",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-cd845ccc5853aefc296d",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/andrea-chenier-3/",
+      "content_sha256": "cc4e1bcaacc2f3776762f839c3acf2ef804221f283b69bbcdd275d8ea0a57216",
+      "checked_at": "2026-12-30T01:56:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-17",
+          "starts_at": "2027-01-17T19:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-19",
+          "starts_at": "2027-01-19T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-20",
+          "starts_at": "2027-01-20T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-21",
+          "starts_at": "2027-01-21T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-23",
+          "starts_at": "2027-01-23T18:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T16:30:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Andrea Chénier",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-26",
+          "starts_at": "2027-01-26T20:00:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-cde049d5c057e0c050b2",
@@ -12053,7 +12367,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-30T01:09:59+00:00",
+      "checked_at": "2026-12-30T01:57:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12804,8 +13118,8 @@
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "content_sha256": "132e02c52f62101780ebbff2de0af6bc53e382c1faaba128ad2b54b70d41cf0d",
-      "checked_at": "2026-12-30T00:53:00+00:00",
+      "content_sha256": "cee9f5ae26b90e18c4de2421ceff53dba3f05affb03f6b8a091d30c8f7ca5c13",
+      "checked_at": "2026-12-30T01:42:23+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -13338,8 +13652,8 @@
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
-      "content_sha256": "2a97fbda5dbdd286b2161d696628740710a8d67a27d6a4080ee17fa24a3bad6f",
-      "checked_at": "2026-12-30T00:53:02+00:00",
+      "content_sha256": "09c517dc8ffc9dafae453b535865a52fb0dc96807dfce69b9f1213e1c2a21a78",
+      "checked_at": "2026-12-30T01:42:32+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -14420,7 +14734,7 @@
       "candidate_id": "oa-index-feadef19a246de079ccb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
-      "checked_at": "2026-12-30T01:09:59+00:00",
+      "checked_at": "2026-12-30T01:57:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
