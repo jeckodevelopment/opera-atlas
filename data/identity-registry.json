@@ -15696,5 +15696,65 @@
   "retired_venues": {
     "oa-v-000075": "oa-v-000025",
     "oa-v-000076": "oa-v-000050"
+  },
+  "reviewed_venue_corrections": {
+    "oa-index-3fa0cb85b2727f9e1e71": {
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/partenope/",
+      "staging_id": "oa-s-000060",
+      "previous_venue_id": "oa-v-000008",
+      "venue_id": "oa-v-000021",
+      "slots": [
+        [
+          "2027-09-02",
+          "19:00"
+        ],
+        [
+          "2027-09-04",
+          "17:00"
+        ],
+        [
+          "2027-09-07",
+          "19:00"
+        ],
+        [
+          "2027-09-09",
+          "19:00"
+        ],
+        [
+          "2027-09-12",
+          "17:00"
+        ]
+      ]
+    },
+    "oa-index-97514cec9448be1a563d": {
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/nozze-istriane/",
+      "staging_id": "oa-s-000063",
+      "previous_venue_id": "oa-v-000008",
+      "venue_id": "oa-v-000021",
+      "slots": [
+        [
+          "2027-06-18",
+          "19:00"
+        ],
+        [
+          "2027-06-20",
+          "17:00"
+        ],
+        [
+          "2027-06-22",
+          "19:00"
+        ],
+        [
+          "2027-06-24",
+          "19:00"
+        ],
+        [
+          "2027-06-27",
+          "17:00"
+        ]
+      ]
+    }
   }
 }
