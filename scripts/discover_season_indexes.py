@@ -440,6 +440,8 @@ def reviewed_source_urls()->set[str]:
                    (["2027-05-21", "20:00"], ["2027-05-23", "18:00"]))
            for p in document["productions"]):
         reviewed.add("https://visitcittasantangelo.it/evento/citta-santangelo-music-festival-2026-2027-2/")
+    from scripts.reviewed_dated_exclusions import reviewed_urls
+    reviewed.update(reviewed_urls())
     return reviewed
 
 # Individually reviewed first-party event URLs for editions before the

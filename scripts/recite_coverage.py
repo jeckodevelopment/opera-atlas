@@ -135,7 +135,9 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
         if page.get("status") in {"excluded_nonopera", "invalid_source"}:
             continue
         seen = set()
+        from scripts.reviewed_dated_exclusions import excludes_fact
         for fact in page.get("event_facts", []):
+            if excludes_fact(page,fact):continue
             venue, day = fact.get("venue"), fact.get("date")
             timestamp = fact.get("starts_at")
             if not venue or not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):

@@ -15,12 +15,13 @@ from scripts import (
     reconcile_catania_metropolitan,
     apply_rovigo_additional_reviewed,
     apply_rovigo_public_reviewed,
+    reviewed_dated_exclusions,
 )
 
 PHASES = {
-    "cached-preflight": (repair_livorno_mascagni_staging.main,),
+    "cached-preflight": (repair_livorno_mascagni_staging.main, reviewed_dated_exclusions.main),
     "acquisition-review": (apply_rovigo_additional_reviewed.main, apply_rovigo_public_reviewed.main),
-    "canonical-repair": (repair_petruzzelli_mixed_program.main, reconcile_fenice_malibran.main, reconcile_catania_metropolitan.main),
+    "canonical-repair": (repair_petruzzelli_mixed_program.main, reconcile_fenice_malibran.main, reconcile_catania_metropolitan.main, reviewed_dated_exclusions.main),
     "cached-review": (apply_rovigo_public_reviewed.main,),
 }
 
