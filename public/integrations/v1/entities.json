@@ -7934,10 +7934,10 @@
       "id": "oa-s-000140",
       "image": null,
       "production_kind": "staging",
-      "subtitle": "Teatro Massimo Bellini",
+      "subtitle": "Teatro Metropolitan",
       "title": "Carmen",
       "type": "production",
-      "url": "https://opera.plus/atlas/catania/teatro-massimo-bellini/carmen/",
+      "url": "https://opera.plus/atlas/catania/teatro-metropolitan/carmen/",
       "work_ids": [
         "oa-w-000009"
       ]
@@ -14205,6 +14205,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000105",
+      "image": null,
+      "subtitle": "Catania",
+      "title": "Teatro Metropolitan",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/catania/teatro-metropolitan/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14236,5 +14247,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "71936a52b835d62e4c010efee913f5efe09b2618"
+  "source_revision": "362d2babf0669baa71369bbeb87324894dcf7c64"
 }
