@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "new_stagings": 1,
-  "new_recite": 5,
+  "new_stagings": 0,
+  "new_recite": 0,
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
@@ -31,10 +31,6 @@
     {
       "candidate_id": "oa-index-f294cc27cd83af89886e",
       "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-73641d2ff831b9af3648",
-      "reason": "incomplete_work_editorial"
     },
     {
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
