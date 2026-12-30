@@ -1,39 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:47:10+00:00",
+  "checked_at": "2026-12-30T00:49:17+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000011",
-      "source_key": "puccini-torre-del-lago-2027",
-      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
-      "title_hint": "Turandot"
-    },
-    {
-      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-b11af68d36f2e34b6df4",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000022",
-      "source_key": "puccini-torre-del-lago-2027",
-      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
-      "title_hint": "Tosca"
-    },
-    {
-      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-5e88f9adc3a6c9a4021d",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000019",
-      "source_key": "puccini-torre-del-lago-2027",
-      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
-      "title_hint": "Madama Butterfly"
-    },
-    {
-      "candidate_id": "oa-index-07e0c8b2a049e4400426--work-da9d5e6fb1afcc4d425f",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000024",
-      "source_key": "puccini-torre-del-lago-2027",
-      "official_url": "https://www.puccinifestival.it/en/73rd-puccini-festival-2027/",
-      "title_hint": "La bohème"
-    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "status": "awaiting_official_identity_evidence",
@@ -42,11 +10,11 @@
       "title_hint": "fedora"
     },
     {
-      "candidate_id": "oa-index-e672f15088aa08f1edae",
+      "candidate_id": "oa-index-98bacaaee8de704d2d93",
       "status": "awaiting_official_identity_evidence",
-      "source_key": "maggio-fiorentino-calendar-2027",
-      "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
-      "title_hint": "a midsummer nights dream"
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/samson-et-dalila/",
+      "title_hint": "samson et dalila"
     },
     {
       "candidate_id": "oa-index-090debe7d084d2da3266",
@@ -63,12 +31,39 @@
       "title_hint": "la boheme 17 27 dicembre"
     },
     {
-      "candidate_id": "oa-index-7ddd0d5c7a19c008528c",
-      "status": "already_catalogued_program",
-      "source_key": "puccini-torre-del-lago-2027",
-      "official_url": "https://www.puccinifestival.it/73-festival-puccini-2027/",
-      "title_hint": "73 festival puccini 2027",
-      "program_id": "oa-p-2a87ddfcc1b024dd"
+      "candidate_id": "oa-index-79468c5aaf9006dab121",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
+      "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
+    },
+    {
+      "candidate_id": "oa-index-86075d7dacd43fc0e03e",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "title_hint": "don giovanni 2027"
+    },
+    {
+      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/",
+      "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
+    },
+    {
+      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
+      "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
+      "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
