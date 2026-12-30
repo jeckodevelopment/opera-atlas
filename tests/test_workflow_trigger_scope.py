@@ -121,7 +121,7 @@ class TriggerScopeTests(unittest.TestCase):
         self.assertIn("run-id: ${{ inputs.recovery_run_id }}",workflow)
         self.assertIn("name: atlas-evidence-handoff-${{ inputs.recovery_attempt }}",workflow)
         self.assertIn("github-token: ${{ github.token }}",workflow)
-        replay=workflow.split('if [ -n "$RECOVERY_RUN_ID" ]; then',1)[1].split("            else",1)[0]
+        replay=workflow.split('if [ -z "${RECOVERY_RUN_ID:-}" ]; then',1)[1].split("            else",1)[1].split("            fi",1)[0]
         self.assertIn("scripts.recover_source_evidence import",replay)
         self.assertIn("--profile recovery",replay)
         self.assertIn("python -m unittest discover -s tests -v",replay)

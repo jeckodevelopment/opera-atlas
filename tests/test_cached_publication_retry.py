@@ -10,7 +10,7 @@ WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/publish-cach
 
 
 class CachedPublicationRetryTests(unittest.TestCase):
-    def execute(self, outcomes, *, validation_failure=False):
+    def execute(self, outcomes, *, validation_failure=False, recovery=False, artifact=True):
         step = WORKFLOW.read_text().split("id: commit_catalog", 1)[1]
         shell = textwrap.dedent(step.split("run: |\n", 1)[1])
         with tempfile.TemporaryDirectory() as tmp:
@@ -40,7 +40,12 @@ fi
             for name, value in {"counter": "0\n", "outcomes": "\n".join(outcomes)+"\n",
                                 "trace": "", "output": "", "summary": ""}.items():
                 (root / name).write_text(value)
-            env = dict(os.environ, PATH=f"{root}:{os.environ['PATH']}",
+            if recovery and artifact:
+                handoff=root/"atlas-manual-handoff"/"atlas-evidence-handoff.json"
+                handoff.parent.mkdir()
+                handoff.write_text("{}")
+            env = dict(os.environ, RECOVERY_RUN_ID="12345" if recovery else "",
+                       RUNNER_TEMP=str(root), PATH=f"{root}:{os.environ['PATH']}",
                        TRACE=str(root/"trace"), COUNTER=str(root/"counter"),
                        OUTCOMES=str(root/"outcomes"), GITHUB_OUTPUT=str(root/"output"),
                        GITHUB_STEP_SUMMARY=str(root/"summary"),
@@ -71,3 +76,21 @@ fi
         self.assertEqual(trace.count("git reset --hard origin/main"), 1)
         self.assertNotIn("git commit", trace)
         self.assertEqual(output, "")
+
+
+    def test_explicit_recovery_uses_saved_artifact_on_every_retry(self):
+        result, trace, output, _ = self.execute(["true","false"], recovery=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(trace.count("scripts.recover_source_evidence import"),2)
+        self.assertEqual(trace.count("scripts.catalog_finalize --profile recovery\n"),2)
+        self.assertEqual(trace.count("python -m unittest"),2)
+        self.assertNotIn("--allow-network",trace)
+        self.assertNotIn("scripts.publish_cached_known",trace)
+        self.assertEqual(output,"deferred=false\n")
+
+    def test_missing_requested_artifact_never_publishes(self):
+        result, trace, output, _ = self.execute([], recovery=True, artifact=False)
+        self.assertNotEqual(result.returncode,0)
+        self.assertNotIn("scripts.recover_source_evidence import",trace)
+        self.assertNotIn("git commit",trace)
+        self.assertEqual(output,"")

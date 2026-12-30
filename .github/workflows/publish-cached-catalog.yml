@@ -138,16 +138,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             git clean -fd
-            if [ -n "$RECOVERY_RUN_ID" ]; then
-              test -f "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
-              python -m scripts.recover_source_evidence import --file "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
-              python -m scripts.reviewed_migrations --phase canonical-repair
-              python -m scripts.catalog_finalize --profile recovery-prepare
-              python -m scripts.catalog_finalize --profile recovery
-              python -m unittest discover -s tests -v
-              git add -u data/ site/ public/catalog/
-              python -m scripts.stage_recovery_feed
-            else
+            if [ -z "${RECOVERY_RUN_ID:-}" ]; then
               python -m scripts.reviewed_migrations --phase cached-preflight
               python -m scripts.catalog_finalize --profile preflight
               python -m unittest discover -s tests -v
@@ -162,6 +153,15 @@ jobs:
               git add data/work-poster-evidence.json data/work-poster-health.json data/autonomous-catalogue-health.json public/catalog/work-posters.json public/catalog/programs.json
               git add data/candidate-detail-evidence.json public/catalog/candidate-detail-evidence.json
               git add data/season-index-candidates.json public/catalog/season-index-candidates.json data/candidate-reconciliation-health.json public/catalog/work-identity-review.json data/auto-work-intelligence-health.json
+            else
+              test -f "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
+              python -m scripts.recover_source_evidence import --file "$RUNNER_TEMP/atlas-manual-handoff/atlas-evidence-handoff.json"
+              python -m scripts.reviewed_migrations --phase canonical-repair
+              python -m scripts.catalog_finalize --profile recovery-prepare
+              python -m scripts.catalog_finalize --profile recovery
+              python -m unittest discover -s tests -v
+              git add -u data/ site/ public/catalog/
+              python -m scripts.stage_recovery_feed
             fi
             if git diff --cached --quiet; then
               git fetch origin main
