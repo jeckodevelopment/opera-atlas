@@ -33,9 +33,15 @@ class RobotsPolicyReuseTests(unittest.TestCase):
             self.fetch(SOURCE+"private/blocked", opener)
         self.assertEqual(opener.calls, [self.robots, URL, URL+"-new-title"])
         self.assertEqual(self.cache.reused, 2)
+        self.fetch(URL+"-later-allowed", opener)
+        with self.assertRaises(AccessDenied):
+            self.fetch(SOURCE+"private/blocked", opener)
+        self.fetch(URL+"-another-allowed", opener)
+        self.assertEqual(opener.calls, [self.robots, URL, URL+"-new-title",
+                         self.robots, URL+"-later-allowed", self.robots, URL+"-another-allowed"])
 
     def test_unavailable_or_malformed_policy_is_not_cached(self):
-        for robots in (None, b"<html>not robots</html>", b"User-agent: *\n", b"User-agent: *\nAllow: /\xff"):
+        for robots in (None, b"<html>not robots</html>", b"unstructured robots", b"User-agent: *\nAllow: /\xff"):
             with self.subTest(robots=robots):
                 self.cache = RobotsPolicyCache()
                 opener = FakeOpener(robots=robots)
@@ -56,31 +62,64 @@ class RobotsPolicyReuseTests(unittest.TestCase):
             self.fetch(URL+"new", opener)
         self.assertEqual(opener.calls, [self.robots, URL])
 
-    def test_expired_policy_is_fetched_and_updated_disallow_respected(self):
-        clock = [0]
-        self.cache = RobotsPolicyCache(clock=lambda: clock[0])
+    def test_valid_rules_retained_for_whole_scan_then_refetched(self):
         opener = FakeOpener()
         self.fetch(URL, opener)
-        clock[0] = 120
         opener.robots = b"User-agent: *\nDisallow: /"
+        self.fetch(URL+"-new", opener)
+        self.assertEqual(opener.calls, [self.robots, URL, URL+"-new"])
+        self.cache = RobotsPolicyCache()
         with self.assertRaises(AccessDenied):
-            self.fetch(URL+"new", opener)
-        self.assertEqual(opener.calls, [self.robots, URL, self.robots])
+            self.fetch(URL+"-next-scan", opener)
+        self.assertEqual(opener.calls[-1], self.robots)
 
-    def test_server_cache_control_and_age_are_honored(self):
-        for cache_control, age in (("no-store", "0"), ("no-cache", "0"), ("max-age=20", "20")):
-            with self.subTest(cache_control=cache_control):
+    def test_definitely_missing_robots_is_not_repeated_in_scan(self):
+        for status in (404, 410):
+            with self.subTest(status=status):
                 self.cache = RobotsPolicyCache()
-                class Headers(FakeOpener):
+                class Missing(FakeOpener):
                     def open(self, request, timeout=None):
-                        response = super().open(request, timeout)
                         if request.full_url.endswith("robots.txt"):
-                            response.headers.update({"Cache-Control": cache_control, "Age": age})
-                        return response
-                opener = Headers()
+                            self.calls.append(request.full_url)
+                            raise HTTPError(request.full_url, status, "not found", {}, None)
+                        return super().open(request, timeout)
+                opener = Missing()
                 self.fetch(URL, opener)
-                self.fetch(URL+"new", opener)
+                self.fetch(URL+"-new", opener)
+                self.assertEqual(opener.calls, [self.robots, URL, URL+"-new"])
+                self.cache = RobotsPolicyCache()
+                self.fetch(URL+"-next-scan", opener)
                 self.assertEqual(opener.calls.count(self.robots), 2)
+
+    def test_temporary_error_retried_until_valid_policy_obtained(self):
+        class TemporarilyUnavailable(FakeOpener):
+            def open(self, request, timeout=None):
+                if request.full_url.endswith("robots.txt") and self.calls.count(request.full_url)<2:
+                    self.calls.append(request.full_url)
+                    raise HTTPError(request.full_url, 503, "temporary", {}, None)
+                return super().open(request, timeout)
+        opener = TemporarilyUnavailable()
+        for i in range(5): self.fetch(URL+str(i), opener)
+        self.assertEqual(opener.calls.count(self.robots),3)
+        self.assertEqual(self.cache.reused,2)
+
+    def test_valid_empty_and_sitemap_only_files_cached(self):
+        for body in (b"", b"# no restrictions", b"Sitemap: https://example.test/sitemap.xml"):
+            with self.subTest(body=body):
+                self.cache = RobotsPolicyCache()
+                opener = FakeOpener(robots=body)
+                self.fetch(URL, opener)
+                self.fetch(URL+"-new", opener)
+                self.assertEqual(opener.calls.count(self.robots),1)
+
+    def test_first_disallowed_target_switches_to_per_page_checks(self):
+        opener = FakeOpener(robots=b"User-agent: *\nDisallow: /private/")
+        with self.assertRaises(AccessDenied):
+            self.fetch(SOURCE+"private/blocked", opener)
+        self.fetch(URL, opener)
+        with self.assertRaises(AccessDenied):
+            self.fetch(SOURCE+"private/another", opener)
+        self.assertEqual(opener.calls, [self.robots, self.robots, URL, self.robots])
 
     def test_new_source_and_new_scan_have_separate_cache(self):
         opener = FakeOpener()
@@ -111,6 +150,18 @@ class RobotsPolicyReuseTests(unittest.TestCase):
             self.fetch(URL+"new", opener)
         self.assertEqual(opener.calls, [self.robots, URL, URL+"new"])
 
+    def test_serial_acquisition_policy_helper_is_scoped_to_one_run(self):
+        from opera_atlas.controlled_fetch import scoped_robots_fetcher
+        opener=FakeOpener()
+        with patch("opera_atlas.controlled_fetch.build_opener",return_value=opener):
+            scoped=scoped_robots_fetcher()
+            for u in (URL,URL+"-new"):
+                scoped(self.db,source_id=1,url=u,network_enabled=True)
+            scoped_robots_fetcher()(self.db,source_id=1,url=URL+"-next-scan",network_enabled=True)
+        self.assertEqual(opener.calls,[self.robots,URL,URL+"-new",self.robots,URL+"-next-scan"])
+        custom=lambda *a,**kw:None
+        self.assertIs(scoped_robots_fetcher(custom),custom)
+
     def test_santa_cecilia_scans_all_new_detail_pages_and_records_reuse(self):
         import json
         from scripts.discover_season_indexes import CONFIG, scan
@@ -137,15 +188,32 @@ class RobotsPolicyReuseTests(unittest.TestCase):
                 if target == ORIGIN+"robots.txt":
                     return Response(b"User-agent: *\nAllow: /\n", content_type="text/plain")
                 return Response(html[target].encode())
-        opener = Pages()
         config = json.loads(CONFIG.read_text())
-        with patch("opera_atlas.controlled_fetch.build_opener", return_value=opener):
-            candidates, status = scan(config, {"schema_version":1,"candidates":[]},
-                network_enabled=True, check_next_season=False, source_keys={KEY},
-                measure_duration=True)
-        self.assertEqual(status[0]["status"],"success")
-        self.assertEqual(status[0]["robots_policy_reuses"],len(html)-1)
-        self.assertEqual(opener.calls.count(ORIGIN+"robots.txt"),1)
-        self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html))
-        self.assertIn(new_url,{row["official_url"] for row in candidates["candidates"]})
-        self.assertTrue(set(others).isdisjoint({row["official_url"] for row in candidates["candidates"]}))
+        for denied in (False,True):
+            with self.subTest(denied=denied):
+                class PolicyPages(Pages):
+                    def open(self, request, timeout=None):
+                        if denied and request.full_url == ORIGIN+"robots.txt":
+                            self.calls.append(request.full_url)
+                            return Response(b"User-agent: *\nDisallow: /concerto/sinfonico-0/\n",
+                                            content_type="text/plain")
+                        return super().open(request,timeout)
+                opener=PolicyPages()
+                with patch("opera_atlas.controlled_fetch.build_opener", return_value=opener):
+                    candidates, status = scan(config, {"schema_version":1,"candidates":[]},
+                        network_enabled=True, check_next_season=False, source_keys={KEY},
+                        measure_duration=True)
+                if denied:
+                    self.assertEqual(status[0]["status"],"partial_pagination")
+                    self.assertEqual(status[0]["diagnostic"],"partial_page_access_denied")
+                    self.assertEqual(status[0]["independent_pages_denied"],1)
+                    self.assertNotIn(others[0],opener.calls)
+                    self.assertGreater(opener.calls.count(ORIGIN+"robots.txt"),1)
+                    self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html)-{others[0]})
+                else:
+                    self.assertEqual(status[0]["status"],"success")
+                    self.assertEqual(status[0]["robots_policy_reuses"],len(html)-1)
+                    self.assertEqual(opener.calls.count(ORIGIN+"robots.txt"),1)
+                    self.assertEqual(set(opener.calls)-{ORIGIN+"robots.txt"},set(html))
+                self.assertIn(new_url,{row["official_url"] for row in candidates["candidates"]})
+                self.assertTrue(set(others).isdisjoint({row["official_url"] for row in candidates["candidates"]}))

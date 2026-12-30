@@ -318,6 +318,8 @@ def classify_index_scan(check: dict) -> str:
         return "future_programme_not_verified"
     if diagnostic in ("official_anti_bot_challenge", "access_denied_or_robots_disallowed"):
         return "access_blocked"
+    if diagnostic == "partial_page_access_denied":
+        return "partial_access_blocked"
     if diagnostic == "official_http_access_denied":
         return "access_blocked"
     if diagnostic == "official_http_rate_limited":
@@ -381,10 +383,15 @@ def scan_attention(index: dict, index_health: dict, *, candidates: dict | None =
             "scan_classification": category,
             "status": record.get("status", "not_checked"),
             "diagnostic": record.get("diagnostic"),
+            **({"independent_pages_denied":record.get("independent_pages_denied",0),
+                "independent_pages_checked":record.get("independent_pages_checked",0)}
+               if record.get("diagnostic")=="partial_page_access_denied" else {}),
             "programme_state": record.get("programme_state"),
             "observed_season_year": record.get("observed_season_year"),
             "official_programme_url": record.get("official_programme_url"),
             "http_status": record.get("http_status"),
+            **({"validation_stage":record["validation_stage"]} if record.get("validation_stage") else {}),
+            **({"failure_category":record["failure_category"]} if record.get("failure_category") else {}),
             "reason": record.get("reason"),
             "last_attempt_at": record.get("last_attempt_at"),
             "last_success_at": record.get("last_success_at"),
@@ -453,7 +460,13 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
                                        and check.get("status") == "success"),
                 "failure_reason": (check.get("diagnostic") or check.get("reason")
                                    if check.get("status") not in (None, "success") else None),
+                **({"partial_access":True,
+                    "independent_pages_denied":check.get("independent_pages_denied",0)}
+                   if check.get("status")=="partial_pagination" and
+                      check.get("diagnostic")=="partial_page_access_denied" else {}),
                 "http_status": check.get("http_status"),
+                **({"validation_stage":check["validation_stage"]} if check.get("validation_stage") else {}),
+                **({"failure_category":check["failure_category"]} if check.get("failure_category") else {}),
                 "programme_state": check.get("programme_state"),
                 "observed_season_year": check.get("observed_season_year"),
                 "official_programme_url": check.get("official_programme_url"),
@@ -484,7 +497,9 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         sources = assignments[key]
         successful = [s for s in sources if s["configured"] and s["recent_success"]]
         approved = [s for s in sources if s["configured"]]
-        if successful:
+        partial = [s for s in approved if s.get("partial_access")]
+        accessible = bool(successful or partial)
+        if accessible:
             status = "operational"
         elif approved:
             status = "configured_not_operational"
@@ -494,7 +509,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         # a persistent failure remains visible even alongside fresh failures.
         transient=any(s.get("failure_state")=="transient" for s in approved)
         persistent=any(s.get("failure_state")=="persistent" for s in approved)
-        alert=bool(not successful and persistent)
+        alert=bool(not accessible and persistent)
         # Programme availability is orthogonal to technical source health.
         # Only a successfully validated index may mark an empty programme
         # as technically operational. An old guessed 404 is not a success.
@@ -507,7 +522,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         rows.append({
             "venue_id": venue["id"],
             "requires_technical_attention":alert,
-            "outage_state":("none" if successful else "persistent" if alert else
+            "outage_state":("none" if accessible else "persistent" if alert else
                             "transient" if transient else "not_verified"),
             "venue": venue["name"],
             "city": venue["city"],
@@ -516,7 +531,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
             "programme_state": programme_state,
             "configured_connectors": len(approved),
             "recent_successful_connectors": len(successful),
-            "source_attention": ("none" if successful else
+            "source_attention": ("partial_access" if partial else "none" if successful else
                                  "awaiting_official_programme" if approved and all(
                                      s["failure_reason"] == "future_official_programme_unverified"
                                      for s in approved) else
@@ -532,7 +547,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         "schema_version": 1,
         "reviewed_on": directory.get("reviewed_on"),
         "scope": "structured_venue_directory",
-        "definition": "Operational means a successful approved scan, or a source-specific corroborated acquisition whose exact performances are already published and verified; this does not mean a blocked official site became accessible or an exhaustive future season.",
+        "definition": "Operational means a successful approved scan, an explicitly partial scan of independently accessible pages, or a source-specific corroborated acquisition whose exact performances are already published and verified; partial access does not imply full site or future season coverage.",
         "total_venues": len(rows),
         "operational": counts["operational"],
         "configured_not_operational": counts["configured_not_operational"],
@@ -548,6 +563,7 @@ def build(directory: dict, daily: dict, daily_health: dict, index: dict,
         "failure_grace_hours": GRACE_HOURS,
         "venues_with_persistent_failures": sum(r["requires_technical_attention"] for r in rows),
         "venues_with_transient_failures": sum(r["outage_state"]=="transient" for r in rows),
+        "venues_with_partial_access": sum(r["source_attention"]=="partial_access" for r in rows),
         "index_scan_attention": scan_attention(index, index_health, candidates=candidates),
         "venues": rows,
     }

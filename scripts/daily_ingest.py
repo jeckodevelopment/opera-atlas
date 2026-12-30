@@ -162,6 +162,8 @@ def scan_approved(
     today: date | None = None, programs: dict | None = None,
 ) -> tuple[dict, dict, list[dict], int]:
     """Return updated copies; errors and anomalies preserve previous facts."""
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     current = today or date.today()
     updated_facts = copy.deepcopy(facts)
     updated_registry = copy.deepcopy(registry)

@@ -22,6 +22,8 @@ EXPECTED = {
 
 
 def verify(fetcher=fetch_official_html) -> dict:
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     registry = json.loads((ROOT / "data/identity-registry.json").read_text(encoding="utf-8"))
     db = connect()
     try:

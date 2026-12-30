@@ -175,6 +175,8 @@ def integrate(case:dict,pages:dict[str,str],existing:dict,details:dict,now:str):
 
 def acquire(case:dict,*,fetcher=fetch_official_html):
     """Fetch each preapproved issuer and publisher page with robots gates."""
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     validate_case(case)
     urls=[case["issuer_repertoire_url"],
           *(r["url"] for r in case["publisher_events"]),
@@ -204,9 +206,11 @@ def main():
     details=json.loads(DETAIL_EVIDENCE.read_text(encoding="utf-8"))
     statuses=[]
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher()
     for case in doc["cases"]:
         try:
-            pages=acquire(case)
+            pages=acquire(case,fetcher=fetcher)
             candidates,details,status=integrate(case,pages,candidates,details,now)
         except (ValueError,AccessDenied,FetchUnavailable) as exc:
             # No source HTML or external exception body in operational feed.

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 
-from opera_atlas.controlled_fetch import FetchUnavailable, RobotsPolicyCache, fetch_official_html
+from opera_atlas.controlled_fetch import AccessDenied, FetchUnavailable, RobotsPolicyCache, fetch_official_html
 
 
 class ScanFetch:
@@ -65,3 +65,21 @@ class ScanFetch:
             raise
         self._remember(key, result, result.byte_count)
         return result
+
+
+def independent_pages(urls, fetch, counts):
+    """Continue independently discovered pages after explicit robots denial.
+
+    No alternative URL is fabricated for the denied page. Other known URLs
+    are checked separately; coverage is reported as partial by the caller.
+    """
+    for url in urls:
+        try:
+            page = fetch(url)
+        except AccessDenied as exc:
+            if str(exc) != "robots.txt denies access":
+                raise
+            counts["denied"] += 1
+            continue
+        counts["checked"] += 1
+        yield url, page

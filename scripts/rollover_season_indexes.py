@@ -234,6 +234,8 @@ def next_index(source:dict,*,today:date,allow_early:bool=False)->str|None:
 
 def roll(config:dict,*,today:date,network_enabled:bool=False,
          fetcher=fetch_official_html)->tuple[dict,list[dict]]:
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     entries=validate_config(config)
     updated=json.loads(json.dumps(config))
     statuses=[]

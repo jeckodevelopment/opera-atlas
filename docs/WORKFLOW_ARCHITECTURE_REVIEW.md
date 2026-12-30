@@ -255,11 +255,19 @@ di errore, purché il runner sia ancora disponibile.
 
 ## Riduzione delle richieste alle pagine di policy
 
-La scansione degli indici può riutilizzare, per non più di 120 secondi e
-soltanto nello stesso ciclo, una regola robots.txt valida già ottenuta per
-la medesima fonte e origine approvata. Il tempo è ridotto se l'HTTP impone
-una scadenza più breve. Non si conservano risposte mancanti, non valide,
-non memorizzabili o troppo grandi, e ogni nuova URL viene verificata
+La scansione degli indici legge robots.txt una sola volta per ciascuna
+fonte e origine approvata nell'intero ciclo se la policy permette gli
+accessi, conservando solo la regola interpretata (non il corpo HTTP). Anche l'assenza certa (HTTP 404/410)
+viene conservata per quel ciclo e la scansione prosegue senza divieti
+espliciti. Un errore temporaneo, risposta incompleta o non interpretabile
+non viene conservato: alla richiesta successiva il controllo riprova
+fino alla prima lettura valida o assenza certa. Una nuova scansione
+riparte sempre con osservazioni nuove. Se una regola nega una pagina,
+quella destinazione viene esclusa senza tentativi di aggiramento e per
+le altre pagine della stessa fonte si effettua una nuova lettura robots
+per pagina fino a fine ciclo. Liste di dettagli indipendenti continuano
+dopo il divieto; la copertura parziale è esplicita, senza cancellare
+le osservazioni già valide. Ogni URL viene verificata
 separatamente contro la regola e il perimetro di accesso; nessun controllo
 di autorizzazione, redirect, limitazione HTTP o contenuto è rimosso.
 
@@ -269,4 +277,7 @@ Cecilia, 13 dettagli (12 non opere e un'opera sconosciuta) sono stati
 tutti letti insieme alle due pagine indice: 1 sola lettura robots invece
 di 15, risultato editoriale invariato. Il riepilogo del job misura
 separatamente i riusi delle pagine identiche e quelli delle regole robots.
-Il risparmio di tempo reale sarà verificato sul prossimo ciclo.
+Il risparmio di tempo reale sarà verificato sul prossimo ciclo. Lo stesso
+contesto di policy viene usato anche dagli acquisitori seriali di dettagli,
+fonti giornaliere, rollover, calendari supplementari e metadati delle
+immagini, senza condivisione fra esecuzioni o modifica dei parser.

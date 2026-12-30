@@ -18,6 +18,8 @@ SUPPORTED={"scala","arena"}
 
 
 def evaluate(config: dict, facts: dict, *, fetcher=fetch_official_html) -> dict:
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     sources=[s for s in validate_source_config(config) if s["adapter"] in SUPPORTED]
     if not sources:
         raise ValueError("No explicitly inventoried sources for probe")

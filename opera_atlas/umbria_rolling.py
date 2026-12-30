@@ -211,7 +211,12 @@ def scan_rolling(season_html, *, key, today, fetch, registry):
     """Successful verified scan with zero forthcoming slots is not a failure."""
     published_year = season_page_year(season_html)
     urls = search_announcements(fetch(SEARCH), published_year)
-    pages = [(url, fetch(url)) for url in urls]
+    from opera_atlas.index_fetch_reuse import independent_pages
+    counts={"checked":0,"denied":0}
+    pages=list(independent_pages(urls,fetch,counts))
+    if not pages:
+        from opera_atlas.controlled_fetch import AccessDenied
+        raise AccessDenied("robots.txt denies access")
     editions = [(announcement(doc, url)[0], url, doc) for url, doc in pages]
     latest = max(x[0] for x in editions)
     if latest < published_year:
@@ -228,6 +233,11 @@ def scan_rolling(season_html, *, key, today, fetch, registry):
     future = [row for row in rows if row["date"] >= today.isoformat()]
     # If the source names the venue and dates but could not parse them,
     # the parser raises rather than declaring the season empty.
-    return ([url] if future else []), {"programme_state": "announced" if future else "awaiting_official_programme",
-                                     "observed_season_year": latest,
-                                     "official_programme_url": url}
+    health={"programme_state":"announced" if future else "awaiting_official_programme",
+            "observed_season_year":latest,"official_programme_url":url}
+    if counts["denied"]:
+        health.update({"pagination_complete":False,"diagnostic":"partial_page_access_denied",
+                       "independent_pages_denied":counts["denied"],
+                       "independent_pages_checked":counts["checked"]})
+        if not future: health.pop("programme_state")
+    return ([url] if future else []),health

@@ -298,6 +298,8 @@ def combine_independent_productions(candidates:dict,evidence:dict,observations:l
 
 def scan(*,today:date,fetcher=fetch_official_html,network_enabled:bool=False,
          horizon:int=13):
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     config=json.loads(CONFIG.read_text(encoding="utf-8"))
     source=next(x for x in validate_config(config) if x["key"]==SOURCE)
     if source["access_status"]!="approved":

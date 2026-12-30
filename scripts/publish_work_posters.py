@@ -238,6 +238,8 @@ def canonical_sources()->list[dict]:
 
 def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
             today:date|None=None,max_pages:int=MAX_PAGES)->dict:
+    from opera_atlas.controlled_fetch import scoped_robots_fetcher
+    fetcher=scoped_robots_fetcher(fetcher)
     if not 0<=max_pages<=MAX_PAGES:raise ValueError("invalid poster fetch limit")
     current=json.loads(EVIDENCE.read_text(encoding="utf-8")) if EVIDENCE.exists() else {
         "schema_version":1,"posters":{},"checks":{}}

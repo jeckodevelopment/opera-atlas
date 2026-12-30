@@ -106,11 +106,14 @@ def health_section(lines, title, before, now):
     reused_robots = sum(row.get("robots_policy_reuses", 0) for row in observed)
     reused_pages = sum(row.get("shared_fetch_reuses", 0) for row in observed)
     if reused_robots or reused_pages:
-        lines.append(f"**Richieste evitate nel ciclo:** pagine {reused_pages} · regole robots valide {reused_robots}")
+        lines.append(f"**Richieste evitate nel ciclo:** pagine {reused_pages} · robots già verificati/assenti {reused_robots}")
     if issues:
         lines.extend(["", "| Fonte | Esito / motivo | Durata |", "|---|---|---:|"])
         for row in sorted(issues, key=lambda x: x["key"]):
-            reason = row.get("diagnostic") or row.get("failure_category") or row.get("reason") or row.get("outcome") or row.get("status")
+            reason = row.get("diagnostic") or row.get("outcome") or row.get("status")
+            detail = row.get("failure_category") or row.get("validation_stage") or row.get("reason")
+            if detail and detail!=reason:
+                reason = f"{reason} · {detail}"
             if row.get("http_status"):
                 reason = f"{reason} (HTTP {row['http_status']})"
             ms = row.get("duration_ms")

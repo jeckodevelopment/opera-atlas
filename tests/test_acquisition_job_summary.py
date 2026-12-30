@@ -50,7 +50,7 @@ class AcquisitionJobSummaryTests(unittest.TestCase):
         rows[0]["shared_fetch_reuses"]=2
         rows[0]["robots_policy_reuses"]=8
         rows[2]["robots_policy_reuses"]=1
-        self.assertIn("pagine 2 · regole robots valide 9",self.render())
+        self.assertIn("pagine 2 · robots già verificati/assenti 9",self.render())
 
     def test_delta_is_not_a_fixed_catalogue_count_or_publication_claim(self):
         text=self.render()
