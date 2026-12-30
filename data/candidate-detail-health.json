@@ -1,20 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T17:16:31+00:00",
+  "checked_at": "2026-12-30T21:30:35+00:00",
   "scope": "national",
-  "attempted": 12,
+  "attempted": 19,
   "outcomes": [
     {
-      "candidate_id": "oa-index-184a48b4ea214ab1f282",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:incomplete official Carlo Felice date/time evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:incomplete official Carlo Felice date/time evidence",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
+      "candidate_id": "oa-index-4d03153752943aafb1ca",
+      "outcome": "facts_found",
+      "rows": 2
     },
     {
       "candidate_id": "oa-index-a4b540e642931fc5c877",
@@ -26,16 +19,14 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-92caffee2ed0e8443a44",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no unique primary composer credit at Fenice",
-        "authority_work:no_evidence",
-        "official_composer_credit:no unique primary composer credit at Fenice",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
+      "candidate_id": "oa-index-02b901aded171e949479",
+      "outcome": "facts_found",
+      "rows": 5
+    },
+    {
+      "candidate_id": "oa-index-e918b56b6ef46a0f63eb",
+      "outcome": "facts_found",
+      "rows": 5
     },
     {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
@@ -48,6 +39,11 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-82ad9aacab418844e19f",
+      "outcome": "facts_found",
+      "rows": 6
     },
     {
       "candidate_id": "oa-index-ab2ee5eb33efeaeec5c8",
@@ -69,6 +65,33 @@
         "canonical_work:no_evidence",
         "authority_work:no_evidence",
         "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-e27b81cb5af250368eae",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-311fd75fcbaa46eef2e6",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-ca11627fd30a21690968",
+      "outcome": "facts_found",
+      "rows": 6
+    },
+    {
+      "candidate_id": "oa-index-7561573c6158f178e10c",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:Trieste production must have exactly one heading",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -144,6 +167,19 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no unique primary composer credit at Fenice",
+        "authority_work:no_evidence",
+        "official_composer_credit:no unique primary composer credit at Fenice",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
-  ]
+  ],
+  "reused_in_run": 0
 }

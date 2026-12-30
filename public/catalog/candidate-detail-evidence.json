@@ -226,6 +226,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-02b901aded171e949479",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/hansel-und-gretel/",
+      "content_sha256": "c1c38457d7f93220dfd58c4814e3dfa81e7eb0be600061c885ce77e53760fb2e",
+      "checked_at": "2026-12-30T21:29:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "date": "2027-02-19",
+          "starts_at": "2027-02-19T19:00:00+01:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T15:30:00+01:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "date": "2027-02-23",
+          "starts_at": "2027-02-23T19:00:00+01:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "date": "2027-02-25",
+          "starts_at": "2027-02-25T19:00:00+01:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Hänsel und Gretel",
+          "composer": "Engelbert Humperdinck",
+          "date": "2027-02-27",
+          "starts_at": "2027-02-27T15:30:00+01:00",
+          "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-02ebca40960e0479d817",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
@@ -3473,6 +3518,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-311fd75fcbaa46eef2e6",
+      "source_key": "reggio-valli-opera-2026-27",
+      "source_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/",
+      "content_sha256": "37e328bf08f98e41b13e59621fec95787ea332a825edc64ff90adc936b696f1f",
+      "checked_at": "2026-12-30T21:30:10+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-01",
+          "starts_at": "2027-04-01T20:00:00+02:00",
+          "venue": "Teatro Valli"
+        },
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-03",
+          "starts_at": "2027-04-03T18:00:00+02:00",
+          "venue": "Teatro Valli"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-31338738f49b4239249c",
       "source_key": "rovigo-sociale-opera-2026-27",
       "source_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone",
@@ -4859,6 +4928,37 @@
           "starts_at": "2027-10-31T15:30:00+01:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-4d03153752943aafb1ca",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/la-straniera-2027/",
+      "content_sha256": "100fc267666d01d955d6a6b966a4c54ccd5b6122074e0d069923c004fe078418",
+      "checked_at": "2026-12-30T21:29:38+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La straniera",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Auditorium Manzoni",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00"
+        },
+        {
+          "event_title": "La straniera",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Auditorium Manzoni",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T16:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-La-straniera_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/la-straniera-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La straniera",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-4d1f34e8ade7fc6e36ea",
@@ -8302,6 +8402,58 @@
           "date": "2027-09-11",
           "starts_at": "2027-09-11T21:00:00+02:00",
           "venue": "Arena di Verona"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-82ad9aacab418844e19f",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/aida-6/",
+      "content_sha256": "39b3a65986bce3e08159cada82406b6967bedbf25f3c7a138f71e1cf1b4f0eb1",
+      "checked_at": "2026-12-30T21:29:57+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-12",
+          "starts_at": "2026-07-12T21:00:00+02:00",
+          "venue": "Circo Massimo"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-15",
+          "starts_at": "2026-07-15T21:00:00+02:00",
+          "venue": "Circo Massimo"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-18",
+          "starts_at": "2026-07-18T21:00:00+02:00",
+          "venue": "Circo Massimo"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-22",
+          "starts_at": "2026-07-22T21:00:00+02:00",
+          "venue": "Circo Massimo"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-26",
+          "starts_at": "2026-07-26T21:00:00+02:00",
+          "venue": "Circo Massimo"
+        },
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-07-28",
+          "starts_at": "2026-07-28T21:00:00+02:00",
+          "venue": "Circo Massimo"
         }
       ]
     },
@@ -12296,6 +12448,58 @@
       }
     },
     {
+      "candidate_id": "oa-index-ca11627fd30a21690968",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/leonora.html",
+      "content_sha256": "4ba4ac46ddccb981f728b1c0d6a2790cebf80c3d252a220956d2d10c76d9828c",
+      "checked_at": "2026-12-30T21:30:12+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-11",
+          "starts_at": "2027-09-11T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-13",
+          "starts_at": "2027-09-13T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-15",
+          "starts_at": "2027-09-15T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-18",
+          "starts_at": "2027-09-18T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-23",
+          "starts_at": "2027-09-23T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Leonora",
+          "composer": "Ferdinando Paër",
+          "date": "2027-09-26",
+          "starts_at": "2027-09-26T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
@@ -14399,6 +14603,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e27b81cb5af250368eae",
+      "source_key": "piacenza-opera-2026-27",
+      "source_url": "https://teatripiacenza.it/event/la-cenerentola-2/",
+      "content_sha256": "7fdd5c9df1d4db186d94245e5150631d85effc6a6bb2b44d6926e86a05a846a0",
+      "checked_at": "2026-12-30T21:30:06+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "date": "2027-02-12",
+          "starts_at": "2027-02-12T20:00:00+01:00",
+          "venue": "Teatro Municipale"
+        },
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "date": "2027-02-14",
+          "starts_at": "2027-02-14T15:30:00+01:00",
+          "venue": "Teatro Municipale"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e2e3cbbcdcf3ba1e8752",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/anna-bolena",
@@ -14962,6 +15190,51 @@
           "venue": "Teatro Goldoni",
           "date": "2026-11-06",
           "starts_at": "2026-11-06T20:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-e918b56b6ef46a0f63eb",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/falstaff/",
+      "content_sha256": "e6391076031ca5772496b6c3c0b5506dbdd80a67603106bbf09cb8d65fbec730",
+      "checked_at": "2026-12-30T21:29:47+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-12-15",
+          "starts_at": "2027-12-15T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-12-16",
+          "starts_at": "2027-12-16T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-12-17",
+          "starts_at": "2027-12-17T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-12-18",
+          "starts_at": "2027-12-18T19:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-12-19",
+          "starts_at": "2027-12-19T17:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
         }
       ]
     },
