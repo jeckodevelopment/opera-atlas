@@ -151,8 +151,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/norma-2027",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T06:42:40+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T14:25:09+00:00"
     },
     {
       "id": "oa-index-05e3307781f3a1f0668e",
@@ -1572,8 +1572,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T06:42:40+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T14:25:09+00:00"
     },
     {
       "id": "oa-index-3b3b5b3ad369a6f177db",
@@ -2976,6 +2976,17 @@
       "last_seen": "2026-11-27T21:08:59+00:00"
     },
     {
+      "id": "oa-index-7b5fe61f095a2358b06f",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T14:25:09+00:00",
+      "last_seen": "2026-12-30T14:25:09+00:00",
+      "reobserves": "oa-index-feadef19a246de079ccb",
+      "observation_index_url": "https://www.maggiofiorentino.com/calendario/2027/02/opera",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-7b6b273b4dfbfb8e9909",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
@@ -3031,8 +3042,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T06:42:40+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T14:25:09+00:00"
     },
     {
       "id": "oa-index-7e5baa44e3614122d099",
@@ -5497,8 +5508,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "first_seen": "2026-11-21T16:41:56+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T06:42:40+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T14:25:09+00:00"
     },
     {
       "id": "oa-index-dd7baa45131b35e450b1",

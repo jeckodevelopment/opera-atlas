@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:49:06+00:00",
+  "checked_at": "2026-12-30T14:25:09+00:00",
   "sources": [
     {
       "url": "https://www.maggiofiorentino.com/calendario/2026/12/opera",
@@ -68,7 +68,7 @@
       "known_recite": 5
     }
   ],
-  "observed_recite": 23,
+  "observed_recite": 10,
   "parsed_recite": 43,
   "production_conflicts": [
     {
@@ -87,7 +87,22 @@
       "reason": "conflicting_source_timing"
     },
     {
+      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/elektra",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
       "official_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
       "status": "review_required",
       "reason": "conflicting_source_timing"
     },
