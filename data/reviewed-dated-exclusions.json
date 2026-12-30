@@ -18,6 +18,29 @@
         "https://liricaoggi.wordpress.com/author/liricaoggi/"
       ],
       "note": "The theatre's ticket grid still lists all four original dates. Contemporary reporting and independent eyewitness accounts of the 25 and 27 November events establish that the integral opera was cancelled and replaced by a selection of excerpts; the rehearsal on 18 November is not a public performance. The exclusion concerns these slots only, not the work or reused URL."
+    },
+    {
+      "source_key": "mantova-sociale-rolling-opera",
+      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Mantova",
+      "venue": "Teatro Sociale di Mantova",
+      "source_venue": "Teatro Sociale",
+      "slots": [
+        [
+          "2026-12-20",
+          "17:30"
+        ]
+      ],
+      "reason": "official_postponement",
+      "reviewed_on": "2026-12-30",
+      "evidence_urls": [
+        "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx",
+        "https://www.teatrosocialemantova.it/it-it/spettacoli.aspx?month=12&year=2026",
+        "https://www.mantovateatro.it/events/la-traviata-data-riprogrammata/"
+      ],
+      "note": "The December page explicitly says the event was postponed. The organizer confirms 6 February 2027 at 20:00 replaces 20 December 2026; existing tickets remain valid. Retire only the superseded December slot; the already published February performance is unchanged."
     }
   ]
 }

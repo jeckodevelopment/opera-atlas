@@ -43,7 +43,7 @@ class CandidateSeasonBoundaries(unittest.TestCase):
         resolved=verified_venue("mantova-sociale-rolling-opera",rows,registry)
         self.assertIsNotNone(resolved)
         self.assertEqual(resolved[0],"Mantova")
-        self.assertEqual(resolved[1],"Teatro Sociale")
+        self.assertEqual(resolved[1],"Teatro Sociale di Mantova")
         # The venue may still be directory-only; if present in the registry,
         # it must be the existing official identity rather than a duplicate.
         matching=[v for v in registry["venues"].values()

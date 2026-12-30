@@ -33,7 +33,7 @@ def excludes_fact(item,fact):
             if (item.get("source_key")==row["source_key"] and item.get("source_url")==row["source_url"]
                 and normalized(fact["event_title"])==normalized(row["title"])
                 and normalized(fact["composer"])==normalized(row["composer"])
-                and fact["venue"]==row["venue"] and slot in row["slots"]):
+                and fact["venue"] in (row["venue"],row.get("source_venue",row["venue"])) and slot in row["slots"]):
                 return True
     except (KeyError,TypeError,ValueError,AttributeError):
         return False
@@ -88,6 +88,6 @@ def main():
     if count:
         _write_atomic(MANIFEST,new)
         _write_atomic(REGISTRY,ids)
-    print(json.dumps({"reviewed_non_integral_recite_retired":count}))
+    print(json.dumps({"reviewed_recite_retired":count}))
 
 if __name__=="__main__":main()

@@ -39,3 +39,47 @@ class ReviewExclusionTests(unittest.TestCase):
         self.assertEqual(len(ids["retired_performances"]),4)
         self.assertEqual(ids["stagings"]["fixture"],stage)
         self.assertEqual(retire(after,ids),(after,ids,0))
+
+    def test_mantova_postponement_preserves_replacement(self):
+        row=next(x for x in decisions() if x["reason"]=="official_postponement")
+        item={"source_key":row["source_key"],"source_url":row["source_url"]}
+        old={"event_title":row["title"],"composer":row["composer"],
+             "venue":row["source_venue"],"date":"2026-12-20",
+             "starts_at":"2026-12-20T17:30:00+01:00"}
+        new={**old,"date":"2027-02-06","starts_at":"2027-02-06T20:00:00+01:00"}
+        self.assertTrue(excludes_fact(item,old))
+        self.assertFalse(excludes_fact(item,new))
+        from scripts.build_verified_catalog import MANIFEST
+        from scripts.publish_catalog_v2 import REGISTRY
+        import json
+        facts=json.loads(MANIFEST.read_text())
+        registry=json.loads(REGISTRY.read_text())
+        after,ids,_=retire(facts,registry)
+        self.assertNotIn("historical-2026-mantova-la-traviata",ids["stagings"])
+        self.assertEqual(ids["retired_performances"]["oa-r-001308"]["reason"],"official_postponement")
+        self.assertEqual(ids["stagings"]["auto-mantova-traviata-2027"]["id"],"oa-s-000448")
+        self.assertEqual(ids["performances"]["auto-mantova-traviata-2027|2027-02-06"]["id"],"oa-r-001629")
+        self.assertEqual(retire(after,ids),(after,ids,0))
+
+    def test_mantova_two_official_pages_do_not_duplicate_replacement(self):
+        import json
+        from datetime import date
+        from scripts.build_verified_catalog import MANIFEST
+        from scripts.publish_catalog_v2 import REGISTRY,assemble
+        from scripts.auto_catalogue import SOURCE_ALLOWLIST,promote
+        from opera_atlas.mantova_sociale_opera import matches_published_slots
+        load=lambda p:json.loads(p.read_text())
+        original,ids,_=retire(load(MANIFEST),load(REGISTRY))
+        url="https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
+        key="mantova-sociale-rolling-opera"
+        observation={"candidate_id":"case","source_key":key,"source_url":url,
+                     "status":"needs_editorial_review","event_facts":[{"event_title":"La traviata",
+                     "composer":"Giuseppe Verdi","venue":"Teatro Sociale","date":"2027-02-06",
+                     "starts_at":"2027-02-06T20:00:00+01:00"}]}
+        candidate={"id":"case","source_key":key,"official_url":url,"status":"needs_review"}
+        self.assertTrue(matches_published_slots(observation,original))
+        a,b,c,report=promote(original,ids,{"evidence":[observation]},{"candidates":[candidate]},
+                            load(SOURCE_ALLOWLIST)["urls"],today=date(2026,12,30))
+        self.assertEqual((report["new_recite"],report["new_stagings"]),(0,0),report)
+        self.assertEqual(b["performances"],ids["performances"])
+        assemble(a,b,approved_extra=set(c))
