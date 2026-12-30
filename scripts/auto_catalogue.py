@@ -924,6 +924,18 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
         dates = {day: hour for day, hour in dates.items() if covered[day] is None}
         if not dates:
             continue
+        # Identical local slots for the same work and first-party URL,
+        # in different venues of the same city, signal an attribution
+        # conflict. Do not publish a second physical performance.
+        other_venues=[x for x in next_facts["productions"]
+                     if x["municipality"]==city and x["venue"]!=venue
+                     and x["source_url"]==url
+                     and normalized(x["title"]).replace("’","'")==title_credit
+                     and normalized(x["composer"])==composer
+                     and any(d in dates and (h is None or dates[d]==h) for d,h in x["dates"])]
+        if other_venues:
+            issues.append({"candidate_id":cid,"reason":"official_recital_venue_conflict"})
+            continue
         # Production URL is an exact identity. A second staging of the same
         # opera at one theatre must not silently share an ambiguous route.
         colliding=[x for x in next_facts["productions"]

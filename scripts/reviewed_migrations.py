@@ -11,6 +11,7 @@ import argparse
 from scripts import (
     repair_livorno_mascagni_staging,
     repair_petruzzelli_mixed_program,
+    reconcile_fenice_malibran,
     apply_rovigo_additional_reviewed,
     apply_rovigo_public_reviewed,
 )
@@ -18,7 +19,7 @@ from scripts import (
 PHASES = {
     "cached-preflight": (repair_livorno_mascagni_staging.main,),
     "acquisition-review": (apply_rovigo_additional_reviewed.main, apply_rovigo_public_reviewed.main),
-    "canonical-repair": (repair_petruzzelli_mixed_program.main,),
+    "canonical-repair": (repair_petruzzelli_mixed_program.main, reconcile_fenice_malibran.main),
     "cached-review": (apply_rovigo_public_reviewed.main,),
 }
 

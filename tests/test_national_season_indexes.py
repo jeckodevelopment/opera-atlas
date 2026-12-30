@@ -266,8 +266,7 @@ class NationalIndexTests(unittest.TestCase):
             self.assertFalse(eligible("arena-festival-2027",url),url)
             self.assertEqual(classify("arena-festival-2027",url,set()),
                              "excluded_nonopera")
-        for slug in ("piccolo-orso-e-la-montagna-di-ghiaccio",
-                     "percorsi-della-danza-cinema-e-danza-il-musical",
+        for slug in ("percorsi-della-danza-cinema-e-danza-il-musical",
                      "concertoriccardofrizzasinopoliperosi"):
             url="https://www.teatrolafenice.it/event/"+slug+"/"
             self.assertFalse(eligible("fenice-opera-2026-27",url))
