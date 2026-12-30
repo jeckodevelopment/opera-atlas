@@ -2311,6 +2311,7 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
             # sources or commit a partial unverified delta on a parser fault.
             started=time.monotonic()
             previous_reuses=fetcher.reused
+            previous_robots_reuses=fetcher.robots_reused
             local_seen={key:row.copy() for key,row in seen.items()
                         if row["source_key"]==item["key"]}
             local_status=[]
@@ -2355,6 +2356,9 @@ def scan(config:dict,existing:dict,*,fetcher=fetch_official_html,
                 shared=fetcher.reused-previous_reuses
                 if shared:
                     local_status[0]["shared_fetch_reuses"]=shared
+                robots_shared=fetcher.robots_reused-previous_robots_reuses
+                if robots_shared:
+                    local_status[0]["robots_policy_reuses"]=robots_shared
             statuses.extend(local_status)
     finally:
         db.close()

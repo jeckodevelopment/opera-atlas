@@ -9,17 +9,22 @@ from __future__ import annotations
 
 from collections import OrderedDict
 
-from opera_atlas.controlled_fetch import FetchUnavailable
+from opera_atlas.controlled_fetch import FetchUnavailable, RobotsPolicyCache, fetch_official_html
 
 
 class ScanFetch:
     def __init__(self, fetcher, *, max_entries=32, max_bytes=16_000_000):
         self.fetcher = fetcher
+        self.robots_cache = RobotsPolicyCache() if fetcher is fetch_official_html else None
         self.max_entries = max_entries
         self.max_bytes = max_bytes
         self._entries = OrderedDict()
         self._bytes = 0
         self.reused = 0
+
+    @property
+    def robots_reused(self):
+        return self.robots_cache.reused if self.robots_cache is not None else 0
 
     def _remember(self, key, value, size):
         if size > self.max_bytes:
@@ -49,7 +54,8 @@ class ScanFetch:
                 raise FetchUnavailable(message, status_code=status, category=category)
             return result
         try:
-            result = self.fetcher(db, source_id=source_id, url=url, network_enabled=True)
+            opts = {"robots_cache": self.robots_cache} if self.robots_cache is not None else {}
+            result = self.fetcher(db, source_id=source_id, url=url, network_enabled=True, **opts)
         except FetchUnavailable as exc:
             # The controlled fetch has already performed its bounded retry.
             # Do not repeat that exact failed request for a second logical

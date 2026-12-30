@@ -10,6 +10,8 @@ import ssl
 import shutil
 import subprocess
 import sqlite3
+import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
@@ -132,10 +134,63 @@ def _system_tls_fetch(url, limit):
     return result.stdout, metadata[1].lower()
 
 
+class RobotsPolicyCache:
+    """Short-lived valid parsed REP policies; one explicitly scoped scan.
+
+    Never cache an unavailable, oversized, malformed or non-cacheable response.
+    Each destination (including a transport representation) is still checked.
+    """
+    def __init__(self, *, clock=time.monotonic):
+        self._clock = clock
+        self._entries = OrderedDict()
+        self.reused = 0
+
+    def get(self, key):
+        entry = self._entries.pop(key, None)
+        if entry is None or self._clock() >= entry[0]:
+            return None
+        self._entries[key] = entry
+        self.reused += 1
+        return entry[1]
+
+    def remember(self, key, parser, raw, headers):
+        # This optimization must not reinterpret questionable responses as a
+        # reusable policy. Existing per-request parsing remains unchanged.
+        if raw is None or "\ufffd" in raw or "<" in raw or "\x00" in raw:
+            return
+        directives = []
+        for line in raw.splitlines():
+            line = line.split("#", 1)[0].strip()
+            if ":" in line:
+                key_name, value = line.split(":", 1)
+                directives.append((key_name.strip().lower(), value.strip()))
+        if not any(k == "user-agent" and v for k, v in directives):
+            return
+        if not any(k in ("allow", "disallow") for k, _ in directives):
+            return
+        # Honour shorter server cache lifetimes and explicit prohibitions.
+        ttl = 120
+        try:
+            for part in headers.get("Cache-Control", "").lower().split(","):
+                name, _, value = part.strip().partition("=")
+                if name in ("no-cache", "no-store"):
+                    return
+                if name == "max-age":
+                    ttl = min(ttl, int(value.strip('"')))
+            ttl -= max(0, int(headers.get("Age", "0")))
+        except (ValueError, TypeError):
+            return
+        if ttl <= 0:
+            return
+        while len(self._entries) >= 32:
+            self._entries.popitem(last=False)
+        self._entries[key] = (self._clock() + ttl, parser)
+
+
 def fetch_official_html(
     conn: sqlite3.Connection, *,
     source_id: int, url: str, network_enabled: bool = False,
-    opener=None,
+    opener=None, robots_cache: RobotsPolicyCache | None = None,
 ) -> FetchResult:
     """Fetch one explicitly selected official URL, honoring explicit robots disallow.
 
@@ -162,33 +217,40 @@ def fetch_official_html(
     # Atlas policy: only an *explicit applicable* robots.txt Disallow stops
     # acquisition. A missing/unreachable file is not such a directive.
     # Never override a destination's HTTP denial or follow redirects.
-    robots = None
-    try:
-        with client.open(Request(robots_url, headers={"User-Agent": USER_AGENT}),
-                         timeout=TIMEOUT) as response:
-            if response.status == 200:
-                raw_robots = response.read(256_001)
-                if len(raw_robots) <= 256_000:
+    policy_key = (source_id, source["official_url"], robots_url)
+    parser = robots_cache.get(policy_key) if robots_cache is not None else None
+    if parser is None:
+        robots = None
+        cache_headers = None
+        try:
+            with client.open(Request(robots_url, headers={"User-Agent": USER_AGENT}),
+                             timeout=TIMEOUT) as response:
+                if response.status == 200:
+                    raw_robots = response.read(256_001)
+                    if len(raw_robots) <= 256_000:
+                        robots = raw_robots.decode("utf-8", errors="replace")
+                        cache_headers = response.headers
+        except (HTTPError, URLError, OSError, TimeoutError) as exc:
+            if (opener is None and _certificate_failure(exc)
+                    and urlsplit(robots_url).hostname in SYSTEM_TLS_HOSTS):
+                try:
+                    raw_robots, _ = _system_tls_fetch(robots_url, 256_000)
                     robots = raw_robots.decode("utf-8", errors="replace")
-    except (HTTPError, URLError, OSError, TimeoutError) as exc:
-        if (opener is None and _certificate_failure(exc)
-                and urlsplit(robots_url).hostname in SYSTEM_TLS_HOSTS):
-            try:
-                raw_robots, _ = _system_tls_fetch(robots_url, 256_000)
-                robots = raw_robots.decode("utf-8", errors="replace")
-            except FetchUnavailable:
-                pass
-        # An unavailable robots file supplies no explicit Disallow directive.
-    if robots is not None:
-        rules = robots.splitlines()
-        # HTML placeholders and malformed content have no valid directives.
-        # Only actual user-agent groups containing Disallow or Allow are
-        # interpreted as REP rules.
-        if any(line.strip().casefold().startswith("user-agent:") for line in rules):
-            parser = RobotFileParser()
-            parser.parse(rules)
-            if not parser.can_fetch(USER_AGENT, url) or not parser.can_fetch(USER_AGENT, target_url):
-                raise AccessDenied("robots.txt denies access")
+                except FetchUnavailable:
+                    pass
+            # An unavailable robots file supplies no explicit Disallow directive.
+        if robots is not None:
+            rules = robots.splitlines()
+            if any(line.strip().casefold().startswith("user-agent:") for line in rules):
+                parser = RobotFileParser()
+                parser.parse(rules)
+                if not parser.can_fetch(USER_AGENT, url) or not parser.can_fetch(USER_AGENT, target_url):
+                    raise AccessDenied("robots.txt denies access")
+                if robots_cache is not None and cache_headers is not None:
+                    robots_cache.remember(policy_key, parser, robots, cache_headers)
+    if parser is not None and (not parser.can_fetch(USER_AGENT, url)
+                               or not parser.can_fetch(USER_AGENT, target_url)):
+        raise AccessDenied("robots.txt denies access")
     # A transient connection failure or server-side 5xx may be retried once.
     # Do not retry 401/403/429, redirects, robots denial, invalid content or
     # any other policy/validation failure. Each attempt remains time-bounded.

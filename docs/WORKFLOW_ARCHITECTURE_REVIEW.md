@@ -252,3 +252,21 @@ e variazioni del catalogo. Non confondono una candidata con una recita
 pubblicata, una scansione riusata con una nuova scansione, né un checkpoint
 locale con un deploy. Il riepilogo è prodotto senza rete anche in caso
 di errore, purché il runner sia ancora disponibile.
+
+## Riduzione delle richieste alle pagine di policy
+
+La scansione degli indici può riutilizzare, per non più di 120 secondi e
+soltanto nello stesso ciclo, una regola robots.txt valida già ottenuta per
+la medesima fonte e origine approvata. Il tempo è ridotto se l'HTTP impone
+una scadenza più breve. Non si conservano risposte mancanti, non valide,
+non memorizzabili o troppo grandi, e ogni nuova URL viene verificata
+separatamente contro la regola e il perimetro di accesso; nessun controllo
+di autorizzazione, redirect, limitazione HTTP o contenuto è rimosso.
+
+Le pagine di dettaglio nuove continuano a essere lette, anche se il
+titolo/autore non è ancora nel catalogo. Nel collaudo sintetico Santa
+Cecilia, 13 dettagli (12 non opere e un'opera sconosciuta) sono stati
+tutti letti insieme alle due pagine indice: 1 sola lettura robots invece
+di 15, risultato editoriale invariato. Il riepilogo del job misura
+separatamente i riusi delle pagine identiche e quelli delle regole robots.
+Il risparmio di tempo reale sarà verificato sul prossimo ciclo.
