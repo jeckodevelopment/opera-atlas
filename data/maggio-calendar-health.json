@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T22:09:15+00:00",
+  "checked_at": "2026-12-30T00:49:06+00:00",
   "sources": [
     {
       "url": "https://www.maggiofiorentino.com/calendario/2026/12/opera",
@@ -68,9 +68,24 @@
       "known_recite": 5
     }
   ],
-  "observed_recite": 36,
+  "observed_recite": 23,
   "parsed_recite": 43,
   "production_conflicts": [
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/a-midsummer-nights-dream",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/anna-bolena",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
     {
       "official_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano",
       "status": "review_required",
@@ -78,6 +93,11 @@
     },
     {
       "official_url": "https://www.maggiofiorentino.com/events/la-traviata-2027",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann",
       "status": "review_required",
       "reason": "conflicting_source_timing"
     }

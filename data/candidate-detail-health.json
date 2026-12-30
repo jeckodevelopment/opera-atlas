@@ -1,24 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:47:05+00:00",
+  "checked_at": "2026-12-30T00:49:05+00:00",
   "scope": "national",
-  "attempted": 21,
+  "attempted": 8,
   "outcomes": [
-    {
-      "candidate_id": "oa-index-66dde2da9150f4811ec2",
-      "outcome": "facts_found",
-      "rows": 5
-    },
-    {
-      "candidate_id": "oa-index-f3b5fed9b1e551b040e5",
-      "outcome": "facts_found",
-      "rows": 6
-    },
-    {
-      "candidate_id": "oa-index-d8c6d5b352332264679b",
-      "outcome": "facts_found",
-      "rows": 6
-    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "outcome": "unavailable_or_unstructured",
@@ -32,9 +17,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
+      "candidate_id": "oa-index-f294cc27cd83af89886e",
       "outcome": "facts_found",
-      "rows": 4
+      "rows": 3,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:47:03+00:00"
     },
     {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
@@ -44,52 +31,6 @@
         "canonical_work:dated Palermo summary missing",
         "authority_work:no_evidence",
         "official_composer_credit:missing or ambiguous labelled Palermo composer",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-1b4f0ecf545274404984",
-      "outcome": "facts_found",
-      "rows": 7
-    },
-    {
-      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-09f9f81d9e62c36cb66c",
-      "outcome": "facts_found",
-      "rows": 7
-    },
-    {
-      "candidate_id": "oa-index-79468c5aaf9006dab121",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -107,9 +48,11 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-b71b05d10e5ad86f4259",
+      "candidate_id": "oa-index-49fddf1b114e11a69824",
       "outcome": "facts_found",
-      "rows": 9
+      "rows": 4,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:47:05+00:00"
     },
     {
       "candidate_id": "oa-index-e26d2ceda67d9476218d",
@@ -126,7 +69,9 @@
     {
       "candidate_id": "oa-index-e672f15088aa08f1edae",
       "outcome": "facts_found",
-      "rows": 3
+      "rows": 3,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:46:52+00:00"
     },
     {
       "candidate_id": "oa-index-090debe7d084d2da3266",
@@ -141,30 +86,62 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-34fb00b01b28a7568eb6",
-      "outcome": "facts_found",
-      "rows": 8
-    },
-    {
       "candidate_id": "oa-index-368dad22eb7cad38e9af",
       "outcome": "facts_found",
-      "rows": 2
+      "rows": 2,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:46:58+00:00"
     },
     {
       "candidate_id": "oa-index-61fe291ddd388da98e9e",
       "outcome": "facts_found",
-      "rows": 4
+      "rows": 4,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:47:02+00:00"
     },
     {
-      "candidate_id": "oa-index-f294cc27cd83af89886e",
-      "outcome": "facts_found",
-      "rows": 3
+      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     },
     {
-      "candidate_id": "oa-index-49fddf1b114e11a69824",
+      "candidate_id": "oa-index-79468c5aaf9006dab121",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-983613dbc0e9e3fdd1ca",
       "outcome": "facts_found",
-      "rows": 4
+      "rows": 4,
+      "reused_in_run": true,
+      "observed_at": "2026-12-30T00:46:21+00:00"
+    },
+    {
+      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
   ],
-  "reused_in_run": 0
+  "reused_in_run": 6
 }

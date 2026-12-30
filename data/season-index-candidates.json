@@ -140,8 +140,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/norma-2027",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-05e3307781f3a1f0668e",
@@ -1451,8 +1451,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto",
       "first_seen": "2026-11-21T15:28:12+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-3b3b5b3ad369a6f177db",
@@ -2811,8 +2811,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-7e5baa44e3614122d099",
@@ -3016,6 +3016,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-12-20T19:48:08+00:00",
       "last_seen": "2026-12-20T20:30:00+00:00"
+    },
+    {
+      "id": "oa-index-86075d7dacd43fc0e03e",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T00:49:06+00:00",
+      "last_seen": "2026-12-30T00:49:06+00:00",
+      "reobserves": "oa-index-c81795993ba210d01bae",
+      "observation_index_url": "https://www.maggiofiorentino.com/calendario/2027/12/opera",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-860f12713eaf94e49a3f",
@@ -3236,8 +3247,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/elektra",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-8e33b0f8aa4789c804fa",
@@ -4613,8 +4624,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-c85123c24e92017c71b1",
@@ -5129,8 +5140,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "first_seen": "2026-11-21T16:41:56+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-dd7baa45131b35e450b1",
@@ -6119,8 +6130,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
       "first_seen": "2026-11-21T21:01:12+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T00:19:53+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-30T00:49:06+00:00"
     },
     {
       "id": "oa-index-fecbb06d8dc649b616d2",
