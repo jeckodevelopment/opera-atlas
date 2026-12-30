@@ -1,7 +1,7 @@
 """Strict exact-showtime parser for Teatro Massimo Bellini Catania.
 
 The venue and work identity must be first-party evidence; a season overview,
-an un-dated range, a ballet or an alternate Catania venue is never enough.
+an un-dated range or ballet is never enough. Verify the actual venue.
 """
 from __future__ import annotations
 
@@ -55,8 +55,11 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     # Real venue is per-event. The opera season may also run at Metropolitan
     # or Sangiorgi, and neither must be falsely attributed to Bellini.
     venue_block = re.search(r"\bLuogo\s+(.+?)\s+Categoria\b", body, re.I)
-    if not venue_block or not re.match(r"^Teatro Massimo Bellini\b", venue_block.group(1), re.I):
-        raise ValueError("event is not at Teatro Massimo Bellini")
+    venues = ("Teatro Massimo Bellini", "Teatro Metropolitan", "Teatro Sangiorgi")
+    venue = next((name for name in venues if venue_block and re.match(
+        re.escape(name) + r"(?:[.]?\s|[.]?$)", venue_block.group(1), re.I)), None)
+    if venue is None:
+        raise ValueError("unverified Bellini production venue")
     kind = re.search(r"\bCategoria\s+(.+?)\s+Data\b", body, re.I)
     if not kind or "opere" not in kind.group(1).casefold():
         raise ValueError("not an explicitly classified opera event")
@@ -126,4 +129,4 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
         raise ValueError("incomplete official Bellini showtime extraction")
     if known and composer == known[1] and parsed.path == "/eventi/das-rheingold-loro-del-reno-2/":
         title = "Das Rheingold"
-    return title, composer, VENUE, sorted(found.items())
+    return title, composer, venue, sorted(found.items())

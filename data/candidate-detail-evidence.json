@@ -827,6 +827,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-0bc0051e51a2060db7de",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
+      "content_sha256": "f69de965c2fc4ac8475e090e918ec1d610d866a5aea8d3e513316acbfc70a48e",
+      "checked_at": "2026-12-30T15:22:13+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-21",
+          "starts_at": "2027-11-21T15:30:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-24",
+          "starts_at": "2027-11-24T19:00:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-0cf684aa05e0cc2d89e6",
       "source_key": "fenice-opera-2026-27",
       "source_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/",
@@ -1523,15 +1561,58 @@
       "candidate_id": "oa-index-1b8efaff8ae212c11d83",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/carmen-2026/",
-      "content_sha256": "4e0a021dad64483c549f68357cefac85580a3ba7104e24d2644b2530b958305a",
-      "checked_at": "2026-12-30T15:07:10+00:00",
+      "content_sha256": "53c762b0a0bc565150f1a10b0bd35b7f5faf5788a6af4213159f10622496c4cf",
+      "checked_at": "2026-12-30T15:20:54+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
           "event_title": "Carmen",
+          "composer": "Georges Bizet",
           "date": "2027-02-14",
-          "starts_at": null,
-          "venue": "Teatro Metropolitan."
+          "starts_at": "2027-02-14T20:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-16",
+          "starts_at": "2027-02-16T17:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-17",
+          "starts_at": "2027-02-17T20:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-18",
+          "starts_at": "2027-02-18T17:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-19",
+          "starts_at": "2027-02-19T17:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-20",
+          "starts_at": "2027-02-20T17:30:00+01:00",
+          "venue": "Teatro Metropolitan"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T17:30:00+01:00",
+          "venue": "Teatro Metropolitan"
         }
       ]
     },
@@ -3452,6 +3533,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-357eed85ff4773350c47",
+      "source_key": "filarmonico-verona-opera-2027",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
+      "content_sha256": "f69de965c2fc4ac8475e090e918ec1d610d866a5aea8d3e513316acbfc70a48e",
+      "checked_at": "2026-12-30T15:22:13+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-21",
+          "starts_at": "2027-11-21T15:30:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-24",
+          "starts_at": "2027-11-24T19:00:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
+        },
+        {
+          "event_title": "Cristoforo Colombo",
+          "composer": "Alberto Franchetti",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-35956c9e9090677cd162",
       "source_key": "arena-festival-2027",
       "source_url": "https://www.arena.it/arena-opera-festival/nabucco/",
@@ -4323,6 +4442,44 @@
         "alt": "Immagine della produzione di Anna Bolena",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-4b2034bdce9243881941",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
+      "content_sha256": "0de9014cae42f63ed9da5cfcc9a2b91d72ba73b66ed539c7f183a60a69b57e28",
+      "checked_at": "2026-12-30T15:22:19+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-24",
+          "starts_at": "2027-10-24T15:30:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-27",
+          "starts_at": "2027-10-27T19:00:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-29",
+          "starts_at": "2027-10-29T20:00:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-31",
+          "starts_at": "2027-10-31T15:30:00+01:00"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-4d1f34e8ade7fc6e36ea",
@@ -9308,6 +9465,44 @@
       }
     },
     {
+      "candidate_id": "oa-index-9c305e54bd64d93138b8",
+      "source_key": "filarmonico-verona-opera-2027",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
+      "content_sha256": "5398052215e1e7bfd8f4c4e168d7f9b3cfcfb1ae233585c9e482bedd91ae3c75",
+      "checked_at": "2026-12-30T15:22:20+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T15:30:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-17",
+          "starts_at": "2027-03-17T19:00:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-19",
+          "starts_at": "2027-03-19T20:00:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027",
@@ -12382,6 +12577,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-d54bbb56bc774b039c2a",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
+      "content_sha256": "3906a28c636e865d3417c0768e31e25715143e1e2cd928a5baed4ea918707e97",
+      "checked_at": "2026-12-30T15:22:24+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-17",
+          "starts_at": "2027-01-17T15:30:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-20",
+          "starts_at": "2027-01-20T19:00:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-d54e9b021b5167cfb735",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/",
@@ -13124,6 +13357,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-dc82aa123b63249c0d05",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
+      "content_sha256": "4966640fdddcbf13bd24ea6765e16d757308f1a36b1779fd346533206c2efc04",
+      "checked_at": "2026-12-30T15:22:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T15:30:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-14",
+          "starts_at": "2027-04-14T19:00:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T15:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-dcb294addc2abadaa6b0",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/la-vita-nuda/",
@@ -13577,6 +13848,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e1393368872abda1e72a",
+      "source_key": "filarmonico-verona-opera-2027",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
+      "content_sha256": "0de9014cae42f63ed9da5cfcc9a2b91d72ba73b66ed539c7f183a60a69b57e28",
+      "checked_at": "2026-12-30T15:22:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-24",
+          "starts_at": "2027-10-24T15:30:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-27",
+          "starts_at": "2027-10-27T19:00:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-29",
+          "starts_at": "2027-10-29T20:00:00+02:00"
+        },
+        {
+          "event_title": "Il signor Bruschino",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-10-31",
+          "starts_at": "2027-10-31T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e1c70abeff01f79bde7f",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/i-due-foscari/",
@@ -13673,6 +13982,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e3531aa2b7f4221c915f",
+      "source_key": "filarmonico-verona-opera-2027",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
+      "content_sha256": "4966640fdddcbf13bd24ea6765e16d757308f1a36b1779fd346533206c2efc04",
+      "checked_at": "2026-12-30T15:22:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T15:30:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-14",
+          "starts_at": "2027-04-14T19:00:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00"
+        },
+        {
+          "event_title": "Fidelio",
+          "composer": "Ludwig van Beethoven",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T15:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e3ca969c8fb130ee4c4c",
       "source_key": "camogli-spazio-musica-rolling",
       "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto-3/",
@@ -13712,6 +14059,44 @@
         "alt": "Immagine della produzione di Cavalleria rusticana",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-e485f1330c1a1af4d23a",
+      "source_key": "filarmonico-verona-rolling-opera",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
+      "content_sha256": "5398052215e1e7bfd8f4c4e168d7f9b3cfcfb1ae233585c9e482bedd91ae3c75",
+      "checked_at": "2026-12-30T15:22:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T15:30:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-17",
+          "starts_at": "2027-03-17T19:00:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-19",
+          "starts_at": "2027-03-19T20:00:00+01:00"
+        },
+        {
+          "event_title": "Alzira",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T15:30:00+01:00"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-e4861bd6c2c3952207f8",
@@ -14397,6 +14782,44 @@
           "venue": "Teatro Lirico Giuseppe Verdi",
           "date": "2027-04-18",
           "starts_at": "2027-04-18T16:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-ed4f90f8fc0dc54d87cb",
+      "source_key": "filarmonico-verona-opera-2027",
+      "source_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
+      "content_sha256": "3906a28c636e865d3417c0768e31e25715143e1e2cd928a5baed4ea918707e97",
+      "checked_at": "2026-12-30T15:22:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-17",
+          "starts_at": "2027-01-17T15:30:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-20",
+          "starts_at": "2027-01-20T19:00:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il ratto dal serraglio",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Filarmonico",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T15:30:00+01:00"
         }
       ]
     },

@@ -123,7 +123,7 @@ INDEX_VENUES = {
     # Both Sangiorgi productions already have official Bellini event URLs
     # and individual recite in the immutable published catalog.
     "bellini-catania-opera-2026-27": ("Catania|Teatro Massimo Bellini",
-                                      "Catania|Teatro Sangiorgi"),
+                                      "Catania|Teatro Sangiorgi", "Catania|Teatro Metropolitan"),
     "modena-teatro-opera-2026-27": ("Modena|Teatro Comunale Pavarotti-Freni",),
     "puccini-torre-del-lago-2027": ("Torre del Lago Puccini|Gran Teatro Giacomo Puccini",),
     "spoleto-tls-lirica-2026": ("Spoleto|Teatro Nuovo Gian Carlo Menotti",),

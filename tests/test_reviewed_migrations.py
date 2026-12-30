@@ -12,7 +12,7 @@ class ReviewedMigrationsTests(unittest.TestCase):
         self.assertEqual(actual,{
             "cached-preflight":["scripts.repair_livorno_mascagni_staging"],
             "acquisition-review":["scripts.apply_rovigo_additional_reviewed","scripts.apply_rovigo_public_reviewed"],
-            "canonical-repair":["scripts.repair_petruzzelli_mixed_program","scripts.reconcile_fenice_malibran"],
+            "canonical-repair":["scripts.repair_petruzzelli_mixed_program","scripts.reconcile_fenice_malibran","scripts.reconcile_catania_metropolitan"],
             "cached-review":["scripts.apply_rovigo_public_reviewed"],
         })
 

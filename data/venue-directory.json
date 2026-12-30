@@ -2102,6 +2102,26 @@
       "photo_alt": "Facciata del Teatro Sociale di Voghera, oggi Teatro Valentino Garavani",
       "photo_status": "verified",
       "photo_file": "Teatro Voghera.JPG"
+    },
+    {
+      "id": "oa-vd-000106",
+      "name": "Teatro Metropolitan",
+      "city": "Catania",
+      "region": "Sicilia",
+      "city_slug": "catania",
+      "slug": "teatro-metropolitan",
+      "website": "https://www.metropolitancatania.it/",
+      "source_url": "https://www.metropolitancatania.it/contatti/",
+      "description": "Sala teatrale di Catania in via Sant’Euplio, sede anche delle produzioni liriche dell’Ente Teatro Massimo Bellini durante i lavori nella sede storica.",
+      "monitoring_status": "programma_censito",
+      "profile_key": "Catania|Teatro Metropolitan",
+      "address": "Via Sant’Euplio 21, 95124 Catania",
+      "history": "Nato come cinema-teatro nel secondo dopoguerra, il Metropolitan è un esempio di architettura teatrale moderna censito dal Ministero della Cultura. Ospita spettacoli, concerti e produzioni liriche del Bellini.",
+      "calendar_status": "not_acquired",
+      "photo_file": "Teatro metropolitan katania.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_metropolitan_katania.jpg",
+      "photo_credit": "Panek — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_license": "CC BY-SA 4.0"
     }
   ],
   "related_organizations": [

@@ -354,7 +354,7 @@ function buildActivities(){
  const unattributed=num(data.cat.excluded_from_attribution?.needs_review);
  if(unattributed)activities.push({type:"editorial",priority:2,title:"Segnalazioni senza sede attribuita",detail:nf(unattributed)+" segnalazioni senza associazione univoca a un teatro.",target:"catalog",tone:"editorial"});
  const unidentified=(data.rec.venues||[]).filter(x=>!x.city||!x.venue);
- if(unidentified.length)activities.push({type:"editorial",priority:2,title:"Recite rilevate con sede non identificata",detail:unidentified.length+" osservazioni non attribuite: sono segnalazioni da verificare, non teatri da integrare.",target:"catalog",tone:"editorial"});
+ if(unidentified.length)activities.push({type:"editorial",priority:2,title:"Date con sede da identificare",detail:nf(unidentified.reduce((n,x)=>n+num(x.found),0))+" date in "+nf(unidentified.length)+" gruppi senza sede certa. Non sono recite mancanti accertate.",target:"catalog",tone:"editorial"});
  const unregistered=venues.filter(x=>x.status==="not_in_inventory");
  if(unregistered.length)activities.push({type:"technical",priority:1,title:"Sedi pubblicate assenti dall’inventario tecnico",detail:unregistered.length+" sedi presenti nelle recite; stato di automazione non determinabile.",target:"venues",options:{filter:"not_in_inventory"},tone:"neutral"});
  const missing=venues.filter(x=>num(x.rec?.missing)>0);
@@ -458,12 +458,17 @@ function overview(){
  renderQuality();
  const timeline=$("overview-timeline");timeline.replaceChildren(line("Ultima catalogazione",fmt(data.cat.checked_at)),line("Ultima diagnostica workflow",fmt(data.ops.checked_at)),line("Ultimo controllo sito pubblico",fmt(data.live.checked_at)),line("Riferimento copertura recite",data.rec.reviewed_on||"Non disponibile"));
 }
+function reciteCoverage(rows){
+ const assigned=rows.filter(x=>x.city&&x.venue),unassigned=rows.filter(x=>!x.city||!x.venue);
+ return {found:assigned.reduce((n,x)=>n+num(x.found),0),published:assigned.reduce((n,x)=>n+num(x.published),0),missing:assigned.reduce((n,x)=>n+num(x.missing),0),unassigned:unassigned.reduce((n,x)=>n+num(x.found),0)};
+}
+function coverageDescription(c){return nf(c.missing)+" date mancanti confermate nelle sedi identificate."+(c.unassigned?" "+nf(c.unassigned)+" date con sede da identificare.":"")+" Include i programmi composti. Non equivale alla copertura dell’intera stagione."}
 function renderQuality(){
  clear("quality-metrics");
- const rec=data.rec?.venues||[],found=rec.reduce((sum,x)=>sum+num(x.found),0),published=rec.reduce((sum,x)=>sum+num(x.published),0),missing=rec.reduce((sum,x)=>sum+num(x.missing),0);
+ const rec=data.rec?.venues||[],coverage=reciteCoverage(rec);
  const audit=auditSummary(),current=audit.same&&audit.valid,passed=current&&audit.verified===audit.total;
  $("quality-metrics").append(
-  metric(rec.length?published:null,"Recite pubblicate",rec.length?"Tra le date individuate: "+nf(missing)+" da pubblicare. Non equivale alla copertura dell’intera stagione.":"Feed senza conteggi verificabili.",{suffix:rec.length?"/ "+nf(found):"",action:()=>goto("catalog")}),
+  metric(rec.length?coverage.published:null,"Recite pubblicate / individuate",rec.length?coverageDescription(coverage):"Feed senza conteggi verificabili.",{suffix:rec.length?"/ "+nf(coverage.found):"",action:()=>goto("catalog")}),
   metric(current?audit.verified:null,"Verifica online",current?"Controllo sul sito pubblico relativo alla versione attuale.":"Ultima verifica assente o riferita a una versione precedente.",{suffix:current?"/ "+nf(audit.total):"",tone:passed?"good":"",status:{label:passed?"Verifica superata":current?"Verifica parziale":"Da aggiornare",tone:passed?"good":"warn"},action:()=>goto("tech")}),
   metric(portraitSummary?portraitSummary.covered:null,"Compositori con immagine",portraitSummary?nf(portraitSummary.total-portraitSummary.covered)+" senza immagine associata nell’ultima verifica del registro pubblico.":"Verifica del registro pubblico non disponibile.",{suffix:portraitSummary?"/ "+nf(portraitSummary.total):"",tone:portraitSummary&&portraitSummary.covered===portraitSummary.total?"good":"ruby",action:()=>goto("media")})
  )
@@ -597,8 +602,8 @@ function renderCatalog(){
  clear("catalog-inventory");
  const files=data.manifest.files||{},r=data.rec.venues||[];
  const count=x=>Number.isInteger(x)&&x>=0?x:null;
- const found=r.reduce((n,x)=>n+num(x.found),0),published=r.reduce((n,x)=>n+num(x.published),0);
- $("catalog-inventory").append(metric(count(files.works?.count),"Opere","Registro canonico"),metric(count(files.stagings?.count),"Produzioni","Schede del catalogo canonico"),metric(r.length?published:null,"Recite pubblicate","Tra le date individuate.",{suffix:r.length?"/ "+nf(found):""}));
+ const coverage=reciteCoverage(r);
+ $("catalog-inventory").append(metric(count(files.works?.count),"Opere","Registro canonico"),metric(count(files.stagings?.count),"Produzioni","Schede del catalogo canonico"),metric(r.length?coverage.published:null,"Recite pubblicate / individuate",coverageDescription(coverage),{suffix:r.length?"/ "+nf(coverage.found):""}));
  clear("catalog-metrics");const names=[["Già catalogate","already_catalogued"],["Da verificare","needs_review"],["Escluse non pertinenti","excluded_nonopera"],["Fuori stagione ufficiale","not_in_official_season"],["Riletture automatiche in corso","reobservation_pending"],["Riletture concluse","reobservation_completed"]];
  for(const [title,key] of names){const count=venues.reduce((s,x)=>s+num(x.cat?.states?.[key]),0)+num(data.cat.excluded_from_attribution?.[key]);$("catalog-metrics").append(metric(count,title,key.startsWith("reobservation_")?"Controlli periodici degli URL già acquisiti, non nuove opere.":"Segnalazioni dalle fonti, incluse quelle prive di sede univoca."))}
  clear("catalog-venues");
@@ -764,7 +769,7 @@ async function load(){
   $("freshness").textContent="Dati disponibili";
   $("freshness").className="pill good";
   const sourceTime=(data.auto.index_scan_attention?.sources||[]).map(x=>x.last_attempt_at).filter(Boolean).sort().at(-1);
-  $("source-time").textContent="Fonti: "+fmt(sourceTime)+" · Sito pubblico: "+fmt(data.live.checked_at)+" (ora italiana)";
+  $("source-time").textContent="Fonti: "+fmt(sourceTime)+" · Ultimo audit del sito: "+fmt(data.live.checked_at)+" (ora italiana)";
   const oldest=[sourceTime,data.cat.checked_at,data.live.checked_at,data.ops.checked_at].filter(Boolean).map(x=>Date.parse(x));
   if(oldest.some(t=>Number.isFinite(t)&&Date.now()-t>24*3600000)){$("freshness").textContent="Dati disponibili · verifiche da aggiornare";$("freshness").className="pill warn"}
  }catch(error){

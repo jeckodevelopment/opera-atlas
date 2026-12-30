@@ -97,6 +97,7 @@ VENUE_BY_SOURCE={
     # Independent physical venues already listed in the reviewed national
     # directory; they are not Arena di Verona or another city's Teatro Verdi.
     "filarmonico-verona-opera-2027":("Verona","Teatro Filarmonico"),
+    "filarmonico-verona-rolling-opera":("Verona","Teatro Filarmonico"),
     "pisa-verdi-opera-2026-27":("Pisa","Teatro Verdi"),
     "pisa-future-calendar":("Pisa","Teatro Verdi"),
     "salerno-verdi-opera-2026":("Salerno","Teatro Municipale Giuseppe Verdi"),
@@ -373,6 +374,9 @@ def official_identity_candidates(evidence:dict,candidates:dict,intelligence:dict
 # These two source labels identify internal rooms of the same building.
 # Keep the raw labels in the acquisition evidence, not in the public venue graph.
 INTERNAL_ROOMS = {
+    ("maggio-fiorentino-calendar-2027", "Teatro del Maggio - Sala Grande"): "Teatro del Maggio Musicale Fiorentino",
+    ("maggio-fiorentino-calendar-2027", "Cavea del Teatro del Maggio"): "Teatro del Maggio Musicale Fiorentino",
+    ("bellini-catania-opera-2026-27", "Teatro Metropolitan."): "Teatro Metropolitan",
     ("verdi-trieste-season-2026-27", "Sala Victor de Sabata"): "Teatro Lirico Giuseppe Verdi",
     ("rovigo-sociale-opera-2026-27", "Ridotto del Teatro Sociale"): "Teatro Sociale",
     ("rovigo-sociale-season-2027-28", "Ridotto del Teatro Sociale"): "Teatro Sociale",
@@ -412,7 +416,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         and venue=="Forte della Maddalena"):
         city="Alghero"
         default_venue="Forte della Maddalena"
-    permitted=({"Teatro Sangiorgi","Teatro Massimo Bellini"}
+    permitted=({"Teatro Sangiorgi","Teatro Massimo Bellini","Teatro Metropolitan","Teatro Metropolitan."}
                if source_key=="bellini-catania-opera-2026-27" else
                {"Teatro Valli","Teatro Ariosto"}
                if source_key=="reggio-valli-opera-2026-27" else
@@ -424,7 +428,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
                if source_key=="fenice-opera-2026-27" else
                {"Teatro dell'Opera di Roma","Teatro Valle Franca Valeri","Teatro Nazionale","Circo Massimo","Terme di Caracalla"}
                if source_key=="opera-roma-season-2026-27" else
-               {"Teatro del Maggio Musicale Fiorentino","Teatro Goldoni"}
+               {"Teatro del Maggio Musicale Fiorentino","Teatro Goldoni","Teatro del Maggio - Sala Grande","Cavea del Teatro del Maggio"}
                if source_key=="maggio-fiorentino-calendar-2027" else
                {"Teatro Goldoni","Piazza Goldoni"}
                if source_key=="goldoni-livorno-rolling-lirica" else

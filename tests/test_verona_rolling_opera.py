@@ -74,8 +74,30 @@ class VeronaRollingOperaTests(unittest.TestCase):
         unknown=parse_source_credited_opera_detail("filarmonico-verona-rolling-opera",
                                                     EVENT,detail())
         self.assertEqual(len(unknown),4)
+        from scripts.auto_catalogue import verified_venue
+        self.assertEqual(verified_venue("filarmonico-verona-rolling-opera",unknown,{"venues":{}})[:2],("Verona","Teatro Filarmonico"))
         self.assertEqual(parse_known_opera_detail("filarmonico-verona-rolling-opera",
                                                    EVENT,detail(),{"works":{}}),[])
+
+    def test_current_calendar_undated_urls_and_heading_repeated_in_navigation(self):
+        url=EVENT.replace("/2028/","/")
+        markup=index_html().replace("/2028/nuova-opera/","/nuova-opera/")
+        self.assertEqual(extract_index(markup,url=INDEX,min_links=1),[url])
+        source="<h1>Nuova opera</h1><nav>"+'Menu '*450+"</nav>"+detail()
+        self.assertEqual(parse_detail(source,url=url)[3],parse_detail(detail(),url=EVENT)[3])
+        self.assertFalse(eligible_detail(INDEX))
+
+    def test_yearless_alias_only_closes_exact_already_published_slots(self):
+        from opera_atlas.verona_rolling_opera import matches_published_slots
+        url=EVENT.replace("/2028/","/")
+        facts=parse_source_credited_opera_detail("filarmonico-verona-rolling-opera",url,detail())
+        obs={"source_key":"filarmonico-verona-rolling-opera","source_url":url,
+             "content_sha256":"a"*64,"status":"needs_editorial_review","event_facts":facts}
+        p={"municipality":"Verona","venue":"Teatro Filarmonico","title":"Nuova opera",
+           "composer":"Giuseppe Verdi","source_url":EVENT,"dates":parse_detail(detail(),url=EVENT)[3]}
+        self.assertTrue(matches_published_slots(obs,{"productions":[p]}))
+        obs['event_facts']=[{**facts[0],"starts_at":"2028-01-16T15:31:00+01:00"}]+facts[1:]
+        self.assertFalse(matches_published_slots(obs,{"productions":[p]}))
 
     def test_missing_dates_other_genres_and_wrong_year_fail_closed(self):
         cases=(detail(kind="Balletto"),detail(venue="Arena di Verona"),
