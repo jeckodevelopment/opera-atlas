@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T06:28:19+00:00",
+  "checked_at": "2026-12-30T07:13:31+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -598,6 +598,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/macbeth-in-forma-di-concerto"
     },
     {
+      "candidate_id": "oa-index-3b54b28bbf65dfa0d8cc",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/"
+    },
+    {
       "candidate_id": "oa-index-3b54fb1b4f9d0adac29f",
       "status": "already_catalogued",
       "work_id": "oa-w-000089",
@@ -1009,6 +1016,13 @@
       "work_id": "oa-w-000026",
       "source_key": "sassari-de-carolis-rolling-opera",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375"
+    },
+    {
+      "candidate_id": "oa-index-7472407575935f8623fc",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000059",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano"
     },
     {
       "candidate_id": "oa-index-7475e8c93d79a7a7d654",
