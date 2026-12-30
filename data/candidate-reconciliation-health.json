@@ -1,22 +1,52 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T07:13:31+00:00",
-  "total": 778,
+  "checked_at": "2026-12-30T14:22:57+00:00",
+  "total": 788,
   "states": {
-    "already_catalogued": 428,
+    "already_catalogued": 436,
     "not_in_official_season": 12,
     "excluded_nonopera": 323,
-    "needs_review": 11,
+    "needs_review": 13,
     "not_at_venue": 4
   },
   "changes": [
     {
-      "candidate_id": "oa-index-3b54b28bbf65dfa0d8cc",
+      "candidate_id": "oa-index-0433047ba7caf5137bb3",
       "before": "needs_review",
       "after": "already_catalogued"
     },
     {
-      "candidate_id": "oa-index-7472407575935f8623fc",
+      "candidate_id": "oa-index-0cf684aa05e0cc2d89e6",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-22b7c077eed669781778",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-248387d5cb198fd246f2",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-9c0a94ebea727f27b18c",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-afc1626110fb7d279dd1",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-be46eb812dcc5b70d3f5",
+      "before": "needs_review",
+      "after": "already_catalogued"
+    },
+    {
+      "candidate_id": "oa-index-d566313e96f346e4277e",
       "before": "needs_review",
       "after": "already_catalogued"
     }
