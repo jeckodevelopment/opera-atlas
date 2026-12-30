@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:20:54+00:00",
+  "checked_at": "2026-12-30T00:47:10+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-07e0c8b2a049e4400426--work-35632a3ec46d4342c265",
@@ -183,6 +183,13 @@
       "official_url": "https://www.inprimafila.net/index.php/eventi/la-mere-coupable-cosenza"
     },
     {
+      "candidate_id": "oa-index-09f9f81d9e62c36cb66c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000035",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/anna-bolena.html"
+    },
+    {
       "candidate_id": "oa-index-0c0be9665ed7b114e52c",
       "status": "already_catalogued",
       "work_id": "oa-w-000085",
@@ -300,6 +307,13 @@
       "work_id": "oa-w-000087",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/alzira/"
+    },
+    {
+      "candidate_id": "oa-index-1b4f0ecf545274404984",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000042",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/i-due-foscari/"
     },
     {
       "candidate_id": "oa-index-1b9c2f52afd0351d539c",
@@ -503,6 +517,13 @@
       "work_id": "oa-w-000010",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/evgenij-onegin"
+    },
+    {
+      "candidate_id": "oa-index-34fb00b01b28a7568eb6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "massimo-season-2026-27",
+      "official_url": "https://www.teatromassimo.it/event/carmen-3/"
     },
     {
       "candidate_id": "oa-index-354c5969c88c2a8c3339",
@@ -825,6 +846,13 @@
       "work_id": "oa-w-000077",
       "source_key": "petruzzelli-opera-2026",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/il-gobbo-del-califfo-casavola-21-24-maggio/"
+    },
+    {
+      "candidate_id": "oa-index-66dde2da9150f4811ec2",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "arena-festival-2027",
+      "official_url": "https://www.arena.it/arena-opera-festival/aida-ed-stefano-poda/"
     },
     {
       "candidate_id": "oa-index-67c97eeb35f0b65c6b53",
@@ -1569,6 +1597,13 @@
       "official_url": "https://www.arena.it/arena-opera-festival/la-traviata/"
     },
     {
+      "candidate_id": "oa-index-b71b05d10e5ad86f4259",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000031",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/normatebar/"
+    },
+    {
       "candidate_id": "oa-index-b71caef92f53a984ed36",
       "status": "already_catalogued",
       "work_id": "oa-w-000015",
@@ -1849,6 +1884,13 @@
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/"
     },
     {
+      "candidate_id": "oa-index-d8c6d5b352332264679b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000011",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/turandot/"
+    },
+    {
       "candidate_id": "oa-index-dab7aab357550a28d398",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -2078,6 +2120,13 @@
       "work_id": "oa-w-000038",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/"
+    },
+    {
+      "candidate_id": "oa-index-f3b5fed9b1e551b040e5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000019",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/madama-butterfly-2027/"
     },
     {
       "candidate_id": "oa-index-f3ceb991bb50eebfea09",
