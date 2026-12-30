@@ -46,8 +46,8 @@ PROFILES = (
 def commands_for(profile: str) -> tuple[tuple[str, ...], ...]:
     """Return the exact offline module/argument plan for one publication path."""
     if profile in ("preflight", "preflight-ci"):
-        extra = "work_identity_review" if profile == "preflight" else "publish_venue_directory"
-        return tuple((f"scripts.{name}",) for name in PREFLIGHT + (extra,))
+        extras = ("work_identity_review", "publish_venue_directory") if profile == "preflight" else ("publish_venue_directory",)
+        return tuple((f"scripts.{name}",) for name in PREFLIGHT + extras)
     if profile == "preflight-check-acquisition":
         # Approved source/genre changes may legitimately change candidate
         # classifications. Reconcile before checking the generated queues.
