@@ -13785,24 +13785,6 @@
       ]
     },
     {
-      "id": "curated:historical-2026-mantova-la-traviata:2026-12-20",
-      "starts_at": "2026-12-20T17:30:00+01:00",
-      "local_date": "2026-12-20",
-      "time_known": true,
-      "time_label": "17:30",
-      "status": "announced",
-      "title": "La traviata",
-      "composer": "Giuseppe Verdi",
-      "venue": "Teatro Sociale di Mantova",
-      "municipality": "Mantova",
-      "region": "Lombardia",
-      "latitude": null,
-      "longitude": null,
-      "sources": [
-        "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
-      ]
-    },
-    {
       "id": "curated:auto-8d2b9a6be734bb24:2026-12-20",
       "starts_at": "2026-12-20T18:00:00+01:00",
       "local_date": "2026-12-20",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T21:32:54+00:00",
+  "checked_at": "2026-12-30T21:52:46+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -92,6 +92,13 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
       "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
+    },
+    {
+      "candidate_id": "oa-index-ae80357acc16299f542c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "mantova-sociale-rolling-opera",
+      "official_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1793,13 +1800,6 @@
       "work_id": "oa-w-000026",
       "source_key": "sassari-de-carolis-opera-2026",
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375"
-    },
-    {
-      "candidate_id": "oa-index-ae80357acc16299f542c",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000001",
-      "source_key": "mantova-sociale-rolling-opera",
-      "official_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     },
     {
       "candidate_id": "oa-index-aed31bfdfcf807eecb1a",

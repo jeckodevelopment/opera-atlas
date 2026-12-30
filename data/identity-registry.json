@@ -4458,14 +4458,6 @@
       "source_url": "https://www.fondazioneteatrococcia.it/stagione-26-don-pasquale.html",
       "season": "2026"
     },
-    "historical-2026-mantova-la-traviata": {
-      "id": "oa-s-000332",
-      "work_id": "oa-w-000001",
-      "venue_id": "oa-v-000069",
-      "slug": "la-traviata",
-      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx",
-      "season": "2026"
-    },
     "historical-2026-asti-la-boheme": {
       "id": "oa-s-000333",
       "work_id": "oa-w-000024",
@@ -12999,12 +12991,6 @@
       "original_date": "2026-11-22",
       "source_url": "https://www.fondazioneteatrococcia.it/stagione-26-don-pasquale.html"
     },
-    "historical-2026-mantova-la-traviata|2026-12-20": {
-      "id": "oa-r-001308",
-      "staging_id": "oa-s-000332",
-      "original_date": "2026-12-20",
-      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
-    },
     "historical-2026-asti-la-boheme|2026-02-14": {
       "id": "oa-r-001309",
       "staging_id": "oa-s-000333",
@@ -15570,6 +15556,13 @@
       "work_id": "oa-w-000055",
       "venue_id": "oa-v-000015",
       "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "oa-s-000332": {
+      "reason": "official_postponement",
+      "legacy_key": "historical-2026-mantova-la-traviata",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000069",
+      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     }
   },
   "retired_performances": {
@@ -15909,6 +15902,13 @@
       "legacy_id": "auto-dfe824fe3301174d|2026-11-27",
       "original_date": "2026-11-27",
       "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/"
+    },
+    "oa-r-001308": {
+      "reason": "official_postponement",
+      "staging_id": "oa-s-000332",
+      "legacy_id": "historical-2026-mantova-la-traviata|2026-12-20",
+      "original_date": "2026-12-20",
+      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     }
   },
   "retired_venues": {

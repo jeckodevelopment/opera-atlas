@@ -8454,21 +8454,6 @@
       ]
     },
     {
-      "key": "historical-2026-mantova-la-traviata",
-      "title": "La traviata",
-      "composer": "Giuseppe Verdi",
-      "venue": "Teatro Sociale di Mantova",
-      "municipality": "Mantova",
-      "region": "Lombardia",
-      "source_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx",
-      "dates": [
-        [
-          "2026-12-20",
-          "17:30"
-        ]
-      ]
-    },
-    {
       "key": "historical-2026-asti-la-boheme",
       "title": "La bohème",
       "composer": "Giacomo Puccini",
