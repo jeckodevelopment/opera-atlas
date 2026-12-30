@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-28",
+  "catalog_reviewed_on": "2026-12-30",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -13024,6 +13024,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000005"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000456",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Malibran",
+      "title": "Nozze istriane",
+      "type": "production",
+      "url": "https://opera.plus/atlas/venezia/teatro-malibran/nozze-istriane/",
+      "work_ids": [
+        "oa-w-000032"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14168,5 +14185,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "df5c3feedc60906ff3eef7c73090d9b2dc204d89"
+  "source_revision": "9aed05fafb661b3ef7db9cde3960d6928d550483"
 }
