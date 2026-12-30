@@ -82,6 +82,11 @@ class TriggerScopeTests(unittest.TestCase):
                      "opera_atlas/modena_opera_parser.py"):
             self.assertTrue(github_path_match(path, patterns), path)
 
+    def test_reviewed_nonopera_decisions_only_trigger_cached_publication(self):
+        path = "data/reviewed-non-opera-candidates.json"
+        self.assertFalse(github_path_match(path, push_paths("refresh-catalog.yml")))
+        self.assertTrue(github_path_match(path, push_paths("publish-cached-catalog.yml")))
+
     def test_frontend_deploy_only_runs_for_site_changes(self):
         patterns = push_paths("deploy-atlas.yml")
         for path in ("tests/test_workflow_trigger_scope.py",

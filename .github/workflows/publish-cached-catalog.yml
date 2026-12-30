@@ -45,6 +45,8 @@ on:
       - 'opera_atlas/**'
       - 'data/candidate-detail-evidence.json'
       - 'data/season-index-candidates.json'
+      # An editorial decision on a captured candidate needs no fresh network scan.
+      - 'data/reviewed-non-opera-candidates.json'
       # Complete editorial and archival provenance can now independently
       # unlock verified new-work publication, without a new network crawl.
       - 'data/verified-work-authority-seeds.json'

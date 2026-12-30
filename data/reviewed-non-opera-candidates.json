@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-28",
+  "reviewed_on": "2026-12-30",
   "policy": "Esclusioni editoriali su pagine ufficiali specifiche. I casi incerti restano in verifica.",
   "decisions": [
     {
@@ -957,6 +957,21 @@
       "title": "Morricone e la sua arte",
       "reason": "concerto di musiche da film, non opera",
       "evidence_url": "https://www.vicenzainlirica.it/morricone-e-la-sua-arte/"
+    },
+    {
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "source_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza",
+      "title": "Il Grinch",
+      "reason": "spettacolo natalizio per famiglie; locandina e biglietteria bambini indicano evento non lirico",
+      "evidence_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza",
+      "corroboration_url": "https://www.inprimafila.net/images/grinch__22.jpeg"
+    },
+    {
+      "source_key": "parma-opera-2027",
+      "source_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/",
+      "title": "Opera e potere",
+      "reason": "ciclo di conversazioni sul presente, non rappresentazioni liriche",
+      "evidence_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/"
     }
   ]
 }
