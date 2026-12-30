@@ -661,6 +661,12 @@ def verified_reobservations(candidates, detail, manifest, programs):
         from opera_atlas.reobservations import valid_observation
         if not valid_observation(row,by_id):
             continue
+        # Florence's detail can omit a composer and use an official auditorium
+        # label. Only its source-specific exact-slot proof can close that repeat.
+        from scripts.collect_maggio_calendar import matches_published_reobservation
+        if matches_published_reobservation(e,manifest):
+            resolved.add(row["id"])
+            continue
         facts=e.get("event_facts",[])
         if not facts:continue
         observed=set()

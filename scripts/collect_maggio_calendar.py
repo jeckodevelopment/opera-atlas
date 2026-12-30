@@ -71,6 +71,48 @@ def months_from(today:date,*,count:int=8)->list[str]:
 def canonical_key(value:str)->str:
     return " ".join(normalized(value).replace("’","'").split())
 
+def matches_published_reobservation(observation:dict, manifest:dict)->bool:
+    """Recognize only already-published Florence slots, even without a credit.
+
+    The official detail can omit the composer. This is not sufficient for
+    promotion; it can only close a repeat of an exact, uniquely matched
+    production. A new date, clock, title, venue or conflicting credit stays
+    in review. Never erase dates absent from the latest detail.
+    """
+    from zoneinfo import ZoneInfo
+    url=observation.get("source_url")
+    facts=observation.get("event_facts")
+    if (observation.get("source_key")!=SOURCE
+            or observation.get("status")!="needs_editorial_review"
+            or not isinstance(url,str) or not eligible(SOURCE,url)
+            or not re.fullmatch(r"[a-f0-9]{64}",str(observation.get("content_sha256","")))
+            or not isinstance(facts,list) or not facts):
+        return False
+
+    def matches(p):
+        if (p.get("source_url")!=url or p.get("municipality")!="Firenze"
+                or not p.get("composer") or not p.get("title")):
+            return False
+        slots={tuple(x) for x in p.get("dates",[])}
+        for fact in facts:
+            try:
+                local=datetime.fromisoformat(fact["starts_at"])
+                if local.utcoffset() is None:return False
+                local=local.astimezone(ZoneInfo("Europe/Rome"))
+                if local.date().isoformat()!=fact["date"]:return False
+                if (fact["date"],local.strftime("%H:%M")) not in slots:return False
+                if canonical_key(fact["event_title"])!=canonical_key(p["title"]):return False
+                venue=VENUES.get(fact["venue"],fact["venue"])
+                if venue not in VENUES.values() or venue!=p["venue"]:return False
+                credit=fact.get("composer")
+                if credit and canonical_key(credit)!=canonical_key(p["composer"]):return False
+            except (KeyError,TypeError,ValueError,AttributeError):
+                return False
+        return True
+
+    return sum(matches(p) for p in manifest.get("productions",[]))==1
+
+
 def parse_month(html:str,*,url:str,registry:dict,today:date,
                 evidence:dict|None=None, observed_links:set|None=None)->list[dict]:
     target=urlsplit(url)
