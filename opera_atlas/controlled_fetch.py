@@ -10,8 +10,6 @@ import ssl
 import shutil
 import subprocess
 import sqlite3
-import time
-from collections import OrderedDict
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
@@ -135,56 +133,58 @@ def _system_tls_fetch(url, limit):
 
 
 class RobotsPolicyCache:
-    """Short-lived valid parsed REP policies; one explicitly scoped scan.
+    """One robots observation per approved source in an acquisition scan.
 
-    Never cache an unavailable, oversized, malformed or non-cacheable response.
-    Each destination (including a transport representation) is still checked.
+    Remember parsed policies or confirmed absence (HTTP 404/410); never
+    remember temporary failures, incomplete or malformed responses. The next
+    acquisition starts with a new cache. Only policy decisions are retained,
+    never response bodies, and each target is independently evaluated.
     """
-    def __init__(self, *, clock=time.monotonic):
-        self._clock = clock
-        self._entries = OrderedDict()
+    def __init__(self):
+        self._entries = {}
         self.reused = 0
 
     def get(self, key):
-        entry = self._entries.pop(key, None)
-        if entry is None or self._clock() >= entry[0]:
-            return None
-        self._entries[key] = entry
-        self.reused += 1
-        return entry[1]
+        parser = self._entries.get(key)
+        if parser is not None:
+            self.reused += 1
+        return parser
 
-    def remember(self, key, parser, raw, headers):
-        # This optimization must not reinterpret questionable responses as a
-        # reusable policy. Existing per-request parsing remains unchanged.
-        if raw is None or "\ufffd" in raw or "<" in raw or "\x00" in raw:
-            return
-        directives = []
-        for line in raw.splitlines():
-            line = line.split("#", 1)[0].strip()
-            if ":" in line:
-                key_name, value = line.split(":", 1)
-                directives.append((key_name.strip().lower(), value.strip()))
-        if not any(k == "user-agent" and v for k, v in directives):
-            return
-        if not any(k in ("allow", "disallow") for k, _ in directives):
-            return
-        # Honour shorter server cache lifetimes and explicit prohibitions.
-        ttl = 120
-        try:
-            for part in headers.get("Cache-Control", "").lower().split(","):
-                name, _, value = part.strip().partition("=")
-                if name in ("no-cache", "no-store"):
-                    return
-                if name == "max-age":
-                    ttl = min(ttl, int(value.strip('"')))
-            ttl -= max(0, int(headers.get("Age", "0")))
-        except (ValueError, TypeError):
-            return
-        if ttl <= 0:
-            return
-        while len(self._entries) >= 32:
-            self._entries.popitem(last=False)
-        self._entries[key] = (self._clock() + ttl, parser)
+    def remember(self, key, parser):
+        self._entries[key] = parser
+
+    def remember_absence(self, key):
+        parser = RobotFileParser()
+        parser.allow_all = True
+        self.remember(key, parser)
+        return parser
+
+
+def _valid_robots_observation(raw):
+    # A successfully read empty/comment-only file has no restrictions.
+    # HTML placeholders, undecodable or unstructured content are not a
+    # confirmed policy and must be requested again on the next page.
+    if raw is None or "\ufffd" in raw or "<" in raw or "\x00" in raw:
+        return False
+    group = False
+    for line in raw.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if ":" not in line:
+            return False
+        key_name, value = (part.strip() for part in line.split(":", 1))
+        key_name = key_name.lower()
+        if not key_name or not all(c.isascii() and (c.isalnum() or c in "_-") for c in key_name):
+            return False
+        if key_name == "user-agent":
+            if not value:
+                return False
+            group = True
+        elif key_name in ("allow", "disallow") and not group:
+            return False
+    return True
+
 
 
 def fetch_official_html(
@@ -221,7 +221,7 @@ def fetch_official_html(
     parser = robots_cache.get(policy_key) if robots_cache is not None else None
     if parser is None:
         robots = None
-        cache_headers = None
+        absent = False
         try:
             with client.open(Request(robots_url, headers={"User-Agent": USER_AGENT}),
                              timeout=TIMEOUT) as response:
@@ -229,25 +229,33 @@ def fetch_official_html(
                     raw_robots = response.read(256_001)
                     if len(raw_robots) <= 256_000:
                         robots = raw_robots.decode("utf-8", errors="replace")
-                        cache_headers = response.headers
+                elif response.status in (404, 410):
+                    absent = True
         except (HTTPError, URLError, OSError, TimeoutError) as exc:
-            if (opener is None and _certificate_failure(exc)
+            if isinstance(exc, HTTPError) and exc.code in (404, 410):
+                absent = True
+            elif (opener is None and _certificate_failure(exc)
                     and urlsplit(robots_url).hostname in SYSTEM_TLS_HOSTS):
                 try:
                     raw_robots, _ = _system_tls_fetch(robots_url, 256_000)
                     robots = raw_robots.decode("utf-8", errors="replace")
-                except FetchUnavailable:
-                    pass
-            # An unavailable robots file supplies no explicit Disallow directive.
-        if robots is not None:
+                except FetchUnavailable as failure:
+                    absent = failure.status_code in (404, 410)
+            # Other failures provide no explicit Disallow and are not retained;
+            # the next approved destination will try robots again.
+        if absent and robots_cache is not None:
+            parser = robots_cache.remember_absence(policy_key)
+        elif robots is not None:
             rules = robots.splitlines()
             if any(line.strip().casefold().startswith("user-agent:") for line in rules):
                 parser = RobotFileParser()
                 parser.parse(rules)
-                if not parser.can_fetch(USER_AGENT, url) or not parser.can_fetch(USER_AGENT, target_url):
-                    raise AccessDenied("robots.txt denies access")
-                if robots_cache is not None and cache_headers is not None:
-                    robots_cache.remember(policy_key, parser, robots, cache_headers)
+            if robots_cache is not None and _valid_robots_observation(robots):
+                if parser is None:
+                    # Valid empty/comments-only or sitemap-only file.
+                    parser = robots_cache.remember_absence(policy_key)
+                else:
+                    robots_cache.remember(policy_key, parser)
     if parser is not None and (not parser.can_fetch(USER_AGENT, url)
                                or not parser.can_fetch(USER_AGENT, target_url)):
         raise AccessDenied("robots.txt denies access")

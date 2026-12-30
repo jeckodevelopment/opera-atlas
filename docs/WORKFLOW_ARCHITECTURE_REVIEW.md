@@ -255,11 +255,14 @@ di errore, purché il runner sia ancora disponibile.
 
 ## Riduzione delle richieste alle pagine di policy
 
-La scansione degli indici può riutilizzare, per non più di 120 secondi e
-soltanto nello stesso ciclo, una regola robots.txt valida già ottenuta per
-la medesima fonte e origine approvata. Il tempo è ridotto se l'HTTP impone
-una scadenza più breve. Non si conservano risposte mancanti, non valide,
-non memorizzabili o troppo grandi, e ogni nuova URL viene verificata
+La scansione degli indici legge robots.txt una sola volta per ciascuna
+fonte e origine approvata nell'intero ciclo, conservando solo la regola
+interpretata (non il corpo HTTP). Anche l'assenza certa (HTTP 404/410)
+viene conservata per quel ciclo e la scansione prosegue senza divieti
+espliciti. Un errore temporaneo, risposta incompleta o non interpretabile
+non viene conservato: alla richiesta successiva il controllo riprova
+fino alla prima lettura valida o assenza certa. Una nuova scansione
+riparte sempre con osservazioni nuove. Ogni URL viene verificata
 separatamente contro la regola e il perimetro di accesso; nessun controllo
 di autorizzazione, redirect, limitazione HTTP o contenuto è rimosso.
 
