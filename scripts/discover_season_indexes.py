@@ -2249,6 +2249,18 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
         except (AccessDenied,FetchUnavailable,ValueError):
             page_health={"pages_checked":1,"pagination_complete":False,
                          "diagnostic":"secondary_page_unavailable_or_invalid"}
+    if item["key"]=="opera-roma-season-2026-27":
+        # A separate, stable first-party taxonomy contains full operas
+        # performed in concert form. Ordinary orchestral concerts are not
+        # eligible. A missing auxiliary archive never drops the main scan.
+        from opera_atlas.roma_detail_parser import collect_concert_archive
+        extra,concert_status=collect_concert_archive(
+            lambda url:fetcher(db,source_id=row["id"],url=url,network_enabled=True).html)
+        urls=sorted(set(urls)|set(extra))
+        page_health["concert_opera_index_status"]=concert_status
+        if concert_status in ("partial","unverified") and page_health.get("pagination_complete") is not False:
+            page_health.update(pagination_complete=False,
+                               diagnostic="secondary_page_unavailable_or_invalid")
     if item["key"]=="lirico-cagliari-opera-2027":
         # The mixed December programme is a separate first-party
         # index. Its links are discovery only; strict detail parsing

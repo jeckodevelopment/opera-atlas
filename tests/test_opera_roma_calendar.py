@@ -73,18 +73,26 @@ class RomeOperaTests(unittest.TestCase):
         called=[]
         def fetch(db,*,source_id,url,network_enabled):
             called.append(url)
-            html=second if url.endswith("/page/2/") else first
+            from opera_atlas.roma_detail_parser import CONCERT_INDEX
+            if url==CONCERT_INDEX:
+                html=('<div class="type-shows genre-opere-in-concerto">'
+                    '<a href="/spettacoli/a-new-concert-opera/">Opera</a></div>'
+                    '<a href="/spettacoli/unrelated-recital/">Recital</a>')
+            else: html=second if url.endswith("/page/2/") else first
             return FetchResult(url,html,"a"*64,len(html))
         result,status=scan(config,{"schema_version":1,"candidates":[]},
                            fetcher=fetch,network_enabled=True)
         actual=[x for x in result["candidates"] if x["source_key"]==SOURCE]
-        self.assertEqual(len(actual),4)
-        self.assertEqual(len(called),2)
+        self.assertEqual(len(actual),5)
+        self.assertEqual(len(called),3)
+        self.assertTrue(any(x["official_url"].endswith("/a-new-concert-opera/") for x in actual))
+        self.assertFalse(any(x["official_url"].endswith("/unrelated-recital/") for x in actual))
         source=next(x for x in status if x["key"]==SOURCE)
         self.assertEqual(source["status"],"success")
         self.assertEqual(source["pages_checked"],2)
         self.assertTrue(source["pagination_complete"])
-        self.assertEqual(source["links"],4)
+        self.assertEqual(source["links"],5)
+        self.assertEqual(source["concert_opera_index_status"],"success")
 
     def test_unavailable_second_page_does_not_claim_complete_coverage(self):
         config=copy.deepcopy(json.loads(CONFIG.read_text(encoding="utf-8")))

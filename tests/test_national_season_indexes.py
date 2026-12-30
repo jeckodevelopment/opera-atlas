@@ -360,11 +360,15 @@ class NationalIndexTests(unittest.TestCase):
             if url==secondary:
                 body='<a href="/spettacoli/the-rakes-progress/">Opera</a>'
                 return FetchResult(url,body,"a"*64,len(body))
+            from opera_atlas.roma_detail_parser import CONCERT_INDEX
+            if url==CONCERT_INDEX:raise FetchUnavailable("page unavailable",status_code=404)
             raise AssertionError("unexpected external URL")
         data,health=scan(subset,{"schema_version":1,"candidates":[]},
                          fetcher=first_html_unavailable,network_enabled=True)
         roma=next(x for x in health if x["key"]=="opera-roma-season-2026-27")
-        self.assertEqual(attempts,[primary,secondary])
+        from opera_atlas.roma_detail_parser import CONCERT_INDEX
+        self.assertEqual(attempts,[primary,secondary,CONCERT_INDEX])
+        self.assertEqual(roma["concert_opera_index_status"],"not_published")
         self.assertEqual(roma["status"],"partial_pagination")
         self.assertEqual(roma["diagnostic"],"primary_official_html_unavailable")
         self.assertFalse(roma["pagination_complete"])

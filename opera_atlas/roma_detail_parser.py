@@ -32,7 +32,7 @@ HISTORICAL_URLS=frozenset(
 # complete operas, whose concert detail pages use atypical credit layouts.
 # https://www.operaroma.it/news/il-dolce-suono-mi-colpi-la-stagione-2026-2027-del-teatro-dellopera-di-roma/
 CONCERT_WORKS={
-    "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/":("Il castello del Principe Barbablù","Béla Bartók","Béla Bartók: Il castello di Barbablù"),
+    "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/":("Il castello del Principe Barbablù","Béla Bartók","Béla Bartók: Il castello del principe Barbablù"),
     "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/":("Il barbiere di Siviglia","Gioachino Rossini","Bartoli / Capuano"),
 }
 
@@ -49,9 +49,13 @@ class Heading(HTMLParser):
         self.collect=False
         self.parts=[]
         self.title=None
+        self.primary_title=None
     def handle_starttag(self,tag,attrs):
         if tag=="h1" and self.title is None:
             self.collect=True
+        elif tag=="br" and self.collect and self.primary_title is None:
+            self.primary_title=" ".join("".join(self.parts).split())
+            self.parts.append(" ")
     def handle_data(self,data):
         if self.collect:self.parts.append(data)
     def handle_endtag(self,tag):
@@ -68,9 +72,13 @@ def parse_roma_detail(html:str,*,url:str,title:str,composer:str)->tuple[str,list
         raise ValueError("untrusted Rome theatre detail")
     heading=Heading()
     heading.feed(html)
-    if normalized(heading.title or "").replace("’","'") != normalized(title).replace("’","'"):
-        raise ValueError("official Rome heading does not match canonical work")
     visible=clean(html)
+    concert = url in CONCERT_WORKS or bool(re.search(
+        r"Stagione\s*›\s*20\d{2}/20\d{2}\s*›\s*Opere in Concerto\s*›",
+        visible,re.I))
+    actual_heading=(heading.primary_title if concert and heading.primary_title else heading.title)
+    if normalized(actual_heading or "").replace("’","'") != normalized(title).replace("’","'"):
+        raise ValueError("official Rome heading does not match canonical work")
     pos=visible.find("Le date")
     if pos<0:
         raise ValueError("official Rome performance schedule missing")
@@ -146,7 +154,7 @@ def parse_roma_detail(html:str,*,url:str,title:str,composer:str)->tuple[str,list
 
 class OfficialCredits(HTMLParser):
     """Read block-delimited official composer text, never infer from slug/cast."""
-    BLOCKS={"p","div","section","h1","h2","h3","h4","li"}
+    BLOCKS={"p","div","section","h1","h2","h3","h4","li","br"}
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.lines=[]
@@ -284,7 +292,10 @@ def parse_roma_credited_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple
         return parse_henze_cuba(html,url=url)
     heading=Heading()
     heading.feed(html)
-    title=heading.title
+    concert = bool(re.search(
+        r"Stagione\s*›\s*20\d{2}/20\d{2}\s*›\s*Opere in Concerto\s*›",
+        clean(html),re.I))
+    title=heading.primary_title if concert and heading.primary_title else heading.title
     if not title or not 3<=len(title)<=160:
         raise ValueError("official Rome opera title absent")
     if url in CONCERT_WORKS:
@@ -333,3 +344,78 @@ def parse_roma_credited_detail(html:str,*,url:str)->tuple[str,str,str,list[tuple
     composer=credits[0]
     venue,dates=parse_roma_detail(html,url=url,title=title,composer=composer)
     return title,composer,venue,dates
+
+
+CONCERT_INDEX="https://www.operaroma.it/genre/opere-in-concerto/"
+
+def concert_opera_links(html:str)->list[str]:
+    """Discover the official full-opera concert category, never concert listings."""
+    from urllib.parse import urljoin
+    class ArchiveCards(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack=[]
+            self.links=set()
+            self.recognized=False
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            classes=set(a.get("class","").split())
+            card=bool({"type-shows","genre-opere-in-concerto"} <= classes)
+            if card:self.recognized=True
+            if tag=="a" and (card or any(flag for _,flag in self.stack)):
+                url=urljoin(CONCERT_INDEX,a.get("href",""))
+                parsed=urlsplit(url)
+                if (parsed.scheme=="https" and parsed.hostname=="www.operaroma.it"
+                    and not (parsed.port or parsed.username or parsed.password or parsed.query or parsed.fragment)
+                    and re.fullmatch(r"/spettacoli/[a-z0-9-]+/",parsed.path)):
+                    self.links.add(url)
+            if tag not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}:
+                self.stack.append((tag,card))
+        def handle_endtag(self,tag):
+            for i in range(len(self.stack)-1,-1,-1):
+                if self.stack[i][0]==tag:
+                    del self.stack[i:]
+                    break
+    parser=ArchiveCards()
+    parser.feed(html)
+    if not parser.recognized or not parser.links:
+        raise ValueError("Rome concert-opera category not recognized")
+    return sorted(parser.links)
+
+
+def collect_concert_archive(fetch_html):
+    """Follow only advertised pages of the official opera-in-concert archive.
+
+    A bounded scan preserves verified earlier pages if a later page is absent.
+    """
+    from urllib.parse import urljoin
+    from opera_atlas.controlled_fetch import AccessDenied,FetchUnavailable
+    class Pagination(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.pages=set()
+        def handle_starttag(self,tag,attrs):
+            if tag not in ("a","link"):return
+            href=dict(attrs).get("href","")
+            target=urljoin(CONCERT_INDEX,href)
+            if re.fullmatch(re.escape(CONCERT_INDEX)+r"page/[1-9]\d*/",target):
+                self.pages.add(target)
+    pending=[CONCERT_INDEX]
+    seen=set()
+    found=set()
+    while pending and len(seen)<12:
+        url=pending.pop(0)
+        seen.add(url)
+        try:
+            html=fetch_html(url)
+            links=concert_opera_links(html)
+        except (AccessDenied,FetchUnavailable,ValueError) as exc:
+            if not found:
+                return [],("not_published" if isinstance(exc,FetchUnavailable)
+                           and exc.status_code in (404,410) else "unverified")
+            return sorted(found),"partial"
+        found.update(links)
+        reader=Pagination()
+        reader.feed(html)
+        pending.extend(sorted(reader.pages-seen-set(pending)))
+    return sorted(found),("partial" if pending else "success")

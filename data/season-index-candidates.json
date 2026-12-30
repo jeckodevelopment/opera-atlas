@@ -88,6 +88,14 @@
       "last_seen": "2026-11-21T17:17:07+00:00"
     },
     {
+      "id": "oa-index-02ebca40960e0479d817",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T19:40:46+00:00",
+      "last_seen": "2026-12-30T19:40:46+00:00"
+    },
+    {
       "id": "oa-index-0367019a912bd8e54f1d",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/christmas-vibes/",
@@ -587,6 +595,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T20:57:27+00:00",
       "last_seen": "2026-11-22T20:57:27+00:00"
+    },
+    {
+      "id": "oa-index-17a69cbc853d19b40c34",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/la-rondine/",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T19:40:46+00:00",
+      "last_seen": "2026-12-30T19:40:46+00:00",
+      "reobserves": "oa-index-80ebc1deec00ed9ff908",
+      "observation_index_url": "https://www.operaroma.it/genre/opera/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-182689b5e358d84139bf",
@@ -1242,6 +1261,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
+    },
+    {
+      "id": "oa-index-2c138ce08e5926b91f8e",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-sivigliabartoli-capuano/",
+      "status": "needs_review",
+      "first_seen": "2026-12-30T19:40:46+00:00",
+      "last_seen": "2026-12-30T19:40:46+00:00"
     },
     {
       "id": "oa-index-2cb0a39848cf6c5ef3e3",

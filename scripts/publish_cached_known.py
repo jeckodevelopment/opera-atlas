@@ -65,15 +65,18 @@ def promote_cached_verified_new_works(facts,registry,evidence,candidates,
     return after,ids,urls,new_editorial,new_history,report
 
 
-def promote_cached_brochure_works(facts,registry,evidence,candidates,approved,*,today,editorial_snapshot,history_snapshot):
-    # A fully reviewed new work from a shared first-party season document
-    # can be published from cached facts without another national scan.
-    # Scope the identity gate to the Bellini's linked brochure adapter.
-    from opera_atlas.catania_season_brochure import KEY, brochure_url
-    from scripts.auto_catalogue import official_identity_candidates,promote_new_works
+def promote_cached_reviewed_works(facts,registry,evidence,candidates,approved,*,today,editorial_snapshot,history_snapshot):
+    # The same offline publication gate applies to every source with an
+    # explicitly reviewed work profile, not a growing list of theatres.
+    # Require validated editorial/history and real artwork, in addition to
+    # the ordinary official dated evidence and identity checks.
+    from scripts.auto_catalogue import official_identity_candidates,promote_new_works,ROOT
     from scripts.work_candidates import expand_work_candidates
+    seeds=json.loads((ROOT/"data/verified-work-authority-seeds.json").read_text(encoding="utf-8"))
+    reviewed={(row["source_key"],row["source_url"]) for row in seeds["works"]}
     scoped_candidates={"schema_version":1,"candidates":[row for row in candidates.get("candidates",[])
-        if row.get("source_key")==KEY and brochure_url(row.get("official_url",""))]}
+        if row.get("status")=="needs_review"
+        and (row.get("source_key"),row.get("official_url")) in reviewed]}
     if not scoped_candidates["candidates"]:
         return facts,registry,approved,editorial_snapshot,history_snapshot,{"new_works":0,"new_stagings":0,"new_recite":0,"auto_skipped":[]}
     scoped_ids={row["id"] for row in scoped_candidates["candidates"]}
@@ -82,7 +85,7 @@ def promote_cached_brochure_works(facts,registry,evidence,candidates,approved,*,
     child_candidates,child_evidence=expand_work_candidates(scoped_candidates,scoped_evidence)
     verified=official_identity_candidates(child_evidence,child_candidates,
                                           {"schema_version":1,"works":[]},quarantine=[])
-    after,ids,urls,new_editorial,new_history,brochure=promote_new_works(
+    after,ids,urls,new_editorial,new_history,reviewed_result=promote_new_works(
         facts,registry,child_evidence,child_candidates,verified,editorial_snapshot,approved,
         today=today,history=history_snapshot,require_editorial=True,require_image=True)
 
@@ -90,7 +93,7 @@ def promote_cached_brochure_works(facts,registry,evidence,candidates,approved,*,
     assemble(after,ids,approved_extra=set(urls))
     build_editorial(after,ids,new_editorial,approved_extra=set(urls),
                     history=new_history)
-    return after,ids,urls,new_editorial,new_history,brochure
+    return after,ids,urls,new_editorial,new_history,reviewed_result
 
 
 def main():
@@ -105,11 +108,11 @@ def main():
         today=date.today())
     after,ids,urls,editorial,history,new_works=promote_cached_verified_new_works(
         after,ids,evidence,candidates,urls,today=date.today())
-    after,ids,urls,editorial,history,brochure=promote_cached_brochure_works(
+    after,ids,urls,editorial,history,reviewed_result=promote_cached_reviewed_works(
         after,ids,evidence,candidates,urls,today=date.today(),
         editorial_snapshot=editorial,history_snapshot=history)
     for key in ("new_works","new_stagings","new_recite"):
-        new_works[key]+=brochure[key]
+        new_works[key]+=reviewed_result[key]
     report["new_works"]=new_works["new_works"]
     report["new_recite"]+=new_works["new_recite"]
     report["new_stagings"]+=new_works["new_stagings"]
