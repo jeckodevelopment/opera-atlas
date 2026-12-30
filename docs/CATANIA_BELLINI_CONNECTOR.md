@@ -18,3 +18,23 @@ python -m unittest tests.test_catania_source_connector -v
 python -m unittest discover -s tests -v
 python -m scripts.source_automation --check
 ```
+
+## Cartellone anticipato nel programma stampato
+
+La pagina permanente espone anche un collegamento testuale al programma di
+lirica e balletto. Il connettore rileva il PDF ufficiale corrente dal link,
+senza vincolare nome file, stagione, titoli o numero di recite. Lo stesso
+controllo robots, origine HTTPS e limiti di richiesta protegge il documento;
+`pdftotext` legge le sezioni del libretto e la tabella dei turni senza OCR o
+servizi esterni. Se non è possibile verificare periodo, credito, genere o
+sede, il documento resta in verifica; non si perde il catalogo esistente.
+La stagione lirica residente è distinta dalle pagine concertistiche e dalle
+schede delle recite al Metropolitan/Sangiorgi. Il cartellone 2027 conferma la
+riapertura del Massimo (Nabucco e Rheingold hanno anche schede online nella
+sede fisica); il documento ha 35 turni lirici espliciti, 14 già verificati.
+Gli spettacoli di danza non entrano in Atlas. La Sonnambula è un nuovo lavoro
+editoriale verificato con fonti storiche e copertina d'archivio documentata.
+Le recite degli eventi già pubblicati sono deduplicate per identità, sede,
+data e orario; l'intero documento risulta riconciliato solo quando tutti i
+turni lirici rilevati sono effettivamente pubblicati. La futura comparsa di
+schede singole non deve creare nuove recite duplicate.

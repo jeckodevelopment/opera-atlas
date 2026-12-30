@@ -279,11 +279,14 @@ def fetch_official_html(
     # A transient connection failure or server-side 5xx may be retried once.
     # Do not retry 401/403/429, redirects, robots denial, invalid content or
     # any other policy/validation failure. Each attempt remains time-bounded.
-    max_bytes = LARGE_INDEX_LIMITS.get(url, MAX_BYTES)
+    from opera_atlas.catania_season_brochure import brochure_url, extract_pdf_text
+    is_pdf = brochure_url(url)
+    expected_type = "application/pdf" if is_pdf else ("application/json" if representation else "text/html")
+    max_bytes = 12_000_000 if is_pdf else LARGE_INDEX_LIMITS.get(url, MAX_BYTES)
     for attempt in range(2):
         try:
             with client.open(Request(target_url, headers={
-                "User-Agent": USER_AGENT, "Accept": "application/json" if representation else "text/html"
+                "User-Agent": USER_AGENT, "Accept": expected_type
             }), timeout=TIMEOUT) as response:
                 # Some approved official pages answer 202 while still
                 # returning their complete HTML representation. Let the
@@ -293,7 +296,7 @@ def fetch_official_html(
                     raise FetchUnavailable("unexpected HTTP status",
                                            status_code=response.status, category="http_status")
                 content_type = response.headers.get("Content-Type", "").lower()
-                if ("application/json" if representation else "text/html") not in content_type:
+                if expected_type not in content_type:
                     raise FetchUnavailable("not an HTML page",
                                            status_code=(response.status
                                                         if response.status != 200
@@ -320,8 +323,13 @@ def fetch_official_html(
                 continue
             raise FetchUnavailable("page unavailable",
                                    category=_network_failure_category(exc)) from exc
-    return FetchResult(url, body.decode("utf-8", errors="replace"),
-                       hashlib.sha256(body).hexdigest(), len(body))
+    if is_pdf:
+        try: text = extract_pdf_text(body)
+        except (ValueError, UnicodeError) as exc:
+            raise FetchUnavailable("invalid official PDF document", category="invalid_pdf") from exc
+    else:
+        text = body.decode("utf-8", errors="replace")
+    return FetchResult(url, text, hashlib.sha256(body).hexdigest(), len(body))
 
 
 def scoped_robots_fetcher(fetcher=fetch_official_html):

@@ -461,6 +461,15 @@ ARCHIVAL_OFFICIAL_EVENTS = {
 }
 
 def classify(key:str,url:str,reviewed:set[str])->str:
+    from opera_atlas.catania_season_brochure import KEY as CATANIA, brochure_url, matches_published_slots
+    if key == CATANIA and brochure_url(url):
+        from scripts.build_verified_catalog import MANIFEST
+        from scripts.collect_candidate_details import OUTPUT as DETAILS
+        evidence = json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {"evidence":[]}
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        observations = [row for row in evidence["evidence"] if row.get("source_url")==url and row.get("source_key")==key]
+        latest = max(observations,key=lambda row:row.get("checked_at",""),default={})
+        return "already_catalogued" if matches_published_slots(latest,manifest) else "needs_review"
     from opera_atlas.rete_lirica_marche import ROLLING_KEYS, eligible_detail
     if key in ROLLING_KEYS and eligible_detail(url):
         # Published pages remain live: their schedule can gain new recite.
@@ -1023,7 +1032,8 @@ def eligible(key:str,url:str)->bool:
         return bool(re.fullmatch(
             r"/vivere-modena/eventi/2026/stagione-opera-2026-2027/[a-z0-9-]+",path))
     if key=="bellini-catania-opera-2026-27":
-        return bool(re.fullmatch(r"/eventi/[a-z0-9-]+",path))
+        from opera_atlas.catania_season_brochure import brochure_url
+        return bool(re.fullmatch(r"/eventi/[a-z0-9-]+",path)) or brochure_url(url)
     if key=="lirico-cagliari-opera-2027":
         return (bool(re.fullmatch(r"/evento/[a-z0-9-]+",path))
                 and not path.startswith("/evento/parliamo-dopera")
@@ -1337,6 +1347,8 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
     parser.feed(html)
     hostname=urlsplit(index_url).hostname
     result=set()
+    from opera_atlas.catania_season_brochure import KEY as CATANIA, brochure_url, linked_brochures
+    brochures = linked_brochures(index_url, html) if key == CATANIA else set()
     for href in parser.links:
         url=urljoin(index_url,href)
         parsed=urlsplit(url)
@@ -1346,7 +1358,7 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
                                           "sassari-de-carolis-opera-2026",
                                           "sassari-de-carolis-rolling-opera"}) or parsed.fragment:
             continue
-        if eligible(key,url):
+        if eligible(key,url) and (key != CATANIA or not brochure_url(url) or url in brochures):
             result.add(url)
     if len(result)<min_links:
         raise ValueError("season index incomplete or structure changed")

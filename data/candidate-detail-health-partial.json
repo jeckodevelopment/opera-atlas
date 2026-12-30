@@ -1,9 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T21:44:38+00:00",
+  "checked_at": "2026-12-30T19:05:08+00:00",
   "scope": "source",
-  "source_key": "opera-roma-season-2026-27",
-  "attempted": 0,
-  "outcomes": [],
-  "reused_in_run": 0
+  "source_key": "bellini-catania-opera-2026-27",
+  "attempted": 2,
+  "outcomes": [
+    {
+      "candidate_id": "oa-index-4024d25760f9d47cf3bc",
+      "outcome": "facts_found",
+      "rows": 35
+    },
+    {
+      "candidate_id": "oa-index-665ec0fe6edbf870dd1e",
+      "outcome": "verified_first_party_press_calendar",
+      "rows": 9
+    }
+  ]
 }
