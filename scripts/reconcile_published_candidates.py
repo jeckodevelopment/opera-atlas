@@ -669,7 +669,8 @@ def verified_reobservations(candidates, detail, manifest, programs):
         if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest) or bellini_complete(e,manifest):
             resolved.add(row["id"])
             continue
-        facts=e.get("event_facts",[])
+        from scripts.reviewed_dated_exclusions import excludes_fact
+        facts=[f for f in e.get("event_facts",[]) if not excludes_fact(e,f)]
         if not facts:continue
         observed=set()
         try:
@@ -696,7 +697,8 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
               identity_verified:set[tuple[str,str]]|None=None,
               other_venue_urls:set[tuple[str,str]]|None=None,
               published_event_aliases:set[tuple[str,str]]|None=None,
-              resolved_reobservations:set[str]|None=None)->tuple[dict,dict]:
+              resolved_reobservations:set[str]|None=None,
+              dated_excluded:set[str]|None=None)->tuple[dict,dict]:
     if candidates.get("schema_version")!=1 or not isinstance(candidates.get("candidates"),list):
         raise ValueError("invalid season index candidate registry")
     updated={"schema_version":1,"candidates":[]}
@@ -705,7 +707,7 @@ def reconcile(candidates:dict,verified_urls:set[str],*,
         entry=row.copy()
         if entry.get("status") in AUTO_STATES:
             key=(entry["source_key"],entry["official_url"])
-            if excluded_nonopera(entry["source_key"],entry["official_url"]):
+            if entry["id"] in (dated_excluded or set()) or excluded_nonopera(entry["source_key"],entry["official_url"]):
                 now="excluded_nonopera"
             elif entry.get("reobserves"):
                 # The original URL's published status is not evidence that
@@ -825,7 +827,9 @@ def run(*,check:bool=False):
     verona_aliases={(e["source_key"],e["source_url"]) for e in detail.get("evidence",[])
                     if matches_published_slots(e,manifest)}
     # Only independently matched exact recite, not the presence of a URL.
+    from scripts.reviewed_dated_exclusions import excluded_observations
     updated,report=reconcile(original,published,
+                             dated_excluded=excluded_observations(detail),
                              other_season_urls=official_older,
                              cagliari_season_urls=cagliari_2027,
                              ambiguous_urls=ambiguous,

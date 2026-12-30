@@ -10,9 +10,9 @@ class ReviewedMigrationsTests(unittest.TestCase):
     def test_registered_original_operations_and_phase_order(self):
         actual={k: [fn.__module__ for fn in calls] for k,calls in migrations.PHASES.items()}
         self.assertEqual(actual,{
-            "cached-preflight":["scripts.repair_livorno_mascagni_staging"],
+            "cached-preflight":["scripts.repair_livorno_mascagni_staging","scripts.reviewed_dated_exclusions"],
             "acquisition-review":["scripts.apply_rovigo_additional_reviewed","scripts.apply_rovigo_public_reviewed"],
-            "canonical-repair":["scripts.repair_petruzzelli_mixed_program","scripts.reconcile_fenice_malibran","scripts.reconcile_catania_metropolitan"],
+            "canonical-repair":["scripts.repair_petruzzelli_mixed_program","scripts.reconcile_fenice_malibran","scripts.reconcile_catania_metropolitan","scripts.reviewed_dated_exclusions"],
             "cached-review":["scripts.apply_rovigo_public_reviewed"],
         })
 

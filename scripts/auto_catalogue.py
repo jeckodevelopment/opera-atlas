@@ -889,7 +889,9 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
             continue
         # Both the explicitly named work and composer must be present in the
         # evidence; an Event title alone never establishes a canonical opera.
-        rows=item.get("event_facts",[])
+        from scripts.reviewed_dated_exclusions import excludes_fact
+        rows=[row for row in item.get("event_facts",[]) if not excludes_fact(item,row)]
+        if not rows and item.get("event_facts"):continue
         if key=="udine-nuovo-rolling":
             # Official Teatro Scuola lists these as school-only dress rehearsals.
             from scripts.review_pordenone_udine import SCHOOL_DATES

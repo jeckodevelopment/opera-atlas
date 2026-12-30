@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "source_key": "carlo-felice-season-2026-27",
+      "source_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
+      "title": "I Capuleti e i Montecchi",
+      "composer": "Vincenzo Bellini",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "slots": [["2026-11-20", "20:00"], ["2026-11-22", "15:00"], ["2026-11-25", "20:00"], ["2026-11-27", "20:00"]],
+      "reason": "full_opera_replaced_by_excerpt_selection",
+      "reviewed_on": "2026-12-30",
+      "evidence_urls": [
+        "https://liguriaday.it/2026/11/21/carlo-felice-il-coro-sciopera-e-i-capuleti-e-montecchi-va-in-scena-a-meta/",
+        "https://www.artesnews.it/tipologie/recensioni/genova-teatro-carlo-felice-i-capuleti-e-montecchi-di-vincenzo-bellini-in-formato-ridotto/",
+        "https://www.rumorscena.com/29/11/2026/annullata-lopera-i-capuleti-e-i-montecchi-al-carlo-felice-di-genova-solisti-e-orchestra-in-scena-per-il-pubblico",
+        "https://liricaoggi.wordpress.com/author/liricaoggi/"
+      ],
+      "note": "The theatre's ticket grid still lists all four original dates. Contemporary reporting and independent eyewitness accounts of the 25 and 27 November events establish that the integral opera was cancelled and replaced by a selection of excerpts; the rehearsal on 18 November is not a public performance. The exclusion concerns these slots only, not the work or reused URL."
+    }
+  ]
+}
