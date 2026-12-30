@@ -3,36 +3,7 @@
   "new_stagings": 0,
   "new_recite": 0,
   "consolidated_stagings": 0,
-  "auto_skipped": [
-    {
-      "candidate_id": "oa-index-1cada6d602e2036203c6",
-      "reason": "incomplete_work_or_clock"
-    },
-    {
-      "candidate_id": "oa-index-19475f8e5001d0a3b6be",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-541a74a96ba247f5bcda",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-6f28014347703e934739",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-70a695b321544f6e347e",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-e6fa1ce65b794ae34e41",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-1cada6d602e2036203c6",
-      "reason": "incomplete_work_or_clock"
-    }
-  ],
+  "auto_skipped": [],
   "new_works": 0,
   "enriched_recite_times": 0,
   "normalized_work_titles": 0
