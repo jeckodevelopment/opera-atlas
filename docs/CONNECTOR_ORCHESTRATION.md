@@ -130,3 +130,19 @@ Gate di rilascio: nessuna perdita di funzionalità o evidenza recuperabile, ness
 ## 11. Baseline operativa del 2 dicembre 2026
 
 L'esecuzione [46978227388](https://github.com/jeckodevelopment/opera-atlas/actions/runs/46978227388) ha completato l'acquisizione ma fallito un test finale che ereditava lo stato operativo di differimento del runner. Il job offline di recupero ha importato 37 record candidati e 23 record di evidenza, nessuno trattenuto per conflitto, e il push è riuscito. Non sono necessariamente nuove opere o recite. Tempo complessivo registrato 18m55s contro 29m31s della precedente esecuzione di confronto [46936307056](https://github.com/jeckodevelopment/opera-atlas/actions/runs/46936307056): entrambi i run hanno avuto una validazione finale fallita; differenza indicativa, non benchmark controllato. Conservare questi esiti come baseline storica, non come KPI permanenti.
+
+
+## Coordinamento incrementale dei publisher (30 dicembre 2026)
+
+I job di pubblicazione offline delle candidate, recupero del catalogo,
+copertine e indice di integrazione condividono la coda
+`atlas-canonical-publication` a livello di job, con `queue: max`:
+le richieste di publisher in attesa non si sostituiscono a vicenda. La
+scansione nazionale, health e dettagli conservano i propri gruppi; restano
+validi il confronto su main e il recupero dei checkpoint, anche in caso
+di modifiche esterne o coda satura. Non si introduce un lock durante
+l'intera scansione nazionale. Le sole osservazioni diagnostiche
+indipendenti elencate in `safe_push_catalog` non invalidano un commit
+canonico disgiunto; un aggiornamento concorrente dello stesso file
+non viene mai sovrascritto. È un passo verso A7, non l'estrazione
+completa dei checkpoint dei worker nello scrittore unico.

@@ -26,6 +26,12 @@ concurrency:
 jobs:
   publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Queue short canonical publishers together; long acquisition jobs
+    # keep their independent groups and retain CAS/checkpoint recovery.
+    concurrency:
+      group: atlas-canonical-publication
+      queue: max
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

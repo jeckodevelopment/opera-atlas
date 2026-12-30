@@ -36,6 +36,25 @@ class CatalogWorkflowCoordinationTests(unittest.TestCase):
         self.assertNotIn("gh api",workflow)
         self.assertNotIn("--allow-network",workflow)
 
+    def test_short_writers_share_non_canceling_fifo_without_locking_crawl(self):
+        for workflow,job in (
+            ("publish-cached-catalog.yml","publish"),
+            ("refresh-work-artwork.yml","artwork"),
+            ("publish-integration-index.yml","publish"),
+            ("refresh-catalog.yml","recover_from_checkpoint"),
+        ):
+            with self.subTest(workflow=workflow):
+                source=(ROOT/workflow).read_text(encoding="utf-8")
+                job_body=source.split("\n  "+job+":\n",1)[1]
+                before_steps=job_body.split("\n    steps:",1)[0]
+                self.assertIn("group: atlas-canonical-publication",before_steps)
+                self.assertIn("queue: max",before_steps)
+                self.assertIn("cancel-in-progress: false",before_steps)
+        full=(ROOT/"refresh-catalog.yml").read_text()
+        self.assertNotIn("atlas-canonical-publication",full.split("\n  recover_from_checkpoint:",1)[0])
+        for workflow in ("refresh-source-health.yml","collect-candidate-details-fast.yml"):
+            self.assertNotIn("atlas-canonical-publication",(ROOT/workflow).read_text())
+
     def test_short_workflows_remain_independent_of_long_crawl(self):
         groups={
             "refresh-catalog.yml":"opera-atlas-public-feed",
