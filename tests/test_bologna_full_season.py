@@ -71,18 +71,25 @@ class BolognaFullSeasonTests(unittest.TestCase):
         self.assertEqual(again[1],registry)
     def test_unknown_source_or_mismatched_composer_cannot_be_seeded(self):
         import copy
-        evidence=copy.deepcopy(self.evidence)
-        sample=next(x for x in evidence["evidence"]
-                    if x.get("source_url","").endswith("/accabadora-2027/"))
+        # The URL may now have multiple independent observations. Corrupt
+        # precisely one and keep a valid second observation of that URL.
+        sample=copy.deepcopy(next(x for x in self.evidence["evidence"]
+                    if x.get("source_url","").endswith("/accabadora-2027/")
+                    and not x.get("parent_candidate_id")))
+        original=sample["candidate_id"]
+        other=copy.deepcopy(sample)
+        other["candidate_id"]="oa-test-accabadora-reobservation"
+        other["parent_candidate_id"]=original
         sample["event_facts"][0]["composer"]="Unrelated Composer"
-        import copy as copy_module
-        scan=copy_module.deepcopy(self.candidates)
-        for candidate in scan["candidates"]:
-            if candidate.get("official_url")==sample["source_url"]:
-                candidate["status"]="needs_review"
-        candidates=official_identity_candidates(
-            evidence,scan,{"schema_version":1,"works":[]})
-        self.assertFalse(any(x["source_url"]==sample["source_url"]
-                             for x in candidates["works"]))
+        candidates={"schema_version":1,"candidates":[
+            {"id":record["candidate_id"],"source_key":record["source_key"],
+             "official_url":record["source_url"],"status":"needs_review"}
+            for record in (sample,other)]}
+        resolved=official_identity_candidates(
+            {"schema_version":1,"evidence":[sample,other]},candidates,
+            {"schema_version":1,"works":[]})
+        self.assertFalse(any(x["candidate_id"]==original for x in resolved["works"]))
+        self.assertEqual([x["candidate_id"] for x in resolved["works"]],
+                         [other["candidate_id"]])
 
 if __name__=="__main__":unittest.main()
