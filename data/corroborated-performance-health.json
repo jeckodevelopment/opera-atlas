@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T00:46:04+00:00",
+  "checked_at": "2026-12-30T06:21:28+00:00",
   "cases": [
     {
       "case_id": "rovigo-traviata-2027",
-      "status": "insufficient_corrob"
+      "status": "fetch_unavailable"
     }
   ]
 }

@@ -1278,6 +1278,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-19475f8e5001d0a3b6be",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/nixon-in-china.html",
+      "content_sha256": "93d61b84c24c9391241696eefb66473483fdd06beb7af4dbfde32313b2357702",
+      "checked_at": "2026-12-30T06:24:24+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nixon in China",
+          "composer": "John Adams",
+          "date": "2027-06-26",
+          "starts_at": "2027-06-26T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Nixon in China",
+          "composer": "John Adams",
+          "date": "2027-06-28",
+          "starts_at": "2027-06-28T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Nixon in China",
+          "composer": "John Adams",
+          "date": "2027-07-05",
+          "starts_at": "2027-07-05T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Nixon in China",
+          "composer": "John Adams",
+          "date": "2027-07-07",
+          "starts_at": "2027-07-07T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Nixon in China",
+          "composer": "John Adams",
+          "date": "2027-07-13",
+          "starts_at": "2027-07-13T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-1a02a18e39758285a976",
       "source_key": "giglio-lucca-opera-2026-27",
       "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
@@ -1450,6 +1495,47 @@
         "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di DOVE NASCE IL MELOGRANO",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-1cada6d602e2036203c6",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+      "content_sha256": "6ba0bebfc53b1c5ab0c9c6d0fded33b270c82ca41c1cc16d5b1beabd07ecb85f",
+      "checked_at": "2026-12-30T06:23:39+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-23",
+          "starts_at": "2027-02-23T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-26",
+          "starts_at": "2027-02-26T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-02-28",
+          "starts_at": "2027-02-28T15:30:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Il trovatore",
+          "date": "2027-03-02",
+          "starts_at": "2027-03-02T20:00:00+01:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/TROVATORE_A_per_sito_ee380fc2dd.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il trovatore",
         "kind": "official_production_image"
       }
     },
@@ -2397,6 +2483,65 @@
         "alt": "Immagine della produzione di Otello",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-25fbee9fd14c76f67513",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/il-trovatore-3/",
+      "content_sha256": "527bc5dfd6842c4170eedc938ab775cdd043700b7aee04f49b0cb0b7c8d13a43",
+      "checked_at": "2026-12-30T06:23:44+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-22",
+          "starts_at": "2027-06-22T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-23",
+          "starts_at": "2027-06-23T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-25",
+          "starts_at": "2027-06-25T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-26",
+          "starts_at": "2027-06-26T18:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-27",
+          "starts_at": "2027-06-27T16:30:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-06-30",
+          "starts_at": "2027-06-30T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Il trovatore",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-07-01",
+          "starts_at": "2027-07-01T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-268aa3f92f6c3dfaafaa",
@@ -4182,6 +4327,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-541a74a96ba247f5bcda",
+      "source_key": "fenice-opera-2026-27",
+      "source_url": "https://www.teatrolafenice.it/event/partenope/",
+      "content_sha256": "214ec298e8dfe1e52f55e14bfe69f558293f167fe51b63cb135adb662cf0d4b0",
+      "checked_at": "2026-12-30T06:23:31+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Partenope",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-09-02",
+          "starts_at": "2027-09-02T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Partenope",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-09-04",
+          "starts_at": "2027-09-04T17:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Partenope",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-09-07",
+          "starts_at": "2027-09-07T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Partenope",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-09-09",
+          "starts_at": "2027-09-09T19:00:00+02:00",
+          "venue": "Teatro Malibran"
+        },
+        {
+          "event_title": "Partenope",
+          "composer": "Georg Friedrich Händel",
+          "date": "2027-09-12",
+          "starts_at": "2027-09-12T17:00:00+02:00",
+          "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-559b2402d287d446c7b2",
       "source_key": "scala-season-2026-27",
       "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/il-barbiere-di-siviglia.html",
@@ -5786,6 +5976,72 @@
       }
     },
     {
+      "candidate_id": "oa-index-6f28014347703e934739",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/die-zauberflote/",
+      "content_sha256": "0da8b9570f1ad196693de7c402baa805eb7635aba3fc1c64eda31d062f21d509",
+      "checked_at": "2026-12-30T06:23:36+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-09",
+          "starts_at": "2027-04-09T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-10",
+          "starts_at": "2027-04-10T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T17:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-13",
+          "starts_at": "2027-04-13T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-14",
+          "starts_at": "2027-04-14T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-15",
+          "starts_at": "2027-04-15T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Die Zauberflöte",
+          "composer": "Wolfgang Amadeus Mozart",
+          "date": "2027-04-17",
+          "starts_at": "2027-04-17T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-70313ef8895b42a91a5b",
       "source_key": "pisa-future-calendar",
       "source_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
@@ -5801,6 +6057,93 @@
           "starts_at": "2027-04-18T15:30:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-70a695b321544f6e347e",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/il-barbiere-di-siviglia.html",
+      "content_sha256": "06f9999eebe89b6ff1ab2d9512383d6702e4e92aa77d3b5d4df90290b75edf45",
+      "checked_at": "2026-12-30T06:24:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-02",
+          "starts_at": "2027-10-02T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-08",
+          "starts_at": "2027-10-08T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-14",
+          "starts_at": "2027-10-14T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-16",
+          "starts_at": "2027-10-16T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-19",
+          "starts_at": "2027-10-19T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-21",
+          "starts_at": "2027-10-21T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-23",
+          "starts_at": "2027-10-23T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-25",
+          "starts_at": "2027-10-25T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-27",
+          "starts_at": "2027-10-27T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-10-29",
+          "starts_at": "2027-10-29T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroallascala.org/static/upload/il-/il-barbiere-di-siviglia.jpg",
+        "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/il-barbiere-di-siviglia.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il barbiere di Siviglia",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-71feb2c03e06415fa1c9",
@@ -6364,6 +6707,37 @@
           "venue": "Teatro Massimo"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-7a2d4788abe1ebaccb52",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/i-due-foscari-2027/",
+      "content_sha256": "05a29dab1d0ebbe0fa1ddb62317e91c440f0a71353b0e8de0877db7f46ef2f24",
+      "checked_at": "2026-12-30T06:22:47+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I due Foscari",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Auditorium Manzoni",
+          "date": "2027-09-23",
+          "starts_at": "2027-09-23T20:00:00+02:00"
+        },
+        {
+          "event_title": "I due Foscari",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Auditorium Manzoni",
+          "date": "2027-09-26",
+          "starts_at": "2027-09-26T16:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-I-due-Foscari_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/i-due-foscari-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di I due Foscari",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-7ab5330e38ed48b21f34",
@@ -13169,6 +13543,65 @@
           "venue": "Teatro Regio di Parma",
           "date": "2026-12-05",
           "starts_at": "2026-12-05T18:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-e6fa1ce65b794ae34e41",
+      "source_key": "massimo-season-2026-27",
+      "source_url": "https://www.teatromassimo.it/event/ernani-2/",
+      "content_sha256": "5b016b1f066a879aaa2265d1561375185eb03dfbce867c685283eacaacb4f956",
+      "checked_at": "2026-12-30T06:23:40+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-10-31",
+          "starts_at": "2027-10-31T20:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-02",
+          "starts_at": "2027-11-02T18:30:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-03",
+          "starts_at": "2027-11-03T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-04",
+          "starts_at": "2027-11-04T18:30:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-05",
+          "starts_at": "2027-11-05T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-06",
+          "starts_at": "2027-11-06T19:00:00+01:00",
+          "venue": "Teatro Massimo"
+        },
+        {
+          "event_title": "Ernani",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-11-07",
+          "starts_at": "2027-11-07T17:30:00+01:00",
+          "venue": "Teatro Massimo"
         }
       ]
     },

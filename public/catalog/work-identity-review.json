@@ -1,17 +1,35 @@
 {
-  "checked_at": "2026-12-30T01:57:41+00:00",
-  "groups": [],
+  "checked_at": "2026-12-30T06:24:27+00:00",
+  "groups": [
+    {
+      "candidate_ids": [
+        "oa-index-1cada6d602e2036203c6"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 4,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/il-trovatore-2027"
+        }
+      ],
+      "title": "Il trovatore"
+    }
+  ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 0,
+    "candidates_checked": 8,
     "candidates_without_facts": 0,
-    "facts_examined": 0,
-    "facts_resolved": 0,
+    "facts_examined": 48,
+    "facts_resolved": 44,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 0,
-    "unmatched_groups": 0
+    "unmatched_facts": 4,
+    "unmatched_groups": 1
   },
   "truncated": false
 }
