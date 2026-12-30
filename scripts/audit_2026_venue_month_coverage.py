@@ -318,14 +318,28 @@ def build_matrix(venues, registry, manifest, programs, historical, h1, h2,
     unpublished_leads=defaultdict(list)
     reconciliation=[]
     reconciliation_counts=Counter()
+    from scripts.reviewed_dated_exclusions import decisions
     for vid, entries in verified_leads.items():
         for lead in entries:
-            state=reconcile_lead(lead,vid,reconciliation_candidates)
+            # A positively verified withdrawal supersedes the original
+            # archival announcement, which remains in the audit evidence.
+            exclusion=next((d for d in decisions()
+                if d["source_url"]==lead["official_url"]
+                and d["city"]==by_id[vid]["city"] and d["venue"]==by_id[vid]["name"]
+                and canonical(d["title"])==canonical(lead["title"])
+                and canonical(d["composer"])==canonical(lead["composer"])
+                and [lead["date"],lead["time"]] in d["slots"]),None)
+            state=("reviewed_withdrawal" if exclusion
+                   else reconcile_lead(lead,vid,reconciliation_candidates))
+            requires_review=state not in {"exact_match","reviewed_withdrawal"}
             row=dict(lead,venue_id=vid,reconciliation_status=state,
-                     publication_review_required=state!="exact_match")
+                     publication_review_required=requires_review)
+            if exclusion:
+                row["review_reason"]=exclusion["reason"]
+                row["review_evidence_urls"]=exclusion["evidence_urls"]
             reconciliation.append(row)
             reconciliation_counts[state]+=1
-            if state!="exact_match":
+            if requires_review:
                 unpublished_leads[vid].append(row)
                 lead_counts[vid]+=1
     rows = []
@@ -417,7 +431,7 @@ def build_matrix(venues, registry, manifest, programs, historical, h1, h2,
         "official_lead_reconciliation_counts":dict(sorted(reconciliation_counts.items())),
         "official_lead_reconciliation":reconciliation,
         "official_lead_venues_with_zero_published":sum(
-            bool(verified_leads[v["id"]]) and
+            any(x["venue_id"]==v["id"] and x["reconciliation_status"]!="reviewed_withdrawal" for x in reconciliation) and
             not any(r["published_showtimes"] for r in rows if r["venue_id"]==v["id"])
             for v in venue_rows),
         "published_2026_showtimes":sum(x["published_showtimes"] for x in rows),

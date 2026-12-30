@@ -470,7 +470,8 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
     found=[(key,value) for key,value in registry["venues"].items()
            if value["city"]==city and value["name"]==canonical_name
            and key==city+"|"+(default_venue if source_key=="savona-giocosa-rolling-opera" else canonical_name)]
-    catalogue_name=INTERNAL_ROOMS.get((source_key,venue),venue)
+    catalogue_name=(canonical_name if source_key=="mantova-sociale-rolling-opera"
+                    else INTERNAL_ROOMS.get((source_key,venue),venue))
     return (city,catalogue_name,found[0][1] if found else None) if len(found)<=1 else None
 
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):

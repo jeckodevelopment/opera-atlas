@@ -95,8 +95,12 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual({"Teatro Sociale","Arena di Verona","Arena Sferisterio","Teatro Filarmonico","Gran Teatro Giacomo Puccini","Teatro Vittorio Emanuele","Teatro Lirico di Cagliari","Teatro Ponchielli","Teatro Coccia","Teatro del Giglio Giacomo Puccini","Teatro Sociale di Mantova","Teatro Dante Alighieri","Teatro Alfieri","Teatro all'Antica","Teatro Nazionale","Teatro Auditorium Manzoni","Teatro Ariosto","Teatro Comunale di Bolzano","Sanbàpolis","Teatro Antico di Taormina"},
                          set(sources))
         for entry in sources.values():
-            self.assertEqual("published_not_exhaustively_verified" if entry["venue"] in {"Teatro Lirico di Cagliari","Teatro Sociale","Arena di Verona","Teatro Filarmonico","Teatro Vittorio Emanuele","Teatro Ponchielli","Teatro del Giglio Giacomo Puccini","Teatro Coccia","Teatro Sociale di Mantova","Teatro Alfieri","Arena Sferisterio","Gran Teatro Giacomo Puccini","Teatro Dante Alighieri","Teatro all'Antica","Teatro Nazionale","Teatro Auditorium Manzoni","Teatro Ariosto","Teatro Comunale di Bolzano","Sanbàpolis","Teatro Antico di Taormina"} else "zero_published_with_official_opera_leads",
-                             entry["audit_priority"])
+            if entry["published_2026_showtimes"]:
+                self.assertEqual("published_not_exhaustively_verified",entry["audit_priority"])
+            elif entry["official_unpublished_opera_lead_count"]:
+                self.assertEqual("zero_published_with_official_opera_leads",entry["audit_priority"])
+            else:
+                self.assertFalse(entry["official_opera_lead_review_required"])
             self.assertFalse(entry["missing_recite_certified"])
         self.assertEqual(0,sources["Teatro Sociale"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Arena di Verona"]["official_unpublished_opera_lead_count"])
@@ -105,7 +109,13 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertEqual(0,sources["Gran Teatro Giacomo Puccini"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Vittorio Emanuele"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Lirico di Cagliari"]["official_unpublished_opera_lead_count"])
-        self.assertEqual(108,r["official_lead_reconciliation_counts"]["exact_match"])
+        self.assertEqual(107,r["official_lead_reconciliation_counts"]["exact_match"])
+        self.assertEqual(1,r["official_lead_reconciliation_counts"]["reviewed_withdrawal"])
+        withdrawn=next(x for x in r["official_lead_reconciliation"]
+                       if x["reconciliation_status"]=="reviewed_withdrawal")
+        self.assertEqual(("2026-12-20","17:30","official_postponement"),
+                         (withdrawn["date"],withdrawn["time"],withdrawn["review_reason"]))
+        self.assertFalse(withdrawn["publication_review_required"])
         self.assertEqual(0,sources["Teatro Ponchielli"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro Coccia"]["official_unpublished_opera_lead_count"])
         self.assertEqual(0,sources["Teatro del Giglio Giacomo Puccini"]["official_unpublished_opera_lead_count"])

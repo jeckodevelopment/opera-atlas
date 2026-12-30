@@ -54,6 +54,16 @@ class MantovaSocialeConnectorTests(unittest.TestCase):
         self.assertEqual(parse_detail(data,url=DETAIL)[3],
                          [("2027-12-19","17:30")])
 
+    def test_forward_and_backward_postponement_notices(self):
+        old = fixture(title="LA TRAVIATA - RINVIATO A SABATO 6 FEBBRAIO 2027 ORE 20.00")
+        self.assertEqual(parse_detail(old,url=DETAIL),
+                         ("La traviata","Giuseppe Verdi","Teatro Sociale",[("2027-02-06","20:00")]))
+        new = fixture(title="LA TRAVIATA - SPOSTATO DA DOMENICA 20 DICEMBRE 2026",
+                      time="sabato 6 febbraio 2027 ore 20:00")
+        self.assertEqual(parse_detail(new,url=DETAIL)[3],[("2027-02-06","20:00")])
+        with self.assertRaisesRegex(ValueError,"postponement without confirmed"):
+            parse_detail(fixture(title="LA TRAVIATA - RINVIATO A DATA DA DESTINARSI"),url=DETAIL)
+
     def test_refuses_nonopera_unattributed_venue_and_unsupported_date(self):
         cases=(fixture(title="A CHRISTMAS CAROL",genre="musical"),
                fixture(composer="uncredited"),

@@ -94,11 +94,16 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     page.feed(html)
     if len(page.headings) != 1:
         raise ValueError("Mantova opera heading missing or ambiguous")
-    title = page.headings[0].strip()
+    heading = page.headings[0].strip()
+    # The theatre retains the original date in its header even after a
+    # postponement. A forward notice must override that obsolete date; a
+    # backward notice describes the already rescheduled event.
+    notice = re.split(r"(?i)\s*[-–—]\s*(rinviat[oa]|spostat[oa])\s+(a|da)\s+", heading, maxsplit=1)
+    title = notice[0].strip()
     visible = " ".join(page.parts)
     # Only inspect the event's own heading/date/description, not the footer,
     # navigation or next/previous event teasers.
-    begin = next((i for i, part in enumerate(page.parts) if part == title), None)
+    begin = next((i for i, part in enumerate(page.parts) if part == heading), None)
     if begin is None:
         raise ValueError("Mantova event body missing")
     primary = " ".join(page.parts[begin:begin + 85]).split("precedente:", 1)[0]
@@ -122,7 +127,16 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
         raise ValueError("Mantova composer not unambiguously credited")
     if not re.search(r"\bTeatro Sociale di Mantova\b", primary, re.I):
         raise ValueError("Mantova official venue missing")
-    matches = DATE.findall(primary)
+    if len(notice) == 4 and notice[2].casefold() == "a":
+        # Do not publish the old date or infer a new date from prose.
+        # Only an explicitly dated and timed replacement in the notice
+        # establishes the new slot.
+        replacement = re.sub(r"(?i)ore\s+([0-2]?\d)\.([0-5]\d)", r"ore \1:\2", notice[3])
+        matches = DATE.findall(replacement)
+        if len(matches) != 1:
+            raise ValueError("Mantova postponement without confirmed replacement date")
+    else:
+        matches = DATE.findall(primary)
     if not matches or len(matches) > 16:
         raise ValueError("Mantova date/time not verified")
     rows = set()
@@ -140,3 +154,33 @@ def parse_detail(html: str, *, url: str) -> tuple[str, str, str, list[tuple[str,
     # Only source-credited names are published; the canonical work resolver
     # independently confirms work/composer identity.
     return title.capitalize() if title.isupper() else title, composer, "Teatro Sociale", sorted(rows)
+
+def matches_published_slots(observation: dict, manifest: dict) -> bool:
+    """Both official URLs for a postponed event may confirm the same recita."""
+    if observation.get("source_key") != KEY or not eligible_detail(observation.get("source_url", "")):
+        return False
+    facts = observation.get("event_facts") or []
+    if not facts:
+        return False
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    rome = ZoneInfo("Europe/Rome")
+    normalized = lambda value: str(value or "").strip().casefold()
+    identities = {(normalized(f.get("event_title")), normalized(f.get("composer"))) for f in facts}
+    if len(identities) != 1 or any(f.get("venue") not in {"Teatro Sociale","Teatro Sociale di Mantova"} for f in facts):
+        return False
+    slots = set()
+    for f in facts:
+        try:
+            stamp = datetime.fromisoformat(f["starts_at"])
+            if stamp.tzinfo is None or stamp.astimezone(rome).date().isoformat() != f["date"]:
+                return False
+            slots.add((f["date"],stamp.astimezone(rome).strftime("%H:%M")))
+        except (KeyError,ValueError,TypeError):
+            return False
+    return sum(
+        p.get("municipality") == "Mantova" and p.get("venue") == "Teatro Sociale di Mantova"
+        and (normalized(p.get("title")),normalized(p.get("composer"))) in identities
+        and slots <= set(map(tuple,p.get("dates",[])))
+        for p in manifest.get("productions",[])
+    ) == 1
