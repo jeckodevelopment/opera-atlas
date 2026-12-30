@@ -103,6 +103,10 @@ def health_section(lines, title, before, now):
     lines.append(f"**Osservazioni nuove:** {len(observed)} · **Checkpoint precedenti/riusati:** {reused}")
     lines.append(" · ".join(f"**{label}:** {counts[label]}" for label in
                          ("Riuscite", "Programma futuro non verificato", "Anomalie", "Non eseguite")))
+    reused_robots = sum(row.get("robots_policy_reuses", 0) for row in observed)
+    reused_pages = sum(row.get("shared_fetch_reuses", 0) for row in observed)
+    if reused_robots or reused_pages:
+        lines.append(f"**Richieste evitate nel ciclo:** pagine {reused_pages} · regole robots valide {reused_robots}")
     if issues:
         lines.extend(["", "| Fonte | Esito / motivo | Durata |", "|---|---|---:|"])
         for row in sorted(issues, key=lambda x: x["key"]):

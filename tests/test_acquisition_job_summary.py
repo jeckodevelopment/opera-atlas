@@ -45,6 +45,13 @@ class AcquisitionJobSummaryTests(unittest.TestCase):
                       "connector_execution_error","bad: 8.0s"):
             self.assertIn(value,text)
 
+    def test_shared_pages_and_robots_are_counted_separately(self):
+        rows=self.after[summary.INDEX_HEALTH]["sources"]
+        rows[0]["shared_fetch_reuses"]=2
+        rows[0]["robots_policy_reuses"]=8
+        rows[2]["robots_policy_reuses"]=1
+        self.assertIn("pagine 2 · regole robots valide 9",self.render())
+
     def test_delta_is_not_a_fixed_catalogue_count_or_publication_claim(self):
         text=self.render()
         self.assertIn("**Nuove identità candidate:** 1",text)
