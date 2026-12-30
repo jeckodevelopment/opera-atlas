@@ -7421,23 +7421,6 @@
     {
       "aliases": [],
       "composer_ids": [
-        "oa-c-000069"
-      ],
-      "fallback_image": null,
-      "id": "oa-s-000108",
-      "image": null,
-      "production_kind": "staging",
-      "subtitle": "Teatro Carlo Felice",
-      "title": "I Capuleti e i Montecchi",
-      "type": "production",
-      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/i-capuleti-e-i-montecchi/",
-      "work_ids": [
-        "oa-w-000055"
-      ]
-    },
-    {
-      "aliases": [],
-      "composer_ids": [
         "oa-c-000070"
       ],
       "fallback_image": null,
@@ -14367,5 +14350,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "345c8e6ccdf6a71ce2b4276159086078ce589892"
+  "source_revision": "1bc2ea34ffe451e57a8041eb1cb94378a680988d"
 }
