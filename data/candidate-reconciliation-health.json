@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T06:28:19+00:00",
+  "checked_at": "2026-12-30T06:28:23+00:00",
   "total": 777,
   "states": {
     "already_catalogued": 426,
@@ -9,46 +9,5 @@
     "needs_review": 12,
     "not_at_venue": 4
   },
-  "changes": [
-    {
-      "candidate_id": "oa-index-19475f8e5001d0a3b6be",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-1cada6d602e2036203c6",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-25fbee9fd14c76f67513",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-541a74a96ba247f5bcda",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-6f28014347703e934739",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-70a695b321544f6e347e",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-7a2d4788abe1ebaccb52",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    },
-    {
-      "candidate_id": "oa-index-e6fa1ce65b794ae34e41",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    }
-  ]
+  "changes": []
 }
