@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T07:13:31+00:00",
+  "checked_at": "2026-12-30T14:22:57+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -108,6 +108,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/falstaff/"
     },
     {
+      "candidate_id": "oa-index-0433047ba7caf5137bb3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000013",
+      "source_key": "reggio-valli-opera-2026-27",
+      "official_url": "https://www.iteatri.re.it/spettacolo/death-in-venice/"
+    },
+    {
       "candidate_id": "oa-index-04fc7625bab27446a05d",
       "status": "already_catalogued",
       "work_id": "oa-w-000097",
@@ -183,6 +190,13 @@
       "work_id": "oa-w-000085",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/cristoforo-colombo/"
+    },
+    {
+      "candidate_id": "oa-index-0cf684aa05e0cc2d89e6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/"
     },
     {
       "candidate_id": "oa-index-0da766cb52d550c48c16",
@@ -451,11 +465,25 @@
       "official_url": "https://www.teatroalfieriasti.it/event/aida/"
     },
     {
+      "candidate_id": "oa-index-22b7c077eed669781778",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000071",
+      "source_key": "lirico-cagliari-opera-2027",
+      "official_url": "https://www.liricocagliari.it/evento/don-carlos/"
+    },
+    {
       "candidate_id": "oa-index-233c880020b5ce74f2ea",
       "status": "already_catalogued",
       "work_id": "oa-w-000002",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/litaliana-in-algeri/"
+    },
+    {
+      "candidate_id": "oa-index-248387d5cb198fd246f2",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "piacenza-opera-2026-27",
+      "official_url": "https://teatripiacenza.it/event/aida/"
     },
     {
       "candidate_id": "oa-index-24cebce7bb9240992447",
@@ -1466,6 +1494,13 @@
       "official_url": "https://www.arena.it/arena-opera-festival/aida-ed-stefano-poda/"
     },
     {
+      "candidate_id": "oa-index-9c0a94ebea727f27b18c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000043",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/il-ritorno-di-ulisse-in-patria-2027/"
+    },
+    {
       "candidate_id": "oa-index-9c8433ba74501efca6eb",
       "status": "already_catalogued",
       "work_id": "oa-w-000033",
@@ -1669,6 +1704,13 @@
       "official_url": "https://www.vicenzainlirica.it/il-barbiere-di-siviglia-rossini/"
     },
     {
+      "candidate_id": "oa-index-afc1626110fb7d279dd1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000052",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/dido-and-aeneas.html"
+    },
+    {
       "candidate_id": "oa-index-b0533f3e143694200e0b",
       "status": "already_catalogued",
       "work_id": "oa-w-000018",
@@ -1807,6 +1849,13 @@
       "work_id": "oa-w-000015",
       "source_key": "piacenza-opera-2026-27",
       "official_url": "https://teatripiacenza.it/event/aida/"
+    },
+    {
+      "candidate_id": "oa-index-be46eb812dcc5b70d3f5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000024",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/"
     },
     {
       "candidate_id": "oa-index-bf778bbaf1cca4ef8024",
@@ -1989,6 +2038,13 @@
       "work_id": "oa-w-000082",
       "source_key": "bellini-catania-opera-2026-27",
       "official_url": "https://www.teatromassimobellini.it/eventi/le-nozze-dellorso/"
+    },
+    {
+      "candidate_id": "oa-index-d566313e96f346e4277e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000061",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/iphigenie-en-tauride/"
     },
     {
       "candidate_id": "oa-index-d57bc48906ae6fab723c",
