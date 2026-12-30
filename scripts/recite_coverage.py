@@ -63,6 +63,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
     known = defaultdict(set)
     url_venues = defaultdict(set)
     records = {}
+    published_stagings = {}
+    reviewed_corrections = registry.get("reviewed_venue_corrections", {})
 
     def register(city, venue, region="", venue_id=None):
         pair = venue_pair(city, venue)
@@ -96,6 +98,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
         if p.get("source_url"):
             url_venues[normalized_url(p["source_url"])].add(key)
         s = row_for(key)
+        if stage.get("id"):
+            published_stagings[stage["id"]] = (p, key)
         for day, hour in p["dates"]:
             token = (day, hour or "")
             s["published"].add(token)
@@ -175,9 +179,28 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
                 # unresolved evidence separately for explicit review.
                 key = "unresolved:" + source_key + "|" + canonical(venue)
                 records.setdefault(key, ("", venue, ""))
-            s = row_for(key)
             hour = timestamp[11:16] if timestamp else ""
             token = (day, hour)
+            # An explicitly reviewed correction of a historical observation
+            # may supersede its former venue. Match the exact observation,
+            # source, work, reviewed slot and still-published destination.
+            # Do not infer reassignment from URL or city alone: an unreviewed
+            # conflicting venue or changed date/clock must remain visible.
+            correction=reviewed_corrections.get(page.get("candidate_id"),{})
+            target=published_stagings.get(correction.get("staging_id"))
+            if (target and correction.get("source_key")==source_key
+                    and correction.get("source_url")==page.get("source_url")
+                    and correction.get("previous_venue_id")==key
+                    and list(token) in correction.get("slots",[])):
+                production,destination=target
+                if (destination==correction.get("venue_id")
+                        and production.get("source_url")==page.get("source_url")
+                        and fact.get("event_title") and fact.get("composer")
+                        and canonical(fact["event_title"])==canonical(production.get("title",""))
+                        and canonical(fact["composer"])==canonical(production.get("composer",""))
+                        and list(token) in production["dates"]):
+                    key=destination
+            s = row_for(key)
             if (key, token) in seen:
                 continue
             seen.add((key, token))

@@ -55,6 +55,19 @@ def reconcile(facts,registry,urls):
             if stage["venue_id"]!=r["venues"][CITY+"|"+WRONG_VENUE]["id"]:raise ValueError("Fenice staging venue mismatch")
             canonical["venue"]=VENUE;stage["venue_id"]=VENUE_ID;report["moved_stagings"]+=1
         elif stage["venue_id"]!=VENUE_ID:raise ValueError("Malibran staged venue mismatch")
+        # Retain this editorial correction separately from the immutable
+        # original observation. The coverage report can now reconcile only
+        # the reviewed slots, with their original source identity.
+        from opera_atlas.reobservations import base_id
+        source_key="fenice-opera-2026-27"
+        observation=base_id(source_key,url)
+        correction={"source_key":source_key,"source_url":url,"staging_id":sid,
+                    "previous_venue_id":r["venues"][CITY+"|"+WRONG_VENUE]["id"],
+                    "venue_id":VENUE_ID,"slots":[list(slot) for slot in slots]}
+        corrections=r.setdefault("reviewed_venue_corrections",{})
+        if observation in corrections and corrections[observation]!=correction:
+            raise ValueError("Conflicting reviewed venue correction")
+        corrections[observation]=correction
         # A re-observation can have created a duplicate under the correct
         # venue. Retire only provably identical recite and retain older IDs.
         for duplicate in list(f["productions"]):

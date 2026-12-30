@@ -39,6 +39,43 @@ class FeniceMalibranTests(unittest.TestCase):
         self.assertEqual((f2,r2,u2),(facts,registry,urls))
         self.assertTrue(all(v==0 for v in second.values()))
 
+    def test_reviewed_old_venue_does_not_count_ten_fictitious_missing_recite(self):
+        from scripts.recite_coverage import detect
+        from opera_atlas.reobservations import base_id
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        facts,registry,urls,_=reconcile(self.facts,self.registry,self.urls)
+        source="fenice-opera-2026-27"
+        reviewed=[]
+        productions=[]
+        for key,(path,title,composer,_,_,slots) in REASSIGN.items():
+            url=BASE+path
+            productions.append(next(p for p in facts["productions"] if p["key"]==key))
+            reviewed.append({"candidate_id":base_id(source,url),"source_key":source,"source_url":url,
+                "status":"needs_editorial_review","event_facts":[
+                    {"event_title":title,"composer":composer,"venue":"Teatro La Fenice","date":day,
+                     "starts_at":datetime.fromisoformat(day+"T"+hour).replace(
+                        tzinfo=ZoneInfo("Europe/Rome")).isoformat()} for day,hour in slots]})
+        selected={"reviewed_on":facts["reviewed_on"],"productions":productions}
+        result=detect(selected,{"evidence":reviewed},registry=registry)["venues"]
+        self.assertEqual([(r["venue"],r["published"],r["found"],r["missing"]) for r in result],
+                         [("Teatro Malibran",10,10,0)])
+        # Only the reviewed observation and exact clock are corrected.
+        # A later independent observation of a changed venue, or a new clock,
+        # is still visible and must not be masked by a title/URL-wide rule.
+        independent=copy.deepcopy(reviewed[0])
+        independent["candidate_id"]="oa-index-independent-fenice"
+        independent["event_facts"]=independent["event_facts"][:1]
+        altered=copy.deepcopy(reviewed[1])
+        altered["event_facts"]=altered["event_facts"][:1]
+        altered["event_facts"][0]["starts_at"]=altered["event_facts"][0]["date"]+"T22:00:00+02:00"
+        rows=detect(selected,{"evidence":[*reviewed,independent,altered]},registry=registry)["venues"]
+        previous=next(r for r in rows if r["venue"]=="Teatro La Fenice")
+        self.assertEqual(previous["missing"],2)
+        # Reconciliation itself cannot allocate IDs or change dates again.
+        f2,r2,u2,_=reconcile(facts,registry,urls)
+        self.assertEqual((f2,r2,u2),(facts,registry,urls))
+
     def test_public_original_opera_not_excluded_and_school_slots_excluded(self):
         from scripts.collect_candidate_details import parse_source_credited_opera_detail
         key="fenice-opera-2026-27"
