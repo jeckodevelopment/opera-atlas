@@ -35,6 +35,8 @@ class TriggerScopeTests(unittest.TestCase):
             "scripts/push_pipeline_operations_health.py",
             "scripts/audit_public_atlas.py",
             "scripts/push_live_publication_audit.py",
+            "scripts/recover_source_evidence.py",
+            "scripts/safe_push_catalog.py",
             "tests/test_pipeline_operations_health.py",
             "tests/test_diagnostics_lifecycle.py",
         ):
