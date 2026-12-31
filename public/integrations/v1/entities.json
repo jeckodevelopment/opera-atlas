@@ -5539,6 +5539,54 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000082"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000173",
+      "image": null,
+      "subtitle": "Francesco Cavalli",
+      "title": "Le nozze di Teti e Peleo",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/le-nozze-di-teti-e-peleo/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000015"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000174",
+      "image": {
+        "alt": "Ritratto di Claudio Monteverdi",
+        "author": "Bernardo Strozzi",
+        "credit": "Bernardo Strozzi — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Bernardo_Strozzi_-_Claudio_Monteverdi_%28c.1630%29.jpg/960px-Bernardo_Strozzi_-_Claudio_Monteverdi_%28c.1630%29.jpg"
+      },
+      "subtitle": "Claudio Monteverdi",
+      "title": "L’incoronazione di Poppea",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/incoronazione-di-poppea/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000087"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000175",
+      "image": null,
+      "subtitle": "Mauro Montalbetti",
+      "title": "Teodora Imperatrice",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/teodora-imperatrice/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -13392,6 +13440,74 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000043"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000472",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Bibiena",
+      "title": "Dido and Æneas",
+      "type": "production",
+      "url": "https://opera.plus/atlas/mantova/teatro-bibiena/dido-and-aeneas/",
+      "work_ids": [
+        "oa-w-000052"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000082"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000473",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Le nozze di Teti e Peleo",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/le-nozze-di-teti-e-peleo/",
+      "work_ids": [
+        "oa-w-000173"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000015"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000474",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "L’incoronazione di Poppea",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/incoronazione-di-poppea/",
+      "work_ids": [
+        "oa-w-000174"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000087"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000475",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Chiesa di Sant’Agostino",
+      "title": "Teodora Imperatrice",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/chiesa-di-sant-agostino/teodora-imperatrice/",
+      "work_ids": [
+        "oa-w-000175"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14538,6 +14654,28 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000108",
+      "image": null,
+      "subtitle": "Mantova",
+      "title": "Teatro Bibiena",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/mantova/teatro-bibiena/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000109",
+      "image": null,
+      "subtitle": "Cremona",
+      "title": "Chiesa di Sant’Agostino",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/cremona/chiesa-di-sant-agostino/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14569,5 +14707,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "80cf01f5c3e9e362c44532fd1725309a375bfbb1"
+  "source_revision": "ed08dede7350c55fad6c7ba5f4da95135ee67635"
 }
