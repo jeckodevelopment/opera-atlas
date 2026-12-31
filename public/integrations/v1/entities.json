@@ -2,7 +2,7 @@
   "catalog_reviewed_on": "2026-12-31",
   "diagnostics": {
     "composer_media_coverage": {
-      "default_image": 68,
+      "default_image": 69,
       "editorial_image": 10,
       "missing": [
         "oa-c-000008",
@@ -17,8 +17,8 @@
         "oa-c-000086",
         "oa-c-000087"
       ],
-      "total": 87,
-      "with_image": 76
+      "total": 88,
+      "with_image": 77
     },
     "unresolved_composer_works": [
       {
@@ -1819,6 +1819,28 @@
       "title": "Mauro Montalbetti",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/mauro-montalbetti/"
+    },
+    {
+      "aliases": [
+        "Ermanno Wolf Ferrari"
+      ],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000088",
+      "image": {
+        "alt": "Ritratto di Ermanno Wolf-Ferrari",
+        "author": "Fotografo non identificato nella pubblicazione originale del 1910",
+        "credit": "Sang und Klang, vol. 3, Berlino (1910) — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg"
+      },
+      "subtitle": null,
+      "title": "Ermanno Wolf-Ferrari",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/ermanno-wolf-ferrari/"
     },
     {
       "aliases": [],
@@ -14735,5 +14757,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "722791207b099ca65658c3443cebb3864ab03ea3"
+  "source_revision": "354e425f790dff867688ae3998ab5d1d9e8a27bf"
 }
