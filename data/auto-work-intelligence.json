@@ -609,6 +609,27 @@
       "wikipedia_url": "https://it.wikipedia.org/wiki/Falstaff_(Verdi)"
     },
     {
+      "candidate_id": "oa-index-b8842a5983e2cfc6eb55",
+      "source_key": "pesaro-rof-2026",
+      "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/loccasione-fa-il-ladro/",
+      "title": "L'occasione fa il ladro",
+      "composer": "Gioachino Rossini",
+      "synopsis": "Nella vicenda, promessa sposa Berenice; promessa sposa decide.",
+      "history": {
+        "librettist": "Luigi Prividali",
+        "premiere_year": 1812,
+        "premiere_venue": "Teatro San Moisè",
+        "premiere_city": "Venezia",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q651596"
+        ]
+      },
+      "wikidata_id": "Q651596",
+      "authority_url": "https://www.wikidata.org/wiki/Q651596",
+      "wikipedia_url": "https://it.wikipedia.org/wiki/L%27occasione_fa_il_ladro",
+      "verified_at": "2026-12-31T15:41:15+00:00"
+    },
+    {
       "source_key": "festival-verdi-rolling",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
       "title": "Zenobia Regina",

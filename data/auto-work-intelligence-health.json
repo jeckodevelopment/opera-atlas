@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T14:53:39+00:00",
+  "checked_at": "2026-12-31T15:41:17+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
@@ -557,6 +557,13 @@
       "work_id": "oa-w-000014",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html"
+    },
+    {
+      "candidate_id": "oa-index-1f8a690a35444d207ce9",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000095",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/salvatore-passantino-lesecuzione/"
     },
     {
       "candidate_id": "oa-index-1faca6ee4cc8b6487c57",
@@ -1147,6 +1154,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027"
     },
     {
+      "candidate_id": "oa-index-624cb34868d22efcf401",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000104",
+      "source_key": "haydn-rolling-opera",
+      "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini"
+    },
+    {
       "candidate_id": "oa-index-6270274da7ef189d5bec",
       "status": "already_catalogued",
       "work_id": "oa-w-000125",
@@ -1299,6 +1313,13 @@
       "work_id": "oa-w-000038",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/il-barbiere-di-siviglia.html"
+    },
+    {
+      "candidate_id": "oa-index-71653237918f8acc7df9",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000022",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/tosca-11/"
     },
     {
       "candidate_id": "oa-index-71feb2c03e06415fa1c9",
@@ -1581,6 +1602,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
     },
     {
+      "candidate_id": "oa-index-860c2915d8555c7eddf1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000009",
+      "source_key": "martina-valle-itria-2026",
+      "official_url": "https://www.festivaldellavalleditria.it/spettacolo/carmen/2026-07-25"
+    },
+    {
       "candidate_id": "oa-index-860f12713eaf94e49a3f",
       "status": "already_catalogued",
       "work_id": "oa-w-000007",
@@ -1726,6 +1754,13 @@
       "work_id": "oa-w-000156",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/elektra"
+    },
+    {
+      "candidate_id": "oa-index-8dc66aee93b4cc84fdb1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000026",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-rigoletto.html"
     },
     {
       "candidate_id": "oa-index-8df9fb5962afe09c37bf",
@@ -2239,6 +2274,13 @@
       "official_url": "https://www.arena.it/arena-opera-festival/nabucco/"
     },
     {
+      "candidate_id": "oa-index-b8842a5983e2cfc6eb55",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000089",
+      "source_key": "pesaro-rof-2026",
+      "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/loccasione-fa-il-ladro/"
+    },
+    {
       "candidate_id": "oa-index-b8c42b10bedcef133f27",
       "status": "already_catalogued",
       "work_id": "oa-w-000068",
@@ -2503,6 +2545,13 @@
       "work_id": "oa-w-000145",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/tancredi/"
+    },
+    {
+      "candidate_id": "oa-index-d28ba489468351fc41e0",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000023",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-giovanni-2/"
     },
     {
       "candidate_id": "oa-index-d2ef656825ce4e763a57",
