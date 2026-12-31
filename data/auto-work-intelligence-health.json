@@ -1,31 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T21:36:47+00:00",
+  "checked_at": "2026-12-31T21:38:56+00:00",
   "outcomes": [
-    {
-      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000038",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
-      "title_hint": "Il barbiere di Siviglia"
-    },
-    {
-      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-69eb9c781e467c03274e",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000045",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
-      "title_hint": "Le nozze di Figaro"
-    },
-    {
-      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-fa9da9e6d968dfd20476",
-      "status": "existing_canonical_work",
-      "work_id": "oa-w-000115",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
-      "title_hint": "La mère coupable"
-    },
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
       "status": "awaiting_official_identity_evidence",
