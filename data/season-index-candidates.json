@@ -7138,6 +7138,22 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
       "last_seen": "2026-11-22T11:43:57+00:00"
+    },
+    {
+      "id": "oa-index-89de3cbd4ef7bcbab683",
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "official_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "status": "needs_review",
+      "first_seen": "2026-12-31T09:39:13+00:00",
+      "last_seen": "2026-12-31T09:39:13+00:00"
+    },
+    {
+      "id": "oa-index-f631b0aeb3c79f00f08b",
+      "source_key": "livorno-visit-opera-oggi",
+      "official_url": "https://eventi.visit-livorno.it/evento/calaf/",
+      "status": "needs_review",
+      "first_seen": "2026-12-31T09:40:03.910546+00:00",
+      "last_seen": "2026-12-31T09:40:03.910546+00:00"
     }
   ]
 }

@@ -953,6 +953,26 @@
           "method": "test_future_title_and_public_slots"
         }
       ]
+    },
+    {
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_livorno_hortus_rolling.py",
+          "method": "test_future_title_and_public_slots"
+        }
+      ]
+    },
+    {
+      "source_key": "livorno-visit-opera-oggi",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_livorno_goldonetta_rolling.py",
+          "method": "test_future_title_and_public_slots"
+        }
+      ]
     }
   ]
 }
