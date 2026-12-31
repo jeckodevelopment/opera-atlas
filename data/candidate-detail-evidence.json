@@ -1997,7 +1997,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
       "content_sha256": "ecc870182da3cb6a7cdc43553bd8d65a35ab965f6dd6edb9c6d53064280724eb",
-      "checked_at": "2026-12-31T14:52:51+00:00",
+      "checked_at": "2026-12-31T15:19:56+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -10959,8 +10959,8 @@
       "candidate_id": "oa-index-9524b82a02cdbb54158e",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "source_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
-      "content_sha256": "ef8a33bd2cc7cce11f44704abf0cea2d2cf99b4a1bf98de39cfd04bf32e3b0f4",
-      "checked_at": "2026-12-31T14:48:53+00:00",
+      "content_sha256": "6a3abb1d40baf43a2d3061a6eba66b335e04498c3a2373f663b361898365b977",
+      "checked_at": "2026-12-31T15:19:48+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12967,7 +12967,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "4ed504179adabd1fa0a06ea302528afd378a0fb63f77d31e830f59043b5f45c0",
-      "checked_at": "2026-12-31T14:53:14+00:00",
+      "checked_at": "2026-12-31T15:20:22+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
