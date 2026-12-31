@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "parts": [
+        {
+          "title": "Il segreto di Susanna",
+          "composer": "Ermanno Wolf-Ferrari"
+        },
+        {
+          "title": "La notte di un nevrastenico",
+          "composer": "Nino Rota"
+        }
+      ],
+      "venue": "Teatro Comunale di Bolzano",
+      "city": "Bolzano",
+      "day": "2026-02-07",
+      "clock": "20:00",
+      "signature": "59076ee2c013388b198b8253a182e5f567e084ce17455c859c0b2656a05c0c7d",
+      "heading": "Il segreto di Susanna di Ermanno Wolf-Ferrari / La notte di un nevrastenico di Nino Rota",
+      "source_url": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico",
+      "source_sha256": "25361aa5387f67fd89f0ce0bb1c8b75e7ea1d6dd2e27ec058c563f02bc6b84ff",
+      "reviewed_on": "2026-12-31",
+      "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17148-bolzano-il-segreto-di-susanna-la-notte-di-un-nevrastenico-07-02-2026",
+      "supplementary_url": "https://www.giornaledellamusica.it/index.php/recensioni/due-borghesi-piccoli-piccoli"
+    },
+    {
+      "parts": [
+        {
+          "title": "Il segreto di Susanna",
+          "composer": "Ermanno Wolf-Ferrari"
+        },
+        {
+          "title": "La notte di un nevrastenico",
+          "composer": "Nino Rota"
+        }
+      ],
+      "venue": "Teatro Comunale di Bolzano",
+      "city": "Bolzano",
+      "day": "2026-02-08",
+      "clock": "16:00",
+      "signature": "59076ee2c013388b198b8253a182e5f567e084ce17455c859c0b2656a05c0c7d",
+      "heading": "Il segreto di Susanna di Ermanno Wolf-Ferrari / La notte di un nevrastenico di Nino Rota",
+      "source_url": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico-2",
+      "source_sha256": "a7ce3cbdc7c6a9de6dee476d1b3f2bcbad30528a1e87f481eedab466134c50a5",
+      "reviewed_on": "2026-12-31",
+      "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17148-bolzano-il-segreto-di-susanna-la-notte-di-un-nevrastenico-07-02-2026",
+      "supplementary_url": "https://www.giornaledellamusica.it/index.php/recensioni/due-borghesi-piccoli-piccoli"
+    }
+  ]
+}

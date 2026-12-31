@@ -174,6 +174,8 @@ class MultiWorkProgramTests(unittest.TestCase):
             ("la chatte métamorphosée en femme","jacques offenbach"),
             ("the telephone","gian carlo menotti"),
             ("trouble in tahiti","leonard bernstein"),
+            ("il segreto di susanna","ermanno wolf-ferrari"),
+            ("la notte di un nevrastenico","nino rota"),
         }
         self.assertEqual(set(reviewed),expected)
         for profile in reviewed.values():

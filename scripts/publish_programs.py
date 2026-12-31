@@ -140,6 +140,14 @@ def assemble_programs(candidates:dict,evidence:dict,registry:dict,
         profile=reviewed_by_identity.get((normalized(part["title"]),normalized(part["composer"])))
         if profile is not None:part["editorial"]=profile
     items.append(rovereto)
+    from scripts.reviewed_haydn_programmes import assemble as haydn_programmes
+    haydn,consumed=haydn_programmes(rows,candidates_by_id,registry,facts)
+    for programme in haydn:
+        for part in programme["components"]:
+            profile=reviewed_by_identity.get((normalized(part["title"]),normalized(part["composer"])))
+            if profile is not None:part["editorial"]=profile
+    items.extend(haydn)
+    rows=[row for row in rows if row.get("candidate_id") not in consumed]
     program_ids={p["id"] for p in items}
     performances={r["id"] for p in items for r in p["performances"]}
     # Historical observations are assembled first; independent rechecks

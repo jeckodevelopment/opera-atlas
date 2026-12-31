@@ -299,14 +299,17 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
                    for key in ("file","description","credit","license")):
             raise ValueError("incomplete historical poster evidence: "+wid)
         filename=entry["file"]
-        if (len(filename)>220 or "/" in filename or "\\\\" in filename or
-                not re.search(r"\.(?:jpe?g|png|webp)$",filename,re.I)):
-            raise ValueError("unsafe historical poster filename: "+wid)
-        encoded=quote(filename.replace(" ","_"),safe="()_'-")
+        if entry.get("document_page") is not None:
+            image_url,source_url=reviewed_document_thumbnail(entry)
+        else:
+            if (len(filename)>220 or "/" in filename or "\\" in filename or
+                    not re.search(r"\.(?:jpe?g|png|webp)$",filename,re.I)):
+                raise ValueError("unsafe historical poster filename: "+wid)
+            encoded=quote(filename.replace(" ","_"),safe="()_'-")
+            image_url="https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encoded+"?width=720"
+            source_url="https://commons.wikimedia.org/wiki/File:"+encoded
         archive_by_id[wid]={
-            "kind":"archival_work_image",
-            "image_url":"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encoded+"?width=720",
-            "source_url":"https://commons.wikimedia.org/wiki/File:"+encoded,
+            "kind":"archival_work_image","image_url":image_url,"source_url":source_url,
             "alt":entry["description"],"credit":entry["credit"],"license":entry["license"],
         }
     # An archival image is keyed by title in the source bank; only attach
@@ -403,6 +406,22 @@ def publish(*,network_enabled:bool=False,fetcher=fetch_official_html,
         "outcomes":outcomes if network_enabled else previous_health.get("outcomes",[])})
     return manifest
 
+def reviewed_document_thumbnail(entry):
+    """Render only an explicitly reviewed historical Commons title page."""
+    import hashlib
+    filename=entry.get("file","")
+    page=entry.get("document_page")
+    if (not isinstance(page,int) or not 1<=page<=1000 or len(filename)>220
+            or not filename.lower().endswith(".pdf") or "/" in filename or "\\" in filename
+            or entry.get("license","").split(" · ")[0]!="Public domain"):
+        raise ValueError("invalid reviewed historical document page")
+    canonical=filename.replace(" ","_")
+    encoded=quote(canonical,safe="()_'-")
+    digest=hashlib.md5(canonical.encode()).hexdigest()
+    return ("https://thumb.wikimedia.org/wikipedia/commons/thumb/"+digest[0]+"/"+digest[:2]+"/"+encoded
+            +"/page"+str(page)+"-960px-"+encoded+".jpg", "https://commons.wikimedia.org/wiki/File:"+encoded)
+
+
 def check()->None:
     current=json.loads(OUTPUT.read_text(encoding="utf-8"))
     registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
@@ -456,7 +475,12 @@ def check()->None:
                     item,title=titles[slug],composer=composers[slug]):
                 raise ValueError("unverified ticketing artwork for "+slug)
         elif item["kind"]=="archival_work_image":
-            if (not isinstance(item.get("source_url"),str) or
+            archive=json.loads(ARCHIVE.read_text(encoding="utf-8"))
+            entry=archive.get("works_by_id",{}).get(slug,{})
+            if entry.get("document_page") is not None:
+                if (item.get("image_url"),item.get("source_url"))!=reviewed_document_thumbnail(entry):
+                    raise ValueError("invalid reviewed document image provenance for "+slug)
+            elif (not isinstance(item.get("source_url"),str) or
                     not item["source_url"].startswith("https://commons.wikimedia.org/wiki/File:") or
                     not item.get("image_url","").startswith(
                         "https://commons.wikimedia.org/wiki/Special:Redirect/file/")):

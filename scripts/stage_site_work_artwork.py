@@ -88,7 +88,7 @@ def source_metadata(pin):
         doc = pin["site_document"]
         return doc["url"], doc["source_url"], doc["credit"], doc["alt"], doc["license"], doc["license_url"]
     source = pin.get("original_source_url") or pin.get("ticketing_page_url") or pin.get("provenance_url") or pin["source_url"]
-    return pin["image_url"], source, pin["credit"], pin["alt"], pin.get("license") or "Diritti dei rispettivi titolari; uso editoriale sul sito Atlas", source
+    return pin["image_url"], source, pin["credit"], pin["alt"], pin.get("license") or "Diritti dei rispettivi titolari; uso editoriale sul sito Atlas", pin.get("license_url") or source
 
 
 def acquire(pin, download):

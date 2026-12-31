@@ -644,7 +644,8 @@ def verified_reobservations(candidates, detail, manifest, programs):
                 if dt.tzinfo is None:continue
                 local=dt.astimezone(rome)
                 for c in p["components"]:
-                    published.setdefault(p["source_url"],set()).add(
+                    ticket=p.get("ticket_source_urls",{}).get(local.date().isoformat(),p["source_url"])
+                    published.setdefault(ticket,set()).add(
                         slot(c["title"],c["composer"],p["venue"],
                              local.date().isoformat(),local.strftime("%H:%M")))
             except (KeyError,ValueError,TypeError):

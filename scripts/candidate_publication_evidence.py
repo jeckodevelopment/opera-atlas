@@ -41,7 +41,8 @@ def evidence(automation: dict, candidates: dict, manifest: dict,
         by_url[staging["source_url"]].append(staging)
     programs_by_url = defaultdict(list)
     for program in programs.get("programs", []):
-        programs_by_url[program["source_url"]].append(program)
+        for url in {program["source_url"],*program.get("ticket_source_urls",{}).values()}:
+            programs_by_url[url].append(program)
     from opera_atlas.catania_season_brochure import KEY, brochure_url, verified_catalog_links
     detail_by_id = {x["candidate_id"]:x for x in (details or {}).get("evidence",[])}
     rows = []

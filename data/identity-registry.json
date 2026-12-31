@@ -16948,6 +16948,22 @@
       "composer": "Alessandro Meacci",
       "slug": "la-serva-ladrona",
       "status": "editorial_verified_pending_staging"
+    },
+    "il segreto di susanna|ermanno wolf-ferrari": {
+      "id": "oa-w-000183",
+      "slug": "il-segreto-di-susanna",
+      "title": "Il segreto di Susanna",
+      "composer": "Ermanno Wolf-Ferrari",
+      "authority_url": "https://archiviostorico.operaroma.it/opera/il-segreto-di-susanna/",
+      "status": "editorial_verified_pending_staging"
+    },
+    "la notte di un nevrastenico|nino rota": {
+      "id": "oa-w-000184",
+      "slug": "la-notte-di-un-nevrastenico",
+      "title": "La notte di un nevrastenico",
+      "composer": "Nino Rota",
+      "authority_url": "https://www.ninorota.com/la-notte-di-un-nevrastenico/",
+      "status": "editorial_verified_pending_staging"
     }
   },
   "retired_stagings": {

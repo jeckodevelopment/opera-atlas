@@ -254,6 +254,44 @@
           "https://corago.unibo.it/evento/0000360055"
         ]
       }
+    },
+    {
+      "title": "Il segreto di Susanna",
+      "composer": "Ermanno Wolf-Ferrari",
+      "synopsis": "Il conte Gil, insospettito dall’odore di tabacco, teme che la moglie Susanna lo tradisca. Scopre invece che il segreto della donna è una sigaretta: l’equivoco si scioglie tra gelosia, ironia e riconciliazione.",
+      "history": {
+        "librettist": "Enrico Golisciani",
+        "premiere_year": 1909,
+        "premiere_date": "1909-12-04",
+        "premiere_venue": "Hoftheater (Nationaltheater)",
+        "premiere_city": "Monaco di Baviera",
+        "sources": [
+          "https://archiviostorico.operaroma.it/opera/il-segreto-di-susanna/",
+          "https://corago.unibo.it/opera/0000711643"
+        ]
+      }
+    },
+    {
+      "title": "La notte di un nevrastenico",
+      "composer": "Nino Rota",
+      "synopsis": "Un uomo cerca riposo in un albergo e prenota anche le camere adiacenti per sottrarsi al rumore. Il portiere disattende i suoi desideri e una sequenza di imprevedibili disturbi trasforma la notte in una farsa.",
+      "history": {
+        "librettist": "Riccardo Bacchelli",
+        "premiere_year": 1960,
+        "premiere_date": "1960-02-08",
+        "premiere_venue": "Piccola Scala",
+        "premiere_city": "Milano",
+        "sources": [
+          "https://www.ninorota.com/la-notte-di-un-nevrastenico/",
+          "https://fonologia.lim.di.unimi.it/brani_scheda.php?id=326"
+        ],
+        "stage_premiere_date": "1960-02-08",
+        "stage_premiere_venue": "Piccola Scala",
+        "stage_premiere_city": "Milano",
+        "composition_year": 1959,
+        "radio_premiere_date": "1959-11-19",
+        "radio_premiere_venue": "RAI"
+      }
     }
   ]
 }

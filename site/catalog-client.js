@@ -161,7 +161,9 @@ window.OperaAtlasCatalog = (() => {
           venue:program.venue,municipality:program.municipality,region:program.region,
           venue_slug:venue.slug,city_slug:venue.city_slug,
           local_date:recita.local_date,starts_at:recita.starts_at,time_known:true,
-          status:"announced",sources:Array.isArray(program.source_urls)?program.source_urls:[program.source_url]});
+          status:"announced",sources:recita.source_url && Array.isArray(program.source_urls) && program.source_urls.includes(recita.source_url)
+            ? [recita.source_url,...program.source_urls.filter(url=>url!==recita.source_url)]
+            : Array.isArray(program.source_urls)?program.source_urls:[program.source_url]});
       }
     }
     return out;
