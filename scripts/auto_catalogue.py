@@ -21,6 +21,7 @@ ROOT=MANIFEST.parents[1]
 SOURCE_ALLOWLIST=ROOT/"data"/"auto-source-urls.json"
 HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
+    "padova-castello-festival-rolling":("Padova","Piazza Eremitani"),
     "gregorianum-milano-rolling-opera":("Milano","Teatro Gregorianum"),
     "voghera-valentino-rolling-opera":("Voghera","Teatro Valentino Garavani"),
     "spoleto-nuovo-tls-rolling":("Spoleto","Teatro Nuovo Gian Carlo Menotti"),

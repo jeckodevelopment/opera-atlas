@@ -11,7 +11,10 @@ from zoneinfo import ZoneInfo
 from opera_atlas.arezzo_luni_rolling import StructuredEvents, events
 from opera_atlas.credited_work import composer_credit, identity
 
+from opera_atlas import padova_castello_festival as castello
+
 SOURCES = {
+    castello.KEY: (castello.INDEX, castello.VENUE, castello.CITY),
     "arezzo-camu-rolling-opera": (
         "https://www.fondazioneguidodarezzo.com/luogo/casa-della-musica/",
         "Casa della Musica", "Arezzo"),
@@ -58,6 +61,8 @@ class NotOpera(ValueError):
     """A valid mixed-calendar event lacks the evidence required for opera."""
 
 def eligible_detail(key, url):
+    if key == castello.KEY:
+        return castello.eligible(url)
     if key == GUERRIERI_KEY and guerrieri_detail_url(url):
         return True
     if key not in SOURCES:
@@ -71,6 +76,8 @@ def eligible_detail(key, url):
     return bool(re.fullmatch(pattern, p.path))
 
 def extract_index(html, *, key, url, min_links=1):
+    if key == castello.KEY:
+        return castello.extract_index(html,url)
     if key not in SOURCES or url != SOURCES[key][0]:
         raise ValueError("unapproved venue index")
     if key.startswith("arezzo-"):
@@ -89,6 +96,9 @@ def extract_index(html, *, key, url, min_links=1):
     return sorted(link for link in links if eligible_detail(key, link))
 
 def parse_detail(html, *, key, url, registry=None):
+    if key == castello.KEY:
+        try:return castello.parse_detail(html,url,registry)
+        except castello.NotOpera as exc:raise NotOpera(str(exc)) from exc
     if not eligible_detail(key, url):
         raise ValueError("unapproved event URL")
     parser = StructuredEvents()

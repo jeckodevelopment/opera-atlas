@@ -38,7 +38,8 @@ class RollingRepertoireBatch(unittest.TestCase):
                 self.assertEqual(rows[0]["venue"],venue)
 
     def test_arezzo_and_matera_new_structured_event(self):
-        for key,(url,venue,*_) in CAMU_MATERA.items():
+        for key in ("arezzo-camu-rolling-opera","matera-guerrieri-rolling-opera"):
+            url,venue,*_=CAMU_MATERA[key]
             with self.subTest(key=key):
                 event=matera.MateraCamuTests().event(key)
                 event.update(name=TITLE,description=f"Opera lirica. Musica di {AUTHOR}.",

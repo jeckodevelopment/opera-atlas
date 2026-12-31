@@ -154,3 +154,19 @@ indipendenti elencate in `safe_push_catalog` non invalidano un commit
 canonico disgiunto; un aggiornamento concorrente dello stesso file
 non viene mai sovrascritto. È un passo verso A7, non l'estrazione
 completa dei checkpoint dei worker nello scrittore unico.
+
+### Castello Festival, Padova (31 December 2026)
+
+The independent season review found an omitted integral concert performance of
+*Cavalleria rusticana* (Pietro Mascagni), 29 July 2026, 21:15, Piazza Eremitani.
+The festival [event detail](https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/)
+and the municipality [individual event](https://padovacultura.padovanet.it/it/attivita-culturali/cavalleria-rusticana-0)
+agree on the time; the municipality's later
+[season notice](https://padovacultura.padovanet.it/it/attivita-culturali/stagione-lirica-di-padova-2026)
+explicitly confirms that the July performance took place at the outdoor venue.
+The general festival announcement's earlier 21:30 does not supersede the
+individual ticketed event. The regular indoor Teatro Verdi schedule is
+unchanged. Monitor the festival's permanent programme (not its 2026
+repertoire); the physical venue and explicit genre/composer/date evidence
+must come from the event, never from a fallback venue, ticket office or
+URL slug.

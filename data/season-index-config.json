@@ -841,6 +841,13 @@
       "official_url": "https://santacecilia.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "padova-castello-festival-rolling",
+      "url": "https://www.castellofestival.it/programma/",
+      "official_url": "https://www.castellofestival.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

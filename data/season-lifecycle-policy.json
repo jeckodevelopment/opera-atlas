@@ -481,6 +481,10 @@
     "spoleto-nuovo-tls-rolling": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "padova-castello-festival-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

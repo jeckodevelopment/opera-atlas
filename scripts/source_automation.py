@@ -29,6 +29,7 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "padova-castello-festival-rolling": ("Padova|Piazza Eremitani",),
     "roma-santa-cecilia-rolling-opera": ("Roma|Auditorium Parco della Musica Ennio Morricone",),
     "gregorianum-milano-rolling-opera": ("Milano|Teatro Gregorianum",),
     "pime-milano-rolling-opera": ("Milano|Teatro PIME",),

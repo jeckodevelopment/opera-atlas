@@ -44,7 +44,7 @@ class MateraCamuTests(unittest.TestCase):
                          ("2027-03-02","20:30"))
 
     def test_new_titles_and_venue_scope(self):
-        for key in SOURCES:
+        for key in ("arezzo-camu-rolling-opera","matera-guerrieri-rolling-opera"):
             e=self.event(key)
             self.assertTrue(eligible_detail(key,e["url"]))
             self.assertEqual(parse_detail(page(e),key=key,url=e["url"])[1:],
@@ -59,7 +59,8 @@ class MateraCamuTests(unittest.TestCase):
                     parse_detail(page({**e,**changes}),key=key,url=e["url"])
 
     def test_index_and_host_validation(self):
-        for key,info in SOURCES.items():
+        for key in ("arezzo-camu-rolling-opera","matera-guerrieri-rolling-opera"):
+            info=SOURCES[key]
             e=self.event(key)
             marker=('<title>Casa della Musica</title><ul class="tribe-events-calendar-list">'
                     if key.startswith("arezzo") else
