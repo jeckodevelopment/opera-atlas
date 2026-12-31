@@ -24,9 +24,10 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-31T09:55:52+00:00",
+      "checked_at": "2026-12-31T09:59:41+00:00",
       "composer": "Cristian Carrara",
-      "status": "review_required",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
@@ -42,15 +43,15 @@
       "work_id": "oa-w-000164"
     },
     {
-      "work_id": "oa-w-000172",
-      "title": "Calaf",
-      "composer": "Leonardo Falaschi",
-      "status": "no_commons_match",
       "candidates": [],
       "checked_at": "2026-12-31T09:52:00+00:00",
+      "composer": "Leonardo Falaschi",
       "publication_without_artwork": true,
+      "reason": "Opera originale del 2026: locandina e immagine ufficiale pubblicate dal teatro, ma nessuna licenza di riutilizzo accertata per una copertina autonoma. Conservare le recite verificate e mostrare la scheda senza immagine fino a reperimento di materiale autorizzato.",
       "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
-      "reason": "Opera originale del 2026: locandina e immagine ufficiale pubblicate dal teatro, ma nessuna licenza di riutilizzo accertata per una copertina autonoma. Conservare le recite verificate e mostrare la scheda senza immagine fino a reperimento di materiale autorizzato."
+      "status": "no_commons_match",
+      "title": "Calaf",
+      "work_id": "oa-w-000172"
     }
   ]
 }
