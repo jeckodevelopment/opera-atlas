@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T09:29:09+00:00",
+  "checked_at": "2026-12-31T09:31:23+00:00",
   "total": 845,
   "states": {
     "already_catalogued": 491,
@@ -9,11 +9,5 @@
     "needs_review": 11,
     "not_at_venue": 4
   },
-  "changes": [
-    {
-      "candidate_id": "oa-index-53b3ff798dbf1d3619fc",
-      "before": "needs_review",
-      "after": "already_catalogued"
-    }
-  ]
+  "changes": []
 }
