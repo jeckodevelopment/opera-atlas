@@ -2038,6 +2038,30 @@
       "name": "Teatro Splendor",
       "city": "Aosta",
       "region": "Valle d’Aosta"
+    },
+    "Cesena|Teatro Alessandro Bonci": {
+      "id": "oa-v-000113",
+      "slug": "teatro-alessandro-bonci",
+      "city_slug": "cesena",
+      "name": "Teatro Alessandro Bonci",
+      "city": "Cesena",
+      "region": "Emilia-Romagna"
+    },
+    "Massa|Teatro Guglielmi": {
+      "id": "oa-v-000114",
+      "slug": "teatro-guglielmi",
+      "city_slug": "massa",
+      "name": "Teatro Guglielmi",
+      "city": "Massa",
+      "region": "Toscana"
+    },
+    "Carpi|Teatro Comunale": {
+      "id": "oa-v-000115",
+      "slug": "teatro-comunale",
+      "city_slug": "carpi",
+      "name": "Teatro Comunale",
+      "city": "Carpi",
+      "region": "Emilia-Romagna"
     }
   },
   "stagings": {
@@ -6086,6 +6110,38 @@
         "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
       ],
       "aosta_production_signature": "69d378da61b19f5a18d6ac68a1e0c005754b618296f0a028a470b09113c5f0a3"
+    },
+    "historical-2026-regional-cesena-convenienze": {
+      "id": "oa-s-000515",
+      "work_id": "oa-w-000083",
+      "venue_id": "oa-v-000113",
+      "slug": "le-convenienze-ed-inconvenienze-teatrali",
+      "source_url": "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/",
+      "season": "2026"
+    },
+    "historical-2026-regional-rimini-convenienze": {
+      "id": "oa-s-000516",
+      "work_id": "oa-w-000083",
+      "venue_id": "oa-v-000111",
+      "slug": "le-convenienze-ed-inconvenienze-teatrali",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/vizi-capricci-e-manie-del-teatro-raccontati-musica-da-donizetti-la-stagione-lirica",
+      "season": "2026"
+    },
+    "historical-2026-regional-massa-traviata": {
+      "id": "oa-s-000517",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000114",
+      "slug": "la-traviata",
+      "source_url": "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni",
+      "season": "2026"
+    },
+    "historical-2026-regional-carpi-traviata": {
+      "id": "oa-s-000518",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000115",
+      "slug": "la-traviata",
+      "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -16805,6 +16861,30 @@
       "staging_id": "oa-s-000514",
       "original_date": "2026-11-29",
       "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
+    },
+    "historical-2026-regional-cesena-convenienze|2026-10-03": {
+      "id": "oa-r-001859",
+      "staging_id": "oa-s-000515",
+      "original_date": "2026-10-03",
+      "source_url": "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/"
+    },
+    "historical-2026-regional-rimini-convenienze|2026-10-16": {
+      "id": "oa-r-001860",
+      "staging_id": "oa-s-000516",
+      "original_date": "2026-10-16",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/vizi-capricci-e-manie-del-teatro-raccontati-musica-da-donizetti-la-stagione-lirica"
+    },
+    "historical-2026-regional-massa-traviata|2026-04-25": {
+      "id": "oa-r-001861",
+      "staging_id": "oa-s-000517",
+      "original_date": "2026-04-25",
+      "source_url": "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni"
+    },
+    "historical-2026-regional-carpi-traviata|2026-11-22": {
+      "id": "oa-r-001862",
+      "staging_id": "oa-s-000518",
+      "original_date": "2026-11-22",
+      "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/"
     }
   },
   "reserved_works": {

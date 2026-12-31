@@ -521,6 +521,18 @@
     "aosta-splendor-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "cesena-bonci-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "massa-guglielmi-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "carpi-comunale-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

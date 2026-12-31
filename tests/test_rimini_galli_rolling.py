@@ -56,3 +56,8 @@ class RiminiRolling(unittest.TestCase):
   self.assertTrue({('2027-01-01','17:30'),('2027-01-03','17:30'),('2027-01-05','20:30')}<=shows)
   result,ids,_,stats=promote(facts,registry,evidence,candidate,auth,today=date(2026,12,31))
   self.assertEqual(stats['new_recite'],0,stats);self.assertEqual(result,facts);self.assertEqual(ids,registry)
+
+class RiminiPublicStatement(unittest.TestCase):
+ def test_public_paragraph_after_abstract_with_separate_credits(self):
+    body='<div class="field--name-field-descrizione-completa"><article><p>Un approfondimento sulla stagione.</p><p>In <em><strong>La città di vetro</strong></em>, brillante opera comica di <strong>Maria Rossi</strong> in programma <strong>7 gennaio</strong> (ore 20) al <strong>Teatro Galli</strong> di Rimini. Stagione Lirica 2028.</p><p>Il 6 gennaio (ore 9) matinée dedicata alle scuole.</p></article></div>'
+    self.assertEqual(parse_detail(body,CITY_DETAIL),('La città di vetro','Maria Rossi',VENUE,[('2028-01-07','20:00')]))

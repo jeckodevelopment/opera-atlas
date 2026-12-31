@@ -18,9 +18,9 @@ INDEX = CITY + 'vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli'
 VENUE = 'Teatro Amintore Galli'
 MONTHS = dict(zip('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(), range(1,13)))
 MONTH = '|'.join(MONTHS)
-GENRE = r'\b(?:dramma lirico|melodramma|opera lirica|opera in \w+ att[oi]|opera di \w+ att[oi]|dramma giocoso|opera buffa|opera seria|opera semiseria|tragedia lirica)\b'
+GENRE = r'\b(?:dramma lirico|melodramma|opera lirica|opera in \w+ att[oi]|opera di \w+ att[oi]|dramma giocoso|opera buffa|opera comica|farsa in un atto|opera seria|opera semiseria|tragedia lirica)\b'
 EXCLUDED = r'\b(?:riduzione|versione ridotta|opera pocket|per le scuole|riservat[oa] alle scuole|opera pop|melologo|balletto|coreografia)\b'
-DATE_CLOCK = re.compile(r'\b(\d{1,2})[°º]?\s+('+MONTH+r')(?:\s+(20\d{2}))?\s*(?:[,–-]\s*)?(?:alle\s+)?ore\s+(\d{1,2})(?:[.:](\d{2}))?\b',re.I)
+DATE_CLOCK = re.compile(r'\b(\d{1,2})[°º]?\s+('+MONTH+r')(?:\s+(20\d{2}))?\s*(?:[,–(-]\s*)?(?:alle\s+)?ore\s+(\d{1,2})(?:[.:](\d{2}))?\b',re.I)
 
 def clean(s):
     return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', s)).split())
@@ -74,18 +74,33 @@ def parse_detail(html,url):
     if not eligible(url):raise ValueError('unapproved Rimini press release')
     article=re.search(r'field--name-field-descrizione-completa[^>]*>.*?<article[^>]*>(.*?)</article>',html,re.S)
     if not article:raise ValueError('no official Rimini press article')
-    # The lead paragraph is the performance statement; avoid dates from ticket
-    # sales, unrelated festivals and historical notes elsewhere in the article.
-    lead=re.search(r'<p[^>]*>(.*?)</p>',article[1],re.S)
-    if not lead:raise ValueError('no performance statement')
-    content=clean(lead[1])
-    if not re.search(r'\bTeatro (?:Amintore )?Galli\b',content,re.I) or not ordinary_opera(content):
-        raise ValueError('not a confirmed ordinary opera at Rimini Galli')
-    credits=[]
-    for strong in re.findall(r'<strong[^>]*>(.*?)</strong>',lead[1],re.S):
-        token=clean(strong)
-        m=re.fullmatch(r'(.{2,100}?)\s+di\s+([A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’\'-]+(?:\s+[A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’\'-]+){1,5})',token)
-        if m and not re.search(r'\b(?:teatro|comune|libretto|compagnia|orchestra|coro)\b',m[1],re.I):credits.append((m[1].strip('“”"'),m[2]))
+    # Select a self-contained performance statement, not an article's lead
+    # paragraph blindly. Some releases put an introductory paragraph before
+    # the exact public recital, followed by school outings or talks.
+    statements=[]
+    for paragraph in re.findall(r'<p[^>]*>(.*?)</p>',article[1],re.S):
+        content=clean(paragraph)
+        if not (re.search(r'\bTeatro (?:Amintore )?Galli\b',content,re.I)
+                and ordinary_opera(content) and DATE_CLOCK.search(content)
+                and not re.search(r'\b(?:guida all.ascolto|matinée|riservat[oa] alle scuole)\b',content,re.I)):
+            continue
+        credits=[]
+        for strong in re.findall(r'<strong[^>]*>(.*?)</strong>',paragraph,re.S):
+            token=clean(strong)
+            m=re.fullmatch(r"(.{2,100}?)\s+di\s+([A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’'-]+(?:\s+[A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’'-]+){1,5})",token)
+            if m and not re.search(r'\b(?:teatro|comune|libretto|compagnia|orchestra|coro)\b',m[1],re.I):
+                credits.append((m[1].strip('“”"'),m[2]))
+        # Comune also uses separate bold title and composer linked by an
+        # explicit operatic genre phrase, e.g. "opera comica di".
+        for pair in re.finditer(r'<strong[^>]*>([^<]+)</strong>(?:</(?:em|i)>)?\s*,?\s*(?:brillante\s+)?(?:opera(?:\s+\w+){0,3}|dramma\s+\w+|melodramma)\s+di\s*<strong[^>]*>(.*?)</strong>',paragraph,re.S|re.I):
+            title,author=map(clean,pair.groups())
+            if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’'-]+(?:\s+[A-ZÀ-ÖØ-Þ][\wÀ-ÿ.’'-]+){1,5}",author):
+                credits.append((title,author))
+        if len(set(credits))==1:statements.append((content,credits[0]))
+    if len(statements)!=1:
+        raise ValueError('not a unique confirmed ordinary opera statement at Rimini Galli')
+    content,credit=statements[0]
+    credits=[credit]
     if len(set(credits))!=1:raise ValueError('ambiguous official Rimini work credit')
     title,composer=credits[0]
     years=set(re.findall(r'\b20\d{2}\b',content))

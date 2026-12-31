@@ -1033,6 +1033,36 @@
           "method": "test_future_title_and_pagination"
         }
       ]
+    },
+    {
+      "source_key": "cesena-bonci-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_civic_theatres_rolling.py",
+          "method": "test_cesena_future_season"
+        }
+      ]
+    },
+    {
+      "source_key": "massa-guglielmi-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_civic_theatres_rolling.py",
+          "method": "test_massa_future_pagination"
+        }
+      ]
+    },
+    {
+      "source_key": "carpi-comunale-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_civic_theatres_rolling.py",
+          "method": "test_carpi_future_season"
+        }
+      ]
     }
   ]
 }

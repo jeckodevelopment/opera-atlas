@@ -1416,6 +1416,54 @@
       "website": "https://saisonculturellevda.it/",
       "name": "Teatro Splendor",
       "photo_status": "verified"
+    },
+    "Cesena|Teatro Alessandro Bonci": {
+      "name": "Teatro Alessandro Bonci",
+      "city": "Cesena",
+      "address": "Piazza Guidazzi 9, Cesena",
+      "website": "https://cesena.emiliaromagnateatro.com/",
+      "description": "Teatro storico di Cesena, sede della stagione di prosa, musica e spettacoli lirici.",
+      "history": "Progettato da Vincenzo Ghinelli, il teatro fu inaugurato nel 1846 con Maria di Rohan di Gaetano Donizetti. Intitolato al tenore cesenate Alessandro Bonci, ospita la stagione teatrale cittadina.",
+      "photo_file": "Cesena Teatro A.Bonci.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cesena_Teatro_A.Bonci.jpg",
+      "photo_credit": "Otelmar — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_alt": "Facciata del Teatro Alessandro Bonci di Cesena",
+      "photo_status": "verified",
+      "source": "https://cesena.emiliaromagnateatro.com/storia/",
+      "opening_year": 1846
+    },
+    "Massa|Teatro Guglielmi": {
+      "name": "Teatro Guglielmi",
+      "city": "Massa",
+      "address": "Piazza del Teatro 1, Massa",
+      "website": "https://www.teatroguglielmi.it/",
+      "description": "Teatro comunale di Massa, sede di spettacoli e della programmazione culturale cittadina.",
+      "history": "Inaugurato il 25 aprile 1886, il teatro è intitolato a Pietro Alessandro Guglielmi, compositore massese. Nel 2026 la città ha celebrato i 140 anni con una stagione speciale di spettacoli.",
+      "photo_file": "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg",
+      "photo_credit": "Sgado walter — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_alt": "Facciata del Teatro Guglielmi di Massa",
+      "photo_status": "verified",
+      "source": "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni",
+      "opening_year": 1886
+    },
+    "Carpi|Teatro Comunale": {
+      "name": "Teatro Comunale",
+      "city": "Carpi",
+      "address": "Piazza dei Martiri 72, Carpi",
+      "website": "https://teatrocarpi.it/",
+      "description": "Teatro storico affacciato su Piazza dei Martiri, sede della stagione teatrale e musicale cittadina.",
+      "history": "Costruito tra il 1857 e il 1861 su progetto dell’architetto Claudio Rossi, il Teatro Comunale fu inaugurato l’11 agosto 1861. L’edificio neoclassico conserva l’impianto della sala teatrale all’italiana.",
+      "photo_file": "Teatro comunale di Carpi.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_di_Carpi.jpg",
+      "photo_credit": "Prelvini — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_alt": "Facciata del Teatro Comunale di Carpi",
+      "photo_status": "verified",
+      "source": "https://teatrocarpi.it/storia/",
+      "opening_year": 1861
     }
   }
 }

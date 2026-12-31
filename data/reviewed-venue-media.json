@@ -78,6 +78,42 @@
       "label": "Teatro Splendor, Aosta",
       "alt": "Esterno del Teatro Splendor di Aosta",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "oa-vd-000114": {
+      "file": "data/editorial-media/reviewed/cesena-teatro-alessandro-bonci.jpg",
+      "sha256": "aafb71f011afcc5dade4beb86b1ad4fb4f8eaf1d0b2ca245cd1701a1a350af53",
+      "photo_file": "Cesena Teatro A.Bonci.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cesena_Teatro_A.Bonci.jpg",
+      "credit": "Otelmar — Wikimedia Commons — CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "public_alias": "assets/images/venues/cesena-teatro-alessandro-bonci.jpg",
+      "label": "Teatro Alessandro Bonci, Cesena",
+      "alt": "Facciata del Teatro Alessandro Bonci di Cesena"
+    },
+    "oa-vd-000115": {
+      "file": "data/editorial-media/reviewed/massa-teatro-guglielmi.jpg",
+      "sha256": "4cfcde12ea878c9fb982839104c25e4bba989403927ff614c0cfedfd2c4ca10a",
+      "photo_file": "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg",
+      "credit": "Sgado walter — Wikimedia Commons — CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "public_alias": "assets/images/venues/massa-teatro-guglielmi.jpg",
+      "label": "Teatro Guglielmi, Massa",
+      "alt": "Facciata del Teatro Guglielmi di Massa"
+    },
+    "oa-vd-000116": {
+      "file": "data/editorial-media/reviewed/carpi-teatro-comunale.jpg",
+      "sha256": "4a5c6e941fac3a351c3549415ce20df23780f86b5b619351a291a4f6c537ba2c",
+      "photo_file": "Teatro comunale di Carpi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_di_Carpi.jpg",
+      "credit": "Prelvini — Wikimedia Commons — CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "public_alias": "assets/images/venues/carpi-teatro-comunale.jpg",
+      "label": "Teatro Comunale, Carpi",
+      "alt": "Facciata del Teatro Comunale di Carpi"
     }
   }
 }

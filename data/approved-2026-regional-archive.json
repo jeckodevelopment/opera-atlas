@@ -1041,6 +1041,97 @@
         "https://internationalmusic.it/progetti/la-traviata/"
       ],
       "scope_review_note": "Due pagine della stessa produzione, con crediti artistici e produzione coincidenti, confermate dal produttore e dal servizio RAI successivo."
+    },
+    {
+      "source_url": "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/",
+      "official_source_title": "Le convenienze ed inconvenienze teatrali",
+      "canonical_title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "city": "Cesena",
+      "venue": "Teatro Alessandro Bonci",
+      "dates": [
+        [
+          "2026-10-03",
+          "20:30"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "fd1b351d7f7c753be23e6addec966ed72eb7bcaa5db73980c46f9eb4454ece19",
+      "corroborating_url": "https://www.corrierecesenate.it/cesena-le-convenienze-ed-inconvenienze-teatrali-al-teatro-bonci/",
+      "supplementary_official_urls": [
+        "https://www.ilrestodelcarlino.it/cesena/cronaca/applausi-a-scena-aperta-per-ba58ae3a"
+      ],
+      "scope_review_note": "Allestimento integrale per il pubblico, non una matinée scolastica."
+    },
+    {
+      "source_url": "https://www.comune.rimini.it/novita/notizie/vizi-capricci-e-manie-del-teatro-raccontati-musica-da-donizetti-la-stagione-lirica",
+      "official_source_title": "Le convenienze ed inconvenienze teatrali",
+      "canonical_title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "city": "Rimini",
+      "venue": "Teatro Amintore Galli",
+      "dates": [
+        [
+          "2026-10-16",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "ba4aeefc516e398c0afaaa3d2be4105bd7bf5c00981e7f6ec4c6e34ad807ad9d",
+      "corroborating_url": "https://www.vivicesena.it/le-convenienze-ed-inconvenienze-teatrali?sorgente=elenco_dintorni",
+      "supplementary_official_urls": [
+        "https://teatrogalli.it/eventonew/convenienze-ed-inconvenienze-teatrali",
+        "https://madernalettimi.it/eventi"
+      ],
+      "scope_review_note": "Programmazione verificata da Comune, teatro, produttore e calendario indipendente. Edizione critica integrale 1831; esclusa matinée del 15 ottobre."
+    },
+    {
+      "source_url": "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Massa",
+      "venue": "Teatro Guglielmi",
+      "dates": [
+        [
+          "2026-04-25",
+          "21:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "90e65c87239c52c85d7588607b962d0932c0910b7367c66ff568675d7ab85555",
+      "corroborating_url": "https://www.lagazzettadimassaecarrara.net/teatro/il-teatro-guglielmi-celebra-140-anni-con-la-traviata-grande-successo-per-la-serata-inaugurale",
+      "supplementary_official_urls": [
+        "https://www.visittuscany.com/it/eventi/massa-buon-compleanno-teatro-guglielmi-marzo-maggio-2026/",
+        "https://internationalmusic.it/progetti/la-traviata/"
+      ],
+      "scope_review_note": "Recita confermata anche dopo lo spettacolo."
+    },
+    {
+      "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Carpi",
+      "venue": "Teatro Comunale",
+      "dates": [
+        [
+          "2026-11-22",
+          "17:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "d5eb28b4bea2304e74eca1c397ee2827a77d95296cfac5b5d27fe12ea2185208",
+      "corroborating_url": "https://temponews.it/2026/11/20/al-comunale-torna-la-lirica-in-scena-la-traviata/",
+      "supplementary_official_urls": [
+        "https://internationalmusic.it/progetti/la-traviata/",
+        "https://teatrocarpi.it/shows-category/musica-classica/"
+      ],
+      "scope_review_note": "Programma ufficiale 2026/27, giorno e orario della scheda e tournée archiviata dal produttore; riscontro indipendente prima dell’evento."
     }
   ]
 }

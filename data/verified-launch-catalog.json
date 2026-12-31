@@ -12557,6 +12557,66 @@
         "2026-11-28": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/",
         "2026-11-29": "https://saisonculturellevda.it/spettacoli/musica/il-barbiere-di-siviglia-copia/"
       }
+    },
+    {
+      "key": "historical-2026-regional-cesena-convenienze",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Alessandro Bonci",
+      "municipality": "Cesena",
+      "region": "Emilia-Romagna",
+      "source_url": "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/",
+      "dates": [
+        [
+          "2026-10-03",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-regional-rimini-convenienze",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/vizi-capricci-e-manie-del-teatro-raccontati-musica-da-donizetti-la-stagione-lirica",
+      "dates": [
+        [
+          "2026-10-16",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-regional-massa-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Guglielmi",
+      "municipality": "Massa",
+      "region": "Toscana",
+      "source_url": "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni",
+      "dates": [
+        [
+          "2026-04-25",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-regional-carpi-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Comunale",
+      "municipality": "Carpi",
+      "region": "Emilia-Romagna",
+      "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/",
+      "dates": [
+        [
+          "2026-11-22",
+          "17:00"
+        ]
+      ]
     }
   ]
 }
