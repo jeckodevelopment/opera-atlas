@@ -239,5 +239,61 @@ class CosenzaLiveProbeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Conflicting official recital times'):
                 probe(pages.__getitem__,lambda u:"already_catalogued")
 
+
+class CosenzaSeasonReconciliation(unittest.TestCase):
+    def test_all_summary_recites_must_match_individual_ticket_pages(self):
+        from copy import deepcopy
+        from opera_atlas.cosenza_inprimafila_opera import matches_published_slots, verified_catalog_links
+        from opera_atlas.reobservations import base_id, observation_id
+        from scripts.reconcile_published_candidates import reconcile, verified_reobservations
+
+        # A future season, including new titles, can use a season overview
+        # and separate ticket URLs without being restricted to the 2026 list.
+        summary="https://www.inprimafila.net/index.php/eventi/stagione-lirica-2028-cosenza"
+        venue="Teatro Alfonso Rendano"
+        rows=[("Opera nuova", "Autore Fittizio", "2028-11-11", "20:30", summary),
+              ("Seconda opera", "Altra Autrice", "2028-12-13", "17:00",
+               "https://www.inprimafila.net/index.php/eventi/seconda-opera-cosenza")]
+        parent=base_id(KEY,summary)
+        cid=observation_id(KEY,summary,INDEX,"2028-11")
+        candidates={"schema_version":1,"candidates":[
+            {"id":parent,"source_key":KEY,"official_url":summary,"status":"already_catalogued"},
+            {"id":cid,"source_key":KEY,"official_url":summary,"status":"needs_review",
+             "first_seen":"2028-11-01T00:00:00+00:00","reobserves":parent,
+             "observation_index_url":INDEX,"observation_month":"2028-11"}]}
+        record={"candidate_id":cid,"source_key":KEY,"source_url":summary,
+                "content_sha256":"a"*64,"status":"needs_editorial_review","event_facts":[
+                    {"event_title":title,"composer":composer,"venue":venue,"date":day,
+                     "starts_at":day+"T"+clock+":00+01:00"} for title,composer,day,clock,_ in rows]}
+        manifest={"productions":[
+            {"title":title,"composer":composer,"municipality":"Cosenza","venue":venue,
+             "source_url":url,"dates":[[day,clock]]} for title,composer,day,clock,url in rows]}
+        works={"works":[{"id":str(i),"title":title,"composer":composer}
+                        for i,(title,composer,*_) in enumerate(rows)]}
+        stagings={"stagings":[{"id":str(i),"work_id":str(i),"venue_id":"v","source_url":url}
+                             for i,(*_,url) in enumerate(rows)]}
+        performances={"performances":[
+            {"id":str(i),"staging_id":str(i),"time_known":True,"local_date":day,
+             "starts_at":day+"T"+clock+":00+01:00"} for i,(_,_,day,clock,_) in enumerate(rows)]}
+        venues={"venues":[{"id":"v","city":"Cosenza","name":venue}]}
+        resolved=verified_reobservations(candidates,{"evidence":[record]},manifest,{"programs":[]})
+        self.assertEqual(resolved,{cid})
+        closed,_=reconcile(candidates,{summary},resolved_reobservations=resolved)
+        self.assertEqual(closed["candidates"][1]["status"],"already_catalogued")
+        links=verified_catalog_links(record,works,stagings,performances,venues)
+        self.assertEqual(sum(r["performance_count"] for r in links),2)
+        self.assertEqual(len(links),2)
+        for field,value in (("date","2028-12-14"),("starts_at","2028-12-13T19:00:00+01:00"),
+                            ("composer","Un altro autore"),("venue","Altro teatro")):
+            wrong=deepcopy(record)
+            wrong["event_facts"][1][field]=value
+            self.assertFalse(matches_published_slots(wrong,manifest))
+            self.assertEqual(verified_catalog_links(wrong,works,stagings,performances,venues),[])
+            self.assertNotIn(cid,verified_reobservations(candidates,{"evidence":[wrong]},manifest,{"programs":[]}))
+        self.assertFalse(matches_published_slots(record,{"productions":manifest["productions"][:1]}))
+        self.assertFalse(matches_published_slots(record,{"productions":manifest["productions"]+[manifest["productions"][1]]}))
+        self.assertEqual(verified_catalog_links(record,works,stagings,
+            {"performances":performances["performances"][:1]},venues),[])
+
 if __name__=="__main__":
     unittest.main()

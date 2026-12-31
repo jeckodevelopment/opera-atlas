@@ -668,7 +668,8 @@ def verified_reobservations(candidates, detail, manifest, programs):
         from opera_atlas.verona_rolling_opera import matches_published_slots
         from opera_atlas.catania_season_brochure import matches_published_slots as bellini_complete
         from opera_atlas.mantova_sociale_opera import matches_published_slots as mantova_complete
-        if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest) or bellini_complete(e,manifest) or mantova_complete(e,manifest):
+        from opera_atlas.cosenza_inprimafila_opera import matches_published_slots as cosenza_complete
+        if matches_published_reobservation(e,manifest) or matches_published_slots(e,manifest) or bellini_complete(e,manifest) or mantova_complete(e,manifest) or cosenza_complete(e,manifest):
             resolved.add(row["id"])
             continue
         from scripts.reviewed_dated_exclusions import excludes_fact
