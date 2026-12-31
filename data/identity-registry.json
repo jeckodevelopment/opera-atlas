@@ -1965,6 +1965,14 @@
       "name": "Chiesa di Sant’Agostino",
       "city": "Cremona",
       "region": "Lombardia"
+    },
+    "Savona|Fortezza del Priamar": {
+      "id": "oa-v-000110",
+      "slug": "fortezza-del-priamar",
+      "city_slug": "savona",
+      "name": "Fortezza del Priamar",
+      "city": "Savona",
+      "region": "Liguria"
     }
   },
   "stagings": {
@@ -5696,6 +5704,14 @@
       "festival_memberships": {
         "monteverdi-festival": "2026"
       }
+    },
+    "auto-06457690ce2088d3": {
+      "id": "oa-s-000476",
+      "work_id": "oa-w-000025",
+      "venue_id": "oa-v-000110",
+      "slug": "nabucco",
+      "source_url": "https://operagiocosa.it/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -15707,6 +15723,18 @@
       "staging_id": "oa-s-000475",
       "original_date": "2026-06-14",
       "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
+    },
+    "auto-06457690ce2088d3|2026-06-25": {
+      "id": "oa-r-001741",
+      "staging_id": "oa-s-000476",
+      "original_date": "2026-06-25",
+      "source_url": "https://operagiocosa.it/"
+    },
+    "auto-06457690ce2088d3|2026-06-27": {
+      "id": "oa-r-001742",
+      "staging_id": "oa-s-000476",
+      "original_date": "2026-06-27",
+      "source_url": "https://operagiocosa.it/"
     }
   },
   "reserved_works": {

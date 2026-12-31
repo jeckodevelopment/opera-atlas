@@ -86,7 +86,7 @@ INDEX_VENUES = {
                                      "Trapani|Teatro M° Tonino Pardo"),
     "haydn-rolling-opera": ("Bolzano|Teatro Comunale di Bolzano", "Trento|Teatro Sociale", "Trento|Sanbàpolis"),
     "asti-alfieri-rolling-opera": ("Asti|Teatro Alfieri",),
-    "savona-giocosa-rolling-opera": ("Savona|Teatro Gabriello Chiabrera",),
+    "savona-giocosa-rolling-opera": ("Savona|Teatro Gabriello Chiabrera","Savona|Fortezza del Priamar"),
     "sassari-de-carolis-opera-2026": ("Sassari|Teatro Comunale di Sassari",),
     "sassari-de-carolis-rolling-opera": ("Sassari|Teatro Comunale di Sassari",
                                         "Alghero|Forte della Maddalena"),

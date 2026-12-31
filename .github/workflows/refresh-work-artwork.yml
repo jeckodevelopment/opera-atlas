@@ -40,6 +40,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'Pillow==12.0.0'
+      # Canonical work identities can land before the cached publisher.
+      # Regenerate the feed offline before testing identity against main.
+      - name: Prepare current poster feed offline
+        run: python -m scripts.publish_work_posters
       - name: Test poster identity and recovery
         run: python -m unittest tests.test_work_posters tests.test_work_artwork_recovery -v
       - name: Retrieve missing official artwork independently

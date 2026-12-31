@@ -18,20 +18,24 @@ def fixture(year=2026):
        Nabucco di Giuseppe Verdi</p>"""
 
 class SavonaOperaGiocosaTests(unittest.TestCase):
-    def test_only_issuer_credited_operas_at_chiabrera(self):
+    def test_issuer_credited_operas_at_both_venues(self):
         rows=parse_homepage(fixture())
         self.assertEqual(
             [(x["title"],x["date"],x["time"]) for x in rows],
             [("L’arca di Noè","2026-06-06","18:00"),
+             ("Nabucco","2026-06-25","21:15"),
              ("La traviata","2026-10-23","20:00"),
              ("La traviata","2026-10-25","15:30"),
              ("I salvatori della mezzanotte","2026-11-07","18:00")])
-        self.assertTrue(all(x["venue"]=="Teatro Chiabrera" for x in rows))
+        self.assertEqual({x["venue"] for x in rows},{"Teatro Chiabrera","Fortezza del Priamar"})
+        self.assertEqual(next(x for x in rows if x["title"]=="Nabucco")["venue"],"Fortezza del Priamar")
         self.assertTrue(all(x["organizer"]=="Teatro dell'Opera Giocosa" for x in rows))
 
     def test_future_season_rollover_uses_issuer_heading(self):
         rows=parse_homepage(fixture(2028))
-        self.assertEqual(len(rows),4)
+        self.assertEqual(len(rows),5)
+        unknown=parse_homepage(fixture(2028).replace("Nabucco di Giuseppe Verdi","La città di vetro di Maria Rossi"))
+        self.assertEqual(next(x for x in unknown if x["title"]=="La città di vetro")["venue"],"Fortezza del Priamar")
         self.assertEqual(sorted(set(x["date"][:4] for x in rows)),["2028"])
 
     def test_unknown_venue_and_concert_are_not_opera(self):

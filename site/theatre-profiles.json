@@ -1370,6 +1370,21 @@
       "photo_license": "CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/",
       "photo_alt": "Facciata della chiesa di Sant’Agostino, Cremona",
       "photo_status": "verified"
+    },
+    "Savona|Fortezza del Priamar": {
+      "city": "Savona",
+      "name": "Fortezza del Priamar",
+      "address": "Corso Mazzini 15, Savona",
+      "description": "La fortezza storica di Savona ospita nel Piazzale del Maschio un teatro all’aperto, sede della stagione lirica estiva dell’Opera Giocosa.",
+      "website": "https://www.visitsavona.com/it/cosa-vedere-a-savona/torri-fortezze/fortezza-del-priamar",
+      "history": "Eretta dalla Repubblica di Genova tra il 1542 e il 1544, la fortezza sorge sul promontorio che domina il porto. Fu anche carcere e custodì Giuseppe Mazzini. Restaurata, oggi ospita musei, eventi e spettacoli all’aperto.",
+      "source": "https://www.visitsavona.com/it/cosa-vedere-a-savona/torri-fortezze/fortezza-del-priamar",
+      "photo_file": "Savona - Priamar 7918.JPG",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Savona_-_Priamar_7918.JPG",
+      "photo_credit": "Phyrexian — Wikimedia Commons — CC BY-SA 4.0; ridimensionata",
+      "photo_license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_alt": "Fortezza del Priamar di Savona",
+      "photo_status": "verified"
     }
   }
 }

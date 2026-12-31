@@ -25,7 +25,7 @@ class SavonaPipelineTests(unittest.TestCase):
                  if x["key"]==KEY)
         self.assertEqual(src["url"],URL)
         self.assertEqual(src["min_links"],1)
-        self.assertEqual(INDEX_VENUES[KEY],("Savona|Teatro Gabriello Chiabrera",))
+        self.assertEqual(INDEX_VENUES[KEY],("Savona|Teatro Gabriello Chiabrera","Savona|Fortezza del Priamar"))
         self.assertTrue(eligible(KEY,URL))
         for invalid in ("http://operagiocosa.it/",
                         "https://other.invalid/",
@@ -58,10 +58,10 @@ class SavonaPipelineTests(unittest.TestCase):
     def test_index_and_first_party_detail_in_common_pipeline(self):
         self.assertEqual(extract(KEY,URL,HTML,1),[URL])
         facts=parse_source_credited_opera_detail(KEY,URL,HTML)
-        self.assertEqual(len(facts),3)
+        self.assertEqual(len(facts),4)
         self.assertEqual({x["event_title"] for x in facts},
-                         {"La traviata","I salvatori della mezzanotte"})
-        self.assertTrue(all(x["venue"]=="Teatro Chiabrera" for x in facts))
+                         {"La traviata","I salvatori della mezzanotte","Nabucco"})
+        self.assertEqual({x["venue"] for x in facts},{"Teatro Chiabrera","Fortezza del Priamar"})
         self.assertTrue(all(x["date"].startswith("2027-") for x in facts))
         self.assertTrue(all(x["starts_at"].endswith(("+01:00","+02:00")) for x in facts))
         self.assertEqual(classify(KEY,URL,{URL}),"needs_review")
@@ -72,9 +72,9 @@ class SavonaPipelineTests(unittest.TestCase):
         item={"source_key":KEY,"source_url":URL,"event_facts":rows,
               "status":"needs_editorial_review"}
         groups=split_verified_season(item)
-        self.assertEqual([len(x["event_facts"]) for x in groups],[1,2])
+        self.assertEqual([len(x["event_facts"]) for x in groups],[1,2,1])
         self.assertEqual({x["event_facts"][0]["event_title"] for x in groups},
-                         {"La traviata","I salvatori della mezzanotte"})
+                         {"La traviata","I salvatori della mezzanotte","Nabucco"})
         altered={**item,"event_facts":[*rows,{**rows[0],"venue":"Fortezza del Priàmar"}]}
         self.assertEqual(split_verified_season(altered),[altered])
 
@@ -83,7 +83,7 @@ class SavonaPipelineTests(unittest.TestCase):
             extract(KEY,URL,"<h2>Stagione lirica autunnale 2027</h2>"
                     "<p>Concerto Teatro Chiabrera Savona Te Deum</p>",1)
         with self.assertRaises(ValueError):
-            extract(KEY,URL,HTML,4)
+            extract(KEY,URL,HTML,5)
 
 if __name__=="__main__":
     unittest.main()

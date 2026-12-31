@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 URL = "https://operagiocosa.it/"
 VENUE = "Teatro Chiabrera"
+PRIAMAR = "Fortezza del Priamar"
 MONTHS = {"gennaio":1,"febbraio":2,"marzo":3,"aprile":4,"maggio":5,
           "giugno":6,"luglio":7,"agosto":8,"settembre":9,"ottobre":10,
           "novembre":11,"dicembre":12}
@@ -38,7 +39,7 @@ class Visible(HTMLParser):
             if value:self.parts.append(value)
 
 def parse_homepage(html:str,*,url:str=URL)->list[dict]:
-    """Only exact official Opera cards with verified Chiabrera venue and clocks.
+    """Only exact official Opera cards with explicit Savona venue and clocks.
 
     The website may have summer shows at Priàmar, concerts or other venues.
     Year comes from the *same* season block, never from execution date.
@@ -68,16 +69,15 @@ def parse_homepage(html:str,*,url:str=URL)->list[dict]:
         for j in range(1,len(cards)-1,2):
             if cards[j].casefold()!="opera":continue
             card=cards[j+1]
-            if "Teatro Chiabrera Savona" not in " ".join(card.split()):
-                continue
             # Require a bounded explicit place/name/composer statement.
             match=re.search(
-                r"Teatro Chiabrera\s+Savona\s+(.{3,140})\s+di\s+"
+                r"(Teatro Chiabrera|Fortezza del Pri[àa]mar)\s+Savona\s+(.{3,140})\s+di\s+"
                 r"([\wÀ-ÿ.'’ -]{4,90}?)(?=\s+(?:Opera|Concerto|Eventi|"
                 r"Stagione|Teatro|\d{1,2}\s+\w+\s*[-–]?\s*ore)|$)",
                 card,re.I)
             if not match:continue
-            title,composer=(" ".join(x.split()) for x in match.groups())
+            venue_label,title,composer=(" ".join(x.split()) for x in match.groups())
+            venue=PRIAMAR if venue_label.casefold().startswith("fortezza") else VENUE
             # Only the date area BEFORE this same card's venue/title
             # belongs to its recite; exclude school/other event blocks.
             dates=[]
@@ -88,13 +88,13 @@ def parse_homepage(html:str,*,url:str=URL)->list[dict]:
                     raise ValueError("invalid official Savona performance date")
                 dates.append((iso,f"{int(hour):02d}:{minute}"))
             if not dates:continue
-            ident=(title.casefold(),composer.casefold(),VENUE.casefold())
+            ident=(title.casefold(),composer.casefold(),venue.casefold())
             for iso,clock in dates:
                 key=(ident,iso)
                 if key in found and found[key]["time"]!=clock:
                     raise ValueError("conflicting official Savona recita clocks")
                 found[key]={"title":title,"composer":composer,
-                            "venue":VENUE,"city":"Savona","date":iso,
+                            "venue":venue,"city":"Savona","date":iso,
                             "time":clock,"organizer":"Teatro dell'Opera Giocosa",
                             "source_url":url}
     return sorted(found.values(),key=lambda x:(x["date"],x["time"],x["title"]))

@@ -42,14 +42,14 @@ class SavonaCandidateDispatchTests(unittest.TestCase):
         row=result["evidence"][0]
         self.assertEqual(row["status"],"needs_editorial_review")
         facts=row["event_facts"]
-        self.assertEqual(len(facts),4)
+        self.assertEqual(len(facts),5)
         self.assertEqual({x["event_title"].casefold() for x in facts},
                          {"la traviata","i salvatori della mezzanotte",
-                          "l’arca di noè"})
-        self.assertTrue(all(x["venue"]=="Teatro Chiabrera" for x in facts))
+                          "l’arca di noè","nabucco"})
+        self.assertEqual({x["venue"] for x in facts},{"Teatro Chiabrera","Fortezza del Priamar"})
         self.assertTrue(all(x["starts_at"].endswith(("+01:00","+02:00"))
                             for x in facts))
-        self.assertEqual(len(split_verified_season(row)),3)
+        self.assertEqual(len(split_verified_season(row)),4)
 
     def test_page_with_no_valid_opera_never_promotes_concert(self):
         candidate={"schema_version":1,"candidates":[{
