@@ -814,6 +814,9 @@ def eligible(key:str,url:str)->bool:
     if key=="asti-alfieri-rolling-opera":
         from opera_atlas.asti_alfieri_parser import eligible_detail
         return eligible_detail(url)
+    if key=="rimini-galli-rolling-opera":
+        from opera_atlas.rimini_galli_rolling import eligible as rimini_detail
+        return rimini_detail(url)
     if key=="savona-giocosa-rolling-opera":
         return (parsed.scheme=="https" and parsed.hostname=="operagiocosa.it"
                 and parsed.path=="/" and not parsed.query and not parsed.fragment
@@ -1443,6 +1446,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         "trapani-luglio-musicale-2026":("www.lugliomusicale.it","/it/luglio-musicale-stagioni/stagione-2026/"),
         "haydn-rolling-opera":("www.haydn.it","/eventi/area/opera"),
         "asti-alfieri-rolling-opera":("www.teatroalfieriasti.it","/events/categoria/fuori-abbonamento/"),
+        "rimini-galli-rolling-opera":("www.comune.rimini.it","/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli"),
         "savona-giocosa-rolling-opera":("operagiocosa.it","/"),
         "sassari-de-carolis-opera-2026":("www.marialisadecarolis.it","/opere-liriche.aspx"),
         "rho-rolling-opera":("www.teatrocivicorho.com","/glispettacoli/lalirica"),
@@ -2032,6 +2036,15 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                     today=date.fromisoformat(timestamp[:10]),
                     fetch=lambda target:tls_fetch(target).html,
                     registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+            elif item["key"] == "rimini-galli-rolling-opera":
+                from opera_atlas.rimini_galli_rolling import scan_calendar, REGIONAL_ORIGIN, REGIONAL_INDEX, VENUE
+                if VENUE.casefold() not in page.html.casefold():
+                    raise ValueError("unrecognized municipal Rimini venue profile")
+                db.execute("INSERT OR IGNORE INTO sources(official_url,access_status) VALUES (?, 'approved')",(REGIONAL_ORIGIN,))
+                regional_id=db.execute("SELECT id FROM sources WHERE official_url=?",(REGIONAL_ORIGIN,)).fetchone()["id"]
+                regional=fetcher(db,source_id=regional_id,url=REGIONAL_INDEX,network_enabled=True)
+                urls,rolling_health=scan_calendar(regional.html,lambda target:fetcher(
+                    db,source_id=row["id"],url=target,network_enabled=True).html)
             elif item["key"] == "voghera-valentino-rolling-opera":
                 from opera_atlas.voghera_opera import scan_calendar
                 urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
