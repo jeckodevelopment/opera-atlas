@@ -5366,6 +5366,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-massa-traviata:2026-04-25",
+      "starts_at": "2026-04-25T21:00:00+02:00",
+      "local_date": "2026-04-25",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Guglielmi",
+      "municipality": "Massa",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.massa.ms.it/novita/il-teatro-guglielmi-compie-140-anni"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-milano-teatro-alla-scala-pelleas-et-melisande:2026-04-26",
       "starts_at": "2026-04-26T14:30:00+02:00",
       "local_date": "2026-04-26",
@@ -11501,6 +11519,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-cesena-convenienze:2026-10-03",
+      "starts_at": "2026-10-03T20:30:00+02:00",
+      "local_date": "2026-10-03",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Alessandro Bonci",
+      "municipality": "Cesena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/"
+      ]
+    },
+    {
       "id": "curated:lombardia-turandot-cremona:2026-10-04",
       "starts_at": "2026-10-04T16:00:00+02:00",
       "local_date": "2026-10-04",
@@ -11861,6 +11897,24 @@
       "longitude": null,
       "sources": [
         "https://teatroregioparma.it/spettacolo/aida/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-rimini-convenienze:2026-10-16",
+      "starts_at": "2026-10-16T20:00:00+02:00",
+      "local_date": "2026-10-16",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.rimini.it/novita/notizie/vizi-capricci-e-manie-del-teatro-raccontati-musica-da-donizetti-la-stagione-lirica"
       ]
     },
     {
@@ -14387,6 +14441,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazioneteatrococcia.it/stagione-26-don-pasquale.html"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-carpi-traviata:2026-11-22",
+      "starts_at": "2026-11-22T17:00:00+01:00",
+      "local_date": "2026-11-22",
+      "time_known": true,
+      "time_label": "17:00",
+      "status": "announced",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Comunale",
+      "municipality": "Carpi",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatrocarpi.it/spettacoli/la-traviata/"
       ]
     },
     {
