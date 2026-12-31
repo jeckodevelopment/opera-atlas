@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T13:38:21+00:00",
+  "checked_at": "2026-12-31T14:49:58+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -638,6 +638,13 @@
       "work_id": "oa-w-000031",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/"
+    },
+    {
+      "candidate_id": "oa-index-2bd25054c0b75b9f4692",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000121",
+      "source_key": "festival-verdi-rolling",
+      "official_url": "https://teatroregioparma.it/spettacolo/aroldo/"
     },
     {
       "candidate_id": "oa-index-2c138ce08e5926b91f8e",
@@ -1401,6 +1408,13 @@
       "work_id": "oa-w-000062",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/il-trovatore-2027"
+    },
+    {
+      "candidate_id": "oa-index-7c36a1cbbb3bc105a974",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000075",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-simon-boccanegra/"
     },
     {
       "candidate_id": "oa-index-7d80a6e641ec59031bfa",
@@ -2250,6 +2264,13 @@
       "official_url": "https://teatripiacenza.it/event/la-clemenza-di-tito/"
     },
     {
+      "candidate_id": "oa-index-c1a5416e87e596e7f463",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000125",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/das-rheingold-loro-del-reno-2/"
+    },
+    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "status": "already_catalogued",
       "work_id": "oa-w-000166",
@@ -2388,6 +2409,13 @@
       "work_id": "oa-w-000087",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/alzira/"
+    },
+    {
+      "candidate_id": "oa-index-cf2b3b33943b90569445",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000055",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/i-capuleti-e-i-montecchi/"
     },
     {
       "candidate_id": "oa-index-cfd5a4967756ff1d51dd",
