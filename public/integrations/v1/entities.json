@@ -13195,6 +13195,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000467",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Dante Alighieri",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14361,5 +14378,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "f356ed7ae4f3e6208cd8915253e71929401106ae"
+  "source_revision": "a5e4e68870af43cc2d68a74ed7eaf240640ba674"
 }
