@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T22:41:15+00:00",
+  "checked_at": "2026-12-31T00:01:00+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -2036,6 +2036,13 @@
       "work_id": "oa-w-000163",
       "source_key": "rovereto-zandonai-rolling-opera",
       "official_url": "https://www.euritmus.com/pro26_ekebu/"
+    },
+    {
+      "candidate_id": "oa-index-c560a2d9cf3ec21f45f5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000031",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/norma-2027"
     },
     {
       "candidate_id": "oa-index-c7550cc03f6919a29281",
