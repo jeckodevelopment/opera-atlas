@@ -9,7 +9,9 @@ No school-only preview dates, ballet, dance or TAU performances are admitted.
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
+from collections import Counter
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 import re
@@ -241,3 +243,95 @@ def parse_season_summary(html:str,*,url:str)->list[tuple[str,str,str,list[tuple[
         raise ValueError("Cosenza season opera blocks absent or ambiguous")
     return sorted(events,key=lambda row:row[0])
 
+
+
+def season_summary_url(url: str) -> bool:
+    return eligible_detail(url) and bool(re.search(
+        r"/stagione-lirica-20\d{2}-cosenza/?$", urlsplit(url).path, re.I))
+
+
+def _slot(title, composer, day, clock):
+    def norm(value):
+        return unicodedata.normalize("NFKC", value).casefold().replace("’", "'")
+    return norm(title), norm(composer), day, clock
+
+
+def _observed_summary_slots(record):
+    """Only independent, fully credited Cosenza season observations qualify."""
+    if (record.get("source_key") != KEY or
+            not season_summary_url(record.get("source_url", "")) or
+            record.get("status") != "needs_editorial_review" or
+            not re.fullmatch(r"[a-f0-9]{64}", str(record.get("content_sha256", ""))) or
+            not record.get("event_facts")):
+        return []
+    slots = []
+    try:
+        for fact in record["event_facts"]:
+            if (fact["venue"] != "Teatro Alfonso Rendano" or
+                    not fact["event_title"] or not fact["composer"]):
+                return []
+            moment = datetime.fromisoformat(fact["starts_at"])
+            if moment.tzinfo is None:
+                return []
+            local = moment.astimezone(ZoneInfo("Europe/Rome"))
+            if local.date().isoformat() != fact["date"]:
+                return []
+            slots.append(_slot(fact["event_title"], fact["composer"],
+                               fact["date"], local.strftime("%H:%M")))
+    except (KeyError, TypeError, ValueError):
+        return []
+    return slots if len(set(slots)) == len(slots) else []
+
+
+def matches_published_slots(record, manifest):
+    """A season summary may refer to individually published ticket pages."""
+    slots = _observed_summary_slots(record)
+    if not slots:
+        return False
+    published = Counter(
+        _slot(p["title"], p["composer"], day, clock)
+        for p in manifest.get("productions", [])
+        if p.get("municipality") == "Cosenza"
+        and p.get("venue") == "Teatro Alfonso Rendano"
+        and eligible_detail(p.get("source_url", ""))
+        for day, clock in p.get("dates", [])
+    )
+    return all(published[slot] == 1 for slot in slots)
+
+
+def verified_catalog_links(record, works, stagings, performances, venues):
+    """Return all exact published performance links, not just the first URL."""
+    observed = _observed_summary_slots(record)
+    if not observed:
+        return []
+    venue_ids = {v["id"] for v in venues.get("venues", [])
+                 if v.get("city") == "Cosenza" and v.get("name") == "Teatro Alfonso Rendano"}
+    work_by_id = {w["id"]: w for w in works.get("works", [])}
+    eligible = {s["id"]: s for s in stagings.get("stagings", [])
+                if s.get("venue_id") in venue_ids
+                and eligible_detail(s.get("source_url", ""))
+                and s.get("work_id") in work_by_id}
+    slots = {}
+    for r in performances.get("performances", []):
+        s = eligible.get(r.get("staging_id"))
+        if not s or not r.get("time_known") or not r.get("starts_at"):
+            continue
+        w = work_by_id[s["work_id"]]
+        moment = datetime.fromisoformat(r["starts_at"])
+        if moment.tzinfo is None:
+            continue
+        local = moment.astimezone(ZoneInfo("Europe/Rome"))
+        if local.date().isoformat() != r["local_date"]:
+            continue
+        key = _slot(w["title"], w["composer"], r["local_date"], local.strftime("%H:%M"))
+        slots.setdefault(key, []).append((s, r["id"]))
+    proof = {}
+    for key in observed:
+        if len(slots.get(key, [])) != 1:
+            return []
+        s, pid = slots[key][0]
+        group = proof.setdefault(s["id"], {"work_id": s["work_id"], "staging_id": s["id"],
+                                          "staging_route": s.get("url"), "performance_ids": []})
+        group["performance_ids"].append(pid)
+    return [{**group, "performance_count": len(group["performance_ids"])}
+            for _, group in sorted(proof.items())]

@@ -44,6 +44,8 @@ def evidence(automation: dict, candidates: dict, manifest: dict,
         for url in {program["source_url"],*program.get("ticket_source_urls",{}).values()}:
             programs_by_url[url].append(program)
     from opera_atlas.catania_season_brochure import KEY, brochure_url, verified_catalog_links
+    from opera_atlas.cosenza_inprimafila_opera import (
+        KEY as COSENZA, season_summary_url, verified_catalog_links as cosenza_links)
     detail_by_id = {x["candidate_id"]:x for x in (details or {}).get("evidence",[])}
     rows = []
     for candidate in candidates.get("candidates", []):
@@ -59,6 +61,11 @@ def evidence(automation: dict, candidates: dict, manifest: dict,
                 observed=detail_by_id.get(candidate["id"],{})
                 if observed.get("source_url")==source_url:
                     evidence_links=verified_catalog_links(observed,works,stagings,performances,venues or {})
+                result="linked_solo_in_repository" if evidence_links else "incomplete_repository_link"
+            elif candidate.get("source_key")==COSENZA and season_summary_url(source_url):
+                observed=detail_by_id.get(candidate["id"],{})
+                if observed.get("source_url")==source_url:
+                    evidence_links=cosenza_links(observed,works,stagings,performances,venues or {})
                 result="linked_solo_in_repository" if evidence_links else "incomplete_repository_link"
             elif len(linked) == 1 and not composed:
                 staging = linked[0]
