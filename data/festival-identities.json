@@ -133,6 +133,18 @@
       "photo_alt": "Interno del Teatro Orfeo di Taranto: palcoscenico, orchestra, platea e palchi",
       "photo_credit": "Taranto Opera Festival, fotografia pubblicata sul sito ufficiale",
       "photo_source_url": "https://www.tarantoperafestival.it/"
+    },
+    {
+      "id": "ravenna-festival",
+      "name": "Ravenna Festival",
+      "city": "Ravenna",
+      "region": "Emilia-Romagna",
+      "description": "Il Ravenna Festival intreccia musica e arti sceniche; la Trilogia d’Autunno porta al Teatro Alighieri produzioni liriche dedicate a temi e compositori diversi.",
+      "photo_file": "Teatro Dante Alighieri Ravenna.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Dante_Alighieri_Ravenna.jpg",
+      "photo_credit": "Lorenzo Gaudenzi / Wikimedia Commons — CC BY-SA 3.0",
+      "photo_alt": "Teatro Dante Alighieri, una delle sedi del Ravenna Festival",
+      "official_url": "https://www.ravennafestival.org/"
     }
   ]
 }

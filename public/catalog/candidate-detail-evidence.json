@@ -18257,6 +18257,30 @@
         "alt": "Immagine della produzione di La vedova allegra",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-02d85908938deda12df7",
+      "source_key": "ravenna-festival-rolling-opera",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
+      "content_sha256": "4fad6e29607efc8b48b1bc0d951beca54e3e43c2ef84af6726518b2abf68379d",
+      "checked_at": "2026-12-31T09:50:53+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2026-11-13",
+          "starts_at": "2026-11-13T20:00:00+01:00"
+        },
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2026-11-16",
+          "starts_at": "2026-11-16T20:00:00+01:00"
+        }
+      ]
     }
   ]
 }

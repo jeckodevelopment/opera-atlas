@@ -973,6 +973,16 @@
           "method": "test_future_title_and_public_slots"
         }
       ]
+    },
+    {
+      "source_key": "ravenna-festival-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_ravenna_festival_rolling.py",
+          "method": "test_future_title_and_public_slots"
+        }
+      ]
     }
   ]
 }

@@ -239,6 +239,18 @@
       "credit": "Fotografia di scena di Andrea Ranzi, pubblicata da Cultura Bologna per il Teatro Comunale di Bologna; © Andrea Ranzi, diritti riservati.",
       "alt": "Fotografia di scena della produzione di Napoli milionaria del Teatro Comunale di Bologna, con un uomo e una donna in un interno del dopoguerra.",
       "kind": "official_civic_production_image"
+    },
+    "oa-w-000171": {
+      "work_id": "oa-w-000171",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Luigi_Cherubini_-_Adriano_in_Siria_-_titlepage_of_the_libretto_-_Livorno_1782.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Luigi_Cherubini_-_Adriano_in_Siria_-_titlepage_of_the_libretto_-_Livorno_1782.png",
+      "alt": "Frontespizio del libretto livornese dell’Adriano in Siria, 1782",
+      "credit": "Pietro Metastasio, Luigi Cherubini · Museo internazionale e biblioteca della musica di Bologna / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/",
+      "local_asset": "data/editorial-media/reviewed/adriano-in-siria.jpg",
+      "local_sha256": "83f0705442c372187c4cf21edf23a2196cfe49d0a81e08acedcfb4780f4a0efa",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   }
 }

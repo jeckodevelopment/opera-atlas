@@ -739,6 +739,8 @@ def eligible(key:str,url:str)->bool:
     if key == hortus.KEY:return hortus.eligible(url)
     from opera_atlas import livorno_goldonetta_rolling as goldonetta
     if key == goldonetta.KEY:return goldonetta.eligible(url)
+    from opera_atlas import ravenna_festival_rolling as ravenna_fest
+    if key == ravenna_fest.KEY:return ravenna_fest.eligible(url)
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, eligible_detail as new_detail
     if key in NEW:return new_detail(key,url)
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, eligible_detail as local_detail
@@ -1391,7 +1393,9 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
     from opera_atlas import ravenna_alighieri_rolling as alighieri
     from opera_atlas import livorno_hortus_rolling as hortus
     from opera_atlas import livorno_goldonetta_rolling as goldonetta
+    from opera_atlas import ravenna_festival_rolling as ravenna_fest
     allowed={
+        ravenna_fest.KEY:(urlsplit(ravenna_fest.INDEX).hostname,urlsplit(ravenna_fest.INDEX).path),
         goldonetta.KEY:(urlsplit(goldonetta.INDEX).hostname,urlsplit(goldonetta.INDEX).path),
         hortus.KEY:(urlsplit(hortus.INDEX).hostname,urlsplit(hortus.INDEX).path),
         alighieri.KEY:(urlsplit(alighieri.INDEX).hostname,urlsplit(alighieri.INDEX).path),
@@ -2018,6 +2022,10 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                 from opera_atlas.voghera_opera import scan_calendar
                 urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
                     db,source_id=row["id"],url=target,network_enabled=True).html)
+            elif item["key"] == "ravenna-festival-rolling-opera":
+                from opera_atlas.ravenna_festival_rolling import scan_calendar
+                urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
+                    db,source_id=row["id"],url=target,network_enabled=True).html)
             elif guerrieri_fallback:
                 from opera_atlas.matera_camu_rolling import guerrieri_calendar_links
                 urls=guerrieri_calendar_links(page.html,index_url)
@@ -2314,7 +2322,8 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
     from opera_atlas import ravenna_alighieri_rolling as alighieri
     from opera_atlas import livorno_hortus_rolling as hortus
     from opera_atlas import livorno_goldonetta_rolling as goldonetta
-    adapter = {alighieri.KEY:alighieri, hortus.KEY:hortus, goldonetta.KEY:goldonetta}.get(item["key"])
+    from opera_atlas import ravenna_festival_rolling as ravenna_fest
+    adapter = {alighieri.KEY:alighieri, hortus.KEY:hortus, goldonetta.KEY:goldonetta, ravenna_fest.KEY:ravenna_fest}.get(item["key"])
     if adapter is not None:
         from opera_atlas.index_fetch_reuse import independent_pages
         verified=[]
@@ -2326,7 +2335,7 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                 continue
             verified.append(target)
         urls=verified
-        if adapter in (hortus,goldonetta) and not urls and not detail_counts["denied"]:
+        if adapter in (hortus,goldonetta,ravenna_fest) and not urls and not detail_counts["denied"]:
             rolling_health["programme_state"]="awaiting_official_programme"
     observed_for_recheck.extend((item["key"],target,
         future_health["next_season_url"] if target in future_urls else item["url"],

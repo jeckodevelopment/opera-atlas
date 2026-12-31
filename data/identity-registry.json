@@ -5551,6 +5551,14 @@
       "slug": "calaf",
       "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
       "season": "2026"
+    },
+    "auto-02d85908938deda1": {
+      "id": "oa-s-000470",
+      "work_id": "oa-w-000066",
+      "venue_id": "oa-v-000014",
+      "slug": "la-clemenza-di-tito",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -15472,6 +15480,18 @@
       "staging_id": "oa-s-000469",
       "original_date": "2026-12-13",
       "source_url": "https://eventi.visit-livorno.it/evento/calaf/"
+    },
+    "auto-02d85908938deda1|2026-11-13": {
+      "id": "oa-r-001726",
+      "staging_id": "oa-s-000470",
+      "original_date": "2026-11-13",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/"
+    },
+    "auto-02d85908938deda1|2026-11-16": {
+      "id": "oa-r-001727",
+      "staging_id": "oa-s-000470",
+      "original_date": "2026-11-16",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/"
     }
   },
   "reserved_works": {

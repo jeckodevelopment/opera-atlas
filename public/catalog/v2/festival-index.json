@@ -201,6 +201,26 @@
       "photo_alt": "Arena Sferisterio, sede del Macerata Opera Festival"
     },
     {
+      "id": "ravenna-festival-2026",
+      "name": "Ravenna Festival",
+      "city": "Ravenna",
+      "region": "Emilia-Romagna",
+      "description": "Il Ravenna Festival intreccia musica e arti sceniche; la Trilogia d’Autunno porta al Teatro Alighieri produzioni liriche dedicate a temi e compositori diversi.",
+      "photo_file": "Teatro Dante Alighieri Ravenna.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Dante_Alighieri_Ravenna.jpg",
+      "photo_credit": "Lorenzo Gaudenzi / Wikimedia Commons — CC BY-SA 3.0",
+      "photo_alt": "Teatro Dante Alighieri, una delle sedi del Ravenna Festival",
+      "official_url": "https://www.ravennafestival.org/",
+      "festival_id": "ravenna-festival",
+      "edition": "2026",
+      "source_hosts": [
+        "www.ravennafestival.org"
+      ],
+      "staging_ids": [
+        "oa-s-000470"
+      ]
+    },
+    {
       "id": "rossini-opera-festival-2026",
       "name": "Rossini Opera Festival",
       "edition": "2026",

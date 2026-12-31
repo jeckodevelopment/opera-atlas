@@ -181,6 +181,7 @@ class NationalIndexTests(unittest.TestCase):
             "padova-castello-festival-rolling",
             "livorno-visit-opera-oggi",
             "livorno-hortus-harmonicus-rolling",
+            "ravenna-festival-rolling-opera",
             "ravenna-alighieri-rolling-opera",
             "roma-santa-cecilia-rolling-opera",
             *{'spoleto-nuovo-tls-rolling', 'spoleto-caio-tls-rolling', 'assisi-lyrick-tls-rolling', 'cilea-reggio-rolling-opera', 'citta-castello-illuminati-tls-rolling', 'todi-comunale-tls-rolling', 'perugia-morlacchi-tls-rolling'},
