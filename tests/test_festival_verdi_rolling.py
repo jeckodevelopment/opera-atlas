@@ -98,9 +98,14 @@ class FestivalVerdiRollingTests(unittest.TestCase):
                 # production or recita may be created for a reserved work.
                 self.assertFalse(published_stagings)
             else:
-                self.assertTrue(published_stagings)
-                self.assertTrue(all(s["season"] == "2027" for s in published_stagings))
-                staging_ids = {s["id"] for s in published_stagings}
+                # A historically reconciled performance may share this work
+                # ID without belonging to the Festival Verdi. Check the
+                # explicitly attributed edition, not every staging anywhere.
+                festival_stagings = [s for s in published_stagings
+                                     if s.get("festival_memberships", {}).get("festival-verdi") == "2027"]
+                self.assertTrue(festival_stagings)
+                self.assertTrue(all(s["season"] == "2027" for s in festival_stagings))
+                staging_ids = {s["id"] for s in festival_stagings}
                 self.assertTrue(any(p["staging_id"] in staging_ids
                                     for p in registry["performances"].values()))
 

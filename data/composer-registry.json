@@ -536,6 +536,14 @@
       "name": "Mauro Montalbetti",
       "aliases": [],
       "url": "https://www.mauromontalbetti.com/"
+    },
+    {
+      "id": "oa-c-000088",
+      "name": "Ermanno Wolf-Ferrari",
+      "aliases": [
+        "Ermanno Wolf Ferrari"
+      ],
+      "url": "https://www.treccani.it/enciclopedia/ermanno-wolf-ferrari/"
     }
   ],
   "work_composers": {
@@ -1003,6 +1011,15 @@
     ],
     "oa-w-000175": [
       "oa-c-000087"
+    ],
+    "oa-w-000176": [
+      "oa-c-000088"
+    ],
+    "oa-w-000177": [
+      "oa-c-000013"
+    ],
+    "oa-w-000178": [
+      "oa-c-000035"
     ]
   }
 }

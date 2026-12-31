@@ -87,7 +87,8 @@
     "oa-c-000084": "giovanni-battista-pergolesi",
     "oa-c-000085": "luigi-cherubini",
     "oa-c-000086": "leonardo-falaschi",
-    "oa-c-000087": "mauro-montalbetti"
+    "oa-c-000087": "mauro-montalbetti",
+    "oa-c-000088": "ermanno-wolf-ferrari"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1443,6 +1444,21 @@
         {
           "label": "Sito del compositore",
           "url": "https://www.mauromontalbetti.com/"
+        }
+      ]
+    },
+    "oa-c-000088": {
+      "years": "1876–1948",
+      "birth": "Venezia",
+      "biography": "Compositore veneziano di padre tedesco, studiò a Monaco di Baviera e diresse il Liceo musicale di Venezia. Fu particolarmente apprezzato per le commedie musicali ispirate a Goldoni, tra cui Le donne curiose e I quatro rusteghi.",
+      "sources": [
+        {
+          "label": "Treccani",
+          "url": "https://www.treccani.it/enciclopedia/ermanno-wolf-ferrari/"
+        },
+        {
+          "label": "RISM / Bayerische Staatsbibliothek",
+          "url": "https://rism.info/fr/electronic_resources/2019/04/23/music-manuscripts-by-ermanno-wolfferrari-online.html"
         }
       ]
     }

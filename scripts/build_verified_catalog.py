@@ -299,6 +299,64 @@ def approved_historical_reconciliation() -> dict[str, dict]:
     return result
 
 
+HISTORICAL_REGIONAL_APPROVAL = ROOT / "data" / "approved-2026-regional-archive.json"
+
+
+def approved_regional_archive() -> dict[str, dict]:
+    """Frozen editorial reconciliations of past performances, not a scan allowlist.
+
+    A row identifies one production and its full confirmed date/time set. The
+    original source fingerprint and independent corroboration are retained for
+    audit; subsequent changes or removal of the live page cannot delete it.
+    """
+    import re
+    document = json.loads(HISTORICAL_REGIONAL_APPROVAL.read_text(encoding="utf-8"))
+    if (document.get("schema_version") != 1 or document.get("year") != 2026
+            or not isinstance(document.get("records"), list)):
+        raise ValueError("invalid regional retrospective approvals")
+    result = {}
+    seen = set()
+    for rec in document["records"]:
+        url = rec.get("source_url")
+        parsed = urlsplit(url or "")
+        if (parsed.scheme != "https" or not parsed.hostname or parsed.query
+                or parsed.fragment or parsed.username or parsed.password
+                or parsed.port is not None or url in result):
+            raise ValueError("invalid or duplicate regional historical source")
+        if (rec.get("audience") != "general_public"
+                or rec.get("reviewed_on") != "2026-12-31"
+                or not re.fullmatch(r"[a-f0-9]{64}", rec.get("source_sha256", ""))
+                or any(not isinstance(rec.get(k), str) or not rec[k].strip()
+                       for k in ("canonical_title", "official_source_title", "composer", "city", "venue"))):
+            raise ValueError("incomplete reviewed historical production")
+        refs = rec.get("supplementary_official_urls")
+        if not isinstance(refs, list) or not isinstance(rec.get("corroborating_url"), str):
+            raise ValueError("missing historical corroboration")
+        for ref in [rec["corroborating_url"], *refs]:
+            rp = urlsplit(ref)
+            if (rp.scheme != "https" or not rp.hostname or rp.username or rp.password
+                    or rp.port is not None):
+                raise ValueError("invalid historical evidence reference")
+        if urlsplit(rec["corroborating_url"]).hostname == parsed.hostname:
+            raise ValueError("historical corroboration must be independent")
+        rows = rec.get("dates")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("missing historical showtimes")
+        for row in rows:
+            if (not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], str)
+                    or not "2026-01-01" <= row[0] <= "2026-06-30"
+                    or date.fromisoformat(row[0]).isoformat() != row[0]
+                    or not isinstance(row[1], str)
+                    or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", row[1])):
+                raise ValueError("invalid exact historical showtime")
+            key = (rec["city"], rec["venue"], rec["canonical_title"], rec["composer"], row[0])
+            if key in seen:
+                raise ValueError("duplicate historical performance")
+            seen.add(key)
+        result[url] = rec
+    return result
+
+
 AUTO_SOURCE_URLS = ROOT / "data" / "auto-source-urls.json"
 
 def validate_auto_sources(urls: list[str]) -> set[str]:
@@ -437,6 +495,10 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
     # the expanded canonical catalog, not the original static launch seed.
     historical_approved = approved_historical_h1()
     historical_approved.update(approved_historical_reconciliation())
+    regional_history = approved_regional_archive()
+    if set(historical_approved) & set(regional_history):
+        raise ValueError("overlapping historical approval sources")
+    historical_approved.update(regional_history)
     milano_document = json.loads((ROOT / "data/reviewed-milano-opera.json").read_text(encoding="utf-8"))
     if milano_document.get("schema_version") != 1:
         raise ValueError("invalid reviewed Milan programme")
