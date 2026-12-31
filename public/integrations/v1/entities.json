@@ -13508,6 +13508,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000476",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Fortezza del Priamar",
+      "title": "Nabucco",
+      "type": "production",
+      "url": "https://opera.plus/atlas/savona/fortezza-del-priamar/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14676,6 +14693,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000110",
+      "image": null,
+      "subtitle": "Savona",
+      "title": "Fortezza del Priamar",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/savona/fortezza-del-priamar/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14707,5 +14735,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "ed08dede7350c55fad6c7ba5f4da95135ee67635"
+  "source_revision": "722791207b099ca65658c3443cebb3864ab03ea3"
 }
