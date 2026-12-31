@@ -5766,6 +5766,50 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000088"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000183",
+      "image": {
+        "alt": "Ritratto di Ermanno Wolf-Ferrari",
+        "author": "Fotografo non identificato nella pubblicazione originale del 1910",
+        "credit": "Sang und Klang, vol. 3, Berlino (1910) — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg"
+      },
+      "subtitle": "Ermanno Wolf-Ferrari",
+      "title": "Il segreto di Susanna",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/il-segreto-di-susanna/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000074"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000184",
+      "image": {
+        "alt": "Ritratto di Nino Rota",
+        "author": "Agence de presse Meurisse",
+        "credit": "Agence de presse Meurisse — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nino_Rota_1923.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nino_Rota_1923.jpg"
+      },
+      "subtitle": "Nino Rota",
+      "title": "La notte di un nevrastenico",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/la-notte-di-un-nevrastenico/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -6112,6 +6156,25 @@
       "work_ids": [
         "oa-w-000005",
         "oa-w-000006"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000088",
+        "oa-c-000074"
+      ],
+      "fallback_image": null,
+      "id": "oa-p-d55b5a855812d8d5",
+      "image": null,
+      "production_kind": "program",
+      "subtitle": "Teatro Comunale di Bolzano",
+      "title": "Il segreto di Susanna / La notte di un nevrastenico",
+      "type": "production",
+      "url": "https://opera.plus/atlas/programmi/oa-p-d55b5a855812d8d5/",
+      "work_ids": [
+        "oa-w-000183",
+        "oa-w-000184"
       ]
     },
     {
@@ -15683,5 +15746,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "233ed64398cf2c57ac8377a191bf561a175fe340"
+  "source_revision": "984bb81440a26bd787365f026d8ba7009696b915"
 }
