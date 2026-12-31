@@ -1823,6 +1823,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "bellini-international-context",
+      "image": null,
+      "subtitle": "Catania",
+      "title": "Bellini International Context",
+      "type": "festival",
+      "url": "https://opera.plus/atlas/directory.html?section=festival&id=bellini-international-context-2026"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "donizetti-opera",
       "image": null,
       "subtitle": "Bergamo",
@@ -13341,6 +13352,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000471",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Metropolitan",
+      "title": "I puritani",
+      "type": "production",
+      "url": "https://opera.plus/atlas/catania/teatro-metropolitan/i-puritani/",
+      "work_ids": [
+        "oa-w-000036"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14518,5 +14546,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "7e2dde410115151a3e2a1f05469f081d730f9f90"
+  "source_revision": "a7e21d43840fd8564f9f93f8217889213a69a0de"
 }
