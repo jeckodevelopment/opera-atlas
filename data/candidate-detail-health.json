@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T11:20:43+00:00",
+  "checked_at": "2026-12-31T13:18:30+00:00",
   "scope": "national",
-  "attempted": 12,
+  "attempted": 14,
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -24,6 +24,64 @@
         "canonical_work:dated Palermo summary missing",
         "authority_work:no_evidence",
         "official_composer_credit:missing or ambiguous labelled Palermo composer",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
+      "outcome": "verified_itinerant_schedule",
+      "rows": 9
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-b8c42b10bedcef133f27",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-db131cddcdb65d5d8f1f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:Sassari composer not immediately credited",
+        "authority_work:no_evidence",
+        "official_composer_credit:Sassari composer not immediately credited",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -51,11 +109,6 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-42e8b20faa079df8c0a6",
-      "outcome": "facts_found",
-      "rows": 3
     },
     {
       "candidate_id": "oa-index-79468c5aaf9006dab121",
@@ -97,42 +150,7 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e26d2ceda67d9476218d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-090debe7d084d2da3266",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
     }
-  ]
+  ],
+  "reused_in_run": 0
 }

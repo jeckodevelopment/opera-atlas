@@ -1997,7 +1997,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
       "content_sha256": "adedaabb04c7502a9c27057788f0333795729c2d8d9f62dc7bff190729c30369",
-      "checked_at": "2026-12-31T12:48:37+00:00",
+      "checked_at": "2026-12-31T13:17:55+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -12639,7 +12639,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "eab1ef46a55dccfe1165c7e9019a92243c8a6da3e8c7f32273ae70b082ac2de8",
-      "checked_at": "2026-12-31T12:48:11+00:00",
+      "checked_at": "2026-12-31T13:18:27+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -13256,14 +13256,22 @@
       "source_key": "ravenna-cherubini-rolling-opera",
       "source_url": "https://www.orchestracherubini.it/eventi/la-cenerentola-4/",
       "content_sha256": "06b830e798acf05d28fa8ea72132975450269da71f80be54735681b5814858e8",
-      "checked_at": "2026-12-31T12:48:18+00:00",
+      "checked_at": "2026-12-31T13:18:03+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
           "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Dante Alighieri",
           "date": "2027-04-02",
-          "starts_at": null,
-          "venue": null
+          "starts_at": "2027-04-02T20:00:00+02:00"
+        },
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-04-04",
+          "starts_at": "2027-04-04T15:30:00+02:00"
         }
       ]
     },
