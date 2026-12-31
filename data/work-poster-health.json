@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T12:07:30+00:00",
-  "network_enabled": true,
+  "checked_at": "2026-12-31T12:23:40+00:00",
+  "network_enabled": false,
   "last_network_run_at": "2026-12-31T12:07:30+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 182,
-  "covered_works": 179,
+  "total_works": 184,
+  "covered_works": 180,
   "images_by_kind": {
-    "archival_work_image": 136,
+    "archival_work_image": 137,
     "official_civic_production_image": 3,
     "official_coproduction_poster": 3,
     "official_original_work_artwork": 20,
@@ -44,17 +44,24 @@
         }
       ],
       "status": "pending_source_review"
+    },
+    {
+      "work_id": "oa-w-000184",
+      "candidate_urls": [],
+      "attempts": [],
+      "status": "review_required"
     }
   ],
   "checked_pages": 0,
   "official_images": 15,
-  "archival_images": 136,
+  "archival_images": 137,
   "editorial_fallbacks": 0,
-  "missing_images": 3,
+  "missing_images": 4,
   "missing_work_ids": [
     "oa-w-000162",
     "oa-w-000164",
-    "oa-w-000172"
+    "oa-w-000172",
+    "oa-w-000184"
   ],
   "missing_works": [
     {
@@ -71,6 +78,11 @@
       "work_id": "oa-w-000172",
       "title": "Calaf",
       "composer": "Leonardo Falaschi"
+    },
+    {
+      "work_id": "oa-w-000184",
+      "title": "La notte di un nevrastenico",
+      "composer": "Nino Rota"
     }
   ],
   "outcomes": []

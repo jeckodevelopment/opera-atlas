@@ -1603,11 +1603,21 @@
       "alt": "Olimpia nel racconto Der Sandmann di E. T. A. Hoffmann, incisione di Hugo Steiner-Prag (1925), riferimento letterario; non è la produzione contemporanea.",
       "credit": "Hugo Steiner-Prag (1880–1945) / Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000183": {
+      "work_id": "oa-w-000183",
+      "kind": "archival_work_image",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf/page11-960px-Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf",
+      "alt": "Frontespizio storico di Il segreto di Susanna, Casa Musicale Sonzogno, Milano, edizione 1910.",
+      "credit": "Casa Musicale Sonzogno / University of North Carolina at Chapel Hill, Internet Archive / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [
     "oa-w-000162",
     "oa-w-000164",
-    "oa-w-000172"
+    "oa-w-000172",
+    "oa-w-000184"
   ]
 }

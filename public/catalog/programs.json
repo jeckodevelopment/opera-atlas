@@ -488,6 +488,87 @@
       ]
     },
     {
+      "id": "oa-p-d55b5a855812d8d5",
+      "title": "Il segreto di Susanna / La notte di un nevrastenico",
+      "components": [
+        {
+          "title": "Il segreto di Susanna",
+          "composer": "Ermanno Wolf-Ferrari",
+          "work_id": "oa-w-000183",
+          "editorial": {
+            "synopsis": "Il conte Gil, insospettito dall’odore di tabacco, teme che la moglie Susanna lo tradisca. Scopre invece che il segreto della donna è una sigaretta: l’equivoco si scioglie tra gelosia, ironia e riconciliazione.",
+            "history": {
+              "librettist": "Enrico Golisciani",
+              "premiere_year": 1909,
+              "premiere_date": "1909-12-04",
+              "premiere_venue": "Hoftheater (Nationaltheater)",
+              "premiere_city": "Monaco di Baviera",
+              "sources": [
+                "https://archiviostorico.operaroma.it/opera/il-segreto-di-susanna/",
+                "https://corago.unibo.it/opera/0000711643"
+              ]
+            }
+          }
+        },
+        {
+          "title": "La notte di un nevrastenico",
+          "composer": "Nino Rota",
+          "work_id": "oa-w-000184",
+          "editorial": {
+            "synopsis": "Un uomo cerca riposo in un albergo e prenota anche le camere adiacenti per sottrarsi al rumore. Il portiere disattende i suoi desideri e una sequenza di imprevedibili disturbi trasforma la notte in una farsa.",
+            "history": {
+              "librettist": "Riccardo Bacchelli",
+              "premiere_year": 1960,
+              "premiere_date": "1960-02-08",
+              "premiere_venue": "Piccola Scala",
+              "premiere_city": "Milano",
+              "sources": [
+                "https://www.ninorota.com/la-notte-di-un-nevrastenico/",
+                "https://fonologia.lim.di.unimi.it/brani_scheda.php?id=326"
+              ],
+              "stage_premiere_date": "1960-02-08",
+              "stage_premiere_venue": "Piccola Scala",
+              "stage_premiere_city": "Milano",
+              "composition_year": 1959,
+              "radio_premiere_date": "1959-11-19",
+              "radio_premiere_venue": "RAI"
+            }
+          }
+        }
+      ],
+      "source_key": "haydn-rolling-opera",
+      "source_url": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico",
+      "venue": "Teatro Comunale di Bolzano",
+      "municipality": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "route_slug": "il-segreto-di-susanna-la-notte-di-un-nevrastenico",
+      "performances": [
+        {
+          "id": "oa-pr-3b6e709f3baa925a",
+          "program_id": "oa-p-d55b5a855812d8d5",
+          "local_date": "2026-02-07",
+          "starts_at": "2026-02-07T20:00:00+01:00",
+          "source_url": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico"
+        },
+        {
+          "id": "oa-pr-0850cba9fbe34dfe",
+          "program_id": "oa-p-d55b5a855812d8d5",
+          "local_date": "2026-02-08",
+          "starts_at": "2026-02-08T16:00:00+01:00",
+          "source_url": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico-2"
+        }
+      ],
+      "source_urls": [
+        "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico",
+        "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico-2"
+      ],
+      "ticket_source_urls": {
+        "2026-02-07": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico",
+        "2026-02-08": "https://www.haydn.it/eventi/il-segreto-di-susanna-la-notte-di-un-nevrastenico-2"
+      },
+      "haydn_composite_signature": "59076ee2c013388b198b8253a182e5f567e084ce17455c859c0b2656a05c0c7d"
+    },
+    {
       "id": "oa-p-212db41a4c6f7afc",
       "title": "Cavalleria rusticana / Pagliacci",
       "components": [
