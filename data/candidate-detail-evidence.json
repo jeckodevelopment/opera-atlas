@@ -9448,6 +9448,23 @@
       }
     },
     {
+      "candidate_id": "oa-index-89de3cbd4ef7bcbab683",
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "content_sha256": "3a2f39a3833b11441287045d01b7a459ddc12ab75452e556a5d1340b13bf3656",
+      "checked_at": "2026-12-31T09:46:30+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L’Adriano in Siria",
+          "composer": "Luigi Cherubini",
+          "venue": "Teatro Goldoni",
+          "date": "2026-12-05",
+          "starts_at": "2026-12-05T20:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-8a4ea2e4cf761a147ffb",
       "source_key": "massimo-season-2026-27",
       "source_url": "https://www.teatromassimo.it/event/ernani-2/",
@@ -12122,7 +12139,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "d9588455a968a1929f6a411956424e74f84f7141b4f60871b7af0afd113897b1",
-      "checked_at": "2026-12-31T09:27:29+00:00",
+      "checked_at": "2026-12-31T09:46:39+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -17370,6 +17387,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-f631b0aeb3c79f00f08b",
+      "source_key": "livorno-visit-opera-oggi",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
+      "content_sha256": "5b153fd68846e29d0f6ad40b7dfbc9c1c62759a3f2cd83571a5c6fd81f178060",
+      "checked_at": "2026-12-31T09:46:33+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "CALAF",
+          "composer": "Leonardo Falaschi",
+          "venue": "La Goldonetta",
+          "date": "2026-12-12",
+          "starts_at": "2026-12-12T18:00:00+01:00"
+        },
+        {
+          "event_title": "CALAF",
+          "composer": "Leonardo Falaschi",
+          "venue": "La Goldonetta",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T18:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-f63247cb1b3b0c9550b9",
       "source_key": "camogli-spazio-musica-rolling",
       "source_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/",
@@ -18216,47 +18257,6 @@
         "alt": "Immagine della produzione di La vedova allegra",
         "kind": "official_production_image"
       }
-    },
-    {
-      "candidate_id": "oa-index-89de3cbd4ef7bcbab683",
-      "source_key": "livorno-hortus-harmonicus-rolling",
-      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
-      "content_sha256": "3a2f39a3833b11441287045d01b7a459ddc12ab75452e556a5d1340b13bf3656",
-      "checked_at": "2026-12-31T09:39:31+00:00",
-      "status": "needs_editorial_review",
-      "event_facts": [
-        {
-          "event_title": "L’Adriano in Siria",
-          "composer": "Luigi Cherubini",
-          "venue": "Teatro Goldoni",
-          "date": "2026-12-05",
-          "starts_at": "2026-12-05T20:00:00+01:00"
-        }
-      ]
-    },
-    {
-      "candidate_id": "oa-index-f631b0aeb3c79f00f08b",
-      "source_key": "livorno-visit-opera-oggi",
-      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
-      "content_sha256": "5b153fd68846e29d0f6ad40b7dfbc9c1c62759a3f2cd83571a5c6fd81f178060",
-      "checked_at": "2026-12-31T09:40:08+00:00",
-      "status": "needs_editorial_review",
-      "event_facts": [
-        {
-          "event_title": "CALAF",
-          "composer": "Leonardo Falaschi",
-          "venue": "La Goldonetta",
-          "date": "2026-12-12",
-          "starts_at": "2026-12-12T18:00:00+01:00"
-        },
-        {
-          "event_title": "CALAF",
-          "composer": "Leonardo Falaschi",
-          "venue": "La Goldonetta",
-          "date": "2026-12-13",
-          "starts_at": "2026-12-13T18:00:00+01:00"
-        }
-      ]
     }
   ]
 }
