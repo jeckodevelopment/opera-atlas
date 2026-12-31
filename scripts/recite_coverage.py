@@ -110,8 +110,8 @@ def detect(published: dict, observations: dict, programs: dict | None = None, ca
         if not venue:
             continue
         key = locate(program.get("municipality", ""), venue, program.get("region", ""))
-        if program.get("source_url"):
-            url_venues[normalized_url(program["source_url"])].add(key)
+        for url in {program.get("source_url"),*program.get("ticket_source_urls",{}).values()}:
+            if url:url_venues[normalized_url(url)].add(key)
         s = row_for(key)
         for performance in program.get("performances", []):
             day = performance.get("local_date")

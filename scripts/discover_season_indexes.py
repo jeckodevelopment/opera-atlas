@@ -419,6 +419,9 @@ def reviewed_source_urls()->set[str]:
                 or not item["performances"]):
                 raise ValueError("unverified program in published feed")
             reviewed.add(item["source_url"])
+            if item["source_key"]=="haydn-rolling-opera" and item.get("haydn_composite_signature"):
+                reviewed.update(u for u in item.get("ticket_source_urls",{}).values()
+                                if eligible(item["source_key"],u))
             if item["source_key"].startswith("reviewed-double-bill-"):
                 from scripts.reviewed_double_bills import REGIO, PAVIA
                 reviewed.update(u for u in item.get("source_urls", [])

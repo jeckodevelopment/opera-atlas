@@ -371,6 +371,18 @@
       "local_asset": "data/editorial-media/reviewed/olympia.jpg",
       "local_sha256": "453d9d5c1851b0cb535ddd38434028682bcece4dcf189878322539ff7949df88",
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000183": {
+      "work_id": "oa-w-000183",
+      "kind": "archival_work_image",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf/page11-960px-Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Il_segreto_di_Susanna%2C_intermezzo_in_un_atto_(IA_ilsegretodisusan00wolf).pdf",
+      "alt": "Frontespizio storico di Il segreto di Susanna, Casa Musicale Sonzogno, Milano, edizione 1910.",
+      "credit": "Casa Musicale Sonzogno / University of North Carolina at Chapel Hill, Internet Archive / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/",
+      "local_asset": "data/editorial-media/reviewed/il-segreto-di-susanna.jpg",
+      "local_sha256": "06483dd6a3a2bd78ccab02f0cc3ea8385fe562dd56871145c11d55f448badeeb",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   }
 }

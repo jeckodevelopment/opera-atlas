@@ -51,6 +51,17 @@
       "status": "no_commons_match",
       "title": "Calaf",
       "work_id": "oa-w-000172"
+    },
+    {
+      "candidates": [],
+      "checked_at": "2026-12-31T12:06:00+00:00",
+      "composer": "Nino Rota",
+      "publication_without_artwork": true,
+      "reason": "Ricerca del frontespizio originale e dell’iconografia: nessuna immagine autonoma con licenza di riutilizzo verificata. La scheda e il programma composto restano pubblicati senza copertina autonoma.",
+      "source_url": "https://www.ninorota.com/la-notte-di-un-nevrastenico/",
+      "status": "no_commons_match",
+      "title": "La notte di un nevrastenico",
+      "work_id": "oa-w-000184"
     }
   ]
 }

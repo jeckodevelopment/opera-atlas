@@ -392,7 +392,10 @@ class PosterPublicationTests(unittest.TestCase):
             image=published[work["id"]]
             self.assertEqual(image["work_id"],work["id"])
             if image["kind"]=="archival_work_image":
-                self.assertTrue(image["image_url"].startswith(
+                entry=json.loads(posters.ARCHIVE.read_text())["works_by_id"].get(work["id"],{})
+                if entry.get("document_page") is not None:
+                    self.assertEqual((image["image_url"],image["source_url"]),posters.reviewed_document_thumbnail(entry))
+                else:self.assertTrue(image["image_url"].startswith(
                     "https://commons.wikimedia.org/wiki/Special:Redirect/file/"))
                 self.assertTrue(image["source_url"].startswith(
                     "https://commons.wikimedia.org/wiki/File:"))

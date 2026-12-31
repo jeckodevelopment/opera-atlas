@@ -1455,6 +1455,20 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     distinct_fetches+=1
                 else:
                     repeated_pages+=1
+                if item["source_key"]=="haydn-rolling-opera":
+                    from opera_atlas.haydn_composite import parse as parse_haydn_programme
+                    programme=parse_haydn_programme(page.html,item["official_url"])
+                    if programme:
+                        facts=[{"event_title":p["title"],"composer":p["composer"],"venue":programme["venue"],
+                                "date":programme["day"],"starts_at":official_local_time(programme["day"],programme["clock"])} for p in programme["parts"]]
+                        retained[item["id"]]={"candidate_id":item["id"],"source_key":item["source_key"],
+                            "source_url":item["official_url"],"content_sha256":page.sha256,
+                            "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "status":"needs_program_review","program_heading":programme["heading"],
+                            "program_heading_source_url":item["official_url"],"program_components":programme["parts"],
+                            "haydn_composite_signature":programme["signature"],"event_facts":facts}
+                        health.append({"candidate_id":item["id"],"outcome":"verified_composite_program","rows":len(facts)})
+                        continue
                 from opera_atlas.rovigo_public_calendar import KEYS as rovigo_keys, event_slug, parse_event
                 if item["source_key"] in rovigo_keys and event_slug(item["official_url"]) and page.html.lstrip().startswith("{"):
                     components,venue,dates=parse_event(page.html,item["official_url"],registry,source_key=item["source_key"])
