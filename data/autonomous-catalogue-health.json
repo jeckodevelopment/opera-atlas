@@ -3,16 +3,7 @@
   "new_stagings": 0,
   "new_recite": 0,
   "consolidated_stagings": 0,
-  "auto_skipped": [
-    {
-      "candidate_id": "oa-index-b8c42b10bedcef133f27",
-      "reason": "unsupported_or_untrusted_source"
-    },
-    {
-      "candidate_id": "oa-index-b8c42b10bedcef133f27",
-      "reason": "unsupported_or_untrusted_source"
-    }
-  ],
+  "auto_skipped": [],
   "new_works": 0,
   "enriched_recite_times": 0,
   "normalized_work_titles": 0

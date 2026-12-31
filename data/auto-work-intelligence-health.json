@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T13:04:48+00:00",
+  "checked_at": "2026-12-31T13:20:22+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -2122,6 +2122,13 @@
       "work_id": "oa-w-000025",
       "source_key": "arena-festival-2027",
       "official_url": "https://www.arena.it/arena-opera-festival/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-b8c42b10bedcef133f27",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000068",
+      "source_key": "ravenna-cherubini-rolling-opera",
+      "official_url": "https://www.orchestracherubini.it/eventi/la-cenerentola-4/"
     },
     {
       "candidate_id": "oa-index-b932c89149fad91c3518",
