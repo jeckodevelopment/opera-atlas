@@ -309,6 +309,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-02d85908938deda12df7",
+      "source_key": "ravenna-festival-rolling-opera",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
+      "content_sha256": "4fad6e29607efc8b48b1bc0d951beca54e3e43c2ef84af6726518b2abf68379d",
+      "checked_at": "2026-12-31T10:00:23+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2026-11-13",
+          "starts_at": "2026-11-13T20:00:00+01:00"
+        },
+        {
+          "event_title": "La clemenza di Tito",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2026-11-16",
+          "starts_at": "2026-11-16T20:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-02ebca40960e0479d817",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
@@ -12138,8 +12162,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "d9588455a968a1929f6a411956424e74f84f7141b4f60871b7af0afd113897b1",
-      "checked_at": "2026-12-31T09:52:27+00:00",
+      "content_sha256": "7149bdeee86d80ed1711b7d851cef38f61d58a5c53b8be80aa06df86b6f33743",
+      "checked_at": "2026-12-31T10:00:34+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -18257,30 +18281,6 @@
         "alt": "Immagine della produzione di La vedova allegra",
         "kind": "official_production_image"
       }
-    },
-    {
-      "candidate_id": "oa-index-02d85908938deda12df7",
-      "source_key": "ravenna-festival-rolling-opera",
-      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
-      "content_sha256": "4fad6e29607efc8b48b1bc0d951beca54e3e43c2ef84af6726518b2abf68379d",
-      "checked_at": "2026-12-31T09:50:53+00:00",
-      "status": "needs_editorial_review",
-      "event_facts": [
-        {
-          "event_title": "La clemenza di Tito",
-          "composer": "Wolfgang Amadeus Mozart",
-          "venue": "Teatro Dante Alighieri",
-          "date": "2026-11-13",
-          "starts_at": "2026-11-13T20:00:00+01:00"
-        },
-        {
-          "event_title": "La clemenza di Tito",
-          "composer": "Wolfgang Amadeus Mozart",
-          "venue": "Teatro Dante Alighieri",
-          "date": "2026-11-16",
-          "starts_at": "2026-11-16T20:00:00+01:00"
-        }
-      ]
     }
   ]
 }
