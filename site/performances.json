@@ -5958,6 +5958,24 @@
       ]
     },
     {
+      "id": "curated:auto-06457690ce2088d3:2026-06-25",
+      "starts_at": "2026-06-25T21:15:00+02:00",
+      "local_date": "2026-06-25",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Fortezza del Priamar",
+      "municipality": "Savona",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://operagiocosa.it/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-verona-arena-di-verona-aida:2026-06-25",
       "starts_at": "2026-06-25T21:15:00+02:00",
       "local_date": "2026-06-25",
@@ -6135,6 +6153,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2025-2026/opera/carmen.html"
+      ]
+    },
+    {
+      "id": "curated:auto-06457690ce2088d3:2026-06-27",
+      "starts_at": "2026-06-27T21:15:00+02:00",
+      "local_date": "2026-06-27",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Fortezza del Priamar",
+      "municipality": "Savona",
+      "region": "Liguria",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://operagiocosa.it/"
       ]
     },
     {
