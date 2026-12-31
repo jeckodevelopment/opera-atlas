@@ -13936,6 +13936,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000496",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "Nabucco",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/nabucco/",
+      "work_ids": [
+        "oa-w-000025"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15115,6 +15132,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000111",
+      "image": null,
+      "subtitle": "Rimini",
+      "title": "Teatro Amintore Galli",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -15146,5 +15174,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "e51ddb815d57130f0adebab5c4f7f4b40400f0fd"
+  "source_revision": "dd7263e954025e769a441b942d13a513948a720a"
 }
