@@ -1890,6 +1890,25 @@
         }
       ]
     },
+    "Giacomo Puccini - Manon Lescaut - poster by Vespasiano Bignami - Ricordi, Milan 1900.jpg": {
+      "author": "Vespasiano Bignami",
+      "credit": "Vespasiano Bignami — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/eac9d3bbde96fa30b09bcb5fb87dd991a037886934a57b7a75c5c6c849d8d088.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi,_Milan_1900.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000178:oa-w-000178",
+            "public/catalog/work-posters.json.works.oa-w-000178:oa-w-000178.image_url"
+          ],
+          "source": "Giacomo Puccini - Manon Lescaut - poster by Vespasiano Bignami - Ricordi, Milan 1900.jpg"
+        }
+      ]
+    },
     "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png": {
       "author": "Gioachino Rossini, Giuseppe Maria Foppa",
       "credit": "Gioachino Rossini, Giuseppe Maria Foppa — Wikimedia Commons — Public Domain",
@@ -3748,6 +3767,25 @@
         }
       ]
     },
+    "Orfeo ed Euridice.jpg": {
+      "author": "Noël Le Mire / After Charles Monnet",
+      "credit": "Noël Le Mire / After Charles Monnet — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/e659806be20522362f63bda4b49a8625a2a2da659108615f0f54b662078a22bc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Orfeo_ed_Euridice.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000177:oa-w-000177",
+            "public/catalog/work-posters.json.works.oa-w-000177:oa-w-000177.image_url"
+          ],
+          "source": "Orfeo ed Euridice.jpg"
+        }
+      ]
+    },
     "PMascagni.jpg": {
       "author": "unknown, upload by Adrian Michael",
       "credit": "unknown, upload by Adrian Michael — Wikimedia Commons — Public Domain",
@@ -4629,6 +4667,25 @@
             "public/catalog/work-posters.json.works.oa-w-000093:oa-w-000093.image_url"
           ],
           "source": "Schicchi original cover.jpg"
+        }
+      ]
+    },
+    "Schluss-Szene aus der Oper \"Die vier Grobiane\" von Ermanno Wolf-Ferrari, aufgeführt im Theater des Westens in Berlin, 1906. 2.jpg": {
+      "author": "Fotoagentur Albert Zander & Siegmund Labisch.",
+      "credit": "Fotoagentur Albert Zander & Siegmund Labisch. — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/e54f748d9858933f71cec33d55efbd11b0a4c25e015e67e20644838f755939c9.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Schluss-Szene_aus_der_Oper_%22Die_vier_Grobiane%22_von_Ermanno_Wolf-Ferrari,_aufgef%C3%BChrt_im_Theater_des_Westens_in_Berlin,_1906._2.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000176:oa-w-000176",
+            "public/catalog/work-posters.json.works.oa-w-000176:oa-w-000176.image_url"
+          ],
+          "source": "Schluss-Szene aus der Oper \"Die vier Grobiane\" von Ermanno Wolf-Ferrari, aufgeführt im Theater des Westens in Berlin, 1906. 2.jpg"
         }
       ]
     },
@@ -9316,6 +9373,32 @@
         ],
         "status": "original_ready"
       },
+      "Giacomo Puccini - Manon Lescaut - poster by Vespasiano Bignami - Ricordi, Milan 1900.jpg": {
+        "asset": {
+          "archive_key": "Giacomo Puccini - Manon Lescaut - poster by Vespasiano Bignami - Ricordi, Milan 1900.jpg",
+          "author": "Vespasiano Bignami",
+          "bytes": 207280,
+          "credit": "Vespasiano Bignami — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 656,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "2ba5939cc34c8d8105f84e24036d0a5a2ba64ee85321ee718f22a07fd5515d37",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi%2C_Milan_1900.jpg/960px-Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi%2C_Milan_1900.jpg",
+          "path": "/atlas/assets/images/media/eac9d3bbde96fa30b09bcb5fb87dd991a037886934a57b7a75c5c6c849d8d088.webp",
+          "sha256": "eac9d3bbde96fa30b09bcb5fb87dd991a037886934a57b7a75c5c6c849d8d088",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi,_Milan_1900.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798714902,
+          "width": 960
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000178:oa-w-000178",
+          "public/catalog/work-posters.json.works.oa-w-000178:oa-w-000178.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png": {
         "asset": {
           "archive_key": "Gioachino Rossini - Il signor Bruschino - titlepage of the libretto - Venice 1813.png",
@@ -11530,6 +11613,32 @@
         ],
         "status": "original_ready"
       },
+      "Orfeo ed Euridice.jpg": {
+        "asset": {
+          "archive_key": "Orfeo ed Euridice.jpg",
+          "author": "Noël Le Mire / After Charles Monnet",
+          "bytes": 29246,
+          "credit": "Noël Le Mire / After Charles Monnet — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 400,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "3c078593f2fee2b39fc1e05fe66df972c22cc81e75506a31c043cc186025dc2c",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Orfeo_ed_Euridice.jpg",
+          "path": "/atlas/assets/images/media/e659806be20522362f63bda4b49a8625a2a2da659108615f0f54b662078a22bc.webp",
+          "sha256": "e659806be20522362f63bda4b49a8625a2a2da659108615f0f54b662078a22bc",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Orfeo_ed_Euridice.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798714902,
+          "width": 267
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000177:oa-w-000177",
+          "public/catalog/work-posters.json.works.oa-w-000177:oa-w-000177.image_url"
+        ],
+        "status": "original_ready"
+      },
       "PMascagni.jpg": {
         "asset": {
           "archive_key": "PMascagni.jpg",
@@ -11894,7 +12003,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1798714785,
+          "verified_at": 1798714918,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12614,6 +12723,32 @@
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000093:oa-w-000093",
           "public/catalog/work-posters.json.works.oa-w-000093:oa-w-000093.image_url"
+        ],
+        "status": "original_ready"
+      },
+      "Schluss-Szene aus der Oper \"Die vier Grobiane\" von Ermanno Wolf-Ferrari, aufgeführt im Theater des Westens in Berlin, 1906. 2.jpg": {
+        "asset": {
+          "archive_key": "Schluss-Szene aus der Oper \"Die vier Grobiane\" von Ermanno Wolf-Ferrari, aufgeführt im Theater des Westens in Berlin, 1906. 2.jpg",
+          "author": "Fotoagentur Albert Zander & Siegmund Labisch.",
+          "bytes": 95258,
+          "credit": "Fotoagentur Albert Zander & Siegmund Labisch. — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 512,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "45c7f7f7bc1ec1eed5f3b7262cfdccd3e62a1b0eb4ed2420ca0a840c2d813db5",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Schluss-Szene_aus_der_Oper_%22Die_vier_Grobiane%22_von_Ermanno_Wolf-Ferrari%2C_aufgef%C3%BChrt_im_Theater_des_Westens_in_Berlin%2C_1906._2.jpg",
+          "path": "/atlas/assets/images/media/e54f748d9858933f71cec33d55efbd11b0a4c25e015e67e20644838f755939c9.webp",
+          "sha256": "e54f748d9858933f71cec33d55efbd11b0a4c25e015e67e20644838f755939c9",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Schluss-Szene_aus_der_Oper_%22Die_vier_Grobiane%22_von_Ermanno_Wolf-Ferrari,_aufgef%C3%BChrt_im_Theater_des_Westens_in_Berlin,_1906._2.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798714902,
+          "width": 696
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000176:oa-w-000176",
+          "public/catalog/work-posters.json.works.oa-w-000176:oa-w-000176.image_url"
         ],
         "status": "original_ready"
       },
@@ -14488,7 +14623,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1798714785,
+          "verified_at": 1798714918,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -14704,7 +14839,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 1024
         },
         "origins": [
@@ -14768,7 +14903,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 1170
         },
         "origins": [
@@ -14923,7 +15058,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 1170
         },
         "origins": [
@@ -14959,7 +15094,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 900
         },
         "origins": [
@@ -14988,7 +15123,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 1200
         },
         "origins": [
@@ -15196,7 +15331,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1798714785,
+          "verified_at": 1798714918,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -15299,7 +15434,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1798714779,
+          "verified_at": 1798714912,
           "width": 380
         },
         "origins": [
@@ -15907,7 +16042,7 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 263,
+      "original_ready": 266,
       "unresolved": 6
     },
     "external": {
