@@ -5,22 +5,6 @@
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
-      "candidate_id": "oa-index-1f8a690a35444d207ce9",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-71653237918f8acc7df9",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-860c2915d8555c7eddf1",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-8dc66aee93b4cc84fdb1",
-      "reason": "incomplete_work_editorial"
-    },
-    {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-69eb9c781e467c03274e",
       "reason": "incomplete_work_editorial"
     },
@@ -30,10 +14,6 @@
     },
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-fa9da9e6d968dfd20476",
-      "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-d28ba489468351fc41e0",
       "reason": "incomplete_work_editorial"
     }
   ],
