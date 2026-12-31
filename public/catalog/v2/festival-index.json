@@ -23,6 +23,26 @@
       "photo_alt": "Arena di Verona, sede del Arena Opera Festival"
     },
     {
+      "id": "bellini-international-context-2026",
+      "name": "Bellini International Context",
+      "city": "Catania",
+      "region": "Sicilia",
+      "description": "Il festival dedicato al patrimonio di Vincenzo Bellini propone produzioni liriche, concerti e iniziative culturali a Catania e in Sicilia.",
+      "photo_file": "Teatro metropolitan katania.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_metropolitan_katania.jpg",
+      "photo_credit": "Panek — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_alt": "Teatro Metropolitan di Catania, sede di produzioni del festival",
+      "official_url": "https://www.belliniinternationalcontext.it/",
+      "festival_id": "bellini-international-context",
+      "edition": "2026",
+      "source_hosts": [
+        "www.belliniinternationalcontext.it"
+      ],
+      "staging_ids": [
+        "oa-s-000471"
+      ]
+    },
+    {
       "id": "donizetti-opera-2026",
       "name": "Donizetti Opera Festival",
       "edition": "2026",

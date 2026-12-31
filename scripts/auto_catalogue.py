@@ -23,6 +23,7 @@ HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
     "livorno-visit-opera-oggi":("Livorno","La Goldonetta"),
     "livorno-hortus-harmonicus-rolling":("Livorno","Teatro Goldoni"),
+    "bellini-international-context-rolling":("Catania","Teatro Metropolitan"),
     "ravenna-festival-rolling-opera":("Ravenna","Teatro Dante Alighieri"),
     "ravenna-alighieri-rolling-opera":("Ravenna","Teatro Dante Alighieri"),
     "padova-castello-festival-rolling":("Padova","Piazza Eremitani"),
@@ -422,7 +423,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         city="Alghero"
         default_venue="Forte della Maddalena"
     permitted=({"Teatro Sangiorgi","Teatro Massimo Bellini","Teatro Metropolitan","Teatro Metropolitan."}
-               if source_key=="bellini-catania-opera-2026-27" else
+               if source_key in ("bellini-catania-opera-2026-27","bellini-international-context-rolling") else
                {"Teatro Valli","Teatro Ariosto"}
                if source_key=="reggio-valli-opera-2026-27" else
                {"Teatro Donizetti","Teatro Sociale"}

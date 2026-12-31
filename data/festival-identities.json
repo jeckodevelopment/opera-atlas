@@ -145,6 +145,18 @@
       "photo_credit": "Lorenzo Gaudenzi / Wikimedia Commons — CC BY-SA 3.0",
       "photo_alt": "Teatro Dante Alighieri, una delle sedi del Ravenna Festival",
       "official_url": "https://www.ravennafestival.org/"
+    },
+    {
+      "id": "bellini-international-context",
+      "name": "Bellini International Context",
+      "city": "Catania",
+      "region": "Sicilia",
+      "description": "Il festival dedicato al patrimonio di Vincenzo Bellini propone produzioni liriche, concerti e iniziative culturali a Catania e in Sicilia.",
+      "photo_file": "Teatro metropolitan katania.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_metropolitan_katania.jpg",
+      "photo_credit": "Panek — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_alt": "Teatro Metropolitan di Catania, sede di produzioni del festival",
+      "official_url": "https://www.belliniinternationalcontext.it/"
     }
   ]
 }

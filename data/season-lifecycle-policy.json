@@ -501,6 +501,10 @@
     "ravenna-festival-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "bellini-international-context-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

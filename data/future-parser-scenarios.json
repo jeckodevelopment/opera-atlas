@@ -983,6 +983,16 @@
           "method": "test_future_title_and_public_slots"
         }
       ]
+    },
+    {
+      "source_key": "bellini-international-context-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_bic_rolling.py",
+          "method": "test_future_title_and_explicit_venue"
+        }
+      ]
     }
   ]
 }

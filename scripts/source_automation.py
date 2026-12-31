@@ -31,6 +31,7 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 INDEX_VENUES = {
     "livorno-visit-opera-oggi":("Livorno|La Goldonetta",),
     "livorno-hortus-harmonicus-rolling":("Livorno|Teatro Goldoni",),
+    "bellini-international-context-rolling":("Catania|Teatro Metropolitan","Catania|Teatro Massimo Bellini","Catania|Teatro Sangiorgi"),
     "ravenna-festival-rolling-opera":("Ravenna|Teatro Dante Alighieri",),
     "ravenna-alighieri-rolling-opera":("Ravenna|Teatro Dante Alighieri",),
     "padova-castello-festival-rolling": ("Padova|Piazza Eremitani",),
