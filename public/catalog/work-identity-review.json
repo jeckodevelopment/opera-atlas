@@ -1,17 +1,35 @@
 {
-  "checked_at": "2026-12-31T08:51:28+00:00",
-  "groups": [],
+  "checked_at": "2026-12-31T09:27:29+00:00",
+  "groups": [
+    {
+      "candidate_ids": [
+        "oa-index-53b3ff798dbf1d3619fc"
+      ],
+      "category": "missing_composer",
+      "composer": null,
+      "exact_title_matches": [],
+      "possible_canonical_match": null,
+      "recite_observed": 4,
+      "sources": [
+        {
+          "source_key": "maggio-fiorentino-calendar-2027",
+          "url": "https://www.maggiofiorentino.com/events/tristan-und-isolde"
+        }
+      ],
+      "title": "Tristan und Isolde"
+    }
+  ],
   "note": "Identità da verificare: nessuna associazione o pubblicazione automatica.",
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 0,
+    "candidates_checked": 1,
     "candidates_without_facts": 0,
-    "facts_examined": 0,
+    "facts_examined": 4,
     "facts_resolved": 0,
     "translated_facts_resolved": 0,
-    "unmatched_facts": 0,
-    "unmatched_groups": 0
+    "unmatched_facts": 4,
+    "unmatched_groups": 1
   },
   "truncated": false
 }

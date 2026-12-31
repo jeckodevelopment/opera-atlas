@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T08:37:38+00:00",
+  "checked_at": "2026-12-31T09:27:47+00:00",
   "scope": "national",
-  "attempted": 11,
+  "attempted": 12,
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -15,6 +15,11 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-53b3ff798dbf1d3619fc",
+      "outcome": "facts_found",
+      "rows": 4
     },
     {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
@@ -36,23 +41,6 @@
         "canonical_work:no_evidence",
         "authority_work:no_evidence",
         "official_composer_credit:unambiguous official Rome composer credit missing",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-6d76fc7688cd5b28311e",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-090debe7d084d2da3266",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -94,6 +82,11 @@
       "rows": 0
     },
     {
+      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
+      "outcome": "verified_itinerant_schedule",
+      "rows": 6
+    },
+    {
       "candidate_id": "oa-index-b3515251ee2e47dbe08f",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
@@ -119,6 +112,18 @@
     },
     {
       "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-090debe7d084d2da3266",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [

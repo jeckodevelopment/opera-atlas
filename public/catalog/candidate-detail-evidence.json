@@ -5574,6 +5574,40 @@
       ]
     },
     {
+      "candidate_id": "oa-index-53b3ff798dbf1d3619fc",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
+      "content_sha256": "39f683c562c9f75b8e5dcbc1c5c732454f0d479e5baa09149de9939f8d43d1c8",
+      "checked_at": "2026-12-31T09:27:07+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tristan und Isolde",
+          "date": "2027-05-20",
+          "starts_at": "2027-05-20T19:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "date": "2027-05-26",
+          "starts_at": "2027-05-26T19:00:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        },
+        {
+          "event_title": "Tristan und Isolde",
+          "date": "2027-05-29",
+          "starts_at": "2027-05-29T15:30:00+02:00",
+          "venue": "Teatro del Maggio - Sala Grande"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-53ec78e7155f5b9f3210",
       "source_key": "donizetti-opera-2026",
       "source_url": "https://www.donizettiopera.org/it/evento/le-convenienze-ed-inconvenienze-teatrali/",
@@ -12088,7 +12122,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "d9588455a968a1929f6a411956424e74f84f7141b4f60871b7af0afd113897b1",
-      "checked_at": "2026-12-31T08:51:15+00:00",
+      "checked_at": "2026-12-31T09:27:29+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
