@@ -11579,6 +11579,74 @@
           "17:30"
         ]
       ]
+    },
+    {
+      "key": "auto-ad107bbbfe07a108",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Bibiena",
+      "municipality": "Mantova",
+      "region": "Lombardia",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/",
+      "dates": [
+        [
+          "2026-06-18",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-006d3ca9c2275f4e",
+      "title": "Le nozze di Teti e Peleo",
+      "composer": "Francesco Cavalli",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+      "dates": [
+        [
+          "2026-06-19",
+          "20:30"
+        ],
+        [
+          "2026-06-21",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-1e456576995f07ba",
+      "title": "L’incoronazione di Poppea",
+      "composer": "Claudio Monteverdi",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+      "dates": [
+        [
+          "2026-06-13",
+          "20:30"
+        ],
+        [
+          "2026-06-20",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "key": "auto-f87db84f2376d2af",
+      "title": "Teodora Imperatrice",
+      "composer": "Mauro Montalbetti",
+      "venue": "Chiesa di Sant’Agostino",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+      "dates": [
+        [
+          "2026-06-14",
+          "21:00"
+        ]
+      ]
     }
   ]
 }

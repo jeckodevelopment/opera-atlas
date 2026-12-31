@@ -396,6 +396,16 @@
       "source_key": "bellini-international-context-rolling",
       "scope": "dynamic_category",
       "evidence": "Official festival event carousel, physical Catania theatre, full opera credits and individual dated performances."
+    },
+    {
+      "source_key": "monteverdi-festival-archive-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Latest official archive edition links, explicit credits and individual venue/date rows."
+    },
+    {
+      "source_key": "monteverdi-festival-current-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Current explicit OPERA section and edition headline; independently ticketed works and dates."
     }
   ]
 }

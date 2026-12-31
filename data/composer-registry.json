@@ -530,6 +530,12 @@
       "name": "Leonardo Falaschi",
       "aliases": [],
       "url": null
+    },
+    {
+      "id": "oa-c-000087",
+      "name": "Mauro Montalbetti",
+      "aliases": [],
+      "url": "https://www.mauromontalbetti.com/"
     }
   ],
   "work_composers": {
@@ -988,6 +994,15 @@
     ],
     "oa-w-000172": [
       "oa-c-000086"
+    ],
+    "oa-w-000173": [
+      "oa-c-000082"
+    ],
+    "oa-w-000174": [
+      "oa-c-000015"
+    ],
+    "oa-w-000175": [
+      "oa-c-000087"
     ]
   }
 }

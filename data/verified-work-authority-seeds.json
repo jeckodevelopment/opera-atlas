@@ -1473,6 +1473,61 @@
           "https://www.goldoniteatro.it/notizie/12-13-12-prima-assoluta-di-calaf-per-opera-oggi/"
         ]
       }
+    },
+    {
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+      "title": "L’incoronazione di Poppea",
+      "composer": "Claudio Monteverdi",
+      "synopsis": "Poppea ambisce al trono di Roma e conquista l’imperatore Nerone. Mentre Ottavia e Seneca soccombono agli intrighi di corte, Ottone e Drusilla vengono esiliati. L’incoronazione sancisce il trionfo di Amore sulla Virtù.",
+      "history": {
+        "librettist": "Giovanni Francesco Busenello",
+        "premiere_year": 1643,
+        "premiere_venue": "Teatro Santi Giovanni e Paolo",
+        "premiere_city": "Venezia",
+        "sources": [
+          "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+          "https://www.corrieredellospettacolo.net/2026/06/15/poppea-nuovamente-incoronata-a-cremona/"
+        ]
+      }
+    },
+    {
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+      "title": "Le nozze di Teti e Peleo",
+      "composer": "Francesco Cavalli",
+      "synopsis": "Le nozze della ninfa marina Teti con il mortale Peleo riuniscono gli dèi e i personaggi del mito greco. La Discordia turba le celebrazioni, tra rivalità divine e l’intervento di Paride: il mondo degli immortali si intreccia con quello degli uomini.",
+      "history": {
+        "librettist": "Orazio Persiani",
+        "premiere_year": 1639,
+        "premiere_venue": "Teatro San Cassiano",
+        "premiere_city": "Venezia",
+        "sources": [
+          "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+          "https://corago.unibo.it/opera/APC0004064",
+          "https://www.operalibera.net/wp/2026/06/19/le-nozze-di-teti-e-peleo-monteverdi-festival-2026-cremona/"
+        ],
+        "premiere_date": "1639-01-24"
+      }
+    },
+    {
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+      "title": "Teodora Imperatrice",
+      "composer": "Mauro Montalbetti",
+      "synopsis": "L’imperatrice bizantina Teodora attraversa un mosaico di voci, gesti e memorie. Il confronto fra la donna e l’immagine del potere rivela i contrasti della sua vita e mette in dialogo l’antico con il presente.",
+      "history": {
+        "librettist": "Barbara Roganti",
+        "premiere_year": 2026,
+        "premiere_venue": "Chiesa di Sant’Agostino",
+        "premiere_city": "Cremona",
+        "sources": [
+          "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+          "https://www.mauromontalbetti.com/",
+          "https://www.operateatro.it/it/recensioni-Opere/Teodora-l-oro-del-tempo"
+        ],
+        "premiere_date": "2026-06-14"
+      }
     }
   ]
 }

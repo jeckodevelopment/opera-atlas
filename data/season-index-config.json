@@ -883,6 +883,20 @@
       "official_url": "https://www.belliniinternationalcontext.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "monteverdi-festival-archive-rolling",
+      "url": "https://www.teatroponchielli.it/archivio-stagioni-monteverdi-festival/",
+      "official_url": "https://www.teatroponchielli.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "monteverdi-festival-current-rolling",
+      "url": "https://www.monteverdifestivalcremona.it/",
+      "official_url": "https://www.monteverdifestivalcremona.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

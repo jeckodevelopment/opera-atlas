@@ -157,6 +157,18 @@
       "photo_credit": "Panek — Wikimedia Commons — CC BY-SA 4.0",
       "photo_alt": "Teatro Metropolitan di Catania, sede di produzioni del festival",
       "official_url": "https://www.belliniinternationalcontext.it/"
+    },
+    {
+      "id": "monteverdi-festival",
+      "name": "Monteverdi Festival",
+      "city": "Cremona",
+      "region": "Lombardia",
+      "description": "Il Monteverdi Festival esplora a Cremona il teatro musicale barocco e i suoi dialoghi con la contemporaneità, con produzioni liriche, concerti e appuntamenti in sedi storiche.",
+      "photo_file": "Teatro Ponchielli in Cremona (1).jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Ponchielli_in_Cremona_(1).jpg",
+      "photo_credit": "Wikimedia Commons — consultare la pagina del file",
+      "photo_alt": "Teatro Ponchielli, sede del Monteverdi Festival",
+      "official_url": "https://www.monteverdifestivalcremona.it/"
     }
   ]
 }

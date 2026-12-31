@@ -23,6 +23,8 @@ HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
     "livorno-visit-opera-oggi":("Livorno","La Goldonetta"),
     "livorno-hortus-harmonicus-rolling":("Livorno","Teatro Goldoni"),
+    "monteverdi-festival-archive-rolling":("Cremona","Teatro Ponchielli"),
+    "monteverdi-festival-current-rolling":("Cremona","Teatro Ponchielli"),
     "bellini-international-context-rolling":("Catania","Teatro Metropolitan"),
     "ravenna-festival-rolling-opera":("Ravenna","Teatro Dante Alighieri"),
     "ravenna-alighieri-rolling-opera":("Ravenna","Teatro Dante Alighieri"),
@@ -467,6 +469,9 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
         # The official Opera Giocosa programme uses the short theatre name.
         # Preserve raw evidence while resolving one canonical physical venue.
         permitted={"Teatro Chiabrera","Teatro Gabriello Chiabrera"}
+    if source_key in ("monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
+        permitted={"Teatro Ponchielli","Teatro Bibiena","Chiesa di Sant’Agostino"}
+        if venue=="Teatro Bibiena":city="Mantova"
     if venue not in permitted:return None
     canonical_name=("Teatro Gabriello Chiabrera"
                     if source_key=="savona-giocosa-rolling-opera" else
@@ -483,7 +488,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
     if existing is not None:return existing
-    region={"Assisi":"Umbria","Perugia":"Umbria","Città di Castello":"Umbria","Todi":"Umbria","Reggio Calabria":"Calabria","Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Voghera":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
+    region={"Assisi":"Umbria","Perugia":"Umbria","Città di Castello":"Umbria","Todi":"Umbria","Reggio Calabria":"Calabria","Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Cremona":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Voghera":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
     if region is None:
         raise ValueError(f"cannot provision venue without verified region: {city!r}")
     key=city+"|"+venue
@@ -1261,6 +1266,9 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 **({"route_slug":edition_slug} if edition_slug else {})}
             next_facts["productions"].append(production)
             created_stagings+=1
+        if key in ("monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
+            stage=next_registry["stagings"][production["key"]]
+            stage.setdefault("festival_memberships",{})["monteverdi-festival"]=season_from_source(key,url,dates)
         if festival_edition is not None:
             stage=next_registry["stagings"][production["key"]]
             memberships=dict(stage.get("festival_memberships",{}))
@@ -1713,7 +1721,8 @@ def promote_new_works(facts:dict,registry:dict,evidence:dict,candidates:dict,
             "id":stage_id,"work_id":work_id,"venue_id":canonical_venue["id"],
             "slug":slug,"source_url":url,
             **({"route_slug":route_slug} if homonyms else {}),
-            "season":season_from_source(source_key,url,date_rows)}
+            "season":season_from_source(source_key,url,date_rows),
+            **({"festival_memberships":{"monteverdi-festival":season_from_source(source_key,url,date_rows)}} if source_key in ("monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling") else {})}
         next_facts["productions"].append({
             "key":staging_key,"title":title,"composer":composer,"venue":venue,
             "municipality":city,"region":canonical_venue["region"],

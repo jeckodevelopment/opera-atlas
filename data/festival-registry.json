@@ -129,6 +129,17 @@
       "source_path_prefixes": [
         "/"
       ]
+    },
+    {
+      "id": "monteverdi-festival",
+      "template_id": "monteverdi-festival-2026",
+      "official_url": "https://www.monteverdifestivalcremona.it/",
+      "source_hosts": [
+        "www.monteverdifestivalcremona.it"
+      ],
+      "source_path_prefixes": [
+        "/"
+      ]
     }
   ]
 }

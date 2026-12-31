@@ -262,7 +262,7 @@ def sync_festival_index(registry: dict, *, check: bool = False) -> None:
             # because the Regio's ordinary opera season shares /spettacolo/.
             # The ingestion pipeline records the verified edition explicitly.
             verified_membership=(
-                festival_id=="festival-verdi"
+                festival_id in {"festival-verdi","monteverdi-festival"}
                 and staging.get("festival_memberships",{}).get(festival_id)==season
             )
             if verified_membership:
