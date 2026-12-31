@@ -890,6 +890,37 @@
       ]
     },
     {
+      "candidate_id": "oa-index-08cced7c692f378fc12d",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/il-barbiere-di-siviglia-rossini/",
+      "content_sha256": "37dcdd08c00decf5c2893f354f0afd944bdd024915ef8883030703a37c47b4c8",
+      "checked_at": "2026-12-31T21:36:05+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Olimpico",
+          "date": "2026-09-10",
+          "starts_at": "2026-09-10T20:30:00+02:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Olimpico",
+          "date": "2026-09-12",
+          "starts_at": "2026-09-12T20:30:00+02:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Olimpico",
+          "date": "2026-09-13",
+          "starts_at": "2026-09-13T19:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-09ac4a16bd5a9c6c6c36",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "source_url": "https://www.inprimafila.net/index.php/eventi/la-mere-coupable-cosenza",
@@ -1371,6 +1402,30 @@
           "venue": "Teatro del Maggio Musicale Fiorentino",
           "date": "2027-01-02",
           "starts_at": "2027-01-02T17:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-1568f21ee81d905acbb8",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/nabucco/",
+      "content_sha256": "f1711b1d1ccd599eb89e70654458629f960097773e1bd08f5f8fdf21c1ace5af",
+      "checked_at": "2026-12-31T21:36:00+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-07-12",
+          "starts_at": "2026-07-12T21:00:00+02:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-07-14",
+          "starts_at": "2026-07-14T21:00:00+02:00"
         }
       ]
     },
@@ -1996,8 +2051,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "f3ca32809964386563565f26f0428f0fe23b249e2370e0650e57bd0b20809276",
-      "checked_at": "2026-12-31T18:47:16+00:00",
+      "content_sha256": "3e0abc52721afc1434cc13ab243900bd2d150b356813a7e784756bb5858f7692",
+      "checked_at": "2026-12-31T21:36:23+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -2080,6 +2135,51 @@
           }
         ]
       }
+    },
+    {
+      "candidate_id": "oa-index-1bd5a6c00a72b00b0783",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/code-unknown/",
+      "content_sha256": "e71cc532ada1fb4d2a4e7368d58ec7e59b58c64f9d7f6950b1a40464c7f5bf86",
+      "checked_at": "2026-12-31T21:36:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Code: Unknown",
+          "composer": "Nicola Sani",
+          "date": "2027-05-19",
+          "starts_at": "2027-05-19T20:00:00+02:00",
+          "venue": "Teatro Nazionale"
+        },
+        {
+          "event_title": "Code: Unknown",
+          "composer": "Nicola Sani",
+          "date": "2027-05-21",
+          "starts_at": "2027-05-21T18:00:00+02:00",
+          "venue": "Teatro Nazionale"
+        },
+        {
+          "event_title": "Code: Unknown",
+          "composer": "Nicola Sani",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T16:30:00+02:00",
+          "venue": "Teatro Nazionale"
+        },
+        {
+          "event_title": "Code: Unknown",
+          "composer": "Nicola Sani",
+          "date": "2027-05-25",
+          "starts_at": "2027-05-25T20:00:00+02:00",
+          "venue": "Teatro Nazionale"
+        },
+        {
+          "event_title": "Code: Unknown",
+          "composer": "Nicola Sani",
+          "date": "2027-05-26",
+          "starts_at": "2027-05-26T20:00:00+02:00",
+          "venue": "Teatro Nazionale"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-1bf92e353f6745bc2b3a",
@@ -5658,6 +5758,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-458729bf32c4a7225c9b",
+      "source_key": "festival-verdi-rolling",
+      "source_url": "https://teatroregioparma.it/spettacolo/stiffelio/",
+      "content_sha256": "b846c1f6cd8f3aff7231d83c6e56d8073c4eb31eb1e0c18676c7a921fa6f9e1f",
+      "checked_at": "2026-12-31T21:35:36+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Stiffelio",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Verdi",
+          "date": "2027-10-07",
+          "starts_at": "2027-10-07T20:00:00+02:00"
+        },
+        {
+          "event_title": "Stiffelio",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Verdi",
+          "date": "2027-10-17",
+          "starts_at": "2027-10-17T15:30:00+02:00"
+        },
+        {
+          "event_title": "Stiffelio",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Verdi",
+          "date": "2027-10-21",
+          "starts_at": "2027-10-21T20:00:00+02:00"
+        },
+        {
+          "event_title": "Stiffelio",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Giuseppe Verdi",
+          "date": "2027-10-23",
+          "starts_at": "2027-10-23T17:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/10/TRP-27-BANNER-FESTIVAL-VERDI-27-1920x1080-STIFFELIO.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/stiffelio/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Stiffelio",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-47cec5ba524c35eb01c8",
       "source_key": "cosenza-inprimafila-rolling-opera",
       "source_url": "https://www.inprimafila.net/index.php/eventi/le-nozze-di-figaro-cosenza",
@@ -5954,6 +6099,56 @@
       ]
     },
     {
+      "candidate_id": "oa-index-5037d4348a137b46c6c7",
+      "source_key": "coccia-novara-rolling-opera",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
+      "content_sha256": "927ba68815cf113e2a8ea4bc6ab7e81ea951a43b42ecf31737e4abc0f1605dbf",
+      "checked_at": "2026-12-31T21:35:32+00:00",
+      "status": "needs_program_review",
+      "program_heading": "L'amor mio/Il tabarro di Cristian Carrara/Giacomo Puccini",
+      "program_heading_source_url": "https://www.fondazioneteatrococcia.it/stagione-27-l-amor-mio.html",
+      "program_components": [
+        {
+          "title": "L'amor mio",
+          "composer": "Cristian Carrara"
+        },
+        {
+          "title": "Il tabarro",
+          "composer": "Giacomo Puccini"
+        }
+      ],
+      "event_facts": [
+        {
+          "event_title": "L'amor mio",
+          "composer": "Cristian Carrara",
+          "venue": "Teatro Coccia",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
+        },
+        {
+          "event_title": "Il tabarro",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Coccia",
+          "date": "2027-11-26",
+          "starts_at": "2027-11-26T20:00:00+01:00"
+        },
+        {
+          "event_title": "L'amor mio",
+          "composer": "Cristian Carrara",
+          "venue": "Teatro Coccia",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T16:00:00+01:00"
+        },
+        {
+          "event_title": "Il tabarro",
+          "composer": "Giacomo Puccini",
+          "venue": "Teatro Coccia",
+          "date": "2027-11-28",
+          "starts_at": "2027-11-28T16:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-514ae770ff009d8948ef",
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/jeanne-darc-au-bucher-jeanne-dark/",
@@ -6058,6 +6253,37 @@
           "venue": "Teatro Lirico Giuseppe Verdi",
           "date": "2027-04-18",
           "starts_at": "2027-04-18T16:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-517cd1ac796fba1d28a5",
+      "source_key": "martina-valle-itria-2026",
+      "source_url": "https://www.festivaldellavalleditria.it/spettacolo/il-schiavo-di-sua-moglie/2026-07-24",
+      "content_sha256": "01e83d6d3e165b7d84ebb1a7a4aa578746634fffe325905c16069bccaa986e92",
+      "checked_at": "2026-12-31T21:35:38+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il schiavo di sua moglie",
+          "composer": "Francesco Provenzale",
+          "venue": "Chiostro del Carmine",
+          "date": "2026-07-24",
+          "starts_at": "2026-07-24T21:00:00+02:00"
+        },
+        {
+          "event_title": "Il schiavo di sua moglie",
+          "composer": "Francesco Provenzale",
+          "venue": "Chiostro del Carmine",
+          "date": "2026-07-27",
+          "starts_at": "2026-07-27T21:00:00+02:00"
+        },
+        {
+          "event_title": "Il schiavo di sua moglie",
+          "composer": "Francesco Provenzale",
+          "venue": "Chiostro del Carmine",
+          "date": "2026-07-30",
+          "starts_at": "2026-07-30T21:00:00+02:00"
         }
       ]
     },
@@ -12357,6 +12583,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-a30b341b7c30e42e7f19",
+      "source_key": "pesaro-rof-2026",
+      "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/",
+      "content_sha256": "a71f4e3dc66793e0a533ca48c0fe0b7d7ca046a372594e4ad89966061fa85333",
+      "checked_at": "2026-12-31T21:35:49+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La scala di seta",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-13",
+          "starts_at": "2026-08-13T20:00:00+02:00"
+        },
+        {
+          "event_title": "La scala di seta",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-16",
+          "starts_at": "2026-08-16T20:00:00+02:00"
+        },
+        {
+          "event_title": "La scala di seta",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-19",
+          "starts_at": "2026-08-19T20:00:00+02:00"
+        },
+        {
+          "event_title": "La scala di seta",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-22",
+          "starts_at": "2026-08-22T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_La-scala-di-seta.jpg",
+        "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La scala di seta",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-a3163e12d207365ab1a1",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
@@ -12656,6 +12927,30 @@
           "venue": "Villa Pisani Bonetti",
           "date": "2026-09-20",
           "starts_at": "2026-09-20T17:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-a862c874af4f8da5593b",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/richard-wagner-der-fliegender-hollander-lolandese-volante/",
+      "content_sha256": "ac7ed31e5825208b4323b80101b6a3ec50b763b879a015c106784d32bde1a0a6",
+      "checked_at": "2026-12-31T21:35:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Der fliegende Holländer",
+          "composer": "Richard Wagner",
+          "date": "2026-11-20",
+          "starts_at": "2026-11-20T20:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "Der fliegende Holländer",
+          "composer": "Richard Wagner",
+          "date": "2026-11-22",
+          "starts_at": "2026-11-22T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
         }
       ]
     },
@@ -13325,8 +13620,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "8f5762cfb81915343408d9a1764079ddf4022408f7ab92de15e45b0214ba7771",
-      "checked_at": "2026-12-31T18:46:55+00:00",
+      "content_sha256": "b02c02b4a5bfc21b1a5aa82d6ae05af3642189026f5daf12025bc423bae5f20d",
+      "checked_at": "2026-12-31T21:36:06+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
