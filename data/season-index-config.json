@@ -897,6 +897,13 @@
       "official_url": "https://www.monteverdifestivalcremona.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "rimini-galli-rolling-opera",
+      "official_url": "https://www.comune.rimini.it/",
+      "url": "https://www.comune.rimini.it/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

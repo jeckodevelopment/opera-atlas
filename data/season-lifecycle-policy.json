@@ -513,6 +513,10 @@
     "monteverdi-festival-current-rolling": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "rimini-galli-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

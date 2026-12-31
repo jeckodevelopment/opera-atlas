@@ -1385,6 +1385,21 @@
       "photo_license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
       "photo_alt": "Fortezza del Priamar di Savona",
       "photo_status": "verified"
+    },
+    "Rimini|Teatro Amintore Galli": {
+      "name": "Teatro Amintore Galli",
+      "city": "Rimini",
+      "address": "Piazza Cavour 22, Rimini",
+      "website": "https://teatrogalli.it/",
+      "source": "https://www.comune.rimini.it/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli",
+      "description": "Teatro storico nel centro di Rimini e sede della stagione lirica cittadina e della Sagra Musicale Malatestiana.",
+      "history": "Progettato da Luigi Poletti, il teatro fu inaugurato il 16 agosto 1857 con Aroldo di Giuseppe Verdi. Danneggiato dal bombardamento del 1943, è stato ricostruito e riaperto il 28 ottobre 2018.",
+      "photo_file": "Rimini Piazza Cavour Teatro Amintore Galli Esterno 1.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Rimini_Piazza_Cavour_Teatro_Amintore_Galli_Esterno_1.jpg",
+      "photo_credit": "Zairon — Wikimedia Commons — CC BY 4.0; ridimensionata",
+      "photo_license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+      "photo_alt": "Facciata del Teatro Amintore Galli in Piazza Cavour, Rimini",
+      "photo_status": "verified"
     }
   }
 }

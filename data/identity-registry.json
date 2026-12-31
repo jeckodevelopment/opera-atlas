@@ -1994,6 +1994,14 @@
       "name": "Fortezza del Priamar",
       "city": "Savona",
       "region": "Liguria"
+    },
+    "Rimini|Teatro Amintore Galli": {
+      "id": "oa-v-000111",
+      "slug": "teatro-amintore-galli",
+      "city_slug": "rimini",
+      "name": "Teatro Amintore Galli",
+      "city": "Rimini",
+      "region": "Emilia-Romagna"
     }
   },
   "stagings": {
@@ -5885,6 +5893,14 @@
       "slug": "manon-lescaut",
       "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/",
       "season": "2026"
+    },
+    "auto-42e8b20faa079df8": {
+      "id": "oa-s-000496",
+      "work_id": "oa-w-000025",
+      "venue_id": "oa-v-000111",
+      "slug": "nabucco",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
+      "season": "2027"
     }
   },
   "performances": {
@@ -16172,6 +16188,24 @@
       "staging_id": "oa-s-000495",
       "original_date": "2026-03-28",
       "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+    },
+    "auto-42e8b20faa079df8|2027-01-01": {
+      "id": "oa-r-001787",
+      "staging_id": "oa-s-000496",
+      "original_date": "2027-01-01",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
+    },
+    "auto-42e8b20faa079df8|2027-01-03": {
+      "id": "oa-r-001788",
+      "staging_id": "oa-s-000496",
+      "original_date": "2027-01-03",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
+    },
+    "auto-42e8b20faa079df8|2027-01-05": {
+      "id": "oa-r-001789",
+      "staging_id": "oa-s-000496",
+      "original_date": "2027-01-05",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
     }
   },
   "reserved_works": {

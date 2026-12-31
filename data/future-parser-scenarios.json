@@ -1013,6 +1013,16 @@
           "method": "test_future_home"
         }
       ]
+    },
+    {
+      "source_key": "rimini-galli-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_rimini_galli_rolling.py",
+          "method": "test_future_unknown_work_and_exact_clocks"
+        }
+      ]
     }
   ]
 }

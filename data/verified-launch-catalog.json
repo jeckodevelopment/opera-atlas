@@ -12051,6 +12051,29 @@
           "20:00"
         ]
       ]
+    },
+    {
+      "key": "auto-42e8b20faa079df8",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
+      "dates": [
+        [
+          "2027-01-01",
+          "17:30"
+        ],
+        [
+          "2027-01-03",
+          "17:30"
+        ],
+        [
+          "2027-01-05",
+          "20:30"
+        ]
+      ]
     }
   ]
 }

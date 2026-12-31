@@ -406,6 +406,11 @@
       "source_key": "monteverdi-festival-current-rolling",
       "scope": "dynamic_category",
       "evidence": "Current explicit OPERA section and edition headline; independently ticketed works and dates."
+    },
+    {
+      "source_key": "rimini-galli-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Regional rolling physical venue cards identify works, composers and date spans; exact local recite are independently verified from the Comune press release."
     }
   ]
 }
