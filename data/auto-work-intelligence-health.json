@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T15:41:17+00:00",
+  "checked_at": "2026-12-31T18:25:56+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
@@ -1817,6 +1817,13 @@
       "work_id": "oa-w-000101",
       "source_key": "lecce-apollo-pinocchio-2026",
       "official_url": "https://www.provincia.le.it/al-via-la-51-stagione-lirica-della-provincia-di-lecce-teatro-di-tradizione-si-inaugura-con-turandot-di-puccini/"
+    },
+    {
+      "candidate_id": "oa-index-9524b82a02cdbb54158e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza"
     },
     {
       "candidate_id": "oa-index-954a1b185a0354522e71",
