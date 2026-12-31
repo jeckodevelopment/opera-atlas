@@ -10991,6 +10991,29 @@
       ]
     },
     {
+      "candidate_id": "oa-index-a3163e12d207365ab1a1",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "content_sha256": "faca67e7d85d9c6bcdc776b54032b192357fa5c5ddad156409da4dfb0a5d9262",
+      "checked_at": "2026-12-31T07:16:38+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tosca",
+          "date": "2027-07-22",
+          "starts_at": "2027-07-22T21:00:00+02:00",
+          "venue": "Cavea del Teatro del Maggio"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.maggiofiorentino.com/uploads/TOSCA_orizzontale_per_sito_8f80edf09e.jpg",
+        "source_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Tosca",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-a341b3d389db497a838d",
       "source_key": "camogli-spazio-musica-rolling",
       "source_url": "https://www.teatrosocialecamogli.it/evento/wolfgang-amadeus-mozart-opera-cosi-fan-tutte/",
