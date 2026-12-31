@@ -11540,6 +11540,45 @@
           "20:00"
         ]
       ]
+    },
+    {
+      "key": "auto-51e45868ab01cdc7",
+      "title": "I puritani",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Metropolitan",
+      "municipality": "Catania",
+      "region": "Sicilia",
+      "source_url": "https://www.belliniinternationalcontext.it/i-puritani/",
+      "dates": [
+        [
+          "2026-09-23",
+          "20:30"
+        ],
+        [
+          "2026-09-24",
+          "17:30"
+        ],
+        [
+          "2026-09-25",
+          "17:30"
+        ],
+        [
+          "2026-09-26",
+          "17:30"
+        ],
+        [
+          "2026-09-27",
+          "17:30"
+        ],
+        [
+          "2026-09-29",
+          "20:30"
+        ],
+        [
+          "2026-10-01",
+          "17:30"
+        ]
+      ]
     }
   ]
 }

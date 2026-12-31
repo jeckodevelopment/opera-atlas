@@ -5507,6 +5507,65 @@
       ]
     },
     {
+      "candidate_id": "oa-index-51e45868ab01cdc72d39",
+      "source_key": "bellini-international-context-rolling",
+      "source_url": "https://www.belliniinternationalcontext.it/i-puritani/",
+      "content_sha256": "f11ca656c2731009b41f10143f1a24d7ce73ca2ca467c4b95b4eacaa4efc5ef1",
+      "checked_at": "2026-12-31T10:11:58+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-23",
+          "starts_at": "2026-09-23T20:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-24",
+          "starts_at": "2026-09-24T17:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-25",
+          "starts_at": "2026-09-25T17:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-26",
+          "starts_at": "2026-09-26T17:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-27",
+          "starts_at": "2026-09-27T17:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-09-29",
+          "starts_at": "2026-09-29T20:30:00+02:00"
+        },
+        {
+          "event_title": "I Puritani",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Metropolitan",
+          "date": "2026-10-01",
+          "starts_at": "2026-10-01T17:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-52b35f0089c3663c7ddb",
       "source_key": "trapani-luglio-musicale-2026",
       "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",

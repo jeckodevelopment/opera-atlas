@@ -22,7 +22,11 @@ class CataniaMetropolitanReconciliationTests(unittest.TestCase):
         self.assertEqual(m.reconcile(f,r,self.e),(f,r,0))
         coverage=detect(f,self.e,registry=r,candidates=json.loads((m.DETAILS.parent/'season-index-candidates.json').read_text()))
         metro=next(x for x in coverage['venues'] if x['venue']==m.NEW)
-        self.assertEqual((metro['published'],metro['found'],metro['missing']),(7,7,0))
+        # Other verified productions can be added at the Metropolitan.
+        # Carmen's immutable schedule and IDs are asserted above.
+        self.assertGreaterEqual(metro['published'],len(m.SLOTS))
+        self.assertEqual(metro['published'],metro['found'])
+        self.assertEqual(metro['missing'],0)
         self.assertFalse(any(x['scope']=='unresolved_venue_identity' and 'Sala Grande' in x['venue'] for x in coverage['venues']))
 
     def test_mismatching_evidence_cannot_relocate(self):

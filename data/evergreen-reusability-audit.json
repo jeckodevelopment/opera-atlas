@@ -391,6 +391,11 @@
       "source_key": "ravenna-festival-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Latest festival edition linked from official navigation, physical Alighieri cards and full opera credits with individual local dates."
+    },
+    {
+      "source_key": "bellini-international-context-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official festival event carousel, physical Catania theatre, full opera credits and individual dated performances."
     }
   ]
 }

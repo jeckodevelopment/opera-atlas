@@ -118,6 +118,17 @@
       "source_path_prefixes": [
         "/events/"
       ]
+    },
+    {
+      "id": "bellini-international-context",
+      "template_id": "bellini-international-context-2026",
+      "official_url": "https://www.belliniinternationalcontext.it/",
+      "source_hosts": [
+        "www.belliniinternationalcontext.it"
+      ],
+      "source_path_prefixes": [
+        "/"
+      ]
     }
   ]
 }

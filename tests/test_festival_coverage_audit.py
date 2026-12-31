@@ -22,6 +22,9 @@ class FestivalCoverageAuditTests(unittest.TestCase):
         ravenna=[x for x in self.published["festivals"] if x["festival_id"]=="ravenna-festival" and x["edition"]=="2026"]
         self.assertEqual(len(ravenna),1)
         self.assertIn("oa-s-000470",ravenna[0]["staging_ids"])
+        bic=[x for x in self.published["festivals"] if x["festival_id"]=="bellini-international-context" and x["edition"]=="2026"]
+        self.assertEqual(len(bic),1)
+        self.assertIn("oa-s-000471",bic[0]["staging_ids"])
         self.assertGreaterEqual(report["published_festivals"], 8)
         self.assertTrue(all(x["status"] == "edition_requires_verified_staging_linkage"
                             for x in report["missing_festival_targets"]))
