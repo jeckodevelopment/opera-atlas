@@ -1997,7 +1997,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
       "content_sha256": "ecc870182da3cb6a7cdc43553bd8d65a35ab965f6dd6edb9c6d53064280724eb",
-      "checked_at": "2026-12-31T15:19:56+00:00",
+      "checked_at": "2026-12-31T15:40:34+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -2619,6 +2619,37 @@
         "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di Otello",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-1f8a690a35444d207ce9",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/salvatore-passantino-lesecuzione/",
+      "content_sha256": "1276d4782dbee0a8992a4e69de3074b7a8f8d5bd3e979daa5c001a2796ea5a69",
+      "checked_at": "2026-12-31T15:40:00+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L'esecuzione",
+          "composer": "Salvatore Passantino",
+          "date": "2026-11-28",
+          "starts_at": "2026-11-28T20:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "L'esecuzione",
+          "composer": "Salvatore Passantino",
+          "date": "2026-11-29",
+          "starts_at": "2026-11-29T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2026/07/Lesecuzione_scene-e-costumi_Pagina_01.jpg",
+        "source_url": "https://www.teatrocomunalemodena.it/spettacolo/salvatore-passantino-lesecuzione/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di L'esecuzione",
         "kind": "official_production_image"
       }
     },
@@ -6877,6 +6908,23 @@
       ]
     },
     {
+      "candidate_id": "oa-index-624cb34868d22efcf401",
+      "source_key": "haydn-rolling-opera",
+      "source_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini",
+      "content_sha256": "75302937bbf2df4586545f932eccb295f51420ad28a1ded690701610cbc64dfe",
+      "checked_at": "2026-12-31T15:39:53+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Cronaca di un amore. Callas e Pasolini",
+          "composer": "Davide Tramontano",
+          "venue": "Teatro Sociale",
+          "date": "2027-01-29",
+          "starts_at": "2027-01-29T20:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-6270274da7ef189d5bec",
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/das-rheingold-loro-del-reno-2/",
@@ -8248,6 +8296,23 @@
         "alt": "Immagine della produzione di Il barbiere di Siviglia",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-71653237918f8acc7df9",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/tosca-11/",
+      "content_sha256": "fa613c2d05ea6d4429177606251f177d19189dc5d65efb74dd8d2babb503496a",
+      "checked_at": "2026-12-31T15:40:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Tosca",
+          "composer": "Giacomo Puccini",
+          "date": "2025-11-01",
+          "starts_at": "2025-11-01T20:15:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-71feb2c03e06415fa1c9",
@@ -9880,6 +9945,44 @@
       }
     },
     {
+      "candidate_id": "oa-index-860c2915d8555c7eddf1",
+      "source_key": "martina-valle-itria-2026",
+      "source_url": "https://www.festivaldellavalleditria.it/spettacolo/carmen/2026-07-25",
+      "content_sha256": "67f0ff2ce2a75e0dc92be7de7f88de39e444ba78004a74a96d2be548d1a7d8cf",
+      "checked_at": "2026-12-31T15:39:56+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-25",
+          "starts_at": "2026-07-25T21:00:00+02:00"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-28",
+          "starts_at": "2026-07-28T21:00:00+02:00"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-31",
+          "starts_at": "2026-07-31T21:00:00+02:00"
+        },
+        {
+          "event_title": "Carmen",
+          "composer": "Georges Bizet",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-08-02",
+          "starts_at": "2026-08-02T21:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-86855eb33828e6cde6af",
       "source_key": "sassari-de-carolis-rolling-opera",
       "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=371",
@@ -10573,6 +10676,51 @@
           "starts_at": "2027-06-28T20:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-8dc66aee93b4cc84fdb1",
+      "source_key": "coccia-novara-rolling-opera",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-rigoletto.html",
+      "content_sha256": "28d792f7f02c3bd83d3bdf53b60e44a40364013a38bd01d7cee4f205f966a33c",
+      "checked_at": "2026-12-31T15:39:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Coccia",
+          "date": "2027-01-29",
+          "starts_at": "2027-01-29T20:00:00+01:00"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Coccia",
+          "date": "2027-01-30",
+          "starts_at": "2027-01-30T20:00:00+01:00"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Coccia",
+          "date": "2027-01-31",
+          "starts_at": "2027-01-31T16:00:00+01:00"
+        },
+        {
+          "event_title": "Rigoletto",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Coccia",
+          "date": "2027-02-02",
+          "starts_at": "2027-02-02T20:00:00+01:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_RIGOLETTO_.png",
+        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-rigoletto.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Rigoletto",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-8df9fb5962afe09c37bf",
@@ -12967,7 +13115,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "4ed504179adabd1fa0a06ea302528afd378a0fb63f77d31e830f59043b5f45c0",
-      "checked_at": "2026-12-31T15:20:22+00:00",
+      "checked_at": "2026-12-31T15:40:57+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -13600,6 +13748,51 @@
         "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di Aida",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-b8842a5983e2cfc6eb55",
+      "source_key": "pesaro-rof-2026",
+      "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/loccasione-fa-il-ladro/",
+      "content_sha256": "6c22672ed297fdbb066c56e3d8d58332948cd6fca1ca6d92c122ba7e0e7e22c8",
+      "checked_at": "2026-12-31T15:40:09+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L’occasione fa il ladro",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-12",
+          "starts_at": "2026-08-12T20:00:00+02:00"
+        },
+        {
+          "event_title": "L’occasione fa il ladro",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-15",
+          "starts_at": "2026-08-15T20:00:00+02:00"
+        },
+        {
+          "event_title": "L’occasione fa il ladro",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-18",
+          "starts_at": "2026-08-18T12:00:00+02:00"
+        },
+        {
+          "event_title": "L’occasione fa il ladro",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-20",
+          "starts_at": "2026-08-20T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Loccasione-fa-il-ladro.jpg",
+        "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/loccasione-fa-il-ladro/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di L’occasione fa il ladro",
         "kind": "official_production_image"
       }
     },
@@ -15292,6 +15485,60 @@
           "venue": "Teatro Marrucino",
           "date": "2026-12-13",
           "starts_at": "2026-12-13T17:30:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-d28ba489468351fc41e0",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/don-giovanni-2/",
+      "content_sha256": "531199408bdb3c0be69fb9c70e9846eb10174821955e2f4686547676a733ecfa",
+      "checked_at": "2026-12-31T15:40:22+00:00",
+      "status": "needs_editorial_review",
+      "official_schedule_evidence_url": "https://www.teatroverdi-trieste.com/wp-content/uploads/2026/11/Programma_STAGIONE_LIRICA_2026_27_WEB.pdf",
+      "official_credits_evidence_url": "https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-lirica-e-di-balletto-2026-27/",
+      "event_facts": [
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-15",
+          "starts_at": "2027-01-15T20:00:00+01:00"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-16",
+          "starts_at": "2027-01-16T18:00:00+01:00"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-17",
+          "starts_at": "2027-01-17T16:00:00+01:00"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-21",
+          "starts_at": "2027-01-21T20:00:00+01:00"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-23",
+          "starts_at": "2027-01-23T16:00:00+01:00"
+        },
+        {
+          "event_title": "Don Giovanni",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T16:00:00+01:00"
         }
       ]
     },

@@ -1,25 +1,42 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T15:20:40+00:00",
+  "checked_at": "2026-12-31T15:41:02+00:00",
   "scope": "national",
-  "attempted": 18,
+  "attempted": 25,
   "outcomes": [
+    {
+      "candidate_id": "oa-index-8dc66aee93b4cc84fdb1",
+      "outcome": "facts_found",
+      "rows": 4
+    },
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e",
       "outcome": "facts_found",
-      "rows": 5
+      "rows": 5,
+      "reused_in_run": true,
+      "observed_at": "2026-12-31T15:19:48+00:00"
     },
     {
-      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "candidate_id": "oa-index-b6e7e53b8bc533571548",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
-        "canonical_work:no unique primary composer credit at Fenice",
+        "canonical_work:no_evidence",
         "authority_work:no_evidence",
         "official_composer_credit:no unique primary composer credit at Fenice",
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-624cb34868d22efcf401",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-860c2915d8555c7eddf1",
+      "outcome": "facts_found",
+      "rows": 4
     },
     {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
@@ -34,9 +51,67 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
-      "outcome": "verified_itinerant_schedule",
-      "rows": 9
+      "candidate_id": "oa-index-1f8a690a35444d207ce9",
+      "outcome": "facts_found",
+      "rows": 2
+    },
+    {
+      "candidate_id": "oa-index-009bd1dfb250f61953ba",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:composer absent from official Rome production",
+        "authority_work:no_evidence",
+        "official_composer_credit:composer absent from official Rome production",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-b8842a5983e2cfc6eb55",
+      "outcome": "facts_found",
+      "rows": 4
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-db131cddcdb65d5d8f1f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:Sassari composer not immediately credited",
+        "authority_work:no_evidence",
+        "official_composer_credit:Sassari composer not immediately credited",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-d28ba489468351fc41e0",
+      "outcome": "verified_first_party_season_calendar",
+      "rows": 6
+    },
+    {
+      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     },
     {
       "candidate_id": "oa-index-090debe7d084d2da3266",
@@ -51,7 +126,7 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-71f50946c7d449b6af17",
+      "candidate_id": "oa-index-1bb873538046f5a1ac47",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
@@ -61,6 +136,11 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
+      "outcome": "verified_itinerant_schedule",
+      "rows": 9
     },
     {
       "candidate_id": "oa-index-49e7707a066da33a868f",
@@ -82,6 +162,23 @@
         "canonical_work:no_evidence",
         "authority_work:no_evidence",
         "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-71653237918f8acc7df9",
+      "outcome": "facts_found",
+      "rows": 1
+    },
+    {
+      "candidate_id": "oa-index-71f50946c7d449b6af17",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:Sassari composer not immediately credited",
+        "authority_work:no_evidence",
+        "official_composer_credit:Sassari composer not immediately credited",
         "schema_event:no_evidence"
       ],
       "rows": 0
@@ -140,65 +237,17 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-b6e7e53b8bc533571548",
+      "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "outcome": "unavailable_or_unstructured",
       "reason": "no_verified_showtimes",
       "diagnostic": [
-        "canonical_work:no_evidence",
+        "canonical_work:no unique primary composer credit at Fenice",
         "authority_work:no_evidence",
         "official_composer_credit:no unique primary composer credit at Fenice",
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-db131cddcdb65d5d8f1f",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:Sassari composer not immediately credited",
-        "authority_work:no_evidence",
-        "official_composer_credit:Sassari composer not immediately credited",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-e26d2ceda67d9476218d",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-009bd1dfb250f61953ba",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:composer absent from official Rome production",
-        "authority_work:no_evidence",
-        "official_composer_credit:composer absent from official Rome production",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
     }
   ],
-  "reused_in_run": 0
+  "reused_in_run": 1
 }
