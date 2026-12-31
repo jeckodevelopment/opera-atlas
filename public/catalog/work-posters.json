@@ -1567,6 +1567,42 @@
       "alt": "Manifesto storico di Manon Lescaut, Ricordi, Milano, 1900; non è l’allestimento in calendario.",
       "credit": "Vespasiano Bignami, Ricordi / Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000179": {
+      "work_id": "oa-w-000179",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Un_campiello_con_varie_case%2C_adattamento_per_teatri_comuni%2C_bozzetto_di_Pieretto_Bianco_per_Il_campiello_(1936)_-_Archivio_Storico_Ricordi_ICON009525.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Un_campiello_con_varie_case%2C_adattamento_per_teatri_comuni%2C_bozzetto_di_Pieretto_Bianco_per_Il_campiello_(1936)_-_Archivio_Storico_Ricordi_ICON009525.jpg",
+      "alt": "Bozzetto storico di Pieretto Bianco per Il campiello (1936), Archivio Storico Ricordi; non è l’allestimento genovese.",
+      "credit": "Pieretto Bianco / Archivio Storico Ricordi, Wikimedia Commons",
+      "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "oa-w-000180": {
+      "work_id": "oa-w-000180",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mozart_-_Idomeneo_-_italian_title_page_of_the_libretto_-_Munich_1781.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Idomeneo_-_italian_title_page_of_the_libretto_-_Munich_1781.png",
+      "alt": "Frontespizio del libretto italiano della prima esecuzione di Idomeneo, Monaco 1781; documentazione storica.",
+      "credit": "Library of Congress / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000181": {
+      "work_id": "oa-w-000181",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gaetano_Donizetti_-_Roberto_Devereux_-_title_page_of_the_libretto_-_Naples_1837.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_-_Roberto_Devereux_-_title_page_of_the_libretto_-_Naples_1837.png",
+      "alt": "Frontespizio storico del libretto di Roberto Devereux, Napoli 1837.",
+      "credit": "Bayerische Staatsbibliothek / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000182": {
+      "work_id": "oa-w-000182",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Olimpia_aus_Der_Sandmann_(1816)_von_E._T._A._Hoffmann.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Olimpia_aus_Der_Sandmann_(1816)_von_E._T._A._Hoffmann.jpg",
+      "alt": "Olimpia nel racconto Der Sandmann di E. T. A. Hoffmann, incisione di Hugo Steiner-Prag (1925), riferimento letterario; non è la produzione contemporanea.",
+      "credit": "Hugo Steiner-Prag (1880–1945) / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [
