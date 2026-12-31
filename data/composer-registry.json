@@ -544,6 +544,12 @@
         "Ermanno Wolf Ferrari"
       ],
       "url": "https://www.treccani.it/enciclopedia/ermanno-wolf-ferrari/"
+    },
+    {
+      "id": "oa-c-000089",
+      "name": "Nicola Campogrande",
+      "aliases": [],
+      "url": "https://www.campogrande.it/biography/"
     }
   ],
   "work_composers": {
@@ -1020,6 +1026,18 @@
     ],
     "oa-w-000178": [
       "oa-c-000035"
+    ],
+    "oa-w-000179": [
+      "oa-c-000088"
+    ],
+    "oa-w-000180": [
+      "oa-c-000070"
+    ],
+    "oa-w-000181": [
+      "oa-c-000031"
+    ],
+    "oa-w-000182": [
+      "oa-c-000089"
     ]
   }
 }

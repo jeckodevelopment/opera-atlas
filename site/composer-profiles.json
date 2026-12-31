@@ -88,7 +88,8 @@
     "oa-c-000085": "luigi-cherubini",
     "oa-c-000086": "leonardo-falaschi",
     "oa-c-000087": "mauro-montalbetti",
-    "oa-c-000088": "ermanno-wolf-ferrari"
+    "oa-c-000088": "ermanno-wolf-ferrari",
+    "oa-c-000089": "nicola-campogrande"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1459,6 +1460,21 @@
         {
           "label": "RISM / Bayerische Staatsbibliothek",
           "url": "https://rism.info/fr/electronic_resources/2019/04/23/music-manuscripts-by-ermanno-wolfferrari-online.html"
+        }
+      ]
+    },
+    "oa-c-000089": {
+      "years": "1969–",
+      "birth": "Torino",
+      "biography": "Compositore torinese, ha scritto musica orchestrale, da camera e per il teatro. Le sue opere affrontano spesso temi contemporanei; Olympia esplora l’identità di una creatura artificiale.",
+      "sources": [
+        {
+          "label": "Biografia del compositore",
+          "url": "https://www.campogrande.it/biography/"
+        },
+        {
+          "label": "Orchestra Sinfonica di Milano",
+          "url": "https://sinfonicadimilano.org/it/persone/nicola-campogrande"
         }
       ]
     }

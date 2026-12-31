@@ -1135,6 +1135,34 @@
       "title": "Manon Lescaut",
       "composer": "Giacomo Puccini",
       "authority_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+    },
+    "il campiello|ermanno wolf-ferrari": {
+      "id": "oa-w-000179",
+      "slug": "il-campiello",
+      "title": "Il campiello",
+      "composer": "Ermanno Wolf-Ferrari",
+      "authority_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/"
+    },
+    "idomeneo|wolfgang amadeus mozart": {
+      "id": "oa-w-000180",
+      "slug": "idomeneo",
+      "title": "Idomeneo",
+      "composer": "Wolfgang Amadeus Mozart",
+      "authority_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+    },
+    "roberto devereux|gaetano donizetti": {
+      "id": "oa-w-000181",
+      "slug": "roberto-devereux",
+      "title": "Roberto Devereux",
+      "composer": "Gaetano Donizetti",
+      "authority_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "olympia|nicola campogrande": {
+      "id": "oa-w-000182",
+      "slug": "olympia",
+      "title": "Olympia",
+      "composer": "Nicola Campogrande",
+      "authority_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
     }
   },
   "venues": {
@@ -5901,6 +5929,142 @@
       "slug": "nabucco",
       "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
       "season": "2027"
+    },
+    "historical-2026-regional-genova-trov": {
+      "id": "oa-s-000497",
+      "work_id": "oa-w-000062",
+      "venue_id": "oa-v-000015",
+      "slug": "il-trovatore",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-genova-tristan": {
+      "id": "oa-s-000498",
+      "work_id": "oa-w-000039",
+      "venue_id": "oa-v-000015",
+      "slug": "tristan-und-isolde",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-genova-campiello": {
+      "id": "oa-s-000499",
+      "work_id": "oa-w-000179",
+      "venue_id": "oa-v-000015",
+      "slug": "il-campiello",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-genova-tosca": {
+      "id": "oa-s-000500",
+      "work_id": "oa-w-000022",
+      "venue_id": "oa-v-000015",
+      "slug": "tosca",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-genova-macbeth": {
+      "id": "oa-s-000501",
+      "work_id": "oa-w-000018",
+      "venue_id": "oa-v-000015",
+      "slug": "macbeth",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-genova-boheme": {
+      "id": "oa-s-000502",
+      "work_id": "oa-w-000024",
+      "venue_id": "oa-v-000015",
+      "slug": "la-boheme",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bologna-idomeneo": {
+      "id": "oa-s-000503",
+      "work_id": "oa-w-000180",
+      "venue_id": "oa-v-000019",
+      "slug": "idomeneo",
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bologna-trav": {
+      "id": "oa-s-000504",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000019",
+      "slug": "la-traviata",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bologna-cav": {
+      "id": "oa-s-000505",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000019",
+      "slug": "cavalleria-rusticana",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bologna-roberto": {
+      "id": "oa-s-000506",
+      "work_id": "oa-w-000181",
+      "venue_id": "oa-v-000019",
+      "slug": "roberto-devereux",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bologna-olympia": {
+      "id": "oa-s-000507",
+      "work_id": "oa-w-000182",
+      "venue_id": "oa-v-000019",
+      "slug": "olympia",
+      "source_url": "https://www.tcbo.it/evento/opera/olympia-2026/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-ferrara-cen": {
+      "id": "oa-s-000508",
+      "work_id": "oa-w-000068",
+      "venue_id": "oa-v-000027",
+      "slug": "la-cenerentola",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/cenerentola-rossini-dramma-giocoso/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-ferrara-trav": {
+      "id": "oa-s-000509",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000027",
+      "slug": "la-traviata",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/la-traviata-giuseppe-verdi/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-rimini-aida": {
+      "id": "oa-s-000510",
+      "work_id": "oa-w-000015",
+      "venue_id": "oa-v-000111",
+      "slug": "aida",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/centanni-dopo-lultima-rappresentazione-aida-torna-al-teatro-amintore-galli",
+      "season": "2026"
+    },
+    "historical-2026-regional-rimini-macbeth": {
+      "id": "oa-s-000511",
+      "work_id": "oa-w-000018",
+      "venue_id": "oa-v-000111",
+      "slug": "macbeth",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/ambizione-potere-e-lineluttabilita-del-destino-nel-macbeth-di-giuseppe-verdi-che",
+      "season": "2026"
+    },
+    "historical-2026-regional-rimini-butterfly": {
+      "id": "oa-s-000512",
+      "work_id": "oa-w-000019",
+      "venue_id": "oa-v-000111",
+      "slug": "madama-butterfly",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/stagione-lirica-2026-al-teatro-galli-la-grande-tradizione-operistica-italiana",
+      "season": "2026"
+    },
+    "historical-2026-regional-rimini-trav": {
+      "id": "oa-s-000513",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000111",
+      "slug": "la-traviata",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica",
+      "season": "2026"
     }
   },
   "performances": {
@@ -16206,6 +16370,408 @@
       "staging_id": "oa-s-000496",
       "original_date": "2027-01-05",
       "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
+    },
+    "historical-2026-regional-genova-trov|2026-01-15": {
+      "id": "oa-r-001790",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-15",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-trov|2026-01-17": {
+      "id": "oa-r-001791",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-17",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-trov|2026-01-18": {
+      "id": "oa-r-001792",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-18",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-trov|2026-01-20": {
+      "id": "oa-r-001793",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-20",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-trov|2026-01-22": {
+      "id": "oa-r-001794",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-22",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-trov|2026-01-23": {
+      "id": "oa-r-001795",
+      "staging_id": "oa-s-000497",
+      "original_date": "2026-01-23",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/"
+    },
+    "historical-2026-regional-genova-tristan|2026-02-13": {
+      "id": "oa-r-001796",
+      "staging_id": "oa-s-000498",
+      "original_date": "2026-02-13",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/"
+    },
+    "historical-2026-regional-genova-tristan|2026-02-15": {
+      "id": "oa-r-001797",
+      "staging_id": "oa-s-000498",
+      "original_date": "2026-02-15",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/"
+    },
+    "historical-2026-regional-genova-tristan|2026-02-20": {
+      "id": "oa-r-001798",
+      "staging_id": "oa-s-000498",
+      "original_date": "2026-02-20",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/"
+    },
+    "historical-2026-regional-genova-tristan|2026-02-22": {
+      "id": "oa-r-001799",
+      "staging_id": "oa-s-000498",
+      "original_date": "2026-02-22",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/"
+    },
+    "historical-2026-regional-genova-campiello|2026-03-13": {
+      "id": "oa-r-001800",
+      "staging_id": "oa-s-000499",
+      "original_date": "2026-03-13",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/"
+    },
+    "historical-2026-regional-genova-campiello|2026-03-15": {
+      "id": "oa-r-001801",
+      "staging_id": "oa-s-000499",
+      "original_date": "2026-03-15",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/"
+    },
+    "historical-2026-regional-genova-campiello|2026-03-18": {
+      "id": "oa-r-001802",
+      "staging_id": "oa-s-000499",
+      "original_date": "2026-03-18",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-10": {
+      "id": "oa-r-001803",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-10",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-11": {
+      "id": "oa-r-001804",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-11",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-12": {
+      "id": "oa-r-001805",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-12",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-17": {
+      "id": "oa-r-001806",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-17",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-18": {
+      "id": "oa-r-001807",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-18",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-tosca|2026-04-19": {
+      "id": "oa-r-001808",
+      "staging_id": "oa-s-000500",
+      "original_date": "2026-04-19",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-15": {
+      "id": "oa-r-001809",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-15",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-16": {
+      "id": "oa-r-001810",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-16",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-17": {
+      "id": "oa-r-001811",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-17",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-22": {
+      "id": "oa-r-001812",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-22",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-23": {
+      "id": "oa-r-001813",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-23",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-macbeth|2026-05-24": {
+      "id": "oa-r-001814",
+      "staging_id": "oa-s-000501",
+      "original_date": "2026-05-24",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-16": {
+      "id": "oa-r-001815",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-16",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-17": {
+      "id": "oa-r-001816",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-17",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-18": {
+      "id": "oa-r-001817",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-18",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-19": {
+      "id": "oa-r-001818",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-19",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-20": {
+      "id": "oa-r-001819",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-20",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-genova-boheme|2026-06-21": {
+      "id": "oa-r-001820",
+      "staging_id": "oa-s-000502",
+      "original_date": "2026-06-21",
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/"
+    },
+    "historical-2026-regional-bologna-idomeneo|2026-01-24": {
+      "id": "oa-r-001821",
+      "staging_id": "oa-s-000503",
+      "original_date": "2026-01-24",
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+    },
+    "historical-2026-regional-bologna-idomeneo|2026-01-27": {
+      "id": "oa-r-001822",
+      "staging_id": "oa-s-000503",
+      "original_date": "2026-01-27",
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+    },
+    "historical-2026-regional-bologna-idomeneo|2026-01-29": {
+      "id": "oa-r-001823",
+      "staging_id": "oa-s-000503",
+      "original_date": "2026-01-29",
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+    },
+    "historical-2026-regional-bologna-idomeneo|2026-02-01": {
+      "id": "oa-r-001824",
+      "staging_id": "oa-s-000503",
+      "original_date": "2026-02-01",
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-02-21": {
+      "id": "oa-r-001825",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-02-21",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-02-22": {
+      "id": "oa-r-001826",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-02-22",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-02-24": {
+      "id": "oa-r-001827",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-02-24",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-02-25": {
+      "id": "oa-r-001828",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-02-25",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-02-28": {
+      "id": "oa-r-001829",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-02-28",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-trav|2026-03-01": {
+      "id": "oa-r-001830",
+      "staging_id": "oa-s-000504",
+      "original_date": "2026-03-01",
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-21": {
+      "id": "oa-r-001831",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-21",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-22": {
+      "id": "oa-r-001832",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-22",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-25": {
+      "id": "oa-r-001833",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-25",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-26": {
+      "id": "oa-r-001834",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-26",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-28": {
+      "id": "oa-r-001835",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-28",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-cav|2026-03-29": {
+      "id": "oa-r-001836",
+      "staging_id": "oa-s-000505",
+      "original_date": "2026-03-29",
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
+    },
+    "historical-2026-regional-bologna-roberto|2026-04-17": {
+      "id": "oa-r-001837",
+      "staging_id": "oa-s-000506",
+      "original_date": "2026-04-17",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "historical-2026-regional-bologna-roberto|2026-04-18": {
+      "id": "oa-r-001838",
+      "staging_id": "oa-s-000506",
+      "original_date": "2026-04-18",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "historical-2026-regional-bologna-roberto|2026-04-19": {
+      "id": "oa-r-001839",
+      "staging_id": "oa-s-000506",
+      "original_date": "2026-04-19",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "historical-2026-regional-bologna-roberto|2026-04-21": {
+      "id": "oa-r-001840",
+      "staging_id": "oa-s-000506",
+      "original_date": "2026-04-21",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "historical-2026-regional-bologna-roberto|2026-04-22": {
+      "id": "oa-r-001841",
+      "staging_id": "oa-s-000506",
+      "original_date": "2026-04-22",
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    "historical-2026-regional-bologna-olympia|2026-05-15": {
+      "id": "oa-r-001842",
+      "staging_id": "oa-s-000507",
+      "original_date": "2026-05-15",
+      "source_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
+    },
+    "historical-2026-regional-bologna-olympia|2026-05-17": {
+      "id": "oa-r-001843",
+      "staging_id": "oa-s-000507",
+      "original_date": "2026-05-17",
+      "source_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
+    },
+    "historical-2026-regional-bologna-olympia|2026-05-19": {
+      "id": "oa-r-001844",
+      "staging_id": "oa-s-000507",
+      "original_date": "2026-05-19",
+      "source_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
+    },
+    "historical-2026-regional-ferrara-cen|2026-01-09": {
+      "id": "oa-r-001845",
+      "staging_id": "oa-s-000508",
+      "original_date": "2026-01-09",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/cenerentola-rossini-dramma-giocoso/"
+    },
+    "historical-2026-regional-ferrara-cen|2026-01-11": {
+      "id": "oa-r-001846",
+      "staging_id": "oa-s-000508",
+      "original_date": "2026-01-11",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/cenerentola-rossini-dramma-giocoso/"
+    },
+    "historical-2026-regional-ferrara-trav|2026-04-11": {
+      "id": "oa-r-001847",
+      "staging_id": "oa-s-000509",
+      "original_date": "2026-04-11",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/la-traviata-giuseppe-verdi/"
+    },
+    "historical-2026-regional-ferrara-trav|2026-04-12": {
+      "id": "oa-r-001848",
+      "staging_id": "oa-s-000509",
+      "original_date": "2026-04-12",
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/la-traviata-giuseppe-verdi/"
+    },
+    "historical-2026-regional-rimini-aida|2026-01-01": {
+      "id": "oa-r-001849",
+      "staging_id": "oa-s-000510",
+      "original_date": "2026-01-01",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/centanni-dopo-lultima-rappresentazione-aida-torna-al-teatro-amintore-galli"
+    },
+    "historical-2026-regional-rimini-aida|2026-01-03": {
+      "id": "oa-r-001850",
+      "staging_id": "oa-s-000510",
+      "original_date": "2026-01-03",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/centanni-dopo-lultima-rappresentazione-aida-torna-al-teatro-amintore-galli"
+    },
+    "historical-2026-regional-rimini-aida|2026-01-04": {
+      "id": "oa-r-001851",
+      "staging_id": "oa-s-000510",
+      "original_date": "2026-01-04",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/centanni-dopo-lultima-rappresentazione-aida-torna-al-teatro-amintore-galli"
+    },
+    "historical-2026-regional-rimini-macbeth|2026-02-06": {
+      "id": "oa-r-001852",
+      "staging_id": "oa-s-000511",
+      "original_date": "2026-02-06",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/ambizione-potere-e-lineluttabilita-del-destino-nel-macbeth-di-giuseppe-verdi-che"
+    },
+    "historical-2026-regional-rimini-macbeth|2026-02-08": {
+      "id": "oa-r-001853",
+      "staging_id": "oa-s-000511",
+      "original_date": "2026-02-08",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/ambizione-potere-e-lineluttabilita-del-destino-nel-macbeth-di-giuseppe-verdi-che"
+    },
+    "historical-2026-regional-rimini-butterfly|2026-04-30": {
+      "id": "oa-r-001854",
+      "staging_id": "oa-s-000512",
+      "original_date": "2026-04-30",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/stagione-lirica-2026-al-teatro-galli-la-grande-tradizione-operistica-italiana"
+    },
+    "historical-2026-regional-rimini-trav|2026-10-23": {
+      "id": "oa-r-001855",
+      "staging_id": "oa-s-000513",
+      "original_date": "2026-10-23",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica"
+    },
+    "historical-2026-regional-rimini-trav|2026-10-25": {
+      "id": "oa-r-001856",
+      "staging_id": "oa-s-000513",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica"
     }
   },
   "reserved_works": {

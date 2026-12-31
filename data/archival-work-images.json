@@ -954,6 +954,38 @@
       "description": "Manifesto storico di Manon Lescaut, Ricordi, Milano, 1900; non è l’allestimento in calendario.",
       "credit": "Vespasiano Bignami, Ricordi / Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000179": {
+      "work_id": "oa-w-000179",
+      "composer": "Ermanno Wolf-Ferrari",
+      "file": "Un campiello con varie case, adattamento per teatri comuni, bozzetto di Pieretto Bianco per Il campiello (1936) - Archivio Storico Ricordi ICON009525.jpg",
+      "description": "Bozzetto storico di Pieretto Bianco per Il campiello (1936), Archivio Storico Ricordi; non è l’allestimento genovese.",
+      "credit": "Pieretto Bianco / Archivio Storico Ricordi, Wikimedia Commons",
+      "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "oa-w-000180": {
+      "work_id": "oa-w-000180",
+      "composer": "Wolfgang Amadeus Mozart",
+      "file": "Mozart - Idomeneo - italian title page of the libretto - Munich 1781.png",
+      "description": "Frontespizio del libretto italiano della prima esecuzione di Idomeneo, Monaco 1781; documentazione storica.",
+      "credit": "Library of Congress / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000181": {
+      "work_id": "oa-w-000181",
+      "composer": "Gaetano Donizetti",
+      "file": "Gaetano Donizetti - Roberto Devereux - title page of the libretto - Naples 1837.png",
+      "description": "Frontespizio storico del libretto di Roberto Devereux, Napoli 1837.",
+      "credit": "Bayerische Staatsbibliothek / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000182": {
+      "work_id": "oa-w-000182",
+      "composer": "Nicola Campogrande",
+      "file": "Olimpia aus Der Sandmann (1816) von E. T. A. Hoffmann.jpg",
+      "description": "Olimpia nel racconto Der Sandmann di E. T. A. Hoffmann, incisione di Hugo Steiner-Prag (1925), riferimento letterario; non è la produzione contemporanea.",
+      "credit": "Hugo Steiner-Prag (1880–1945) / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   }
 }

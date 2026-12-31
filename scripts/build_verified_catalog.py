@@ -323,8 +323,11 @@ def approved_regional_archive() -> dict[str, dict]:
                 or parsed.fragment or parsed.username or parsed.password
                 or parsed.port is not None or url in result):
             raise ValueError("invalid or duplicate regional historical source")
+        reviewed_on=rec.get("reviewed_on")
+        if (not isinstance(reviewed_on,str) or not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",reviewed_on)
+                or date.fromisoformat(reviewed_on).isoformat()!=reviewed_on):
+            raise ValueError("invalid historical review date")
         if (rec.get("audience") != "general_public"
-                or rec.get("reviewed_on") != "2026-12-31"
                 or not re.fullmatch(r"[a-f0-9]{64}", rec.get("source_sha256", ""))
                 or any(not isinstance(rec.get(k), str) or not rec[k].strip()
                        for k in ("canonical_title", "official_source_title", "composer", "city", "venue"))):
@@ -344,7 +347,7 @@ def approved_regional_archive() -> dict[str, dict]:
             raise ValueError("missing historical showtimes")
         for row in rows:
             if (not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], str)
-                    or not "2026-01-01" <= row[0] <= "2026-06-30"
+                    or not "2026-01-01" <= row[0] <= "2026-12-31" or row[0]>=reviewed_on
                     or date.fromisoformat(row[0]).isoformat() != row[0]
                     or not isinstance(row[1], str)
                     or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", row[1])):
@@ -1656,7 +1659,9 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
                     or production.get("composer") != reviewed["composer"]
                     or production.get("municipality") != reviewed["city"]
                     or production.get("venue") != reviewed["venue"]
-                    or sorted(production.get("dates",[])) != sorted(reviewed["dates"])):
+                    or sorted(production.get("dates",[])) != sorted(reviewed["dates"])
+                    or (url in regional_history and reviewed.get("source_venue") is not None
+                        and production.get("source_venue")!=reviewed["source_venue"])):
                 raise ValueError("historical source identity, venue or exact showtimes changed")
         for field in ("key", "title", "composer", "venue", "municipality", "region"):
             if not isinstance(production.get(field), str) or not production[field].strip():

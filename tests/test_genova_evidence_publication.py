@@ -44,7 +44,10 @@ class CarloFeliceIntegrationTests(unittest.TestCase):
             # idempotence against the enriched output, rather than assuming
             # that a nonempty Genova catalog was already exhaustive.
             self.assertGreaterEqual(report["new_recite"],0,report)
-        self.assertTrue(all(p["source_url"] in urls for p in genova))
+        # Exact archived historical productions are authorized separately from
+        # the automatic rolling index URLs; both must retain verified provenance.
+        from scripts.build_verified_catalog import approved_regional_archive
+        self.assertTrue(all(p["source_url"] in set(urls) | set(approved_regional_archive()) for p in genova))
         public=assemble(out,ids,approved_extra=set(urls))
         canonical=build(out,approved_extra=set(urls))
         self.assertTrue(public["performances"])

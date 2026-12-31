@@ -1713,6 +1713,56 @@
         "https://www.puccinimuseum.org/giacomo-puccini/le-opere/manon-lescaut/",
         "https://catalog.puccini.it/works/manon-lescaut"
       ]
+    },
+    "il-campiello": {
+      "librettist": "Mario Ghisalberti, da Carlo Goldoni",
+      "premiere_year": 1936,
+      "premiere_date": "1936-02-11",
+      "premiere_venue": "Teatro alla Scala",
+      "premiere_city": "Milano",
+      "sources": [
+        "https://www.carlofelice.it/spettacolo/il-campiello/",
+        "https://archiviostorico.operaroma.it/opera/il-campiello/",
+        "https://www.arena.it/teatro-filarmonico-verona/il-campiello/"
+      ]
+    },
+    "idomeneo": {
+      "librettist": "Giambattista Varesco",
+      "premiere_year": 1781,
+      "premiere_date": "1781-01-29",
+      "premiere_venue": "Cuvilliés-Theater",
+      "premiere_city": "Monaco di Baviera",
+      "sources": [
+        "https://mozarteum.at/en/wolfgang-amadeus-mozart",
+        "https://virtualmuseum.nationalopera.gr/en/virtual-exhibition/works/idomeneus-king-of-crete-20681/",
+        "https://www.schott-music.com/en/idomeneo-no154299.html",
+        "https://www.tcbo.it/evento/opera/idomeneo-2026/"
+      ]
+    },
+    "roberto-devereux": {
+      "librettist": "Salvadore Cammarano",
+      "premiere_year": 1837,
+      "premiere_date": "1837-10-28",
+      "premiere_venue": "Real Teatro di San Carlo",
+      "premiere_city": "Napoli",
+      "sources": [
+        "https://archiviostorico.operaroma.it/opera/roberto-devereux/",
+        "https://www.teatrodonizetti.it/it/evento/roberto-devereux/2026-10-11/",
+        "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+      ]
+    },
+    "olympia": {
+      "librettist": "Piero Bodrato",
+      "premiere_year": 2026,
+      "premiere_date": "2026-05-15",
+      "premiere_venue": "Comunale Nouveau",
+      "premiere_city": "Bologna",
+      "sources": [
+        "https://www.tcbo.it/evento/opera/olympia-2026/",
+        "https://www.campogrande.it/news-cat/olympia-in-bologna/",
+        "https://spettacolo.emiliaromagnacultura.it/it/news/al-comunale-nouveau-debutta-olympia-lopera-di-nicola-campogrande-sullamore-ai-tempi-dellintelligenza-artificiale/",
+        "https://www.pendragon.it/catalogo/musica/monografie-d-opera-in-collaborazione-con-il-teatro-comunale-di-bologna/olympia-nicola-campogrande-detail.html"
+      ]
     }
   },
   "works_by_id": {
