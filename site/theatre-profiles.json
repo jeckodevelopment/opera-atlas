@@ -1312,6 +1312,19 @@
       "website": "https://www.metropolitancatania.it/",
       "history": "Nato come cinema-teatro nel secondo dopoguerra, il Metropolitan è un esempio di architettura teatrale moderna censito dal Ministero della Cultura. Ospita spettacoli, concerti e produzioni liriche del Bellini.",
       "source": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=2728"
+    },
+    "Padova|Piazza Eremitani": {
+      "city": "Padova",
+      "name": "Piazza Eremitani",
+      "address": "Piazza Eremitani, 35121 Padova",
+      "description": "Piazza storica di Padova accanto alla chiesa e ai Musei degli Eremitani, sede all’aperto di spettacoli e della stagione lirica estiva.",
+      "website": "https://www.castellofestival.it/programma/",
+      "history": "La piazza è parte del percorso culturale che unisce i Musei Eremitani, la chiesa medievale e la Cappella degli Scrovegni. Da anni ospita appuntamenti estivi del Castello Festival; il 29 luglio 2026 ha accolto Cavalleria rusticana in forma di concerto per la stagione lirica del Comune di Padova.",
+      "photo_file": "Piazza Eremitani - panoramio.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Piazza_Eremitani_-_panoramio.jpg",
+      "photo_credit": "Mister No — Wikimedia Commons — CC BY 3.0; ridimensionata",
+      "photo_license": "CC BY 3.0",
+      "source": "https://www.turismopadova.it/percorsi/percorso-scrovegni-altinate-portello/"
     }
   }
 }

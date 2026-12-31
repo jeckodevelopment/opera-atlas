@@ -50,6 +50,14 @@
       "credit": "Archivio Comune di Trento",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "oa-vd-000107": {
+      "file": "data/editorial-media/reviewed/piazza-eremitani-padova.jpg",
+      "sha256": "3a10806ba3ef39a46581f8852b2f12780070abb1c73589228dfd82e942fd4114",
+      "photo_file": "Piazza Eremitani - panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Piazza_Eremitani_-_panoramio.jpg",
+      "credit": "Mister No — Wikimedia Commons — CC BY 3.0; ridimensionata",
+      "license": "CC BY 3.0"
     }
   }
 }

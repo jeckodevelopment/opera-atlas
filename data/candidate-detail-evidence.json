@@ -7245,6 +7245,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-6d76fc7688cd5b28311e",
+      "source_key": "padova-castello-festival-rolling",
+      "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
+      "content_sha256": "02b980f903abdf7c5c3e4e699941060a744feac3cc680805c4bdbeb835d0a10b",
+      "checked_at": "2026-12-31T08:31:39+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "venue": "Piazza Eremitani",
+          "date": "2026-07-29",
+          "starts_at": "2026-07-29T21:15:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.castellofestival.it/wp-content/uploads/2026/05/2026-07-29-cavalleria-rusticana.jpg",
+        "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Cavalleria rusticana",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-6f28014347703e934739",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/die-zauberflote/",

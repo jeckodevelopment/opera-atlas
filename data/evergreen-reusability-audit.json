@@ -366,6 +366,11 @@
       "source_key": "spoleto-nuovo-tls-rolling",
       "scope": "dynamic_category",
       "evidence": "Official evergreen TLS season index and annual announcement search; distinct physical Teatro Nuovo venue, source-credited productions and dated public performance rows. Legacy 2026 notice retained as historical evidence."
+    },
+    {
+      "source_key": "padova-castello-festival-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Permanent mixed-festival programme; venue-specific card and credited event detail, with future title and composer tests."
     }
   ]
 }
