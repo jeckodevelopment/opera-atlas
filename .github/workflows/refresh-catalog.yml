@@ -29,6 +29,9 @@ on:
       - '!scripts/push_live_publication_audit.py'
       - '!scripts/replay_source_health.py'
       - '!scripts/replay_detail_checkpoint.py'
+      # Recovery transport changes are exercised by the offline publisher.
+      - '!scripts/recover_source_evidence.py'
+      - '!scripts/safe_push_catalog.py'
       # Static release/media staging never changes verified recite.
       - '!scripts/reviewed_venue_media.py'
       - '!scripts/incremental_atlas_sftp.py'

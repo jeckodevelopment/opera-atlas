@@ -63,6 +63,20 @@ class RecoverHealthHandoffTests(unittest.TestCase):
         self.assertEqual(by_key[failed["key"]]["duration_ms"],900)
         self.assertEqual(report["source_observations_replayed"],len(self.keys)-1)
 
+    def test_public_audit_changes_do_not_discard_real_scan(self):
+        changed = ["scripts/audit_public_atlas.py", "scripts/push_live_publication_audit.py",
+                   "scripts/safe_push_catalog.py", "scripts/recover_source_evidence.py",
+                   ".github/workflows/audit-public-atlas.yml", "public/catalog/live-publication-health.json"]
+        self.assertTrue(recovery.compatible_evidence_inputs(changed))
+        self.assertFalse(source_health_conflicting(changed))
+        health, report = recovery.recover_health(self.bundle, self.config, self.before,
+            self.candidates, reviewed=set(), changed=changed)
+        self.assertEqual(report["source_observations_replayed"], len(self.keys))
+        self.assertEqual(health["checked_at"], self.observed["checked_at"])
+        for path in ("scripts/discover_season_indexes.py", "scripts/collect_candidate_details.py",
+                     "opera_atlas/controlled_fetch.py", "data/reviewed-performance-decisions.json"):
+            self.assertFalse(recovery.compatible_evidence_inputs([path]), path)
+
     def test_old_artifact_and_incompatible_code_preserve_previous_health(self):
         for bundle,changed in (
             ({**self.bundle,"season_health":None},[]),

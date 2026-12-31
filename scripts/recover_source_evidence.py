@@ -20,7 +20,7 @@ from scripts.discover_season_indexes import (
 )
 from scripts.collect_candidate_details import OUTPUT as EVIDENCE, PUBLIC as EVIDENCE_PUBLIC
 from scripts.publish_catalog_v2 import ROOT
-from scripts.safe_push_catalog import git
+from scripts.safe_push_catalog import EVIDENCE_NON_INPUT_FILES, git
 
 REGISTRIES=(("candidates","id",INDEX,INDEX_PUBLIC),
             ("evidence","candidate_id",EVIDENCE,EVIDENCE_PUBLIC))
@@ -156,6 +156,13 @@ def recover_health(bundle, config, current_health, candidates, *, reviewed, chan
     return health, {"source_observations_replayed": report["source_observations_replayed"]}
 
 
+def compatible_evidence_inputs(changed):
+    return not any((p.startswith(("scripts/", "opera_atlas/"))
+                    and p not in EVIDENCE_NON_INPUT_FILES) or p in (
+        "data/reviewed-performance-decisions.json", "data/rovigo-reviewed-additional-productions.json",
+        "data/corroborated-performance-config.json") for p in changed)
+
+
 def import_handoff(path):
     bundle=json.loads(path.read_text(encoding="utf-8"))
     # Compare against the actual acquisition code, not just its start date.
@@ -169,9 +176,7 @@ def import_handoff(path):
     # the original checkout revision (known on main) with current code.
     git(ROOT,"fetch","--no-tags","origin",base)
     changed=git(ROOT,"diff","--name-only",base,"HEAD").stdout.splitlines()
-    evidence_code_changed = any(p.startswith(("scripts/","opera_atlas/")) or p in (
-        "data/reviewed-performance-decisions.json", "data/rovigo-reviewed-additional-productions.json",
-        "data/corroborated-performance-config.json") for p in changed)
+    evidence_code_changed = not compatible_evidence_inputs(changed)
     def read(p):
         return json.loads(p.read_text(encoding="utf-8"))
     config, reviewed = read(CONFIG), reviewed_source_urls()

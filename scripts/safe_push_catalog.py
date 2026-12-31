@@ -66,7 +66,17 @@ SOURCE_HEALTH_DIAGNOSTIC_DEPENDENCIES=(
 
 # These orchestration/report/recovery wrappers never fetch or interpret
 # season-index pages. Explicit exclusions only; unknown code is conservative.
-SOURCE_HEALTH_NON_SCANNER_FILES = frozenset({
+# Public-route audit and transport/recovery helpers do not change discovery
+# or detail parsing. Keep this explicit allowlist shared by both replay paths.
+EVIDENCE_NON_INPUT_FILES = frozenset({
+    "scripts/audit_public_atlas.py",
+    "scripts/push_live_publication_audit.py",
+    "scripts/pipeline_operations_health.py",
+    "scripts/push_pipeline_operations_health.py",
+    "scripts/safe_push_catalog.py",
+    "scripts/recover_source_evidence.py",
+})
+SOURCE_HEALTH_NON_SCANNER_FILES = EVIDENCE_NON_INPUT_FILES | frozenset({
     "scripts/acquisition_job_summary.py",
     "scripts/run_supplemental_connectors.py",
     "scripts/reviewed_migrations.py",
