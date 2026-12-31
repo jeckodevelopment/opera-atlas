@@ -1158,6 +1158,21 @@
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg/960px-Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg",
       "verified": true,
       "wikidata_id": "Q20721"
+    },
+    "oa-c-000088": {
+      "alt": "Ritratto di Ermanno Wolf-Ferrari",
+      "author": "Fotografo non identificato nella pubblicazione originale del 1910",
+      "commons_file": "Ermanno Wolf-Ferrari (1876–1948).jpg",
+      "credit": "Sang und Klang, vol. 3, Berlino (1910) — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-31",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+      "verified": true,
+      "wikidata_id": "Q57275",
+      "identity_evidence": "ritratto nominativo nella pubblicazione storica biografica del 1910",
+      "rights_evidence": "published in Berlin 1910 without credited photographer; Commons public domain in country of origin and US"
     }
   },
   "schema_version": 1

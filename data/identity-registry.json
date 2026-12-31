@@ -1114,6 +1114,27 @@
       "title": "Teodora Imperatrice",
       "composer": "Mauro Montalbetti",
       "authority_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
+    },
+    "i quatro rusteghi|ermanno wolf-ferrari": {
+      "id": "oa-w-000176",
+      "slug": "i-quatro-rusteghi",
+      "title": "I quatro rusteghi",
+      "composer": "Ermanno Wolf-Ferrari",
+      "authority_url": "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari"
+    },
+    "orfeo ed euridice|christoph willibald gluck": {
+      "id": "oa-w-000177",
+      "slug": "orfeo-ed-euridice",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "authority_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+    },
+    "manon lescaut|giacomo puccini": {
+      "id": "oa-w-000178",
+      "slug": "manon-lescaut",
+      "title": "Manon Lescaut",
+      "composer": "Giacomo Puccini",
+      "authority_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
     }
   },
   "venues": {
@@ -5711,6 +5732,158 @@
       "venue_id": "oa-v-000110",
       "slug": "nabucco",
       "source_url": "https://operagiocosa.it/",
+      "season": "2026"
+    },
+    "historical-2026-regional-pavia-carmen": {
+      "id": "oa-s-000477",
+      "work_id": "oa-w-000009",
+      "venue_id": "oa-v-000003",
+      "slug": "carmen",
+      "source_url": "https://www.teatrofraschini.it/programma/carmen/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-bergamo-carmen": {
+      "id": "oa-s-000478",
+      "work_id": "oa-w-000009",
+      "venue_id": "oa-v-000012",
+      "slug": "carmen",
+      "source_url": "https://www.teatrodonizetti.it/it/la-stagione-di-operaconcerti-si-chiude-con-carmen-di-bizet-nellallestimento-a-cura-di-operalombardia/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-cremona-quichotte": {
+      "id": "oa-s-000479",
+      "work_id": "oa-w-000030",
+      "venue_id": "oa-v-000005",
+      "slug": "don-quichotte",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/don-quichotte/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-modena-carmen": {
+      "id": "oa-s-000480",
+      "work_id": "oa-w-000009",
+      "venue_id": "oa-v-000044",
+      "slug": "carmen",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/carmen-di-bizet",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-modena-stiffelio": {
+      "id": "oa-s-000481",
+      "work_id": "oa-w-000122",
+      "venue_id": "oa-v-000044",
+      "slug": "stiffelio",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/stiffeliodi-giuseppe-verdi",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-modena-don": {
+      "id": "oa-s-000482",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000044",
+      "slug": "don-giovanni",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/don-giovanni-di-mozart",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-modena-italiana": {
+      "id": "oa-s-000483",
+      "work_id": "oa-w-000002",
+      "venue_id": "oa-v-000044",
+      "slug": "italiana-in-algeri",
+      "source_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2025/07/Libretto-generale-Stagione-Opera-2025-2026.pdf",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-modena-rusteghi": {
+      "id": "oa-s-000484",
+      "work_id": "oa-w-000176",
+      "venue_id": "oa-v-000044",
+      "slug": "i-quatro-rusteghi",
+      "source_url": "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-piacenza-carmen": {
+      "id": "oa-s-000485",
+      "work_id": "oa-w-000009",
+      "venue_id": "oa-v-000026",
+      "slug": "carmen",
+      "source_url": "https://teatripiacenza.it/event/carmen/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-piacenza-don": {
+      "id": "oa-s-000486",
+      "work_id": "oa-w-000023",
+      "venue_id": "oa-v-000026",
+      "slug": "don-giovanni",
+      "source_url": "https://teatripiacenza.it/event/don-giovanni/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-piacenza-italiana": {
+      "id": "oa-s-000487",
+      "work_id": "oa-w-000002",
+      "venue_id": "oa-v-000026",
+      "slug": "italiana-in-algeri",
+      "source_url": "https://teatripiacenza.it/event/litaliana-in-algeri/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-piacenza-cronaca": {
+      "id": "oa-s-000488",
+      "work_id": "oa-w-000104",
+      "venue_id": "oa-v-000026",
+      "slug": "cronaca-di-un-amore-callas-e-pasolini",
+      "source_url": "https://teatripiacenza.it/event/cronaca-di-un-amore/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-reggio-stiffelio": {
+      "id": "oa-s-000489",
+      "work_id": "oa-w-000122",
+      "venue_id": "oa-v-000013",
+      "slug": "stiffelio",
+      "source_url": "https://www.iteatri.re.it/spettacolo/stiffelio/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-reggio-italiana": {
+      "id": "oa-s-000490",
+      "work_id": "oa-w-000002",
+      "venue_id": "oa-v-000013",
+      "slug": "italiana-in-algeri",
+      "source_url": "https://www.iteatri.re.it/spettacolo/litaliana-in-algeri/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-reggio-orfeo": {
+      "id": "oa-s-000491",
+      "work_id": "oa-w-000177",
+      "venue_id": "oa-v-000013",
+      "slug": "orfeo-ed-euridice",
+      "source_url": "https://www.iteatri.re.it/spettacolo/orfeo-e-euridice/",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-trento-italiana": {
+      "id": "oa-s-000492",
+      "work_id": "oa-w-000002",
+      "venue_id": "oa-v-000055",
+      "slug": "italiana-in-algeri",
+      "source_url": "https://www.haydn.it/eventi/litaliana-in-algeri",
+      "season": "2025-2026"
+    },
+    "historical-2026-regional-parma-orfeo": {
+      "id": "oa-s-000493",
+      "work_id": "oa-w-000177",
+      "venue_id": "oa-v-000010",
+      "slug": "orfeo-ed-euridice",
+      "source_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/",
+      "season": "2026"
+    },
+    "historical-2026-regional-parma-norma": {
+      "id": "oa-s-000494",
+      "work_id": "oa-w-000031",
+      "venue_id": "oa-v-000010",
+      "slug": "norma",
+      "source_url": "https://teatroregioparma.it/spettacolo/norma/",
+      "season": "2026"
+    },
+    "historical-2026-regional-parma-manon": {
+      "id": "oa-s-000495",
+      "work_id": "oa-w-000178",
+      "venue_id": "oa-v-000010",
+      "slug": "manon-lescaut",
+      "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/",
       "season": "2026"
     }
   },
@@ -15735,6 +15908,270 @@
       "staging_id": "oa-s-000476",
       "original_date": "2026-06-27",
       "source_url": "https://operagiocosa.it/"
+    },
+    "historical-2026-regional-pavia-carmen|2026-01-15": {
+      "id": "oa-r-001743",
+      "staging_id": "oa-s-000477",
+      "original_date": "2026-01-15",
+      "source_url": "https://www.teatrofraschini.it/programma/carmen/"
+    },
+    "historical-2026-regional-pavia-carmen|2026-01-17": {
+      "id": "oa-r-001744",
+      "staging_id": "oa-s-000477",
+      "original_date": "2026-01-17",
+      "source_url": "https://www.teatrofraschini.it/programma/carmen/"
+    },
+    "historical-2026-regional-bergamo-carmen|2026-01-30": {
+      "id": "oa-r-001745",
+      "staging_id": "oa-s-000478",
+      "original_date": "2026-01-30",
+      "source_url": "https://www.teatrodonizetti.it/it/la-stagione-di-operaconcerti-si-chiude-con-carmen-di-bizet-nellallestimento-a-cura-di-operalombardia/"
+    },
+    "historical-2026-regional-bergamo-carmen|2026-02-01": {
+      "id": "oa-r-001746",
+      "staging_id": "oa-s-000478",
+      "original_date": "2026-02-01",
+      "source_url": "https://www.teatrodonizetti.it/it/la-stagione-di-operaconcerti-si-chiude-con-carmen-di-bizet-nellallestimento-a-cura-di-operalombardia/"
+    },
+    "historical-2026-regional-cremona-quichotte|2026-01-23": {
+      "id": "oa-r-001747",
+      "staging_id": "oa-s-000479",
+      "original_date": "2026-01-23",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/don-quichotte/"
+    },
+    "historical-2026-regional-cremona-quichotte|2026-01-25": {
+      "id": "oa-r-001748",
+      "staging_id": "oa-s-000479",
+      "original_date": "2026-01-25",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/don-quichotte/"
+    },
+    "historical-2026-regional-modena-carmen|2026-04-10": {
+      "id": "oa-r-001749",
+      "staging_id": "oa-s-000480",
+      "original_date": "2026-04-10",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/carmen-di-bizet"
+    },
+    "historical-2026-regional-modena-carmen|2026-04-12": {
+      "id": "oa-r-001750",
+      "staging_id": "oa-s-000480",
+      "original_date": "2026-04-12",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/carmen-di-bizet"
+    },
+    "historical-2026-regional-modena-stiffelio|2026-01-09": {
+      "id": "oa-r-001751",
+      "staging_id": "oa-s-000481",
+      "original_date": "2026-01-09",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/stiffeliodi-giuseppe-verdi"
+    },
+    "historical-2026-regional-modena-stiffelio|2026-01-11": {
+      "id": "oa-r-001752",
+      "staging_id": "oa-s-000481",
+      "original_date": "2026-01-11",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/stiffeliodi-giuseppe-verdi"
+    },
+    "historical-2026-regional-modena-don|2026-02-06": {
+      "id": "oa-r-001753",
+      "staging_id": "oa-s-000482",
+      "original_date": "2026-02-06",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/don-giovanni-di-mozart"
+    },
+    "historical-2026-regional-modena-don|2026-02-08": {
+      "id": "oa-r-001754",
+      "staging_id": "oa-s-000482",
+      "original_date": "2026-02-08",
+      "source_url": "https://www.comune.modena.it/vivere-modena/eventi/2026/don-giovanni-di-mozart"
+    },
+    "historical-2026-regional-modena-italiana|2026-03-06": {
+      "id": "oa-r-001755",
+      "staging_id": "oa-s-000483",
+      "original_date": "2026-03-06",
+      "source_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2025/07/Libretto-generale-Stagione-Opera-2025-2026.pdf"
+    },
+    "historical-2026-regional-modena-italiana|2026-03-08": {
+      "id": "oa-r-001756",
+      "staging_id": "oa-s-000483",
+      "original_date": "2026-03-08",
+      "source_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2025/07/Libretto-generale-Stagione-Opera-2025-2026.pdf"
+    },
+    "historical-2026-regional-modena-rusteghi|2026-02-20": {
+      "id": "oa-r-001757",
+      "staging_id": "oa-s-000484",
+      "original_date": "2026-02-20",
+      "source_url": "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari"
+    },
+    "historical-2026-regional-modena-rusteghi|2026-02-22": {
+      "id": "oa-r-001758",
+      "staging_id": "oa-s-000484",
+      "original_date": "2026-02-22",
+      "source_url": "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari"
+    },
+    "historical-2026-regional-piacenza-carmen|2026-04-17": {
+      "id": "oa-r-001759",
+      "staging_id": "oa-s-000485",
+      "original_date": "2026-04-17",
+      "source_url": "https://teatripiacenza.it/event/carmen/"
+    },
+    "historical-2026-regional-piacenza-carmen|2026-04-19": {
+      "id": "oa-r-001760",
+      "staging_id": "oa-s-000485",
+      "original_date": "2026-04-19",
+      "source_url": "https://teatripiacenza.it/event/carmen/"
+    },
+    "historical-2026-regional-piacenza-don|2026-01-23": {
+      "id": "oa-r-001761",
+      "staging_id": "oa-s-000486",
+      "original_date": "2026-01-23",
+      "source_url": "https://teatripiacenza.it/event/don-giovanni/"
+    },
+    "historical-2026-regional-piacenza-don|2026-01-25": {
+      "id": "oa-r-001762",
+      "staging_id": "oa-s-000486",
+      "original_date": "2026-01-25",
+      "source_url": "https://teatripiacenza.it/event/don-giovanni/"
+    },
+    "historical-2026-regional-piacenza-italiana|2026-02-27": {
+      "id": "oa-r-001763",
+      "staging_id": "oa-s-000487",
+      "original_date": "2026-02-27",
+      "source_url": "https://teatripiacenza.it/event/litaliana-in-algeri/"
+    },
+    "historical-2026-regional-piacenza-italiana|2026-03-01": {
+      "id": "oa-r-001764",
+      "staging_id": "oa-s-000487",
+      "original_date": "2026-03-01",
+      "source_url": "https://teatripiacenza.it/event/litaliana-in-algeri/"
+    },
+    "historical-2026-regional-piacenza-cronaca|2026-03-27": {
+      "id": "oa-r-001765",
+      "staging_id": "oa-s-000488",
+      "original_date": "2026-03-27",
+      "source_url": "https://teatripiacenza.it/event/cronaca-di-un-amore/"
+    },
+    "historical-2026-regional-piacenza-cronaca|2026-03-29": {
+      "id": "oa-r-001766",
+      "staging_id": "oa-s-000488",
+      "original_date": "2026-03-29",
+      "source_url": "https://teatripiacenza.it/event/cronaca-di-un-amore/"
+    },
+    "historical-2026-regional-reggio-stiffelio|2026-01-16": {
+      "id": "oa-r-001767",
+      "staging_id": "oa-s-000489",
+      "original_date": "2026-01-16",
+      "source_url": "https://www.iteatri.re.it/spettacolo/stiffelio/"
+    },
+    "historical-2026-regional-reggio-stiffelio|2026-01-18": {
+      "id": "oa-r-001768",
+      "staging_id": "oa-s-000489",
+      "original_date": "2026-01-18",
+      "source_url": "https://www.iteatri.re.it/spettacolo/stiffelio/"
+    },
+    "historical-2026-regional-reggio-italiana|2026-02-20": {
+      "id": "oa-r-001769",
+      "staging_id": "oa-s-000490",
+      "original_date": "2026-02-20",
+      "source_url": "https://www.iteatri.re.it/spettacolo/litaliana-in-algeri/"
+    },
+    "historical-2026-regional-reggio-italiana|2026-02-22": {
+      "id": "oa-r-001770",
+      "staging_id": "oa-s-000490",
+      "original_date": "2026-02-22",
+      "source_url": "https://www.iteatri.re.it/spettacolo/litaliana-in-algeri/"
+    },
+    "historical-2026-regional-reggio-orfeo|2026-04-10": {
+      "id": "oa-r-001771",
+      "staging_id": "oa-s-000491",
+      "original_date": "2026-04-10",
+      "source_url": "https://www.iteatri.re.it/spettacolo/orfeo-e-euridice/"
+    },
+    "historical-2026-regional-reggio-orfeo|2026-04-12": {
+      "id": "oa-r-001772",
+      "staging_id": "oa-s-000491",
+      "original_date": "2026-04-12",
+      "source_url": "https://www.iteatri.re.it/spettacolo/orfeo-e-euridice/"
+    },
+    "historical-2026-regional-trento-italiana|2026-03-27": {
+      "id": "oa-r-001773",
+      "staging_id": "oa-s-000492",
+      "original_date": "2026-03-27",
+      "source_url": "https://www.haydn.it/eventi/litaliana-in-algeri"
+    },
+    "historical-2026-regional-trento-italiana|2026-03-29": {
+      "id": "oa-r-001774",
+      "staging_id": "oa-s-000492",
+      "original_date": "2026-03-29",
+      "source_url": "https://www.haydn.it/eventi/litaliana-in-algeri"
+    },
+    "historical-2026-regional-parma-orfeo|2026-01-23": {
+      "id": "oa-r-001775",
+      "staging_id": "oa-s-000493",
+      "original_date": "2026-01-23",
+      "source_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+    },
+    "historical-2026-regional-parma-orfeo|2026-01-25": {
+      "id": "oa-r-001776",
+      "staging_id": "oa-s-000493",
+      "original_date": "2026-01-25",
+      "source_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+    },
+    "historical-2026-regional-parma-orfeo|2026-01-29": {
+      "id": "oa-r-001777",
+      "staging_id": "oa-s-000493",
+      "original_date": "2026-01-29",
+      "source_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+    },
+    "historical-2026-regional-parma-orfeo|2026-01-31": {
+      "id": "oa-r-001778",
+      "staging_id": "oa-s-000493",
+      "original_date": "2026-01-31",
+      "source_url": "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+    },
+    "historical-2026-regional-parma-norma|2026-02-15": {
+      "id": "oa-r-001779",
+      "staging_id": "oa-s-000494",
+      "original_date": "2026-02-15",
+      "source_url": "https://teatroregioparma.it/spettacolo/norma/"
+    },
+    "historical-2026-regional-parma-norma|2026-02-17": {
+      "id": "oa-r-001780",
+      "staging_id": "oa-s-000494",
+      "original_date": "2026-02-17",
+      "source_url": "https://teatroregioparma.it/spettacolo/norma/"
+    },
+    "historical-2026-regional-parma-norma|2026-02-20": {
+      "id": "oa-r-001781",
+      "staging_id": "oa-s-000494",
+      "original_date": "2026-02-20",
+      "source_url": "https://teatroregioparma.it/spettacolo/norma/"
+    },
+    "historical-2026-regional-parma-norma|2026-02-22": {
+      "id": "oa-r-001782",
+      "staging_id": "oa-s-000494",
+      "original_date": "2026-02-22",
+      "source_url": "https://teatroregioparma.it/spettacolo/norma/"
+    },
+    "historical-2026-regional-parma-manon|2026-03-20": {
+      "id": "oa-r-001783",
+      "staging_id": "oa-s-000495",
+      "original_date": "2026-03-20",
+      "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+    },
+    "historical-2026-regional-parma-manon|2026-03-22": {
+      "id": "oa-r-001784",
+      "staging_id": "oa-s-000495",
+      "original_date": "2026-03-22",
+      "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+    },
+    "historical-2026-regional-parma-manon|2026-03-26": {
+      "id": "oa-r-001785",
+      "staging_id": "oa-s-000495",
+      "original_date": "2026-03-26",
+      "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+    },
+    "historical-2026-regional-parma-manon|2026-03-28": {
+      "id": "oa-r-001786",
+      "staging_id": "oa-s-000495",
+      "original_date": "2026-03-28",
+      "source_url": "https://teatroregioparma.it/spettacolo/manon-lescaut/"
     }
   },
   "reserved_works": {

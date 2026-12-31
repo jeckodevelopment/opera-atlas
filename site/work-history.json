@@ -1677,6 +1677,42 @@
         "https://www.operateatro.it/it/recensioni-Opere/Teodora-l-oro-del-tempo"
       ],
       "premiere_date": "2026-06-14"
+    },
+    "i-quatro-rusteghi": {
+      "librettist": "Giuseppe Pizzolato (versione tedesca di Hermann Teibler)",
+      "premiere_year": 1906,
+      "premiere_date": "1906-03-19",
+      "premiere_venue": "Hofoper",
+      "premiere_city": "Monaco di Baviera",
+      "sources": [
+        "https://rism.info/fr/electronic_resources/2019/04/23/music-manuscripts-by-ermanno-wolfferrari-online.html",
+        "https://archivio.fondazionelevi.it/control-access-detail/ente-persona-famiglia?id_s=IT-LEVI-EACCPF0001-010136",
+        "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari",
+        "https://www.operateatro.it/it/recensioni-Opere/Modena-I-quatro-rusteghi"
+      ]
+    },
+    "orfeo-ed-euridice": {
+      "librettist": "Ranieri de’ Calzabigi",
+      "premiere_year": 1762,
+      "premiere_date": "1762-10-05",
+      "premiere_venue": "Burgtheater",
+      "premiere_city": "Vienna",
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/",
+        "https://old.teatroregioparma.it/spettacolo/stagione-lirica-2026-orfeo-ed-euridice/"
+      ]
+    },
+    "manon-lescaut": {
+      "librettist": "Anonimo; collaborarono Marco Praga, Domenico Oliva, Ruggero Leoncavallo, Luigi Illica e Giulio Ricordi",
+      "premiere_year": 1893,
+      "premiere_date": "1893-02-01",
+      "premiere_venue": "Teatro Regio",
+      "premiere_city": "Torino",
+      "sources": [
+        "https://puccini.it/opera/manon-lescaut/",
+        "https://www.puccinimuseum.org/giacomo-puccini/le-opere/manon-lescaut/",
+        "https://catalog.puccini.it/works/manon-lescaut"
+      ]
     }
   },
   "works_by_id": {
