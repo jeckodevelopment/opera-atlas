@@ -14350,6 +14350,74 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000515",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Alessandro Bonci",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cesena/teatro-alessandro-bonci/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000516",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/le-convenienze-ed-inconvenienze-teatrali/",
+      "work_ids": [
+        "oa-w-000083"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000517",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Guglielmi",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/massa/teatro-guglielmi/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000518",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/carpi/teatro-comunale/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15551,6 +15619,39 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000113",
+      "image": null,
+      "subtitle": "Cesena",
+      "title": "Teatro Alessandro Bonci",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/cesena/teatro-alessandro-bonci/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000114",
+      "image": null,
+      "subtitle": "Massa",
+      "title": "Teatro Guglielmi",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/massa/teatro-guglielmi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-v-000115",
+      "image": null,
+      "subtitle": "Carpi",
+      "title": "Teatro Comunale",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/carpi/teatro-comunale/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -15582,5 +15683,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "600d4ac4bc5b56689a9b08ed0fbfb1fe7dea9c3a"
+  "source_revision": "233ed64398cf2c57ac8377a191bf561a175fe340"
 }
