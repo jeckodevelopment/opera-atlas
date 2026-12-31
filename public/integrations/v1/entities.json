@@ -13,9 +13,11 @@
         "oa-c-000072",
         "oa-c-000081",
         "oa-c-000082",
-        "oa-c-000083"
+        "oa-c-000083",
+        "oa-c-000085",
+        "oa-c-000086"
       ],
-      "total": 84,
+      "total": 86,
       "with_image": 75
     },
     "unresolved_composer_works": [
@@ -1775,6 +1777,28 @@
       "title": "Giovanni Battista Pergolesi",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/giovanni-battista-pergolesi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000085",
+      "image": null,
+      "subtitle": null,
+      "title": "Luigi Cherubini",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/luigi-cherubini/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000086",
+      "image": null,
+      "subtitle": null,
+      "title": "Leonardo Falaschi",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/leonardo-falaschi/"
     },
     {
       "aliases": [],
@@ -14378,5 +14402,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "a5e4e68870af43cc2d68a74ed7eaf240640ba674"
+  "source_revision": "35e9493f0766bd556bdd6ac2405aedb5e398d3d8"
 }
