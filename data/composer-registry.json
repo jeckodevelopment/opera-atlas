@@ -518,6 +518,18 @@
       ],
       "url": null,
       "wikidata_id": "Q185312"
+    },
+    {
+      "id": "oa-c-000085",
+      "name": "Luigi Cherubini",
+      "aliases": [],
+      "url": null
+    },
+    {
+      "id": "oa-c-000086",
+      "name": "Leonardo Falaschi",
+      "aliases": [],
+      "url": null
     }
   ],
   "work_composers": {
@@ -970,6 +982,12 @@
     ],
     "oa-w-000161": [
       "oa-c-000084"
+    ],
+    "oa-w-000171": [
+      "oa-c-000085"
+    ],
+    "oa-w-000172": [
+      "oa-c-000086"
     ]
   }
 }

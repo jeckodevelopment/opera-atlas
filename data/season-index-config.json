@@ -855,6 +855,20 @@
       "official_url": "https://www.teatroalighieri.org/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "livorno-hortus-harmonicus-rolling",
+      "url": "https://www.hortusharmonicus.it/",
+      "official_url": "https://www.hortusharmonicus.it/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "livorno-visit-opera-oggi",
+      "url": "https://eventi.visit-livorno.it/teatro/teatro-goldoni/",
+      "official_url": "https://eventi.visit-livorno.it/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

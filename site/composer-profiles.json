@@ -84,7 +84,9 @@
     "oa-c-000081": "matteo-d-amico",
     "oa-c-000082": "francesco-cavalli",
     "oa-c-000083": "luciano-chailly",
-    "oa-c-000084": "giovanni-battista-pergolesi"
+    "oa-c-000084": "giovanni-battista-pergolesi",
+    "oa-c-000085": "luigi-cherubini",
+    "oa-c-000086": "leonardo-falaschi"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1400,6 +1402,31 @@
         {
           "label": "Treccani, Enciclopedia",
           "url": "https://www.treccani.it/enciclopedia/giovan-battista-pergolesi/"
+        }
+      ]
+    },
+    "oa-c-000085": {
+      "years": "1760–1842",
+      "birth": "Firenze",
+      "death": "Parigi",
+      "biography": "Compositore fiorentino, si formò con Giuseppe Sarti e lavorò nei teatri italiani e inglesi prima di stabilirsi a Parigi. Il suo teatro musicale, con Lodoïska e Médée, contribuì all’evoluzione dell’opera francese. Fu direttore del Conservatorio parigino e compose anche musica sacra e quartetti.",
+      "sources": [
+        {
+          "label": "Treccani",
+          "url": "https://www.treccani.it/enciclopedia/luigi-cherubini/"
+        }
+      ]
+    },
+    "oa-c-000086": {
+      "biography": "Compositore italiano, si è diplomato in Musica applicata alla Scuola di Musica di Fiesole con lode e menzione d’onore. Ha proseguito gli studi di composizione al New England Conservatory di Boston. Nel 2026 la sua opera da camera Calaf ha vinto il concorso Around Turandot della Fondazione Teatro Goldoni di Livorno.",
+      "sources": [
+        {
+          "label": "Scuola di Musica di Fiesole",
+          "url": "https://www.scuolamusicafiesole.it/interviste-scuola-di-musica-fiesole/leonardo-falaschi-un-giovane-compositore-allopera/"
+        },
+        {
+          "label": "Teatro Goldoni",
+          "url": "https://www.goldoniteatro.it/spettacoli/calaf-2/"
         }
       ]
     }

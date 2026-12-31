@@ -29,6 +29,8 @@ CANDIDATE_REGISTRY = ROOT / "data/season-index-candidates.json"
 # Explicit links between sources and venues; never match unrelated theatres
 # sharing a city, name, or festival organizer. Grouped sources are intentional.
 INDEX_VENUES = {
+    "livorno-visit-opera-oggi":("Livorno|La Goldonetta",),
+    "livorno-hortus-harmonicus-rolling":("Livorno|Teatro Goldoni",),
     "ravenna-alighieri-rolling-opera":("Ravenna|Teatro Dante Alighieri",),
     "padova-castello-festival-rolling": ("Padova|Piazza Eremitani",),
     "roma-santa-cecilia-rolling-opera": ("Roma|Auditorium Parco della Musica Ennio Morricone",),

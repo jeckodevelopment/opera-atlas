@@ -376,6 +376,16 @@
       "source_key": "ravenna-alighieri-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Official opera category, local ticket clock, physical venue and explicit source composer credit independently of the orchestra."
+    },
+    {
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "scope": "dynamic_category",
+      "evidence": "Official festival portfolio, Goldoni venue, event edition and dated artistic credits."
+    },
+    {
+      "source_key": "livorno-visit-opera-oggi",
+      "scope": "dynamic_category",
+      "evidence": "Official city tourism theatre calendar; licensed producer links, explicit Opera Oggi credits and Goldonetta programme dates."
     }
   ]
 }

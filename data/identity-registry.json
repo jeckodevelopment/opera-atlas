@@ -1079,6 +1079,20 @@
       "title": "Il castello del Principe Barbablù",
       "composer": "Béla Bartók",
       "authority_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
+    },
+    "l’adriano in siria|luigi cherubini": {
+      "id": "oa-w-000171",
+      "slug": "adriano-in-siria",
+      "title": "L’Adriano in Siria",
+      "composer": "Luigi Cherubini",
+      "authority_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/"
+    },
+    "calaf|leonardo falaschi": {
+      "id": "oa-w-000172",
+      "slug": "calaf",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi",
+      "authority_url": "https://eventi.visit-livorno.it/evento/calaf/"
     }
   },
   "venues": {
@@ -1906,6 +1920,14 @@
       "name": "Piazza Eremitani",
       "city": "Padova",
       "region": "Veneto"
+    },
+    "Livorno|La Goldonetta": {
+      "id": "oa-v-000107",
+      "slug": "la-goldonetta",
+      "city_slug": "livorno",
+      "name": "La Goldonetta",
+      "city": "Livorno",
+      "region": "Toscana"
     }
   },
   "stagings": {
@@ -5512,6 +5534,22 @@
       "venue_id": "oa-v-000014",
       "slug": "le-convenienze-ed-inconvenienze-teatrali",
       "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/",
+      "season": "2026"
+    },
+    "auto-89de3cbd4ef7bcba": {
+      "id": "oa-s-000468",
+      "work_id": "oa-w-000171",
+      "venue_id": "oa-v-000032",
+      "slug": "adriano-in-siria",
+      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "season": "2026"
+    },
+    "auto-f631b0aeb3c79f00": {
+      "id": "oa-s-000469",
+      "work_id": "oa-w-000172",
+      "venue_id": "oa-v-000107",
+      "slug": "calaf",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
       "season": "2026"
     }
   },
@@ -15416,6 +15454,24 @@
       "staging_id": "oa-s-000467",
       "original_date": "2026-12-16",
       "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/"
+    },
+    "auto-89de3cbd4ef7bcba|2026-12-05": {
+      "id": "oa-r-001723",
+      "staging_id": "oa-s-000468",
+      "original_date": "2026-12-05",
+      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/"
+    },
+    "auto-f631b0aeb3c79f00|2026-12-12": {
+      "id": "oa-r-001724",
+      "staging_id": "oa-s-000469",
+      "original_date": "2026-12-12",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/"
+    },
+    "auto-f631b0aeb3c79f00|2026-12-13": {
+      "id": "oa-r-001725",
+      "staging_id": "oa-s-000469",
+      "original_date": "2026-12-13",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/"
     }
   },
   "reserved_works": {

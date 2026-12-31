@@ -1436,6 +1436,43 @@
           "https://corago.unibo.it/opera/Z000001175"
         ]
       }
+    },
+    {
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "title": "L’Adriano in Siria",
+      "composer": "Luigi Cherubini",
+      "synopsis": "L’imperatore Adriano, innamorato della principessa Emirena, entra in conflitto con il promesso sposo di lei, Farnaspe, e con la propria promessa a Sabina. Il confronto tra amore, potere e magnanimità conduce al perdono e alla riconciliazione.",
+      "history": {
+        "librettist": "Pietro Metastasio",
+        "premiere_year": 1782,
+        "premiere_venue": "Teatro degli Armeni",
+        "premiere_city": "Livorno",
+        "sources": [
+          "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+          "https://www.goldoniteatro.it/wp-content/uploads/2026/11/CARTELLA-STAMPA-L_ADRIANO-IN-SIRIA.pdf",
+          "https://commons.wikimedia.org/wiki/File:Luigi_Cherubini_-_Adriano_in_Siria_-_titlepage_of_the_libretto_-_Livorno_1782.png"
+        ]
+      }
+    },
+    {
+      "source_key": "livorno-visit-opera-oggi",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi",
+      "synopsis": "Dopo il matrimonio con Turandot, Calaf è tormentato dalla solitudine. Il ritorno dell’amico e servo Thair, che gli propone di regnare sul suo popolo liberato, riapre il conflitto fra l’amore per la principessa e il dovere verso la sua terra.",
+      "history": {
+        "librettist": "Enrico Maria Zelante e Nichita Poljanskij",
+        "premiere_year": 2026,
+        "premiere_date": "2026-12-12",
+        "premiere_venue": "La Goldonetta",
+        "premiere_city": "Livorno",
+        "sources": [
+          "https://www.goldoniteatro.it/wp-content/uploads/2026/05/PdS-3-ante-Calaf.pdf",
+          "https://www.comune.livorno.it/it/eventi/calaf-opera-lirica-da-camera",
+          "https://www.goldoniteatro.it/notizie/12-13-12-prima-assoluta-di-calaf-per-opera-oggi/"
+        ]
+      }
     }
   ]
 }

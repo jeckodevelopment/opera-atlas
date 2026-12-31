@@ -1325,6 +1325,21 @@
       "photo_credit": "Mister No — Wikimedia Commons — CC BY 3.0; ridimensionata",
       "photo_license": "CC BY 3.0",
       "source": "https://www.turismopadova.it/percorsi/percorso-scrovegni-altinate-portello/"
+    },
+    "Livorno|La Goldonetta": {
+      "city": "Livorno",
+      "name": "La Goldonetta",
+      "address": "Via Enrico Mayer 51, Livorno",
+      "description": "La sala da camera del complesso del Teatro Goldoni, dedicata ai linguaggi musicali e teatrali contemporanei.",
+      "website": "https://www.goldoniteatro.it/",
+      "history": "Inaugurata nel marzo 1999, La Goldonetta dispone di 200 posti e di un soffitto a volte. Ospita fra l’altro il progetto Opera Oggi, dedicato a nuove composizioni e produzioni liriche.",
+      "source": "https://www.comune.livorno.it/it/vivere/la-goldonetta",
+      "photo_file": "Teatro Goldoni, Livorno.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Goldoni%2C_Livorno.jpg",
+      "photo_credit": "Lucarelli, facciata del Teatro Goldoni (complesso che ospita La Goldonetta) · Wikimedia Commons · CC BY-SA 3.0",
+      "photo_alt": "Facciata del Teatro Goldoni, complesso che ospita La Goldonetta",
+      "photo_license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+      "photo_status": "verified"
     }
   }
 }

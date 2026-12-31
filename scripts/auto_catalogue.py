@@ -21,6 +21,8 @@ ROOT=MANIFEST.parents[1]
 SOURCE_ALLOWLIST=ROOT/"data"/"auto-source-urls.json"
 HEALTH=ROOT/"data"/"autonomous-catalogue-health.json"
 VENUE_BY_SOURCE={
+    "livorno-visit-opera-oggi":("Livorno","La Goldonetta"),
+    "livorno-hortus-harmonicus-rolling":("Livorno","Teatro Goldoni"),
     "ravenna-alighieri-rolling-opera":("Ravenna","Teatro Dante Alighieri"),
     "padova-castello-festival-rolling":("Padova","Piazza Eremitani"),
     "gregorianum-milano-rolling-opera":("Milano","Teatro Gregorianum"),

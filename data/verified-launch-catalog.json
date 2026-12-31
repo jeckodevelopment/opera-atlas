@@ -11487,6 +11487,40 @@
           "20:00"
         ]
       ]
+    },
+    {
+      "key": "auto-89de3cbd4ef7bcba",
+      "title": "L’Adriano in Siria",
+      "composer": "Luigi Cherubini",
+      "venue": "Teatro Goldoni",
+      "municipality": "Livorno",
+      "region": "Toscana",
+      "source_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "dates": [
+        [
+          "2026-12-05",
+          "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-f631b0aeb3c79f00",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi",
+      "venue": "La Goldonetta",
+      "municipality": "Livorno",
+      "region": "Toscana",
+      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
+      "dates": [
+        [
+          "2026-12-12",
+          "18:00"
+        ],
+        [
+          "2026-12-13",
+          "18:00"
+        ]
+      ]
     }
   ]
 }

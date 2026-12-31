@@ -489,6 +489,14 @@
     "ravenna-alighieri-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "livorno-hortus-harmonicus-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "livorno-visit-opera-oggi": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

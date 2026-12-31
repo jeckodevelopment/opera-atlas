@@ -2142,6 +2142,27 @@
       "photo_credit": "Mister No — Wikimedia Commons — CC BY 3.0; ridimensionata",
       "photo_license": "CC BY 3.0",
       "profile_key": "Padova|Piazza Eremitani"
+    },
+    {
+      "id": "oa-vd-000108",
+      "name": "La Goldonetta",
+      "city": "Livorno",
+      "region": "Toscana",
+      "slug": "la-goldonetta",
+      "city_slug": "livorno",
+      "website": "https://www.goldoniteatro.it/",
+      "source_url": "https://www.comune.livorno.it/it/vivere/la-goldonetta",
+      "description": "La sala da camera del complesso del Teatro Goldoni, dedicata ai linguaggi musicali e teatrali contemporanei.",
+      "monitoring_status": "programma_censito",
+      "address": "Via Enrico Mayer 51, Livorno",
+      "history": "Inaugurata nel marzo 1999, La Goldonetta dispone di 200 posti e di un soffitto a volte. Ospita fra l’altro il progetto Opera Oggi, dedicato a nuove composizioni e produzioni liriche.",
+      "calendar_status": "not_acquired",
+      "photo_file": "Teatro Goldoni, Livorno.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Goldoni%2C_Livorno.jpg",
+      "photo_credit": "Lucarelli, facciata del Teatro Goldoni (complesso che ospita La Goldonetta) · Wikimedia Commons · CC BY-SA 3.0",
+      "photo_license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+      "photo_alt": "Facciata del Teatro Goldoni, complesso che ospita La Goldonetta",
+      "profile_key": "Livorno|La Goldonetta"
     }
   ],
   "related_organizations": [
