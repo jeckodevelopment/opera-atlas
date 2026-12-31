@@ -39,16 +39,10 @@ jobs:
         run: |
           python - <<'PYCODE'
           import json, os
-          from datetime import datetime, timezone
-          manifest=json.load(open('public/catalog/v2/manifest.json'))
+          from scripts.audit_public_atlas import audit_needed, read_audit_inputs
           audit=json.load(open('public/catalog/live-publication-health.json'))
-          try:
-              recent=(datetime.now(timezone.utc)-datetime.fromisoformat(audit['checked_at'])).total_seconds()<86400
-          except (ValueError, KeyError, TypeError):
-              recent=False
-          current=audit.get('catalog_release_sha256')==manifest['files']['stagings']['sha256']
-          complete=audit.get('total_checked',0)>0 and audit.get('totals',{}).get('verified_live')==audit.get('total_checked')
-          needed=os.environ['EVENT']!='workflow_run' or not (current and recent and complete)
+          targets, _, scope_sha = read_audit_inputs()
+          needed=audit_needed(os.environ['EVENT'], audit, scope_sha, len(targets))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('audit='+str(needed).lower()+'\n')
           PYCODE
       - name: Python

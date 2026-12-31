@@ -1,6 +1,8 @@
 """Public URL verification must require rendered content, not HTTP 200 alone."""
 import unittest
-from scripts.audit_public_atlas import classify, targets
+from copy import deepcopy
+from datetime import datetime, timezone
+from scripts.audit_public_atlas import audit_needed, audit_scope_sha256, classify, targets
 
 
 class LivePublicationAuditTests(unittest.TestCase):
@@ -14,6 +16,34 @@ class LivePublicationAuditTests(unittest.TestCase):
         self.assertIn("cancel-in-progress: false",workflow)
         self.assertIn("git add public/catalog/live-publication-health.json",workflow)
         self.assertIn("python -m scripts.push_live_publication_audit",workflow)
+
+    def test_composite_only_and_performance_only_changes_require_public_audit(self):
+        manifest = {"files": {key: {"sha256": key}
+                              for key in ("works", "venues", "stagings", "performances")}}
+        programs = {"programs": [{"id": "p1", "performances": [{"date": "2026-02-07"}]}]}
+        scope = audit_scope_sha256(manifest, programs)
+        now = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
+        audit = {"checked_at": now.isoformat(), "catalog_release_sha256": "stagings",
+                 "audit_scope_sha256": scope, "total_checked": 5,
+                 "totals": {"verified_live": 5}}
+        self.assertFalse(audit_needed("workflow_run", audit, scope, 5, now))
+        self.assertTrue(audit_needed("workflow_dispatch", audit, scope, 5, now))
+        for key in manifest["files"]:
+            changed = deepcopy(manifest)
+            changed["files"][key]["sha256"] += "-new"
+            self.assertTrue(audit_needed("workflow_run", audit,
+                                         audit_scope_sha256(changed, programs), 5, now))
+        changed = deepcopy(programs)
+        changed["programs"][0]["performances"][0]["date"] = "2026-02-08"
+        self.assertTrue(audit_needed("workflow_run", audit,
+                                     audit_scope_sha256(manifest, changed), 5, now))
+        changed["programs"].append({"id": "p2", "performances": [{"date": "2026-02-09"}]})
+        self.assertTrue(audit_needed("workflow_run", audit,
+                                     audit_scope_sha256(manifest, changed), 6, now))
+        self.assertTrue(audit_needed("workflow_run", audit, scope, 6, now))
+        legacy = dict(audit)
+        legacy.pop("audit_scope_sha256")
+        self.assertTrue(audit_needed("workflow_run", legacy, scope, 5, now))
 
     def test_composer_media_manifest_distinguishes_portraits_alternatives_and_invalid(self):
         from scripts.audit_public_atlas import composer_media_snapshot

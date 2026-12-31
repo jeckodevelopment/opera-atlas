@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import re
 from collections import Counter
@@ -99,14 +100,47 @@ def classify(http_status: int | None, rendered_title: str | None,
     return "verified_live"
 
 
-def read_targets() -> tuple[list[dict], str]:
+def audit_scope_sha256(manifest: dict, programs: dict) -> str:
+    """Identify all catalogue inputs, including composite-only changes."""
+    scope = {key: manifest["files"][key]["sha256"]
+             for key in ("works", "venues", "stagings", "performances")}
+    scope["programs"] = hashlib.sha256(payload(programs)).hexdigest()
+    return hashlib.sha256(payload(scope)).hexdigest()
+
+
+def read_audit_inputs() -> tuple[list[dict], str, str]:
     def load(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     manifest = load(CATALOG / "manifest.json")
     docs = {key: load(CATALOG / manifest["files"][key]["path"])
             for key in ("works", "venues", "stagings", "performances")}
-    return targets(manifest, docs["works"], docs["venues"], docs["stagings"],
-                   docs["performances"], load(PROGRAMS)), manifest["files"]["stagings"]["sha256"]
+    programs = load(PROGRAMS)
+    return (targets(manifest, docs["works"], docs["venues"], docs["stagings"],
+                    docs["performances"], programs),
+            manifest["files"]["stagings"]["sha256"],
+            audit_scope_sha256(manifest, programs))
+
+
+def read_targets() -> tuple[list[dict], str]:
+    # Preserve the staging revision used by existing diagnostics consumers.
+    items, staging_sha, _ = read_audit_inputs()
+    return items, staging_sha
+
+
+def audit_needed(event: str, audit: dict, scope_sha: str, target_count: int,
+                 now: datetime | None = None) -> bool:
+    if event != "workflow_run":
+        return True
+    now = now or datetime.now(timezone.utc)
+    try:
+        age = (now - datetime.fromisoformat(audit["checked_at"])).total_seconds()
+        recent = 0 <= age < 86400
+    except (ValueError, KeyError, TypeError):
+        recent = False
+    current = audit.get("audit_scope_sha256") == scope_sha
+    complete = (target_count > 0 and audit.get("total_checked") == target_count
+                and audit.get("totals", {}).get("verified_live") == target_count)
+    return not (current and recent and complete)
 
 
 async def scan(browser, candidate: dict, semaphore: asyncio.Semaphore) -> dict:
@@ -197,7 +231,7 @@ async def scan_composer_media(browser) -> dict:
 
 async def execute(limit: int = 0) -> dict:
     from playwright.async_api import async_playwright
-    items, catalog_sha = read_targets()
+    items, catalog_sha, scope_sha = read_audit_inputs()
     if limit:
         items = items[:limit]
     with_limit = asyncio.Semaphore(8)
@@ -215,6 +249,7 @@ async def execute(limit: int = 0) -> dict:
         "schema_version": 1,
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "catalog_release_sha256": catalog_sha,
+        "audit_scope_sha256": scope_sha,
         "site": BASE,
         "scope": "browser_rendered_catalog_routes_current_release",
         "definition": "Browser-rendered presence of catalogued works, venues, stagings and programs; does not certify all seasons or ticket availability. HTTP/network failures are non-conclusive unless a route or content absence is independently observed.",
