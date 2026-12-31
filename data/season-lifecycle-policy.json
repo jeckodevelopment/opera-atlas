@@ -485,6 +485,10 @@
     "padova-castello-festival-rolling": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "ravenna-alighieri-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

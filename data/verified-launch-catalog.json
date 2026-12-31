@@ -1032,7 +1032,7 @@
       "source_url": "https://www.operalombardia.it/calendario/",
       "dates": [
         [
-          "2027-02-12",
+          "2027-02-13",
           null
         ],
         [
@@ -11470,6 +11470,21 @@
         [
           "2026-07-29",
           "21:15"
+        ]
+      ]
+    },
+    {
+      "key": "auto-eb2a68db1e28f3f7",
+      "title": "Le convenienze ed inconvenienze teatrali",
+      "composer": "Gaetano Donizetti",
+      "venue": "Teatro Dante Alighieri",
+      "municipality": "Ravenna",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/",
+      "dates": [
+        [
+          "2026-12-16",
+          "20:00"
         ]
       ]
     }

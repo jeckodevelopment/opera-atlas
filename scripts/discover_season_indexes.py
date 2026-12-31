@@ -733,6 +733,8 @@ def eligible(key:str,url:str)->bool:
         return True
     from opera_atlas import santa_cecilia_opera as santa
     if key == santa.KEY:return santa.eligible_detail(url)
+    from opera_atlas import ravenna_alighieri_rolling as alighieri
+    if key == alighieri.KEY:return alighieri.eligible(url)
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, eligible_detail as new_detail
     if key in NEW:return new_detail(key,url)
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, eligible_detail as local_detail
@@ -1127,6 +1129,8 @@ def extract(key:str,index_url:str,html:str,min_links:int)->list[str]:
     if key == santa.KEY:
         if index_url != santa.INDEX:raise ValueError("unapproved Santa Cecilia index")
         return santa.extract_index(html)[0]
+    from opera_atlas import ravenna_alighieri_rolling as alighieri
+    if key == alighieri.KEY:return alighieri.extract_index(html,index_url)
     from opera_atlas.matera_camu_rolling import SOURCES as NEW, extract_index as new_index
     if key in NEW:return new_index(html,key=key,url=index_url,min_links=min_links)
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL, extract_index as local_index
@@ -1376,7 +1380,9 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
     from opera_atlas.arezzo_luni_rolling import SOURCES as LOCAL
     from opera_atlas.matera_camu_rolling import SOURCES as NEW
     from opera_atlas import santa_cecilia_opera as santa
+    from opera_atlas import ravenna_alighieri_rolling as alighieri
     allowed={
+        alighieri.KEY:(urlsplit(alighieri.INDEX).hostname,urlsplit(alighieri.INDEX).path),
         santa.KEY:(urlsplit(santa.INDEX).hostname,urlsplit(santa.INDEX).path),
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path) for key,info in NEW.items()},
         **{key:(urlsplit(info[0]).hostname,urlsplit(info[0]).path)
@@ -2293,6 +2299,18 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                 continue
             verified.append(target)
         urls = verified
+    from opera_atlas import ravenna_alighieri_rolling as alighieri
+    if item["key"] == alighieri.KEY:
+        from opera_atlas.index_fetch_reuse import independent_pages
+        verified=[]
+        for target,detail in independent_pages(urls,lambda target:fetcher(
+                db,source_id=row["id"],url=target,network_enabled=True),detail_counts):
+            try:
+                alighieri.parse_detail(detail.html,target)
+            except alighieri.NotOpera:
+                continue
+            verified.append(target)
+        urls=verified
     observed_for_recheck.extend((item["key"],target,
         future_health["next_season_url"] if target in future_urls else item["url"],
         target in future_urls) for target in urls)

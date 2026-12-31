@@ -1010,6 +1010,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-0cd168d1b2dcb2014a26",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "source_url": "https://www.teatroalighieri.org/events/pagliacci-2/",
+      "content_sha256": "f5058e57a0ad775f307f0522ff27c8948e90b312a3c8b8cbf1de5144c6fb0dec",
+      "checked_at": "2026-12-31T09:21:02+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-01-15",
+          "starts_at": "2027-01-15T20:00:00+01:00"
+        },
+        {
+          "event_title": "Pagliacci",
+          "composer": "Ruggero Leoncavallo",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-01-17",
+          "starts_at": "2027-01-17T15:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-0cf684aa05e0cc2d89e6",
       "source_key": "fenice-opera-2026-27",
       "source_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/",
@@ -5185,6 +5209,30 @@
           "venue": "Teatro Filarmonico",
           "date": "2027-10-31",
           "starts_at": "2027-10-31T15:30:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-4c084cec7b36bbc5e66c",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "source_url": "https://www.teatroalighieri.org/events/death-in-venice/",
+      "content_sha256": "fbcea8f4d7128bb90bbd97c7bd961ee5261e3c1049c9f3da0d6f8e0183e2b785",
+      "checked_at": "2026-12-31T09:20:54+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Death in Venice",
+          "composer": "Benjamin Britten",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-02-13",
+          "starts_at": "2027-02-13T20:00:00+01:00"
+        },
+        {
+          "event_title": "Death in Venice",
+          "composer": "Benjamin Britten",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-02-14",
+          "starts_at": "2027-02-14T15:30:00+01:00"
         }
       ]
     },
@@ -12127,6 +12175,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-b313b2665f6cff67ac5a",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "source_url": "https://www.teatroalighieri.org/events/la-cenerentola-2/",
+      "content_sha256": "cde111445564e2ebfa140c433fce3d580ed44d1b09f54b67d12b68a5bb825b27",
+      "checked_at": "2026-12-31T09:20:58+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-04-02",
+          "starts_at": "2027-04-02T20:00:00+02:00"
+        },
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2027-04-04",
+          "starts_at": "2027-04-04T15:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-b372b317894fe260b18e",
       "source_key": "parma-opera-2027",
       "source_url": "https://teatroregioparma.it/spettacolo/la-clemenza-di-tito/",
@@ -16387,6 +16459,23 @@
           "date": "2027-09-26",
           "starts_at": "2027-09-26T20:00:00+02:00",
           "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-eb2a68db1e28f3f7d9d6",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/",
+      "content_sha256": "2aa7a6c1ad0024483c8537a5ee69121087193d34fdb3d945b9ae9649613ba992",
+      "checked_at": "2026-12-31T09:20:56+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Le convenienze ed inconvenienze teatrali",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Dante Alighieri",
+          "date": "2026-12-16",
+          "starts_at": "2026-12-16T20:00:00+01:00"
         }
       ]
     },

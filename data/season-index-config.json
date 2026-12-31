@@ -848,6 +848,13 @@
       "official_url": "https://www.castellofestival.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "ravenna-alighieri-rolling-opera",
+      "url": "https://www.teatroalighieri.org/genres/opera/",
+      "official_url": "https://www.teatroalighieri.org/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

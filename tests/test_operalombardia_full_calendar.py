@@ -71,7 +71,7 @@ class OperaLombardiaFullCalendarTests(unittest.TestCase):
             self.assertIn("https://teatrosocialecomo.it/spettacoli/turandot-2/",event["sources"])
             self.assertIn(SOURCE,event["sources"])
         self.assertEqual(events["curated:lombardia-death-venice-ravenna:2027-02-14"]["time_label"],
-                         "Orario da confermare")
+                         "15:30")
         self.assertEqual(self.registry["performances"]["regio-traviata-2027|2027-02-26"]["id"],
                          "oa-r-000001")
         self.assertEqual(self.registry["performances"]["lombardia-italiana-pavia|2026-11-20"]["id"],

@@ -63,6 +63,7 @@ APPROVED_PAGES = {
 # Exact evidence URLs are reviewed manually against the specific showtime.
 # These are facts from the theatre/municipality, NOT crawler permissions.
 TIME_EVIDENCE_URLS = {
+    "lombardia-death-venice-ravenna": {"https://www.teatroalighieri.org/events/death-in-venice/"},
     "historical-2026-sabbioneta-il-barbiere-di-siviglia": {
         "https://sabbionetaoperafestival.it/evento/il-barbiere-di-siviglia-di-g-rossini/",
     },

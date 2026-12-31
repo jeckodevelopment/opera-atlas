@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-31",
   "policy": "Exact official theater or municipality page independently verifies the specific performance time. Original circuit page is retained as date/venue evidence. No automation permission is inferred.",
   "times": {
     "lombardia-ballo-como|2027-01-15": {
@@ -98,6 +98,14 @@
     "lombardia-turandot-cremona|2026-10-04": {
       "time": "16:00",
       "url": "https://www.comune.cremona.it/vivere-comune/eventi/stagione-dellopera-turandot"
+    },
+    "lombardia-death-venice-ravenna|2027-02-13": {
+      "time": "20:00",
+      "url": "https://www.teatroalighieri.org/events/death-in-venice/"
+    },
+    "lombardia-death-venice-ravenna|2027-02-14": {
+      "time": "15:30",
+      "url": "https://www.teatroalighieri.org/events/death-in-venice/"
     }
   }
 }

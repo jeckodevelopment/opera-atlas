@@ -371,6 +371,11 @@
       "source_key": "padova-castello-festival-rolling",
       "scope": "dynamic_category",
       "evidence": "Permanent mixed-festival programme; venue-specific card and credited event detail, with future title and composer tests."
+    },
+    {
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Official opera category, local ticket clock, physical venue and explicit source composer credit independently of the orchestra."
     }
   ]
 }

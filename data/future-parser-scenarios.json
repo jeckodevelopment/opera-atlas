@@ -943,6 +943,16 @@
           "method": "test_detail_independent_credits_venue_and_date"
         }
       ]
+    },
+    {
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_ravenna_alighieri_rolling.py",
+          "method": "test_future_title_and_public_slots"
+        }
+      ]
     }
   ]
 }
