@@ -1140,23 +1140,24 @@
       "wikidata_id": "Q185312"
     },
     "oa-c-000085": {
-      "alt": "Ritratto di Luigi Cherubini, incisione da Ingres",
-      "author": "Louis-Henri Brévière, da Ingres",
-      "commons_file": "Portrait de Cherubini par M. Ingres, G.42049.jpg",
-      "credit": "Louis-Henri Brévière, da Ingres · Musée Carnavalet / Paris Musées · Wikimedia Commons",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Cherubini_par_M._Ingres%2C_G.42049.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Portrait_de_Cherubini_par_M._Ingres%2C_G.42049.jpg",
-      "verified": true,
-      "wikidata_id": "Q20721",
-      "media_kind": "portrait",
-      "identity_evidence": "editorial_source_review",
-      "rights_evidence": "commons_cc0",
+      "alt": "Ritratto di Luigi Cherubini",
+      "author": "Jean-Auguste-Dominique Ingres",
+      "commons_file": "Jean-Auguste-Dominique Ingres - Luigi Cherubini - Google Art Project.jpg",
+      "credit": "Jean-Auguste-Dominique Ingres — Wikimedia Commons — Public Domain",
+      "identity_evidence": "wikidata_p18",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reviewed_on": "2026-12-31",
       "rights_categories": [
-        "Category:CC-Zero"
+        "Category:CC-PD-Mark",
+        "Category:PD-Art (PD-old-100-expired)",
+        "Category:PD-old-100-expired"
       ],
-      "reviewed_on": "2026-12-31"
+      "rights_evidence": "commons_public_domain_mark",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg/960px-Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg",
+      "verified": true,
+      "wikidata_id": "Q20721"
     }
   },
   "schema_version": 1
