@@ -1540,6 +1540,33 @@
       "alt": "Dettaglio del mosaico bizantino di Teodora, Basilica di San Vitale, Ravenna, VI secolo; immagine storica del soggetto, non dell’allestimento del 2026.",
       "credit": "Artista bizantino anonimo · Basilica di San Vitale / Wikimedia Commons, riproduzione fedele in pubblico dominio",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000176": {
+      "work_id": "oa-w-000176",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Schluss-Szene_aus_der_Oper_%22Die_vier_Grobiane%22_von_Ermanno_Wolf-Ferrari%2C_aufgef%C3%BChrt_im_Theater_des_Westens_in_Berlin%2C_1906._2.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Schluss-Szene_aus_der_Oper_%22Die_vier_Grobiane%22_von_Ermanno_Wolf-Ferrari%2C_aufgef%C3%BChrt_im_Theater_des_Westens_in_Berlin%2C_1906._2.jpg",
+      "alt": "Scena finale di Die vier Grobiane (I quatro rusteghi), Theater des Westens, Berlino, 1906; non è l’allestimento modenese.",
+      "credit": "Fotoagentur Albert Zander & Siegmund Labisch, Berliner Leben 1906 / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000177": {
+      "work_id": "oa-w-000177",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Orfeo_ed_Euridice.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Orfeo_ed_Euridice.jpg",
+      "alt": "Illustrazione del frontespizio dell’edizione parigina del 1764 di Orfeo ed Euridice; non è l’allestimento in calendario.",
+      "credit": "Edizione Duchesne, Parigi 1764 / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000178": {
+      "work_id": "oa-w-000178",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi%2C_Milan_1900.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giacomo_Puccini_-_Manon_Lescaut_-_poster_by_Vespasiano_Bignami_-_Ricordi%2C_Milan_1900.jpg",
+      "alt": "Manifesto storico di Manon Lescaut, Ricordi, Milano, 1900; non è l’allestimento in calendario.",
+      "credit": "Vespasiano Bignami, Ricordi / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [

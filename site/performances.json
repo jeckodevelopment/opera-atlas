@@ -182,6 +182,42 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-modena-stiffelio:2026-01-09",
+      "starts_at": "2026-01-09T20:00:00+01:00",
+      "local_date": "2026-01-09",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Stiffelio",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/stiffeliodi-giuseppe-verdi"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-modena-stiffelio:2026-01-11",
+      "starts_at": "2026-01-11T15:30:00+01:00",
+      "local_date": "2026-01-11",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Stiffelio",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/stiffeliodi-giuseppe-verdi"
+      ]
+    },
+    {
       "id": "curated:auto-97eff96f73c9d064:2026-01-13",
       "starts_at": "2026-01-13T20:00:00+01:00",
       "local_date": "2026-01-13",
@@ -236,6 +272,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-pavia-carmen:2026-01-15",
+      "starts_at": "2026-01-15T20:00:00+01:00",
+      "local_date": "2026-01-15",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Fraschini",
+      "municipality": "Pavia",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrofraschini.it/programma/carmen/"
+      ]
+    },
+    {
       "id": "curated:auto-97eff96f73c9d064:2026-01-16",
       "starts_at": "2026-01-16T20:00:00+01:00",
       "local_date": "2026-01-16",
@@ -272,6 +326,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-reggio-stiffelio:2026-01-16",
+      "starts_at": "2026-01-16T20:00:00+01:00",
+      "local_date": "2026-01-16",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Stiffelio",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/stiffelio/"
+      ]
+    },
+    {
       "id": "curated:auto-97eff96f73c9d064:2026-01-17",
       "starts_at": "2026-01-17T18:00:00+01:00",
       "local_date": "2026-01-17",
@@ -287,6 +359,24 @@
       "longitude": null,
       "sources": [
         "https://www.operaroma.it/spettacoli/la-boheme-4/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-pavia-carmen:2026-01-17",
+      "starts_at": "2026-01-17T20:00:00+01:00",
+      "local_date": "2026-01-17",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Fraschini",
+      "municipality": "Pavia",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrofraschini.it/programma/carmen/"
       ]
     },
     {
@@ -323,6 +413,24 @@
       "longitude": null,
       "sources": [
         "https://teatrosocialecomo.it/spettacoli/don-quichotte/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-reggio-stiffelio:2026-01-18",
+      "starts_at": "2026-01-18T15:30:00+01:00",
+      "local_date": "2026-01-18",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Stiffelio",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/stiffelio/"
       ]
     },
     {
@@ -632,6 +740,60 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-cremona-quichotte:2026-01-23",
+      "starts_at": "2026-01-23T20:00:00+01:00",
+      "local_date": "2026-01-23",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Don Quichotte",
+      "composer": "Jules Massenet",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/don-quichotte/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-parma-orfeo:2026-01-23",
+      "starts_at": "2026-01-23T20:00:00+01:00",
+      "local_date": "2026-01-23",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-don:2026-01-23",
+      "starts_at": "2026-01-23T20:00:00+01:00",
+      "local_date": "2026-01-23",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/don-giovanni/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-verona-teatro-filarmonico-don-giovanni:2026-01-23",
       "starts_at": "2026-01-23T20:00:00+01:00",
       "local_date": "2026-01-23",
@@ -776,6 +938,42 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-orfeo:2026-01-25",
+      "starts_at": "2026-01-25T15:30:00+01:00",
+      "local_date": "2026-01-25",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-don:2026-01-25",
+      "starts_at": "2026-01-25T15:30:00+01:00",
+      "local_date": "2026-01-25",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/don-giovanni/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-verona-teatro-filarmonico-don-giovanni:2026-01-25",
       "starts_at": "2026-01-25T15:30:00+01:00",
       "local_date": "2026-01-25",
@@ -827,6 +1025,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/stagione-25-26-simon-boccanegra/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-cremona-quichotte:2026-01-25",
+      "starts_at": "2026-01-25T16:00:00+01:00",
+      "local_date": "2026-01-25",
+      "time_known": true,
+      "time_label": "16:00",
+      "status": "announced",
+      "title": "Don Quichotte",
+      "composer": "Jules Massenet",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/don-quichotte/"
       ]
     },
     {
@@ -1064,6 +1280,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-orfeo:2026-01-29",
+      "starts_at": "2026-01-29T20:00:00+01:00",
+      "local_date": "2026-01-29",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-cagliari-lucrezia-borgia:2026-01-30",
       "starts_at": "2026-01-30T20:00:00+01:00",
       "local_date": "2026-01-30",
@@ -1097,6 +1331,24 @@
       "longitude": null,
       "sources": [
         "https://www.turismo.ra.it/eventi/teatro-opera-danza/stagione-opera-e-danza/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-bergamo-carmen:2026-01-30",
+      "starts_at": "2026-01-30T20:00:00+01:00",
+      "local_date": "2026-01-30",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrodonizetti.it/it/la-stagione-di-operaconcerti-si-chiude-con-carmen-di-bizet-nellallestimento-a-cura-di-operalombardia/"
       ]
     },
     {
@@ -1172,6 +1424,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-orfeo:2026-01-31",
+      "starts_at": "2026-01-31T20:00:00+01:00",
+      "local_date": "2026-01-31",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/orfeo-ed-euridice/"
+      ]
+    },
+    {
       "id": "curated:reviewed-fenice-malibran-2026-piccolo-orso:2026-02-01",
       "starts_at": "2026-02-01T11:00:00+01:00",
       "local_date": "2026-02-01",
@@ -1205,6 +1475,24 @@
       "longitude": null,
       "sources": [
         "https://www.turismo.ra.it/eventi/teatro-opera-danza/stagione-opera-e-danza/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-bergamo-carmen:2026-02-01",
+      "starts_at": "2026-02-01T15:30:00+01:00",
+      "local_date": "2026-02-01",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Donizetti",
+      "municipality": "Bergamo",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrodonizetti.it/it/la-stagione-di-operaconcerti-si-chiude-con-carmen-di-bizet-nellallestimento-a-cura-di-operalombardia/"
       ]
     },
     {
@@ -1280,6 +1568,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-modena-don:2026-02-06",
+      "starts_at": "2026-02-06T20:00:00+01:00",
+      "local_date": "2026-02-06",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/don-giovanni-di-mozart"
+      ]
+    },
+    {
       "id": "curated:reviewed-2026-arezzo-rigoletto:2026-02-06",
       "starts_at": "2026-02-06T20:00:00+01:00",
       "local_date": "2026-02-06",
@@ -1313,6 +1619,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2025-2026/opera/gotterdammerung-febbraio.html"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-modena-don:2026-02-08",
+      "starts_at": "2026-02-08T15:30:00+01:00",
+      "local_date": "2026-02-08",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Don Giovanni",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/don-giovanni-di-mozart"
       ]
     },
     {
@@ -1532,6 +1856,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-norma:2026-02-15",
+      "starts_at": "2026-02-15T20:00:00+01:00",
+      "local_date": "2026-02-15",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/norma/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-milano-teatro-alla-scala-gotterdammerung-febbraio:2026-02-17",
       "starts_at": "2026-02-17T18:00:00+01:00",
       "local_date": "2026-02-17",
@@ -1565,6 +1907,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/stagione-25-26-la-traviata/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-parma-norma:2026-02-17",
+      "starts_at": "2026-02-17T20:00:00+01:00",
+      "local_date": "2026-02-17",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/norma/"
       ]
     },
     {
@@ -1604,6 +1964,60 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-modena-rusteghi:2026-02-20",
+      "starts_at": "2026-02-20T20:00:00+01:00",
+      "local_date": "2026-02-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "I quatro rusteghi",
+      "composer": "Ermanno Wolf-Ferrari",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-parma-norma:2026-02-20",
+      "starts_at": "2026-02-20T20:00:00+01:00",
+      "local_date": "2026-02-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/norma/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-reggio-italiana:2026-02-20",
+      "starts_at": "2026-02-20T20:00:00+01:00",
+      "local_date": "2026-02-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/litaliana-in-algeri/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-torino-macbeth:2026-02-20",
       "starts_at": "2026-02-20T20:00:00+01:00",
       "local_date": "2026-02-20",
@@ -1637,6 +2051,60 @@
       "longitude": null,
       "sources": [
         "https://www.teatromassimo.it/event/dido-and-aeneas-2/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-modena-rusteghi:2026-02-22",
+      "starts_at": "2026-02-22T15:30:00+01:00",
+      "local_date": "2026-02-22",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "I quatro rusteghi",
+      "composer": "Ermanno Wolf-Ferrari",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.orchestrafilarmonicaitaliana.it/en/calendario/i-quatro-rusteghi-e-wolf-ferrari"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-parma-norma:2026-02-22",
+      "starts_at": "2026-02-22T15:30:00+01:00",
+      "local_date": "2026-02-22",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Norma",
+      "composer": "Vincenzo Bellini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/norma/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-reggio-italiana:2026-02-22",
+      "starts_at": "2026-02-22T15:30:00+01:00",
+      "local_date": "2026-02-22",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/litaliana-in-algeri/"
       ]
     },
     {
@@ -1730,6 +2198,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-piacenza-italiana:2026-02-27",
+      "starts_at": "2026-02-27T20:00:00+01:00",
+      "local_date": "2026-02-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/litaliana-in-algeri/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-pisa-verdi-turn-of-the-screw:2026-02-27",
       "starts_at": "2026-02-27T20:30:00+01:00",
       "local_date": "2026-02-27",
@@ -1781,6 +2267,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/macbeth"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-italiana:2026-03-01",
+      "starts_at": "2026-03-01T15:30:00+01:00",
+      "local_date": "2026-03-01",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/litaliana-in-algeri/"
       ]
     },
     {
@@ -1964,6 +2468,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-modena-italiana:2026-03-06",
+      "starts_at": "2026-03-06T20:00:00+01:00",
+      "local_date": "2026-03-06",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrocomunalemodena.it/wp-content/uploads/2025/07/Libretto-generale-Stagione-Opera-2025-2026.pdf"
+      ]
+    },
+    {
       "id": "curated:historical-2026-catania-bellini-la-vedova-allegra:2026-03-06",
       "starts_at": "2026-03-06T20:30:00+01:00",
       "local_date": "2026-03-06",
@@ -2087,6 +2609,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/falstaff-verdi-7-15-marzo/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-modena-italiana:2026-03-08",
+      "starts_at": "2026-03-08T15:30:00+01:00",
+      "local_date": "2026-03-08",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatrocomunalemodena.it/wp-content/uploads/2025/07/Libretto-generale-Stagione-Opera-2025-2026.pdf"
       ]
     },
     {
@@ -2630,6 +3170,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-manon:2026-03-20",
+      "starts_at": "2026-03-20T20:00:00+01:00",
+      "local_date": "2026-03-20",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Manon Lescaut",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-cagliari-norma:2026-03-21",
       "starts_at": "2026-03-21T19:00:00+01:00",
       "local_date": "2026-03-21",
@@ -2645,6 +3203,24 @@
       "longitude": null,
       "sources": [
         "https://www.liricocagliari.it/archivio/it/spettacoli/2026_lirica.html"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-parma-manon:2026-03-22",
+      "starts_at": "2026-03-22T15:30:00+01:00",
+      "local_date": "2026-03-22",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Manon Lescaut",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/manon-lescaut/"
       ]
     },
     {
@@ -2720,6 +3296,60 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-manon:2026-03-26",
+      "starts_at": "2026-03-26T20:00:00+01:00",
+      "local_date": "2026-03-26",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Manon Lescaut",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-cronaca:2026-03-27",
+      "starts_at": "2026-03-27T20:00:00+01:00",
+      "local_date": "2026-03-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Cronaca di un amore. Callas e Pasolini",
+      "composer": "Davide Tramontano",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/cronaca-di-un-amore/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-trento-italiana:2026-03-27",
+      "starts_at": "2026-03-27T20:00:00+01:00",
+      "local_date": "2026-03-27",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Sociale",
+      "municipality": "Trento",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.haydn.it/eventi/litaliana-in-algeri"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-torino-dialoghi-delle-carmelitane:2026-03-27",
       "starts_at": "2026-03-27T20:00:00+01:00",
       "local_date": "2026-03-27",
@@ -2774,6 +3404,42 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-parma-manon:2026-03-28",
+      "starts_at": "2026-03-28T20:00:00+01:00",
+      "local_date": "2026-03-28",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Manon Lescaut",
+      "composer": "Giacomo Puccini",
+      "venue": "Teatro Regio di Parma",
+      "municipality": "Parma",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatroregioparma.it/spettacolo/manon-lescaut/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-cronaca:2026-03-29",
+      "starts_at": "2026-03-29T15:30:00+02:00",
+      "local_date": "2026-03-29",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Cronaca di un amore. Callas e Pasolini",
+      "composer": "Davide Tramontano",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/cronaca-di-un-amore/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-pisa-verdi-elisir-d-amore:2026-03-29",
       "starts_at": "2026-03-29T15:30:00+02:00",
       "local_date": "2026-03-29",
@@ -2807,6 +3473,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/stagione-25-26-ottone-in-villa/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-trento-italiana:2026-03-29",
+      "starts_at": "2026-03-29T16:00:00+02:00",
+      "local_date": "2026-03-29",
+      "time_known": true,
+      "time_label": "16:00",
+      "status": "announced",
+      "title": "L’italiana in Algeri",
+      "composer": "Gioachino Rossini",
+      "venue": "Teatro Sociale",
+      "municipality": "Trento",
+      "region": "Trentino-Alto Adige",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.haydn.it/eventi/litaliana-in-algeri"
       ]
     },
     {
@@ -3008,6 +3692,42 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-modena-carmen:2026-04-10",
+      "starts_at": "2026-04-10T20:00:00+02:00",
+      "local_date": "2026-04-10",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/carmen-di-bizet"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-reggio-orfeo:2026-04-10",
+      "starts_at": "2026-04-10T20:00:00+02:00",
+      "local_date": "2026-04-10",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/orfeo-e-euridice/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-catania-bellini-andrea-chenier:2026-04-10",
       "starts_at": "2026-04-10T20:30:00+02:00",
       "local_date": "2026-04-10",
@@ -3113,6 +3833,42 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/dialoghi-delle-carmelitane"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-modena-carmen:2026-04-12",
+      "starts_at": "2026-04-12T15:30:00+02:00",
+      "local_date": "2026-04-12",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Comunale Pavarotti-Freni",
+      "municipality": "Modena",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.modena.it/vivere-modena/eventi/2026/carmen-di-bizet"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-reggio-orfeo:2026-04-12",
+      "starts_at": "2026-04-12T15:30:00+02:00",
+      "local_date": "2026-04-12",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Orfeo ed Euridice",
+      "composer": "Christoph Willibald Gluck",
+      "venue": "Teatro Valli",
+      "municipality": "Reggio Emilia",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.iteatri.re.it/spettacolo/orfeo-e-euridice/"
       ]
     },
     {
@@ -3314,6 +4070,24 @@
       ]
     },
     {
+      "id": "curated:historical-2026-regional-piacenza-carmen:2026-04-17",
+      "starts_at": "2026-04-17T20:00:00+02:00",
+      "local_date": "2026-04-17",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/carmen/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-catania-bellini-andrea-chenier:2026-04-18",
       "starts_at": "2026-04-18T17:30:00+02:00",
       "local_date": "2026-04-18",
@@ -3383,6 +4157,24 @@
       "longitude": null,
       "sources": [
         "https://www.fondazionepetruzzelli.it/eventi/la-traviata-verdi-18-26-aprile/"
+      ]
+    },
+    {
+      "id": "curated:historical-2026-regional-piacenza-carmen:2026-04-19",
+      "starts_at": "2026-04-19T15:30:00+02:00",
+      "local_date": "2026-04-19",
+      "time_known": true,
+      "time_label": "15:30",
+      "status": "announced",
+      "title": "Carmen",
+      "composer": "Georges Bizet",
+      "venue": "Teatro Municipale",
+      "municipality": "Piacenza",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://teatripiacenza.it/event/carmen/"
       ]
     },
     {
