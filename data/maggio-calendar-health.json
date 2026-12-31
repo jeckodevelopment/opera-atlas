@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T06:26:39+00:00",
+  "checked_at": "2026-12-31T14:53:30+00:00",
   "sources": [
     {
       "url": "https://www.maggiofiorentino.com/calendario/2026/12/opera",
@@ -68,7 +68,7 @@
       "known_recite": 5
     }
   ],
-  "observed_recite": 5,
+  "observed_recite": 0,
   "parsed_recite": 42,
   "production_conflicts": [
     {
@@ -123,6 +123,16 @@
     },
     {
       "official_url": "https://www.maggiofiorentino.com/events/norma-2027",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "status": "review_required",
+      "reason": "conflicting_source_timing"
+    },
+    {
+      "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "status": "review_required",
       "reason": "conflicting_source_timing"
     }
