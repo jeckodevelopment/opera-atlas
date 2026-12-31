@@ -12955,6 +12955,24 @@
       ]
     },
     {
+      "id": "curated:auto-89de3cbd4ef7bcba:2026-12-05",
+      "starts_at": "2026-12-05T20:00:00+01:00",
+      "local_date": "2026-12-05",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "L’Adriano in Siria",
+      "composer": "Luigi Cherubini",
+      "venue": "Teatro Goldoni",
+      "municipality": "Livorno",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/"
+      ]
+    },
+    {
       "id": "curated:lombardia-ballo-pavia:2026-12-05",
       "starts_at": "2026-12-05T20:00:00+01:00",
       "local_date": "2026-12-05",
@@ -13317,6 +13335,24 @@
       ]
     },
     {
+      "id": "curated:auto-f631b0aeb3c79f00:2026-12-12",
+      "starts_at": "2026-12-12T18:00:00+01:00",
+      "local_date": "2026-12-12",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi",
+      "venue": "La Goldonetta",
+      "municipality": "Livorno",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://eventi.visit-livorno.it/evento/calaf/"
+      ]
+    },
+    {
       "id": "curated:auto-64c25b29fd6f86e5:2026-12-12",
       "starts_at": "2026-12-12T19:00:00+01:00",
       "local_date": "2026-12-12",
@@ -13476,6 +13512,24 @@
       "longitude": null,
       "sources": [
         "https://www.provincia.le.it/https-www-provincia-le-it-al-via-la-51-stagione-lirica-della-provincia-di-lecce-lunedi-9-novembre-la-conferenza-stampa-di-presentazione-del-cartellone-2026/"
+      ]
+    },
+    {
+      "id": "curated:auto-f631b0aeb3c79f00:2026-12-13",
+      "starts_at": "2026-12-13T18:00:00+01:00",
+      "local_date": "2026-12-13",
+      "time_known": true,
+      "time_label": "18:00",
+      "status": "announced",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi",
+      "venue": "La Goldonetta",
+      "municipality": "Livorno",
+      "region": "Toscana",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://eventi.visit-livorno.it/evento/calaf/"
       ]
     },
     {

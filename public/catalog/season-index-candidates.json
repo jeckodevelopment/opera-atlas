@@ -3646,6 +3646,14 @@
       "last_seen": "2026-11-22T22:41:37+00:00"
     },
     {
+      "id": "oa-index-89de3cbd4ef7bcbab683",
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "official_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:39:13+00:00",
+      "last_seen": "2026-12-31T09:39:13+00:00"
+    },
+    {
       "id": "oa-index-8a286806af9eac475fe7",
       "source_key": "coccia-novara-rolling-opera",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html",
@@ -6845,6 +6853,14 @@
       "last_seen": "2026-12-20T15:38:19+00:00"
     },
     {
+      "id": "oa-index-f631b0aeb3c79f00f08b",
+      "source_key": "livorno-visit-opera-oggi",
+      "official_url": "https://eventi.visit-livorno.it/evento/calaf/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:40:03.910546+00:00",
+      "last_seen": "2026-12-31T09:40:03.910546+00:00"
+    },
+    {
       "id": "oa-index-f63247cb1b3b0c9550b9",
       "source_key": "camogli-spazio-musica-rolling",
       "official_url": "https://www.teatrosocialecamogli.it/evento/giuseppe-verdi-opera-rigoletto/",
@@ -7138,22 +7154,6 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
       "last_seen": "2026-11-22T11:43:57+00:00"
-    },
-    {
-      "id": "oa-index-89de3cbd4ef7bcbab683",
-      "source_key": "livorno-hortus-harmonicus-rolling",
-      "official_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/",
-      "status": "needs_review",
-      "first_seen": "2026-12-31T09:39:13+00:00",
-      "last_seen": "2026-12-31T09:39:13+00:00"
-    },
-    {
-      "id": "oa-index-f631b0aeb3c79f00f08b",
-      "source_key": "livorno-visit-opera-oggi",
-      "official_url": "https://eventi.visit-livorno.it/evento/calaf/",
-      "status": "needs_review",
-      "first_seen": "2026-12-31T09:40:03.910546+00:00",
-      "last_seen": "2026-12-31T09:40:03.910546+00:00"
     }
   ]
 }

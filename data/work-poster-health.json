@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T09:32:45+00:00",
-  "network_enabled": true,
+  "checked_at": "2026-12-31T09:48:10+00:00",
+  "network_enabled": false,
   "last_network_run_at": "2026-12-31T09:32:45+00:00",
   "last_network_checked_pages": 0,
-  "total_works": 170,
-  "covered_works": 168,
+  "total_works": 172,
+  "covered_works": 169,
   "images_by_kind": {
-    "archival_work_image": 125,
+    "archival_work_image": 126,
     "official_civic_production_image": 3,
     "official_coproduction_poster": 3,
     "official_original_work_artwork": 20,
@@ -27,16 +27,25 @@
       "candidate_urls": [],
       "attempts": [],
       "status": "review_required"
+    },
+    {
+      "work_id": "oa-w-000172",
+      "candidate_urls": [
+        "https://eventi.visit-livorno.it/evento/calaf/"
+      ],
+      "attempts": [],
+      "status": "pending_source_review"
     }
   ],
   "checked_pages": 0,
   "official_images": 15,
-  "archival_images": 125,
+  "archival_images": 126,
   "editorial_fallbacks": 0,
-  "missing_images": 2,
+  "missing_images": 3,
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164"
+    "oa-w-000164",
+    "oa-w-000172"
   ],
   "missing_works": [
     {
@@ -48,6 +57,11 @@
       "work_id": "oa-w-000164",
       "title": "La serva ladrona",
       "composer": "Alessandro Meacci"
+    },
+    {
+      "work_id": "oa-w-000172",
+      "title": "Calaf",
+      "composer": "Leonardo Falaschi"
     }
   ],
   "outcomes": []

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T09:29:09+00:00",
+  "checked_at": "2026-12-31T09:48:10+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -1473,6 +1473,13 @@
       "official_url": "https://www.teatrosancarlo.it/spettacoli/otto-mesi-in-due-ore/"
     },
     {
+      "candidate_id": "oa-index-89de3cbd4ef7bcbab683",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000171",
+      "source_key": "livorno-hortus-harmonicus-rolling",
+      "official_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/"
+    },
+    {
       "candidate_id": "oa-index-8a286806af9eac475fe7",
       "status": "already_catalogued",
       "work_id": "oa-w-000045",
@@ -2696,6 +2703,13 @@
       "work_id": "oa-w-000111",
       "source_key": "napoli-san-carlo-rolling-opera",
       "official_url": "https://www.teatrosancarlo.it/spettacoli/la-damnation-de-faust/"
+    },
+    {
+      "candidate_id": "oa-index-f631b0aeb3c79f00f08b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000172",
+      "source_key": "livorno-visit-opera-oggi",
+      "official_url": "https://eventi.visit-livorno.it/evento/calaf/"
     },
     {
       "candidate_id": "oa-index-f7e2bc909527aff17c03",

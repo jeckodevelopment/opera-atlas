@@ -1504,10 +1504,20 @@
       "alt": "Olga Haselbeck e Oszkár Kálmán nella prima rappresentazione di Il castello del principe Barbablù, Budapest 1918.",
       "credit": "Fotografia storica della prima rappresentazione / Wikimedia Commons",
       "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "oa-w-000171": {
+      "work_id": "oa-w-000171",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Luigi_Cherubini_-_Adriano_in_Siria_-_titlepage_of_the_libretto_-_Livorno_1782.png?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Luigi_Cherubini_-_Adriano_in_Siria_-_titlepage_of_the_libretto_-_Livorno_1782.png",
+      "alt": "Frontespizio del libretto livornese dell’Adriano in Siria, 1782",
+      "credit": "Pietro Metastasio, Luigi Cherubini · Museo internazionale e biblioteca della musica di Bologna / Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "missing_work_ids": [
     "oa-w-000162",
-    "oa-w-000164"
+    "oa-w-000164",
+    "oa-w-000172"
   ]
 }
