@@ -72,7 +72,11 @@ class VenueMonthMatrixTests(unittest.TestCase):
         self.assertFalse(any(x["venue"]=="Arena di Verona" for x in acquired))
         bologna=next(x for x in priorities if x["venue"]=="Teatro Comunale di Bologna")
         self.assertGreater(bologna["historical_source_seed_count"],0)
-        self.assertEqual(5,bologna["published_2026_showtimes"])
+        # The five original Napoli milionaria recite remain published; a
+        # historical reconciliation can legitimately increase this annual count.
+        self.assertGreaterEqual(bologna["published_2026_showtimes"],5)
+        self.assertEqual(bologna["published_2026_showtimes"],sum(
+            row["published_showtimes"] for row in r["rows"] if row["venue_id"]==bologna["venue_id"]))
         self.assertFalse(bologna["missing_recite_certified"])
         self.assertNotIn(bologna,zero)
 

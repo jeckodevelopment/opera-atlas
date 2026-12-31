@@ -1,4 +1,4 @@
-"""Frozen first-half 2026 archival reconciliations; no live catalogue size assumptions."""
+"""Frozen 2026 archival reconciliations; no live catalogue size assumptions."""
 import copy
 import json
 import unittest
@@ -43,7 +43,7 @@ class RegionalHistoricalArchiveTests(unittest.TestCase):
             build(facts)
 
     def test_new_work_cards_and_archival_art(self):
-        new={"I quatro rusteghi","Orfeo ed Euridice","Manon Lescaut"}
+        new={"I quatro rusteghi","Orfeo ed Euridice","Manon Lescaut","Idomeneo","Roberto Devereux","Il campiello","Olympia"}
         graph=assemble(self.facts,self.registry)
         works={x["title"]:x for x in graph["works"] if x["title"] in new}
         self.assertEqual(set(works),new)
@@ -57,6 +57,14 @@ class RegionalHistoricalArchiveTests(unittest.TestCase):
             self.assertGreater(len(cards[wid]["synopsis"]),35)
             self.assertTrue(exact(posters[wid], pins[wid], wid))
             self.assertTrue(acquire(pins[wid], None))
+
+    def test_physical_bologna_venue_preserved(self):
+        rows=[p for p in self.facts["productions"] if p["source_url"] in self.approved and p["municipality"]=="Bologna"]
+        self.assertTrue(rows)
+        self.assertTrue(all(p["source_venue"]=="Comunale Nouveau (sede temporanea)" for p in rows))
+        facts=copy.deepcopy(self.facts)
+        next(p for p in facts["productions"] if p["source_url"]==rows[0]["source_url"])["source_venue"]="Other venue"
+        with self.assertRaises(ValueError):build(facts)
 
     def test_school_and_access_rehearsals_not_reintroduced(self):
         dates={(r["city"],r["canonical_title"],d[0]) for r in self.approved.values() for d in r["dates"]}

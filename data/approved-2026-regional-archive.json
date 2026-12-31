@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2026,
-  "scope": "One-off audited January–June 2026 archival opera performances; exact official production sources with corroboration, no rolling repertoire allowlist.",
+  "scope": "One-off audited 2026 archival opera performances; exact official production sources with corroboration, no rolling repertoire allowlist.",
   "records": [
     {
       "source_url": "https://www.teatrofraschini.it/programma/carmen/",
@@ -477,6 +477,543 @@
       "source_sha256": "74f9dc9ba986b655948fe2e7ec82385054142773202db8a715208eab3a5e7562",
       "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17274-parma-manon-lescaut-22-03-2026",
       "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-trovatore/",
+      "official_source_title": "Il trovatore",
+      "canonical_title": "Il trovatore",
+      "composer": "Giuseppe Verdi",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-01-15",
+          "20:00"
+        ],
+        [
+          "2026-01-17",
+          "15:00"
+        ],
+        [
+          "2026-01-18",
+          "15:00"
+        ],
+        [
+          "2026-01-20",
+          "20:00"
+        ],
+        [
+          "2026-01-22",
+          "17:00"
+        ],
+        [
+          "2026-01-23",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "c008166532ad56e4f09fdb1376165aca2c26d57daaeeeef8ad9b208759d9e9d2",
+      "corroborating_url": "https://www.operalibera.net/wp/2026/01/18/il-trovatore-teatro-carlo-felice-genova/",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tristan-und-isolde/",
+      "official_source_title": "Tristan und Isolde",
+      "canonical_title": "Tristan und Isolde",
+      "composer": "Richard Wagner",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-02-13",
+          "18:30"
+        ],
+        [
+          "2026-02-15",
+          "15:00"
+        ],
+        [
+          "2026-02-20",
+          "18:30"
+        ],
+        [
+          "2026-02-22",
+          "15:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "1c3827c37b93ee4d17242eeb1f0b2445c4d143e714b8da8b0ed5d7ae8277744c",
+      "corroborating_url": "https://www.operalibera.net/wp/2026/02/15/tristan-und-isolde-teatro-carlo-felice-genova/",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/il-campiello/",
+      "official_source_title": "Il campiello",
+      "canonical_title": "Il campiello",
+      "composer": "Ermanno Wolf-Ferrari",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-03-13",
+          "20:00"
+        ],
+        [
+          "2026-03-15",
+          "15:00"
+        ],
+        [
+          "2026-03-18",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "df10f733049b0453989c60d12f575822d69a76f8e29830a9b42001b83bdc692c",
+      "corroborating_url": "https://genova.repubblica.it/cronaca/2026/03/14/news/opera_bentornato_campiello_equilibrio_e_leggerezza_nella_venezia_che_cambia-425221250/amp/",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/tosca-26/",
+      "official_source_title": "Tosca",
+      "canonical_title": "Tosca",
+      "composer": "Giacomo Puccini",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-04-10",
+          "20:00"
+        ],
+        [
+          "2026-04-11",
+          "20:00"
+        ],
+        [
+          "2026-04-12",
+          "15:00"
+        ],
+        [
+          "2026-04-17",
+          "20:00"
+        ],
+        [
+          "2026-04-18",
+          "17:00"
+        ],
+        [
+          "2026-04-19",
+          "15:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "7afee7def698acbba34c4fe890d7eb2da512abe7ee2fe3a95d22b3ccff55bad0",
+      "corroborating_url": "https://www.connessiallopera.it/recensioni/2026/genova-teatro-carlo-felice-tosca-3/",
+      "supplementary_official_urls": [
+        "https://www.visitgenoa.it/en/node/25545"
+      ],
+      "scope_review_note": "Tosca sostituisce Il nome della rosa, annullato."
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/macbeth/",
+      "official_source_title": "Macbeth",
+      "canonical_title": "Macbeth",
+      "composer": "Giuseppe Verdi",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-05-15",
+          "20:00"
+        ],
+        [
+          "2026-05-16",
+          "15:00"
+        ],
+        [
+          "2026-05-17",
+          "15:00"
+        ],
+        [
+          "2026-05-22",
+          "20:00"
+        ],
+        [
+          "2026-05-23",
+          "20:00"
+        ],
+        [
+          "2026-05-24",
+          "15:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "cbda6b3b7bd52a2d88444d33c84cb25a6540d00969af47b54df5b7c52de3ed10",
+      "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17438-genova-macbeth-24-05-2026",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://operacarlofelicegenova.it/spettacolo/la-boheme-26/",
+      "official_source_title": "La bohème",
+      "canonical_title": "La bohème",
+      "composer": "Giacomo Puccini",
+      "city": "Genova",
+      "venue": "Teatro Carlo Felice",
+      "dates": [
+        [
+          "2026-06-16",
+          "20:00"
+        ],
+        [
+          "2026-06-17",
+          "20:00"
+        ],
+        [
+          "2026-06-18",
+          "17:00"
+        ],
+        [
+          "2026-06-19",
+          "20:00"
+        ],
+        [
+          "2026-06-20",
+          "15:00"
+        ],
+        [
+          "2026-06-21",
+          "15:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "8c387f4efeb6fdc97e02f65a9e4bcc89948f75065d195f79cf4d15f9dcd4deb3",
+      "corroborating_url": "https://www.giornaledellamusica.it/recensioni/boheme-chiude-la-stagione-lirica-del-carlo-felice",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/",
+      "official_source_title": "Idomeneo",
+      "canonical_title": "Idomeneo",
+      "composer": "Wolfgang Amadeus Mozart",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "dates": [
+        [
+          "2026-01-24",
+          "18:00"
+        ],
+        [
+          "2026-01-27",
+          "20:00"
+        ],
+        [
+          "2026-01-29",
+          "18:00"
+        ],
+        [
+          "2026-02-01",
+          "16:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "d434ff22f7d804fe8411e8cac0bf6dde87f622c392a62bcdd8472a011096fcb6",
+      "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17126-bologna-idomeneo-re-di-creta-24-01-2026",
+      "supplementary_official_urls": [],
+      "source_venue": "Comunale Nouveau (sede temporanea)"
+    },
+    {
+      "source_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "dates": [
+        [
+          "2026-02-21",
+          "20:00"
+        ],
+        [
+          "2026-02-22",
+          "16:00"
+        ],
+        [
+          "2026-02-24",
+          "20:00"
+        ],
+        [
+          "2026-02-25",
+          "18:00"
+        ],
+        [
+          "2026-02-28",
+          "18:00"
+        ],
+        [
+          "2026-03-01",
+          "16:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "fb23a7ab69266b7c5e17a06f2dfb2663489c185409a0aa6da99da52200bfeef1",
+      "corroborating_url": "https://www.ansa.it/emiliaromagna/notizie/2026/02/22/la-traviata-a-bologna-applausi-convinti-alla-parte-musicale-tiepidi-a-quella-visiva_c8ee59d4-84c8-491c-abd6-a7ba927ead75.html",
+      "supplementary_official_urls": [],
+      "source_venue": "Comunale Nouveau (sede temporanea)"
+    },
+    {
+      "source_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/",
+      "official_source_title": "Rapsodia satanica / Cavalleria rusticana",
+      "canonical_title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "dates": [
+        [
+          "2026-03-21",
+          "20:00"
+        ],
+        [
+          "2026-03-22",
+          "16:00"
+        ],
+        [
+          "2026-03-25",
+          "20:00"
+        ],
+        [
+          "2026-03-26",
+          "18:00"
+        ],
+        [
+          "2026-03-28",
+          "18:00"
+        ],
+        [
+          "2026-03-29",
+          "16:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "277cd9f2e900f0c8a09ba1d9c3a8e7d64af72e0c8c5bbbc366d17724de4f70b0",
+      "corroborating_url": "https://www.apemusicale.it/joomla/it/recensioni/87-opera/opera-2026/17269-bologna-rapsodia-satanica-cavalleria-rusticana-21-03-2026",
+      "supplementary_official_urls": [],
+      "source_venue": "Comunale Nouveau (sede temporanea)",
+      "scope_review_note": "Rapsodia satanica è un film con musica dal vivo: censita esclusivamente l’opera Cavalleria rusticana, un solo evento per data."
+    },
+    {
+      "source_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/",
+      "official_source_title": "Roberto Devereux",
+      "canonical_title": "Roberto Devereux",
+      "composer": "Gaetano Donizetti",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "dates": [
+        [
+          "2026-04-17",
+          "20:00"
+        ],
+        [
+          "2026-04-18",
+          "18:00"
+        ],
+        [
+          "2026-04-19",
+          "16:00"
+        ],
+        [
+          "2026-04-21",
+          "18:00"
+        ],
+        [
+          "2026-04-22",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "d754bdd9a5a2aa477ca7a40269c637b9f612fb200af05e9077055a07659083df",
+      "corroborating_url": "https://www.giornaledellamusica.it/recensioni/roberto-devereux-torna-a-bologna",
+      "supplementary_official_urls": [],
+      "source_venue": "Comunale Nouveau (sede temporanea)"
+    },
+    {
+      "source_url": "https://www.tcbo.it/evento/opera/olympia-2026/",
+      "official_source_title": "Olympia",
+      "canonical_title": "Olympia",
+      "composer": "Nicola Campogrande",
+      "city": "Bologna",
+      "venue": "Teatro Comunale di Bologna",
+      "dates": [
+        [
+          "2026-05-15",
+          "20:00"
+        ],
+        [
+          "2026-05-17",
+          "16:00"
+        ],
+        [
+          "2026-05-19",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "7452f9535f4ca811c62258dd99c118a24e3fd35d4274521c60c42137dfe094a9",
+      "corroborating_url": "https://www.operalibera.net/wp/2026/05/17/olympia-comunale-nouveau-bologna/",
+      "supplementary_official_urls": [],
+      "source_venue": "Comunale Nouveau (sede temporanea)"
+    },
+    {
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/cenerentola-rossini-dramma-giocoso/",
+      "official_source_title": "La Cenerentola",
+      "canonical_title": "La Cenerentola",
+      "composer": "Gioachino Rossini",
+      "city": "Ferrara",
+      "venue": "Teatro Comunale Claudio Abbado",
+      "dates": [
+        [
+          "2026-01-09",
+          "20:00"
+        ],
+        [
+          "2026-01-11",
+          "16:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "1ac48dbe3991cf3abf03ce676c8f4bcc94e0f91b4f4e7f4b3aa8ee2cbd655c0a",
+      "corroborating_url": "https://www.teatro.it/recensioni/cenerentola/una-cenerentola-giovane-e-convincente-rossini-tra-talento-emergente-e-misura-stilistica",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://www.teatrocomunaleferrara.it/spettacolo/la-traviata-giuseppe-verdi/",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Ferrara",
+      "venue": "Teatro Comunale Claudio Abbado",
+      "dates": [
+        [
+          "2026-04-11",
+          "20:00"
+        ],
+        [
+          "2026-04-12",
+          "16:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "715ba7c120c84a8806315f70907816d8d0ce323092fd14a86e37d1a352925eb9",
+      "corroborating_url": "https://www.teatro.it/recensioni/la-traviata/la-traviata-a-ferrara-visione-registica-musica-solida-e-interpretazioni-altalenanti",
+      "supplementary_official_urls": [
+        "https://www.orchestradiferrara.it/eventi"
+      ]
+    },
+    {
+      "source_url": "https://www.comune.rimini.it/novita/notizie/centanni-dopo-lultima-rappresentazione-aida-torna-al-teatro-amintore-galli",
+      "official_source_title": "Aida",
+      "canonical_title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "city": "Rimini",
+      "venue": "Teatro Amintore Galli",
+      "dates": [
+        [
+          "2026-01-01",
+          "17:30"
+        ],
+        [
+          "2026-01-03",
+          "20:30"
+        ],
+        [
+          "2026-01-04",
+          "17:30"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "14dc0e266a321d8ce894d48ddd6d2fce88d809a4f1c6e3e562828671f7f8dacd",
+      "corroborating_url": "https://www.musiculturaonline.it/ottima-aida-al-teatro-galli-di-rimini/",
+      "supplementary_official_urls": [
+        "https://corogallirimini.it/eventi/aida-teatro-a.galli--1-3-4-gennaio-2026"
+      ]
+    },
+    {
+      "source_url": "https://www.comune.rimini.it/novita/notizie/ambizione-potere-e-lineluttabilita-del-destino-nel-macbeth-di-giuseppe-verdi-che",
+      "official_source_title": "Macbeth",
+      "canonical_title": "Macbeth",
+      "composer": "Giuseppe Verdi",
+      "city": "Rimini",
+      "venue": "Teatro Amintore Galli",
+      "dates": [
+        [
+          "2026-02-06",
+          "20:00"
+        ],
+        [
+          "2026-02-08",
+          "15:30"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "f8ee89b31f9a46aad86700ee5c47f7da87fdd6086e75862ca6858431e2864f9b",
+      "corroborating_url": "https://www.ilponte.com/la-tragedia-di-macbeth/",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://www.comune.rimini.it/novita/notizie/stagione-lirica-2026-al-teatro-galli-la-grande-tradizione-operistica-italiana",
+      "official_source_title": "Madama Butterfly",
+      "canonical_title": "Madama Butterfly",
+      "composer": "Giacomo Puccini",
+      "city": "Rimini",
+      "venue": "Teatro Amintore Galli",
+      "dates": [
+        [
+          "2026-04-30",
+          "20:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "436654fe09a9eb4b33d132ddce38cbd3dc6e3b4f4829d38f5d99956c8061362c",
+      "corroborating_url": "https://www.ilponte.com/una-butterfly-ridimensionata/",
+      "supplementary_official_urls": []
+    },
+    {
+      "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica",
+      "official_source_title": "La traviata",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Rimini",
+      "venue": "Teatro Amintore Galli",
+      "dates": [
+        [
+          "2026-10-23",
+          "20:00"
+        ],
+        [
+          "2026-10-25",
+          "15:30"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "a63cf104398ecf0c9c7a7de10aa04dee72fca067e78d7614991fea1708041d61",
+      "corroborating_url": "https://teatrogalli.it/news/hai-perso-traviata-questo-weekend-recuperala-youtube",
+      "supplementary_official_urls": [],
+      "scope_review_note": "Il teatro conferma dopo lo spettacolo entrambe le rappresentazioni del 23 e 25 ottobre."
     }
   ]
 }

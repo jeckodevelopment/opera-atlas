@@ -71,7 +71,10 @@ class CachedKnownPublicationTests(unittest.TestCase):
         self.assertGreaterEqual(len(genova),4,report)
         self.assertGreaterEqual(sum(len(p["dates"]) for p in genova),24,report)
         self.assertTrue(all(p["venue"]=="Teatro Carlo Felice" for p in genova))
-        self.assertTrue(all(p["source_url"] in approved for p in genova))
+        # Exact archived historical productions are authorized separately from
+        # the automatic rolling index URLs; both must retain verified provenance.
+        from scripts.build_verified_catalog import approved_regional_archive
+        self.assertTrue(all(p["source_url"] in set(approved) | set(approved_regional_archive()) for p in genova))
         public=assemble(result,ids,approved_extra=set(approved))
         self.assertTrue(public["performances"])
         again,again_ids,again_urls,again_times,second=prepare(
