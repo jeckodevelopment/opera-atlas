@@ -2,7 +2,7 @@
   "catalog_reviewed_on": "2026-12-31",
   "diagnostics": {
     "composer_media_coverage": {
-      "default_image": 67,
+      "default_image": 68,
       "editorial_image": 10,
       "missing": [
         "oa-c-000008",
@@ -14,11 +14,10 @@
         "oa-c-000081",
         "oa-c-000082",
         "oa-c-000083",
-        "oa-c-000085",
         "oa-c-000086"
       ],
       "total": 86,
-      "with_image": 75
+      "with_image": 76
     },
     "unresolved_composer_works": [
       {
@@ -1783,7 +1782,16 @@
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-c-000085",
-      "image": null,
+      "image": {
+        "alt": "Ritratto di Luigi Cherubini",
+        "author": "Jean-Auguste-Dominique Ingres",
+        "credit": "Jean-Auguste-Dominique Ingres — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg/960px-Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg"
+      },
       "subtitle": null,
       "title": "Luigi Cherubini",
       "type": "composer",
@@ -5447,6 +5455,41 @@
       "title": "Il castello del Principe Barbablù",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/il-castello-del-principe-barbablu/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000085"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000171",
+      "image": {
+        "alt": "Ritratto di Luigi Cherubini",
+        "author": "Jean-Auguste-Dominique Ingres",
+        "credit": "Jean-Auguste-Dominique Ingres — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg/960px-Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg"
+      },
+      "subtitle": "Luigi Cherubini",
+      "title": "L’Adriano in Siria",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/adriano-in-siria/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000086"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000172",
+      "image": null,
+      "subtitle": "Leonardo Falaschi",
+      "title": "Calaf",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/calaf/"
     },
     {
       "aliases": [],
@@ -13236,6 +13279,40 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000085"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000468",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Goldoni",
+      "title": "L’Adriano in Siria",
+      "type": "production",
+      "url": "https://opera.plus/atlas/livorno/teatro-goldoni/adriano-in-siria/",
+      "work_ids": [
+        "oa-w-000171"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000086"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000469",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "La Goldonetta",
+      "title": "Calaf",
+      "type": "production",
+      "url": "https://opera.plus/atlas/livorno/la-goldonetta/calaf/",
+      "work_ids": [
+        "oa-w-000172"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14371,6 +14448,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000107",
+      "image": null,
+      "subtitle": "Livorno",
+      "title": "La Goldonetta",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/livorno/la-goldonetta/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14402,5 +14490,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "35e9493f0766bd556bdd6ac2405aedb5e398d3d8"
+  "source_revision": "61b456999990ab50284b292d77392a89aec30c5a"
 }
