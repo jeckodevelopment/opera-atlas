@@ -1014,6 +1014,33 @@
       "corroborating_url": "https://teatrogalli.it/news/hai-perso-traviata-questo-weekend-recuperala-youtube",
       "supplementary_official_urls": [],
       "scope_review_note": "Il teatro conferma dopo lo spettacolo entrambe le rappresentazioni del 23 e 25 ottobre."
+    },
+    {
+      "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/",
+      "official_source_title": "LA TRAVIATA",
+      "canonical_title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "city": "Aosta",
+      "venue": "Teatro Splendor",
+      "dates": [
+        [
+          "2026-11-28",
+          "20:30"
+        ],
+        [
+          "2026-11-29",
+          "15:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2026-12-31",
+      "source_sha256": "9cdf29204ce5c13aa6d056eef8292e643670141d31823b73cdb6eeeaac1a5d08",
+      "corroborating_url": "https://www.rainews.it/amp/tgr/vda/video/2026/11/la-traviata-di-verdi-incanta-lo-splendor-76a89b5a-9bff-4026-b24d-bfa4ba4d9b1d.html",
+      "supplementary_official_urls": [
+        "https://saisonculturellevda.it/spettacoli/musica/il-barbiere-di-siviglia-copia/",
+        "https://internationalmusic.it/progetti/la-traviata/"
+      ],
+      "scope_review_note": "Due pagine della stessa produzione, con crediti artistici e produzione coincidenti, confermate dal produttore e dal servizio RAI successivo."
     }
   ]
 }

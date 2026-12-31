@@ -166,6 +166,11 @@ def known_arena_edition_work(slug:str,registry:dict)->dict|None:
     return matches[0] if len(matches)==1 else None
 
 def parse_known_opera_detail(source_key:str,url:str,html:str,registry:dict)->list[dict]:
+    if source_key=="aosta-splendor-rolling-opera":
+        from opera_atlas.aosta_splendor_rolling import parse_detail
+        title,composer,venue,dates=parse_detail(html,url)
+        return [{"event_title":title,"composer":composer,"venue":venue,
+                 "date":day,"starts_at":official_local_time(day,clock)} for day,clock in dates]
     if source_key=="rimini-galli-rolling-opera":
         from opera_atlas.rimini_galli_rolling import parse_detail
         title,composer,venue,dates=parse_detail(html,url)
@@ -1993,7 +1998,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 ]
                 from opera_atlas.matera_camu_rolling import SOURCES as new_sources
                 from opera_atlas.arezzo_luni_rolling import SOURCES as local_sources
-                if item["source_key"] in local_sources or item["source_key"] in new_sources or item["source_key"] in ("rimini-galli-rolling-opera","ravenna-alighieri-rolling-opera","livorno-hortus-harmonicus-rolling","livorno-visit-opera-oggi","ravenna-festival-rolling-opera","bellini-international-context-rolling","monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
+                if item["source_key"] in local_sources or item["source_key"] in new_sources or item["source_key"] in ("aosta-splendor-rolling-opera","rimini-galli-rolling-opera","ravenna-alighieri-rolling-opera","livorno-hortus-harmonicus-rolling","livorno-visit-opera-oggi","ravenna-festival-rolling-opera","bellini-international-context-rolling","monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
                     parsers=[("official_venue_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"].startswith(("ferrara-","goldoni-livorno-","jesi-","ancona-")) or item["source_key"] in ("opera-roma-season-2026-27","verdi-trieste-season-2026-27","lirico-cagliari-opera-2027","bellini-catania-opera-2026-27","modena-opera-2026-27","modena-teatro-opera-2026-27","giglio-lucca-opera-2026-27","piacenza-opera-2026-27","reggio-valli-opera-2026-27","fenice-opera-2026-27","scala-season-2026-27","arena-festival-2027","parma-opera-2027","massimo-season-2026-27","carlo-felice-season-2026-27","donizetti-opera-2026","donizetti-opera-2027","bologna-comunale-opera-2026","bologna-comunale-opera-2027","petruzzelli-opera-2026","petruzzelli-opera-2027","pisa-verdi-opera-2026-27","filarmonico-verona-opera-2027","filarmonico-verona-rolling-opera","salerno-verdi-opera-2026","salerno-verdi-rolling-opera","macerata-festival-2027","macerata-festival-rolling","coccia-novara-opera-2027","coccia-novara-rolling-opera","ravenna-alighieri-cherubini-2027","ravenna-cherubini-rolling-opera","goldoni-livorno-rolling-lirica","sassari-de-carolis-rolling-opera","savona-giocosa-rolling-opera","haydn-rolling-opera","trapani-luglio-musicale-2026","cosenza-rendano-rolling-opera","cosenza-inprimafila-rolling-opera","martina-valle-itria-2026","mantova-sociale-rolling-opera","vicenza-olimpico-rolling-opera","taormina-arte-rolling-opera","taormina-opera-festival-rolling","taormina-fondazione-rolling-opera","pesaro-rof-2026","napoli-san-carlo-rolling-opera","lecce-apollo-pinocchio-2026","lecce-politeama-opera-2026"):
@@ -2262,6 +2267,10 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                                 image=extract_official_poster(
                                     secondary.html,dedicated,title,
                                     verified_event_page=True)
+                aosta_signature=None
+                if item["source_key"]=="aosta-splendor-rolling-opera":
+                    from opera_atlas.aosta_splendor_rolling import production_signature
+                    aosta_signature=production_signature(page.html,item["official_url"])
                 replica_group=None
                 if item["source_key"]=="haydn-rolling-opera":
                     from opera_atlas.haydn_rolling_opera import replica_group_url
@@ -2271,6 +2280,7 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                     "source_url":item["official_url"],"content_sha256":page.sha256,
                     "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     "status":"needs_editorial_review","event_facts":facts,
+                    **({"aosta_production_signature":aosta_signature} if aosta_signature else {}),
                     **({"replica_group_url":replica_group} if replica_group else {}),
                     **({"poster_evidence":image} if image else {}),
                 }

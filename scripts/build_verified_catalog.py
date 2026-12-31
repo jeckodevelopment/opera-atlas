@@ -1692,9 +1692,12 @@ def build(manifest: dict, evidence: dict | None = None, *, approved_extra: set[s
             ticket_url=production.get("ticket_source_urls",{}).get(local_day,url)
             if ticket_url!=url:
                 from opera_atlas.haydn_rolling_opera import eligible_detail
-                if (not eligible_detail(ticket_url) or not eligible_detail(url)
-                    or ticket_url not in permitted):
-                    raise ValueError("unapproved Haydn replica ticket URL")
+                from opera_atlas.aosta_splendor_rolling import eligible as aosta_detail
+                valid_haydn = eligible_detail(ticket_url) and eligible_detail(url)
+                valid_aosta = (production["municipality"]=="Aosta" and production["venue"]=="Teatro Splendor"
+                               and aosta_detail(ticket_url) and aosta_detail(url))
+                if (not (valid_haydn or valid_aosta) or ticket_url not in permitted):
+                    raise ValueError("unapproved replica ticket URL")
             source_links=([ticket_url,url] if ticket_url!=url else [url])+([evidence_entry["url"]] if evidence_entry else [])
             location=production.get("performance_locations",{}).get(local_day)
             if location and location["source_url"] not in source_links:

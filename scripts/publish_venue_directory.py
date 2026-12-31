@@ -124,7 +124,15 @@ def build(source:dict, registry:dict)->dict:
                     venue.get("photo_credit") and venue.get("photo_license")=="CC BY 4.0"):
                 raise ValueError("unverified external theatre photograph: "+venue["id"])
         elif venue.get("photo_file"):
-            if not isinstance(venue.get("photo_source_url"),str) or not venue["photo_source_url"].startswith("https://commons.wikimedia.org/wiki/File:"):
+            from scripts.reviewed_venue_media import manifest
+            reviewed_photo=manifest().get(venue["id"],{})
+            reviewed_local=(reviewed_photo.get("photo_file")==venue["photo_file"]
+                and reviewed_photo.get("source_url")==venue.get("photo_source_url")
+                and reviewed_photo.get("credit")==venue.get("photo_credit")
+                and bool(reviewed_photo.get("license"))
+                and str(venue.get("photo_license","")).startswith(reviewed_photo["license"])
+                and str(venue.get("photo_source_url","")).startswith("https://"))
+            if not reviewed_local and (not isinstance(venue.get("photo_source_url"),str) or not venue["photo_source_url"].startswith("https://commons.wikimedia.org/wiki/File:")):
                 raise ValueError("theatre photo needs provenance: "+venue["id"])
         elif venue.get("status")!="sede_storica_cessata" and venue.get("photo_status")!="review_pending":
             raise ValueError("theatre photo missing: "+venue["id"])

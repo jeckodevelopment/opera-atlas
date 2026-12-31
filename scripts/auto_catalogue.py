@@ -64,6 +64,7 @@ VENUE_BY_SOURCE={
     "trapani-luglio-musicale-2026":("Trapani","Teatro Giuseppe Di Stefano"),
     "haydn-rolling-opera":("Bolzano","Teatro Comunale di Bolzano"),
     "asti-alfieri-rolling-opera":("Asti","Teatro Alfieri"),
+    "aosta-splendor-rolling-opera":("Aosta","Teatro Splendor"),
     "rimini-galli-rolling-opera":("Rimini","Teatro Amintore Galli"),
     "savona-giocosa-rolling-opera":("Savona","Teatro Chiabrera"),
     "sassari-de-carolis-rolling-opera":("Sassari","Teatro Comunale di Sassari"),
@@ -489,7 +490,7 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
 def ensure_venue(registry:dict,city:str,venue:str,existing:dict|None):
     """Allocate an immutable venue ID only together with a verified staging."""
     if existing is not None:return existing
-    region={"Rimini":"Emilia-Romagna","Assisi":"Umbria","Perugia":"Umbria","Città di Castello":"Umbria","Todi":"Umbria","Reggio Calabria":"Calabria","Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Cremona":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Voghera":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
+    region={"Aosta":"Valle d’Aosta","Rimini":"Emilia-Romagna","Assisi":"Umbria","Perugia":"Umbria","Città di Castello":"Umbria","Todi":"Umbria","Reggio Calabria":"Calabria","Pordenone":"Friuli-Venezia Giulia","Udine":"Friuli-Venezia Giulia","Taranto":"Puglia","Pinerolo":"Piemonte","Fidenza":"Emilia-Romagna","Rovereto":"Trentino-Alto Adige","Città Sant’Angelo":"Abruzzo","Fano":"Marche","Fermo":"Marche","Ascoli Piceno":"Marche","Torre del Lago Puccini":"Toscana","Spoleto":"Umbria","Chieti":"Abruzzo","Lecce":"Puglia","Martina Franca":"Puglia","Pesaro":"Marche","Lonigo":"Veneto","Padova":"Veneto","Rovigo":"Veneto","Treviso":"Veneto","Jesi":"Marche","Ancona":"Marche","Livorno":"Toscana","Ferrara":"Emilia-Romagna","Reggio Emilia":"Emilia-Romagna","Pisa":"Toscana","Verona":"Veneto","Salerno":"Campania","Macerata":"Marche","Piacenza":"Emilia-Romagna","Lucca":"Toscana","Modena":"Emilia-Romagna","Catania":"Sicilia","Messina":"Sicilia","Cagliari":"Sardegna","Sassari":"Sardegna","Alghero":"Sardegna","Novara":"Piemonte","Trieste":"Friuli-Venezia Giulia","Genova":"Liguria","Savona":"Liguria","Camogli":"Liguria","Napoli":"Campania","Asti":"Piemonte","Bolzano":"Trentino-Alto Adige","Trento":"Trentino-Alto Adige","Bergamo":"Lombardia","Firenze":"Toscana","Roma":"Lazio","Bari":"Puglia","Bologna":"Emilia-Romagna","Venezia":"Veneto","Cosenza":"Calabria","Sabbioneta":"Lombardia","Vicenza":"Veneto","Mantova":"Lombardia","Cremona":"Lombardia","Trapani":"Sicilia","Milano":"Lombardia","Voghera":"Lombardia","Ravenna":"Emilia-Romagna","Parma":"Emilia-Romagna","Palermo":"Sicilia","Brescia":"Lombardia","Taormina":"Sicilia"}.get(city)
     if region is None:
         raise ValueError(f"cannot provision venue without verified region: {city!r}")
     key=city+"|"+venue
@@ -1148,6 +1149,13 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 # stays in review instead of creating a duplicate automatically.
                 issues.append({"candidate_id":cid,"reason":"unresolved_haydn_replica_group"})
                 continue
+        if not exact and not reused_edition and key=="aosta-splendor-rolling-opera":
+            from opera_atlas.aosta_splendor_rolling import same_production
+            shared=[p for p in colliding if same_production(item.get("aosta_production_signature"),next_registry["stagings"][p["key"]],dates,p)]
+            if len(shared)>1:
+                issues.append({"candidate_id":cid,"reason":"ambiguous_aosta_production"})
+                continue
+            if shared:exact=shared
         # Distinct official productions of the same opera in the same
         # theatre are legitimate (e.g. two different Aida stagings at
         # Verona). Preserve the original route and assign an edition URL
@@ -1208,6 +1216,9 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 sources.add(production["source_url"])
                 sources.add(url)
                 staging["supporting_source_urls"]=sorted(sources)
+                if key=="aosta-splendor-rolling-opera":
+                    tickets=production.setdefault("ticket_source_urls",{day:production["source_url"] for day,_ in production["dates"]})
+                    for day in dates:tickets.setdefault(day,url)
                 if key=="haydn-rolling-opera" and (reviewed_match(item,production,dates)
                     or any(same_replica_group(item,other,production,dates)
                            for other in evidence.get("evidence",[]))):
@@ -1262,6 +1273,7 @@ def promote(facts:dict, registry:dict, evidence:dict, candidates:dict,
                 "work_id":work["id"],"venue_id":canonical_venue["id"],
                 "slug":work["slug"],"source_url":url,
                 "season":season_from_source(key,url,dates),
+                **({"aosta_production_signature":item["aosta_production_signature"]} if key=="aosta-splendor-rolling-opera" and item.get("aosta_production_signature") else {}),
                 **({"replica_group_url":item["replica_group_url"]}
                    if key=="haydn-rolling-opera" and valid_group(item.get("replica_group_url")) else {}),
                 **({"route_slug":edition_slug} if edition_slug else {})}

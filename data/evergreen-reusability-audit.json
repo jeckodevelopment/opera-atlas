@@ -411,6 +411,11 @@
       "source_key": "rimini-galli-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Regional rolling physical venue cards identify works, composers and date spans; exact local recite are independently verified from the Comune press release."
+    },
+    {
+      "source_key": "aosta-splendor-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Music calendar pagination is discovered from navigation; exact opera category and individual first-party work/composer/date/venue credits."
     }
   ]
 }

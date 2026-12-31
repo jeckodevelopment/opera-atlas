@@ -12534,6 +12534,29 @@
           "15:30"
         ]
       ]
+    },
+    {
+      "key": "historical-2026-regional-aosta-traviata",
+      "title": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Splendor",
+      "municipality": "Aosta",
+      "region": "Valle d’Aosta",
+      "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/",
+      "dates": [
+        [
+          "2026-11-28",
+          "20:30"
+        ],
+        [
+          "2026-11-29",
+          "15:00"
+        ]
+      ],
+      "ticket_source_urls": {
+        "2026-11-28": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/",
+        "2026-11-29": "https://saisonculturellevda.it/spettacoli/musica/il-barbiere-di-siviglia-copia/"
+      }
     }
   ]
 }

@@ -162,7 +162,7 @@ window.OperaAtlasImages=Object.freeze((()=>{
     const reviewedFiles=["473AscoliPTeatroVentidioBasso.JPG","Fermo - Teatro dell'Aquila.JPG",
       "Teatro della Fortuna (78581).jpg","1930-Serva-padrona.jpg"];
     if(reviewedFiles.some(file=>src===commons(file)))return item;
-    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/sanbapolis-platea\.jpg|venues\/oa-vd-000(?:071|08[4-9]|09[0-9]|10[0-4])\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
+    if(src===ORFEO_ART.src || /^\/atlas\/assets\/images\/(?:media\/[0-9a-f]{64}\.(?:webp|jpg|png)|venues\/(?:sanbapolis-platea|aosta-teatro-splendor)\.jpg|venues\/oa-vd-000(?:071|08[4-9]|09[0-9]|10[0-4])\.webp)$/.test(src) || src.startsWith("data:image/svg+xml;charset=utf-8,"))return item;
     let record=local.external[src];
     if(!record){
       try{
@@ -362,6 +362,12 @@ window.OperaAtlasImages=Object.freeze((()=>{
         alt:event.photo_alt||"Facciata del Teatro Valentino Garavani a Voghera",
         sourceUrl:event.photo_source_url,credit:event.photo_credit,license:event.photo_license||"CC BY-SA 4.0",
         kind:"verified_local_venue"};
+    }
+    if(city==="aosta" && title==="Teatro Splendor"){
+      return {src:"/atlas/assets/images/venues/aosta-teatro-splendor.jpg",
+        alt:"Esterno del Teatro Splendor di Aosta",
+        sourceUrl:"https://www.comune.aosta.it/it/page/cinema-teatri",
+        credit:"Comune di Aosta — CC BY 4.0",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/",kind:"verified_local_venue"};
     }
     const reviewedCommons={
       "roma|Auditorium Parco della Musica Ennio Morricone": ["Parco della Musica di Roma 4.jpg", "6b37dacdecfbbd59231c3d41e54e0e59d3f0656c5f0a3aff2135eb4a82ea65e9"],

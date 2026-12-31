@@ -62,8 +62,12 @@ class FullTheatreProfileTests(unittest.TestCase):
         self.assertEqual(municipal["photo_file"],"SUPERCINEMA117082021.jpg")
         self.assertEqual(municipal["photo_status"],"verified")
         for venue in photos:
-            self.assertTrue(venue["photo_source_url"].startswith(
-                "https://commons.wikimedia.org/wiki/File:"),venue["id"])
+            from scripts.reviewed_venue_media import manifest
+            reviewed=manifest().get(venue["id"],{})
+            if not venue["photo_source_url"].startswith("https://commons.wikimedia.org/wiki/File:"):
+                self.assertEqual(venue["photo_source_url"],reviewed.get("source_url"),venue["id"])
+                self.assertEqual(venue["photo_credit"],reviewed.get("credit"),venue["id"])
+                self.assertTrue(venue["photo_license"].startswith(reviewed["license"]),venue["id"])
             self.assertTrue(venue.get("photo_credit"),venue["id"])
         without=[v for v in self.directory if not v.get("photo_file") and v.get("photo_status")!="review_pending"
                  and v["id"] not in {"oa-vd-000101","oa-vd-000102","oa-vd-000103","oa-vd-000104","oa-vd-000105"}]

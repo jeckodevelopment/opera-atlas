@@ -57,6 +57,8 @@ def commons_name(value):
 
 
 def inventory(root):
+    reviewed_path=root / "data/reviewed-venue-media.json"
+    reviewed=(json.loads(reviewed_path.read_text())["venues"] if reviewed_path.is_file() else {})
     files = defaultdict(set)
     external = defaultdict(set)
     local = defaultdict(set)
@@ -83,7 +85,12 @@ def inventory(root):
             name = commons_name(source) if isinstance(source, str) and "://" in source else None
             if name and any(k in obj for k in MEDIA_FIELDS | {"url"}):
                 files[name].add(origin)
+            pin=reviewed.get(identity,{})
             for key, value in obj.items():
+                if (key=="photo_file" and not name and pin.get("photo_file")==value
+                        and pin.get("source_url")==source):
+                    # Locally reviewed non-Commons photos are staged separately.
+                    continue
                 if key in MEDIA_FIELDS or (key == "url" and "license" in obj):
                     # A reviewed Commons file already identifies this thumbnail.
                     if not (name and isinstance(value, str) and

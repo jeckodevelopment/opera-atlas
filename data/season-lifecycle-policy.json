@@ -517,6 +517,10 @@
     "rimini-galli-rolling-opera": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "aosta-splendor-rolling-opera": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }
