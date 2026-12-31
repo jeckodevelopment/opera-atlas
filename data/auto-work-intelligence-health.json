@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T06:24:41+00:00",
+  "checked_at": "2026-12-31T06:26:52+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -15,6 +15,41 @@
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/samson-et-dalila/",
       "title_hint": "samson et dalila"
+    },
+    {
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/nabucco-di-giuseppe-verdi-12-19-marzo/",
+      "title_hint": "nabucco di giuseppe verdi 12 19 marzo"
+    },
+    {
+      "candidate_id": "oa-index-49e7707a066da33a868f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/fabbrica-offenbach/",
+      "title_hint": "fabbrica offenbach"
+    },
+    {
+      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
+      "title_hint": "la boheme 17 27 dicembre"
+    },
+    {
+      "candidate_id": "oa-index-79468c5aaf9006dab121",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
+      "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
+    },
+    {
+      "candidate_id": "oa-index-a3163e12d207365ab1a1",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "title_hint": "tosca in forma di concerto cavea"
     },
     {
       "candidate_id": "oa-index-a8e2c034d578d6490ea6",
@@ -43,34 +78,6 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/larlesienne-di-georges-bizet-pagliacci-di-ruggero-leoncavallo-13-20-ottobre/",
       "title_hint": "larlesienne di georges bizet pagliacci di ruggero leoncavallo 13 20 ottobre"
-    },
-    {
-      "candidate_id": "oa-index-090debe7d084d2da3266",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/nabucco-di-giuseppe-verdi-12-19-marzo/",
-      "title_hint": "nabucco di giuseppe verdi 12 19 marzo"
-    },
-    {
-      "candidate_id": "oa-index-6aa476747e7cc7e38c59",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
-      "title_hint": "la boheme 17 27 dicembre"
-    },
-    {
-      "candidate_id": "oa-index-79468c5aaf9006dab121",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
-      "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
-    },
-    {
-      "candidate_id": "oa-index-ae80357acc16299f542c",
-      "status": "already_catalogued",
-      "work_id": "oa-w-000001",
-      "source_key": "mantova-sociale-rolling-opera",
-      "official_url": "https://www.teatrosocialemantova.it/it-it/la-traviata-v3.aspx"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1746,12 +1753,6 @@
       "official_url": "https://www.tcbo.it/evento/opera/accabadora-2027/"
     },
     {
-      "candidate_id": "oa-index-a4b540e642931fc5c877",
-      "status": "excluded_nonopera",
-      "source_key": "cosenza-inprimafila-rolling-opera",
-      "official_url": "https://www.inprimafila.net/index.php/eventi/il-grinch-cosenza"
-    },
-    {
       "candidate_id": "oa-index-a50d4128ef4b9605dc15",
       "status": "already_catalogued",
       "work_id": "oa-w-000148",
@@ -1820,12 +1821,6 @@
       "work_id": "oa-w-000073",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/"
-    },
-    {
-      "candidate_id": "oa-index-ab2ee5eb33efeaeec5c8",
-      "status": "excluded_nonopera",
-      "source_key": "parma-opera-2027",
-      "official_url": "https://teatroregioparma.it/spettacolo/opera-e-potere/"
     },
     {
       "candidate_id": "oa-index-ab6612954af20d7d7cad",
