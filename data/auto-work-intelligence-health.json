@@ -1,7 +1,38 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T14:49:58+00:00",
+  "checked_at": "2026-12-31T14:53:39+00:00",
   "outcomes": [
+    {
+      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000038",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
+      "title_hint": "Il barbiere di Siviglia"
+    },
+    {
+      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-69eb9c781e467c03274e",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000045",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
+      "title_hint": "Le nozze di Figaro"
+    },
+    {
+      "candidate_id": "oa-index-9524b82a02cdbb54158e--work-fa9da9e6d968dfd20476",
+      "status": "existing_canonical_work",
+      "work_id": "oa-w-000115",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "official_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
+      "title_hint": "La mère coupable"
+    },
+    {
+      "candidate_id": "oa-index-009bd1dfb250f61953ba",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/la-vita-nuda/",
+      "title_hint": "la vita nuda"
+    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "status": "awaiting_official_identity_evidence",
@@ -17,11 +48,39 @@
       "title_hint": "samson et dalila"
     },
     {
+      "candidate_id": "oa-index-b6e7e53b8bc533571548",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/madama-butterfly-carnival-cocktail/",
+      "title_hint": "madama butterfly carnival cocktail"
+    },
+    {
+      "candidate_id": "oa-index-e26d2ceda67d9476218d",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
+      "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
+    },
+    {
+      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/larlesienne-di-georges-bizet-pagliacci-di-ruggero-leoncavallo-13-20-ottobre/",
+      "title_hint": "larlesienne di georges bizet pagliacci di ruggero leoncavallo 13 20 ottobre"
+    },
+    {
       "candidate_id": "oa-index-090debe7d084d2da3266",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/nabucco-di-giuseppe-verdi-12-19-marzo/",
       "title_hint": "nabucco di giuseppe verdi 12 19 marzo"
+    },
+    {
+      "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
+      "title_hint": "il barbiere di siviglia operacamion"
     },
     {
       "candidate_id": "oa-index-49e7707a066da33a868f",
@@ -52,25 +111,18 @@
       "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
     },
     {
+      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
+      "title_hint": "il barbiere di siviglia operacamion 2"
+    },
+    {
       "candidate_id": "oa-index-b3515251ee2e47dbe08f",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
       "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
-    },
-    {
-      "candidate_id": "oa-index-e26d2ceda67d9476218d",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
-      "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
-    },
-    {
-      "candidate_id": "oa-index-fa6683e1a0d5931b227f",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/larlesienne-di-georges-bizet-pagliacci-di-ruggero-leoncavallo-13-20-ottobre/",
-      "title_hint": "larlesienne di georges bizet pagliacci di ruggero leoncavallo 13 20 ottobre"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
