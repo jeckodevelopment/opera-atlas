@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T07:18:22+00:00",
+  "checked_at": "2026-12-31T08:39:21+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -1114,6 +1114,13 @@
       "work_id": "oa-w-000069",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lohengrin/"
+    },
+    {
+      "candidate_id": "oa-index-6d76fc7688cd5b28311e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000005",
+      "source_key": "padova-castello-festival-rolling",
+      "official_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/"
     },
     {
       "candidate_id": "oa-index-6f28014347703e934739",

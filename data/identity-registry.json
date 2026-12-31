@@ -1898,6 +1898,14 @@
       "name": "Teatro Metropolitan",
       "city": "Catania",
       "region": "Sicilia"
+    },
+    "Padova|Piazza Eremitani": {
+      "id": "oa-v-000106",
+      "slug": "piazza-eremitani",
+      "city_slug": "padova",
+      "name": "Piazza Eremitani",
+      "city": "Padova",
+      "region": "Veneto"
     }
   },
   "stagings": {
@@ -5480,6 +5488,14 @@
       "venue_id": "oa-v-000017",
       "slug": "il-castello-del-principe-barbablu",
       "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
+      "season": "2026"
+    },
+    "auto-6d76fc7688cd5b28": {
+      "id": "oa-s-000466",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000106",
+      "slug": "cavalleria-rusticana",
+      "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
       "season": "2026"
     }
   },
@@ -15372,6 +15388,12 @@
       "staging_id": "oa-s-000465",
       "original_date": "2026-12-04",
       "source_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/"
+    },
+    "auto-6d76fc7688cd5b28|2026-07-29": {
+      "id": "oa-r-001721",
+      "staging_id": "oa-s-000466",
+      "original_date": "2026-07-29",
+      "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/"
     }
   },
   "reserved_works": {

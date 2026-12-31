@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-30",
+  "reviewed_on": "2026-12-31",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -11455,6 +11455,21 @@
         [
           "2026-12-04",
           "20:00"
+        ]
+      ]
+    },
+    {
+      "key": "auto-6d76fc7688cd5b28",
+      "title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "venue": "Piazza Eremitani",
+      "municipality": "Padova",
+      "region": "Veneto",
+      "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
+      "dates": [
+        [
+          "2026-07-29",
+          "21:15"
         ]
       ]
     }

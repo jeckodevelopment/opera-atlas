@@ -7002,6 +7002,24 @@
       ]
     },
     {
+      "id": "curated:auto-6d76fc7688cd5b28:2026-07-29",
+      "starts_at": "2026-07-29T21:15:00+02:00",
+      "local_date": "2026-07-29",
+      "time_known": true,
+      "time_label": "21:15",
+      "status": "announced",
+      "title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "venue": "Piazza Eremitani",
+      "municipality": "Padova",
+      "region": "Veneto",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/"
+      ]
+    },
+    {
       "id": "curated:auto-9149442fb61dcc92:2026-07-30",
       "starts_at": "2026-07-30T20:00:00+02:00",
       "local_date": "2026-07-30",
