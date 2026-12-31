@@ -1400,6 +1400,22 @@
       "photo_license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
       "photo_alt": "Facciata del Teatro Amintore Galli in Piazza Cavour, Rimini",
       "photo_status": "verified"
+    },
+    "Aosta|Teatro Splendor": {
+      "city": "Aosta",
+      "address": "Via Festaz 82, Aosta",
+      "description": "Teatro della Saison Culturelle della Valle d’Aosta, ospita spettacoli musicali, lirici e teatrali.",
+      "history": "Inaugurato il 3 marzo 2013 dopo la ricostruzione dell’ex cinema Splendor degli anni Sessanta, il teatro è una sede di spettacolo della Regione autonoma Valle d’Aosta.",
+      "photo_file": "splendor.jpg",
+      "photo_credit": "Comune di Aosta — CC BY 4.0",
+      "photo_license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+      "photo_source_url": "https://www.comune.aosta.it/it/page/cinema-teatri",
+      "photo_alt": "Esterno del Teatro Splendor di Aosta",
+      "source": "https://www.regione.vda.it/rapportoannuale2013/file/rapport_oper_4.html",
+      "opening_year": 2013,
+      "website": "https://saisonculturellevda.it/",
+      "name": "Teatro Splendor",
+      "photo_status": "verified"
     }
   }
 }

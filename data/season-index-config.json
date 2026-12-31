@@ -904,6 +904,13 @@
       "url": "https://www.comune.rimini.it/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "aosta-splendor-rolling-opera",
+      "official_url": "https://saisonculturellevda.it/",
+      "url": "https://saisonculturellevda.it/spettacoli/musica/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

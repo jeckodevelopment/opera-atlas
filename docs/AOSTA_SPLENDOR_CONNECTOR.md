@@ -1,0 +1,6 @@
+# Aosta — Teatro Splendor
+Source: [Saison Culturelle, musica](https://saisonculturellevda.it/spettacoli/musica/). The connector follows the actual pagination and extracts only explicit OPERA cards. The event page must confirm an independently credited composer, physical venue, date and time. Page slugs are not titles. The two official November 2026 Traviata pages carry identical season, cast and production credits; one staging retains both dates and both ticket URLs. Future productions require the same confirmed identity and full production credits to merge nearby recite; ordinary errors on secondary calendar pages retain other results.
+ 
+Historical dates: 28 November 2026 20:30 and 29 November 2026 15:00. [Post-performance coverage](https://www.rainews.it/amp/tgr/vda/video/2026/11/la-traviata-di-verdi-incanta-lo-splendor-76a89b5a-9bff-4026-b24d-bfa4ba4d9b1d.html) and [producer tour](https://internationalmusic.it/progetti/la-traviata/).
+ 
+Venue profile: [Region](https://www.regione.vda.it/rapportoannuale2013/file/rapport_oper_4.html), [Comune di Aosta](https://www.comune.aosta.it/it/page/cinema-teatri). Actual municipal photograph, 160 × 160 original, [municipal open-data attribution policy](https://comune.aosta.it/it/legal_notices) CC BY 4.0, Comune di Aosta. No upscaling or replacement with another theatre.

@@ -2247,6 +2247,28 @@
       "profile_key": "Rimini|Teatro Amintore Galli",
       "monitoring_status": "programma_censito",
       "calendar_status": "not_acquired"
+    },
+    {
+      "name": "Teatro Splendor",
+      "city": "Aosta",
+      "address": "Via Festaz 82, Aosta",
+      "website": "https://saisonculturellevda.it/",
+      "description": "Teatro della Saison Culturelle della Valle d’Aosta, ospita spettacoli musicali, lirici e teatrali.",
+      "history": "Inaugurato il 3 marzo 2013 dopo la ricostruzione dell’ex cinema Splendor degli anni Sessanta, il teatro è una sede di spettacolo della Regione autonoma Valle d’Aosta.",
+      "photo_file": "splendor.jpg",
+      "photo_source_url": "https://www.comune.aosta.it/it/page/cinema-teatri",
+      "photo_credit": "Comune di Aosta — CC BY 4.0",
+      "photo_license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+      "photo_alt": "Esterno del Teatro Splendor di Aosta",
+      "id": "oa-vd-000113",
+      "region": "Valle d’Aosta",
+      "slug": "teatro-splendor",
+      "city_slug": "aosta",
+      "source_url": "https://www.comune.aosta.it/it/page/cinema-teatri",
+      "profile_key": "Aosta|Teatro Splendor",
+      "monitoring_status": "programma_censito",
+      "calendar_status": "not_acquired",
+      "photo_status": "verified"
     }
   ],
   "related_organizations": [

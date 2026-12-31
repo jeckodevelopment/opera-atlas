@@ -66,7 +66,9 @@ class IncrementalDeployTests(unittest.TestCase):
         return m.deploy(self.sftp, self.folder, "/atlas", routes,
                         verifier=lambda folder, names: self.verified.extend(names), **kw)
     def test_initial_noop_delta_and_cleanup(self):
-        self.assertEqual(self.run_deploy()["uploaded"], 4)
+        self.assertEqual(self.run_deploy()["uploaded"], 3 + len(m.REVIEWED_VENUE_ALIASES))
+        for alias in m.REVIEWED_VENUE_ALIASES:
+            self.assertEqual(self.sftp.path("/atlas/"+alias).read_bytes(),b"photo")
         count = len(self.sftp.puts)
         self.assertEqual(self.run_deploy()["uploaded"], 0)
         self.assertEqual(len(self.sftp.puts), count)
@@ -74,14 +76,14 @@ class IncrementalDeployTests(unittest.TestCase):
         self.write("app.js", b"changed")
         self.write("opere/bar/index.html", b"bar")
         result = self.run_deploy(("opere/bar/index.html",))
-        self.assertEqual(result, {"uploaded": 2, "unchanged": 2, "removed": 1})
+        self.assertEqual(result, {"uploaded": 2, "unchanged": 1 + len(m.REVIEWED_VENUE_ALIASES), "removed": 1})
         self.assertFalse(self.sftp.path("/atlas/opere/foo/index.html").exists())
         self.assertEqual(self.sftp.path("/atlas/foreign.txt").read_text(), "keep")
     def test_content_addressed_asset_not_reuploaded(self):
         payload = b"example"
         name = "assets/images/media/" + m.digest(payload) + ".jpg"
         self.write(name, payload)
-        self.assertEqual(self.run_deploy()["uploaded"], 5)
+        self.assertEqual(self.run_deploy()["uploaded"], 4 + len(m.REVIEWED_VENUE_ALIASES))
         self.write("app.js", b"new")
         self.assertEqual(self.run_deploy()["uploaded"], 1)
     def test_reviewed_venue_asset_is_published(self):
@@ -89,7 +91,7 @@ class IncrementalDeployTests(unittest.TestCase):
         self.write(name, b"RIFFtestWEBP")
         with patch.object(m, "VENUE_ASSETS", {name}):
             self.assertTrue(m.owned(name))
-            self.assertEqual(self.run_deploy()["uploaded"], 5)
+            self.assertEqual(self.run_deploy()["uploaded"], 4 + len(m.REVIEWED_VENUE_ALIASES))
             self.assertEqual(self.sftp.path("/atlas/" + name).read_bytes(), b"RIFFtestWEBP")
     def test_interrupted_verification_recovery(self):
         self.run_deploy()

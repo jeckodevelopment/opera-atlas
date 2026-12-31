@@ -355,6 +355,15 @@ def reviewed_source_urls()->set[str]:
     from scripts.build_verified_catalog import MANIFEST
     document=json.loads(MANIFEST.read_text(encoding="utf-8"))
     reviewed={row["source_url"] for row in document["productions"]}
+    # Aosta publishes one ticket page per exact date. Only the canonical
+    # published ticket map proves the second page is already catalogued.
+    from opera_atlas.aosta_splendor_rolling import eligible as aosta_page
+    for production in document["productions"]:
+        if production.get("municipality")=="Aosta" and production.get("venue")=="Teatro Splendor":
+            known=dict(production["dates"])
+            reviewed.update(url for day,url in production.get("ticket_source_urls",{}).items()
+                            if day in known and aosta_page(url))
+
     # Santa Cecilia's English detail and Italian calendar detail identify the
     # same published production. The calendar exposes the Italian URL.
     from opera_atlas.santa_cecilia_opera import published_detail_alias
@@ -814,6 +823,9 @@ def eligible(key:str,url:str)->bool:
     if key=="asti-alfieri-rolling-opera":
         from opera_atlas.asti_alfieri_parser import eligible_detail
         return eligible_detail(url)
+    if key=="aosta-splendor-rolling-opera":
+        from opera_atlas.aosta_splendor_rolling import eligible as aosta_detail
+        return aosta_detail(url)
     if key=="rimini-galli-rolling-opera":
         from opera_atlas.rimini_galli_rolling import eligible as rimini_detail
         return rimini_detail(url)
@@ -1446,6 +1458,7 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         "trapani-luglio-musicale-2026":("www.lugliomusicale.it","/it/luglio-musicale-stagioni/stagione-2026/"),
         "haydn-rolling-opera":("www.haydn.it","/eventi/area/opera"),
         "asti-alfieri-rolling-opera":("www.teatroalfieriasti.it","/events/categoria/fuori-abbonamento/"),
+        "aosta-splendor-rolling-opera":("saisonculturellevda.it","/spettacoli/musica/"),
         "rimini-galli-rolling-opera":("www.comune.rimini.it","/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli"),
         "savona-giocosa-rolling-opera":("operagiocosa.it","/"),
         "sassari-de-carolis-opera-2026":("www.marialisadecarolis.it","/opere-liriche.aspx"),
@@ -2036,6 +2049,10 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                     today=date.fromisoformat(timestamp[:10]),
                     fetch=lambda target:tls_fetch(target).html,
                     registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+            elif item["key"] == "aosta-splendor-rolling-opera":
+                from opera_atlas.aosta_splendor_rolling import scan_calendar
+                urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
+                    db,source_id=row["id"],url=target,network_enabled=True).html)
             elif item["key"] == "rimini-galli-rolling-opera":
                 from opera_atlas.rimini_galli_rolling import scan_calendar, REGIONAL_ORIGIN, REGIONAL_INDEX, VENUE
                 if VENUE.casefold() not in page.html.casefold():

@@ -59,7 +59,7 @@ def venue_image(venue, reviewed, registry, folder):
         return None
     vid = venue.get("canonical_venue_id") or venue["id"]
     source = venue.get("photo_source_url")
-    pin = reviewed.get(vid)
+    pin = reviewed.get(vid) or reviewed.get(venue["id"])
     record = None
     if pin and pin.get("source_url") == source:
         license_name = pin.get("license", "").replace("CC BY", "CC-BY").replace(" ", "-")

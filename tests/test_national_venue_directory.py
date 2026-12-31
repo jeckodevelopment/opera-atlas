@@ -23,7 +23,10 @@ class NationalVenueDirectoryTests(unittest.TestCase):
         self.assertGreaterEqual(len(self.result["related_organizations"]),12)
         self.assertEqual(len({v["id"] for v in self.result["venues"]}),len(self.result["venues"]))
         self.assertEqual(len({v["city_slug"]+"/"+v["slug"] for v in self.result["venues"]}),len(self.result["venues"]))
-        self.assertEqual(len({v["region"] for v in self.result["venues"]}),18)
+        regions={v["region"] for v in self.result["venues"]}
+        self.assertIn("Valle d’Aosta",regions)
+        self.assertGreaterEqual(len(regions),19)
+        self.assertLessEqual(len(regions),20)
         self.assertEqual(publish(check=True)["venues"],self.result["venues"])
 
     def test_villa_pisani_bonetti_has_sourced_exterior_and_canonical_route(self):

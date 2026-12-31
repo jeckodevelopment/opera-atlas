@@ -146,6 +146,12 @@ assert.equal(lib.program({program_components:[],program_artwork:novara.artwork,s
 
 // Verify the actual published record is accepted by the runtime photo resolver.
 const theatreFeed=JSON.parse(fs.readFileSync(path.join(root,"public/catalog/venue-directory.json"),"utf8"));
+const splendor=theatreFeed.venues.find(v=>v.id==="oa-vd-000113");
+const splendorImage=lib.venue({...splendor,venue:splendor.name,municipality:splendor.city});
+assert.equal(splendorImage.src,"/atlas/assets/images/venues/aosta-teatro-splendor.jpg");
+assert.equal(splendorImage.sourceUrl,splendor.photo_source_url);
+assert.equal(splendorImage.credit,splendor.photo_credit);
+assert.notEqual(lib.venue({...splendor,venue:"Altro teatro",municipality:"Aosta"}).src,splendorImage.src);
 const sanbapolis=theatreFeed.venues.find(v=>v.id==="oa-v-000072");
 assert.equal(sanbapolis.photo_license,"CC BY 4.0");
 const sanbapolisPhoto=lib.venue({...sanbapolis,venue:sanbapolis.name,municipality:sanbapolis.city});

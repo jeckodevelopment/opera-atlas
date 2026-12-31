@@ -66,6 +66,18 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Rimini_Piazza_Cavour_Teatro_Amintore_Galli_Esterno_1.jpg",
       "credit": "Zairon — Wikimedia Commons — CC BY 4.0; ridimensionata",
       "license": "CC BY 4.0"
+    },
+    "oa-vd-000113": {
+      "file": "data/editorial-media/reviewed/aosta-teatro-splendor.jpg",
+      "sha256": "b59a7dbf9c643dc9e51b39fc55e3e514fac0d5be6e64c662052308f4e84b0b85",
+      "photo_file": "splendor.jpg",
+      "source_url": "https://www.comune.aosta.it/it/page/cinema-teatri",
+      "credit": "Comune di Aosta — CC BY 4.0",
+      "license": "CC BY 4.0",
+      "public_alias": "assets/images/venues/aosta-teatro-splendor.jpg",
+      "label": "Teatro Splendor, Aosta",
+      "alt": "Esterno del Teatro Splendor di Aosta",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

@@ -2030,6 +2030,14 @@
       "name": "Teatro Amintore Galli",
       "city": "Rimini",
       "region": "Emilia-Romagna"
+    },
+    "Aosta|Teatro Splendor": {
+      "id": "oa-v-000112",
+      "slug": "teatro-splendor",
+      "city_slug": "aosta",
+      "name": "Teatro Splendor",
+      "city": "Aosta",
+      "region": "Valle d’Aosta"
     }
   },
   "stagings": {
@@ -6065,6 +6073,19 @@
       "slug": "la-traviata",
       "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica",
       "season": "2026"
+    },
+    "historical-2026-regional-aosta-traviata": {
+      "id": "oa-s-000514",
+      "work_id": "oa-w-000001",
+      "venue_id": "oa-v-000112",
+      "slug": "la-traviata",
+      "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/",
+      "season": "2026/27",
+      "supporting_source_urls": [
+        "https://saisonculturellevda.it/spettacoli/musica/il-barbiere-di-siviglia-copia/",
+        "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
+      ],
+      "aosta_production_signature": "69d378da61b19f5a18d6ac68a1e0c005754b618296f0a028a470b09113c5f0a3"
     }
   },
   "performances": {
@@ -16772,6 +16793,18 @@
       "staging_id": "oa-s-000513",
       "original_date": "2026-10-25",
       "source_url": "https://www.comune.rimini.it/novita/notizie/lintramontabile-e-tragica-storia-di-violetta-e-alfredo-chiude-la-stagione-lirica"
+    },
+    "historical-2026-regional-aosta-traviata|2026-11-28": {
+      "id": "oa-r-001857",
+      "staging_id": "oa-s-000514",
+      "original_date": "2026-11-28",
+      "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
+    },
+    "historical-2026-regional-aosta-traviata|2026-11-29": {
+      "id": "oa-r-001858",
+      "staging_id": "oa-s-000514",
+      "original_date": "2026-11-29",
+      "source_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
     }
   },
   "reserved_works": {

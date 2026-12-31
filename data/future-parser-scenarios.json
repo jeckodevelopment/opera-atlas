@@ -1023,6 +1023,16 @@
           "method": "test_future_unknown_work_and_exact_clocks"
         }
       ]
+    },
+    {
+      "source_key": "aosta-splendor-rolling-opera",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_aosta_splendor_rolling.py",
+          "method": "test_future_title_and_pagination"
+        }
+      ]
     }
   ]
 }
