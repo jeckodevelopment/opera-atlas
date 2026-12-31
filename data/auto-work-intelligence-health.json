@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T10:02:26+00:00",
+  "checked_at": "2026-12-31T10:20:03+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -876,6 +876,13 @@
       "work_id": "oa-w-000009",
       "source_key": "martina-valle-itria-2026",
       "official_url": "https://www.festivaldellavalleditria.it/spettacolo/carmen/2026-07-25"
+    },
+    {
+      "candidate_id": "oa-index-51e45868ab01cdc72d39",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000036",
+      "source_key": "bellini-international-context-rolling",
+      "official_url": "https://www.belliniinternationalcontext.it/i-puritani/"
     },
     {
       "candidate_id": "oa-index-52b35f0089c3663c7ddb",

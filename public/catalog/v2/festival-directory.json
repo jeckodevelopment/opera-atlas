@@ -33,6 +33,31 @@
       ]
     },
     {
+      "id": "bellini-international-context",
+      "name": "Bellini International Context",
+      "city": "Catania",
+      "region": "Sicilia",
+      "description": "Il festival dedicato al patrimonio di Vincenzo Bellini propone produzioni liriche, concerti e iniziative culturali a Catania e in Sicilia.",
+      "photo_file": "Teatro metropolitan katania.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_metropolitan_katania.jpg",
+      "photo_credit": "Panek — Wikimedia Commons — CC BY-SA 4.0",
+      "photo_alt": "Teatro Metropolitan di Catania, sede di produzioni del festival",
+      "official_url": "https://www.belliniinternationalcontext.it/",
+      "editions": [
+        {
+          "id": "bellini-international-context-2026",
+          "edition": "2026",
+          "official_url": "https://www.belliniinternationalcontext.it/",
+          "staging_ids": [
+            "oa-s-000471"
+          ]
+        }
+      ],
+      "staging_ids": [
+        "oa-s-000471"
+      ]
+    },
+    {
       "id": "donizetti-opera",
       "name": "Donizetti Opera Festival",
       "city": "Bergamo",
