@@ -416,7 +416,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-0c0be9665ed7b114e52c",
@@ -440,7 +440,7 @@
       "official_url": "https://www.teatroalighieri.org/events/pagliacci-2/",
       "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
-      "last_seen": "2026-12-31T14:23:02+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-0cf684aa05e0cc2d89e6",
@@ -1351,7 +1351,18 @@
       "official_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
+    },
+    {
+      "id": "oa-index-28b57ee4eb098ba3201d",
+      "source_key": "sassari-de-carolis-rolling-opera",
+      "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=371",
+      "status": "needs_review",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-86855eb33828e6cde6af",
+      "observation_index_url": "https://www.marialisadecarolis.it/opere-liriche.aspx",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-2903227f6c9d7709b2bc",
@@ -1529,6 +1540,17 @@
       "last_seen": "2026-11-21T15:38:33+00:00"
     },
     {
+      "id": "oa-index-304f1dcc897df8a94922",
+      "source_key": "festival-verdi-rolling",
+      "official_url": "https://teatroregioparma.it/spettacolo/la-traviata/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-dab7aab357550a28d398",
+      "observation_index_url": "https://teatroregioparma.it/categoria-spettacoli/edizione-27-festival-verdi/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-310363c2504da5bac87c",
       "source_key": "reggio-valli-opera-2026-27",
       "official_url": "https://www.iteatri.re.it/spettacolo/veleno/",
@@ -1674,7 +1696,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-35956c9e9090677cd162",
@@ -1811,7 +1833,7 @@
       "official_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-38ec0e923196232fe754",
@@ -1964,7 +1986,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-3ecfe7d7bdd94b368b17",
@@ -2091,6 +2113,17 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2026-12-31T15:20:51+00:00"
+    },
+    {
+      "id": "oa-index-41b599e6cbaf884629de",
+      "source_key": "pesaro-rof-2026",
+      "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/il-viaggio-a-reims/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-7f7fc1d9df69f1a3cd53",
+      "observation_index_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-424f0996b47508273e69",
@@ -2224,7 +2257,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-4b58abb0b313d3345b4d",
@@ -2256,7 +2289,7 @@
       "official_url": "https://www.teatroalighieri.org/events/death-in-venice/",
       "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
-      "last_seen": "2026-12-31T14:23:02+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-4d03153752943aafb1ca",
@@ -2508,7 +2541,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-58305b7babc328d9f2f5",
@@ -2572,7 +2605,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-59710f07c60abb84e3ea",
@@ -2580,7 +2613,7 @@
       "official_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-59a1a8247adf53d27fb7",
@@ -2626,6 +2659,17 @@
       "last_seen": "2026-11-22T00:42:35+00:00"
     },
     {
+      "id": "oa-index-5a93c9486470eb54e757",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-1ce3b2499d33a394d369",
+      "observation_index_url": "https://www.teatromassimobellini.it/opere-e-balletto/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-5ab298c2300ec275c2a3",
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/die-zauberflote/",
@@ -2663,7 +2707,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-5d418650c96075ff3ff4",
@@ -3335,6 +3379,17 @@
       "last_seen": "2026-11-20T22:14:52+00:00"
     },
     {
+      "id": "oa-index-74d51fe8aee9462432bd",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/una-lady-macbeth-del-distretto-di-mzensk/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-20463bc8c3334dacecf8",
+      "observation_index_url": "https://www.operaroma.it/genre/opera/",
+      "observation_month": "2026-12"
+    },
+    {
       "id": "oa-index-750ac19106901beddc2c",
       "source_key": "coccia-novara-opera-2027",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html",
@@ -3513,7 +3568,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-7c36a1cbbb3bc105a974",
@@ -3733,7 +3788,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-83b31907cd0a2be2de4f",
@@ -3820,6 +3875,17 @@
       "status": "already_catalogued",
       "first_seen": "2026-12-19T00:29:48+00:00",
       "last_seen": "2026-12-19T00:29:48+00:00"
+    },
+    {
+      "id": "oa-index-862a5fa41ddf695a8b6a",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-00247ee71c58d88ba91f",
+      "observation_index_url": "https://www.teatrocomunalemodena.it/opera/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-86746cfadaad21a68f9a",
@@ -3972,7 +4038,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-8b8963495db255b726e5",
@@ -4503,7 +4569,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-9c8433ba74501efca6eb",
@@ -4768,7 +4834,7 @@
       "official_url": "https://operagiocosa.it/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T17:52:01+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-a4b540e642931fc5c877",
@@ -5063,7 +5129,7 @@
       "official_url": "https://www.haydn.it/eventi/anna-a",
       "status": "already_catalogued",
       "first_seen": "2026-11-28T00:07:24+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-addcc48a211cf5aea678",
@@ -5257,7 +5323,7 @@
       "official_url": "https://www.teatroalighieri.org/events/la-cenerentola-2/",
       "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
-      "last_seen": "2026-12-31T14:23:02+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-b3379608cf8b8252c670",
@@ -5327,7 +5393,7 @@
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T18:52:31+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-b4ae738f2728d4430578",
@@ -5742,7 +5808,7 @@
       "official_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-c7a26f1f7611da36ad2a",
@@ -5817,7 +5883,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-cb1780f429cbfd55053f",
@@ -6131,7 +6197,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-d54e9b021b5167cfb735",
@@ -6387,7 +6453,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-dcb294addc2abadaa6b0",
@@ -6539,7 +6605,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e1393368872abda1e72a",
@@ -6547,7 +6613,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e1a84870e1c700006e69",
@@ -6633,7 +6699,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e3ca969c8fb130ee4c4c",
@@ -6657,7 +6723,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e485f1330c1a1af4d23a",
@@ -6665,7 +6731,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e4861bd6c2c3952207f8",
@@ -6673,7 +6739,7 @@
       "official_url": "https://www.catonateatro.it/spettacolo/tosca/",
       "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e4ece51f50d0b426084c",
@@ -6724,7 +6790,7 @@
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
       "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e559c661c59ed30ea597",
@@ -6840,7 +6906,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-e89b9abe4c2c6b6c247d",
@@ -6876,6 +6942,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T20:57:27+00:00",
       "last_seen": "2026-11-22T21:06:36+00:00"
+    },
+    {
+      "id": "oa-index-ea6c5443b990151c1dc5",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-elisir-d-amore/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T18:27:10+00:00",
+      "last_seen": "2026-12-31T18:27:10+00:00",
+      "reobserves": "oa-index-8115e400ae8706fd132a",
+      "observation_index_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-eac54b6ae6715cb8c9c8",
@@ -6977,7 +7054,7 @@
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
       "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-edf6ac484882834fe426",
@@ -7234,7 +7311,7 @@
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
       "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
-      "last_seen": "2026-12-31T15:20:51+00:00"
+      "last_seen": "2026-12-31T18:27:10+00:00"
     },
     {
       "id": "oa-index-f437d2811434d3e312c2",

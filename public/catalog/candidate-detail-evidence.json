@@ -1996,8 +1996,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "a47d961662048ce92acbd6ecc299df9e8e961f4a31ea24410d22037d76737fd4",
-      "checked_at": "2026-12-31T17:29:57+00:00",
+      "content_sha256": "f3ca32809964386563565f26f0428f0fe23b249e2370e0650e57bd0b20809276",
+      "checked_at": "2026-12-31T18:47:16+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -4052,6 +4052,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-304f1dcc897df8a94922",
+      "source_key": "festival-verdi-rolling",
+      "source_url": "https://teatroregioparma.it/spettacolo/la-traviata/",
+      "content_sha256": "941eb2529ac6894dedd9fdb6e2fa918591b92e6f3177f029a4aa22fe3b534023",
+      "checked_at": "2026-12-31T18:46:22+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-02",
+          "starts_at": "2027-10-02T20:00:00+02:00"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-08",
+          "starts_at": "2027-10-08T20:00:00+02:00"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-14",
+          "starts_at": "2027-10-14T20:00:00+02:00"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-24",
+          "starts_at": "2027-10-24T15:30:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/10/TRP-27-BANNER-FESTIVAL-VERDI-27-1920x1080-TRAVIATA.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/la-traviata/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La traviata",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-310363c2504da5bac87c",
       "source_key": "reggio-valli-opera-2026-27",
       "source_url": "https://www.iteatri.re.it/spettacolo/veleno/",
@@ -5393,6 +5438,37 @@
       }
     },
     {
+      "candidate_id": "oa-index-41b599e6cbaf884629de",
+      "source_key": "pesaro-rof-2026",
+      "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/il-viaggio-a-reims/",
+      "content_sha256": "c2e9c1f0917995326bcd01b4854efe6579ad5c4a182caa6e61d65524b0035bfc",
+      "checked_at": "2026-12-31T18:46:33+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il viaggio a Reims",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-16",
+          "starts_at": "2026-08-16T11:00:00+02:00"
+        },
+        {
+          "event_title": "Il viaggio a Reims",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Gioachino Rossini",
+          "date": "2026-08-19",
+          "starts_at": "2026-08-19T11:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Il-viaggio-a-Reims.jpg",
+        "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/il-viaggio-a-reims/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il viaggio a Reims",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-424f0996b47508273e69",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/il-cappello-di-paglia-di-firenze/",
@@ -6634,6 +6710,65 @@
         "alt": "Immagine della produzione di Turandot",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-5a93c9486470eb54e757",
+      "source_key": "bellini-catania-opera-2026-27",
+      "source_url": "https://www.teatromassimobellini.it/eventi/nabucco/",
+      "content_sha256": "da831aa6330c2789dc4f4f8296e916bbdcc0df56975de4d9f7861308457c45e8",
+      "checked_at": "2026-12-31T18:46:19+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-06",
+          "starts_at": "2027-03-06T20:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-07",
+          "starts_at": "2027-03-07T17:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-09",
+          "starts_at": "2027-03-09T20:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-10",
+          "starts_at": "2027-03-10T17:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-12",
+          "starts_at": "2027-03-12T17:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-13",
+          "starts_at": "2027-03-13T17:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T17:30:00+01:00",
+          "venue": "Teatro Massimo Bellini"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-5ab298c2300ec275c2a3",
@@ -8569,6 +8704,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-74d51fe8aee9462432bd",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/una-lady-macbeth-del-distretto-di-mzensk/",
+      "content_sha256": "690b823112756732dbefb93419c4b3266bed04ee24f4252aeaba3e6816fa0bba",
+      "checked_at": "2026-12-31T18:47:20+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Una Lady Macbeth del distretto di Mzensk",
+          "composer": "Dmitrij Šostakovič",
+          "date": "2027-05-14",
+          "starts_at": "2027-05-14T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Una Lady Macbeth del distretto di Mzensk",
+          "composer": "Dmitrij Šostakovič",
+          "date": "2027-05-16",
+          "starts_at": "2027-05-16T16:30:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Una Lady Macbeth del distretto di Mzensk",
+          "composer": "Dmitrij Šostakovič",
+          "date": "2027-05-18",
+          "starts_at": "2027-05-18T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Una Lady Macbeth del distretto di Mzensk",
+          "composer": "Dmitrij Šostakovič",
+          "date": "2027-05-20",
+          "starts_at": "2027-05-20T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Una Lady Macbeth del distretto di Mzensk",
+          "composer": "Dmitrij Šostakovič",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T18:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-750ac19106901beddc2c",
       "source_key": "coccia-novara-opera-2027",
       "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html",
@@ -9981,6 +10161,37 @@
           "starts_at": "2026-08-02T21:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-862a5fa41ddf695a8b6a",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/",
+      "content_sha256": "090a92f2c22b9690edf3b5753c26994bce7658d78a56e63d21b3a708f92598aa",
+      "checked_at": "2026-12-31T18:46:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Siberia",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-08",
+          "starts_at": "2027-01-08T20:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "Siberia",
+          "composer": "Umberto Giordano",
+          "date": "2027-01-10",
+          "starts_at": "2027-01-10T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2026/07/Siberia-Andrei-Balakirev-Winter-landscape-9061482@2x.jpg",
+        "source_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Siberia",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-86855eb33828e6cde6af",
@@ -13114,8 +13325,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "e680e828a3371b0a07741d99eff8c1ac967f8c611961aca9d8e27d4a2b851eee",
-      "checked_at": "2026-12-31T17:29:22+00:00",
+      "content_sha256": "8f5762cfb81915343408d9a1764079ddf4022408f7ab92de15e45b0214ba7771",
+      "checked_at": "2026-12-31T18:46:55+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -17612,6 +17823,30 @@
           "date": "2027-12-19",
           "starts_at": "2027-12-19T17:00:00+01:00",
           "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-ea6c5443b990151c1dc5",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-elisir-d-amore/",
+      "content_sha256": "654962067f2cb19aa63fc2d07f6309cbc1c87fec30a8a4f398a01d83cabf1be4",
+      "checked_at": "2026-12-31T18:46:44+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L'elisir d'amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-07-30",
+          "starts_at": "2026-07-30T21:00:00+02:00"
+        },
+        {
+          "event_title": "L'elisir d'amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-08-01",
+          "starts_at": "2026-08-01T21:00:00+02:00"
         }
       ]
     },

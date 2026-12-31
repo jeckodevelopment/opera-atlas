@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T18:25:56+00:00",
+  "checked_at": "2026-12-31T18:48:44+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
@@ -755,6 +755,13 @@
       "official_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/"
     },
     {
+      "candidate_id": "oa-index-304f1dcc897df8a94922",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "festival-verdi-rolling",
+      "official_url": "https://teatroregioparma.it/spettacolo/la-traviata/"
+    },
+    {
       "candidate_id": "oa-index-310363c2504da5bac87c",
       "status": "already_catalogued",
       "work_id": "oa-w-000081",
@@ -937,6 +944,13 @@
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/tosca"
     },
     {
+      "candidate_id": "oa-index-41b599e6cbaf884629de",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000113",
+      "source_key": "pesaro-rof-2026",
+      "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/il-viaggio-a-reims/"
+    },
+    {
       "candidate_id": "oa-index-42e8b20faa079df8c0a6",
       "status": "already_catalogued",
       "work_id": "oa-w-000025",
@@ -1096,6 +1110,13 @@
       "work_id": "oa-w-000011",
       "source_key": "salerno-verdi-opera-2026",
       "official_url": "https://cultura.comune.salerno.it/eventi/turandot-2026/"
+    },
+    {
+      "candidate_id": "oa-index-5a93c9486470eb54e757",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "bellini-catania-opera-2026-27",
+      "official_url": "https://www.teatromassimobellini.it/eventi/nabucco/"
     },
     {
       "candidate_id": "oa-index-5ab298c2300ec275c2a3",
@@ -1392,6 +1413,13 @@
       "official_url": "https://teatroregioparma.it/spettacolo/rigoletto/"
     },
     {
+      "candidate_id": "oa-index-74d51fe8aee9462432bd",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000067",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/una-lady-macbeth-del-distretto-di-mzensk/"
+    },
+    {
       "candidate_id": "oa-index-750ac19106901beddc2c",
       "status": "already_catalogued",
       "work_id": "oa-w-000045",
@@ -1614,6 +1642,13 @@
       "work_id": "oa-w-000007",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/la-boheme"
+    },
+    {
+      "candidate_id": "oa-index-862a5fa41ddf695a8b6a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000076",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/"
     },
     {
       "candidate_id": "oa-index-8676dac9bb2f419b8a63",
@@ -2860,6 +2895,13 @@
       "work_id": "oa-w-000054",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/falstaff/"
+    },
+    {
+      "candidate_id": "oa-index-ea6c5443b990151c1dc5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000073",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-elisir-d-amore/"
     },
     {
       "candidate_id": "oa-index-eac54b6ae6715cb8c9c8",
