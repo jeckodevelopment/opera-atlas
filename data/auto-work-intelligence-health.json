@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T00:01:00+00:00",
+  "checked_at": "2026-12-31T06:24:41+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -59,13 +59,6 @@
       "title_hint": "la boheme 17 27 dicembre"
     },
     {
-      "candidate_id": "oa-index-7561573c6158f178e10c",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "verdi-trieste-season-2026-27",
-      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/",
-      "title_hint": "lelisir damore 3"
-    },
-    {
       "candidate_id": "oa-index-79468c5aaf9006dab121",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
@@ -99,6 +92,13 @@
       "work_id": "oa-w-000020",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/jenufa/"
+    },
+    {
+      "candidate_id": "oa-index-01322a2e6d3832d2b550",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000041",
+      "source_key": "bologna-comunale-opera-2027",
+      "official_url": "https://www.tcbo.it/evento/opera/vanessa-2027/"
     },
     {
       "candidate_id": "oa-index-016d6eae20166a73b7ad",
@@ -220,6 +220,13 @@
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/anna-bolena.html"
     },
     {
+      "candidate_id": "oa-index-0ad71f326068750286c8",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000070",
+      "source_key": "lirico-cagliari-opera-2027",
+      "official_url": "https://www.liricocagliari.it/evento/maria-stuarda/"
+    },
+    {
       "candidate_id": "oa-index-0c0be9665ed7b114e52c",
       "status": "already_catalogued",
       "work_id": "oa-w-000085",
@@ -337,6 +344,13 @@
       "work_id": "oa-w-000034",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/nixon-in-china.html"
+    },
+    {
+      "candidate_id": "oa-index-19aadacb36b1dbd976aa",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000076",
+      "source_key": "piacenza-opera-2026-27",
+      "official_url": "https://teatripiacenza.it/event/siberia/"
     },
     {
       "candidate_id": "oa-index-1a02a18e39758285a976",
@@ -724,6 +738,13 @@
       "official_url": "https://www.tcbo.it/evento/opera/la-straniera-2027/"
     },
     {
+      "candidate_id": "oa-index-3d6303f045bcc356f14e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000054",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/falstaff/"
+    },
+    {
       "candidate_id": "oa-index-3f12fd23aa46c05bfd36",
       "status": "already_catalogued",
       "work_id": "oa-w-000116",
@@ -939,6 +960,13 @@
       "work_id": "oa-w-000104",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini"
+    },
+    {
+      "candidate_id": "oa-index-6109543f8f795e056e3a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000053",
+      "source_key": "scala-season-2026-27",
+      "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/the-rake-s-progress.html"
     },
     {
       "candidate_id": "oa-index-6131d194c478da9d5862",
@@ -1170,6 +1198,13 @@
       "work_id": "oa-w-000045",
       "source_key": "coccia-novara-opera-2027",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html"
+    },
+    {
+      "candidate_id": "oa-index-7561573c6158f178e10c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000073",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/"
     },
     {
       "candidate_id": "oa-index-7571afcc54b92a43f7a2",
@@ -1821,6 +1856,13 @@
       "official_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=375"
     },
     {
+      "candidate_id": "oa-index-ae88c90ead7f46e5595f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000075",
+      "source_key": "reggio-valli-opera-2026-27",
+      "official_url": "https://www.iteatri.re.it/spettacolo/simon-boccanegra-2/"
+    },
+    {
       "candidate_id": "oa-index-aed31bfdfcf807eecb1a",
       "status": "already_catalogued",
       "work_id": "oa-w-000038",
@@ -1987,6 +2029,13 @@
       "work_id": "oa-w-000024",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/"
+    },
+    {
+      "candidate_id": "oa-index-bee778efee3f90ae3d80",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000031",
+      "source_key": "verdi-trieste-season-2026-27",
+      "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/"
     },
     {
       "candidate_id": "oa-index-bf778bbaf1cca4ef8024",
@@ -2540,6 +2589,13 @@
       "work_id": "oa-w-000008",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/iris"
+    },
+    {
+      "candidate_id": "oa-index-f1ef6cb5677700b9ffc6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/"
     },
     {
       "candidate_id": "oa-index-f294cc27cd83af89886e",
