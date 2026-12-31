@@ -911,6 +911,27 @@
       "url": "https://saisonculturellevda.it/spettacoli/musica/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "cesena-bonci-rolling-opera",
+      "official_url": "https://cesena.emiliaromagnateatro.com/",
+      "url": "https://cesena.emiliaromagnateatro.com/",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "massa-guglielmi-rolling-opera",
+      "official_url": "https://www.teatroguglielmi.it/",
+      "url": "https://www.teatroguglielmi.it/spettacoli",
+      "access_status": "approved",
+      "min_links": 1
+    },
+    {
+      "key": "carpi-comunale-rolling-opera",
+      "official_url": "https://teatrocarpi.it/",
+      "url": "https://teatrocarpi.it/shows-category/musica-classica/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

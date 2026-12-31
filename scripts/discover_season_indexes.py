@@ -823,6 +823,8 @@ def eligible(key:str,url:str)->bool:
     if key=="asti-alfieri-rolling-opera":
         from opera_atlas.asti_alfieri_parser import eligible_detail
         return eligible_detail(url)
+    from opera_atlas.civic_theatres_rolling import SOURCES as CIVIC, eligible as civic_eligible
+    if key in CIVIC:return civic_eligible(key,url)
     if key=="aosta-splendor-rolling-opera":
         from opera_atlas.aosta_splendor_rolling import eligible as aosta_detail
         return aosta_detail(url)
@@ -1458,6 +1460,9 @@ def validate_config(config:dict, *, require_complete:bool=True)->list[dict]:
         "trapani-luglio-musicale-2026":("www.lugliomusicale.it","/it/luglio-musicale-stagioni/stagione-2026/"),
         "haydn-rolling-opera":("www.haydn.it","/eventi/area/opera"),
         "asti-alfieri-rolling-opera":("www.teatroalfieriasti.it","/events/categoria/fuori-abbonamento/"),
+        "cesena-bonci-rolling-opera":("cesena.emiliaromagnateatro.com","/"),
+        "massa-guglielmi-rolling-opera":("www.teatroguglielmi.it","/spettacoli"),
+        "carpi-comunale-rolling-opera":("teatrocarpi.it","/shows-category/musica-classica/"),
         "aosta-splendor-rolling-opera":("saisonculturellevda.it","/spettacoli/musica/"),
         "rimini-galli-rolling-opera":("www.comune.rimini.it","/vivere-il-comune/luoghi/centro-la-cultura/teatro-amintore-galli"),
         "savona-giocosa-rolling-opera":("operagiocosa.it","/"),
@@ -2049,6 +2054,10 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
                     today=date.fromisoformat(timestamp[:10]),
                     fetch=lambda target:tls_fetch(target).html,
                     registry=json.loads(REGISTRY.read_text(encoding="utf-8")))
+            elif item["key"] in ("cesena-bonci-rolling-opera","massa-guglielmi-rolling-opera","carpi-comunale-rolling-opera"):
+                from opera_atlas.civic_theatres_rolling import scan_calendar
+                urls,rolling_health=scan_calendar(item["key"],page.html,lambda target:fetcher(
+                    db,source_id=row["id"],url=target,network_enabled=True).html)
             elif item["key"] == "aosta-splendor-rolling-opera":
                 from opera_atlas.aosta_splendor_rolling import scan_calendar
                 urls,rolling_health=scan_calendar(page.html,lambda target:fetcher(
@@ -2387,8 +2396,9 @@ def _scan_one_source(item,db,fetcher,seen,reviewed,statuses,observed_for_recheck
         urls=verified
         if adapter in (hortus,goldonetta,ravenna_fest,bic,mv) and not urls and not detail_counts["denied"]:
             rolling_health["programme_state"]="awaiting_official_programme"
+    civic_observation_indexes=rolling_health.pop("observation_indexes",{})
     observed_for_recheck.extend((item["key"],target,
-        future_health["next_season_url"] if target in future_urls else item["url"],
+        future_health["next_season_url"] if target in future_urls else civic_observation_indexes.get(target,item["url"]),
         target in future_urls) for target in urls)
     for url in urls:
         uid="oa-index-"+hashlib.sha256((item["key"]+"|"+url).encode()).hexdigest()[:20]

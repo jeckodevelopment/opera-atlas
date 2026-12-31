@@ -416,6 +416,21 @@
       "source_key": "aosta-splendor-rolling-opera",
       "scope": "dynamic_category",
       "evidence": "Music calendar pagination is discovered from navigation; exact opera category and individual first-party work/composer/date/venue credits."
+    },
+    {
+      "source_key": "cesena-bonci-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Official current calendar; detail independently verifies complete opera, credited composer and local date/time; future repertoire independent."
+    },
+    {
+      "source_key": "massa-guglielmi-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Official current calendar; detail independently verifies complete opera, credited composer and local date/time; future repertoire independent."
+    },
+    {
+      "source_key": "carpi-comunale-rolling-opera",
+      "scope": "dynamic_category",
+      "evidence": "Official current calendar; detail independently verifies complete opera, credited composer and local date/time; future repertoire independent."
     }
   ]
 }

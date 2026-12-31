@@ -1998,7 +1998,22 @@ def collect(candidates:dict,previous:dict,*,network_enabled:bool,
                 ]
                 from opera_atlas.matera_camu_rolling import SOURCES as new_sources
                 from opera_atlas.arezzo_luni_rolling import SOURCES as local_sources
-                if item["source_key"] in local_sources or item["source_key"] in new_sources or item["source_key"] in ("aosta-splendor-rolling-opera","rimini-galli-rolling-opera","ravenna-alighieri-rolling-opera","livorno-hortus-harmonicus-rolling","livorno-visit-opera-oggi","ravenna-festival-rolling-opera","bellini-international-context-rolling","monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
+                from opera_atlas.civic_theatres_rolling import SOURCES as CIVIC, CARPI, carpi_seasons, parse_detail as civic_detail
+                def civic_facts():
+                    season=None
+                    if item["source_key"]==CARPI:
+                        index_key=(source_id,CIVIC[CARPI][0])
+                        index_page=fetched_pages.get(index_key)
+                        if index_page is None:
+                            index_page=fetcher(db,source_id=source_id,url=CIVIC[CARPI][0],network_enabled=True)
+                            fetched_pages[index_key]=index_page
+                        season=carpi_seasons(index_page.html).get(item["official_url"])
+                    title,composer,venue,dates=civic_detail(item["source_key"],page.html,item["official_url"],season=season)
+                    return [{"event_title":title,"composer":composer,"venue":venue,
+                             "date":day,"starts_at":official_local_time(day,clock)} for day,clock in dates]
+                if item["source_key"] in CIVIC:
+                    parsers=[("official_civic_venue_credit",civic_facts)]
+                elif item["source_key"] in local_sources or item["source_key"] in new_sources or item["source_key"] in ("aosta-splendor-rolling-opera","rimini-galli-rolling-opera","ravenna-alighieri-rolling-opera","livorno-hortus-harmonicus-rolling","livorno-visit-opera-oggi","ravenna-festival-rolling-opera","bellini-international-context-rolling","monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
                     parsers=[("official_venue_credit",lambda:parse_known_opera_detail(
                         item["source_key"],item["official_url"],page.html,registry))]
                 elif item["source_key"].startswith(("ferrara-","goldoni-livorno-","jesi-","ancona-")) or item["source_key"] in ("opera-roma-season-2026-27","verdi-trieste-season-2026-27","lirico-cagliari-opera-2027","bellini-catania-opera-2026-27","modena-opera-2026-27","modena-teatro-opera-2026-27","giglio-lucca-opera-2026-27","piacenza-opera-2026-27","reggio-valli-opera-2026-27","fenice-opera-2026-27","scala-season-2026-27","arena-festival-2027","parma-opera-2027","massimo-season-2026-27","carlo-felice-season-2026-27","donizetti-opera-2026","donizetti-opera-2027","bologna-comunale-opera-2026","bologna-comunale-opera-2027","petruzzelli-opera-2026","petruzzelli-opera-2027","pisa-verdi-opera-2026-27","filarmonico-verona-opera-2027","filarmonico-verona-rolling-opera","salerno-verdi-opera-2026","salerno-verdi-rolling-opera","macerata-festival-2027","macerata-festival-rolling","coccia-novara-opera-2027","coccia-novara-rolling-opera","ravenna-alighieri-cherubini-2027","ravenna-cherubini-rolling-opera","goldoni-livorno-rolling-lirica","sassari-de-carolis-rolling-opera","savona-giocosa-rolling-opera","haydn-rolling-opera","trapani-luglio-musicale-2026","cosenza-rendano-rolling-opera","cosenza-inprimafila-rolling-opera","martina-valle-itria-2026","mantova-sociale-rolling-opera","vicenza-olimpico-rolling-opera","taormina-arte-rolling-opera","taormina-opera-festival-rolling","taormina-fondazione-rolling-opera","pesaro-rof-2026","napoli-san-carlo-rolling-opera","lecce-apollo-pinocchio-2026","lecce-politeama-opera-2026"):

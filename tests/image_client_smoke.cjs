@@ -146,6 +146,13 @@ assert.equal(lib.program({program_components:[],program_artwork:novara.artwork,s
 
 // Verify the actual published record is accepted by the runtime photo resolver.
 const theatreFeed=JSON.parse(fs.readFileSync(path.join(root,"public/catalog/venue-directory.json"),"utf8"));
+for(const [id,file] of [["oa-vd-000114","cesena-teatro-alessandro-bonci"],["oa-vd-000115","massa-teatro-guglielmi"],["oa-vd-000116","carpi-teatro-comunale"]]){
+  const v=theatreFeed.venues.find(row=>row.id===id);
+  const photo=lib.venue({...v,venue:v.name,municipality:v.city});
+  assert.equal(photo.src,"/atlas/assets/images/venues/"+file+".jpg");
+  assert.equal(photo.credit,v.photo_credit);
+  assert.notEqual(lib.venue({...v,venue:"Altro teatro",municipality:v.city}).src,photo.src);
+}
 const splendor=theatreFeed.venues.find(v=>v.id==="oa-vd-000113");
 const splendorImage=lib.venue({...splendor,venue:splendor.name,municipality:splendor.city});
 assert.equal(splendorImage.src,"/atlas/assets/images/venues/aosta-teatro-splendor.jpg");
