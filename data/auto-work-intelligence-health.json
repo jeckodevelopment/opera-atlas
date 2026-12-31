@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T13:20:22+00:00",
+  "checked_at": "2026-12-31T13:38:21+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -542,6 +542,13 @@
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/bona-sforza-krautze-14-20-settembre/"
     },
     {
+      "candidate_id": "oa-index-20d244838d775981e577",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000068",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/la-cenerentola-3/"
+    },
+    {
       "candidate_id": "oa-index-20f405e0ffdc62c59cf3",
       "status": "already_catalogued",
       "work_id": "oa-w-000059",
@@ -668,6 +675,13 @@
       "official_url": "https://www.puccinifestival.it/biglietteria/"
     },
     {
+      "candidate_id": "oa-index-2fade7b16e9e16f19400",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000045",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-le-nozze-di-figaro.html"
+    },
+    {
       "candidate_id": "oa-index-2ffd782e0a99b2433e13",
       "status": "already_catalogued",
       "work_id": "oa-w-000039",
@@ -694,6 +708,13 @@
       "work_id": "oa-w-000154",
       "source_key": "rovigo-sociale-opera-2026-27",
       "official_url": "https://www.comune.rovigo.it/teatrosociale/dettaglio-teatro/eventi/pimpinone"
+    },
+    {
+      "candidate_id": "oa-index-313553e66dc079e155ea",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000045",
+      "source_key": "carlo-felice-season-2026-27",
+      "official_url": "https://www.carlofelice.it/spettacolo/le-nozze-di-figaro/"
     },
     {
       "candidate_id": "oa-index-32b900ccbb0a5bf4a331",
@@ -750,6 +771,13 @@
       "work_id": "oa-w-000027",
       "source_key": "messina-vittorio-opera-2026-27",
       "official_url": "https://www.teatrovittorioemanuele.it/evento/al-cavallino-bianco/"
+    },
+    {
+      "candidate_id": "oa-index-3aa6d715b2441337554c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000015",
+      "source_key": "asti-alfieri-rolling-opera",
+      "official_url": "https://www.teatroalfieriasti.it/event/aida/"
     },
     {
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
@@ -1543,6 +1571,13 @@
       "official_url": "https://www.hortusharmonicus.it/portfolio/ladriano-in-siria/"
     },
     {
+      "candidate_id": "oa-index-8a02439844aececbb7b1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000018",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-macbeth-2/"
+    },
+    {
       "candidate_id": "oa-index-8a286806af9eac475fe7",
       "status": "already_catalogued",
       "work_id": "oa-w-000045",
@@ -2012,6 +2047,13 @@
       "official_url": "https://www.teatromassimo.it/event/macbeth/"
     },
     {
+      "candidate_id": "oa-index-b18ad6d8e84b1a7baca4",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000019",
+      "source_key": "messina-vittorio-opera-2026-27",
+      "official_url": "https://www.teatrovittorioemanuele.it/evento/madama-butterfly/"
+    },
+    {
       "candidate_id": "oa-index-b1c24780a29d634e5fa4",
       "status": "already_catalogued",
       "work_id": "oa-w-000025",
@@ -2031,6 +2073,13 @@
       "work_id": "oa-w-000014",
       "source_key": "pisa-verdi-opera-2026-27",
       "official_url": "https://teatrodipisa.it/spettacolo/otello/"
+    },
+    {
+      "candidate_id": "oa-index-b3379608cf8b8252c670",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000006",
+      "source_key": "ravenna-cherubini-rolling-opera",
+      "official_url": "https://www.orchestracherubini.it/eventi/pagliacci-2/"
     },
     {
       "candidate_id": "oa-index-b372b317894fe260b18e",
