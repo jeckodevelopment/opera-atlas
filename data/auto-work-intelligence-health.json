@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T18:48:44+00:00",
+  "checked_at": "2026-12-31T21:36:47+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-9524b82a02cdbb54158e--work-d617300472bee919f627",
@@ -272,6 +272,13 @@
       "official_url": "https://www.iteatri.re.it/spettacolo/simon-boccanegra-2/"
     },
     {
+      "candidate_id": "oa-index-08cced7c692f378fc12d",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "official_url": "https://www.vicenzainlirica.it/il-barbiere-di-siviglia-rossini/"
+    },
+    {
       "candidate_id": "oa-index-09ac4a16bd5a9c6c6c36",
       "status": "already_catalogued",
       "work_id": "oa-w-000115",
@@ -370,6 +377,13 @@
       "official_url": "https://www.maggiofiorentino.com/events/les-contes-dhoffmann"
     },
     {
+      "candidate_id": "oa-index-1568f21ee81d905acbb8",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/nabucco/"
+    },
+    {
       "candidate_id": "oa-index-156e9eb0974a8080383a",
       "status": "already_catalogued",
       "work_id": "oa-w-000019",
@@ -466,6 +480,13 @@
       "work_id": "oa-w-000048",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/fidelio/"
+    },
+    {
+      "candidate_id": "oa-index-1bd5a6c00a72b00b0783",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000074",
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/code-unknown/"
     },
     {
       "candidate_id": "oa-index-1bf92e353f6745bc2b3a",
@@ -965,6 +986,13 @@
       "official_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/"
     },
     {
+      "candidate_id": "oa-index-458729bf32c4a7225c9b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000122",
+      "source_key": "festival-verdi-rolling",
+      "official_url": "https://teatroregioparma.it/spettacolo/stiffelio/"
+    },
+    {
       "candidate_id": "oa-index-47cec5ba524c35eb01c8",
       "status": "already_catalogued",
       "work_id": "oa-w-000045",
@@ -1026,6 +1054,13 @@
       "work_id": "oa-w-000009",
       "source_key": "martina-valle-itria-2026",
       "official_url": "https://www.festivaldellavalleditria.it/spettacolo/carmen/2026-07-25"
+    },
+    {
+      "candidate_id": "oa-index-517cd1ac796fba1d28a5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000118",
+      "source_key": "martina-valle-itria-2026",
+      "official_url": "https://www.festivaldellavalleditria.it/spettacolo/il-schiavo-di-sua-moglie/2026-07-24"
     },
     {
       "candidate_id": "oa-index-51e45868ab01cdc72d39",
@@ -2022,6 +2057,13 @@
       "official_url": "https://www.teatromassimo.it/event/lucia-di-lammermoor-2/"
     },
     {
+      "candidate_id": "oa-index-a30b341b7c30e42e7f19",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000114",
+      "source_key": "pesaro-rof-2026",
+      "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/"
+    },
+    {
       "candidate_id": "oa-index-a3163e12d207365ab1a1",
       "status": "already_catalogued",
       "work_id": "oa-w-000022",
@@ -2083,6 +2125,13 @@
       "work_id": "oa-w-000124",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/lorfeo-monteverdi/"
+    },
+    {
+      "candidate_id": "oa-index-a862c874af4f8da5593b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000096",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/richard-wagner-der-fliegender-hollander-lolandese-volante/"
     },
     {
       "candidate_id": "oa-index-a8c54384e937bfaacf11",
