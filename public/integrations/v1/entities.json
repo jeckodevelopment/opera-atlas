@@ -5609,6 +5609,72 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000088"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000176",
+      "image": {
+        "alt": "Ritratto di Ermanno Wolf-Ferrari",
+        "author": "Fotografo non identificato nella pubblicazione originale del 1910",
+        "credit": "Sang und Klang, vol. 3, Berlino (1910) — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg"
+      },
+      "subtitle": "Ermanno Wolf-Ferrari",
+      "title": "I quatro rusteghi",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/i-quatro-rusteghi/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000013"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000177",
+      "image": {
+        "alt": "Ritratto di Christoph Willibald Gluck",
+        "author": "Joseph-Siffred Duplessis",
+        "credit": "Joseph-Siffred Duplessis — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Joseph_Siffred_Duplessis_-_Christoph_Willibald_Gluck_-_Google_Art_Project.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Joseph_Siffred_Duplessis_-_Christoph_Willibald_Gluck_-_Google_Art_Project.jpg/960px-Joseph_Siffred_Duplessis_-_Christoph_Willibald_Gluck_-_Google_Art_Project.jpg"
+      },
+      "subtitle": "Christoph Willibald Gluck",
+      "title": "Orfeo ed Euridice",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/orfeo-ed-euridice/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000178",
+      "image": {
+        "alt": "Ritratto di Giacomo Puccini",
+        "author": "Marchetti",
+        "credit": "Marchetti — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Puccini_nel_1910_(I).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Puccini_nel_1910_%28I%29.jpg"
+      },
+      "subtitle": "Giacomo Puccini",
+      "title": "Manon Lescaut",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/manon-lescaut/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -13547,6 +13613,329 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000034"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000477",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Fraschini",
+      "title": "Carmen",
+      "type": "production",
+      "url": "https://opera.plus/atlas/pavia/teatro-fraschini/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000034"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000478",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Donizetti",
+      "title": "Carmen",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bergamo/teatro-donizetti/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000049"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000479",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Ponchielli",
+      "title": "Don Quichotte",
+      "type": "production",
+      "url": "https://opera.plus/atlas/cremona/teatro-ponchielli/don-quichotte/",
+      "work_ids": [
+        "oa-w-000030"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000034"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000480",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Pavarotti-Freni",
+      "title": "Carmen",
+      "type": "production",
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000481",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Pavarotti-Freni",
+      "title": "Stiffelio",
+      "type": "production",
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/stiffelio/",
+      "work_ids": [
+        "oa-w-000122"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000482",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Pavarotti-Freni",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000483",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Pavarotti-Freni",
+      "title": "L’italiana in Algeri",
+      "type": "production",
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000088"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000484",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Pavarotti-Freni",
+      "title": "I quatro rusteghi",
+      "type": "production",
+      "url": "https://opera.plus/atlas/modena/teatro-comunale-pavarotti-freni/i-quatro-rusteghi/",
+      "work_ids": [
+        "oa-w-000176"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000034"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000485",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Municipale",
+      "title": "Carmen",
+      "type": "production",
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/carmen/",
+      "work_ids": [
+        "oa-w-000009"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000486",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Municipale",
+      "title": "Don Giovanni",
+      "type": "production",
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/don-giovanni/",
+      "work_ids": [
+        "oa-w-000023"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000487",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Municipale",
+      "title": "L’italiana in Algeri",
+      "type": "production",
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000018"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000488",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Municipale",
+      "title": "Cronaca di un amore. Callas e Pasolini",
+      "type": "production",
+      "url": "https://opera.plus/atlas/piacenza/teatro-municipale/cronaca-di-un-amore-callas-e-pasolini/",
+      "work_ids": [
+        "oa-w-000104"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000489",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Valli",
+      "title": "Stiffelio",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/stiffelio/",
+      "work_ids": [
+        "oa-w-000122"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000490",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Valli",
+      "title": "L’italiana in Algeri",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000013"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000491",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Valli",
+      "title": "Orfeo ed Euridice",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-emilia/teatro-valli/orfeo-ed-euridice/",
+      "work_ids": [
+        "oa-w-000177"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000492",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Sociale",
+      "title": "L’italiana in Algeri",
+      "type": "production",
+      "url": "https://opera.plus/atlas/trento/teatro-sociale/italiana-in-algeri/",
+      "work_ids": [
+        "oa-w-000002"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000013"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000493",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Regio di Parma",
+      "title": "Orfeo ed Euridice",
+      "type": "production",
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/orfeo-ed-euridice/",
+      "work_ids": [
+        "oa-w-000177"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000069"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000494",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Regio di Parma",
+      "title": "Norma",
+      "type": "production",
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/norma/",
+      "work_ids": [
+        "oa-w-000031"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000495",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Regio di Parma",
+      "title": "Manon Lescaut",
+      "type": "production",
+      "url": "https://opera.plus/atlas/parma/teatro-regio-di-parma/manon-lescaut/",
+      "work_ids": [
+        "oa-w-000178"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14757,5 +15146,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "354e425f790dff867688ae3998ab5d1d9e8a27bf"
+  "source_revision": "e51ddb815d57130f0adebab5c4f7f4b40400f0fd"
 }
