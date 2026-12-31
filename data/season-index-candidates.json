@@ -110,6 +110,14 @@
       "observation_month": "2026-12"
     },
     {
+      "id": "oa-index-02d85908938deda12df7",
+      "source_key": "ravenna-festival-rolling-opera",
+      "official_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:50:06+00:00",
+      "last_seen": "2026-12-31T09:50:06+00:00"
+    },
+    {
       "id": "oa-index-02ebca40960e0479d817",
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/il-castello-del-principe-barbablunetrebko-nanasi/",
@@ -7154,14 +7162,6 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
       "last_seen": "2026-11-22T11:43:57+00:00"
-    },
-    {
-      "id": "oa-index-02d85908938deda12df7",
-      "source_key": "ravenna-festival-rolling-opera",
-      "official_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
-      "status": "needs_review",
-      "first_seen": "2026-12-31T09:50:06+00:00",
-      "last_seen": "2026-12-31T09:50:06+00:00"
     }
   ]
 }

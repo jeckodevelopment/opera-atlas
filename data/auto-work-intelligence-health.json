@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T09:48:10+00:00",
+  "checked_at": "2026-12-31T10:02:26+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -127,6 +127,13 @@
       "work_id": "oa-w-000057",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/hansel-und-gretel/"
+    },
+    {
+      "candidate_id": "oa-index-02d85908938deda12df7",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000066",
+      "source_key": "ravenna-festival-rolling-opera",
+      "official_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/"
     },
     {
       "candidate_id": "oa-index-02ebca40960e0479d817",
