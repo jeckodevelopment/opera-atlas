@@ -869,6 +869,13 @@
       "official_url": "https://eventi.visit-livorno.it/",
       "access_status": "approved",
       "min_links": 1
+    },
+    {
+      "key": "ravenna-festival-rolling-opera",
+      "url": "https://www.ravennafestival.org/",
+      "official_url": "https://www.ravennafestival.org/",
+      "access_status": "approved",
+      "min_links": 1
     }
   ]
 }

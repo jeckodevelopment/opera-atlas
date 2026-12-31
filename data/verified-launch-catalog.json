@@ -11521,6 +11521,25 @@
           "18:00"
         ]
       ]
+    },
+    {
+      "key": "auto-02d85908938deda1",
+      "title": "La clemenza di Tito",
+      "composer": "Wolfgang Amadeus Mozart",
+      "venue": "Teatro Dante Alighieri",
+      "municipality": "Ravenna",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.ravennafestival.org/events/la-clemenza-di-tito/",
+      "dates": [
+        [
+          "2026-11-13",
+          "20:00"
+        ],
+        [
+          "2026-11-16",
+          "20:00"
+        ]
+      ]
     }
   ]
 }

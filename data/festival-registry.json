@@ -107,6 +107,17 @@
       "source_path_prefixes": [
         "/"
       ]
+    },
+    {
+      "id": "ravenna-festival",
+      "template_id": "ravenna-festival-2026",
+      "official_url": "https://www.ravennafestival.org/",
+      "source_hosts": [
+        "www.ravennafestival.org"
+      ],
+      "source_path_prefixes": [
+        "/events/"
+      ]
     }
   ]
 }
