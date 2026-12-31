@@ -468,19 +468,19 @@ def verified_venue(source_key:str,rows:list[dict],registry:dict):
     if source_key=="savona-giocosa-rolling-opera":
         # The official Opera Giocosa programme uses the short theatre name.
         # Preserve raw evidence while resolving one canonical physical venue.
-        permitted={"Teatro Chiabrera","Teatro Gabriello Chiabrera"}
+        permitted={"Teatro Chiabrera","Teatro Gabriello Chiabrera","Fortezza del Priamar"}
     if source_key in ("monteverdi-festival-archive-rolling","monteverdi-festival-current-rolling"):
         permitted={"Teatro Ponchielli","Teatro Bibiena","Chiesa di Sant’Agostino"}
         if venue=="Teatro Bibiena":city="Mantova"
     if venue not in permitted:return None
     canonical_name=("Teatro Gabriello Chiabrera"
-                    if source_key=="savona-giocosa-rolling-opera" else
+                    if source_key=="savona-giocosa-rolling-opera" and venue in {"Teatro Chiabrera","Teatro Gabriello Chiabrera"} else
                     "Teatro Sociale di Mantova"
                     if source_key=="mantova-sociale-rolling-opera" else
                     INTERNAL_ROOMS.get((source_key,venue),venue))
     found=[(key,value) for key,value in registry["venues"].items()
            if value["city"]==city and value["name"]==canonical_name
-           and key==city+"|"+(default_venue if source_key=="savona-giocosa-rolling-opera" else canonical_name)]
+           and key==city+"|"+(default_venue if source_key=="savona-giocosa-rolling-opera" and canonical_name=="Teatro Gabriello Chiabrera" else canonical_name)]
     catalogue_name=(canonical_name if source_key=="mantova-sociale-rolling-opera"
                     else INTERNAL_ROOMS.get((source_key,venue),venue))
     return (city,catalogue_name,found[0][1] if found else None) if len(found)<=1 else None
@@ -685,7 +685,7 @@ def split_verified_season(item:dict)->list[dict]:
     if item.get("source_key")=="savona-giocosa-rolling-opera":
         # Official evergreen homepage: independently ticketed, differently
         # credited works share one source URL. Split only fully bounded,
-        # independently verified facts from the Chiabrera; unknown works
+        # independently verified facts from both physical venues; unknown works
         # still follow the usual central authority/editorial gate.
         rows=item.get("event_facts")
         if not isinstance(rows,list) or not rows:
@@ -693,11 +693,11 @@ def split_verified_season(item:dict)->list[dict]:
         groups={}
         for row in rows:
             if (not isinstance(row,dict)
-                or row.get("venue")!="Teatro Chiabrera"
+                or row.get("venue") not in {"Teatro Chiabrera","Fortezza del Priamar"}
                 or not all(isinstance(row.get(x),str) and row[x]
                            for x in ("event_title","composer","date","starts_at"))):
                 return [item]
-            identity=(row["event_title"],row["composer"])
+            identity=(row["event_title"],row["composer"],row["venue"])
             groups.setdefault(identity,[]).append(row)
         return [{**item,"event_facts":group}
                 for _,group in sorted(groups.items())]

@@ -11647,6 +11647,25 @@
           "21:00"
         ]
       ]
+    },
+    {
+      "key": "auto-06457690ce2088d3",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Fortezza del Priamar",
+      "municipality": "Savona",
+      "region": "Liguria",
+      "source_url": "https://operagiocosa.it/",
+      "dates": [
+        [
+          "2026-06-25",
+          "21:15"
+        ],
+        [
+          "2026-06-27",
+          "21:15"
+        ]
+      ]
     }
   ]
 }

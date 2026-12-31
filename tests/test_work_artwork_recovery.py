@@ -52,6 +52,7 @@ class WorkArtworkRecoveryTests(unittest.TestCase):
         text = (posters.ROOT / ".github/workflows/refresh-work-artwork.yml").read_text()
         self.assertIn("group: opera-atlas-work-artwork", text)
         self.assertIn("python -m scripts.publish_work_posters --allow-network", text)
+        self.assertLess(text.index("run: python -m scripts.publish_work_posters\n"),text.index("Test poster identity and recovery"))
         self.assertIn("python -m scripts.publish_work_posters --check", text)
         self.assertIn("python -m scripts.safe_push_catalog", text)
         self.assertIn("python -m scripts.research_work_artwork", text)

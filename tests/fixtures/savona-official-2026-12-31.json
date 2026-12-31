@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "evidence": [
+    {
+      "candidate_id": "oa-index-a4402559616047a0367b",
+      "source_key": "savona-giocosa-rolling-opera",
+      "source_url": "https://operagiocosa.it/",
+      "content_sha256": "5ebd0e480c68521ed4c3f81176e97887afc4b2b29a090144843e862c0c704074",
+      "checked_at": "2026-12-31T10:33:54+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L’arca di Noè",
+          "composer": "Benjamin Britten",
+          "venue": "Teatro Chiabrera",
+          "date": "2026-06-06",
+          "starts_at": "2026-06-06T18:00:00+02:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Fortezza del Priamar",
+          "date": "2026-06-25",
+          "starts_at": "2026-06-25T21:15:00+02:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Fortezza del Priamar",
+          "date": "2026-06-27",
+          "starts_at": "2026-06-27T21:15:00+02:00"
+        },
+        {
+          "event_title": "La Traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Chiabrera",
+          "date": "2026-10-23",
+          "starts_at": "2026-10-23T20:00:00+02:00"
+        },
+        {
+          "event_title": "La Traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Chiabrera",
+          "date": "2026-10-24",
+          "starts_at": "2026-10-24T18:00:00+02:00"
+        },
+        {
+          "event_title": "La Traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Chiabrera",
+          "date": "2026-10-25",
+          "starts_at": "2026-10-25T15:30:00+01:00"
+        },
+        {
+          "event_title": "I salvatori della mezzanotte",
+          "composer": "Daniele Furlati",
+          "venue": "Teatro Chiabrera",
+          "date": "2026-11-07",
+          "starts_at": "2026-11-07T18:00:00+01:00"
+        }
+      ]
+    }
+  ]
+}
