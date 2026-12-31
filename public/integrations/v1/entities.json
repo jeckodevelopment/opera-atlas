@@ -1900,6 +1900,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "ravenna-festival",
+      "image": null,
+      "subtitle": "Ravenna",
+      "title": "Ravenna Festival",
+      "type": "festival",
+      "url": "https://opera.plus/atlas/directory.html?section=festival&id=ravenna-festival-2026"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "rossini-opera-festival",
       "image": null,
       "subtitle": "Pesaro",
@@ -13313,6 +13324,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000470",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Dante Alighieri",
+      "title": "La clemenza di Tito",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ravenna/teatro-dante-alighieri/la-clemenza-di-tito/",
+      "work_ids": [
+        "oa-w-000066"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14490,5 +14518,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "61b456999990ab50284b292d77392a89aec30c5a"
+  "source_revision": "7e2dde410115151a3e2a1f05469f081d730f9f90"
 }
