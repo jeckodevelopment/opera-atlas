@@ -862,6 +862,25 @@
         }
       ]
     },
+    "Claudio Monteverdi - L’incoronazione di Poppea - title page of the libretto - Venice 1656.png": {
+      "author": "Claudio Monteverdi, Giovanni Francesco Busenello",
+      "credit": "Claudio Monteverdi, Giovanni Francesco Busenello — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/8785d974d50bd9955566151ad526c22532ff102a770997e3096c7ca77b905d3d.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Claudio_Monteverdi_-_L%E2%80%99incoronazione_di_Poppea_-_title_page_of_the_libretto_-_Venice_1656.png",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000174:oa-w-000174",
+            "public/catalog/work-posters.json.works.oa-w-000174:oa-w-000174.image_url"
+          ],
+          "source": "Claudio Monteverdi - L’incoronazione di Poppea - title page of the libretto - Venice 1656.png"
+        }
+      ]
+    },
     "Colombo (baritono), figurino di Adolf Hohenstein per Cristoforo Colombo (1918) - Archivio Storico Ricordi ICON002357.jpg": {
       "author": "Adolfo Hohenstein",
       "credit": "Adolfo Hohenstein — Wikimedia Commons — CC-BY-SA-4.0",
@@ -934,7 +953,9 @@
           "group": "commons",
           "origins": [
             "data/venue-directory.json.venues[108]:oa-vd-000110",
-            "data/venue-directory.json.venues[108]:oa-vd-000110.photo_file"
+            "data/venue-directory.json.venues[108]:oa-vd-000110.photo_file",
+            "public/catalog/venue-directory.json.venues[108]:oa-vd-000110",
+            "public/catalog/venue-directory.json.venues[108]:oa-vd-000110.photo_file"
           ],
           "source": "Cremona, sant'agostino, facciata.jpg"
         }
@@ -3405,7 +3426,9 @@
           "group": "commons",
           "origins": [
             "data/venue-directory.json.venues[107]:oa-vd-000109",
-            "data/venue-directory.json.venues[107]:oa-vd-000109.photo_file"
+            "data/venue-directory.json.venues[107]:oa-vd-000109.photo_file",
+            "public/catalog/venue-directory.json.venues[107]:oa-vd-000109",
+            "public/catalog/venue-directory.json.venues[107]:oa-vd-000109.photo_file"
           ],
           "source": "Mantova, teatro bibiena, interno 01.jpg"
         }
@@ -3527,6 +3550,25 @@
         }
       ]
     },
+    "Mosaic of empress Theodora, Ravenna, San Vitale, 547.jpg": {
+      "author": "Meister von San Vitale in Ravenna",
+      "credit": "Meister von San Vitale in Ravenna — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/c1d12b78240376c57a0a6cce61d3fca75e2e1a5895b31003ac760217e4dfc8e7.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_empress_Theodora,_Ravenna,_San_Vitale,_547.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000175:oa-w-000175",
+            "public/catalog/work-posters.json.works.oa-w-000175:oa-w-000175.image_url"
+          ],
+          "source": "Mosaic of empress Theodora, Ravenna, San Vitale, 547.jpg"
+        }
+      ]
+    },
     "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg": {
       "author": "Autore non identificato — locandina del Burgtheater, 1782",
       "credit": "Autore non identificato — locandina del Burgtheater, 1782 — Wikimedia Commons — Public Domain",
@@ -3621,6 +3663,25 @@
             "public/catalog/venue-directory.json.venues[20]:oa-v-000056.photo_file"
           ],
           "source": "Novara Palazzo Natta.jpg"
+        }
+      ]
+    },
+    "Nozze di Teti e di Peleo Orazio Persiani Venice 1639 title page.jpg": {
+      "author": "Printed by Giacomo Sarzina, Venice, 1639",
+      "credit": "Printed by Giacomo Sarzina, Venice, 1639 — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/8ff33c361143920f0cf536a89ea520361060c33fad1395e5dc0c9b70546e7960.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nozze_di_Teti_e_di_Peleo_Orazio_Persiani_Venice_1639_title_page.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173",
+            "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173.image_url"
+          ],
+          "source": "Nozze di Teti e di Peleo Orazio Persiani Venice 1639 title page.jpg"
         }
       ]
     },
@@ -4669,8 +4730,8 @@
           "origins": [
             "data/venue-directory.json.venues[14]:oa-v-000014",
             "data/venue-directory.json.venues[14]:oa-v-000014.photo_file",
-            "public/catalog/v2/festival-directory.json.festivals[9]:ravenna-festival",
-            "public/catalog/v2/festival-directory.json.festivals[9]:ravenna-festival.photo_file",
+            "public/catalog/v2/festival-directory.json.festivals[10]:ravenna-festival",
+            "public/catalog/v2/festival-directory.json.festivals[10]:ravenna-festival.photo_file",
             "public/catalog/venue-directory.json.venues[13]:oa-v-000014",
             "public/catalog/venue-directory.json.venues[13]:oa-v-000014.photo_file",
             "site/image-client.js:FILES"
@@ -5015,6 +5076,8 @@
           "origins": [
             "data/venue-directory.json.venues[5]:oa-v-000005",
             "data/venue-directory.json.venues[5]:oa-v-000005.photo_file",
+            "public/catalog/v2/festival-directory.json.festivals[9]:monteverdi-festival",
+            "public/catalog/v2/festival-directory.json.festivals[9]:monteverdi-festival.photo_file",
             "public/catalog/venue-directory.json.venues[4]:oa-v-000005",
             "public/catalog/venue-directory.json.venues[4]:oa-v-000005.photo_file",
             "site/image-client.js:FILES"
@@ -5059,8 +5122,8 @@
           "origins": [
             "data/venue-directory.json.venues[37]:oa-vd-000038",
             "data/venue-directory.json.venues[37]:oa-vd-000038.photo_file",
-            "public/catalog/v2/festival-directory.json.festivals[10]:rossini-opera-festival",
-            "public/catalog/v2/festival-directory.json.festivals[10]:rossini-opera-festival.photo_file",
+            "public/catalog/v2/festival-directory.json.festivals[11]:rossini-opera-festival",
+            "public/catalog/v2/festival-directory.json.festivals[11]:rossini-opera-festival.photo_file",
             "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
             "public/catalog/venue-directory.json.venues[55]:oa-vd-000038.photo_file"
           ],
@@ -5504,8 +5567,8 @@
           "origins": [
             "data/venue-directory.json.venues[62]:oa-vd-000059",
             "data/venue-directory.json.venues[62]:oa-vd-000059.photo_file",
-            "public/catalog/v2/festival-directory.json.festivals[12]:vicenza-in-lirica",
-            "public/catalog/v2/festival-directory.json.festivals[12]:vicenza-in-lirica.photo_file",
+            "public/catalog/v2/festival-directory.json.festivals[13]:vicenza-in-lirica",
+            "public/catalog/v2/festival-directory.json.festivals[13]:vicenza-in-lirica.photo_file",
             "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
             "public/catalog/venue-directory.json.venues[76]:oa-vd-000059.photo_file"
           ],
@@ -7833,6 +7896,32 @@
         ],
         "status": "original_ready"
       },
+      "Claudio Monteverdi - L’incoronazione di Poppea - title page of the libretto - Venice 1656.png": {
+        "asset": {
+          "archive_key": "Claudio Monteverdi - L’incoronazione di Poppea - title page of the libretto - Venice 1656.png",
+          "author": "Claudio Monteverdi, Giovanni Francesco Busenello",
+          "bytes": 46046,
+          "credit": "Claudio Monteverdi, Giovanni Francesco Busenello — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 674,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "7b0065051e55ae31d61223b7ab7b757b30fa13e642a02e4ecc3ee80ab595e402",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Claudio_Monteverdi_-_L%E2%80%99incoronazione_di_Poppea_-_title_page_of_the_libretto_-_Venice_1656.png",
+          "path": "/atlas/assets/images/media/8785d974d50bd9955566151ad526c22532ff102a770997e3096c7ca77b905d3d.webp",
+          "sha256": "8785d974d50bd9955566151ad526c22532ff102a770997e3096c7ca77b905d3d",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Claudio_Monteverdi_-_L%E2%80%99incoronazione_di_Poppea_-_title_page_of_the_libretto_-_Venice_1656.png",
+          "usage_scope": "general",
+          "verified_at": 1798713309,
+          "width": 431
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000174:oa-w-000174",
+          "public/catalog/work-posters.json.works.oa-w-000174:oa-w-000174.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Colombo (baritono), figurino di Adolf Hohenstein per Cristoforo Colombo (1918) - Archivio Storico Ricordi ICON002357.jpg": {
         "asset": {
           "archive_key": "Colombo (baritono), figurino di Adolf Hohenstein per Cristoforo Colombo (1918) - Archivio Storico Ricordi ICON002357.jpg",
@@ -7935,7 +8024,9 @@
         },
         "origins": [
           "data/venue-directory.json.venues[108]:oa-vd-000110",
-          "data/venue-directory.json.venues[108]:oa-vd-000110.photo_file"
+          "data/venue-directory.json.venues[108]:oa-vd-000110.photo_file",
+          "public/catalog/venue-directory.json.venues[108]:oa-vd-000110",
+          "public/catalog/venue-directory.json.venues[108]:oa-vd-000110.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11017,7 +11108,9 @@
         },
         "origins": [
           "data/venue-directory.json.venues[107]:oa-vd-000109",
-          "data/venue-directory.json.venues[107]:oa-vd-000109.photo_file"
+          "data/venue-directory.json.venues[107]:oa-vd-000109.photo_file",
+          "public/catalog/venue-directory.json.venues[107]:oa-vd-000109",
+          "public/catalog/venue-directory.json.venues[107]:oa-vd-000109.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11179,6 +11272,32 @@
         ],
         "status": "original_ready"
       },
+      "Mosaic of empress Theodora, Ravenna, San Vitale, 547.jpg": {
+        "asset": {
+          "archive_key": "Mosaic of empress Theodora, Ravenna, San Vitale, 547.jpg",
+          "author": "Meister von San Vitale in Ravenna",
+          "bytes": 382186,
+          "credit": "Meister von San Vitale in Ravenna — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1200,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "5062db923d0f808ebd2e4154ea40cb445a5940dafb46c448c4b17e4deeab7151",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Mosaic_of_empress_Theodora%2C_Ravenna%2C_San_Vitale%2C_547.jpg/960px-Mosaic_of_empress_Theodora%2C_Ravenna%2C_San_Vitale%2C_547.jpg",
+          "path": "/atlas/assets/images/media/c1d12b78240376c57a0a6cce61d3fca75e2e1a5895b31003ac760217e4dfc8e7.webp",
+          "sha256": "c1d12b78240376c57a0a6cce61d3fca75e2e1a5895b31003ac760217e4dfc8e7",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_empress_Theodora,_Ravenna,_San_Vitale,_547.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798713309,
+          "width": 708
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000175:oa-w-000175",
+          "public/catalog/work-posters.json.works.oa-w-000175:oa-w-000175.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg": {
         "asset": {
           "archive_key": "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg",
@@ -11286,6 +11405,32 @@
           "data/venue-directory.json.venues[68]:oa-v-000056.photo_file",
           "public/catalog/venue-directory.json.venues[20]:oa-v-000056",
           "public/catalog/venue-directory.json.venues[20]:oa-v-000056.photo_file"
+        ],
+        "status": "original_ready"
+      },
+      "Nozze di Teti e di Peleo Orazio Persiani Venice 1639 title page.jpg": {
+        "asset": {
+          "archive_key": "Nozze di Teti e di Peleo Orazio Persiani Venice 1639 title page.jpg",
+          "author": "Printed by Giacomo Sarzina, Venice, 1639",
+          "bytes": 44750,
+          "credit": "Printed by Giacomo Sarzina, Venice, 1639 — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 819,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "e5f2c63951bb7757c0bdbbd319316ce711dfed6adb5ab7cde8086d8d50ba28bd",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Nozze_di_Teti_e_di_Peleo_Orazio_Persiani_Venice_1639_title_page.jpg",
+          "path": "/atlas/assets/images/media/8ff33c361143920f0cf536a89ea520361060c33fad1395e5dc0c9b70546e7960.webp",
+          "sha256": "8ff33c361143920f0cf536a89ea520361060c33fad1395e5dc0c9b70546e7960",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nozze_di_Teti_e_di_Peleo_Orazio_Persiani_Venice_1639_title_page.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798713309,
+          "width": 396
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173",
+          "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173.image_url"
         ],
         "status": "original_ready"
       },
@@ -11683,7 +11828,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1798713152,
+          "verified_at": 1798713328,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -12603,8 +12748,8 @@
         "origins": [
           "data/venue-directory.json.venues[14]:oa-v-000014",
           "data/venue-directory.json.venues[14]:oa-v-000014.photo_file",
-          "public/catalog/v2/festival-directory.json.festivals[9]:ravenna-festival",
-          "public/catalog/v2/festival-directory.json.festivals[9]:ravenna-festival.photo_file",
+          "public/catalog/v2/festival-directory.json.festivals[10]:ravenna-festival",
+          "public/catalog/v2/festival-directory.json.festivals[10]:ravenna-festival.photo_file",
           "public/catalog/venue-directory.json.venues[13]:oa-v-000014",
           "public/catalog/venue-directory.json.venues[13]:oa-v-000014.photo_file",
           "site/image-client.js:FILES"
@@ -13063,6 +13208,8 @@
         "origins": [
           "data/venue-directory.json.venues[5]:oa-v-000005",
           "data/venue-directory.json.venues[5]:oa-v-000005.photo_file",
+          "public/catalog/v2/festival-directory.json.festivals[9]:monteverdi-festival",
+          "public/catalog/v2/festival-directory.json.festivals[9]:monteverdi-festival.photo_file",
           "public/catalog/venue-directory.json.venues[4]:oa-v-000005",
           "public/catalog/venue-directory.json.venues[4]:oa-v-000005.photo_file",
           "site/image-client.js:FILES"
@@ -13121,8 +13268,8 @@
         "origins": [
           "data/venue-directory.json.venues[37]:oa-vd-000038",
           "data/venue-directory.json.venues[37]:oa-vd-000038.photo_file",
-          "public/catalog/v2/festival-directory.json.festivals[10]:rossini-opera-festival",
-          "public/catalog/v2/festival-directory.json.festivals[10]:rossini-opera-festival.photo_file",
+          "public/catalog/v2/festival-directory.json.festivals[11]:rossini-opera-festival",
+          "public/catalog/v2/festival-directory.json.festivals[11]:rossini-opera-festival.photo_file",
           "public/catalog/venue-directory.json.venues[55]:oa-vd-000038",
           "public/catalog/venue-directory.json.venues[55]:oa-vd-000038.photo_file"
         ],
@@ -13688,8 +13835,8 @@
         "origins": [
           "data/venue-directory.json.venues[62]:oa-vd-000059",
           "data/venue-directory.json.venues[62]:oa-vd-000059.photo_file",
-          "public/catalog/v2/festival-directory.json.festivals[12]:vicenza-in-lirica",
-          "public/catalog/v2/festival-directory.json.festivals[12]:vicenza-in-lirica.photo_file",
+          "public/catalog/v2/festival-directory.json.festivals[13]:vicenza-in-lirica",
+          "public/catalog/v2/festival-directory.json.festivals[13]:vicenza-in-lirica.photo_file",
           "public/catalog/venue-directory.json.venues[76]:oa-vd-000059",
           "public/catalog/venue-directory.json.venues[76]:oa-vd-000059.photo_file"
         ],
@@ -14247,7 +14394,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1798713152,
+          "verified_at": 1798713328,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -14463,7 +14610,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 1024
         },
         "origins": [
@@ -14527,7 +14674,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 1170
         },
         "origins": [
@@ -14682,7 +14829,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 1170
         },
         "origins": [
@@ -14718,7 +14865,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 900
         },
         "origins": [
@@ -14747,7 +14894,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 1200
         },
         "origins": [
@@ -14955,7 +15102,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1798713152,
+          "verified_at": 1798713328,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -15058,7 +15205,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1798713148,
+          "verified_at": 1798713321,
           "width": 380
         },
         "origins": [
@@ -15666,7 +15813,7 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 258,
+      "original_ready": 261,
       "unresolved": 6
     },
     "external": {
