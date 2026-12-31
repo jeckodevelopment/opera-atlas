@@ -742,6 +742,25 @@
         }
       ]
     },
+    "Cesena Teatro A.Bonci.jpg": {
+      "author": "Otelmar",
+      "credit": "Otelmar — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/78983308dfe0b2247df2202dc22a1c53859973b1f785c7653f6826b2532cd3fc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cesena_Teatro_A.Bonci.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[112]:oa-vd-000114",
+            "data/venue-directory.json.venues[112]:oa-vd-000114.photo_file"
+          ],
+          "source": "Cesena Teatro A.Bonci.jpg"
+        }
+      ]
+    },
     "Charles Gounod (1890) by Nadar.jpg": {
       "author": "Nadar / Adam Cuerden",
       "credit": "Nadar / Adam Cuerden — Wikimedia Commons — Public Domain",
@@ -3491,6 +3510,25 @@
         }
       ]
     },
+    "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg": {
+      "author": "Sgado walter",
+      "credit": "Sgado walter — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/c67617409025623056cf33de020950e59b08e21f58e166273ccb5473f9f7d11d.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[113]:oa-vd-000115",
+            "data/venue-directory.json.venues[113]:oa-vd-000115.photo_file"
+          ],
+          "source": "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg"
+        }
+      ]
+    },
     "Matteo Musumeci - compositore.jpg": {
       "author": "La sonnambula",
       "credit": "La sonnambula — Wikimedia Commons — CC-BY-SA-4.0",
@@ -5555,6 +5593,25 @@
             "public/catalog/venue-directory.json.venues[83]:oa-vd-000085.photo_file"
           ],
           "source": "Teatro comunale Zandonai 04.jpg"
+        }
+      ]
+    },
+    "Teatro comunale di Carpi.jpg": {
+      "author": "Prelvini",
+      "credit": "Prelvini — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/ece31cc8cc4aa7bba64254b7cdf95f691c2be9858ccd06ee61538af9bc128ffa.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_di_Carpi.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "data/venue-directory.json.venues[114]:oa-vd-000116",
+            "data/venue-directory.json.venues[114]:oa-vd-000116.photo_file"
+          ],
+          "source": "Teatro comunale di Carpi.jpg"
         }
       ]
     },
@@ -7925,6 +7982,32 @@
           "public/catalog/work-posters.json.works.oa-w-000005:oa-w-000005",
           "public/catalog/work-posters.json.works.oa-w-000005:oa-w-000005.image_url",
           "site/image-client.js:WORKS"
+        ],
+        "status": "original_ready"
+      },
+      "Cesena Teatro A.Bonci.jpg": {
+        "asset": {
+          "archive_key": "Cesena Teatro A.Bonci.jpg",
+          "author": "Otelmar",
+          "bytes": 118706,
+          "credit": "Otelmar — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 540,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "97f7f6612e4c4b5857c9ae51601c97c82ab5383132b4705efcf498978632e94e",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Cesena_Teatro_A.Bonci.jpg/960px-Cesena_Teatro_A.Bonci.jpg",
+          "path": "/atlas/assets/images/media/78983308dfe0b2247df2202dc22a1c53859973b1f785c7653f6826b2532cd3fc.webp",
+          "sha256": "78983308dfe0b2247df2202dc22a1c53859973b1f785c7653f6826b2532cd3fc",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cesena_Teatro_A.Bonci.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798718733,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[112]:oa-vd-000114",
+          "data/venue-directory.json.venues[112]:oa-vd-000114.photo_file"
         ],
         "status": "original_ready"
       },
@@ -11386,6 +11469,32 @@
         ],
         "status": "original_ready"
       },
+      "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg": {
+        "asset": {
+          "archive_key": "Massa - Teatro Guglielmi - 2023-09-04 16-38-29 002.jpg",
+          "author": "Sgado walter",
+          "bytes": 206310,
+          "credit": "Sgado walter — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 640,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "3f88f5ba73603c50eed91c51718b7d76939734ab31b729acdfda65f8c8b5c424",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg/960px-Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg",
+          "path": "/atlas/assets/images/media/c67617409025623056cf33de020950e59b08e21f58e166273ccb5473f9f7d11d.webp",
+          "sha256": "c67617409025623056cf33de020950e59b08e21f58e166273ccb5473f9f7d11d",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Massa_-_Teatro_Guglielmi_-_2023-09-04_16-38-29_002.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798718733,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[113]:oa-vd-000115",
+          "data/venue-directory.json.venues[113]:oa-vd-000115.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "Matteo Musumeci - compositore.jpg": {
         "asset": {
           "archive_key": "Matteo Musumeci - compositore.jpg",
@@ -12178,7 +12287,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1798718458,
+          "verified_at": 1798718753,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -14018,6 +14127,32 @@
         ],
         "status": "original_ready"
       },
+      "Teatro comunale di Carpi.jpg": {
+        "asset": {
+          "archive_key": "Teatro comunale di Carpi.jpg",
+          "author": "Prelvini",
+          "bytes": 135582,
+          "credit": "Prelvini — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 540,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "aa6f2f81af1364e7a8479cb62df0a238bd58407383e0619ee7595569c9c51854",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Teatro_comunale_di_Carpi.jpg/960px-Teatro_comunale_di_Carpi.jpg",
+          "path": "/atlas/assets/images/media/ece31cc8cc4aa7bba64254b7cdf95f691c2be9858ccd06ee61538af9bc128ffa.webp",
+          "sha256": "ece31cc8cc4aa7bba64254b7cdf95f691c2be9858ccd06ee61538af9bc128ffa",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Teatro_comunale_di_Carpi.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798718733,
+          "width": 960
+        },
+        "origins": [
+          "data/venue-directory.json.venues[114]:oa-vd-000116",
+          "data/venue-directory.json.venues[114]:oa-vd-000116.photo_file"
+        ],
+        "status": "original_ready"
+      },
       "Teatro comunale di Ferrara.jpg": {
         "asset": {
           "archive_key": "Teatro comunale di Ferrara.jpg",
@@ -14852,7 +14987,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1798718458,
+          "verified_at": 1798718753,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -15068,7 +15203,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 1024
         },
         "origins": [
@@ -15132,7 +15267,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 1170
         },
         "origins": [
@@ -15287,7 +15422,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 1170
         },
         "origins": [
@@ -15323,7 +15458,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 900
         },
         "origins": [
@@ -15352,7 +15487,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 1200
         },
         "origins": [
@@ -15560,7 +15695,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1798718458,
+          "verified_at": 1798718753,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -15663,7 +15798,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1798718450,
+          "verified_at": 1798718746,
           "width": 380
         },
         "origins": [
@@ -16271,7 +16406,7 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 271,
+      "original_ready": 274,
       "unresolved": 6
     },
     "external": {
