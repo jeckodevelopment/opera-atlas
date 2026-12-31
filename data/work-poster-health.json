@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T09:53:59+00:00",
-  "network_enabled": false,
-  "last_network_run_at": "2026-12-31T09:49:05+00:00",
-  "last_network_checked_pages": 1,
+  "checked_at": "2026-12-31T09:55:09+00:00",
+  "network_enabled": true,
+  "last_network_run_at": "2026-12-31T09:55:09+00:00",
+  "last_network_checked_pages": 0,
   "total_works": 172,
   "covered_works": 169,
   "images_by_kind": {
@@ -73,12 +73,5 @@
       "composer": "Leonardo Falaschi"
     }
   ],
-  "outcomes": [
-    {
-      "slug": "calaf",
-      "work_id": "oa-w-000172",
-      "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
-      "status": "no_suitable_official_poster"
-    }
-  ]
+  "outcomes": []
 }
