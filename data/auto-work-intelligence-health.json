@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T08:39:21+00:00",
+  "checked_at": "2026-12-31T08:52:36+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -640,6 +640,13 @@
       "official_url": "https://www.tcbo.it/evento/opera/tristan-und-isolde-2027/"
     },
     {
+      "candidate_id": "oa-index-310363c2504da5bac87c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000081",
+      "source_key": "reggio-valli-opera-2026-27",
+      "official_url": "https://www.iteatri.re.it/spettacolo/veleno/"
+    },
+    {
       "candidate_id": "oa-index-311fd75fcbaa46eef2e6",
       "status": "already_catalogued",
       "work_id": "oa-w-000066",
@@ -701,6 +708,13 @@
       "work_id": "oa-w-000022",
       "source_key": "macerata-festival-rolling",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/tosca"
+    },
+    {
+      "candidate_id": "oa-index-38ea3dce36e02193cec5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000027",
+      "source_key": "messina-vittorio-opera-2026-27",
+      "official_url": "https://www.teatrovittorioemanuele.it/evento/al-cavallino-bianco/"
     },
     {
       "candidate_id": "oa-index-3ad893acc9c9df1ad97f",
@@ -1170,6 +1184,13 @@
       "work_id": "oa-w-000032",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/nozze-istriane/"
+    },
+    {
+      "candidate_id": "oa-index-739ae72507e1a46811b2",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000075",
+      "source_key": "piacenza-opera-2026-27",
+      "official_url": "https://teatripiacenza.it/event/simon-boccanegra/"
     },
     {
       "candidate_id": "oa-index-743dd5f2381d26feece2",
@@ -1935,6 +1956,13 @@
       "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/"
     },
     {
+      "candidate_id": "oa-index-b50cbe1c3ef72b6c2fed",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/"
+    },
+    {
       "candidate_id": "oa-index-b64b8d8619ae3b65dfb2",
       "status": "already_catalogued",
       "work_id": "oa-w-000004",
@@ -2278,6 +2306,13 @@
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/don-giovanni.html"
     },
     {
+      "candidate_id": "oa-index-d6253f8b896f58f680f8",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000098",
+      "source_key": "lirico-cagliari-opera-2027",
+      "official_url": "https://www.liricocagliari.it/evento/candide/"
+    },
+    {
       "candidate_id": "oa-index-d69ff42443cfe2ea9f41",
       "status": "already_catalogued",
       "work_id": "oa-w-000068",
@@ -2311,6 +2346,13 @@
       "work_id": "oa-w-000073",
       "source_key": "macerata-festival-rolling",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/elisir-damore"
+    },
+    {
+      "candidate_id": "oa-index-d8656d11579812a50ddf",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000083",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gaetano-donizetti-le-convenienze-ed-inconvenienze-teatrali/"
     },
     {
       "candidate_id": "oa-index-d8c22fa66fa68b8a3670",

@@ -3677,6 +3677,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-310363c2504da5bac87c",
+      "source_key": "reggio-valli-opera-2026-27",
+      "source_url": "https://www.iteatri.re.it/spettacolo/veleno/",
+      "content_sha256": "e03ea5b88dde2f3d27f0c2b348307006087d5c20a02bcd39d60ffc346b8d23e2",
+      "checked_at": "2026-12-31T08:51:07+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Veleno",
+          "composer": "Gaia Aloisi",
+          "date": "2027-04-28",
+          "starts_at": "2027-04-28T20:00:00+02:00",
+          "venue": "Teatro Ariosto"
+        },
+        {
+          "event_title": "Veleno",
+          "composer": "Gaia Aloisi",
+          "date": "2027-04-30",
+          "starts_at": "2027-04-30T20:00:00+02:00",
+          "venue": "Teatro Ariosto"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-311fd75fcbaa46eef2e6",
       "source_key": "reggio-valli-opera-2026-27",
       "source_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/",
@@ -4074,6 +4098,30 @@
         "showtimes_confirmed": 8,
         "source_independence_note": "Two different secondary publishers may share original schedule inputs; no direct primary event page fetch"
       }
+    },
+    {
+      "candidate_id": "oa-index-38ea3dce36e02193cec5",
+      "source_key": "messina-vittorio-opera-2026-27",
+      "source_url": "https://www.teatrovittorioemanuele.it/evento/al-cavallino-bianco/",
+      "content_sha256": "75b8d2092e0dbec013ddfe94af2b0ebb30522101d867a5515c12a35822fbcc90",
+      "checked_at": "2026-12-31T08:50:52+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Al cavallino bianco",
+          "composer": "Ralph Benatzky",
+          "venue": "Teatro Vittorio Emanuele",
+          "date": "2027-05-07",
+          "starts_at": "2027-05-07T21:00:00+02:00"
+        },
+        {
+          "event_title": "Al cavallino bianco",
+          "composer": "Ralph Benatzky",
+          "venue": "Teatro Vittorio Emanuele",
+          "date": "2027-05-08",
+          "starts_at": "2027-05-08T21:00:00+02:00"
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-38ea946db45e3c374922",
@@ -5275,6 +5323,114 @@
           "venue": "Palazzo Ducale di Martina Franca",
           "date": "2026-08-02",
           "starts_at": "2026-08-02T21:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-514ae770ff009d8948ef",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/jeanne-darc-au-bucher-jeanne-dark/",
+      "content_sha256": "6e23b48c1401ac85c6e446e7153c5e03bbf0a929a418414a7aa1e1c4bbdb9fb6",
+      "checked_at": "2026-12-31T08:51:08+00:00",
+      "status": "needs_program_review",
+      "program_heading": "Jeanne d’Arc au bûcher/Jeanne Dark di Arthur Honegger/Fabio Vacchi",
+      "program_heading_source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/jeanne-darc-au-bucher-jeanne-dark/",
+      "program_components": [
+        {
+          "title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger"
+        },
+        {
+          "title": "Jeanne Dark",
+          "composer": "Fabio Vacchi"
+        }
+      ],
+      "official_schedule_evidence_url": "https://www.teatroverdi-trieste.com/wp-content/uploads/2026/11/Programma_STAGIONE_LIRICA_2026_27_WEB.pdf",
+      "official_credits_evidence_url": "https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-lirica-e-di-balletto-2026-27/",
+      "event_facts": [
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-09",
+          "starts_at": "2027-04-09T20:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-09",
+          "starts_at": "2027-04-09T20:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-10",
+          "starts_at": "2027-04-10T18:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-10",
+          "starts_at": "2027-04-10T18:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T16:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T16:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T20:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-17",
+          "starts_at": "2027-04-17T16:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-17",
+          "starts_at": "2027-04-17T16:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne d’Arc au bûcher",
+          "composer": "Arthur Honegger",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T16:00:00+02:00"
+        },
+        {
+          "event_title": "Jeanne Dark",
+          "composer": "Fabio Vacchi",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T16:00:00+02:00"
         }
       ]
     },
@@ -7582,6 +7738,30 @@
           "date": "2027-06-27",
           "starts_at": "2027-06-27T17:00:00+02:00",
           "venue": "Teatro Malibran"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-739ae72507e1a46811b2",
+      "source_key": "piacenza-opera-2026-27",
+      "source_url": "https://teatripiacenza.it/event/simon-boccanegra/",
+      "content_sha256": "09886766fd0d746403ceb61751b68e64a8648666910a180c78838284983a1d6f",
+      "checked_at": "2026-12-31T08:51:04+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-04-02",
+          "starts_at": "2027-04-02T20:00:00+02:00",
+          "venue": "Teatro Municipale"
+        },
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-04-04",
+          "starts_at": "2027-04-04T15:30:00+02:00",
+          "venue": "Teatro Municipale"
         }
       ]
     },
@@ -11856,6 +12036,66 @@
       ]
     },
     {
+      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
+      "content_sha256": "d9588455a968a1929f6a411956424e74f84f7141b4f60871b7af0afd113897b1",
+      "checked_at": "2026-12-31T08:51:15+00:00",
+      "status": "needs_itinerant_review",
+      "itinerant_facts": {
+        "project_name": "OperaCamion",
+        "organizer": "Teatro dell'Opera di Roma",
+        "season": "2025-2026",
+        "title": "Il Barbiere di Siviglia",
+        "composer": "Gioachino Rossini",
+        "performances": [
+          {
+            "date": "2026-09-12",
+            "starts_at": "2026-09-12T20:00:00+02:00",
+            "venue": "Municipio XIII – Parcheggio del mercato di Via Borgo Ticino (Casalotti)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-09-13",
+            "starts_at": "2026-09-13T20:00:00+02:00",
+            "venue": "Municipio XI – Piazza Gaetano Mosca (Monte Cucco)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-09-15",
+            "starts_at": "2026-09-15T20:00:00+02:00",
+            "venue": "Municipio XV – Parcheggio di Via della Stazione (Cesano)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-09-17",
+            "starts_at": "2026-09-17T20:00:00+02:00",
+            "venue": "Municipio IX – Piazza Tarantelli (Torrino/Decima)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-09-19",
+            "starts_at": "2026-09-19T20:00:00+02:00",
+            "venue": "Municipio VII – Largo Paolo Emilio Taviani (Cinecittà Est)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-09-20",
+            "starts_at": "2026-09-20T20:00:00+02:00",
+            "venue": "Municipio II – Piazza Jan Palach (Villaggio Olimpico)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          }
+        ],
+        "previews": []
+      }
+    },
+    {
       "candidate_id": "oa-index-b2a88f78e60bd3f79d16",
       "source_key": "pisa-verdi-opera-2026-27",
       "source_url": "https://teatrodipisa.it/spettacolo/otello/",
@@ -12035,6 +12275,37 @@
         "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/la-scala-di-seta/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di La scala di seta",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-b50cbe1c3ef72b6c2fed",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/",
+      "content_sha256": "49085a00540c854bd1dea0a02505a54b5b532ab410a288d2931501a615b2ce18",
+      "checked_at": "2026-12-31T08:50:44+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-01-22",
+          "starts_at": "2027-01-22T20:30:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "date": "2027-01-24",
+          "starts_at": "2027-01-24T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/f/5/csm_barbiere_siviglia_web_fc8d7280b7.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/il-barbiere-di-siviglia/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il barbiere di Siviglia",
         "kind": "official_production_image"
       }
     },
@@ -14149,6 +14420,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-d6253f8b896f58f680f8",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/candide/",
+      "content_sha256": "6a28c4843d07ad1df3737cc98c036c3be3a2df2fc5e97e021d5ed05247f8b4dc",
+      "checked_at": "2026-12-31T08:50:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Candide",
+          "composer": "Leonard Bernstein",
+          "date": "2027-10-27",
+          "starts_at": "2027-10-27T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Candide",
+          "composer": "Leonard Bernstein",
+          "date": "2027-10-28",
+          "starts_at": "2027-10-28T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Candide",
+          "composer": "Leonard Bernstein",
+          "date": "2027-10-29",
+          "starts_at": "2027-10-29T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Candide",
+          "composer": "Leonard Bernstein",
+          "date": "2027-11-02",
+          "starts_at": "2027-11-02T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Candide",
+          "composer": "Leonard Bernstein",
+          "date": "2027-11-03",
+          "starts_at": "2027-11-03T20:00:00+01:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-d69ff42443cfe2ea9f41",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/la-cenerentola-3/",
@@ -14335,6 +14651,30 @@
           "venue": "Arena Sferisterio",
           "date": "2027-08-08",
           "starts_at": "2027-08-08T21:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-d8656d11579812a50ddf",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/gaetano-donizetti-le-convenienze-ed-inconvenienze-teatrali/",
+      "content_sha256": "35565928a38228944572c689f020a7894319c20bbe83d07aaf74abb6e5f0f748",
+      "checked_at": "2026-12-31T08:50:54+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Le convenienze ed inconvenienze teatrali",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-04-09",
+          "starts_at": "2027-04-09T20:00:00+02:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "Le convenienze ed inconvenienze teatrali",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T15:30:00+02:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
         }
       ]
     },
@@ -14882,7 +15222,7 @@
       "candidate_id": "oa-index-dd5d16aec544e6737e1e",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
-      "checked_at": "2026-12-31T06:26:39+00:00",
+      "checked_at": "2026-12-31T08:51:28+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
