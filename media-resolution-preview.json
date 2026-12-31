@@ -1680,6 +1680,25 @@
         }
       ]
     },
+    "Gaetano Donizetti - Roberto Devereux - title page of the libretto - Naples 1837.png": {
+      "author": "Gaetano Donizetti / Salvadore Cammarano",
+      "credit": "Gaetano Donizetti / Salvadore Cammarano — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/0b9974d5e92ea3b77dbe10c9d760cdfddd0c8bc874b533c4b6a828c6d5bee42e.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_-_Roberto_Devereux_-_title_page_of_the_libretto_-_Naples_1837.png",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000181:oa-w-000181",
+            "public/catalog/work-posters.json.works.oa-w-000181:oa-w-000181.image_url"
+          ],
+          "source": "Gaetano Donizetti - Roberto Devereux - title page of the libretto - Naples 1837.png"
+        }
+      ]
+    },
     "Galuppi - Il filosofo di campagna - libretto, Dresden 1755 - title page.png": {
       "author": "Baldassare Galuppi / Carlo Goldoni",
       "credit": "Baldassare Galuppi / Carlo Goldoni — Wikimedia Commons — Public Domain",
@@ -3607,6 +3626,25 @@
         }
       ]
     },
+    "Mozart - Idomeneo - italian title page of the libretto - Munich 1781.png": {
+      "author": "Giambattista Varesco / Wolfgang Amadeus Mozart",
+      "credit": "Giambattista Varesco / Wolfgang Amadeus Mozart — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/47218a40e7832f84002949ce9c6a96c17b01f91dc78f90a15ea6c30618d10a13.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Idomeneo_-_italian_title_page_of_the_libretto_-_Munich_1781.png",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000180:oa-w-000180",
+            "public/catalog/work-posters.json.works.oa-w-000180:oa-w-000180.image_url"
+          ],
+          "source": "Mozart - Idomeneo - italian title page of the libretto - Munich 1781.png"
+        }
+      ]
+    },
     "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg": {
       "author": "Autore non identificato — locandina del Burgtheater, 1782",
       "credit": "Autore non identificato — locandina del Burgtheater, 1782 — Wikimedia Commons — Public Domain",
@@ -3741,6 +3779,25 @@
             "public/catalog/venue-directory.json.venues[41]:oa-vd-000023.photo_file"
           ],
           "source": "Teatro Comunale Bolzano.jpg"
+        }
+      ]
+    },
+    "Olimpia aus Der Sandmann (1816) von E. T. A. Hoffmann.jpg": {
+      "author": "Hugo Steiner-Prag (1880–1945)",
+      "credit": "Hugo Steiner-Prag (1880–1945) — Wikimedia Commons — Public Domain",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/e876a0135eb0db6150e2fcb0c4aa9bb986138264dd50911ed65ab50342eb960b.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Olimpia_aus_Der_Sandmann_(1816)_von_E._T._A._Hoffmann.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000182:oa-w-000182",
+            "public/catalog/work-posters.json.works.oa-w-000182:oa-w-000182.image_url"
+          ],
+          "source": "Olimpia aus Der Sandmann (1816) von E. T. A. Hoffmann.jpg"
         }
       ]
     },
@@ -5908,6 +5965,25 @@
             "data/composer-portraits.json.portraits.oa-c-000068.commons_file"
           ],
           "source": "Umberto Giordano by Gaetano Esposito (color).jpg"
+        }
+      ]
+    },
+    "Un campiello con varie case, adattamento per teatri comuni, bozzetto di Pieretto Bianco per Il campiello (1936) - Archivio Storico Ricordi ICON009525.jpg": {
+      "author": "Pieretto Bianco",
+      "credit": "Pieretto Bianco — Wikimedia Commons — CC-BY-SA-4.0",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+      "path": "/atlas/assets/images/media/1f617560a69da0a1020b3eb75d0277180ab2c2d6c8f266fe3f0025fc1c60b4ec.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Un_campiello_con_varie_case,_adattamento_per_teatri_comuni,_bozzetto_di_Pieretto_Bianco_per_Il_campiello_(1936)_-_Archivio_Storico_Ricordi_ICON009525.jpg",
+      "uses": [
+        {
+          "group": "commons",
+          "origins": [
+            "public/catalog/work-posters.json.works.oa-w-000179:oa-w-000179",
+            "public/catalog/work-posters.json.works.oa-w-000179:oa-w-000179.image_url"
+          ],
+          "source": "Un campiello con varie case, adattamento per teatri comuni, bozzetto di Pieretto Bianco per Il campiello (1936) - Archivio Storico Ricordi ICON009525.jpg"
         }
       ]
     },
@@ -9130,6 +9206,32 @@
         ],
         "status": "original_ready"
       },
+      "Gaetano Donizetti - Roberto Devereux - title page of the libretto - Naples 1837.png": {
+        "asset": {
+          "archive_key": "Gaetano Donizetti - Roberto Devereux - title page of the libretto - Naples 1837.png",
+          "author": "Gaetano Donizetti / Salvadore Cammarano",
+          "bytes": 40638,
+          "credit": "Gaetano Donizetti / Salvadore Cammarano — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1088,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "a7cb4a635940aaeaef5f0faa358c63a32b45eac53817536ee6c65f5e22cf0f36",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Gaetano_Donizetti_-_Roberto_Devereux_-_title_page_of_the_libretto_-_Naples_1837.png",
+          "path": "/atlas/assets/images/media/0b9974d5e92ea3b77dbe10c9d760cdfddd0c8bc874b533c4b6a828c6d5bee42e.webp",
+          "sha256": "0b9974d5e92ea3b77dbe10c9d760cdfddd0c8bc874b533c4b6a828c6d5bee42e",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_-_Roberto_Devereux_-_title_page_of_the_libretto_-_Naples_1837.png",
+          "usage_scope": "general",
+          "verified_at": 1798716848,
+          "width": 602
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000181:oa-w-000181",
+          "public/catalog/work-posters.json.works.oa-w-000181:oa-w-000181.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Galuppi - Il filosofo di campagna - libretto, Venice 1754 - title page.png": {
         "alt": "Frontespizio del libretto di Il filosofo di campagna, Dresda 1755",
         "asset": {
@@ -11468,6 +11570,32 @@
         ],
         "status": "original_ready"
       },
+      "Mozart - Idomeneo - italian title page of the libretto - Munich 1781.png": {
+        "asset": {
+          "archive_key": "Mozart - Idomeneo - italian title page of the libretto - Munich 1781.png",
+          "author": "Giambattista Varesco / Wolfgang Amadeus Mozart",
+          "bytes": 91870,
+          "credit": "Giambattista Varesco / Wolfgang Amadeus Mozart — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 1200,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "510ad98a51835b06067abe4c4d9166e3300ece7a7858576544b149bce0c3be5e",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mozart_-_Idomeneo_-_italian_title_page_of_the_libretto_-_Munich_1781.png",
+          "path": "/atlas/assets/images/media/47218a40e7832f84002949ce9c6a96c17b01f91dc78f90a15ea6c30618d10a13.webp",
+          "sha256": "47218a40e7832f84002949ce9c6a96c17b01f91dc78f90a15ea6c30618d10a13",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Idomeneo_-_italian_title_page_of_the_libretto_-_Munich_1781.png",
+          "usage_scope": "general",
+          "verified_at": 1798716848,
+          "width": 623
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000180:oa-w-000180",
+          "public/catalog/work-posters.json.works.oa-w-000180:oa-w-000180.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg": {
         "asset": {
           "archive_key": "Mozart Die Entführung aus dem Serail Uraufführung 1782.jpg",
@@ -11601,6 +11729,32 @@
         "origins": [
           "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173",
           "public/catalog/work-posters.json.works.oa-w-000173:oa-w-000173.image_url"
+        ],
+        "status": "original_ready"
+      },
+      "Olimpia aus Der Sandmann (1816) von E. T. A. Hoffmann.jpg": {
+        "asset": {
+          "archive_key": "Olimpia aus Der Sandmann (1816) von E. T. A. Hoffmann.jpg",
+          "author": "Hugo Steiner-Prag (1880–1945)",
+          "bytes": 19632,
+          "credit": "Hugo Steiner-Prag (1880–1945) — Wikimedia Commons — Public Domain",
+          "extension": "webp",
+          "height": 514,
+          "license": "Public Domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "62b7f55132a910b70ff85ba79c749c176ce0f312151de4b9eb3f04efc21ed4b5",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Olimpia_aus_Der_Sandmann_%281816%29_von_E._T._A._Hoffmann.jpg",
+          "path": "/atlas/assets/images/media/e876a0135eb0db6150e2fcb0c4aa9bb986138264dd50911ed65ab50342eb960b.webp",
+          "sha256": "e876a0135eb0db6150e2fcb0c4aa9bb986138264dd50911ed65ab50342eb960b",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Olimpia_aus_Der_Sandmann_(1816)_von_E._T._A._Hoffmann.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798716848,
+          "width": 307
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000182:oa-w-000182",
+          "public/catalog/work-posters.json.works.oa-w-000182:oa-w-000182.image_url"
         ],
         "status": "original_ready"
       },
@@ -12024,7 +12178,7 @@
           "sha256": "de66b572b3cb7b7ecf7e02f6bb992422a90f93fec49490517bc60550c747e05f",
           "source_url": "https://commons.wikimedia.org/wiki/File:Piccinni_-_La_buona_figliuola_-_libretto%2C_Rome_1760.pdf",
           "usage_scope": "general",
-          "verified_at": 1798716679,
+          "verified_at": 1798716878,
           "width": 681
         },
         "kind": "historical_libretto",
@@ -14491,6 +14645,32 @@
         ],
         "status": "original_ready"
       },
+      "Un campiello con varie case, adattamento per teatri comuni, bozzetto di Pieretto Bianco per Il campiello (1936) - Archivio Storico Ricordi ICON009525.jpg": {
+        "asset": {
+          "archive_key": "Un campiello con varie case, adattamento per teatri comuni, bozzetto di Pieretto Bianco per Il campiello (1936) - Archivio Storico Ricordi ICON009525.jpg",
+          "author": "Pieretto Bianco",
+          "bytes": 232592,
+          "credit": "Pieretto Bianco — Wikimedia Commons — CC-BY-SA-4.0",
+          "extension": "webp",
+          "height": 765,
+          "license": "CC-BY-SA-4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modifications": "Commons rendition; EXIF orientation applied; resized if needed and encoded as WebP; metadata removed.",
+          "original_sha256": "69742d896d9b162eb2f1dd94df118c0476dde6f55cf6fa5dd6c70b9cee96bdde",
+          "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Un_campiello_con_varie_case%2C_adattamento_per_teatri_comuni%2C_bozzetto_di_Pieretto_Bianco_per_Il_campiello_%281936%29_-_Archivio_Storico_Ricordi_ICON009525.jpg/960px-Un_campiello_con_varie_case%2C_adattamento_per_teatri_comuni%2C_bozzetto_di_Pieretto_Bianco_per_Il_campiello_%281936%29_-_Archivio_Storico_Ricordi_ICON009525.jpg",
+          "path": "/atlas/assets/images/media/1f617560a69da0a1020b3eb75d0277180ab2c2d6c8f266fe3f0025fc1c60b4ec.webp",
+          "sha256": "1f617560a69da0a1020b3eb75d0277180ab2c2d6c8f266fe3f0025fc1c60b4ec",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Un_campiello_con_varie_case,_adattamento_per_teatri_comuni,_bozzetto_di_Pieretto_Bianco_per_Il_campiello_(1936)_-_Archivio_Storico_Ricordi_ICON009525.jpg",
+          "usage_scope": "general",
+          "verified_at": 1798716848,
+          "width": 960
+        },
+        "origins": [
+          "public/catalog/work-posters.json.works.oa-w-000179:oa-w-000179",
+          "public/catalog/work-posters.json.works.oa-w-000179:oa-w-000179.image_url"
+        ],
+        "status": "original_ready"
+      },
       "Venus and Adonis, Titian.jpg": {
         "asset": {
           "archive_key": "Venus and Adonis, Titian.jpg",
@@ -14672,7 +14852,7 @@
           "sha256": "9134f9e714f62980a2168b3be4154ee897281add9d03dcb343a833c8f8fd88e6",
           "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_La_costanza_trionfante_-_libretto%2C_Venice_1716.pdf",
           "usage_scope": "general",
-          "verified_at": 1798716679,
+          "verified_at": 1798716878,
           "width": 620
         },
         "kind": "historical_libretto",
@@ -14888,7 +15068,7 @@
           "sha256": "f0528b3655918657acf649c3757566a86231e9cecada2f3146a6e3346be3bcea",
           "source_url": "https://comune.trapani.it/progetto_pnrr/1-teatro-pardo-rigenerazione-urbana-pnrr-m5c2i2-1/",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 1024
         },
         "origins": [
@@ -14952,7 +15132,7 @@
           "sha256": "b8c6f0e46ada0a3025aa587ff048c923059fcb4f813e3b1178bde375fbb43d2b",
           "source_url": "https://www.comune.trento.it/Vivere-il-Comune/Luoghi/Teatro-Sanbapolis",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 1170
         },
         "origins": [
@@ -15107,7 +15287,7 @@
           "sha256": "374f66c2c4e14087108b6bf766ddc455f791f64d63e4efd2bb042e03d5d0ce69",
           "source_url": "https://www.comune.pisa.it/Novita/Notizie/Turn-of-the-Screw-il-capolavoro-di-Britten-per-la-prima-volta-sul-palco-del-Verdi",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 1170
         },
         "origins": [
@@ -15143,7 +15323,7 @@
           "sha256": "509ae5baf56d2a149514d8a95ce81c3774366013b3c3d009e6035cd7e81e8c22",
           "source_url": "https://salentosagreeventi.it/places/teatro-politeama-greco-lecce",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 900
         },
         "origins": [
@@ -15172,7 +15352,7 @@
           "sha256": "e4844817323f44b0c67956cb62b20080fbf933ccaf65b479399250602e71237f",
           "source_url": "https://sammlung.wienmuseum.at/en/object/987545-ralph-benatzky-1884-1957-komponist-mit-seiner-frau-melanie-mela-geb-hoffmann/",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 1200
         },
         "origins": [
@@ -15380,7 +15560,7 @@
           "sha256": "8426440d51bb0e8dea7c0f23b436a1aa90e7029f88e5d3a0112c3f6481fac03e",
           "source_url": "https://commons.wikimedia.org/wiki/File:Francesco_Provenzale_-_La_bisalba%2C_%C3%B2_vero%2C_Offendere_chi_piu_s%27ama_-_dramma_in_musica_-_libretto_%28IA_labisalbaoveroof20unse%29.pdf",
           "usage_scope": "general",
-          "verified_at": 1798716679,
+          "verified_at": 1798716878,
           "width": 620
         },
         "composer_id": "oa-c-000027",
@@ -15483,7 +15663,7 @@
           "sha256": "f77d8316f8226da68ba7c02e26410558aae7e4cba829fd0de359e1bb98c6332b",
           "source_url": "https://www.comune.palermo.it/novita/consegnata-la-partitura-dellopera-la-sirena-di-palermo-scritta-dal-maestro-passantino-vincitore-del-concorso-bandito-dallassociazione-teatro-dei-ragazzi/",
           "usage_scope": "general",
-          "verified_at": 1798716672,
+          "verified_at": 1798716873,
           "width": 380
         },
         "origins": [
@@ -16091,7 +16271,7 @@
   "summary": {
     "commons": {
       "alternative_ready": 22,
-      "original_ready": 267,
+      "original_ready": 271,
       "unresolved": 6
     },
     "external": {
