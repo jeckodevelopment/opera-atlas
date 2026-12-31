@@ -1996,8 +1996,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "adedaabb04c7502a9c27057788f0333795729c2d8d9f62dc7bff190729c30369",
-      "checked_at": "2026-12-31T13:17:55+00:00",
+      "content_sha256": "a47d961662048ce92acbd6ecc299df9e8e961f4a31ea24410d22037d76737fd4",
+      "checked_at": "2026-12-31T14:49:36+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -3628,6 +3628,44 @@
         "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di Norma",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-2bd25054c0b75b9f4692",
+      "source_key": "festival-verdi-rolling",
+      "source_url": "https://teatroregioparma.it/spettacolo/aroldo/",
+      "content_sha256": "a7e1eb75961083daf87f5a55509801e44dcf76158959a5f817143aef8e93035e",
+      "checked_at": "2026-12-31T14:48:56+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aroldo",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-01",
+          "starts_at": "2027-10-01T20:00:00+02:00"
+        },
+        {
+          "event_title": "Aroldo",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-09",
+          "starts_at": "2027-10-09T20:00:00+02:00"
+        },
+        {
+          "event_title": "Aroldo",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Regio di Parma",
+          "date": "2027-10-16",
+          "starts_at": "2027-10-16T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://teatroregioparma.it/wp-content/uploads/2026/10/TRP-27-BANNER-FESTIVAL-VERDI-27-1920x1080-AROLDO.png",
+        "source_url": "https://teatroregioparma.it/spettacolo/aroldo/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Aroldo",
         "kind": "official_production_image"
       }
     },
@@ -9085,6 +9123,37 @@
       }
     },
     {
+      "candidate_id": "oa-index-7c36a1cbbb3bc105a974",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-simon-boccanegra/",
+      "content_sha256": "b36197e0fc10536a1d5052deacacfe99632b17c4f6f675e10bd0c5a172ea6dde",
+      "checked_at": "2026-12-31T14:49:02+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-12",
+          "starts_at": "2027-03-12T20:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-14",
+          "starts_at": "2027-03-14T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2026/07/Simon-Boccanegra-bozzetto-di-scena-2.jpg",
+        "source_url": "https://www.teatrocomunalemodena.it/spettacolo/giuseppe-verdi-simon-boccanegra/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Simon Boccanegra",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-7d80a6e641ec59031bfa",
       "source_key": "maggio-fiorentino-calendar-2027",
       "source_url": "https://www.maggiofiorentino.com/events/simon-boccanegra",
@@ -10883,6 +10952,51 @@
           "venue": "Teatro Apollo",
           "date": "2026-12-30",
           "starts_at": "2026-12-30T20:45:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-9524b82a02cdbb54158e",
+      "source_key": "cosenza-inprimafila-rolling-opera",
+      "source_url": "https://www.inprimafila.net/index.php/eventi/stagione-lirica-2026-cosenza",
+      "content_sha256": "ef8a33bd2cc7cce11f44704abf0cea2d2cf99b4a1bf98de39cfd04bf32e3b0f4",
+      "checked_at": "2026-12-31T14:48:53+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Alfonso Rendano",
+          "date": "2026-11-13",
+          "starts_at": "2026-11-13T20:30:00+01:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Alfonso Rendano",
+          "date": "2026-11-15",
+          "starts_at": "2026-11-15T17:00:00+01:00"
+        },
+        {
+          "event_title": "La mère coupable",
+          "composer": "Darius Milhaud",
+          "venue": "Teatro Alfonso Rendano",
+          "date": "2026-12-19",
+          "starts_at": "2026-12-19T20:30:00+01:00"
+        },
+        {
+          "event_title": "Le nozze di Figaro",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Alfonso Rendano",
+          "date": "2026-12-11",
+          "starts_at": "2026-12-11T20:30:00+01:00"
+        },
+        {
+          "event_title": "Le nozze di Figaro",
+          "composer": "Wolfgang Amadeus Mozart",
+          "venue": "Teatro Alfonso Rendano",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T17:00:00+01:00"
         }
       ]
     },
@@ -12852,8 +12966,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "eab1ef46a55dccfe1165c7e9019a92243c8a6da3e8c7f32273ae70b082ac2de8",
-      "checked_at": "2026-12-31T13:18:27+00:00",
+      "content_sha256": "7149bdeee86d80ed1711b7d851cef38f61d58a5c53b8be80aa06df86b6f33743",
+      "checked_at": "2026-12-31T14:49:06+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -13914,6 +14028,65 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c1a5416e87e596e7f463",
+      "source_key": "bellini-catania-opera-2026-27",
+      "source_url": "https://www.teatromassimobellini.it/eventi/das-rheingold-loro-del-reno-2/",
+      "content_sha256": "5a3e2cf234992210e6aed01eb4da20c7461f52008f2dc4c95d6dd200ccc7f92a",
+      "checked_at": "2026-12-31T14:48:50+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-09",
+          "starts_at": "2027-04-09T20:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-10",
+          "starts_at": "2027-04-10T17:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-11",
+          "starts_at": "2027-04-11T17:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-13",
+          "starts_at": "2027-04-13T17:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-14",
+          "starts_at": "2027-04-14T20:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-15",
+          "starts_at": "2027-04-15T17:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        },
+        {
+          "event_title": "Das Rheingold",
+          "composer": "Richard Wagner",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T17:30:00+02:00",
+          "venue": "Teatro Massimo Bellini"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-c203c8506bfca77a049b",
       "source_key": "festival-verdi-rolling",
       "source_url": "https://teatroregioparma.it/spettacolo/zenobia-regina/",
@@ -14741,6 +14914,30 @@
           "venue": "Teatro Filarmonico",
           "date": "2027-03-21",
           "starts_at": "2027-03-21T15:30:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-cf2b3b33943b90569445",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/i-capuleti-e-i-montecchi/",
+      "content_sha256": "1855980bb3342a2d02b25b8fdaf3dcc486c52fbd3c6eed8890c0d0653aed0e79",
+      "checked_at": "2026-12-31T14:49:17+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-07-21",
+          "starts_at": "2026-07-21T21:00:00+02:00"
+        },
+        {
+          "event_title": "I Capuleti e i Montecchi",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Giuseppe Di Stefano",
+          "date": "2026-07-23",
+          "starts_at": "2026-07-23T21:00:00+02:00"
         }
       ]
     },
