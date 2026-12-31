@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T10:32:43+00:00",
+  "checked_at": "2026-12-31T11:22:22+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -820,6 +820,13 @@
       "work_id": "oa-w-000022",
       "source_key": "macerata-festival-2027",
       "official_url": "https://www.sferisterio.it/macerata-opera-festival/tosca"
+    },
+    {
+      "candidate_id": "oa-index-42e8b20faa079df8c0a6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000025",
+      "source_key": "rimini-galli-rolling-opera",
+      "official_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
     },
     {
       "candidate_id": "oa-index-4579632f6d7744774e59",

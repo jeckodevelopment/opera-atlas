@@ -15225,6 +15225,24 @@
       ]
     },
     {
+      "id": "curated:auto-42e8b20faa079df8:2027-01-01",
+      "starts_at": "2027-01-01T17:30:00+01:00",
+      "local_date": "2027-01-01",
+      "time_known": true,
+      "time_label": "17:30",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
+      ]
+    },
+    {
       "id": "curated:auto-144db2827af86d96:2027-01-02",
       "starts_at": "2027-01-02T17:00:00+01:00",
       "local_date": "2027-01-02",
@@ -15261,6 +15279,24 @@
       ]
     },
     {
+      "id": "curated:auto-42e8b20faa079df8:2027-01-03",
+      "starts_at": "2027-01-03T17:30:00+01:00",
+      "local_date": "2027-01-03",
+      "time_known": true,
+      "time_label": "17:30",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
+      ]
+    },
+    {
       "id": "curated:scala-otello-2026:2027-01-05",
       "starts_at": "2027-01-05T20:00:00+01:00",
       "local_date": "2027-01-05",
@@ -15276,6 +15312,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroallascala.org/it/stagione/2026-2027/opera/otello.html"
+      ]
+    },
+    {
+      "id": "curated:auto-42e8b20faa079df8:2027-01-05",
+      "starts_at": "2027-01-05T20:30:00+01:00",
+      "local_date": "2027-01-05",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Nabucco",
+      "composer": "Giuseppe Verdi",
+      "venue": "Teatro Amintore Galli",
+      "municipality": "Rimini",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo"
       ]
     },
     {

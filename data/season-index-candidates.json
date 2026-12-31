@@ -1972,6 +1972,14 @@
       "last_seen": "2026-11-22T01:26:53+00:00"
     },
     {
+      "id": "oa-index-42e8b20faa079df8c0a6",
+      "source_key": "rimini-galli-rolling-opera",
+      "official_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T11:09:18+00:00",
+      "last_seen": "2026-12-31T11:09:18+00:00"
+    },
+    {
       "id": "oa-index-4579632f6d7744774e59",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/",
@@ -7210,14 +7218,6 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
       "last_seen": "2026-11-22T11:43:57+00:00"
-    },
-    {
-      "id": "oa-index-42e8b20faa079df8c0a6",
-      "source_key": "rimini-galli-rolling-opera",
-      "official_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
-      "status": "needs_review",
-      "first_seen": "2026-12-31T11:09:18+00:00",
-      "last_seen": "2026-12-31T11:09:18+00:00"
     }
   ]
 }
