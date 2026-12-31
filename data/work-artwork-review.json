@@ -24,9 +24,10 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-31T09:32:45+00:00",
+      "checked_at": "2026-12-31T09:49:13+00:00",
       "composer": "Cristian Carrara",
-      "status": "review_required",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
@@ -40,6 +41,19 @@
       "status": "no_commons_match",
       "title": "La serva ladrona",
       "work_id": "oa-w-000164"
+    },
+    {
+      "candidates": [
+        {
+          "file": "File:Il Friuli giornale politico-amministrativo-letterario-commerciale n. 290 (1904) (IA IlFriuli 290-1904).pdf",
+          "page_id": 108654392
+        }
+      ],
+      "checked_at": "2026-12-31T09:49:06+00:00",
+      "composer": "Leonardo Falaschi",
+      "status": "review_required",
+      "title": "Calaf",
+      "work_id": "oa-w-000172"
     }
   ]
 }
