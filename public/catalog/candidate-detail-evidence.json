@@ -5120,6 +5120,37 @@
       ]
     },
     {
+      "candidate_id": "oa-index-42e8b20faa079df8c0a6",
+      "source_key": "rimini-galli-rolling-opera",
+      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
+      "content_sha256": "389ddc2153900af62baf7948326ce9c07a7258428d9403f24a2301c66ebb1aa0",
+      "checked_at": "2026-12-31T11:20:21+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Amintore Galli",
+          "date": "2027-01-01",
+          "starts_at": "2027-01-01T17:30:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Amintore Galli",
+          "date": "2027-01-03",
+          "starts_at": "2027-01-03T17:30:00+01:00"
+        },
+        {
+          "event_title": "Nabucco",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Amintore Galli",
+          "date": "2027-01-05",
+          "starts_at": "2027-01-05T20:30:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-4579632f6d7744774e59",
       "source_key": "carlo-felice-season-2026-27",
       "source_url": "https://www.carlofelice.it/spettacolo/evgenij-onegin/",
@@ -12357,7 +12388,7 @@
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
       "content_sha256": "b4949cfdcc05805945e6ebe70699cf5cf187af59b755bbda02cffbc7c3900b54",
-      "checked_at": "2026-12-31T10:40:40+00:00",
+      "checked_at": "2026-12-31T11:20:30+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -18499,37 +18530,6 @@
         "alt": "Immagine della produzione di La vedova allegra",
         "kind": "official_production_image"
       }
-    },
-    {
-      "candidate_id": "oa-index-42e8b20faa079df8c0a6",
-      "source_key": "rimini-galli-rolling-opera",
-      "source_url": "https://www.comune.rimini.it/novita/notizie/nabucco-al-teatro-galli-il-capodanno-piu-lungo-del-mondo",
-      "content_sha256": "389ddc2153900af62baf7948326ce9c07a7258428d9403f24a2301c66ebb1aa0",
-      "checked_at": "2026-12-31T11:10:25+00:00",
-      "status": "needs_editorial_review",
-      "event_facts": [
-        {
-          "event_title": "Nabucco",
-          "composer": "Giuseppe Verdi",
-          "venue": "Teatro Amintore Galli",
-          "date": "2027-01-01",
-          "starts_at": "2027-01-01T17:30:00+01:00"
-        },
-        {
-          "event_title": "Nabucco",
-          "composer": "Giuseppe Verdi",
-          "venue": "Teatro Amintore Galli",
-          "date": "2027-01-03",
-          "starts_at": "2027-01-03T17:30:00+01:00"
-        },
-        {
-          "event_title": "Nabucco",
-          "composer": "Giuseppe Verdi",
-          "venue": "Teatro Amintore Galli",
-          "date": "2027-01-05",
-          "starts_at": "2027-01-05T20:30:00+01:00"
-        }
-      ]
     }
   ]
 }
