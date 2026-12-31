@@ -1993,6 +1993,95 @@
       ]
     },
     {
+      "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
+      "content_sha256": "adedaabb04c7502a9c27057788f0333795729c2d8d9f62dc7bff190729c30369",
+      "checked_at": "2026-12-31T12:48:37+00:00",
+      "status": "needs_itinerant_review",
+      "itinerant_facts": {
+        "project_name": "OperaCamion",
+        "organizer": "Teatro dell'Opera di Roma",
+        "season": "2025-2026",
+        "title": "Il Barbiere di Siviglia",
+        "composer": "Gioachino Rossini",
+        "performances": [
+          {
+            "date": "2026-06-03",
+            "starts_at": "2026-06-03T21:15:00+02:00",
+            "venue": "Cortile della Parrocchia del Corpus Domini, Massimina (Municipio XII)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-05",
+            "starts_at": "2026-06-05T21:15:00+02:00",
+            "venue": "Parcheggio di via Leonida Repaci, Cinquina/Bufalotta (Municipio III)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-06",
+            "starts_at": "2026-06-06T21:15:00+02:00",
+            "venue": "Parcheggio del Municipio, via Benedetto Croce 50, Montagnola (Municipio VIII)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-09",
+            "starts_at": "2026-06-09T21:15:00+02:00",
+            "venue": "Piazza Mazzini, Bracciano",
+            "municipality": "Bracciano",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-10",
+            "starts_at": "2026-06-10T21:15:00+02:00",
+            "venue": "Parcheggio di via Fosso dell’Osa, fronte civico 338, Villaggio Prenestino (Municipio VI)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-13",
+            "starts_at": "2026-06-13T21:15:00+02:00",
+            "venue": "Rotonda di viale Antonio Gandin, Palmarola/Selva Candida (Municipio XIV)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-14",
+            "starts_at": "2026-06-14T21:15:00+02:00",
+            "venue": "Piazza Sirio, Lido di Ostia (Municipio X)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-16",
+            "starts_at": "2026-06-16T21:15:00+02:00",
+            "venue": "Parcheggio del Mercato Rionale, via Comte, Casal de’ Pazzi (Municipio IV)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          },
+          {
+            "date": "2026-06-17",
+            "starts_at": "2026-06-17T21:15:00+02:00",
+            "venue": "Largo Brodolini, Valmontone",
+            "municipality": "Valmontone",
+            "region": "Lazio"
+          }
+        ],
+        "previews": [
+          {
+            "date": "2026-05-31",
+            "starts_at": "2026-05-31T21:15:00+02:00",
+            "venue": "Magazzini del Teatro dell’Opera, via dei Larici 4, Quarticciolo (Municipio V)",
+            "municipality": "Roma",
+            "region": "Lazio"
+          }
+        ]
+      }
+    },
+    {
       "candidate_id": "oa-index-1bf92e353f6745bc2b3a",
       "source_key": "coccia-novara-rolling-opera",
       "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
@@ -3626,6 +3715,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-2ec58eb4df8cfc680886",
+      "source_key": "messina-vittorio-opera-2026-27",
+      "source_url": "https://www.teatrovittorioemanuele.it/evento/la-traviata/",
+      "content_sha256": "efe36b33cab5c5fd8fbb507883f4c310778c9d26184e0f0cfdfa016d22181cb3",
+      "checked_at": "2026-12-31T12:48:05+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Vittorio Emanuele",
+          "date": "2027-04-16",
+          "starts_at": "2027-04-16T21:00:00+02:00"
+        },
+        {
+          "event_title": "La traviata",
+          "composer": "Giuseppe Verdi",
+          "venue": "Teatro Vittorio Emanuele",
+          "date": "2027-04-18",
+          "starts_at": "2027-04-18T17:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-2ee53a13c924e5c8aa9f",
       "source_key": "lirico-cagliari-opera-2027",
       "source_url": "https://www.liricocagliari.it/evento/otello/",
@@ -4943,6 +5056,51 @@
           "venue": "Teatro alla Scala"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-416b6cdc364790a482d3",
+      "source_key": "coccia-novara-rolling-opera",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-barbiere-di-siviglia.html",
+      "content_sha256": "7487d343631f47e95bc42c9531188a4ac116ce7edf63a3057dfc5042c9469b2a",
+      "checked_at": "2026-12-31T12:47:53+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Coccia",
+          "date": "2027-05-21",
+          "starts_at": "2027-05-21T20:00:00+02:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Coccia",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T20:00:00+02:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Coccia",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T16:00:00+02:00"
+        },
+        {
+          "event_title": "Il barbiere di Siviglia",
+          "composer": "Gioachino Rossini",
+          "venue": "Teatro Coccia",
+          "date": "2027-05-25",
+          "starts_at": "2027-05-25T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_IL_BARBIERE_DI_SIVIGLIA.png",
+        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-barbiere-di-siviglia.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il barbiere di Siviglia",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-4186e1c367aee6cd2028",
@@ -9601,6 +9759,30 @@
       }
     },
     {
+      "candidate_id": "oa-index-88b74a903819eeb98faa",
+      "source_key": "goldoni-livorno-rolling-lirica",
+      "source_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana-2/",
+      "content_sha256": "7df8a5cac304170b39a413bf718e0ecdc6b8eb07cc611b927e4fa32bb1727280",
+      "checked_at": "2026-12-31T12:48:00+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Cavalleria rusticana",
+          "composer": "Pietro Mascagni",
+          "venue": "Piazza Goldoni",
+          "date": "2026-08-20",
+          "starts_at": "2026-08-20T21:30:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.goldoniteatro.it/wp-content/uploads/2026/05/04-Immagine-per-Cavalleria-rusticana-MF26.jpg",
+        "source_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana-2/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Cavalleria rusticana",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-89997fb8ea8cbb932bd1",
       "source_key": "napoli-san-carlo-rolling-opera",
       "source_url": "https://www.teatrosancarlo.it/spettacoli/otto-mesi-in-due-ore/",
@@ -11839,6 +12021,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-a9b4681eb96b8c6a6a46",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/",
+      "content_sha256": "a986ba30301033d6d0f8ca1cc116d4e60046f49abe07450875e0162e5e7b9a6c",
+      "checked_at": "2026-12-31T12:48:08+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "date": "2027-02-19",
+          "starts_at": "2027-02-19T20:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "date": "2027-02-20",
+          "starts_at": "2027-02-20T18:00:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "La Cenerentola",
+          "composer": "Gioachino Rossini",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrocomunalemodena.it/wp-content/uploads/2026/07/Cenerentola_generale_2283_ph©RolandoPaoloGuerzoni.jpg",
+        "source_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di La Cenerentola",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-a9e0eff95e96e71fd958",
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/",
@@ -11944,6 +12164,37 @@
           "starts_at": "2027-04-04T15:30:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-ab68da1828211e297042",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
+      "content_sha256": "66d972ed1ffb0ffaa4826ce6536a0c34ebedeef131de97544927aae27ada7ade",
+      "checked_at": "2026-12-31T12:47:57+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-12",
+          "starts_at": "2027-02-12T20:30:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        },
+        {
+          "event_title": "Otello",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-02-14",
+          "starts_at": "2027-02-14T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/1/6/csm_otello_web_13c731913b.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Otello",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-ad08a1d14a8510a5f0bf",
@@ -12387,8 +12638,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "b4949cfdcc05805945e6ebe70699cf5cf187af59b755bbda02cffbc7c3900b54",
-      "checked_at": "2026-12-31T11:20:30+00:00",
+      "content_sha256": "eab1ef46a55dccfe1165c7e9019a92243c8a6da3e8c7f32273ae70b082ac2de8",
+      "checked_at": "2026-12-31T12:48:11+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -12999,6 +13250,22 @@
         "alt": "Immagine della produzione di Aida",
         "kind": "official_production_image"
       }
+    },
+    {
+      "candidate_id": "oa-index-b8c42b10bedcef133f27",
+      "source_key": "ravenna-cherubini-rolling-opera",
+      "source_url": "https://www.orchestracherubini.it/eventi/la-cenerentola-4/",
+      "content_sha256": "06b830e798acf05d28fa8ea72132975450269da71f80be54735681b5814858e8",
+      "checked_at": "2026-12-31T12:48:18+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La Cenerentola",
+          "date": "2027-04-02",
+          "starts_at": null,
+          "venue": null
+        }
+      ]
     },
     {
       "candidate_id": "oa-index-b932c89149fad91c3518",

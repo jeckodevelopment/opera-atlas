@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T11:22:22+00:00",
+  "checked_at": "2026-12-31T13:04:48+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -332,6 +332,13 @@
       "official_url": "https://www.operaroma.it/spettacoli/la-rondine/"
     },
     {
+      "candidate_id": "oa-index-184b23ddae2a729d98b2",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000083",
+      "source_key": "cesena-bonci-rolling-opera",
+      "official_url": "https://cesena.emiliaromagnateatro.com/spettacolo/le-convenienze-ed-inconvenienze-teatrali/"
+    },
+    {
       "candidate_id": "oa-index-184e57e1cd9f38d554d5",
       "status": "already_catalogued",
       "work_id": "oa-w-000051",
@@ -640,6 +647,13 @@
       "official_url": "https://www.teatromassimo.it/event/tosca-2/"
     },
     {
+      "candidate_id": "oa-index-2ec58eb4df8cfc680886",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "messina-vittorio-opera-2026-27",
+      "official_url": "https://www.teatrovittorioemanuele.it/evento/la-traviata/"
+    },
+    {
       "candidate_id": "oa-index-2ef6d8cca0288a1af32c",
       "status": "already_catalogued",
       "work_id": "oa-w-000038",
@@ -813,6 +827,13 @@
       "work_id": "oa-w-000018",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/macbeth.html"
+    },
+    {
+      "candidate_id": "oa-index-416b6cdc364790a482d3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000038",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-barbiere-di-siviglia.html"
     },
     {
       "candidate_id": "oa-index-4186e1c367aee6cd2028",
@@ -1501,6 +1522,13 @@
       "official_url": "https://cultura.comune.salerno.it/eventi/il-signor-bruschino-2026/"
     },
     {
+      "candidate_id": "oa-index-88b74a903819eeb98faa",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000005",
+      "source_key": "goldoni-livorno-rolling-lirica",
+      "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana-2/"
+    },
+    {
       "candidate_id": "oa-index-89997fb8ea8cbb932bd1",
       "status": "already_catalogued",
       "work_id": "oa-w-000109",
@@ -1893,6 +1921,13 @@
       "official_url": "https://www.iteatri.re.it/spettacolo/veleno/"
     },
     {
+      "candidate_id": "oa-index-a9b4681eb96b8c6a6a46",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000068",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gioachino-rossini-la-cenerentola/"
+    },
+    {
       "candidate_id": "oa-index-a9e0eff95e96e71fd958",
       "status": "already_catalogued",
       "work_id": "oa-w-000073",
@@ -1905,6 +1940,13 @@
       "work_id": "oa-w-000068",
       "source_key": "ravenna-cherubini-rolling-opera",
       "official_url": "https://www.orchestracherubini.it/eventi/la-cenerentola-4/"
+    },
+    {
+      "candidate_id": "oa-index-ab68da1828211e297042",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000014",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "official_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/otello/"
     },
     {
       "candidate_id": "oa-index-ad08a1d14a8510a5f0bf",
@@ -2199,6 +2241,13 @@
       "work_id": "oa-w-000023",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/don-giovanni-2027"
+    },
+    {
+      "candidate_id": "oa-index-c9c8cdbb9b828b43de23",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "aosta-splendor-rolling-opera",
+      "official_url": "https://saisonculturellevda.it/spettacoli/musica/la-traviata/"
     },
     {
       "candidate_id": "oa-index-ca11627fd30a21690968",
@@ -2745,6 +2794,13 @@
       "work_id": "oa-w-000111",
       "source_key": "napoli-san-carlo-rolling-opera",
       "official_url": "https://www.teatrosancarlo.it/spettacoli/la-damnation-de-faust/"
+    },
+    {
+      "candidate_id": "oa-index-f611a110a3e2a65aca65",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "carpi-comunale-rolling-opera",
+      "official_url": "https://teatrocarpi.it/spettacoli/la-traviata/"
     },
     {
       "candidate_id": "oa-index-f631b0aeb3c79f00f08b",
