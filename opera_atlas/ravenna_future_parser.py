@@ -14,7 +14,7 @@ import re
 from urllib.parse import urljoin,urlsplit
 
 from opera_atlas.national_detail_parser import MONTHS,clean
-from opera_atlas.ravenna_cherubini_parser import WEEKDAYS,VENUE
+from opera_atlas.ravenna_cherubini_parser import WEEKDAYS,VENUE,has_performing_orchestra
 
 HOST="www.orchestracherubini.it"
 INDEX=f"https://{HOST}/eventi/tpl/list/"
@@ -125,8 +125,6 @@ def parse_detail(html:str,*,url:str):
     if not title or NONOPERA.search(title) or len(title)>160:
         raise ValueError("non-operatic Ravenna work title")
     text=clean(re.sub(r"(?i)</h[2-6]>"," </h3> ",html))
-    if not re.search(r"(?i)\bOrchestra Giovanile Luigi Cherubini\b",text):
-        raise ValueError("performing orchestra not confirmed")
     # Never infer composers from cast members or other orchestra productions.
     credit=re.search(
         r"(?i)\b(?:libretto e )?musica di\s+"
@@ -144,6 +142,8 @@ def parse_detail(html:str,*,url:str):
         text)
     if not scope:
         raise ValueError("Ravenna opera classification/venue or showtime boundary absent")
+    if not has_performing_orchestra(text, credit.end(), scope.start()):
+        raise ValueError("performing orchestra not confirmed")
     block=scope[1]
     if CANCEL.search(block):raise ValueError("Ravenna event cancelled")
     rows=[]

@@ -64,6 +64,18 @@ class RavennaRollingTests(unittest.TestCase):
         self.assertEqual(parse_known_opera_detail("ravenna-cherubini-rolling-opera",
                                                    EVENT,page(),{"works":{}}),[])
 
+    def test_current_orchestra_name_and_future_unknown_title(self):
+        new=page(title="Opera del futuro",composer="Anna Rossi",
+                 dates=("venerdì 3 marzo 2028 alle 20:00","domenica 5 marzo 2028 alle 15:30")).replace(
+                     "Orchestra Giovanile Luigi Cherubini", "Orchestra Luigi Cherubini")
+        self.assertEqual(parse_detail(new,url=EVENT),
+                         ("Opera del futuro","Anna Rossi","Teatro Dante Alighieri",
+                          [("2028-03-03","20:00"),("2028-03-05","15:30")]))
+        branding="<header>Orchestra Luigi Cherubini</header>"+new.replace(
+            "<p>Orchestra Luigi Cherubini</p>","<p>Altra orchestra</p>")+"<footer>Orchestra Luigi Cherubini</footer>"
+        with self.assertRaises(ValueError):
+            parse_detail(branding,url=EVENT)
+
     def test_wrong_venue_genre_composer_and_date_fail_closed(self):
         cases=(page(venue="Teatro Municipale Valli, Reggio Emilia"),
                page(kind="Balletto"),

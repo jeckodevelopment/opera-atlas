@@ -45,6 +45,14 @@ class RavennaCherubiniTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_detail(page(),url="https://example.com/eventi/pagliacci-2/")
 
+    def test_current_orchestra_credit_not_website_branding(self):
+        new=page().replace("Orchestra Giovanile Luigi Cherubini", "Orchestra Luigi Cherubini")
+        self.assertEqual(parse_detail(new,url=PAGLIACCI),parse_detail(page(),url=PAGLIACCI))
+        branding="<header>Orchestra Luigi Cherubini</header>"+new.replace(
+            "<p>Orchestra Luigi Cherubini</p>","<p>Altra orchestra</p>")+"<footer>Orchestra Luigi Cherubini</footer>"
+        with self.assertRaises(ValueError):
+            parse_detail(branding,url=PAGLIACCI)
+
     def test_cenerentola(self):
         src=page(title="La Cenerentola",composer="Gioachino Rossini",
                  rows=("venerdì 02 aprile 2027 alle 20:00",

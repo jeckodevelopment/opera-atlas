@@ -20,6 +20,14 @@ SHOW=re.compile(
     r"settembre|ottobre|novembre|dicembre)\s+2027\s+alle\s+"
     r"([01]?\d|2[0-3]):([0-5]\d)\b")
 
+def has_performing_orchestra(text: str, composer_end: int, schedule_start: int) -> bool:
+    """Accept the orchestra's old and current credit, not its site branding."""
+    if composer_end >= schedule_start:
+        return False
+    return bool(re.search(r"(?i)\bOrchestra (?:Giovanile )?Luigi Cherubini\b",
+                          text[composer_end:schedule_start]))
+
+
 def parse_detail(html:str,*,url:str):
     u=urlsplit(url)
     if (u.scheme!="https" or u.hostname!=HOST or u.port is not None
@@ -32,13 +40,14 @@ def parse_detail(html:str,*,url:str):
     text=clean(re.sub(r"(?i)</h[2-6]>", " </h3> ",html))
     if not re.search(r"(?i)\b"+re.escape(title)+r"\b",text):
         raise ValueError("official opera title missing")
-    if not re.search(r"(?i)\b(?:libretto e )?musica di\s+"+re.escape(composer)+r"\b",text):
+    credit = re.search(r"(?i)\b(?:libretto e )?musica di\s+"+re.escape(composer)+r"\b",text)
+    if not credit:
         raise ValueError("performing orchestra did not confirm composer")
-    if not re.search(r"(?i)\bOrchestra Giovanile Luigi Cherubini\b",text):
-        raise ValueError("performing orchestra not identified")
     scope=re.search(r"(?i)\bDate\b(.*?)\bDettagli\b\s+Opera\s+\bLuogo\b\s+Teatro Alighieri,\s*Ravenna\b",text,re.S)
     if not scope:
         raise ValueError("bounded opera schedule and Ravenna venue missing")
+    if not has_performing_orchestra(text, credit.end(), scope.start()):
+        raise ValueError("performing orchestra not identified")
     block=scope.group(1)
     if re.search(r"(?i)\b(?:annullat[oaie]|rinviat[oaie]|cancellat[oaie])\b",block):
         raise ValueError("performance cancellation requires review")
