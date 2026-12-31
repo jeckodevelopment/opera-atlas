@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-30",
+  "catalog_reviewed_on": "2026-12-31",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 67,
@@ -13178,6 +13178,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000059"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000466",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Piazza Eremitani",
+      "title": "Cavalleria rusticana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/padova/piazza-eremitani/cavalleria-rusticana/",
+      "work_ids": [
+        "oa-w-000005"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -14302,6 +14319,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000106",
+      "image": null,
+      "subtitle": "Padova",
+      "title": "Piazza Eremitani",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/padova/piazza-eremitani/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -14333,5 +14361,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "3d163a2aa955593fbfee7b11cd6cec3c56e1c69b"
+  "source_revision": "f356ed7ae4f3e6208cd8915253e71929401106ae"
 }
