@@ -15,9 +15,10 @@
         "oa-c-000082",
         "oa-c-000083",
         "oa-c-000086",
-        "oa-c-000087"
+        "oa-c-000087",
+        "oa-c-000089"
       ],
-      "total": 88,
+      "total": 89,
       "with_image": 77
     },
     "unresolved_composer_works": [
@@ -1841,6 +1842,17 @@
       "title": "Ermanno Wolf-Ferrari",
       "type": "composer",
       "url": "https://opera.plus/atlas/compositori/ermanno-wolf-ferrari/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "oa-c-000089",
+      "image": null,
+      "subtitle": null,
+      "title": "Nicola Campogrande",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/nicola-campogrande/"
     },
     {
       "aliases": [],
@@ -5671,6 +5683,85 @@
       "title": "Manon Lescaut",
       "type": "opera",
       "url": "https://opera.plus/atlas/opere/manon-lescaut/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000088"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000179",
+      "image": {
+        "alt": "Ritratto di Ermanno Wolf-Ferrari",
+        "author": "Fotografo non identificato nella pubblicazione originale del 1910",
+        "credit": "Sang und Klang, vol. 3, Berlino (1910) — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ermanno_Wolf-Ferrari_%281876%E2%80%931948%29.jpg"
+      },
+      "subtitle": "Ermanno Wolf-Ferrari",
+      "title": "Il campiello",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/il-campiello/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000180",
+      "image": {
+        "alt": "Ritratto di Wolfgang Amadeus Mozart",
+        "author": "Barbara Krafft",
+        "credit": "Barbara Krafft — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/960px-Wolfgang-amadeus-mozart_1.jpg"
+      },
+      "subtitle": "Wolfgang Amadeus Mozart",
+      "title": "Idomeneo",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/idomeneo/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000181",
+      "image": {
+        "alt": "Ritratto di Gaetano Donizetti",
+        "author": "Rijksmuseum",
+        "credit": "Rijksmuseum — Wikimedia Commons — CC0-1.0",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_Gaetano_Donizetti.png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Fotoreproductie_van_Gaetano_Donizetti.png/960px-Fotoreproductie_van_Gaetano_Donizetti.png"
+      },
+      "subtitle": "Gaetano Donizetti",
+      "title": "Roberto Devereux",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/roberto-devereux/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000089"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000182",
+      "image": null,
+      "subtitle": "Nicola Campogrande",
+      "title": "Olympia",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/olympia/"
     },
     {
       "aliases": [],
@@ -13953,6 +14044,295 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000497",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "Il trovatore",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/il-trovatore/",
+      "work_ids": [
+        "oa-w-000062"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000063"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000498",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "Tristan und Isolde",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/tristan-und-isolde/",
+      "work_ids": [
+        "oa-w-000039"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000088"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000499",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "Il campiello",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/il-campiello/",
+      "work_ids": [
+        "oa-w-000179"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000500",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "Tosca",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/tosca/",
+      "work_ids": [
+        "oa-w-000022"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000501",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "Macbeth",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000502",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Carlo Felice",
+      "title": "La bohème",
+      "type": "production",
+      "url": "https://opera.plus/atlas/genova/teatro-carlo-felice/la-boheme/",
+      "work_ids": [
+        "oa-w-000024"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000070"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000503",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "Idomeneo",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/idomeneo/",
+      "work_ids": [
+        "oa-w-000180"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000504",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000059"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000505",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "Cavalleria rusticana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/cavalleria-rusticana/",
+      "work_ids": [
+        "oa-w-000005"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000031"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000506",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "Roberto Devereux",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/roberto-devereux/",
+      "work_ids": [
+        "oa-w-000181"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000089"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000507",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale di Bologna",
+      "title": "Olympia",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-comunale-di-bologna/olympia/",
+      "work_ids": [
+        "oa-w-000182"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000508",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Claudio Abbado",
+      "title": "La Cenerentola",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/la-cenerentola/",
+      "work_ids": [
+        "oa-w-000068"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000509",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Comunale Claudio Abbado",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/ferrara/teatro-comunale-claudio-abbado/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000510",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "Aida",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/aida/",
+      "work_ids": [
+        "oa-w-000015"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000511",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "Macbeth",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/macbeth/",
+      "work_ids": [
+        "oa-w-000018"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000035"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000512",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "Madama Butterfly",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/madama-butterfly/",
+      "work_ids": [
+        "oa-w-000019"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000513",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Amintore Galli",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/rimini/teatro-amintore-galli/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15174,5 +15554,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "dd7263e954025e769a441b942d13a513948a720a"
+  "source_revision": "a0bc4aff84c36d794a6740e8609664f9bd9df4df"
 }
