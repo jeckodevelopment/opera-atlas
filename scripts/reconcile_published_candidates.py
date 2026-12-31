@@ -827,6 +827,9 @@ def run(*,check:bool=False):
     from opera_atlas.verona_rolling_opera import matches_published_slots
     verona_aliases={(e["source_key"],e["source_url"]) for e in detail.get("evidence",[])
                     if matches_published_slots(e,manifest)}
+    from opera_atlas.ravenna_alighieri_rolling import matches_published_slots as ravenna_match
+    ravenna_aliases={(e["source_key"],e["source_url"]) for e in detail.get("evidence",[])
+                     if ravenna_match(e,manifest)}
     # Only independently matched exact recite, not the presence of a URL.
     from scripts.reviewed_dated_exclusions import excluded_observations
     updated,report=reconcile(original,published,
@@ -836,7 +839,7 @@ def run(*,check:bool=False):
                              ambiguous_urls=ambiguous,
                              identity_verified=identity_verified,
                              other_venue_urls=rovereto_other,
-                             published_event_aliases=verified_udine_published(original,detail,manifest)|verona_aliases,
+                             published_event_aliases=verified_udine_published(original,detail,manifest)|verona_aliases|ravenna_aliases,
                              resolved_reobservations=verified_reobservations(original,detail,manifest,programs))
     if check:
         if updated!=original:

@@ -3246,7 +3246,11 @@
       "venue_id": "oa-v-000014",
       "slug": "la-cenerentola",
       "source_url": "https://www.orchestracherubini.it/eventi/la-cenerentola-4/",
-      "season": "2027"
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.orchestracherubini.it/eventi/la-cenerentola-4/",
+        "https://www.teatroalighieri.org/events/la-cenerentola-2/"
+      ]
     },
     "auto-97659efd986a9744": {
       "id": "oa-s-000178",
@@ -3270,7 +3274,11 @@
       "venue_id": "oa-v-000014",
       "slug": "pagliacci",
       "source_url": "https://www.orchestracherubini.it/eventi/pagliacci-2/",
-      "season": "2027"
+      "season": "2027",
+      "supporting_source_urls": [
+        "https://www.orchestracherubini.it/eventi/pagliacci-2/",
+        "https://www.teatroalighieri.org/events/pagliacci-2/"
+      ]
     },
     "auto-991f446bf3f27044": {
       "id": "oa-s-000181",
@@ -5497,6 +5505,14 @@
       "slug": "cavalleria-rusticana",
       "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
       "season": "2026"
+    },
+    "auto-eb2a68db1e28f3f7": {
+      "id": "oa-s-000467",
+      "work_id": "oa-w-000083",
+      "venue_id": "oa-v-000014",
+      "slug": "le-convenienze-ed-inconvenienze-teatrali",
+      "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/",
+      "season": "2026"
     }
   },
   "performances": {
@@ -6514,7 +6530,7 @@
       "original_date": "2027-02-07",
       "source_url": "https://www.operalombardia.it/calendario/"
     },
-    "lombardia-death-venice-ravenna|2027-02-12": {
+    "lombardia-death-venice-ravenna|2027-02-13": {
       "id": "oa-r-000189",
       "staging_id": "oa-s-000039",
       "original_date": "2027-02-12",
@@ -15394,6 +15410,12 @@
       "staging_id": "oa-s-000466",
       "original_date": "2026-07-29",
       "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/"
+    },
+    "auto-eb2a68db1e28f3f7|2026-12-16": {
+      "id": "oa-r-001722",
+      "staging_id": "oa-s-000467",
+      "original_date": "2026-12-16",
+      "source_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/"
     }
   },
   "reserved_works": {

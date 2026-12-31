@@ -408,6 +408,14 @@
       "last_seen": "2026-11-23T01:37:09+00:00"
     },
     {
+      "id": "oa-index-0cd168d1b2dcb2014a26",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "official_url": "https://www.teatroalighieri.org/events/pagliacci-2/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:20:31+00:00",
+      "last_seen": "2026-12-31T09:20:31+00:00"
+    },
+    {
       "id": "oa-index-0cf684aa05e0cc2d89e6",
       "source_key": "fenice-opera-2026-27",
       "official_url": "https://www.teatrolafenice.it/event/ilbarbieredisivigliapercacciolo/",
@@ -2072,6 +2080,14 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-12-19T18:14:17+00:00",
       "last_seen": "2026-12-20T15:38:19+00:00"
+    },
+    {
+      "id": "oa-index-4c084cec7b36bbc5e66c",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "official_url": "https://www.teatroalighieri.org/events/death-in-venice/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:20:31+00:00",
+      "last_seen": "2026-12-31T09:20:31+00:00"
     },
     {
       "id": "oa-index-4d03153752943aafb1ca",
@@ -4892,6 +4908,14 @@
       "last_seen": "2026-11-22T00:42:35+00:00"
     },
     {
+      "id": "oa-index-b313b2665f6cff67ac5a",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "official_url": "https://www.teatroalighieri.org/events/la-cenerentola-2/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:20:31+00:00",
+      "last_seen": "2026-12-31T09:20:31+00:00"
+    },
+    {
       "id": "oa-index-b3515251ee2e47dbe08f",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
@@ -6431,6 +6455,14 @@
       "status": "already_catalogued",
       "first_seen": "2026-11-20T21:01:08+00:00",
       "last_seen": "2026-11-21T18:57:57+00:00"
+    },
+    {
+      "id": "oa-index-eb2a68db1e28f3f7d9d6",
+      "source_key": "ravenna-alighieri-rolling-opera",
+      "official_url": "https://www.teatroalighieri.org/events/le-convenienze-ed-inconvenienze-teatrali/",
+      "status": "already_catalogued",
+      "first_seen": "2026-12-31T09:20:49+00:00",
+      "last_seen": "2026-12-31T09:20:49+00:00"
     },
     {
       "id": "oa-index-eb84d5b03e25fc520f96",
