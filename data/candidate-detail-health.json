@@ -1,14 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T06:24:35+00:00",
+  "checked_at": "2026-12-31T06:26:39+00:00",
   "scope": "national",
-  "attempted": 19,
+  "attempted": 10,
   "outcomes": [
-    {
-      "candidate_id": "oa-index-01322a2e6d3832d2b550",
-      "outcome": "facts_found",
-      "rows": 3
-    },
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
       "outcome": "unavailable_or_unstructured",
@@ -20,16 +15,6 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-f1ef6cb5677700b9ffc6",
-      "outcome": "facts_found",
-      "rows": 1
-    },
-    {
-      "candidate_id": "oa-index-0ad71f326068750286c8",
-      "outcome": "facts_found",
-      "rows": 5
     },
     {
       "candidate_id": "oa-index-98bacaaee8de704d2d93",
@@ -54,38 +39,6 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-090debe7d084d2da3266",
-      "outcome": "unavailable_or_unstructured",
-      "reason": "no_verified_showtimes",
-      "diagnostic": [
-        "canonical_work:no_evidence",
-        "authority_work:no_evidence",
-        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
-        "schema_event:no_evidence"
-      ],
-      "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-19aadacb36b1dbd976aa",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-ae88c90ead7f46e5595f",
-      "outcome": "facts_found",
-      "rows": 2
-    },
-    {
-      "candidate_id": "oa-index-6109543f8f795e056e3a",
-      "outcome": "facts_found",
-      "rows": 6
-    },
-    {
-      "candidate_id": "oa-index-7561573c6158f178e10c",
-      "outcome": "facts_found",
-      "rows": 6
     },
     {
       "candidate_id": "oa-index-6aa476747e7cc7e38c59",
@@ -160,14 +113,16 @@
       "rows": 0
     },
     {
-      "candidate_id": "oa-index-3d6303f045bcc356f14e",
-      "outcome": "facts_found",
-      "rows": 6
-    },
-    {
-      "candidate_id": "oa-index-bee778efee3f90ae3d80",
-      "outcome": "facts_found",
-      "rows": 6
+      "candidate_id": "oa-index-090debe7d084d2da3266",
+      "outcome": "unavailable_or_unstructured",
+      "reason": "no_verified_showtimes",
+      "diagnostic": [
+        "canonical_work:no_evidence",
+        "authority_work:no_evidence",
+        "official_composer_credit:unsupported multi-work or uncredited official bill: ''",
+        "schema_event:no_evidence"
+      ],
+      "rows": 0
     }
   ],
   "reused_in_run": 0

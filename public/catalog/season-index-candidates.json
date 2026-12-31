@@ -3266,8 +3266,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
       "first_seen": "2026-12-08T01:09:24+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T22:12:54+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-31T06:26:39+00:00"
     },
     {
       "id": "oa-index-7e5baa44e3614122d099",
@@ -4360,6 +4360,17 @@
       "status": "excluded_nonopera",
       "first_seen": "2026-11-22T22:26:09+00:00",
       "last_seen": "2026-11-23T01:37:09+00:00"
+    },
+    {
+      "id": "oa-index-a3163e12d207365ab1a1",
+      "source_key": "maggio-fiorentino-calendar-2027",
+      "official_url": "https://www.maggiofiorentino.com/events/tosca-in-forma-di-concerto-cavea",
+      "status": "needs_review",
+      "first_seen": "2026-12-31T06:26:39+00:00",
+      "last_seen": "2026-12-31T06:26:39+00:00",
+      "reobserves": "oa-index-7de0cd81bf37585b0f38",
+      "observation_index_url": "https://www.maggiofiorentino.com/calendario/2027/07/opera",
+      "observation_month": "2026-12"
     },
     {
       "id": "oa-index-a341b3d389db497a838d",
@@ -5844,8 +5855,8 @@
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/tristan-und-isolde",
       "first_seen": "2026-11-21T16:41:56+00:00",
-      "status": "already_catalogued",
-      "last_seen": "2026-12-30T22:12:54+00:00"
+      "status": "needs_review",
+      "last_seen": "2026-12-31T06:26:39+00:00"
     },
     {
       "id": "oa-index-dd7baa45131b35e450b1",
