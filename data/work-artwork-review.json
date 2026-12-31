@@ -24,10 +24,9 @@
           "page_id": 95617109
         }
       ],
-      "checked_at": "2026-12-31T09:55:10+00:00",
+      "checked_at": "2026-12-31T09:55:52+00:00",
       "composer": "Cristian Carrara",
-      "reason": "WikimediaError",
-      "status": "retry_required",
+      "status": "review_required",
       "title": "L'amor mio",
       "work_id": "oa-w-000162"
     },
@@ -49,9 +48,10 @@
           "page_id": 108654392
         }
       ],
-      "checked_at": "2026-12-31T09:55:09+00:00",
+      "checked_at": "2026-12-31T09:55:45+00:00",
       "composer": "Leonardo Falaschi",
-      "status": "review_required",
+      "reason": "WikimediaError",
+      "status": "retry_required",
       "title": "Calaf",
       "work_id": "oa-w-000172"
     }
