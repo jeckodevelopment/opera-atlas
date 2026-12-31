@@ -86,7 +86,8 @@
     "oa-c-000083": "luciano-chailly",
     "oa-c-000084": "giovanni-battista-pergolesi",
     "oa-c-000085": "luigi-cherubini",
-    "oa-c-000086": "leonardo-falaschi"
+    "oa-c-000086": "leonardo-falaschi",
+    "oa-c-000087": "mauro-montalbetti"
   },
   "profiles": {
     "oa-c-000041": {
@@ -1427,6 +1428,21 @@
         {
           "label": "Teatro Goldoni",
           "url": "https://www.goldoniteatro.it/spettacoli/calaf-2/"
+        }
+      ]
+    },
+    "oa-c-000087": {
+      "years": "1969–",
+      "birth": "Brescia",
+      "biography": "Compositore bresciano, ha studiato composizione al Conservatorio di Milano. Autore di lavori teatrali e strumentali, è stato direttore artistico del Cantiere internazionale d’arte di Montepulciano e compositore in residenza a Bremerhaven. Nel 2026 ha presentato Teodora Imperatrice al Monteverdi Festival.",
+      "sources": [
+        {
+          "label": "Edizioni Curci",
+          "url": "https://www.musicandbooks.edizionicurci.it/persone/mauro-montalbetti/"
+        },
+        {
+          "label": "Sito del compositore",
+          "url": "https://www.mauromontalbetti.com/"
         }
       ]
     }

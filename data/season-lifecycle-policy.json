@@ -505,6 +505,14 @@
     "bellini-international-context-rolling": {
       "strategy": "evergreen_index",
       "verification": "test_verified"
+    },
+    "monteverdi-festival-archive-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
+    },
+    "monteverdi-festival-current-rolling": {
+      "strategy": "evergreen_index",
+      "verification": "test_verified"
     }
   }
 }

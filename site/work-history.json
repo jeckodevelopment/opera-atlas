@@ -1643,6 +1643,40 @@
         "https://www.comune.livorno.it/it/eventi/calaf-opera-lirica-da-camera",
         "https://www.goldoniteatro.it/notizie/12-13-12-prima-assoluta-di-calaf-per-opera-oggi/"
       ]
+    },
+    "le-nozze-di-teti-e-peleo": {
+      "librettist": "Orazio Persiani",
+      "premiere_year": 1639,
+      "premiere_venue": "Teatro San Cassiano",
+      "premiere_city": "Venezia",
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+        "https://corago.unibo.it/opera/APC0004064",
+        "https://www.operalibera.net/wp/2026/06/19/le-nozze-di-teti-e-peleo-monteverdi-festival-2026-cremona/"
+      ],
+      "premiere_date": "1639-01-24"
+    },
+    "incoronazione-di-poppea": {
+      "librettist": "Giovanni Francesco Busenello",
+      "premiere_year": 1643,
+      "premiere_venue": "Teatro Santi Giovanni e Paolo",
+      "premiere_city": "Venezia",
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+        "https://www.corrieredellospettacolo.net/2026/06/15/poppea-nuovamente-incoronata-a-cremona/"
+      ]
+    },
+    "teodora-imperatrice": {
+      "librettist": "Barbara Roganti",
+      "premiere_year": 2026,
+      "premiere_venue": "Chiesa di Sant’Agostino",
+      "premiere_city": "Cremona",
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+        "https://www.mauromontalbetti.com/",
+        "https://www.operateatro.it/it/recensioni-Opere/Teodora-l-oro-del-tempo"
+      ],
+      "premiere_date": "2026-06-14"
     }
   },
   "works_by_id": {

@@ -993,6 +993,26 @@
           "method": "test_future_title_and_explicit_venue"
         }
       ]
+    },
+    {
+      "source_key": "monteverdi-festival-archive-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_monteverdi_festival_rolling.py",
+          "method": "test_future_archive"
+        }
+      ]
+    },
+    {
+      "source_key": "monteverdi-festival-current-rolling",
+      "scope": "repertoire_and_dates",
+      "tests": [
+        {
+          "file": "tests/test_monteverdi_festival_rolling.py",
+          "method": "test_future_home"
+        }
+      ]
     }
   ]
 }

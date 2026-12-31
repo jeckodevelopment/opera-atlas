@@ -1093,6 +1093,27 @@
       "title": "Calaf",
       "composer": "Leonardo Falaschi",
       "authority_url": "https://eventi.visit-livorno.it/evento/calaf/"
+    },
+    "le nozze di teti e peleo|francesco cavalli": {
+      "id": "oa-w-000173",
+      "slug": "le-nozze-di-teti-e-peleo",
+      "title": "Le nozze di Teti e Peleo",
+      "composer": "Francesco Cavalli",
+      "authority_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
+    },
+    "l’incoronazione di poppea|claudio monteverdi": {
+      "id": "oa-w-000174",
+      "slug": "incoronazione-di-poppea",
+      "title": "L’incoronazione di Poppea",
+      "composer": "Claudio Monteverdi",
+      "authority_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
+    },
+    "teodora imperatrice|mauro montalbetti": {
+      "id": "oa-w-000175",
+      "slug": "teodora-imperatrice",
+      "title": "Teodora Imperatrice",
+      "composer": "Mauro Montalbetti",
+      "authority_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
     }
   },
   "venues": {
@@ -1928,6 +1949,22 @@
       "name": "La Goldonetta",
       "city": "Livorno",
       "region": "Toscana"
+    },
+    "Mantova|Teatro Bibiena": {
+      "id": "oa-v-000108",
+      "slug": "teatro-bibiena",
+      "city_slug": "mantova",
+      "name": "Teatro Bibiena",
+      "city": "Mantova",
+      "region": "Lombardia"
+    },
+    "Cremona|Chiesa di Sant’Agostino": {
+      "id": "oa-v-000109",
+      "slug": "chiesa-di-sant-agostino",
+      "city_slug": "cremona",
+      "name": "Chiesa di Sant’Agostino",
+      "city": "Cremona",
+      "region": "Lombardia"
     }
   },
   "stagings": {
@@ -5007,7 +5044,10 @@
       "season": "2027",
       "supporting_source_urls": [
         "https://www.monteverdifestivalcremona.it/wp-content/uploads/MVF27_Programma-Conferenza-Stampa.pdf"
-      ]
+      ],
+      "festival_memberships": {
+        "monteverdi-festival": "2027"
+      }
     },
     "reviewed-gap-2027-monteverdi-ulisse": {
       "id": "oa-s-000389",
@@ -5015,7 +5055,10 @@
       "venue_id": "oa-v-000005",
       "slug": "il-ritorno-di-ulisse-in-patria",
       "source_url": "https://www.monteverdifestivalcremona.it/",
-      "season": "2027"
+      "season": "2027",
+      "festival_memberships": {
+        "monteverdi-festival": "2027"
+      }
     },
     "reviewed-gap-2027-monteverdi-minotauro": {
       "id": "oa-s-000390",
@@ -5023,7 +5066,10 @@
       "venue_id": "oa-v-000005",
       "slug": "minotauro",
       "source_url": "https://www.monteverdifestivalcremona.it/",
-      "season": "2027"
+      "season": "2027",
+      "festival_memberships": {
+        "monteverdi-festival": "2027"
+      }
     },
     "reviewed-gap-2027-ferrara-procedura-penale": {
       "id": "oa-s-000391",
@@ -5606,6 +5652,50 @@
       "slug": "i-puritani",
       "source_url": "https://www.belliniinternationalcontext.it/i-puritani/",
       "season": "2026"
+    },
+    "auto-ad107bbbfe07a108": {
+      "id": "oa-s-000472",
+      "work_id": "oa-w-000052",
+      "venue_id": "oa-v-000108",
+      "slug": "dido-and-aeneas",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/",
+      "season": "2026",
+      "festival_memberships": {
+        "monteverdi-festival": "2026"
+      }
+    },
+    "auto-006d3ca9c2275f4e": {
+      "id": "oa-s-000473",
+      "work_id": "oa-w-000173",
+      "venue_id": "oa-v-000005",
+      "slug": "le-nozze-di-teti-e-peleo",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+      "season": "2026",
+      "festival_memberships": {
+        "monteverdi-festival": "2026"
+      }
+    },
+    "auto-1e456576995f07ba": {
+      "id": "oa-s-000474",
+      "work_id": "oa-w-000174",
+      "venue_id": "oa-v-000005",
+      "slug": "incoronazione-di-poppea",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+      "season": "2026",
+      "festival_memberships": {
+        "monteverdi-festival": "2026"
+      }
+    },
+    "auto-f87db84f2376d2af": {
+      "id": "oa-s-000475",
+      "work_id": "oa-w-000175",
+      "venue_id": "oa-v-000109",
+      "slug": "teodora-imperatrice",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+      "season": "2026",
+      "festival_memberships": {
+        "monteverdi-festival": "2026"
+      }
     }
   },
   "performances": {
@@ -15581,6 +15671,42 @@
       "staging_id": "oa-s-000471",
       "original_date": "2026-10-01",
       "source_url": "https://www.belliniinternationalcontext.it/i-puritani/"
+    },
+    "auto-ad107bbbfe07a108|2026-06-18": {
+      "id": "oa-r-001735",
+      "staging_id": "oa-s-000472",
+      "original_date": "2026-06-18",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/"
+    },
+    "auto-006d3ca9c2275f4e|2026-06-19": {
+      "id": "oa-r-001736",
+      "staging_id": "oa-s-000473",
+      "original_date": "2026-06-19",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
+    },
+    "auto-006d3ca9c2275f4e|2026-06-21": {
+      "id": "oa-r-001737",
+      "staging_id": "oa-s-000473",
+      "original_date": "2026-06-21",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
+    },
+    "auto-1e456576995f07ba|2026-06-13": {
+      "id": "oa-r-001738",
+      "staging_id": "oa-s-000474",
+      "original_date": "2026-06-13",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
+    },
+    "auto-1e456576995f07ba|2026-06-20": {
+      "id": "oa-r-001739",
+      "staging_id": "oa-s-000474",
+      "original_date": "2026-06-20",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
+    },
+    "auto-f87db84f2376d2af|2026-06-14": {
+      "id": "oa-r-001740",
+      "staging_id": "oa-s-000475",
+      "original_date": "2026-06-14",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
     }
   },
   "reserved_works": {

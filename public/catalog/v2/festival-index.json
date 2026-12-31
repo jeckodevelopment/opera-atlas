@@ -221,6 +221,46 @@
       "photo_alt": "Arena Sferisterio, sede del Macerata Opera Festival"
     },
     {
+      "id": "monteverdi-festival-2026",
+      "name": "Monteverdi Festival",
+      "city": "Cremona",
+      "region": "Lombardia",
+      "description": "Il Monteverdi Festival esplora a Cremona il teatro musicale barocco e i suoi dialoghi con la contemporaneità, con produzioni liriche, concerti e appuntamenti in sedi storiche.",
+      "photo_file": "Teatro Ponchielli in Cremona (1).jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Ponchielli_in_Cremona_(1).jpg",
+      "photo_credit": "Wikimedia Commons — consultare la pagina del file",
+      "photo_alt": "Teatro Ponchielli, sede del Monteverdi Festival",
+      "official_url": "https://www.monteverdifestivalcremona.it/",
+      "festival_id": "monteverdi-festival",
+      "edition": "2026",
+      "staging_ids": [
+        "oa-s-000472",
+        "oa-s-000473",
+        "oa-s-000474",
+        "oa-s-000475"
+      ]
+    },
+    {
+      "id": "monteverdi-festival-2027",
+      "name": "Monteverdi Festival",
+      "city": "Cremona",
+      "region": "Lombardia",
+      "description": "Il Monteverdi Festival esplora a Cremona il teatro musicale barocco e i suoi dialoghi con la contemporaneità, con produzioni liriche, concerti e appuntamenti in sedi storiche.",
+      "photo_file": "Teatro Ponchielli in Cremona (1).jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Ponchielli_in_Cremona_(1).jpg",
+      "photo_credit": "Wikimedia Commons — consultare la pagina del file",
+      "photo_alt": "Teatro Ponchielli, sede del Monteverdi Festival",
+      "official_url": "https://www.monteverdifestivalcremona.it/",
+      "festival_id": "monteverdi-festival",
+      "edition": "2027",
+      "staging_ids": [
+        "oa-s-000388",
+        "oa-s-000389",
+        "oa-s-000390"
+      ],
+      "automatically_generated": true
+    },
+    {
       "id": "ravenna-festival-2026",
       "name": "Ravenna Festival",
       "city": "Ravenna",

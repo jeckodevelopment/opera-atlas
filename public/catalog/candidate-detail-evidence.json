@@ -33,6 +33,37 @@
       }
     },
     {
+      "candidate_id": "oa-index-006d3ca9c2275f4eb677",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+      "content_sha256": "3e7491c0b317c3f09a418f23334c8f7aa3ab2d57b2a495ec9c9efb208073fb48",
+      "checked_at": "2026-12-31T10:26:32+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "LE NOZZE DI TETI E PELEO",
+          "composer": "Francesco Cavalli",
+          "venue": "Teatro Ponchielli",
+          "date": "2026-06-19",
+          "starts_at": "2026-06-19T20:30:00+02:00"
+        },
+        {
+          "event_title": "LE NOZZE DI TETI E PELEO",
+          "composer": "Francesco Cavalli",
+          "venue": "Teatro Ponchielli",
+          "date": "2026-06-21",
+          "starts_at": "2026-06-21T16:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroponchielli.it/wp-content/uploads/2026/03/Le-nozze-di-Teti-e-Peleo-Monteverdi-Festival-2026-e1773843747728.png",
+        "source_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di LE NOZZE DI TETI E PELEO",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-00bc189e26be492ba16c",
       "source_key": "carlo-felice-season-2026-27",
       "source_url": "https://www.carlofelice.it/spettacolo/turandot/",
@@ -2336,6 +2367,37 @@
           "venue": "Teatro Carlo Felice"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-1e456576995f07ba91d1",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+      "content_sha256": "a28a5d2e075fda10221ed1bc41af5fa924e772c152e710385210eb52f97edd23",
+      "checked_at": "2026-12-31T10:26:24+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L’INCORONAZIONE DI POPPEA",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Ponchielli",
+          "date": "2026-06-13",
+          "starts_at": "2026-06-13T20:30:00+02:00"
+        },
+        {
+          "event_title": "L’INCORONAZIONE DI POPPEA",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Ponchielli",
+          "date": "2026-06-20",
+          "starts_at": "2026-06-20T20:30:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroponchielli.it/wp-content/uploads/2026/03/Lincoronazione-di-Poppea-Monteverdi-Festival-2026-66-e1773746446339.jpg",
+        "source_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di L’INCORONAZIONE DI POPPEA",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-1ea669503ea5640af931",
@@ -7566,6 +7628,48 @@
       }
     },
     {
+      "candidate_id": "oa-index-6d57364fd3e09c194022",
+      "source_key": "monteverdi-festival-current-rolling",
+      "source_url": "https://www.monteverdifestivalcremona.it/",
+      "content_sha256": "44bde6667757e8ae5c63dfac1ee41f791101983e65173a37a0dc4ce317e35904",
+      "checked_at": "2026-12-31T10:26:37+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "IL GIASONE",
+          "composer": "Francesco Cavalli",
+          "venue": "Teatro Ponchielli",
+          "date": "2027-06-11",
+          "clock": "20:00",
+          "starts_at": "2027-06-11T20:00:00+02:00"
+        },
+        {
+          "event_title": "IL GIASONE",
+          "composer": "Francesco Cavalli",
+          "venue": "Teatro Ponchielli",
+          "date": "2027-06-20",
+          "clock": "17:00",
+          "starts_at": "2027-06-20T17:00:00+02:00"
+        },
+        {
+          "event_title": "IL RITORNO DI ULISSE IN PATRIA",
+          "composer": "Claudio Monteverdi",
+          "venue": "Teatro Ponchielli",
+          "date": "2027-06-13",
+          "clock": "17:00",
+          "starts_at": "2027-06-13T17:00:00+02:00"
+        },
+        {
+          "event_title": "MINOTAURO",
+          "composer": "Silvia Colasanti",
+          "venue": "Teatro Ponchielli",
+          "date": "2027-06-19",
+          "clock": "20:00",
+          "starts_at": "2027-06-19T20:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-6d76fc7688cd5b28311e",
       "source_key": "padova-castello-festival-rolling",
       "source_url": "https://www.castellofestival.it/eventi/2026-07-29-cavalleria-rusticana/",
@@ -11845,6 +11949,23 @@
           "venue": "Teatro Comunale di Bologna",
           "date": "2027-11-09",
           "starts_at": "2027-11-09T20:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-ad107bbbfe07a108e0b6",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/",
+      "content_sha256": "e1f0dec3a4c2e5aaba5154bc21cdabc3c590842429772d7b93f0053e12c14bda",
+      "checked_at": "2026-12-31T10:26:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "DIDO AND ÆNEAS",
+          "composer": "Henry Purcell",
+          "venue": "Teatro Bibiena",
+          "date": "2026-06-18",
+          "starts_at": "2026-06-18T21:00:00+02:00"
         }
       ]
     },
@@ -17703,6 +17824,30 @@
           "starts_at": "2026-07-14T21:00:00+02:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-f87db84f2376d2afd48f",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+      "content_sha256": "ee0ddea8b678c844acf182e9aee86166aebfb26066fd5f8f25a5d8f830d7ab3e",
+      "checked_at": "2026-12-31T10:26:29+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "TEODORA IMPERATRICE",
+          "composer": "Mauro Montalbetti",
+          "venue": "Chiesa di Sant’Agostino",
+          "date": "2026-06-14",
+          "starts_at": "2026-06-14T21:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroponchielli.it/wp-content/uploads/2026/03/Teodora-Imperatrice-Monteverdi-Festival-2026-34-e1773753889587.jpg",
+        "source_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di TEODORA IMPERATRICE",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-f942d4e01d9578a95e87",
