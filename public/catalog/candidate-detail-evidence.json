@@ -130,6 +130,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-01322a2e6d3832d2b550",
+      "source_key": "bologna-comunale-opera-2027",
+      "source_url": "https://www.tcbo.it/evento/opera/vanessa-2027/",
+      "content_sha256": "59296254ffac901e910df26e2293e8546693b8ed11397788aef5e66666357e82",
+      "checked_at": "2026-12-31T06:23:35+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Vanessa",
+          "composer": "Samuel Barber",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-06-11",
+          "starts_at": "2027-06-11T20:00:00+02:00"
+        },
+        {
+          "event_title": "Vanessa",
+          "composer": "Samuel Barber",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-06-13",
+          "starts_at": "2027-06-13T16:00:00+02:00"
+        },
+        {
+          "event_title": "Vanessa",
+          "composer": "Samuel Barber",
+          "venue": "Teatro Comunale di Bologna",
+          "date": "2027-06-16",
+          "starts_at": "2027-06-16T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/Bologna-27-Vanessa_2560-x-1440.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/vanessa-2027/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Vanessa",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-016d6eae20166a73b7ad",
       "source_key": "parma-opera-2027",
       "source_url": "https://teatroregioparma.it/spettacolo/rigoletto/",
@@ -889,6 +927,51 @@
       ]
     },
     {
+      "candidate_id": "oa-index-0ad71f326068750286c8",
+      "source_key": "lirico-cagliari-opera-2027",
+      "source_url": "https://www.liricocagliari.it/evento/maria-stuarda/",
+      "content_sha256": "96d65f40ffce6021195a6a1988cc41ba9e437c22e19183801649277cc5e55582",
+      "checked_at": "2026-12-31T06:23:46+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Maria Stuarda",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-05-19",
+          "starts_at": "2027-05-19T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Maria Stuarda",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-05-20",
+          "starts_at": "2027-05-20T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Maria Stuarda",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-05-21",
+          "starts_at": "2027-05-21T20:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Maria Stuarda",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-05-22",
+          "starts_at": "2027-05-22T19:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        },
+        {
+          "event_title": "Maria Stuarda",
+          "composer": "Gaetano Donizetti",
+          "date": "2027-05-23",
+          "starts_at": "2027-05-23T17:00:00+02:00",
+          "venue": "Teatro Lirico di Cagliari"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-0bc0051e51a2060db7de",
       "source_key": "filarmonico-verona-rolling-opera",
       "source_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
@@ -1592,6 +1675,30 @@
           "date": "2027-07-13",
           "starts_at": "2027-07-13T20:00:00+02:00",
           "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-19aadacb36b1dbd976aa",
+      "source_key": "piacenza-opera-2026-27",
+      "source_url": "https://teatripiacenza.it/event/siberia/",
+      "content_sha256": "b8f7cfb2edd30c33f78308d81e6084a063a133d1c7b47706c95b002fc2ef4a9b",
+      "checked_at": "2026-12-31T06:24:02+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Siberia",
+          "composer": "Umberto Giordano",
+          "date": "2026-12-18",
+          "starts_at": "2026-12-18T20:00:00+01:00",
+          "venue": "Teatro Municipale"
+        },
+        {
+          "event_title": "Siberia",
+          "composer": "Umberto Giordano",
+          "date": "2026-12-20",
+          "starts_at": "2026-12-20T15:30:00+01:00",
+          "venue": "Teatro Municipale"
         }
       ]
     },
@@ -4152,6 +4259,58 @@
       ]
     },
     {
+      "candidate_id": "oa-index-3d6303f045bcc356f14e",
+      "source_key": "opera-roma-season-2026-27",
+      "source_url": "https://www.operaroma.it/spettacoli/falstaff/",
+      "content_sha256": "1412daeda9bd269a223dc75e3d2691fd3db186c8fba4a4822e0808fe66f91c10",
+      "checked_at": "2026-12-31T06:24:33+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-10-11",
+          "starts_at": "2026-10-11T19:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-10-13",
+          "starts_at": "2026-10-13T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-10-15",
+          "starts_at": "2026-10-15T18:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-10-18",
+          "starts_at": "2026-10-18T16:30:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-10-20",
+          "starts_at": "2026-10-20T20:00:00+02:00",
+          "venue": "Teatro dell'Opera di Roma"
+        },
+        {
+          "event_title": "Falstaff",
+          "composer": "Giuseppe Verdi",
+          "date": "2026-11-01",
+          "starts_at": "2026-11-01T20:15:00+01:00",
+          "venue": "Teatro dell'Opera di Roma"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-3dd311e249392dc4b1e5",
       "source_key": "rete-marche-rolling-fano",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
@@ -5846,6 +6005,58 @@
       ]
     },
     {
+      "candidate_id": "oa-index-6109543f8f795e056e3a",
+      "source_key": "scala-season-2026-27",
+      "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/the-rake-s-progress.html",
+      "content_sha256": "1df77101609892e2c24a357110760e9e032abeeab336e959081c49813946b355",
+      "checked_at": "2026-12-31T06:24:08+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-17",
+          "starts_at": "2027-04-17T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-20",
+          "starts_at": "2027-04-20T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-22",
+          "starts_at": "2027-04-22T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-24",
+          "starts_at": "2027-04-24T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-27",
+          "starts_at": "2027-04-27T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        },
+        {
+          "event_title": "The Rake's Progress",
+          "composer": "Igor' Stravinskij",
+          "date": "2027-04-30",
+          "starts_at": "2027-04-30T20:00:00+02:00",
+          "venue": "Teatro alla Scala"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-6131d194c478da9d5862",
       "source_key": "pinerolo-incontro-rolling",
       "source_url": "https://teatro.arteinvitapinerolo.it/eventi/2026-11-20-norma",
@@ -7461,6 +7672,58 @@
           "venue": "Teatro Coccia",
           "date": "2027-10-10",
           "starts_at": "2027-10-10T16:00:00+02:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-7561573c6158f178e10c",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/lelisir-damore-3/",
+      "content_sha256": "c0a99d1dcda6cfe88f23149ed86dcd3764f7a63dacccc3ff2db3e7254fa1dfc9",
+      "checked_at": "2026-12-31T06:24:10+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-12",
+          "starts_at": "2027-02-12T20:00:00+01:00"
+        },
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-13",
+          "starts_at": "2027-02-13T18:00:00+01:00"
+        },
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-14",
+          "starts_at": "2027-02-14T16:00:00+01:00"
+        },
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-18",
+          "starts_at": "2027-02-18T20:00:00+01:00"
+        },
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-20",
+          "starts_at": "2027-02-20T16:00:00+01:00"
+        },
+        {
+          "event_title": "L’elisir d’amore",
+          "composer": "Gaetano Donizetti",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-02-21",
+          "starts_at": "2027-02-21T16:00:00+01:00"
         }
       ]
     },
@@ -11304,6 +11567,30 @@
       ]
     },
     {
+      "candidate_id": "oa-index-ae88c90ead7f46e5595f",
+      "source_key": "reggio-valli-opera-2026-27",
+      "source_url": "https://www.iteatri.re.it/spettacolo/simon-boccanegra-2/",
+      "content_sha256": "9bd4c7e2b86404db4693754a34a441ac4e25a148909c11de9c01cb9211b74d0f",
+      "checked_at": "2026-12-31T06:24:06+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-19",
+          "starts_at": "2027-03-19T20:00:00+01:00",
+          "venue": "Teatro Valli"
+        },
+        {
+          "event_title": "Simon Boccanegra",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T15:30:00+01:00",
+          "venue": "Teatro Valli"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-aed31bfdfcf807eecb1a",
       "source_key": "vicenza-olimpico-rolling-opera",
       "source_url": "https://www.vicenzainlirica.it/il-barbiere-di-siviglia-rossini/",
@@ -12199,6 +12486,65 @@
         "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di La Bohème",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-bee778efee3f90ae3d80",
+      "source_key": "verdi-trieste-season-2026-27",
+      "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/",
+      "content_sha256": "1f5ce10a4948ffbf3b080254841c7b36602ffa7685476c42498ef8c0c3c76525",
+      "checked_at": "2026-12-31T06:24:35+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-11",
+          "starts_at": "2027-06-11T20:00:00+02:00"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-12",
+          "starts_at": "2027-06-12T18:00:00+02:00"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-13",
+          "starts_at": "2027-06-13T16:00:00+02:00"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-18",
+          "starts_at": "2027-06-18T20:00:00+02:00"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-19",
+          "starts_at": "2027-06-19T16:00:00+02:00"
+        },
+        {
+          "event_title": "Norma",
+          "composer": "Vincenzo Bellini",
+          "venue": "Teatro Lirico Giuseppe Verdi",
+          "date": "2027-06-20",
+          "starts_at": "2027-06-20T16:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatroverdi-trieste.com/wp-content/uploads/2026/06/Norma_800x500-aspect-ratio-800-500-1.jpg",
+        "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/norma/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Norma",
         "kind": "official_production_image"
       }
     },
@@ -16101,6 +16447,30 @@
           "starts_at": "2027-03-19T18:00:00+01:00"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-f1ef6cb5677700b9ffc6",
+      "source_key": "giglio-lucca-opera-2026-27",
+      "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
+      "content_sha256": "c04d96946aac42dc9bdb4a73f5ea200acf67403396ba2fd4cc00f7711caba20e",
+      "checked_at": "2026-12-31T06:23:40+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Aida",
+          "composer": "Giuseppe Verdi",
+          "date": "2027-03-21",
+          "starts_at": "2027-03-21T16:00:00+01:00",
+          "venue": "Teatro del Giglio Giacomo Puccini"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.teatrodelgigliogiacomopuccini.it/fileadmin/_processed_/0/d/csm_aida_web_bf2c333978.jpg",
+        "source_url": "https://www.teatrodelgigliogiacomopuccini.it/it/cartellone/lirica/stagione-2026-2027/aida/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Aida",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-f294cc27cd83af89886e",
