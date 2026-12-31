@@ -14,9 +14,10 @@
         "oa-c-000081",
         "oa-c-000082",
         "oa-c-000083",
-        "oa-c-000086"
+        "oa-c-000086",
+        "oa-c-000087"
       ],
-      "total": 86,
+      "total": 87,
       "with_image": 76
     },
     "unresolved_composer_works": [
@@ -1812,6 +1813,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-c-000087",
+      "image": null,
+      "subtitle": null,
+      "title": "Mauro Montalbetti",
+      "type": "composer",
+      "url": "https://opera.plus/atlas/compositori/mauro-montalbetti/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "arena-opera-festival",
       "image": null,
       "subtitle": "Verona",
@@ -1906,6 +1918,17 @@
       "title": "Macerata Opera Festival",
       "type": "festival",
       "url": "https://opera.plus/atlas/directory.html?section=festival&id=macerata-opera-festival-2027"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
+      "id": "monteverdi-festival",
+      "image": null,
+      "subtitle": "Cremona",
+      "title": "Monteverdi Festival",
+      "type": "festival",
+      "url": "https://opera.plus/atlas/directory.html?section=festival&id=monteverdi-festival-2027"
     },
     {
       "aliases": [],
@@ -14546,5 +14569,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "a7e21d43840fd8564f9f93f8217889213a69a0de"
+  "source_revision": "80cf01f5c3e9e362c44532fd1725309a375bfbb1"
 }
