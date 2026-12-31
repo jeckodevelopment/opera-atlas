@@ -14333,6 +14333,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000041"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000514",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Splendor",
+      "title": "La traviata",
+      "type": "production",
+      "url": "https://opera.plus/atlas/aosta/teatro-splendor/la-traviata/",
+      "work_ids": [
+        "oa-w-000001"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15523,6 +15540,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000112",
+      "image": null,
+      "subtitle": "Aosta",
+      "title": "Teatro Splendor",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/aosta/teatro-splendor/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -15554,5 +15582,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "a0bc4aff84c36d794a6740e8609664f9bd9df4df"
+  "source_revision": "600d4ac4bc5b56689a9b08ed0fbfb1fe7dea9c3a"
 }
