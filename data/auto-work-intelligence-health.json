@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T10:20:03+00:00",
+  "checked_at": "2026-12-31T10:32:43+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-92caffee2ed0e8443a44",
@@ -78,6 +78,13 @@
       "work_id": "oa-w-000076",
       "source_key": "modena-teatro-opera-2026-27",
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/"
+    },
+    {
+      "candidate_id": "oa-index-006d3ca9c2275f4eb677",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000173",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "official_url": "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
     },
     {
       "candidate_id": "oa-index-00bc189e26be492ba16c",
@@ -463,6 +470,13 @@
       "work_id": "oa-w-000006",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/pagliacci/"
+    },
+    {
+      "candidate_id": "oa-index-1e456576995f07ba91d1",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000174",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "official_url": "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
     },
     {
       "candidate_id": "oa-index-1e4a557dddb9c5c01fa2",
@@ -1893,6 +1907,13 @@
       "official_url": "https://www.tcbo.it/evento/opera/nabucco-2027/"
     },
     {
+      "candidate_id": "oa-index-ad107bbbfe07a108e0b6",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000052",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "official_url": "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/"
+    },
+    {
       "candidate_id": "oa-index-ad4a422c793838b9bc2a",
       "status": "already_catalogued",
       "work_id": "oa-w-000110",
@@ -2738,6 +2759,13 @@
       "work_id": "oa-w-000025",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/nabucco/"
+    },
+    {
+      "candidate_id": "oa-index-f87db84f2376d2afd48f",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000175",
+      "source_key": "monteverdi-festival-archive-rolling",
+      "official_url": "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
     },
     {
       "candidate_id": "oa-index-f92f3fc808d9fb909461",

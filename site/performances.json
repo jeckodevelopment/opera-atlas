@@ -5300,6 +5300,24 @@
       ]
     },
     {
+      "id": "curated:auto-1e456576995f07ba:2026-06-13",
+      "starts_at": "2026-06-13T20:30:00+02:00",
+      "local_date": "2026-06-13",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "L’incoronazione di Poppea",
+      "composer": "Claudio Monteverdi",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
+      ]
+    },
+    {
       "project_name": "OperaCamion",
       "actual_location": {
         "venue": "Rotonda di viale Antonio Gandin, Palmarola/Selva Candida",
@@ -5376,6 +5394,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatrolafenice.it/event/stagione-25-26-enrico-di-borgogna/"
+      ]
+    },
+    {
+      "id": "curated:auto-f87db84f2376d2af:2026-06-14",
+      "starts_at": "2026-06-14T21:00:00+02:00",
+      "local_date": "2026-06-14",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Teodora Imperatrice",
+      "composer": "Mauro Montalbetti",
+      "venue": "Chiesa di Sant’Agostino",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/teodora-imperatrice/"
       ]
     },
     {
@@ -5598,6 +5634,24 @@
       ]
     },
     {
+      "id": "curated:auto-ad107bbbfe07a108:2026-06-18",
+      "starts_at": "2026-06-18T21:00:00+02:00",
+      "local_date": "2026-06-18",
+      "time_known": true,
+      "time_label": "21:00",
+      "status": "announced",
+      "title": "Dido and Æneas",
+      "composer": "Henry Purcell",
+      "venue": "Teatro Bibiena",
+      "municipality": "Mantova",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/dido-and-aeneas/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-torino-tosca:2026-06-19",
       "starts_at": "2026-06-19T20:00:00+02:00",
       "local_date": "2026-06-19",
@@ -5613,6 +5667,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+      ]
+    },
+    {
+      "id": "curated:auto-006d3ca9c2275f4e:2026-06-19",
+      "starts_at": "2026-06-19T20:30:00+02:00",
+      "local_date": "2026-06-19",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "Le nozze di Teti e Peleo",
+      "composer": "Francesco Cavalli",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
       ]
     },
     {
@@ -5670,6 +5742,24 @@
       ]
     },
     {
+      "id": "curated:auto-1e456576995f07ba:2026-06-20",
+      "starts_at": "2026-06-20T20:30:00+02:00",
+      "local_date": "2026-06-20",
+      "time_known": true,
+      "time_label": "20:30",
+      "status": "announced",
+      "title": "L’incoronazione di Poppea",
+      "composer": "Claudio Monteverdi",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/lincoronazione-di-poppea/"
+      ]
+    },
+    {
       "id": "curated:historical-2026h1-torino-tosca:2026-06-21",
       "starts_at": "2026-06-21T15:00:00+02:00",
       "local_date": "2026-06-21",
@@ -5685,6 +5775,24 @@
       "longitude": null,
       "sources": [
         "https://www.teatroregio.torino.it/opera-e-balletto-2025-2026/tosca"
+      ]
+    },
+    {
+      "id": "curated:auto-006d3ca9c2275f4e:2026-06-21",
+      "starts_at": "2026-06-21T16:00:00+02:00",
+      "local_date": "2026-06-21",
+      "time_known": true,
+      "time_label": "16:00",
+      "status": "announced",
+      "title": "Le nozze di Teti e Peleo",
+      "composer": "Francesco Cavalli",
+      "venue": "Teatro Ponchielli",
+      "municipality": "Cremona",
+      "region": "Lombardia",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.teatroponchielli.it/spettacolo/le-nozze-di-teti-e-peleo/"
       ]
     },
     {

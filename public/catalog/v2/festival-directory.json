@@ -291,6 +291,50 @@
       ]
     },
     {
+      "id": "monteverdi-festival",
+      "name": "Monteverdi Festival",
+      "city": "Cremona",
+      "region": "Lombardia",
+      "description": "Il Monteverdi Festival esplora a Cremona il teatro musicale barocco e i suoi dialoghi con la contemporaneità, con produzioni liriche, concerti e appuntamenti in sedi storiche.",
+      "photo_file": "Teatro Ponchielli in Cremona (1).jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:Teatro_Ponchielli_in_Cremona_(1).jpg",
+      "photo_credit": "Wikimedia Commons — consultare la pagina del file",
+      "photo_alt": "Teatro Ponchielli, sede del Monteverdi Festival",
+      "official_url": "https://www.monteverdifestivalcremona.it/",
+      "editions": [
+        {
+          "id": "monteverdi-festival-2026",
+          "edition": "2026",
+          "official_url": "https://www.monteverdifestivalcremona.it/",
+          "staging_ids": [
+            "oa-s-000472",
+            "oa-s-000473",
+            "oa-s-000474",
+            "oa-s-000475"
+          ]
+        },
+        {
+          "id": "monteverdi-festival-2027",
+          "edition": "2027",
+          "official_url": "https://www.monteverdifestivalcremona.it/",
+          "staging_ids": [
+            "oa-s-000388",
+            "oa-s-000389",
+            "oa-s-000390"
+          ]
+        }
+      ],
+      "staging_ids": [
+        "oa-s-000388",
+        "oa-s-000389",
+        "oa-s-000390",
+        "oa-s-000472",
+        "oa-s-000473",
+        "oa-s-000474",
+        "oa-s-000475"
+      ]
+    },
+    {
       "id": "ravenna-festival",
       "name": "Ravenna Festival",
       "city": "Ravenna",
