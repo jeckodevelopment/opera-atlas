@@ -2068,8 +2068,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "da11d43d92873f19fcac6f74bd1329d870ebba27ddc23953cd67df5188625d18",
-      "checked_at": "2027-01-01T10:27:42+00:00",
+      "content_sha256": "5216b71fc4341f4b29d446b716bfbda87dd1655a5893c8bfc158bcb500397543",
+      "checked_at": "2027-01-01T15:51:24+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -13847,8 +13847,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "1d753f9b223e94876847733459e96dce76ddf83c73c5ed7c0b1497e971c4174c",
-      "checked_at": "2027-01-01T10:28:14+00:00",
+      "content_sha256": "912742ef1b057966947f85a17987356f3b76594838334a25bdc78a194fe58680",
+      "checked_at": "2027-01-01T15:51:02+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
