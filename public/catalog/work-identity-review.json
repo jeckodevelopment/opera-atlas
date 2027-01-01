@@ -23,10 +23,10 @@
   "schema_version": 1,
   "source": "candidate-detail-evidence",
   "totals": {
-    "candidates_checked": 37,
+    "candidates_checked": 2,
     "candidates_without_facts": 0,
-    "facts_examined": 117,
-    "facts_resolved": 115,
+    "facts_examined": 7,
+    "facts_resolved": 5,
     "translated_facts_resolved": 0,
     "unmatched_facts": 2,
     "unmatched_groups": 1

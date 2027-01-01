@@ -425,7 +425,7 @@
       "id": "oa-index-0bc0051e51a2060db7de",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -449,7 +449,7 @@
       "id": "oa-index-0cd168d1b2dcb2014a26",
       "source_key": "ravenna-alighieri-rolling-opera",
       "official_url": "https://www.teatroalighieri.org/events/pagliacci-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
       "last_seen": "2026-12-31T18:27:10+00:00"
     },
@@ -682,7 +682,7 @@
       "id": "oa-index-16181b2d47cf17dea1e4",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/lucrezia-borgia/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -1280,7 +1280,7 @@
       "id": "oa-index-24979e668286aa66e398",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/norma/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -1307,7 +1307,7 @@
       "id": "oa-index-2583140715d654277a2b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -1390,7 +1390,7 @@
       "id": "oa-index-28063f5ab1f944935a41",
       "source_key": "udine-nuovo-rolling",
       "official_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -1751,7 +1751,7 @@
       "id": "oa-index-357eed85ff4773350c47",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -1888,7 +1888,7 @@
       "id": "oa-index-38ea946db45e3c374922",
       "source_key": "udine-nuovo-rolling",
       "official_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T01:58:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2041,7 +2041,7 @@
       "id": "oa-index-3dd311e249392dc4b1e5",
       "source_key": "rete-marche-rolling-fano",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2167,7 +2167,7 @@
       "id": "oa-index-41acaf1f090fbeedb4a7",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello-3/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2186,7 +2186,7 @@
       "id": "oa-index-424f0996b47508273e69",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/il-cappello-di-paglia-di-firenze/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -2323,7 +2323,7 @@
       "id": "oa-index-4b2034bdce9243881941",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2355,7 +2355,7 @@
       "id": "oa-index-4c084cec7b36bbc5e66c",
       "source_key": "ravenna-alighieri-rolling-opera",
       "official_url": "https://www.teatroalighieri.org/events/death-in-venice/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
       "last_seen": "2026-12-31T18:27:10+00:00"
     },
@@ -2551,7 +2551,7 @@
       "id": "oa-index-535b054411d3b3c9ea01",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2026-12-06T11:45:03+00:00"
     },
@@ -2645,7 +2645,7 @@
       "id": "oa-index-5792e49e85af54417734",
       "source_key": "rete-marche-rolling-ascoli",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2709,7 +2709,7 @@
       "id": "oa-index-5957ac7d6a8b0d34cb4b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2717,7 +2717,7 @@
       "id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "official_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T00:27:03+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -2811,7 +2811,7 @@
       "id": "oa-index-5d1a527520f2e599f5b0",
       "source_key": "rete-marche-rolling-fermo",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -3299,7 +3299,7 @@
       "id": "oa-index-6d57364fd3e09c194022",
       "source_key": "monteverdi-festival-current-rolling",
       "official_url": "https://www.monteverdifestivalcremona.it/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-31T10:26:11+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -3358,7 +3358,7 @@
       "id": "oa-index-70313ef8895b42a91a5b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -3615,7 +3615,7 @@
       "id": "oa-index-795566dacc905fc5e7f2",
       "source_key": "teatro-grande-opera-2026",
       "official_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T12:00:43+00:00",
       "last_seen": "2026-11-28T16:18:48+00:00"
     },
@@ -3696,7 +3696,7 @@
       "id": "oa-index-7b6b273b4dfbfb8e9909",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -3916,7 +3916,7 @@
       "id": "oa-index-8363522db558a0faf2d0",
       "source_key": "rete-marche-rolling-fermo",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -4166,7 +4166,7 @@
       "id": "oa-index-8b365c1813cc387d9297",
       "source_key": "rete-marche-rolling-fano",
       "official_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -4633,7 +4633,7 @@
       "id": "oa-index-9871aa4f1201e959bf0b",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/loccasione-fa-il-ladro-ossia-il-cambio-della-valigia/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2026-12-04T15:58:30+00:00"
     },
@@ -4727,7 +4727,7 @@
       "id": "oa-index-9c305e54bd64d93138b8",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -5019,7 +5019,7 @@
       "id": "oa-index-a4402559616047a0367b",
       "source_key": "savona-giocosa-rolling-opera",
       "official_url": "https://operagiocosa.it/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T17:52:01+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -5177,7 +5177,7 @@
       "id": "oa-index-a866704d97e17c013d5e",
       "source_key": "modena-teatro-opera-2026-27",
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gaia-aloisi-veleno/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-d7fe62f35d5196ceb467",
@@ -5336,7 +5336,7 @@
       "id": "oa-index-adcaf50673c64d4d07c9",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/anna-a",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-28T00:07:24+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -5530,7 +5530,7 @@
       "id": "oa-index-b313b2665f6cff67ac5a",
       "source_key": "ravenna-alighieri-rolling-opera",
       "official_url": "https://www.teatroalighieri.org/events/la-cenerentola-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-31T09:20:31+00:00",
       "last_seen": "2026-12-31T18:27:10+00:00"
     },
@@ -5600,7 +5600,7 @@
       "id": "oa-index-b4aaa5341d6c996550c0",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/cronaca-di-un-amore-callas-e-pasolini-2",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T18:52:31+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -5988,7 +5988,7 @@
       "id": "oa-index-c3d5ae95cd6ba1088822",
       "source_key": "trapani-luglio-musicale-2026",
       "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-3f12fd23aa46c05bfd36",
@@ -6026,7 +6026,7 @@
       "id": "oa-index-c7550cc03f6919a29281",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6074,7 +6074,7 @@
       "id": "oa-index-c92159dc5d75c3f1caf8",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/cosi-fan-tutte/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -6109,7 +6109,7 @@
       "id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6176,7 +6176,7 @@
       "id": "oa-index-cd6e3c395e6b5bbc1ff4",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/otello-2/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6329,7 +6329,7 @@
       "id": "oa-index-d1c1b3127d4e683424be",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/aida/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6423,7 +6423,7 @@
       "id": "oa-index-d54bbb56bc774b039c2a",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6687,7 +6687,7 @@
       "id": "oa-index-dc82aa123b63249c0d05",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6767,7 +6767,7 @@
       "id": "oa-index-df2fab0c88c0e4ca68c2",
       "source_key": "pisa-future-calendar",
       "official_url": "https://teatrodipisa.it/calendario/la-clemenza-di-tito/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T15:27:52+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6783,7 +6783,7 @@
       "id": "oa-index-dfe824fe3301174d2165",
       "source_key": "carlo-felice-season-2026-27",
       "official_url": "https://www.carlofelice.it/spettacolo/i-capuleti-e-i-montecchi/",
-      "status": "already_catalogued",
+      "status": "excluded_nonopera",
       "first_seen": "2026-11-21T11:54:39+00:00",
       "last_seen": "2026-11-21T18:57:57+00:00"
     },
@@ -6847,7 +6847,7 @@
       "id": "oa-index-e0c88bff5883ca11cf6e",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6855,7 +6855,7 @@
       "id": "oa-index-e1393368872abda1e72a",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-signor-bruschino/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6941,7 +6941,7 @@
       "id": "oa-index-e3531aa2b7f4221c915f",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/fidelio/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6973,7 +6973,7 @@
       "id": "oa-index-e44f89c2a6d468342e8a",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/cavalleria-rusticana/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6981,7 +6981,7 @@
       "id": "oa-index-e485f1330c1a1af4d23a",
       "source_key": "filarmonico-verona-rolling-opera",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/alzira/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -6989,7 +6989,7 @@
       "id": "oa-index-e4861bd6c2c3952207f8",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/tosca/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-20T19:05:42+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -7040,7 +7040,7 @@
       "id": "oa-index-e53411d24e7f725d8bb9",
       "source_key": "rete-marche-rolling-ascoli",
       "official_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-17T17:21:53+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -7167,7 +7167,7 @@
       "id": "oa-index-e831cbf742e2f848f44b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -7315,7 +7315,7 @@
       "id": "oa-index-ed4f90f8fc0dc54d87cb",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-12-30T15:22:00+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -7556,7 +7556,7 @@
       "id": "oa-index-f3d0b1311d04c3e46c05",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/la-clemenza-di-tito",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T18:52:31+00:00",
       "last_seen": "2026-11-27T23:51:24+00:00"
     },
@@ -7572,7 +7572,7 @@
       "id": "oa-index-f4226333be6c3f44d995",
       "source_key": "goldoni-livorno-rolling-lirica",
       "official_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-22T16:46:13+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00"
     },
@@ -7676,7 +7676,7 @@
       "id": "oa-index-f74f890e392b92a8bd3b",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/turandot/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },
@@ -7700,7 +7700,7 @@
       "id": "oa-index-f7ff40a261425be67b36",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/rigoletto/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2026-11-21T21:30:14+00:00",
       "last_seen": "2026-11-21T21:30:14+00:00"
     },

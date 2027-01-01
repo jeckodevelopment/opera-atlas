@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T21:38:56+00:00",
+  "checked_at": "2027-01-01T08:32:40+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -346,6 +346,13 @@
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/aida/"
     },
     {
+      "candidate_id": "oa-index-142ae8ab82c220c102cc",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000182",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
+    },
+    {
       "candidate_id": "oa-index-144db2827af86d96232c",
       "status": "already_catalogued",
       "work_id": "oa-w-000037",
@@ -689,6 +696,13 @@
       "official_url": "https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/"
     },
     {
+      "candidate_id": "oa-index-2975ba731827108a6069",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000181",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/roberto-devereux-2026/"
+    },
+    {
       "candidate_id": "oa-index-2ab0ba26f1806086b52a",
       "status": "already_catalogued",
       "work_id": "oa-w-000031",
@@ -792,6 +806,13 @@
       "work_id": "oa-w-000010",
       "source_key": "regio-torino-rolling-opera",
       "official_url": "https://www.teatroregio.torino.it/opera-e-balletto-2026-2027/evgenij-onegin"
+    },
+    {
+      "candidate_id": "oa-index-333913415c946054dfd5",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000017",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/samson-et-dalila-2026/"
     },
     {
       "candidate_id": "oa-index-34fb00b01b28a7568eb6",
@@ -1086,6 +1107,13 @@
       "work_id": "oa-w-000038",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/il-barbiere-di-siviglia.html"
+    },
+    {
+      "candidate_id": "oa-index-56fe3cc066e5c75b1a64",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000180",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/idomeneo-2026/"
     },
     {
       "candidate_id": "oa-index-58413a3bbbee689b82bc",
@@ -1492,6 +1520,13 @@
       "work_id": "oa-w-000056",
       "source_key": "massimo-season-2026-27",
       "official_url": "https://www.teatromassimo.it/event/die-zauberflote/"
+    },
+    {
+      "candidate_id": "oa-index-7a0c12a50bd7783b1de8",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000001",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/la-traviata-2026/"
     },
     {
       "candidate_id": "oa-index-7a2d4788abe1ebaccb52",
@@ -2110,6 +2145,13 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/richard-wagner-der-fliegender-hollander-lolandese-volante/"
     },
     {
+      "candidate_id": "oa-index-a866704d97e17c013d5e",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000081",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/gaia-aloisi-veleno/"
+    },
+    {
       "candidate_id": "oa-index-a8c54384e937bfaacf11",
       "status": "already_catalogued",
       "work_id": "oa-w-000165",
@@ -2444,6 +2486,13 @@
       "work_id": "oa-w-000072",
       "source_key": "lirico-cagliari-opera-2027",
       "official_url": "https://www.liricocagliari.it/evento/alcina/"
+    },
+    {
+      "candidate_id": "oa-index-c3d5ae95cd6ba1088822",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000116",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/"
     },
     {
       "candidate_id": "oa-index-c4ed514ec35929314578",
@@ -2801,6 +2850,13 @@
       "work_id": "oa-w-000088",
       "source_key": "filarmonico-verona-opera-2027",
       "official_url": "https://www.arena.it/teatro-filarmonico-verona/2027/il-ratto-dal-serraglio/"
+    },
+    {
+      "candidate_id": "oa-index-deb90b73464080742a44",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000005",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/rapsodia-satanica-cavalleria-rusticana-2026/"
     },
     {
       "candidate_id": "oa-index-df584882c5e7e377064c",
