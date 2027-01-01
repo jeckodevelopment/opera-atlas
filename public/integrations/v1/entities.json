@@ -5810,6 +5810,28 @@
     {
       "aliases": [],
       "composer_ids": [
+        "oa-c-000033"
+      ],
+      "fallback_image": null,
+      "id": "oa-w-000185",
+      "image": {
+        "alt": "Ritratto di Georg Friedrich Händel",
+        "author": "Attributed to Balthasar Denner",
+        "credit": "Attributed to Balthasar Denner — Wikimedia Commons — Public Domain",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_kind": "portrait",
+        "source_url": "https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/George_Frideric_Handel_by_Balthasar_Denner.jpg/960px-George_Frideric_Handel_by_Balthasar_Denner.jpg"
+      },
+      "subtitle": "Georg Friedrich Händel",
+      "title": "Semele",
+      "type": "opera",
+      "url": "https://opera.plus/atlas/opere/semele/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
         "oa-c-000041"
       ],
       "fallback_image": null,
@@ -14515,6 +14537,23 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000033"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000521",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Auditorium Manzoni",
+      "title": "Semele",
+      "type": "production",
+      "url": "https://opera.plus/atlas/bologna/teatro-auditorium-manzoni/semele/",
+      "work_ids": [
+        "oa-w-000185"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15791,5 +15830,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "e70a8ea19d4a330fa6042c4ebd5b616883f572cd"
+  "source_revision": "c4c20b9108c6e30f975360c7eaaa7097bb47e5f0"
 }
