@@ -2068,8 +2068,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "5216b71fc4341f4b29d446b716bfbda87dd1655a5893c8bfc158bcb500397543",
-      "checked_at": "2027-01-01T15:51:24+00:00",
+      "content_sha256": "b93a23191c17286d855d5504ec9c32ae847d1a23922a91fa889ed33b2d5cf9aa",
+      "checked_at": "2027-01-01T16:07:41+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -10843,6 +10843,23 @@
       }
     },
     {
+      "candidate_id": "oa-index-8a78561867ba8325447b",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/",
+      "content_sha256": "0098fd8a105c4e2995e13f52fcf84814c77fd721d9d7af8f64deabe458af3ed1",
+      "checked_at": "2027-01-01T16:07:53+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Magic Words Circus",
+          "composer": "Orazio Sciortino",
+          "venue": "Teatro M° Tonino Pardo",
+          "date": "2026-09-26",
+          "starts_at": "2026-09-26T19:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-8aa427dd9ba609755fb6",
       "source_key": "reggio-valli-opera-2026-27",
       "source_url": "https://www.iteatri.re.it/spettacolo/la-clemenza-di-tito-2/",
@@ -13847,8 +13864,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "912742ef1b057966947f85a17987356f3b76594838334a25bdc78a194fe58680",
-      "checked_at": "2027-01-01T15:51:02+00:00",
+      "content_sha256": "10917c36f4d0c79fafd0801d1d9075c751a3ea25fabb3dee67e4d56e5f2831ab",
+      "checked_at": "2027-01-01T16:08:16+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
