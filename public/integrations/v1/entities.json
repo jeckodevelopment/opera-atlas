@@ -1,5 +1,5 @@
 {
-  "catalog_reviewed_on": "2026-12-31",
+  "catalog_reviewed_on": "2027-01-01",
   "diagnostics": {
     "composer_media_coverage": {
       "default_image": 69,
@@ -14481,6 +14481,40 @@
     },
     {
       "aliases": [],
+      "composer_ids": [
+        "oa-c-000059"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000519",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Teatro Francesco Cilea",
+      "title": "Cavalleria rusticana",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-calabria/teatro-francesco-cilea/cavalleria-rusticana/",
+      "work_ids": [
+        "oa-w-000005"
+      ]
+    },
+    {
+      "aliases": [],
+      "composer_ids": [
+        "oa-c-000036"
+      ],
+      "fallback_image": null,
+      "id": "oa-s-000520",
+      "image": null,
+      "production_kind": "staging",
+      "subtitle": "Sagrato Chiesa San Filippo di Pellaro",
+      "title": "Il barbiere di Siviglia",
+      "type": "production",
+      "url": "https://opera.plus/atlas/reggio-calabria/sagrato-chiesa-san-filippo-di-pellaro/il-barbiere-di-siviglia/",
+      "work_ids": [
+        "oa-w-000038"
+      ]
+    },
+    {
+      "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
       "id": "oa-v-000001",
@@ -15715,6 +15749,17 @@
       "aliases": [],
       "composer_ids": [],
       "fallback_image": null,
+      "id": "oa-v-000116",
+      "image": null,
+      "subtitle": "Reggio Calabria",
+      "title": "Sagrato Chiesa San Filippo di Pellaro",
+      "type": "theatre",
+      "url": "https://opera.plus/atlas/reggio-calabria/sagrato-chiesa-san-filippo-di-pellaro/"
+    },
+    {
+      "aliases": [],
+      "composer_ids": [],
+      "fallback_image": null,
       "id": "oa-vd-000086",
       "image": null,
       "subtitle": "Rovereto",
@@ -15746,5 +15791,5 @@
     }
   ],
   "schema_version": 1,
-  "source_revision": "984bb81440a26bd787365f026d8ba7009696b915"
+  "source_revision": "e70a8ea19d4a330fa6042c4ebd5b616883f572cd"
 }
