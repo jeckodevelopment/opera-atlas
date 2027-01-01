@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T17:38:37+00:00",
+  "checked_at": "2027-01-01T23:51:17+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -204,6 +204,13 @@
       "work_id": "oa-w-000013",
       "source_key": "reggio-valli-opera-2026-27",
       "official_url": "https://www.iteatri.re.it/spettacolo/death-in-venice/"
+    },
+    {
+      "candidate_id": "oa-index-0435c91493deae4f63ad",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000149",
+      "source_key": "haydn-rolling-opera",
+      "official_url": "https://www.haydn.it/eventi/anna-a-2"
     },
     {
       "candidate_id": "oa-index-04fc7625bab27446a05d",
