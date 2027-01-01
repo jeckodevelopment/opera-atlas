@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "works": {
+    "semele": {
+      "file": "Händel-Semele-Libretto UA Richard and Jacob Tonson.jpg",
+      "description": "Frontespizio del libretto di Semele HWV 58, Londra 1744; non locandina della produzione",
+      "credit": "Richard e Jacob Tonson, Londra 1744; Internet Archive via Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/"
+    },
     "i-cavalieri-di-ekebu": {
       "file": "Riccardo Zandonai - I cavalieri di Ekebù - cover of the libretto - Milan 1925.png",
       "description": "Copertina storica del libretto di I cavalieri di Ekebù, Riccardo Zandonai, Milano 1925",

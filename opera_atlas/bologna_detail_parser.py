@@ -6,7 +6,8 @@ clock. The actual performance building is retained, including Manzoni.
 """
 from __future__ import annotations
 import re
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from opera_atlas.national_detail_parser import clean
@@ -96,4 +97,52 @@ def normalize_event_fact(row:dict)->dict:
         if match:cleaned["composer"]=match[1].strip()
     if cleaned.get("venue") in VENUES:
         cleaned["venue"]=VENUES[cleaned["venue"]]
+    elif (cleaned.get("venue") in {"Comunale Nouveau", "Teatro Comunale Nouveau"}
+          and isinstance(cleaned.get("date"),str)
+          and "2026-01-01" <= cleaned["date"] <= "2026-06-30"):
+        # The temporary theatre closed in June 2026; its catalog identity
+        # was explicitly retired in favor of the Teatro Comunale. Retain the
+        # original observation in the evidence and never alias future dates.
+        cleaned["venue"]="Teatro Comunale di Bologna"
     return cleaned
+
+def matches_published_temporary_slots(evidence:dict,manifest:dict)->bool:
+    """Close historic Nouveau observations against the exact existing staging.
+
+    Do not merge a changed hour, a new performance, or a future reused label.
+    """
+    if (evidence.get("source_key")!="bologna-comunale-opera-2026"
+            or evidence.get("status")!="needs_editorial_review"):
+        return False
+    url=urlsplit(evidence.get("source_url") or "")
+    if (url.scheme!="https" or url.netloc!="www.tcbo.it"
+            or url.query or url.fragment
+            or not re.fullmatch(r"/evento/opera/[a-z0-9-]+-2026/",url.path)):
+        return False
+    rows=evidence.get("event_facts") or []
+    if not rows:return False
+    from scripts.publish_catalog_v2 import normalized
+    observed=set()
+    try:
+        for row in rows:
+            if row["venue"] not in {"Comunale Nouveau","Teatro Comunale Nouveau"}:
+                return False
+            fact=normalize_event_fact(row)
+            if fact["venue"]!="Teatro Comunale di Bologna":return False
+            dt=datetime.fromisoformat(fact["starts_at"])
+            if dt.tzinfo is None:return False
+            local=dt.astimezone(ZoneInfo("Europe/Rome"))
+            if local.date().isoformat()!=fact["date"]:return False
+            observed.add((normalized(fact["event_title"]),normalized(fact["composer"]),
+                          fact["date"],local.strftime("%H:%M")))
+    except (KeyError,TypeError,ValueError):
+        return False
+    matches=[]
+    for p in manifest.get("productions",[]):
+        if (p.get("municipality")!="Bologna" or p.get("venue")!="Teatro Comunale di Bologna"
+                or urlsplit(p.get("source_url","")).netloc!="www.tcbo.it"):
+            continue
+        slots={(normalized(p["title"]),normalized(p["composer"]),day,hour)
+               for day,hour in p["dates"]}
+        if observed <= slots:matches.append(p)
+    return len(matches)==1

@@ -1163,6 +1163,13 @@
       "title": "Olympia",
       "composer": "Nicola Campogrande",
       "authority_url": "https://www.tcbo.it/evento/opera/olympia-2026/"
+    },
+    "semele|georg friedrich händel": {
+      "id": "oa-w-000185",
+      "slug": "semele",
+      "title": "Semele",
+      "composer": "Georg Friedrich Händel",
+      "authority_url": "https://www.tcbo.it/evento/opera/semele-2026/"
     }
   },
   "venues": {
@@ -5607,7 +5614,11 @@
       "venue_id": "oa-v-000019",
       "slug": "napoli-milionaria",
       "source_url": "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
-      "season": "2026"
+      "season": "2026",
+      "supporting_source_urls": [
+        "https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+        "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/"
+      ]
     },
     "historical-2026-napoli-san-carlo-nabucco": {
       "id": "oa-s-000453",
@@ -6165,6 +6176,14 @@
       "venue_id": "oa-v-000116",
       "slug": "il-barbiere-di-siviglia",
       "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/",
+      "season": "2026"
+    },
+    "auto-9d0d49a437be36c2": {
+      "id": "oa-s-000521",
+      "work_id": "oa-w-000185",
+      "venue_id": "oa-v-000020",
+      "slug": "semele",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
       "season": "2026"
     }
   },
@@ -16921,6 +16940,18 @@
       "staging_id": "oa-s-000520",
       "original_date": "2026-08-29",
       "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/"
+    },
+    "auto-9d0d49a437be36c2|2026-10-23": {
+      "id": "oa-r-001865",
+      "staging_id": "oa-s-000521",
+      "original_date": "2026-10-23",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/"
+    },
+    "auto-9d0d49a437be36c2|2026-10-25": {
+      "id": "oa-r-001866",
+      "staging_id": "oa-s-000521",
+      "original_date": "2026-10-25",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/"
     }
   },
   "reserved_works": {

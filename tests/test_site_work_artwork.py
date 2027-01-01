@@ -13,7 +13,8 @@ from scripts.verify_public_work_artwork import verify
 
 class LocalWorkArtworkTests(unittest.TestCase):
     def fixture(self, folder):
-        pin = next(iter(approved_pins().values()))
+        pin = next(p for p in approved_pins().values()
+                   if not p.get("local_asset") and not p.get("site_document"))
         wid = pin["work_id"]
         (folder / "data").mkdir()
         (folder / "public/catalog").mkdir(parents=True)
