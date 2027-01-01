@@ -1061,8 +1061,8 @@
       "candidate_id": "oa-index-0bc0051e51a2060db7de",
       "source_key": "filarmonico-verona-rolling-opera",
       "source_url": "https://www.arena.it/teatro-filarmonico-verona/cristoforo-colombo/",
-      "content_sha256": "f69de965c2fc4ac8475e090e918ec1d610d866a5aea8d3e513316acbfc70a48e",
-      "checked_at": "2026-12-30T15:22:13+00:00",
+      "content_sha256": "b8d8a21918e4c18564a51632c48777a8e4aeb79762617e462530b35222b78c40",
+      "checked_at": "2027-01-01T07:37:17+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -1099,8 +1099,8 @@
       "candidate_id": "oa-index-0cd168d1b2dcb2014a26",
       "source_key": "ravenna-alighieri-rolling-opera",
       "source_url": "https://www.teatroalighieri.org/events/pagliacci-2/",
-      "content_sha256": "f5058e57a0ad775f307f0522ff27c8948e90b312a3c8b8cbf1de5144c6fb0dec",
-      "checked_at": "2026-12-31T09:21:02+00:00",
+      "content_sha256": "f8d98a6208cda4018e8b3006458012e1c8975e0a332045a5694009ff4277eba3",
+      "checked_at": "2027-01-01T07:39:32+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -2051,8 +2051,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "0159b760c65bf66bce60f9eea0e4b06470710c0b0169fea21b86aaff0d572d7e",
-      "checked_at": "2026-12-31T23:53:39+00:00",
+      "content_sha256": "5216b71fc4341f4b29d446b716bfbda87dd1655a5893c8bfc158bcb500397543",
+      "checked_at": "2027-01-01T07:38:48+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -3527,8 +3527,8 @@
       "candidate_id": "oa-index-28063f5ab1f944935a41",
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/aida-2/2027-05-21/",
-      "content_sha256": "5d7c2f4523a720245259fc558d176758f0756ec6b606e0db6715785f76303cf5",
-      "checked_at": "2026-12-29T21:43:18+00:00",
+      "content_sha256": "379e569237e509abb6a885a419d28b732f70377e7bafdda3a989649930c610a5",
+      "checked_at": "2027-01-01T07:39:50+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4706,8 +4706,8 @@
       "candidate_id": "oa-index-38ea946db45e3c374922",
       "source_key": "udine-nuovo-rolling",
       "source_url": "https://www.teatroudine.it/evento/don-giovanni-5/2027-02-26/",
-      "content_sha256": "582c4a4e27a056509962634f9afb37c88666d8350a91123bf0553529e5daf298",
-      "checked_at": "2026-12-29T21:43:33+00:00",
+      "content_sha256": "53dc82bcd51ecd45033fe0db1e8e2c8a379cda94046f1cc633ff9dc6fa4a021a",
+      "checked_at": "2027-01-01T07:40:00+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -4958,8 +4958,8 @@
       "candidate_id": "oa-index-3dd311e249392dc4b1e5",
       "source_key": "rete-marche-rolling-fano",
       "source_url": "https://www.fondazioneliricamarche.it/lucia-di-lammermoor/",
-      "content_sha256": "3e63433795c18e2f0a3e844316cc4498867f5942046bd9200a23155164585d98",
-      "checked_at": "2026-12-29T21:44:24+00:00",
+      "content_sha256": "d534c6de7c89da4461e8e5ed535e3b52004d67b46712d8a7288a333b4019d78e",
+      "checked_at": "2027-01-01T07:39:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6631,8 +6631,8 @@
       "candidate_id": "oa-index-5792e49e85af54417734",
       "source_key": "rete-marche-rolling-ascoli",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "content_sha256": "866bfd899f378cb59a2abfe0a5d272e748ae27d2cf6fa8c616614196a943d8ce",
-      "checked_at": "2026-12-29T21:44:29+00:00",
+      "content_sha256": "6d32939fbf7de8e1abcce5b1c9daf0cdb6b948e57dc7dfb325713172966b9821",
+      "checked_at": "2027-01-01T07:39:35+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6770,8 +6770,8 @@
       "candidate_id": "oa-index-5957ac7d6a8b0d34cb4b",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/dido-ed-enea-2/",
-      "content_sha256": "e38bc54cf815d7595c174a263dffe1dd6c104d431eaa3485390c475763d2bba1",
-      "checked_at": "2026-12-29T21:43:40+00:00",
+      "content_sha256": "0b1b021eb16c76906112b7c3d9a85215a44422312c33203835ce82539d0361a2",
+      "checked_at": "2027-01-01T07:40:07+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -6794,8 +6794,8 @@
       "candidate_id": "oa-index-59710f07c60abb84e3ea",
       "source_key": "goldoni-livorno-dido-2026-27",
       "source_url": "https://www.goldoniteatro.it/notizie/la-stagione-lirica/",
-      "content_sha256": "6d56ce1cf62d7a150716ca18720e15ca00e406911a28d3ded0a83c5309a0be7d",
-      "checked_at": "2026-12-29T21:42:12+00:00",
+      "content_sha256": "fc28a699507b0a2621cb6057ddc2c6113cf4f600b326dcfbcb118a268b6391ad",
+      "checked_at": "2027-01-01T07:37:20+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -7090,8 +7090,8 @@
       "candidate_id": "oa-index-5d1a527520f2e599f5b0",
       "source_key": "rete-marche-rolling-fermo",
       "source_url": "https://www.fondazioneliricamarche.it/don-giovanni/",
-      "content_sha256": "866bfd899f378cb59a2abfe0a5d272e748ae27d2cf6fa8c616614196a943d8ce",
-      "checked_at": "2026-12-29T21:44:29+00:00",
+      "content_sha256": "6d32939fbf7de8e1abcce5b1c9daf0cdb6b948e57dc7dfb325713172966b9821",
+      "checked_at": "2027-01-01T07:39:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9333,7 +9333,7 @@
       "source_key": "teatro-grande-opera-2026",
       "source_url": "https://teatrogrande.it/it/stagioni/2026/l-italiana-in-algeri",
       "content_sha256": "c1fb25bb64aa0b9b171e221166e2422fb64c9313942ba2a2085c5336280a9574",
-      "checked_at": "2026-12-29T21:43:14+00:00",
+      "checked_at": "2027-01-01T07:39:46+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -9573,8 +9573,8 @@
       "candidate_id": "oa-index-7b6b273b4dfbfb8e9909",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-3/",
-      "content_sha256": "720627b59dd1289ae0cab579e920b5a6575c4ba4bafd4ca8ed34edfc1a311490",
-      "checked_at": "2026-12-29T21:43:45+00:00",
+      "content_sha256": "06c90884309b20526d8c23044a052266225c8e018867e6313aa4e00decb74b1f",
+      "checked_at": "2027-01-01T07:40:26+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12161,6 +12161,37 @@
       "official_season": "2022"
     },
     {
+      "candidate_id": "oa-index-9d0d49a437be36c24212",
+      "source_key": "bologna-comunale-opera-2026",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
+      "content_sha256": "69c66a9510f9e29fd90d5fa07b97190d3dbd805710630063630255e1a6c1510c",
+      "checked_at": "2027-01-01T07:36:27+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Semele",
+          "date": "2026-10-23",
+          "starts_at": "2026-10-23T20:00:00+02:00",
+          "venue": "Teatro Auditorium Manzoni",
+          "composer": "Georg Friedrich Händel"
+        },
+        {
+          "event_title": "Semele",
+          "date": "2026-10-25",
+          "starts_at": "2026-10-25T16:00:00+01:00",
+          "venue": "Teatro Auditorium Manzoni",
+          "composer": "Georg Friedrich Händel"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/09/120609_yoast_Semele.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Semele",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-9e6376b2390b65cc36be",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/ariadne-auf-naxos/",
@@ -12710,7 +12741,7 @@
       "source_key": "savona-giocosa-rolling-opera",
       "source_url": "https://operagiocosa.it/",
       "content_sha256": "5ebd0e480c68521ed4c3f81176e97887afc4b2b29a090144843e862c0c704074",
-      "checked_at": "2026-12-31T10:33:54+00:00",
+      "checked_at": "2027-01-01T07:39:44+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -12950,6 +12981,30 @@
           "composer": "Richard Wagner",
           "date": "2026-11-22",
           "starts_at": "2026-11-22T15:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-a866704d97e17c013d5e",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/gaia-aloisi-veleno/",
+      "content_sha256": "ce55cb4b7fb42b0b5cc784eb2d6c1cc5fa7222768d59f88cf64dad86c4679025",
+      "checked_at": "2027-01-01T07:38:42+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Veleno",
+          "composer": "Gaia Aloisi",
+          "date": "2027-05-07",
+          "starts_at": "2027-05-07T20:00:00+02:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        },
+        {
+          "event_title": "Veleno",
+          "composer": "Gaia Aloisi",
+          "date": "2027-05-09",
+          "starts_at": "2027-05-09T15:30:00+02:00",
           "venue": "Teatro Comunale Pavarotti-Freni"
         }
       ]
@@ -13620,8 +13675,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "d791e17c3ecfeb1e22045eaa5df1ca0b3181b6009ab407a7ffd74dd999404162",
-      "checked_at": "2026-12-31T23:53:00+00:00",
+      "content_sha256": "912742ef1b057966947f85a17987356f3b76594838334a25bdc78a194fe58680",
+      "checked_at": "2027-01-01T07:40:36+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -13711,8 +13766,8 @@
       "candidate_id": "oa-index-b313b2665f6cff67ac5a",
       "source_key": "ravenna-alighieri-rolling-opera",
       "source_url": "https://www.teatroalighieri.org/events/la-cenerentola-2/",
-      "content_sha256": "cde111445564e2ebfa140c433fce3d580ed44d1b09f54b67d12b68a5bb825b27",
-      "checked_at": "2026-12-31T09:20:58+00:00",
+      "content_sha256": "27dcc01e823a991f19ec98422b8e5f28ed2dde9c784fdabe66d62a4b38f3ebb1",
+      "checked_at": "2027-01-01T07:40:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -14848,6 +14903,23 @@
       ]
     },
     {
+      "candidate_id": "oa-index-c3d5ae95cd6ba1088822",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/fuori-fuoco/",
+      "content_sha256": "bee36f607bb9bb3108abe9824ded7fbb6cb571375154ac09d2cfd4f6682212f1",
+      "checked_at": "2027-01-01T07:39:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Fuori Fuoco",
+          "composer": "Diana Buscemi",
+          "venue": "Teatro M° Tonino Pardo",
+          "date": "2026-11-28",
+          "starts_at": "2026-11-28T19:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-c4ed514ec35929314578",
       "source_key": "rovereto-zandonai-rolling-opera",
       "source_url": "https://www.euritmus.com/pro26_ekebu/",
@@ -14916,8 +14988,8 @@
       "candidate_id": "oa-index-c7550cc03f6919a29281",
       "source_key": "cilea-reggio-rolling-opera",
       "source_url": "https://www.catonateatro.it/spettacolo/pagliacci/",
-      "content_sha256": "60feef428d2c46754cb55e3d08d3d12007960e83fee54ca0919578abac1458d0",
-      "checked_at": "2026-12-29T21:42:08+00:00",
+      "content_sha256": "fe3c4faa1f6edf4bc571ec5f85a088f4d59ce293a6035475fb910834906981a9",
+      "checked_at": "2027-01-01T07:36:37+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -15161,11 +15233,63 @@
       ]
     },
     {
+      "candidate_id": "oa-index-ca8db99e1a7cf7760a15",
+      "source_key": "bologna-comunale-opera-2026",
+      "source_url": "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
+      "content_sha256": "2a3d9ba7a0c66da7627f642fb3eab629f23c6300d7c86b0ecc7d3ea39b2d54ec",
+      "checked_at": "2027-01-01T07:40:43+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Napoli Milionaria",
+          "date": "2026-06-12",
+          "starts_at": "2026-06-12T20:00:00+02:00",
+          "venue": "Comunale Nouveau",
+          "composer": "Nino Rota"
+        },
+        {
+          "event_title": "Napoli Milionaria",
+          "date": "2026-06-13",
+          "starts_at": "2026-06-13T18:00:00+02:00",
+          "venue": "Comunale Nouveau",
+          "composer": "Nino Rota"
+        },
+        {
+          "event_title": "Napoli Milionaria",
+          "date": "2026-06-14",
+          "starts_at": "2026-06-14T16:00:00+02:00",
+          "venue": "Comunale Nouveau",
+          "composer": "Nino Rota"
+        },
+        {
+          "event_title": "Napoli Milionaria",
+          "date": "2026-06-16",
+          "starts_at": "2026-06-16T18:00:00+02:00",
+          "venue": "Comunale Nouveau",
+          "composer": "Nino Rota"
+        },
+        {
+          "event_title": "Napoli Milionaria",
+          "date": "2026-06-17",
+          "starts_at": "2026-06-17T20:00:00+02:00",
+          "venue": "Comunale Nouveau",
+          "composer": "Nino Rota"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.tcbo.it/wp-content/uploads/2026/10/120611_yoast_Napoli-milionaria.webp",
+        "source_url": "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Napoli Milionaria",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-cab03dfcd8aeff155178",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-2/",
-      "content_sha256": "96d843bb9ed06c70bf7b3a02590f6245853d10d4c5bdc904f26d7b3f56aacd4e",
-      "checked_at": "2026-12-29T21:42:15+00:00",
+      "content_sha256": "612aac1da499e9bd0f3514b5df5562ee6f00dd85eb24adfc7b444a4c7fe757d4",
+      "checked_at": "2027-01-01T07:40:45+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -17375,8 +17499,8 @@
       "candidate_id": "oa-index-e0c88bff5883ca11cf6e",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/lelisir-damore-3/",
-      "content_sha256": "6685d84c64a5d069e74fcc01a002d7e4e8e59c087ea71199d43c2bd539f67f31",
-      "checked_at": "2026-12-29T21:43:22+00:00",
+      "content_sha256": "8b51c4c7acc8eab4e59018c2f17d1d78cb067aa40b280fdca798b614aa9dfdd6",
+      "checked_at": "2027-01-01T07:40:51+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -18492,8 +18616,8 @@
       "candidate_id": "oa-index-ed4f90f8fc0dc54d87cb",
       "source_key": "filarmonico-verona-opera-2027",
       "source_url": "https://www.arena.it/teatro-filarmonico-verona/il-ratto-dal-serraglio/",
-      "content_sha256": "3906a28c636e865d3417c0768e31e25715143e1e2cd928a5baed4ea918707e97",
-      "checked_at": "2026-12-30T15:22:30+00:00",
+      "content_sha256": "241f98b274ddd16e45a0c3bf99b318e7b4da04d267c602a9c969ec9395f931af",
+      "checked_at": "2027-01-01T07:37:16+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -19033,8 +19157,8 @@
       "candidate_id": "oa-index-f4226333be6c3f44d995",
       "source_key": "goldoni-livorno-rolling-lirica",
       "source_url": "https://www.goldoniteatro.it/spettacoli/otello-4/",
-      "content_sha256": "7ce29af45e7e394ab85cfbaf5f92517d8e4ab6c8e87dd85a3d71900355299999",
-      "checked_at": "2026-12-29T21:43:30+00:00",
+      "content_sha256": "b3e263fdf2cb4106c3379c0dfc686ca6b75150ca395eb359a8d19f98144fdb8c",
+      "checked_at": "2027-01-01T07:37:22+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
