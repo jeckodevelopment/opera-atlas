@@ -2068,8 +2068,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "fb31cfa971831206bf4144c0e6bb0139580c53876d80043259e31b063b20092f",
-      "checked_at": "2027-01-01T08:51:39+00:00",
+      "content_sha256": "da11d43d92873f19fcac6f74bd1329d870ebba27ddc23953cd67df5188625d18",
+      "checked_at": "2027-01-01T10:27:42+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -10059,6 +10059,42 @@
       }
     },
     {
+      "candidate_id": "oa-index-809b62e979f29aa24fad",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-opera-forse-di-francesco-filidei-infinito-nero-di-salvatore-sciarrino/",
+      "content_sha256": "d099fa889e3f3682f84e00207630968d82a639aeacdff9576022ea65834173ed",
+      "checked_at": "2027-01-01T10:27:51+00:00",
+      "status": "needs_program_review",
+      "program_heading": "L'opera (forse) di Francesco Filidei / Infinito nero di Salvatore Sciarrino",
+      "program_heading_source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/l-opera-forse-di-francesco-filidei-infinito-nero-di-salvatore-sciarrino/",
+      "program_components": [
+        {
+          "title": "L'opera (forse)",
+          "composer": "Francesco Filidei"
+        },
+        {
+          "title": "Infinito nero",
+          "composer": "Salvatore Sciarrino"
+        }
+      ],
+      "event_facts": [
+        {
+          "event_title": "L'opera (forse)",
+          "composer": "Francesco Filidei",
+          "venue": "Teatro M° Tonino Pardo",
+          "date": "2026-10-31",
+          "starts_at": "2026-10-31T19:00:00+01:00"
+        },
+        {
+          "event_title": "Infinito nero",
+          "composer": "Salvatore Sciarrino",
+          "venue": "Teatro M° Tonino Pardo",
+          "date": "2026-10-31",
+          "starts_at": "2026-10-31T19:00:00+01:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-80ebc1deec00ed9ff908",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/la-rondine/",
@@ -13811,8 +13847,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "a88ca9567cb535a223e8e54d21966663bd30f5345c0954bc982b72c8ec86efa4",
-      "checked_at": "2027-01-01T08:50:45+00:00",
+      "content_sha256": "1d753f9b223e94876847733459e96dce76ddf83c73c5ed7c0b1497e971c4174c",
+      "checked_at": "2027-01-01T10:28:14+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
