@@ -12648,6 +12648,25 @@
         ]
       ],
       "source_venue": "Piazza Chiesa San Filippo Neri (Pellaro, denominazione della locandina)"
+    },
+    {
+      "key": "auto-9d0d49a437be36c2",
+      "title": "Semele",
+      "composer": "Georg Friedrich Händel",
+      "venue": "Teatro Auditorium Manzoni",
+      "municipality": "Bologna",
+      "region": "Emilia-Romagna",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
+      "dates": [
+        [
+          "2026-10-23",
+          "20:00"
+        ],
+        [
+          "2026-10-25",
+          "16:00"
+        ]
+      ]
     }
   ]
 }

@@ -3,6 +3,25 @@
   "note": "Editorially verified primary-source identities for a bounded first-party TCBO launch. Not a general inference by title alone; the detail evidence must still match composer, source URL, showtimes, and venue exactly.",
   "works": [
     {
+      "source_key": "bologna-comunale-opera-2026",
+      "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
+      "title": "Semele",
+      "composer": "Georg Friedrich Händel",
+      "synopsis": "Dramma musicale in tre atti, alla maniera di un oratorio. Semele, amata da Giove, aspira all'immortalità. Giunone, gelosa, la persuade a chiedere al dio di mostrarsi nella sua vera forma: il fulmine la consuma, ma dalle sue ceneri nascerà Bacco.",
+      "history": {
+        "librettist": "Anonimo (forse Newburgh Hamilton), da William Congreve e Alexander Pope",
+        "premiere_year": 1744,
+        "premiere_date": "1744-02-10",
+        "premiere_venue": "Covent Garden Theatre",
+        "premiere_city": "Londra",
+        "sources": [
+          "https://www.tcbo.it/evento/opera/semele-2026/",
+          "https://handelhendrix.org/discover/learn-about-handel/opera-synopses/semele-hwv-58",
+          "https://www.rohcollections.org.uk/work.aspx?work=51"
+        ]
+      }
+    },
+    {
       "source_key": "bellini-catania-opera-2026-27",
       "source_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/",
       "title": "Il quinto moschettiere",

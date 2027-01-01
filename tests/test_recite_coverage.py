@@ -139,6 +139,15 @@ class ReciteCoverageTests(unittest.TestCase):
         self.assertEqual(rows["Rovigo"]["published"], 1)
 
 
+    def test_bologna_temporary_historical_venue_is_not_a_gap(self):
+        published={"reviewed_on":"x","productions":[{"venue":"Teatro Comunale di Bologna",
+            "municipality":"Bologna","region":"Emilia-Romagna","dates":[["2026-06-12","20:00"]]}]}
+        evidence={"evidence":[{"source_key":"bologna-comunale-opera-2026","event_facts":[
+            {"venue":"Comunale Nouveau","date":"2026-06-12","starts_at":"2026-06-12T20:00:00+02:00"}]}]}
+        rows=detect(published,evidence)["venues"]
+        self.assertEqual(len(rows),1)
+        self.assertEqual((rows[0]["published"],rows[0]["found"],rows[0]["missing"]),(1,1,0))
+
     def test_bologna_legacy_source_label_matches_canonical_venue(self):
         published = {"reviewed_on": "x", "productions": [
             {"venue": "Teatro Comunale di Bologna", "municipality": "Bologna",

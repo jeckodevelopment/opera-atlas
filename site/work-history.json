@@ -1768,6 +1768,18 @@
         "https://spettacolo.emiliaromagnacultura.it/it/news/al-comunale-nouveau-debutta-olympia-lopera-di-nicola-campogrande-sullamore-ai-tempi-dellintelligenza-artificiale/",
         "https://www.pendragon.it/catalogo/musica/monografie-d-opera-in-collaborazione-con-il-teatro-comunale-di-bologna/olympia-nicola-campogrande-detail.html"
       ]
+    },
+    "semele": {
+      "librettist": "Anonimo (forse Newburgh Hamilton), da William Congreve e Alexander Pope",
+      "premiere_year": 1744,
+      "premiere_date": "1744-02-10",
+      "premiere_venue": "Covent Garden Theatre",
+      "premiere_city": "Londra",
+      "sources": [
+        "https://www.tcbo.it/evento/opera/semele-2026/",
+        "https://handelhendrix.org/discover/learn-about-handel/opera-synopses/semele-hwv-58",
+        "https://www.rohcollections.org.uk/work.aspx?work=51"
+      ]
     }
   },
   "works_by_id": {

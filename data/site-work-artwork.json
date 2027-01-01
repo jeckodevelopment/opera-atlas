@@ -1,6 +1,18 @@
 {
   "schema_version": 1,
   "works": {
+    "oa-w-000185": {
+      "work_id": "oa-w-000185",
+      "kind": "archival_work_image",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/H%C3%A4ndel-Semele-Libretto_UA_Richard_and_Jacob_Tonson.jpg?width=720",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H%C3%A4ndel-Semele-Libretto_UA_Richard_and_Jacob_Tonson.jpg",
+      "alt": "Frontespizio del libretto di Semele HWV 58, Londra 1744; non locandina della produzione",
+      "credit": "Richard e Jacob Tonson, Londra 1744; Internet Archive via Wikimedia Commons",
+      "license": "Public domain · https://creativecommons.org/publicdomain/mark/1.0/",
+      "local_asset": "data/editorial-media/reviewed/semele.jpg",
+      "local_sha256": "c606aa5714b257a75f7cec85c0d99f0aa2357ce56e0218af18b5d30f44a18d49",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
     "oa-w-000041": {
       "work_id": "oa-w-000041",
       "kind": "official_production_image",

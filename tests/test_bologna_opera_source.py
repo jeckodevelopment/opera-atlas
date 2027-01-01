@@ -2,7 +2,7 @@
 import unittest
 from scripts.discover_season_indexes import extract,eligible,validate_config,CONFIG,scan,source_health_history
 from scripts.collect_candidate_details import parse_known_opera_detail,parse_source_credited_opera_detail
-from opera_atlas.bologna_detail_parser import parse_detail,normalize_event_fact
+from opera_atlas.bologna_detail_parser import parse_detail,normalize_event_fact,matches_published_temporary_slots
 import json
 from opera_atlas.controlled_fetch import FetchResult
 
@@ -131,6 +131,29 @@ class BolognaSourceTests(unittest.TestCase):
                                      "venue":"Teatro ignoto"})
         self.assertEqual(unsafe,{"composer":"Vincenzo Bellini (?–1835)",
                                  "venue":"Teatro ignoto"})
+
+    def test_retired_temporarily_used_venue_reconciles_exact_historical_slots(self):
+        manifest={"productions":[{"title":"Napoli milionaria","composer":"Nino Rota",
+            "municipality":"Bologna","venue":"Teatro Comunale di Bologna",
+            "source_url":"https://www.tcbo.it/eventi/opera-2026-napoli-milionaria/",
+            "dates":[["2026-06-12","20:00"],["2026-06-13","18:00"]]}]}
+        facts=[{"event_title":"Napoli Milionaria","composer":"Nino Rota",
+            "venue":"Comunale Nouveau","date":day,"starts_at":day+"T"+clock+":00+02:00"}
+            for day,clock in manifest["productions"][0]["dates"]]
+        evidence={"source_key":"bologna-comunale-opera-2026",
+            "source_url":"https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
+            "status":"needs_editorial_review","event_facts":facts}
+        self.assertTrue(matches_published_temporary_slots(evidence,manifest))
+        self.assertEqual(normalize_event_fact(facts[0])["venue"],"Teatro Comunale di Bologna")
+        self.assertEqual(facts[0]["venue"],"Comunale Nouveau")
+        for changed in ({"starts_at":"2026-06-12T21:00:00+02:00"},
+                        {"composer":"Altro autore"}, {"date":"2027-06-12",
+                         "starts_at":"2027-06-12T20:00:00+02:00"}):
+            self.assertFalse(matches_published_temporary_slots(
+                {**evidence,"event_facts":[{**facts[0],**changed},facts[1]]},manifest))
+        self.assertFalse(matches_published_temporary_slots(
+            {**evidence,"source_key":"bologna-comunale-opera-2027"},manifest))
+        self.assertEqual(normalize_event_fact({**facts[0],"date":"2027-01-01"})["venue"],"Comunale Nouveau")
 
     def test_source_credited_events_keep_true_location(self):
         rows=parse_source_credited_opera_detail(KEY,MANZONI,
