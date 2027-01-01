@@ -114,6 +114,18 @@
       "public_alias": "assets/images/venues/carpi-teatro-comunale.jpg",
       "label": "Teatro Comunale, Carpi",
       "alt": "Facciata del Teatro Comunale di Carpi"
+    },
+    "oa-vd-000117": {
+      "file": "data/editorial-media/reviewed/reggio-calabria-san-filippo-pellaro.jpg",
+      "sha256": "4bd92d031361871440c9312478ba191d3ccd71cb0a3d4382326ddc5e20522fb2",
+      "photo_file": "ChiesaSanFilippoPellaro.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ChiesaSanFilippoPellaro.jpg",
+      "credit": "Miko1987 — Wikimedia Commons — pubblico dominio",
+      "license": "Public Domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:ChiesaSanFilippoPellaro.jpg",
+      "public_alias": "assets/images/venues/reggio-calabria-san-filippo-pellaro.jpg",
+      "label": "Sagrato Chiesa San Filippo di Pellaro, Reggio Calabria",
+      "alt": "Chiesa di San Filippo di Pellaro, presso il sagrato"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-31",
+  "reviewed_on": "2027-01-01",
   "editorial_policy": "Only individual recite explicitly shown by official source; unknown hours remain null; no third-party copy.",
   "productions": [
     {
@@ -12617,6 +12617,37 @@
           "17:00"
         ]
       ]
+    },
+    {
+      "key": "historical-2026-reggio-cavalleria",
+      "title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "venue": "Teatro Francesco Cilea",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "source_url": "https://cdnc.heyzine.com/flip-book/pdf/447d5385de7a18a8f765d8cc596dab6648eb6ddc.pdf",
+      "dates": [
+        [
+          "2026-04-30",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "key": "historical-2026-pellaro-barbiere",
+      "title": "Il barbiere di Siviglia",
+      "composer": "Gioachino Rossini",
+      "venue": "Sagrato Chiesa San Filippo di Pellaro",
+      "municipality": "Reggio Calabria",
+      "region": "Calabria",
+      "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/",
+      "dates": [
+        [
+          "2026-08-29",
+          "21:30"
+        ]
+      ],
+      "source_venue": "Piazza Chiesa San Filippo Neri (Pellaro, denominazione della locandina)"
     }
   ]
 }

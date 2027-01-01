@@ -2062,6 +2062,14 @@
       "name": "Teatro Comunale",
       "city": "Carpi",
       "region": "Emilia-Romagna"
+    },
+    "Reggio Calabria|Sagrato Chiesa San Filippo di Pellaro": {
+      "id": "oa-v-000116",
+      "slug": "sagrato-chiesa-san-filippo-di-pellaro",
+      "city_slug": "reggio-calabria",
+      "name": "Sagrato Chiesa San Filippo di Pellaro",
+      "city": "Reggio Calabria",
+      "region": "Calabria"
     }
   },
   "stagings": {
@@ -6141,6 +6149,22 @@
       "venue_id": "oa-v-000115",
       "slug": "la-traviata",
       "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/",
+      "season": "2026"
+    },
+    "historical-2026-reggio-cavalleria": {
+      "id": "oa-s-000519",
+      "work_id": "oa-w-000005",
+      "venue_id": "oa-v-000099",
+      "slug": "cavalleria-rusticana",
+      "source_url": "https://cdnc.heyzine.com/flip-book/pdf/447d5385de7a18a8f765d8cc596dab6648eb6ddc.pdf",
+      "season": "2026"
+    },
+    "historical-2026-pellaro-barbiere": {
+      "id": "oa-s-000520",
+      "work_id": "oa-w-000038",
+      "venue_id": "oa-v-000116",
+      "slug": "il-barbiere-di-siviglia",
+      "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/",
       "season": "2026"
     }
   },
@@ -16885,6 +16909,18 @@
       "staging_id": "oa-s-000518",
       "original_date": "2026-11-22",
       "source_url": "https://teatrocarpi.it/spettacoli/la-traviata/"
+    },
+    "historical-2026-reggio-cavalleria|2026-04-30": {
+      "id": "oa-r-001863",
+      "staging_id": "oa-s-000519",
+      "original_date": "2026-04-30",
+      "source_url": "https://cdnc.heyzine.com/flip-book/pdf/447d5385de7a18a8f765d8cc596dab6648eb6ddc.pdf"
+    },
+    "historical-2026-pellaro-barbiere|2026-08-29": {
+      "id": "oa-r-001864",
+      "staging_id": "oa-s-000520",
+      "original_date": "2026-08-29",
+      "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/"
     }
   },
   "reserved_works": {

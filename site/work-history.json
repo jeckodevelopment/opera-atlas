@@ -708,6 +708,8 @@
     "code-unknown": {
       "librettist": "Franco Ripa di Meana",
       "premiere_year": 2027,
+      "premiere_date": "2027-05-19",
+      "premiere_planned": true,
       "premiere_venue": "Teatro Nazionale",
       "premiere_city": "Roma",
       "sources": [
@@ -777,6 +779,7 @@
     "veleno": {
       "librettist": "Stefano Simone Pintor",
       "premiere_year": 2027,
+      "premiere_planned": true,
       "premiere_venue": "Teatro Ariosto",
       "premiere_city": "Reggio Emilia",
       "sources": [
@@ -952,6 +955,7 @@
     "dove-nasce-il-melograno": {
       "librettist": "Pietro Utili",
       "premiere_year": 2027,
+      "premiere_planned": true,
       "premiere_venue": "Teatro Coccia",
       "premiere_city": "Novara",
       "sources": [
@@ -1012,6 +1016,7 @@
     "la-chute-de-la-maison-usher": {
       "librettist": "Claude Debussy, dal racconto di Edgar Allan Poe",
       "premiere_year": 2027,
+      "premiere_planned": true,
       "premiere_venue": "Teatro di San Carlo (nuovo completamento di Solbiati)",
       "premiere_city": "Napoli",
       "sources": [

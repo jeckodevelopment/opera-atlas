@@ -67,11 +67,13 @@ def venue_image(venue, reviewed, registry, folder):
             "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
             "CC-BY-SA-3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
             "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "Public-Domain": pin.get("license_url"),
         }
         digest = pin.get("sha256", "")
-        if license_name in license_urls and re.fullmatch(r"[a-f0-9]{64}", digest):
+        if license_urls.get(license_name) and re.fullmatch(r"[a-f0-9]{64}", digest):
             record = {**pin, "path": f"/atlas/assets/images/media/{digest}.jpg",
-                      "license": license_name, "license_url": license_urls[license_name]}
+                      "license": "Public Domain" if license_name == "Public-Domain" else license_name,
+                      "license_url": license_urls[license_name]}
     if not record and venue.get("photo_file"):
         record = registry["commons"].get(venue["photo_file"])
     if not record and venue.get("photo_url"):
