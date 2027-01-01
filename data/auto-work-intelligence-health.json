@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T10:00:43+00:00",
+  "checked_at": "2027-01-01T16:08:51+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -10,18 +10,18 @@
       "title_hint": "la vita nuda"
     },
     {
-      "candidate_id": "oa-index-92caffee2ed0e8443a44",
+      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "status": "awaiting_official_identity_evidence",
-      "source_key": "fenice-opera-2026-27",
-      "official_url": "https://www.teatrolafenice.it/event/fedora/",
-      "title_hint": "fedora"
+      "source_key": "opera-roma-season-2026-27",
+      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
+      "title_hint": "il barbiere di siviglia operacamion 2"
     },
     {
-      "candidate_id": "oa-index-98bacaaee8de704d2d93",
+      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
       "status": "awaiting_official_identity_evidence",
-      "source_key": "massimo-season-2026-27",
-      "official_url": "https://www.teatromassimo.it/event/samson-et-dalila/",
-      "title_hint": "samson et dalila"
+      "source_key": "petruzzelli-opera-2027",
+      "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
+      "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
     },
     {
       "candidate_id": "oa-index-b6e7e53b8bc533571548",
@@ -31,11 +31,46 @@
       "title_hint": "madama butterfly carnival cocktail"
     },
     {
+      "candidate_id": "oa-index-d76233661e10b5c7e6c4",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/quartetto-di-cremona/",
+      "title_hint": "quartetto di cremona"
+    },
+    {
       "candidate_id": "oa-index-e26d2ceda67d9476218d",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/arlecchino-di-ferruccio-busoni-15-18-21-23-maggio/",
       "title_hint": "arlecchino di ferruccio busoni 15 18 21 23 maggio"
+    },
+    {
+      "candidate_id": "oa-index-e3bf476fd91ff07b37bb",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/incontro-con-lopera-madama-butterfly/",
+      "title_hint": "incontro con lopera madama butterfly"
+    },
+    {
+      "candidate_id": "oa-index-f5bf765ce34afc6fe58c",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/concerto-per-il-150-anniversario-del-conservatorio-benedetto-marcello/",
+      "title_hint": "concerto per il 150 anniversario del conservatorio benedetto marcello"
+    },
+    {
+      "candidate_id": "oa-index-f691574000d285e0ee4f",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "camogli-spazio-musica-rolling",
+      "official_url": "https://www.teatrosocialecamogli.it/evento/q-come-scuola/",
+      "title_hint": "q come scuola"
+    },
+    {
+      "candidate_id": "oa-index-f8b3ce59690b33499c67",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/gala-internazionale-di-danza/",
+      "title_hint": "gala internazionale di danza"
     },
     {
       "candidate_id": "oa-index-fa6683e1a0d5931b227f",
@@ -66,39 +101,18 @@
       "title_hint": "fabbrica offenbach"
     },
     {
+      "candidate_id": "oa-index-4f84525d36e69fbd8bbd",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/bejart-ballet-lausanne/",
+      "title_hint": "bejart ballet lausanne"
+    },
+    {
       "candidate_id": "oa-index-6aa476747e7cc7e38c59",
       "status": "awaiting_official_identity_evidence",
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
       "title_hint": "la boheme 17 27 dicembre"
-    },
-    {
-      "candidate_id": "oa-index-79468c5aaf9006dab121",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/le-nozze-di-figaro-di-wolfgang-amadeus-mozart-12-19-settembre/",
-      "title_hint": "le nozze di figaro di wolfgang amadeus mozart 12 19 settembre"
-    },
-    {
-      "candidate_id": "oa-index-a8e2c034d578d6490ea6",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/zenobia-di-niccolo-piccinni-27-29-31-gennaio-2-febbraio/",
-      "title_hint": "zenobia di niccolo piccinni 27 29 31 gennaio 2 febbraio"
-    },
-    {
-      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "opera-roma-season-2026-27",
-      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "title_hint": "il barbiere di siviglia operacamion 2"
-    },
-    {
-      "candidate_id": "oa-index-b3515251ee2e47dbe08f",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "petruzzelli-opera-2027",
-      "official_url": "https://www.fondazionepetruzzelli.it/eventi/fidelio-di-ludwig-van-beethoven-19-25-novembre/",
-      "title_hint": "fidelio di ludwig van beethoven 19 25 novembre"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
@@ -1793,6 +1807,13 @@
       "work_id": "oa-w-000064",
       "source_key": "puccini-torre-del-lago-2027",
       "official_url": "https://www.puccinifestival.it/biglietteria/"
+    },
+    {
+      "candidate_id": "oa-index-8a78561867ba8325447b",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000119",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/magic-words-circus/"
     },
     {
       "candidate_id": "oa-index-8aa427dd9ba609755fb6",
