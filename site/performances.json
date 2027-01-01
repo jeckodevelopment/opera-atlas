@@ -12334,6 +12334,24 @@
       ]
     },
     {
+      "id": "curated:auto-9d0d49a437be36c2:2026-10-23",
+      "starts_at": "2026-10-23T20:00:00+02:00",
+      "local_date": "2026-10-23",
+      "time_known": true,
+      "time_label": "20:00",
+      "status": "announced",
+      "title": "Semele",
+      "composer": "Georg Friedrich Händel",
+      "venue": "Teatro Auditorium Manzoni",
+      "municipality": "Bologna",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tcbo.it/evento/opera/semele-2026/"
+      ]
+    },
+    {
       "id": "curated:historical-2026-palermo-rigoletto:2026-10-23",
       "starts_at": "2026-10-23T20:00:00+02:00",
       "local_date": "2026-10-23",
@@ -12691,6 +12709,24 @@
       "longitude": null,
       "sources": [
         "https://risorse.teatrostabileveneto.it/treviso-teatro-del-monaco-stagione-lirica-concertistica-26-27"
+      ]
+    },
+    {
+      "id": "curated:auto-9d0d49a437be36c2:2026-10-25",
+      "starts_at": "2026-10-25T16:00:00+01:00",
+      "local_date": "2026-10-25",
+      "time_known": true,
+      "time_label": "16:00",
+      "status": "announced",
+      "title": "Semele",
+      "composer": "Georg Friedrich Händel",
+      "venue": "Teatro Auditorium Manzoni",
+      "municipality": "Bologna",
+      "region": "Emilia-Romagna",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "https://www.tcbo.it/evento/opera/semele-2026/"
       ]
     },
     {

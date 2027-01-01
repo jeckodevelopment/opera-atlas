@@ -4792,7 +4792,7 @@
       "id": "oa-index-9d0d49a437be36c24212",
       "source_key": "bologna-comunale-opera-2026",
       "official_url": "https://www.tcbo.it/evento/opera/semele-2026/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T08:34:15+00:00"
     },
@@ -6145,7 +6145,7 @@
       "id": "oa-index-ca8db99e1a7cf7760a15",
       "source_key": "bologna-comunale-opera-2026",
       "official_url": "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T08:34:15+00:00"
     },

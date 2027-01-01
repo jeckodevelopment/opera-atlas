@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T08:53:24+00:00",
+  "checked_at": "2027-01-01T10:00:43+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -2024,6 +2024,13 @@
       "work_id": "oa-w-000033",
       "source_key": "maggio-fiorentino-calendar-2027",
       "official_url": "https://www.maggiofiorentino.com/events/adriana-lecouvreur-2027"
+    },
+    {
+      "candidate_id": "oa-index-9d0d49a437be36c24212",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000185",
+      "source_key": "bologna-comunale-opera-2026",
+      "official_url": "https://www.tcbo.it/evento/opera/semele-2026/"
     },
     {
       "candidate_id": "oa-index-9de5ffaf88b8577175b7",

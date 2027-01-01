@@ -5,24 +5,8 @@
   "consolidated_stagings": 0,
   "auto_skipped": [
     {
-      "candidate_id": "oa-index-9d0d49a437be36c24212",
-      "reason": "unknown_work_needs_authority_data"
-    },
-    {
       "candidate_id": "oa-index-ca8db99e1a7cf7760a15",
-      "reason": "unknown_or_conflicting_venue"
-    },
-    {
-      "candidate_id": "oa-index-9d0d49a437be36c24212",
       "reason": "incomplete_work_editorial"
-    },
-    {
-      "candidate_id": "oa-index-9d0d49a437be36c24212",
-      "reason": "unknown_work_needs_authority_data"
-    },
-    {
-      "candidate_id": "oa-index-ca8db99e1a7cf7760a15",
-      "reason": "unknown_or_conflicting_venue"
     }
   ],
   "new_works": 0,
