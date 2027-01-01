@@ -21,7 +21,7 @@ class ReviewedNewTheatreMediaTests(unittest.TestCase):
                 path = Path(folder) / "assets/images/media" / (record["sha256"] + ".jpg")
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record["sha256"])
                 self.assertTrue(record["source_url"].startswith("https://"))
-                self.assertTrue(record["license"].startswith("CC BY"))
+                self.assertTrue(record["license"].startswith("CC BY") or record["license"] == "Public Domain")
 
     def test_pergolesi_cover_is_pinned_and_staged_offline(self):
         pin = approved_pins()["oa-w-000161"]

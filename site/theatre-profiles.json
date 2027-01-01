@@ -1464,6 +1464,21 @@
       "photo_status": "verified",
       "source": "https://teatrocarpi.it/storia/",
       "opening_year": 1861
+    },
+    "Reggio Calabria|Sagrato Chiesa San Filippo di Pellaro": {
+      "city": "Reggio Calabria",
+      "name": "Sagrato Chiesa San Filippo di Pellaro",
+      "address": "Strada San Filippo, San Filippo di Pellaro, Reggio Calabria",
+      "description": "Sagrato della chiesa di San Filippo di Pellaro, sede all’aperto di iniziative culturali e liriche.",
+      "website": "https://www.nuovolaboratoriolirico.it/sito/",
+      "history": "Il sagrato è censito nella documentazione comunale di protezione civile. Il 29 agosto 2026 ha ospitato Il barbiere di Siviglia nell’ambito di ReggioFest2026 Cultura Diffusa e LiriClArt 2026, con ingresso libero.",
+      "photo_file": "ChiesaSanFilippoPellaro.jpg",
+      "photo_source_url": "https://commons.wikimedia.org/wiki/File:ChiesaSanFilippoPellaro.jpg",
+      "photo_credit": "Miko1987 — Wikimedia Commons — pubblico dominio",
+      "photo_license": "Public Domain",
+      "photo_alt": "Chiesa di San Filippo di Pellaro, presso il sagrato",
+      "photo_status": "verified",
+      "source": "https://download.reggiocal.it/Protezione_Civile/DVD_Piano_2008/Downloads/01-Relazione.pdf#page=117"
     }
   }
 }

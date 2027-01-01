@@ -1132,6 +1132,50 @@
         "https://teatrocarpi.it/shows-category/musica-classica/"
       ],
       "scope_review_note": "Programma ufficiale 2026/27, giorno e orario della scheda e tournée archiviata dal produttore; riscontro indipendente prima dell’evento."
+    },
+    {
+      "source_url": "https://cdnc.heyzine.com/flip-book/pdf/447d5385de7a18a8f765d8cc596dab6648eb6ddc.pdf",
+      "official_source_title": "Cavalleria rusticana",
+      "canonical_title": "Cavalleria rusticana",
+      "composer": "Pietro Mascagni",
+      "city": "Reggio Calabria",
+      "venue": "Teatro Francesco Cilea",
+      "dates": [
+        [
+          "2026-04-30",
+          "21:00"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2027-01-01",
+      "source_sha256": "2e9ad16dd546164b6d6ee85bedcce2083c75fafb0f19b49369fe0df4c3e17829",
+      "corroborating_url": "https://www.operabase.com/productions/cavalleria-rusticana-636589/en",
+      "supplementary_official_urls": [
+        "https://www.conservatoriocilea.it/blog/wp-content/uploads/2026/04/Determina-comune-Reggio-Calabria-fto.pdf#page=1",
+        "https://www.youtube.com/@ConservatorioCilea"
+      ]
+    },
+    {
+      "source_url": "https://www.nuovolaboratoriolirico.it/sito/il-barbiere-di-siviglia/",
+      "official_source_title": "Il barbiere di Siviglia",
+      "canonical_title": "Il barbiere di Siviglia",
+      "composer": "Gioachino Rossini",
+      "city": "Reggio Calabria",
+      "venue": "Sagrato Chiesa San Filippo di Pellaro",
+      "dates": [
+        [
+          "2026-08-29",
+          "21:30"
+        ]
+      ],
+      "audience": "general_public",
+      "reviewed_on": "2027-01-01",
+      "source_sha256": "289d0fc5a61658baf6e9525f299422b2f4e7d1397ce9050e5e205acee4cd7da2",
+      "corroborating_url": "https://www.citynow.it/pellaro-barbiere-di-siviglia-rossini-reggiofest2026-lirica/",
+      "supplementary_official_urls": [
+        "https://download.reggiocal.it/Protezione_Civile/DVD_Piano_2008/Downloads/01-Relazione.pdf#page=117"
+      ],
+      "source_venue": "Piazza Chiesa San Filippo Neri (Pellaro, denominazione della locandina)"
     }
   ]
 }

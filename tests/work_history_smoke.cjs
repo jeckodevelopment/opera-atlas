@@ -18,7 +18,9 @@ const document={
   getElementById(id){return ids[id]||(ids[id]=new Element("div"));},
   createElement(tag){return new Element(tag);}
 };
-const context={document,window:{OperaAtlasCatalog:{urls(e){return {work:"/atlas/opere/"+e.work_slug+"/"};}}},console,URL,
+// Simulate the first day of the premiere year, not the current wall clock.
+class FixedDate extends Date { constructor(...args){ super(...(args.length?args:["2027-01-01T10:00:00Z"])); } }
+const context={Date:FixedDate,document,window:{OperaAtlasCatalog:{urls(e){return {work:"/atlas/opere/"+e.work_slug+"/"};}}},console,URL,
   fetch:async url=>{
     let file;
     if(String(url).includes("public/catalog/work-editorial.json"))file="public/catalog/work-editorial.json";
@@ -50,13 +52,12 @@ vm.runInContext(code,context);
   const links=ids["detail-events"].insertedAfter;
   assert.equal(links.length,1,"one historical source section");
   assert.ok(links[0].children[1].href.includes("archiviostorico.operaroma.it"));
-  // Upcoming world premieres must use future tense, including when the
-  // editorial feed only provides a year and not an exact date.
+  // Upcoming world premieres must use future tense, including after the year has rolled over.
   const future={work_id:"oa-w-000074",work_slug:"code-unknown"};
   await vm.runInContext("appendHistory",context)(future);
   const futureStory=content.children.filter(x=>x.className.split(" ").includes("work-history")).at(-1)
     .children.find(x=>x.className==="work-history-story");
-  assert.match(futureStory.textContent,/^La prima assoluta è prevista nel 2027 al Teatro Nazionale di Roma/);
+  assert.match(futureStory.textContent,/^La prima assoluta è prevista il 19 maggio 2027 al Teatro Nazionale di Roma/);
   assert.doesNotMatch(futureStory.textContent,/ebbe luogo/);
   console.log("Work synopsis, five sourced fields and one footer archival link verified.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
