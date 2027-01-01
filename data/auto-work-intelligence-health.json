@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T08:32:40+00:00",
+  "checked_at": "2027-01-01T08:53:24+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -302,6 +302,13 @@
       "work_id": "oa-w-000066",
       "source_key": "haydn-rolling-opera",
       "official_url": "https://www.haydn.it/eventi/la-clemenza-di-tito-2"
+    },
+    {
+      "candidate_id": "oa-index-0ec244bc32b5ff5823f3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000097",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/daniele-furlati-i-salvatori-della-mezzanotte/"
     },
     {
       "candidate_id": "oa-index-0ed3159d77688a6ce0ee",
@@ -862,6 +869,13 @@
       "work_id": "oa-w-000027",
       "source_key": "messina-vittorio-opera-2026-27",
       "official_url": "https://www.teatrovittorioemanuele.it/evento/al-cavallino-bianco/"
+    },
+    {
+      "candidate_id": "oa-index-39e6c8c8620ae883fdca",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000117",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/"
     },
     {
       "candidate_id": "oa-index-3aa6d715b2441337554c",
@@ -1697,6 +1711,13 @@
       "official_url": "https://www.teatrocomunalemodena.it/spettacolo/umberto-giordano-siberia/"
     },
     {
+      "candidate_id": "oa-index-8638b35653e0efa0346c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000124",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "official_url": "https://www.vicenzainlirica.it/lorfeo-monteverdi/"
+    },
+    {
       "candidate_id": "oa-index-8676dac9bb2f419b8a63",
       "status": "already_catalogued",
       "work_id": "oa-w-000016",
@@ -1809,6 +1830,13 @@
       "official_url": "https://www.teatromassimobellini.it/eventi/il-quinto-moschettiere-2/"
     },
     {
+      "candidate_id": "oa-index-8c1833a664a3b88874d3",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000120",
+      "source_key": "martina-valle-itria-2026",
+      "official_url": "https://www.festivaldellavalleditria.it/spettacolo/pulcinella-la-favola-di-orfeo/2026-07-14"
+    },
+    {
       "candidate_id": "oa-index-8cc98b8fce566b8b3f4f",
       "status": "already_catalogued",
       "work_id": "oa-w-000001",
@@ -1884,6 +1912,13 @@
       "work_id": "oa-w-000053",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/the-rake-s-progress.html"
+    },
+    {
+      "candidate_id": "oa-index-934fe738041b335f0f5a",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000112",
+      "source_key": "pesaro-rof-2026",
+      "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/le-siege-de-corinthe/"
     },
     {
       "candidate_id": "oa-index-93538b402fa3e844ca69",
@@ -2425,6 +2460,13 @@
       "official_url": "https://teatripiacenza.it/event/aida/"
     },
     {
+      "candidate_id": "oa-index-bd435fc52a799798424c",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000102",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html"
+    },
+    {
       "candidate_id": "oa-index-be46eb812dcc5b70d3f5",
       "status": "already_catalogued",
       "work_id": "oa-w-000024",
@@ -2922,6 +2964,13 @@
       "official_url": "https://www.teatrolafenice.it/event/madamabutterflycallegari/"
     },
     {
+      "candidate_id": "oa-index-e54217d7e3298bda4c44",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000123",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "official_url": "https://www.vicenzainlirica.it/il-filosofo-di-campagna-galuppi/"
+    },
+    {
       "candidate_id": "oa-index-e5a64595dfbcdc35fd2e",
       "status": "already_catalogued",
       "work_id": "oa-w-000019",
@@ -3214,6 +3263,13 @@
       "work_id": "oa-w-000025",
       "source_key": "bologna-comunale-opera-2027",
       "official_url": "https://www.tcbo.it/evento/opera/nabucco-2027/"
+    },
+    {
+      "candidate_id": "oa-index-fe0040ccb006d95a7024",
+      "status": "already_catalogued",
+      "work_id": "oa-w-000103",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html"
     },
     {
       "candidate_id": "oa-index-fe826556336a0e33bde5",

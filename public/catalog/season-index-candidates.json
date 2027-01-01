@@ -481,6 +481,17 @@
       "last_seen": "2026-11-22T18:52:31+00:00"
     },
     {
+      "id": "oa-index-0ec244bc32b5ff5823f3",
+      "source_key": "modena-teatro-opera-2026-27",
+      "official_url": "https://www.teatrocomunalemodena.it/spettacolo/daniele-furlati-i-salvatori-della-mezzanotte/",
+      "status": "already_catalogued",
+      "first_seen": "2027-01-01T08:34:15+00:00",
+      "last_seen": "2027-01-01T08:34:15+00:00",
+      "reobserves": "oa-index-04fc7625bab27446a05d",
+      "observation_index_url": "https://www.teatrocomunalemodena.it/opera/",
+      "observation_month": "2027-01"
+    },
+    {
       "id": "oa-index-0ed3159d77688a6ce0ee",
       "source_key": "scala-season-2026-27",
       "official_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/nixon-in-china.html",
@@ -1901,6 +1912,17 @@
       "last_seen": "2026-11-27T21:08:59+00:00"
     },
     {
+      "id": "oa-index-39e6c8c8620ae883fdca",
+      "source_key": "trapani-luglio-musicale-2026",
+      "official_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
+      "status": "already_catalogued",
+      "first_seen": "2027-01-01T08:34:15+00:00",
+      "last_seen": "2027-01-01T08:34:15+00:00",
+      "reobserves": "oa-index-52b35f0089c3663c7ddb",
+      "observation_index_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/",
+      "observation_month": "2027-01"
+    },
+    {
       "id": "oa-index-3a2e66c2b4478310424a",
       "source_key": "cilea-reggio-rolling-opera",
       "official_url": "https://www.catonateatro.it/spettacolo/vasame-lamore-e-rivoluzionario/",
@@ -2440,7 +2462,7 @@
       "official_url": "https://www.teatrolafenice.it/event/bejart-ballet-lausanne/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-4fc92246202015074f8d",
@@ -3336,7 +3358,7 @@
       "official_url": "https://www.teatrolafenice.it/event/coroalmalibranpetitemessesolennelle/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-6f4d6e0d59d6c80cd891",
@@ -3352,7 +3374,7 @@
       "official_url": "https://www.teatrolafenice.it/event/giorno-della-memoria-cerimonia-cittadina/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-70313ef8895b42a91a5b",
@@ -4018,6 +4040,17 @@
       "observation_month": "2026-12"
     },
     {
+      "id": "oa-index-8638b35653e0efa0346c",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "official_url": "https://www.vicenzainlirica.it/lorfeo-monteverdi/",
+      "status": "already_catalogued",
+      "first_seen": "2027-01-01T08:34:15+00:00",
+      "last_seen": "2027-01-01T08:34:15+00:00",
+      "reobserves": "oa-index-a825bbef331ecdd019f7",
+      "observation_index_url": "https://www.vicenzainlirica.it/",
+      "observation_month": "2027-01"
+    },
+    {
       "id": "oa-index-86746cfadaad21a68f9a",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/supporters/",
@@ -4217,7 +4250,7 @@
       "id": "oa-index-8c1833a664a3b88874d3",
       "source_key": "martina-valle-itria-2026",
       "official_url": "https://www.festivaldellavalleditria.it/spettacolo/pulcinella-la-favola-di-orfeo/2026-07-14",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-ff9fb11ad20bd9d779b3",
@@ -4254,7 +4287,7 @@
       "official_url": "https://www.teatrolafenice.it/event/percorsi-della-danza-bejart/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-8d2b9a6be734bb249434",
@@ -4448,7 +4481,7 @@
       "id": "oa-index-934fe738041b335f0f5a",
       "source_key": "pesaro-rof-2026",
       "official_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/le-siege-de-corinthe/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-268aa3f92f6c3dfaafaa",
@@ -4761,7 +4794,7 @@
       "official_url": "https://www.tcbo.it/evento/opera/semele-2026/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-9d453e276657183086f8",
@@ -4801,7 +4834,7 @@
       "official_url": "https://www.teatrolafenice.it/event/capolavori-dellottocento/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-9e6376b2390b65cc36be",
@@ -5831,6 +5864,17 @@
       "last_seen": "2026-11-22T20:57:27+00:00"
     },
     {
+      "id": "oa-index-bd435fc52a799798424c",
+      "source_key": "coccia-novara-rolling-opera",
+      "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html",
+      "status": "already_catalogued",
+      "first_seen": "2027-01-01T08:34:15+00:00",
+      "last_seen": "2027-01-01T08:34:15+00:00",
+      "reobserves": "oa-index-a0178dcdf3cfff6db4fb",
+      "observation_index_url": "https://www.fondazioneteatrococcia.it/spettacoli_opera_danza_concerti.html",
+      "observation_month": "2027-01"
+    },
+    {
       "id": "oa-index-be46eb812dcc5b70d3f5",
       "source_key": "verdi-trieste-season-2026-27",
       "official_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/",
@@ -6103,7 +6147,7 @@
       "official_url": "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-cab03dfcd8aeff155178",
@@ -6495,7 +6539,7 @@
       "official_url": "https://www.teatrolafenice.it/event/quartetto-di-cremona/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-d7a3053257b5915753f9",
@@ -6951,7 +6995,7 @@
       "official_url": "https://www.teatrolafenice.it/event/incontro-con-lopera-madama-butterfly/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-e3ca969c8fb130ee4c4c",
@@ -7048,7 +7092,7 @@
       "id": "oa-index-e54217d7e3298bda4c44",
       "source_key": "vicenza-olimpico-rolling-opera",
       "official_url": "https://www.vicenzainlirica.it/il-filosofo-di-campagna-galuppi/",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-67c97eeb35f0b65c6b53",
@@ -7622,7 +7666,7 @@
       "official_url": "https://www.teatrolafenice.it/event/concerto-per-il-150-anniversario-del-conservatorio-benedetto-marcello/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-f608ad35cd67aa254141",
@@ -7670,7 +7714,7 @@
       "official_url": "https://www.teatrosocialecamogli.it/evento/q-come-scuola/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-f74f890e392b92a8bd3b",
@@ -7734,7 +7778,7 @@
       "official_url": "https://www.teatrolafenice.it/event/gala-internazionale-di-danza/",
       "status": "needs_review",
       "first_seen": "2027-01-01T06:40:58+00:00",
-      "last_seen": "2027-01-01T06:40:58+00:00"
+      "last_seen": "2027-01-01T08:34:15+00:00"
     },
     {
       "id": "oa-index-f8cb3f061c238a0f9279",
@@ -7915,7 +7959,7 @@
       "id": "oa-index-fe0040ccb006d95a7024",
       "source_key": "coccia-novara-rolling-opera",
       "official_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
-      "status": "needs_review",
+      "status": "already_catalogued",
       "first_seen": "2027-01-01T06:40:58+00:00",
       "last_seen": "2027-01-01T06:40:58+00:00",
       "reobserves": "oa-index-1bf92e353f6745bc2b3a",

@@ -1220,6 +1220,23 @@
       }
     },
     {
+      "candidate_id": "oa-index-0ec244bc32b5ff5823f3",
+      "source_key": "modena-teatro-opera-2026-27",
+      "source_url": "https://www.teatrocomunalemodena.it/spettacolo/daniele-furlati-i-salvatori-della-mezzanotte/",
+      "content_sha256": "e1b8d578e75de5d446322793f6375563fda5e3fcd19b351c69546b22b686a231",
+      "checked_at": "2027-01-01T08:50:41+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "I salvatori della mezzanotte",
+          "composer": "Daniele Furlati",
+          "date": "2026-12-13",
+          "starts_at": "2026-12-13T17:30:00+01:00",
+          "venue": "Teatro Comunale Pavarotti-Freni"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-0ed3159d77688a6ce0ee",
       "source_key": "scala-season-2026-27",
       "source_url": "https://www.teatroallascala.org/it/stagione/2026-2027/opera/nixon-in-china.html",
@@ -2051,8 +2068,8 @@
       "candidate_id": "oa-index-1bc4ed9a0f1b836fd114",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion/",
-      "content_sha256": "5216b71fc4341f4b29d446b716bfbda87dd1655a5893c8bfc158bcb500397543",
-      "checked_at": "2027-01-01T07:38:48+00:00",
+      "content_sha256": "fb31cfa971831206bf4144c0e6bb0139580c53876d80043259e31b063b20092f",
+      "checked_at": "2027-01-01T08:51:39+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -4716,6 +4733,23 @@
           "venue": "Teatro Nuovo Giovanni da Udine",
           "date": "2027-02-27",
           "starts_at": "2027-02-27T20:00:00+01:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oa-index-39e6c8c8620ae883fdca",
+      "source_key": "trapani-luglio-musicale-2026",
+      "source_url": "https://www.lugliomusicale.it/it/luglio-musicale-stagioni/stagione-2026/ghost-cafe/",
+      "content_sha256": "ce75ff29b191b186a46c4eb2b85f0d613916674520ccfe1fa6347a8c7da76a07",
+      "checked_at": "2027-01-01T08:50:56+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Ghost Cafè",
+          "composer": "Carlo Galante",
+          "venue": "Teatro M° Tonino Pardo",
+          "date": "2026-10-17",
+          "starts_at": "2026-10-17T19:00:00+02:00"
         }
       ]
     },
@@ -10420,6 +10454,25 @@
       }
     },
     {
+      "candidate_id": "oa-index-8638b35653e0efa0346c",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/lorfeo-monteverdi/",
+      "content_sha256": "9068b01cb5727824249056c242b2d724936b6de79dd02f443ef02378b0fc2195",
+      "official_schedule_evidence_url": "https://www.vicenzainlirica.it/lorfeo-di-monteverdi-chiude-la-xiv-edizione-di-vicenza-in-lirica-domenica-a-villa-pisani-bonetti-lultimo-appuntamento-del-festival/",
+      "official_schedule_sha256": "fd5f1651c6cc3c2a29005987d64c8c7a4a0fea5cd7d21dc5d24a976dde53f6d9",
+      "checked_at": "2027-01-01T08:51:03+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "L'Orfeo",
+          "composer": "Claudio Monteverdi",
+          "venue": "Villa Pisani Bonetti",
+          "date": "2026-09-20",
+          "starts_at": "2026-09-20T17:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-86855eb33828e6cde6af",
       "source_key": "sassari-de-carolis-rolling-opera",
       "source_url": "https://www.marialisadecarolis.it/opera-lirica.aspx?id=371",
@@ -10995,6 +11048,44 @@
       ]
     },
     {
+      "candidate_id": "oa-index-8c1833a664a3b88874d3",
+      "source_key": "martina-valle-itria-2026",
+      "source_url": "https://www.festivaldellavalleditria.it/spettacolo/pulcinella-la-favola-di-orfeo/2026-07-14",
+      "content_sha256": "1d7615e05cc1a0a99b73e2506260fc6f12d3c9a6196f5731e55eb085474cd904",
+      "checked_at": "2027-01-01T08:32:52+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "La favola di Orfeo",
+          "composer": "Alfredo Casella",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-14",
+          "starts_at": "2026-07-14T21:00:00+02:00"
+        },
+        {
+          "event_title": "La favola di Orfeo",
+          "composer": "Alfredo Casella",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-26",
+          "starts_at": "2026-07-26T21:00:00+02:00"
+        },
+        {
+          "event_title": "La favola di Orfeo",
+          "composer": "Alfredo Casella",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-07-29",
+          "starts_at": "2026-07-29T21:00:00+02:00"
+        },
+        {
+          "event_title": "La favola di Orfeo",
+          "composer": "Alfredo Casella",
+          "venue": "Palazzo Ducale di Martina Franca",
+          "date": "2026-08-01",
+          "starts_at": "2026-08-01T21:00:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-8cc98b8fce566b8b3f4f",
       "source_key": "macerata-festival-2027",
       "source_url": "https://www.sferisterio.it/macerata-opera-festival/la-traviata",
@@ -11491,6 +11582,51 @@
           "venue": "Teatro alla Scala"
         }
       ]
+    },
+    {
+      "candidate_id": "oa-index-934fe738041b335f0f5a",
+      "source_key": "pesaro-rof-2026",
+      "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/le-siege-de-corinthe/",
+      "content_sha256": "34270800d30117e50736e96f8e86645bb22118d353b13ec7e15315cb9fdf13ee",
+      "checked_at": "2027-01-01T08:33:00+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Le Siège de Corinthe",
+          "composer": "Gioachino Rossini",
+          "venue": "Auditorium Scavolini",
+          "date": "2026-08-11",
+          "starts_at": "2026-08-11T19:00:00+02:00"
+        },
+        {
+          "event_title": "Le Siège de Corinthe",
+          "composer": "Gioachino Rossini",
+          "venue": "Auditorium Scavolini",
+          "date": "2026-08-14",
+          "starts_at": "2026-08-14T19:00:00+02:00"
+        },
+        {
+          "event_title": "Le Siège de Corinthe",
+          "composer": "Gioachino Rossini",
+          "venue": "Auditorium Scavolini",
+          "date": "2026-08-17",
+          "starts_at": "2026-08-17T19:00:00+02:00"
+        },
+        {
+          "event_title": "Le Siège de Corinthe",
+          "composer": "Gioachino Rossini",
+          "venue": "Auditorium Scavolini",
+          "date": "2026-08-21",
+          "starts_at": "2026-08-21T19:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.rossinioperafestival.it/wp-content/uploads/2026/01/1200x548_Le-siege-de-corinthe.jpg",
+        "source_url": "https://www.rossinioperafestival.it/archivio/stagione-2026/le-siege-de-corinthe/",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Le Siège de Corinthe",
+        "kind": "official_production_image"
+      }
     },
     {
       "candidate_id": "oa-index-93538b402fa3e844ca69",
@@ -12164,8 +12300,8 @@
       "candidate_id": "oa-index-9d0d49a437be36c24212",
       "source_key": "bologna-comunale-opera-2026",
       "source_url": "https://www.tcbo.it/evento/opera/semele-2026/",
-      "content_sha256": "69c66a9510f9e29fd90d5fa07b97190d3dbd805710630063630255e1a6c1510c",
-      "checked_at": "2027-01-01T07:36:27+00:00",
+      "content_sha256": "bcc0c0bae2b9ccd0ed3435cb855d347c54f685c143bec5e11fba7f5419093d54",
+      "checked_at": "2027-01-01T08:32:41+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -13675,8 +13811,8 @@
       "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
       "source_key": "opera-roma-season-2026-27",
       "source_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "content_sha256": "912742ef1b057966947f85a17987356f3b76594838334a25bdc78a194fe58680",
-      "checked_at": "2027-01-01T07:40:36+00:00",
+      "content_sha256": "a88ca9567cb535a223e8e54d21966663bd30f5345c0954bc982b72c8ec86efa4",
+      "checked_at": "2027-01-01T08:50:45+00:00",
       "status": "needs_itinerant_review",
       "itinerant_facts": {
         "project_name": "OperaCamion",
@@ -14502,6 +14638,37 @@
       ]
     },
     {
+      "candidate_id": "oa-index-bd435fc52a799798424c",
+      "source_key": "coccia-novara-rolling-opera",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html",
+      "content_sha256": "2351a654f0db0eac2fd015f6c7402a3944baa2298577d9865deeb5434c86b571",
+      "checked_at": "2027-01-01T08:50:35+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il noce di Benevento",
+          "composer": "Giuseppe Balducci",
+          "venue": "Giardini di Palazzo Natta",
+          "date": "2027-06-17",
+          "starts_at": "2027-06-17T21:00:00+02:00"
+        },
+        {
+          "event_title": "Il noce di Benevento",
+          "composer": "Giuseppe Balducci",
+          "venue": "Giardini di Palazzo Natta",
+          "date": "2027-06-18",
+          "starts_at": "2027-06-18T21:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_IL_NOCE_DI_BENEVENTO.png",
+        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-il-noce-di-benevento.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Il noce di Benevento",
+        "kind": "official_production_image"
+      }
+    },
+    {
       "candidate_id": "oa-index-be46eb812dcc5b70d3f5",
       "source_key": "verdi-trieste-season-2026-27",
       "source_url": "https://www.teatroverdi-trieste.com/it/spettacoli/la-boheme/",
@@ -15236,8 +15403,8 @@
       "candidate_id": "oa-index-ca8db99e1a7cf7760a15",
       "source_key": "bologna-comunale-opera-2026",
       "source_url": "https://www.tcbo.it/evento/opera/napoli-milionaria-2026/",
-      "content_sha256": "2a3d9ba7a0c66da7627f642fb3eab629f23c6300d7c86b0ecc7d3ea39b2d54ec",
-      "checked_at": "2027-01-01T07:40:43+00:00",
+      "content_sha256": "593b1a7fd146d10ebe486e5a5d2680dbf30c2b7c19024445627918617c6853c7",
+      "checked_at": "2027-01-01T08:33:24+00:00",
       "status": "needs_editorial_review",
       "event_facts": [
         {
@@ -17918,6 +18085,23 @@
       ]
     },
     {
+      "candidate_id": "oa-index-e54217d7e3298bda4c44",
+      "source_key": "vicenza-olimpico-rolling-opera",
+      "source_url": "https://www.vicenzainlirica.it/il-filosofo-di-campagna-galuppi/",
+      "content_sha256": "7279577d78ea00c40309cdae12f1c77831760d296c907963b5b6e406816c3f2d",
+      "checked_at": "2027-01-01T08:33:13+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Il filosofo di campagna",
+          "composer": "Baldassare Galuppi",
+          "venue": "Teatro Olimpico",
+          "date": "2026-09-14",
+          "starts_at": "2026-09-14T20:30:00+02:00"
+        }
+      ]
+    },
+    {
       "candidate_id": "oa-index-e5ba60b2c7b3f083d53b",
       "source_key": "massimo-season-2026-27",
       "source_url": "https://www.teatromassimo.it/event/falstaff-2/",
@@ -19934,6 +20118,30 @@
         "source_url": "https://www.tcbo.it/evento/opera/nabucco-2027/",
         "credit": "Immagine della produzione dal sito ufficiale del teatro",
         "alt": "Immagine della produzione di Nabucco",
+        "kind": "official_production_image"
+      }
+    },
+    {
+      "candidate_id": "oa-index-fe0040ccb006d95a7024",
+      "source_key": "coccia-novara-rolling-opera",
+      "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
+      "content_sha256": "165ae8ddcd93c9d1839f36d7c00300cd1784a42b65ba7aee94cb0eb0abac0484",
+      "checked_at": "2027-01-01T08:32:48+00:00",
+      "status": "needs_editorial_review",
+      "event_facts": [
+        {
+          "event_title": "Dove nasce il melograno",
+          "composer": "Arturo Dal Bianco, Giuseppe Guerrera, Massimiliano Piscitello",
+          "venue": "Teatro Coccia",
+          "date": "2027-04-30",
+          "starts_at": "2027-04-30T20:00:00+02:00"
+        }
+      ],
+      "poster_evidence": {
+        "image_url": "https://www.fondazioneteatrococcia.it/images/spettacoli/stagione-27/1920x950_DOVE_NASCE_IL_MELOGRANO.png",
+        "source_url": "https://www.fondazioneteatrococcia.it/stagione-27-dove-nasce-il-melograno.html",
+        "credit": "Immagine della produzione dal sito ufficiale del teatro",
+        "alt": "Immagine della produzione di Dove nasce il melograno",
         "kind": "official_production_image"
       }
     },
