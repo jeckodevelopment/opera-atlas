@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T23:53:56+00:00",
+  "checked_at": "2027-01-02T00:06:33+00:00",
   "scope": "national",
   "attempted": 29,
   "outcomes": [
@@ -72,11 +72,6 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
-    },
-    {
-      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
-      "outcome": "verified_itinerant_schedule",
-      "rows": 6
     },
     {
       "candidate_id": "oa-index-b6e7e53b8bc533571548",
@@ -334,7 +329,11 @@
         "schema_event:no_evidence"
       ],
       "rows": 0
+    },
+    {
+      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
+      "outcome": "verified_itinerant_schedule",
+      "rows": 6
     }
-  ],
-  "reused_in_run": 0
+  ]
 }
