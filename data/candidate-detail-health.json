@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-02T00:06:33+00:00",
+  "checked_at": "2027-01-02T06:15:02+00:00",
   "scope": "national",
   "attempted": 29,
   "outcomes": [
@@ -335,5 +335,6 @@
       "outcome": "verified_itinerant_schedule",
       "rows": 6
     }
-  ]
+  ],
+  "reused_in_run": 0
 }
