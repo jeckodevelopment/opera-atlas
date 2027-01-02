@@ -761,11 +761,11 @@
       "reason": "FetchUnavailable"
     },
     "oa-w-000172|https://eventi.visit-livorno.it/evento/calaf/": {
-      "retry_after": "2027-01-02",
+      "retry_after": "2027-01-04",
       "policy_version": 4,
       "work_id": "oa-w-000172",
       "source_url": "https://eventi.visit-livorno.it/evento/calaf/",
-      "last_attempt": "2026-12-31",
+      "last_attempt": "2027-01-02",
       "reason": "no_suitable_official_poster"
     }
   }

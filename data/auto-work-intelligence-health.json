@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T23:54:07+00:00",
+  "checked_at": "2027-01-02T06:17:32+00:00",
   "outcomes": [
     {
       "candidate_id": "oa-index-009bd1dfb250f61953ba",
@@ -8,13 +8,6 @@
       "source_key": "opera-roma-season-2026-27",
       "official_url": "https://www.operaroma.it/spettacoli/la-vita-nuda/",
       "title_hint": "la vita nuda"
-    },
-    {
-      "candidate_id": "oa-index-b238ecb64c869ca4e3f8",
-      "status": "awaiting_official_identity_evidence",
-      "source_key": "opera-roma-season-2026-27",
-      "official_url": "https://www.operaroma.it/spettacoli/il-barbiere-di-siviglia-operacamion-2/",
-      "title_hint": "il barbiere di siviglia operacamion 2"
     },
     {
       "candidate_id": "oa-index-b3515251ee2e47dbe08f",
@@ -113,6 +106,13 @@
       "source_key": "petruzzelli-opera-2027",
       "official_url": "https://www.fondazionepetruzzelli.it/eventi/la-boheme-17-27-dicembre/",
       "title_hint": "la boheme 17 27 dicembre"
+    },
+    {
+      "candidate_id": "oa-index-6f49e534a635da33536e",
+      "status": "awaiting_official_identity_evidence",
+      "source_key": "fenice-opera-2026-27",
+      "official_url": "https://www.teatrolafenice.it/event/coroalmalibranpetitemessesolennelle/",
+      "title_hint": "coroalmalibranpetitemessesolennelle"
     },
     {
       "candidate_id": "oa-index-00247ee71c58d88ba91f",
